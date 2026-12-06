@@ -1,0 +1,82 @@
+{
+  "uid": "pix-reject:INDT",
+  "id": "INDT",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Invalid Details",
+  "group": "administrative",
+  "summary": "The payment does not match the charge or instruction it came from. In the BCB's comment the yardstick is whatever the payment started from: the parameters set for a QR code charge, or those of a pain.013 payment instruction. The receiving participant raises it.",
+  "triggers": [
+    "Amount, due date or other data in the pacs.008 differ from the QR code charge [Inference: the catalog does not list fields]",
+    "A Pix Automático payment differs from the pain.013 instruction behind it"
+  ],
+  "actions": [
+    "Payer's participant: carry the charge's or instruction's parameters into the payment unchanged",
+    "Receiving participant: reject a Pix Automático payment that does not match its charge (Regulamento art. 39, IV); for Pix Cobrança the reject is optional (art. 39-A)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed once the cause is fixed. The rejected order itself is final. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "The Pix Automático reject duty does not apply when the payment was started through a payment initiation service (Regulamento art. 39, IV, as amended by Resolução BCB nº 425/2024) [Inference: the catalog does not say whether INDT is then used].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-receiving-participant-inside-the-time-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:BE17"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:UPAY"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:CN01"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:BE15"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry INDT (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), version 5.11.1; Regulamento annexed to Resolução BCB nº 1/2020 (consolidated, version 41), arts. 39, IV and 39-A. Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary's account of the BCB comment tracked the comment clause by clause, its two bracketed glosses included and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.11.1",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 5.11.1, published 2025-09-12 (Notas de Versão in spi.5.13.1.zip (cumulative release notes)). Release note dates are publication dates; the SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms code INDT, ISO name InvalidDetails, and the BCB comment describing content that does not match the QR code or pain.013 instruction, raised by the receiving participant. Confirms the reject deadline. Does not address the payment initiation service exception, matching the caveat."
+      }
+    ]
+  }
+}

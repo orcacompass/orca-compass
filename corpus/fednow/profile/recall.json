@@ -1,0 +1,76 @@
+{
+  "uid": "fednow:recall",
+  "id": "recall",
+  "rail": "fednow",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a sender cancel or claw back a payment it has sent?",
+  "statement": "No. Once a FedNow payment order has been accepted, the service offers no way to call it back. A Reserve Bank asked to undo or alter a payment order is under no duty to do either, and where it passes the request along, delivering it is the whole of what it owes. Whether the request achieves anything is left to Article 4A section 4A-211 and to what the receiving bank decides. Sending the request can put the sending bank on the hook unless it gives up the indemnity inside the message. A separate cancellation path exists for a request for payment, which is not a payment.",
+  "rules": [
+    "fednow:rule.recall-no-duty-to-cancel",
+    "fednow:rule.recall-whether-it-works-is-left-to-article-4a",
+    "fednow:rule.recall-asking-can-cost-you",
+    "fednow:rule.recall-a-warranty-claim-is-expressly-not-a-cancellation",
+    "fednow:rule.recall-the-only-route-back",
+    "fednow:rule.recall-both-banks-must-still-help",
+    "fednow:rule.recall-no-stop-before-settlement-either",
+    "fednow:rule.recall-a-request-for-payment-can-be-cancelled",
+    "fednow:rule.recall-the-security-procedure-will-not-catch-your",
+    "fednow:rule.recall-fraud-reporting-is-not-recall"
+  ],
+  "exceptions": [
+    "A payment the receiving bank answered with accept without posting is not accepted under Article 4A, so it can still be rejected by that bank, which then must promptly initiate a refund payment to the sender. That is the receiver's decision, not a sender cancellation.",
+    "A settled liquidity management transfer is unwound only by a new pacs.009 in the other direction.",
+    "A request for payment cancellation (camt.055) works only while no payment has been made.",
+    "A fraud report is not an Article 4A objection to a Settlement Account debit, and the Reserve Banks need not treat it as one; a payment order the participant did not itself authorise is outside the fraud reporting channel and goes through the other notices the circulars require.",
+    "A consumer's right to be made whole by their own bank is separate and can exist where no recall is possible."
+  ],
+  "applies_to": "Attempts by a sending FedNow Participant to undo a payment order it has sent through the service. United States only.",
+  "caveat": "ACH intuition is wrong here in both directions. There is no reversal entry and no deadline by which the receiving bank must give money back. Equally, do not read 'final' as 'gone': the request path exists, and cooperation is required even where payment is not. [Inference] Whether the money can still be found depends on the receiving bank and its customer, which nothing in the rail's texts measures. What the circular refuses is any obligation on the Reserve Banks and any automatic effect.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:return"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:consumer-law"
+    }
+  ],
+  "basis": {
+    "sources": "Operating Circular 8 effective 2026-04-01 sections 8.6, 9.1, 9.2, 9.6, 9.8 and Appendix C, read. FedNow Service Operating Procedures April 2026 version 3.6 public version, sections 12, 15.2, 16.1 and Appendices A and C, read. Article 4A section 4A-211 text not read. Restated 2026-10-10 under the cite-do-not-reproduce rule: detail lines 0, 2, 3, 5, 7, 8 and 9 and exception 3 tracked the clause order, or listed items in the order, of Operating Circular 8 effective 2026-04-01 (sections 8.6, 9.8.4, 9.8.6, 9.8.7 and Appendix C 2.1 to 2.5) or the Operating Procedures April 2026 version 3.6 (sections 12.c and 16.1.c and Appendix A), all fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. The other lines were read beside their sections and judged Orca's own structure. Reworked 2026-10-10 (F34): the fraud reporting line now cites Appendix C 2.1 to 2.4 and says a cancellation or return request should, not must, go as a nonvalue message. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-11 by fixer F37: the caveat no longer says the receiving bank often still has the money, an unsourced claim (Regulation J 210.44(b)(1) and Operating Circular 8 section 9.2.4 have an accepted payment credited to the beneficiary at once).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Operating Circular 8 effective 2026-04-01. Section 9.8.6 and 9.8.7 carried the same effect in the edition of 2026-01-05 [Unverified]; the redline was not opened for this record.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read sections 9.2.5, 9.6, 9.8.1 to 9.8.7 and Appendix C sections 2.1 to 2.5. Supports a Reserve Bank having no duty to cancel or amend and owing only delivery of the request, the outcome resting on Article 4A section 4A-211 and the receiving bank, the indemnity exposure unless disclaimed in the message, a nonvalue message path for requests for payment, the accept-without-posting rejection followed by a refund payment, and a fraud report not counting as a debit objection."
+      },
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read sections 12, 15.2 and 16.1 and Appendices A and C. Supports the return request path being a request the receiving participant decides on, a settled liquidity transfer being unwound by a new liquidity transfer, request for payment cancellation working only while unpaid, and the warranty claim being a return request outside Article 4A cancellation."
+      }
+    ]
+  }
+}

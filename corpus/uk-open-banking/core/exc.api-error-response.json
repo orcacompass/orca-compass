@@ -1,0 +1,81 @@
+{
+  "uid": "uk-open-banking:exc.api-error-response",
+  "id": "exc.api-error-response",
+  "rail": "uk-open-banking",
+  "class": "Exception",
+  "name": "API call refused with an error response",
+  "summary": "The payer's bank refuses a call the PISP made, whether to register a consent, create a payment, check funds or read a resource. The refusal arrives as an HTTP error status and, in most cases, an error body listing one or more four-character codes from OBL's status reason list, each optionally pointing at the field at fault. A missing or invalid token is the exception: it draws a bare 401 with no body. This is the API's own refusal and comes before any scheme sees the payment; a payment a scheme later rejects is a different exception.",
+  "money_moves": false,
+  "outcome": "The call does nothing: a refused create leaves no consent or payment behind (for a consent with invalid parameters the bank says so with a 400 and creates no resource). The PISP reads the codes rather than the free-text message, fixes what they point at and calls again, waiting as a Retry-After header asks after a 429, sending the payer back to the bank where a code asks for re-authentication, and where it can, checking a payment's status with a GET before sending a duplicate. The bank may also write the same reason into the consent's status reason.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-open-banking:role.pisp"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.messages-an-error-response-lists-coded-errors"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.messages-http-status-reports-the-call-and-status-reports-the-resource"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.limits-an-idempotency-key-guards-a-create-for-24-hours"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "HTTP Status Codes; 401 (Unauthorized); 429 (Too Many Requests); Idempotency; Errors; Error Response Structure"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "POST /domestic-vrp-consents"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "components.responses; schemas OBError1 and OBErrorResponse1"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Read/Write Data API Profile v4.0.1 (HTTP Status Codes, 401, 429, Idempotency, Errors, Error Response Structure); Domestic VRP Consents resource page v4.0.1 (POST, the 400 with no resource created); VRP OpenAPI v4.0.1 (responses and error schemas). All read 2026-10-25. That every refused call leaves nothing behind is [Inference] from the 400 table entry saying the operation will not be carried out; the pages read state it only for a refused consent creation.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). An ASPSP still on v3.1.x answers with namespaced error strings instead of four-character codes.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: R/W Data API profile, domestic-vrp-consents page and VRP OpenAPI 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "HTTP Status Codes, 401, 429, Idempotency, Errors and Error Response Structure support the HTTP status plus coded error body, the bare 401 for a missing or invalid token, Retry-After on throttling, re-authentication prompts, and errors optionally mirrored into the consent's status reason."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST supports a 400 with no resource created when consent parameters fail."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Declared responses and the error schemas support the error body shape. That every refused call leaves nothing behind is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

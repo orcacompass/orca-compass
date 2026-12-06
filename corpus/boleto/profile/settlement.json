@@ -1,0 +1,91 @@
+{
+  "uid": "boleto:settlement",
+  "id": "settlement",
+  "rail": "boleto",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and when does a boleto settle between institutions?",
+  "statement": "The route depends on amount and species. Common, proposal and deposit boletos of R$250,000.00 or more settle gross over the BCB's STR the same day. Below that the receiving institution chooses STR or multilateral netting, and dynamic boletos always net. Netting is SILOC, run by Núclea, which settles net positions in central bank money through the STR. SILOC gives boletos two cycles a business day: the afternoon one pays net credits out at 16:10 on the date its payments were processed, and the morning one at 08:20 on the business day after. An institution that does not fund its debit position is dropped from that cycle rather than holding it up. When the beneficiary is credited is up to its contract with its bank.",
+  "rules": [
+    "boleto:rule.str-route-large-boletos",
+    "boleto:rule.netting-route-below-threshold",
+    "boleto:rule.dynamic-always-nets",
+    "boleto:rule.siloc-net-central-bank-money",
+    "boleto:rule.siloc-settlement-timing",
+    "boleto:rule.siloc-settlement-default",
+    "boleto:rule.rights-and-duties-sources"
+  ],
+  "exceptions": [
+    "A netting-route boleto processed too late for the afternoon SILOC cycle waits for the next business day's morning cycle; the exact cut-off sits in a SILOC processing manual Orca has not read.",
+    "In an emergency, and with the BCB's agreement, Núclea may move a cycle's times or settle it on a later business day while holding the system's reference date.",
+    "A boleto paid by Pix settles as a Pix (pix:settlement)."
+  ],
+  "applies_to": "The boleto de pagamento in Brazil, in reais: common and dynamic cobrança boletos, proposal boletos and deposit boletos, among institutions authorised by the BCB",
+  "caveat": "The VR-Boleto routes a boleto between STR and netting; it does not cap its amount.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "boleto:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "boleto:hours"
+    }
+  ],
+  "basis": {
+    "sources": "Res. BCB 443 arts. 16, 17, 19 and 22; 2021 convention art. 27; Núclea SILOC page and PFMI report v4; read 2026-09-19. Núclea SILOC operating rulebook, edition 02.01.2026, arts. 9, 14, 17, 18 and 31, read 2026-09-20. Núclea SILOC manual of operations MAPX-OP002-2004, version 31.0, sections 11.1 and 11.1.1, read 2026-09-22.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-02-03",
+    "effective_to": null,
+    "effective_note": "Redrafted 2026-09-20 on Núclea's SILOC operating rulebook, version 4.0 of 2026-01-02, which gives the cycle times and the treatment of a participant that does not fund its position. The date stays the day Res. BCB 443 entered into force (art. 26); lines from the 2021 convention, CNAB240 and Núclea carry their own dates in their Rules.",
+    "source_edition": "Res. BCB 443 consolidated version 3.0 and IN BCB 611; the 2021 Convenção da Cobrança; CNAB240 version 11.0 (preliminary); Febraban's Nova Plataforma de Boletos page; Núclea's SILOC page and PFMI report version 4; all read 2026-09-19; Regulamento Operacional do SILOC, version 4.0, dated 02.01.2026, read 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.nuclea-siloc-regulamento",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 in the live 22-page PDF, version 5.0 of 2026-10-14, whose only change from version 4.0 is wording in art. 31 item g. Arts. 5 and 6 support that SILOC settles by deferred multilateral netting through the clearing house settlement account at the BCB reserved for it, and art. 9 that the transfers run over the STR. Art. 14 supports two boleto cycles on a business day with net credits paid at 08:20 and 16:10. Arts. 17 and 18 support that a participant that fails to fund its debit position is taken out of the cycle, the BCB and the other participants are told, and positions are recalculated without it, so the cycle is not held up."
+      },
+      {
+        "source": "boleto:src.nuclea-siloc-manual-operacoes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 in the live 53-page PDF, version 31.0, in force 2026-01-12 to 2028-01-12 by its header. Section 11.1 and the timetable in 11.1.1 support two boleto cycles a business day, the afternoon cycle paying net credits at 16:10 on the date of processing and the morning cycle at 08:20 on the next business day. Sections 10 and 11.1 support that a participant that does not deposit its debit position is excluded from the cycle and the positions of the others recalculated without it."
+      },
+      {
+        "source": "boleto:src.bcb-resolucao-443",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 in the consolidated text of Res. BCB 443 (version 4.0, amended through Res. BCB 596/2026). Art. 16 item I and art. 19 support the first sentence group: common, proposal and deposit boletos of R,000.00 or more go through the STR on the day of receipt. Art. 16 item II supports that below that value the receiving institution chooses between STR and multilateral netting. Art. 17 supports that dynamic boletos always settle by multilateral netting. Art. 22 item I supports that when the beneficiary is credited depends on its contract with the issuing institution; where an enabler brought the beneficiary in, art. 22 item III sends the enabler credit timing to the issuer and enabler contract instead. The caveat that the reference value routes and does not cap an amount matches the absence of any maximum in the resolution."
+      },
+      {
+        "source": "boleto:src.convencao-cobranca-2021",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 in the 39-page PDF of the 2021 convention (size and SHA-256 match the recorded edition). Art. 27 items I and II support the route split by amount: the STR for any value and mandatorily at or above the reference value, and SILOC, the multilateral netting system, below it unless the receiving institution picks the STR. It is the document that names SILOC as the netting system in the statement. Febraban page on the new boleto platform, read 2026-10-21, still links this edition."
+      },
+      {
+        "source": "boleto:src.nuclea-pfmi-report-v4",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 in the live 38-page PDF, version 4. The response to principle 9, key consideration 1, supports that SILOC settles interbank obligations in central bank money through settlement accounts held at the BCB and the STR, as the statement says of netting settled through the STR."
+      },
+      {
+        "source": "boleto:src.str-sistema-de-transfere-ncia-de-reservas-relato-rio-anual-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 in the 17-page annual report for 2024, introductory section on the STR. It supports describing the STR leg of the statement as gross settlement: the BCB describes the STR as a real-time gross settlement system with final, unconditional and irrevocable settlement. It says nothing about boletos, the reference value or SILOC."
+      }
+    ]
+  }
+}

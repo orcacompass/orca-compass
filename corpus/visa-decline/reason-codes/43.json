@@ -1,0 +1,107 @@
+{
+  "uid": "visa-decline:43",
+  "id": "43",
+  "rail": "visa-decline",
+  "class": "ReasonCode",
+  "name": "Stolen card, pick up",
+  "group": "authorization",
+  "summary": "The card has been reported stolen and the issuer asks for it to be retained. Visa places it in category 1, the codes an issuer uses when it will never approve the request, so the merchant may not try this credential again.",
+  "triggers": [
+    "The cardholder told the issuer the card was stolen",
+    "The issuer listed the card on the Visa Account Screen, which it must do at once for a card reported stolen (VR 7.3.5.1, ID# 0003235)"
+  ],
+  "actions": [
+    "Merchant: do not complete the sale; the rules bar completing a transaction after a pickup response (VR 10.6.1.1, ID# 0002350)",
+    "Merchant: do not try to take the card from the customer face to face; if an unattended terminal kept the card, tell the acquirer and follow its instructions (VR 10.6.1.1)",
+    "Member that recovers the card: destroy it securely within 5 business days and notify the issuer through Visa Resolve Online within 5 business days of recovery (VR 10.6.1.2, ID# 0008090)",
+    "Merchant: ask the customer for another way to pay"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No. This is a category 1 code: the issuer will not approve the request however often it is sent, so the merchant must never again send an authorization request or account verification for the same payment credential, and the issuer must keep answering with the same code (VR 7.3.6.3, Table 7-2 and its note 1, ID# 0030640). Asking the cardholder for a different card starts a new payment rather than a reattempt [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions: an issuer decline of an authorization request or account verification request, under VR 7.3.6.3 and Table 7-2"
+  },
+  "caveat": "A pickup response is a decline that also asks for the card to be retained (Glossary, Pickup Response, ID# 0024945). In the Europe Region an issuer may not send one to a contactless request, and an acquirer that receives one treats it as a plain decline (VR 7.3.3.5, ID# 0029831). A merchant that completes the sale anyway is open to dispute condition 11.2, and a later approval for the same purchase does not cure it after a pickup code (VR 11.8.2.1, ID# 0030265; 11.8.2.3, ID# 0030267). A decline moves no money and is not a return.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-reattempt-same-credential"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-or-visa-stand-in",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.merchant-through-acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-response-within-the-issuer-time-limit"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-no-reattempt-with-the-same-credential",
+      "evidence": [
+        {
+          "source": "visa-decline:src.visa-rules-2026-04-18",
+          "section": "VR 7.3.6.3, Table 7-2 (ID# 0030640)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:41"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:04"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:07"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:11.2"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf and read with python3. Table 7-2 in VR 7.3.6.3 (ID# 0030640, last updated April 2026) gives the code, Visa's short label (used here as the name), its category and the merchant reattempt limit; VR 1.7.2.1 (ID# 0008752) bars manipulating data on a reattempt; VR 7.3.4.1 (ID# 0004385) sets the issuer response time limits. Also read: Glossary, Pickup Response (ID# 0024945); VR 7.3.3.5 (ID# 0029831); 10.6.1.1 (ID# 0002350); 10.6.1.2 (ID# 0008090); 11.8.2.1 (ID# 0030265); 11.8.2.3 (ID# 0030267). VR 7.3.5.1 (ID# 0003235). Visa gives each code a label and a category only; triggers and actions marked [Inference] are Orca's reading. Nothing is quoted apart from the label, which is Visa's defined name for the code.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Listed in Table 7-2 of the 18 April 2026 edition; the table rule was last updated in April 2026 and gives no start date for this code. Visa publishes a new edition each April and October; the next is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (Table 7-2, ID# 0030640)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-decline:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read in the 18 April 2026 edition. Table 7-2 in 7.3.6.3 (ID# 0030640) supports the label, the category 1 placement, the merchant bar on resubmitting for the same payment credential, and the footnote requiring an issuer to keep sending the same code; no region is carved out, and 1.1.1.5 (ID# 0007428) applies unlabelled rules to all members. 7.3.5.1 (ID# 0003235) supports the issuer duty to add a card reported stolen to the Visa Account Screen at once. The glossary entry for Pickup Response (ID# 0024945) supports the meaning as a decline plus a request to retain the card. 10.6.1.1 (ID# 0002350) supports the merchant bar on completing the sale after a pickup response that points to a stolen card, the bar on recovering a card face to face, and the route through the acquirer for a card kept by an unattended terminal. 10.6.1.2 (ID# 0008090) supports destruction within 5 business days and issuer notification within 5 business days of recovery through Visa Resolve Online, which shares the rule with an alternative electronic channel. 7.3.3.5 (ID# 0029831) supports the Europe contactless carve-out and the acquirer treating a pickup as a decline. 11.8.2.1 (ID# 0030265) and 11.8.2.3 (ID# 0030267) support dispute condition 11.2 for a completed sale after this response and the rule that a later approval does not end that exposure for pickup codes."
+      }
+    ]
+  }
+}

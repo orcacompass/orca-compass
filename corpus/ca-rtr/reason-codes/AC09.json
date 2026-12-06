@@ -1,0 +1,110 @@
+{
+  "uid": "ca-rtr:AC09",
+  "id": "AC09",
+  "rail": "ca-rtr",
+  "class": "ReasonCode",
+  "name": "Payment not in Canadian dollars",
+  "group": "administrative",
+  "summary": "The receiving participant refuses the payment because the obligation it carries is not denominated in Canadian dollars. Every RTR payment must be in Canadian dollars, so this code is about the payment's own currency. A Canadian dollar payment to an account kept in another currency is a different case: an AC01 reject before settlement, or a Rule 7 return after it.",
+  "triggers": [
+    "The amount in the payment message is expressed in a currency other than Canadian dollars"
+  ],
+  "actions": [
+    "Sending participant: send RTR payments in Canadian dollars only",
+    "Payor: if the payee needs another currency, arrange the conversion outside the RTR [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected payment does not settle and any funds reserved for it are released to the sender [Inference: from By-law ss.36(2) and 40(2) and Rule 8 s.27], so nothing has to be returned. A new payment in Canadian dollars, with a new UETR, may be sent; the same currency will meet the same answer."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "ca-rtr:txn.rtr-payment"
+    ],
+    "excludes": [],
+    "text": "an RTR payment message (pacs.008) that the receiving participant answers with a pacs.002 rejection"
+  },
+  "caveat": "Read the meaning from Rule 6 s.12 only, not from the ISO code list or another rail. The RTR Exchange's own acceptance tests already include the Canadian dollar requirement (Rule 6 ss.3 and 6), so a payment in another currency would normally be stopped there before reaching the receiver [Inference]. The rules are in force from 2026-08-24, but Payments Canada announces the launch for Q4 2026 and Orca has not established that any payment has moved on the RTR.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-rtr:exc.receiver-reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.messages-receiver-answers-within-the-service-level-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.limits-canadian-dollars-only"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:AC01"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.exchange-reject"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:messages"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 s.12, which assigns this code its meaning on the RTR, and Rule 6 ss.3, 6 and 9, Rule 8 s.27 and By-law No. 10 ss.36 and 40, read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). The name is Orca's label, not the rule's. Restated in Orca's own words and order; nothing is quoted. The time within which the receiver must answer is in the RTR Service Level Description, which Orca has not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 12 supports the code meaning as a payment obligation in a currency other than Canadian dollars. Section 6 supports every obligation being in Canadian dollars. Section 3 supports the exchange acceptance tests that would normally stop such a message first, marked as inference. Section 9 supports a new attempt needing a new UETR."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Sections 36 subsection 2 and 40 subsection 2 support the retry guidance that a rejected payment does not settle and its reserved funds are released, which the record marks as inference."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 27 supports the release of reserved funds back to the sending participant when the Association is not required to settle."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 3 supports the post-settlement return for a Canadian dollar payment aimed at a foreign currency account, the different case the summary separates from this code."
+      },
+      {
+        "source": "ca-rtr:src.payments-canada-rtr-testing-and-launch",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "The page supports the caveat that launch is announced for the fourth quarter of 2026 and says nothing showing that the system is live."
+      }
+    ]
+  }
+}

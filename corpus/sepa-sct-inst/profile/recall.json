@@ -1,0 +1,114 @@
+{
+  "uid": "sepa-sct-inst:recall",
+  "id": "recall",
+  "rail": "sepa-sct-inst",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a sent payment be recalled, and who decides?",
+  "statement": "A completed SEPA Instant Credit Transfer can be asked back two ways, and both are requests. An SCT Inst Recall comes from the originator PSP and is confined to three grounds: a duplicate, a technical fault that produced a wrong transaction, and fraud behind the instruction. Everything else, a payment to the wrong IBAN or for the wrong amount included, goes as a Request for Recall by the Originator. The windows are ten Banking Business Days for the duplicate and technical grounds and thirteen months for fraud and for any Request for Recall. The beneficiary PSP owes an answer in fifteen Banking Business Days and may refuse. Because this scheme has no Return, these are the only paths back, and neither compels anyone to pay.",
+  "rules": [
+    "sepa-sct-inst:rule.recall-who-may-start-a-recall-and-on-what-grounds",
+    "sepa-sct-inst:rule.recall-the-two-windows",
+    "sepa-sct-inst:rule.recall-days-in-a-scheme-that-otherwise-has-none",
+    "sepa-sct-inst:rule.recall-one-request-only",
+    "sepa-sct-inst:rule.recall-the-answer-is-compulsory-the-return-is-not",
+    "sepa-sct-inst:rule.recall-who-actually-decides",
+    "sepa-sct-inst:rule.recall-the-grounds-for-saying-no",
+    "sepa-sct-inst:rule.recall-which-codes-carry-all-this",
+    "sepa-sct-inst:rule.recall-the-other-route-for-every-other-reason",
+    "sepa-sct-inst:rule.recall-instant-on-the-way-there-not-on-the-way-back",
+    "sepa-sct-inst:rule.recall-how-the-money-comes-back-and-at-what-cost"
+  ],
+  "exceptions": [
+    "There is no pre-settlement Recall here in any practical sense. On SEPA Credit Transfer (SCT) a Recall raised before settlement becomes a CSM cancellation; on SCT Inst the payment is over in seconds, so a Recall always arrives after the money reached the beneficiary or after the transaction was rejected (EPC004-16 2025 v1.1, sections 4.2.3 and 4.3.2.2). [Inference: the rulebook describes no pre-settlement Recall path, rather than forbidding one.]",
+    "A refusal on a Request for Recall ends it. The rulebook treats the beneficiary's answer as settling what becomes of the original transaction for both PSPs (EPC004-16 2025 v1.1, section 4.3.2.3 step 4B).",
+    "Thirteen months is also the general notification limit the Directive gives a customer for raising an unauthorised or badly executed transaction, counted from the debit. It does not apply where the PSP failed to provide the required transaction information, and a customer that is not a consumer may agree different time limits (Directive (EU) 2015/2366, Articles 71(1) and 61(1)).",
+    "A Request for Status Update is not a second Recall: the originator PSP may send it where no response came within the 15 Banking Business Days (EPC004-16 2025 v1.2, sections 4.3.2.2 and 4.3.2.3). In the inter-PSP guideline the same message can serve a single or a group status request (EPC122-16 2025 v1.0, section 2.7.1).",
+    "The status investigation in section 4.4 is a different thing. It asks what became of a transaction whose confirmation never turned up; it does not ask for money back (EPC004-16 2025 v1.1, section 4.4).",
+    "Whether a receiving PSP may debit its customer without asking comes from national law and the account contract, not the scheme, so one Recall can behave two different ways in two SEPA countries (EPC004-16 2025 v1.1, CT-02.03)."
+  ],
+  "applies_to": "a SEPA Instant Credit Transfer whose funds have been made available and that the sending side wants back, through either the SCT Inst Recall or the Request for Recall by the Originator procedure",
+  "caveat": "Inside the scheme this is the whole of the reversal story on this rail. With no Return, a wrong-account or fraud case has one route within the scheme: a request the beneficiary side can refuse, answered in up to 15 Banking Business Days, on a payment that took 5 seconds. Outside the scheme the Directive gives other routes against the customer's own PSP, for example recovery efforts and information for a legal claim after a wrong identifier (Article 88(3)) and a refund for an unauthorised payment (Article 73(1)); neither pulls the money back from the beneficiary. Any design that assumes money can be pulled back from an SCT Inst is wrong.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "EPC004-16 SEPA Instant Credit Transfer Scheme Rulebook 2025 version 1.1 (effective 2025-10-05, marked Public), read for this record: section 4.3.2.2 (SCT Inst Recall) with process steps CT-02.00 to CT-02.07, section 4.3.2.3 (Request for Recall by the Originator) with steps 1 to 5, section 4.3.2.4, section 4.4, sections 4.5.5 to 4.5.9 (DS-05 to DS-09), section 4.6.1 (AT-R051 to AT-R057, AT-R071 onwards), chapter 7 (Banking Business Day), and Annex IV entries for sections 4.3.2.2 and 4.3.2.3. EPC059-18 v7.0 (2025-10-05), sections 1 and 3, for the ISO codes DUPL, TECH, FRAD, FOCR, CUST, LEGL, AC04, AM04, NOAS, NOOR, ARDT, AC03 and AM09. Directive (EU) 2015/2366 consolidated 2024-04-08, Article 71(1), read on EUR-Lex.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT Inst rulebook was issued and took effect on 2025-10-05. Annex IV records that this edition added the single-Recall and single-Request rules, the bar on re-sending after a response, and the Request for Status Update wording. The 10 Banking Business Day and 13 month windows and the 15 Banking Business Day answer are older; the date each first took effect is [Unverified] because earlier editions were not read. The 2026 change request consultation EPC009-26 (published 13 March 2026) proposes in its item 35 a longer recall timeline for the duplicate and technical reasons for the 2027 rulebook, and the working group's comment on it suggests up to 15 banking business days instead of the 13 months asked for. No later EPC decision on that item was read, so whether it was adopted is [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC004-16 SCT Inst Scheme Rulebook 2025 version 1.2 (2026-09-30); EPC059-18 v7.1 (2026-09-30); Directive (EU) 2015/2366 consolidated 2024-04-08",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the SCT Inst Recall grounds limited to duplicate, technical fault and fraud, the 10 banking business day and 13 month windows counted from execution date, one recall per transaction, the 15 banking business day compulsory response with a no-response default of 'No response from the Beneficiary,' and that only Request for Status Update (not a second Recall) follows silence (4.3.2.2). Confirms the parallel Request for Recall by the Originator route with its own warning and 13 month check (4.3.2.3). Does not independently confirm Directive 2015/2366 Article 71(1) cited in the exceptions; EUR-Lex remains unreachable."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read sections 4.2.3, 4.3.2.2 with steps CT-02.00 to CT-02.07, 4.3.2.3 with steps 1 to 5, 4.3.2.4, 4.4, the chapter 7 entry for Banking Business Day, and Annex IV. Supports the statement: the Recall belongs to the originator PSP and is limited to duplicate, technical fault and fraud grounds, other reasons go through the Request for Recall, the ten Banking Business Day window for the first two grounds, the thirteen month window for fraud and for the Request for Recall, the fifteen Banking Business Day answer that may be negative. Supports the exceptions: no pre-settlement Recall path described (marked as inference), a refusal closing a Request for Recall, a Request for Status Update being sent after silence rather than a second Recall, the investigation procedure being a different tool, and national law deciding whether the receiving PSP debits without asking (CT-02.03). Supports the currency note on the single-request rules and the status update wording in the 2025 edition."
+      },
+      {
+        "source": "sepa-sct-inst:src.directive-2015-2366-psd2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read Articles 61(1), 71(1), 73(1) and 88(3) in the saved Official Journal copy. Supports the exception that thirteen months from the debit is the Directive's general notification limit for an unauthorised or incorrectly executed transaction, switched off where the PSP withheld the required transaction information and open to different terms for a non-consumer (71(1), 61(1)). Supports the caveat's outside-the-scheme routes: recovery efforts and information for a legal claim after a wrong identifier (88(3)) and the refund of an unauthorised payment (73(1)), both owed by the payer's own PSP rather than taken back from the beneficiary."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc122-16-sct-inst-inter-psp-ig-2025-v1-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read section 2.7.1 of the copy saved 2026-09-23. Supports the exception that the status update message for a Recall is sent when the originator PSP got no answer and can serve a single request or a group request."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc009-26-sct-inst-scheme-rulebook-public-consultation-docum",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the cover and section 2.27 (change request 35). Supports the currency note: the consultation, issued 13 March 2026, carries a proposal to lengthen the Recall timeline for the duplicate and technical grounds to thirteen months, the working group recommends against that length and offers up to fifteen banking business days instead, and it is only a proposal. No later EPC decision was read, so adoption stays open as the record says."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc125-05-sepa-credit-transfer-scheme-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the Recall section (4.3.2.3 in that rulebook). Supports the exception's contrast: on SCT a Recall started before settlement leads to a cancellation under the CSM's own procedures, while one started after settlement follows the Recall response route."
+      }
+    ]
+  }
+}

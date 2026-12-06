@@ -1,0 +1,55 @@
+{
+  "uid": "target-tips:rule.limits-no-tips-maximum-per-payment",
+  "id": "rule.limits-no-tips-maximum-per-payment",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "TIPS sets no maximum amount per payment",
+  "statement": "The platform has a per-currency parameter for the largest amount one instant payment or cross-currency payment may carry, and its default value for the euro is unlimited (as it is for the Swedish krona and the Danish krone). What actually bounds a TIPS payment is the money on the paying account, which may not go below zero, and any credit memorandum balance the account holder has set for the BIC that pays. The parameter is the TIPS Operator's to configure, so a cap could be introduced without a change to the Guideline.",
+  "rests_on": "rule",
+  "facet": "limits",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 1.7.1, Table 19 (Maximum Amount)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.tips-operator"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:rule.limits-the-scheme-maximum-is-gone"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 1.7.1, Table 19, the Maximum Amount row (per settlement currency, must allow unlimited; default unlimited for EUR, SEK and DKK). Read 2026-10-10. That a cap could come without a Guideline change is Orca's reading of the parameter being operator-configured [Inference]. The account balance and credit memorandum balance bounds are separate Rules.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-05-04",
+    "effective_to": null,
+    "effective_note": "2026-05-04 is the date on the cover of the UDFS edition read, not a date from which the value applies: the UDFS does not date its parameter values. The limits facet needs an ISO date. The edition describes the release due in production in late November 2026 [Inference: the Maximum Amount parameter is not among the changes the release note lists].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V1 (Sonnet 5.5)",
+        "notes": "Section 1.7.1 and Table 19 support the per-currency Maximum Amount parameter, its default of unlimited for euro, Swedish krona and Danish krone, and its configuration by the TIPS Operator. The sentence about what actually bounds a payment (an account that cannot go below zero, and a credit memorandum balance) is supported by sections 1.3.2.1 and 1.4.5, which the record does not cite for it. The remark that a cap could come without a change to the Guideline is Orca's reading, marked as an inference in the record basis. The effective date field holds the cover date of the specification (04/05/2026), which the effective note itself says is not a date of application; the UDFS gives no date for the parameter value."
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "uid": "uk-bacs-advice:ADDACS.0",
+  "id": "ADDACS.0",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Instruction cancelled, refer to payer",
+  "group": "authorization",
+  "summary": "The paying PSP has cancelled the DDI, so collections under it must stop. Acquired and Access both say the PSP did the cancelling; Numeral gives only a label. The same character in ARUDD is a different thing, a collection the PSP could not pay.",
+  "triggers": [
+    "The paying PSP cancelled the instruction"
+  ],
+  "actions": [
+    "Service user: act on the advice in its report within three working days of the report becoming available.",
+    "Service user: stop collecting on this account; a new DDI is needed if the payer still wants Direct Debit"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not collect under this instruction again. A new, lodged DDI is needed first."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a live Direct Debit Instruction that has been changed or cancelled, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. Numeral gives code 0 one label for ADDACS and ARUDD together. Access's 2021 PDF describes ADDACS 0 with the same circumstance as ARUDD 0 (the PSP is not in a position to pay), which contradicts its own newer pages and Acquired; the newer pages and Acquired are followed here.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.ddi-amended-or-cancelled",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "ADDACS reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "ADDACS reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+          "section": "ADDACS reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-addacs",
+          "section": "ADDACS reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-codes-guide-2021",
+          "section": "ADDACS reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ],
+      "note": "[Inference] the Pay.UK glossary entry for ADDACS has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any ADDACS code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.addacs-advices-available-from-0800-next-working-day"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ARUDD.0"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:AUDDIS.K"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article; Access PaySuite's 2021 Bacs reporting and codes PDF. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article; Access PaySuite's 2021 Bacs reporting and codes PDF. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The ADDACS table on Acquired's Bacs Reason Codes page lists code 0 with a meaning that matches the record: the paying PSP cancelled the DDI, so collection under it stops and a new DDI on a different account is needed. Its handling note matches the retry guidance: a new DDI for a new account is needed if Direct Debit is to continue."
+      },
+      {
+        "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Numeral's Bacs reason codes table lists code 0 under ADDACS with a label that matches the record's meaning (the paying PSP cancelled the DDI, so collection under it stops and a new DDI on a different account is needed). The row gives a label only, so it supports the meaning and group but not the circumstances, handling or retry guidance. It lists code 0 once for ADDACS and ARUDD together, so it supports the label for ADDACS only."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Access PaySuite's ADDACS reason codes guide lists code 0 with a meaning that matches the record: the paying PSP cancelled the DDI, so collection under it stops and a new DDI on a different account is needed. Its handling note agrees: no further Direct Debit collection on that account, and a new DDI for a different account if collections are to continue. The same guide's 2021 PDF describes this code with a different circumstance, which is not relied on."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-faqs",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The ADDACS answers in the Bacs FAQs support the action line: the service user must act on an ADDACS advice within three working days of the report being available."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

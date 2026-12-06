@@ -1,0 +1,75 @@
+{
+  "uid": "uk-open-banking:recall",
+  "id": "recall",
+  "rail": "uk-open-banking",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can an open banking payment be stopped or recalled?",
+  "statement": "Only before it is made, and only for VRPs. A payer can withdraw a VRP consent at any time, through the PISP (which must stop and delete the consent at the bank) or in the bank's own online channel (where the bank refuses later payments, cuts off the PISP and marks the consent CANC); either way only future payments stop. A single payment consent cannot be withdrawn once the payer has authorised it, and is used up by the one payment order made from it. The standard offers no message that recalls or reverses a payment already sent [Inference: none appears in the VRP or payment initiation pages read]; getting money back after that depends on the scheme the payment ran on and on the payer's rights against its own bank.",
+  "rules": [
+    "uk-open-banking:rule.recall-withdrawing-a-vrp-consent-stops-only-future-payments",
+    "uk-open-banking:rule.recall-an-authorised-single-payment-consent-cannot-be-withdrawn"
+  ],
+  "exceptions": [
+    "A VRP consent withdrawn at the bank can be revived by the payer re-authenticating it before its end date; one the PISP deleted cannot.",
+    "A payment made after the payer withdrew consent falls outside the consent; OBL's sweeping guideline treats it as unauthorised, a matter for the refund rules rather than the API."
+  ],
+  "applies_to": "Domestic payment initiation and domestic VRPs under the Open Banking Read/Write API Standard v4.0.1",
+  "caveat": "This answers what the API allows. Recall and return of a payment already in Faster Payments are covered by the uk-fps records, and the payer's statutory refund rights are not yet drafted for this rail.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:rule.no-recall-and-no-cancellation-once-submitted"
+    }
+  ],
+  "basis": {
+    "sources": "The two Rules listed, read against OBL's VRP, Payment Initiation and Read/Write Data API Profiles v4.0.1 and the domestic payment consents page v4.0.1; OBL's VRPs for sweeping guideline 4.0.1, Right to withdraw consent, for the second exception. All read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1 pages and VRPs for sweeping guideline 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Revocation supports withdrawal at any time through the PISP or the bank's channel, future payments only, CANC, and re-authentication before the end date."
+      },
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Revocation supports no withdrawal of an authorised single payment consent."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Changes to an Intent's Authorized State supports deletion being final."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Status section supports COND once the payment is created."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-sweeping-guidelines-4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Right to withdraw consent supports OBL's reading, reported as its own, that a payment after withdrawal is unauthorised. No recall operation appears in the two OpenAPI files, which supports the marked inference that the standard has none. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

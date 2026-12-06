@@ -1,0 +1,115 @@
+{
+  "uid": "ch-sps-status:RF01",
+  "id": "RF01",
+  "rail": "ch-sps-status",
+  "class": "ReasonCode",
+  "name": "Duplicate transaction reference",
+  "group": "technical",
+  "summary": "The bank reports that a transaction reference is not unique. Added to the Swiss list after SPS 2021; the guides read do not tie it to an element.",
+  "triggers": [
+    "A reference reused so that the bank finds it not unique [Inference: the error code columns of the credit transfer and direct debit guides tie message, payment group and instruction identifications to DU01, DU02 and DU05, yet the credit transfer guide (CT IG v2.2 section 3.14) also describes the End To End Identification and the UETR as identifying a transaction uniquely and the SEPA direct debit guide (SDD IG v2.7 element 2.48) asks for a unique Mandate Identification, so which reference RF01 reports is not stated in any guide read]"
+  ],
+  "actions": [
+    "Read the additional information text for the reference concerned",
+    "Give each transaction its own reference and send it again in a new message"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected order stays rejected: RJCT is a final status (IG-SR v2.1 Annex B, Table 21). Fix the cause and send the payment again in a new message. Give that message a new Message Identification, because most Swiss banks check it for duplicates over at least 90 days (CT IG v2.2 section 3.8). The SPS set no retry limit."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Swiss Payment Standards customer-to-bank status report (pain.002), on credit transfer (pain.001) and direct debit (pain.008) submissions."
+  },
+  "caveat": "The SPS are a voluntary market practice. A bank may answer with any ISO status reason, with NARR plus its own text, or with a proprietary code, and handles faulty orders under its own customer terms (BR v3.2 section 1.4.2; IG-SR v2.1 section 3.2.4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sps-status:exc.send-a-status-reason-in-a-pain-002"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sps-status:role.submitters-swiss-financial-institution",
+      "note": "The published deadline row names this Role as the party that sends the status reason. It is the customer's own bank answering the customer in a pain.002 message. The guides read do not say whether these letters also appear in interbank SIC messages [Unverified]."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sps-status:rule.status-reason-no-deadline-the-banks-own-offer",
+      "evidence": [
+        {
+          "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+          "section": "section 3.2.4, Table 10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:DU01"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:DU05"
+    }
+  ],
+  "basis": {
+    "sources": "SPS Implementation Guidelines Status Report (pain.002) v2.1 of 2024-02-20, SPS 2024 (IG-SR v2.1) sections 3.1.1, 3.2.3 and 3.2.4 Table 10 (payment-type shading read from the rendered page), Annex B Table 21; CT IG v2.2 read for this code; it does not map RF01 to any element; SPS Implementation Guidelines Credit Transfer (pain.001) v2.2 of 2025-02-24, SPS 2025 (CT IG v2.2) section 3.8; SPS Business Rules v3.2, SPS 2025 (BR v3.2) section 1.4.2; IG-SR v2.2 of 2026-02-20, SPS 2026, section 3.2.4 Table 10 (unchanged).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-11-18",
+    "effective_to": null,
+    "effective_note": "IG-SR v2.1 (SPS 2024) applies from 2024-11-18 and is still the current pain.002 guide under SPS 2025, because SIX has published no SPS 2025 edition of it [Inference from the SIX download center, read 2026-09-18]. IG-SR v2.2 (SPS 2026, dated 2026-02-20) applies from 2026-11-14 and keeps this code in Table 10 with the same meaning and the same payment-type shading; that edition changes only tracker data and the status sequence annex. The code is absent from the SPS 2021 guide (v1.1.2). BR v3.2 section 2.2 says the 2009 maintenance release (pain.008.001.02 with pain.002.001.03) stays supported for direct debits with no plan to move to a newer one, so when that older guide stops applying is not stated in any source read [Unverified]. Use of the code before 2024-11-18 is not dated here [Unverified].",
+    "source_edition": "IG-SR v2.1 (SPS 2024); IG-SR v2.2 (SPS 2026); CT IG v2.2 (SPS 2025); BR v3.2 (SPS 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Table 10 in section 3.2.4 lists RF01 with the non-unique transaction reference meaning in the summary and leaves it unshaded, so both payment types are in scope. The table does not say which reference is meant. Annex B Table 21 supports the final RJCT status in the retry text. The title page gives 2024-11-18 as the start of the edition."
+      },
+      {
+        "source": "ch-sps-status:src.sps-business-rules-v3-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 1.4.2 supports the caveat: the SPS are a voluntary market practice, and cut-off times, the handling of faulty orders and the reporting of specific order statuses sit in each institution's own customer offering. Section 2.2 supports the effective note on the 2009 maintenance release (pain.008.001.02 with pain.002.001.03): it stays supported for direct debits with no current plan to move to a newer version, which is why no end date is given for the older guide."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the effective note: this edition applies from 2026-11-14 (title page), its Table 10 in section 3.2.4 lists RF01 with the same meaning and the same shading as the 2024 edition, and its change history records only tracker data and the status sequence annex as changed."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v1-1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the summary and effective note on timing: this older edition applies from 2021-11-19 (title page) and its status reason code list has no entry for RF01, so the code was added to the Swiss list after that edition."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-credit-transfer-v2-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The chapter 4 element tables do not map RF01 to any element, supporting the summary and basis statement that this guide ties no element to it. The guide ties DU01, DU02 and DU05 to the message, payment group and instruction identifications (sections 4.1 to 4.3), and section 3.14 describes the end-to-end identification and the UETR as references that identify a transaction, which is the ambiguity the trigger marks as inference. Section 3.8 supports the 90 day duplicate check in the retry text."
+      },
+      {
+        "source": "ch-sps-status:src.sps-implementation-guidelines-sepa-direct-debit-pain-008-sps",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The element tables do not map RF01 to any element, supporting the summary statement. DU01, DU02 and DU05 sit on the message, payment group and instruction identifications, and element 2.48 asks for a unique mandate reference, which is the ambiguity the trigger marks as inference. Element 1.1 supports the 90 day duplicate check in the retry text."
+      },
+      {
+        "source": "ch-sps-status:src.sps-implementation-guidelines-swiss-direct-debit-procedure-p",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The element tables do not map RF01 to any element, supporting the summary statement; DU01, DU02 and DU05 sit on the message, payment group and instruction identifications. Element 1.1 supports the 90 day duplicate check in the retry text."
+      }
+    ]
+  }
+}

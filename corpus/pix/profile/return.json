@@ -1,0 +1,90 @@
+{
+  "uid": "pix:return",
+  "id": "return",
+  "rail": "pix",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can a settled Pix be returned, by whom and by when?",
+  "statement": "Yes, and only the receiving side can do it. An ordinary devolucao is started by the receiving user, on their own initiative or because the payer asked them to, through their own PSP. It is a fresh value message (pacs.004) carrying reason MD06, it needs funds actually sitting in the receiving user's account, it may be partial and repeated up to the original amount, and it must be started within 90 days of the original payment. The payer's bank cannot force it. Pix Saque and the cash part of Pix Troco follow a different track: the withdrawal facilitator or agent starts the return, only for its own error or for a disagreement before the cash changes hands, within one hour of finding it due, under reason SL02, and the 90 day rule does not apply to them.",
+  "rules": [
+    "pix:rule.return-who-may-start-one",
+    "pix:rule.return-what-the-receiving-users-bank-then-does",
+    "pix:rule.return-the-90-day-window",
+    "pix:rule.return-funds-must-actually-be-there",
+    "pix:rule.return-partial-and-repeated-returns",
+    "pix:rule.return-the-reason-code-an-operator-will-see",
+    "pix:rule.return-a-return-travels-on-the-fast-channel-and-is",
+    "pix:rule.return-pix-saque-and-pix-troco-a-different-starter-and",
+    "pix:rule.return-pix-troco-needs-two-returns",
+    "pix:rule.return-returns-do-not-consume-the-payers-limits"
+  ],
+  "exceptions": [
+    "A return of a return is not allowed. The SPI itself rejects it, on a pacs.002 carrying AG13, and the domain table names the SPI as the party that raises that code (spi.5.12.1.zip PACS002.xlsx domain table for StsRsnInf/Rsn/Cd).",
+    "Where the receiving user's account has no funds, there is nothing to return, and the rules do not make the receiving PSP fund a return itself. The own-funds duty in this area sits with the payer's PSP, for a faulty Pix Automatico payment under the special mechanism; that PSP may ask the receiving PSP for the money back, which comes only if the receiving user's account holds enough (Regulamento Pix art. 41-A pars. 1 and 2, items I and II).",
+    "A devolucao can itself be contested. The receiving user of the returned funds may open a fraud recovery against a pacs.004 within 80 days of it, unless that return was made for an operational failure (Manual Operacional do DICT 8.5, sections 20.1.1 and 20.1.9).",
+    "Returns are exempt from the requirement that a natural person initiate a Pix only from a previously registered access device (Regulamento Pix art. 89 par. 6, wording by Resolucao BCB n. 457 de 6/3/2025).",
+    "An account whose holder is subject to an accepted infraction notice or a transactional fraud marking is barred from sending or receiving Pix, except for returns (Regulamento Pix art. 89 par. 2, wording by Resolucao BCB n. 506 de 26/9/2025)."
+  ],
+  "applies_to": "an ordinary devolucao of a settled Pix under Chapter XI Section I of the Regulamento Pix, including the withdrawal and change variants, and not the special mechanism",
+  "caveat": "Do not read devolucao as an ACH return. Nobody on the payer's side can pull the money; the payer can only ask, and the receiving user decides. If an operator needs the money back without the receiver's goodwill, the ordinary return is the wrong instrument and the question becomes whether the facts fit the special mechanism, which is a narrower door with a shorter clock.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:liability"
+    }
+  ],
+  "basis": {
+    "sources": "Regulamento Pix, annex to Resolucao BCB n. 1 de 12/8/2020, consolidated version 41, read for this record from the BCB normativos data endpoint: Chapter XI Section I in full, arts. 40, 40-A, 41, 41-A, together with arts. 41-B par. 2 and 89 paragraphs 2 and 6. Definicoes detalhadas das mensagens do Catalogo do SPI, archives spi.5.12.1.zip and spi.5.13.1.zip, PACS004.xlsx domain table for the four return reason codes and PACS002.xlsx domain table for AG13. Catalogo de Servicos do SFN, Volume VI, version 5.12, pp. 14 to 18. Manual Operacional do DICT, version 8.5, sections 20.1.1 and 20.1.9, for contestation of a return. Instrucao Normativa BCB n. 512/2024 art. 3 par. 12. No secondary source was used.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-11-16",
+    "effective_to": null,
+    "effective_note": "The current shape of the ordinary return, including the 90 day window and the rule that the receiving user starts it on their own account or at the payer's request, came in with Resolucao BCB n. 103 de 8/6/2021, in force from 2021-11-01 with effects from 2021-11-16. Before that, art. 42 of the Regulamento held the 90 day rule and was revoked at the same date. The withdrawal and change variants were added by Resolucao BCB n. 135/2021 and reworded by n. 167/2021 and n. 172/2021. The four pacs.004 reason codes are unchanged between catalog 5.12.1 and 5.13.1, so the 5.13.1 production date of 2026-10-25 does not disturb this record. Upcoming: Resolucao BCB n. 603 de 23/10/2026 (published in the DOU of 2026-10-26) amends the Regulamento Pix to let a payer's PSP offer credit while a Pix is initiated, in force from 2027-07-01; as read from the BCB's normative-acts text on 2026-10-31, a refund of such a credit-linked Pix is to go toward early settlement of the credit (new art. 41-A paragraphs 4 and 5), and the return and MED rules are stated to apply to it. Nothing in this record's statement changes before 2027-07-01. [Unverified] Read through a text extraction, not checked against the DOU page.",
+    "source_edition": "Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41, amendments listed through Resolucao BCB n. 559 de 23/4/2026; SPI catalog 5.12.1 dated 2026-03-27, in SPI production since 2026-06-28; Manual Operacional do DICT 8.5",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Version 43 read on 2026-10-19. Art. 40 pars. 1 and 2 support the receiving user starting a return on its own or at the payer's request and repeated partial returns. Art. 41-A item I supports the need for sufficient funds and item II with art. 42 the 90 day limit with the Saque and Troco cash exception. Art. 40-A and art. 41 pars. 2 and 4 support the withdrawal facilitator or agent starting a return for its own error or a disagreement, within one hour. Art. 41-A pars. 1 and 2 support the exception that the own-funds duty sits with the payer's participant in the faulty Pix Automatico case, with a right to ask the receiving participant for the money back only if the receiving user's account holds enough. Art. 89 par. 6 supports returns being excused from the registered access device requirement, and art. 89 par. 2 returns being excused from the block on accounts tied to an accepted notice. The current wording of art. 89 par. 2 comes from Resolucao BCB n. 587/2026, not Resolucao BCB n. 506/2025 as the record says, a point logged as an open check."
+      },
+      {
+        "source": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The PACS004 domain table supports reason MD06 for an ordinary return and SL02 for a return tied to an error or disagreement on Pix Saque or Pix Troco. The PACS002 domain table supports AG13 as the SPI-raised rejection of a return of a return."
+      },
+      {
+        "source": "pix:src.bcb-manual-operacional-dict-8-5",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Sections 20.1.1 and 20.1.9 support the receiving user of returned funds being able to contest a return within 80 days, except a return made for an operational failure. Section 20.1.1 also supports the 80 day check the DICT applies to both original payments and returns."
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "uid": "nct-inst:AC01",
+  "id": "AC01",
+  "rail": "nct-inst",
+  "class": "ReasonCode",
+  "name": "Account identifier incorrect (invalid IBAN)",
+  "group": "account",
+  "summary": "The Beneficiary's IBAN is malformed or does not exist at the Beneficiary PSP. A CSM or the Beneficiary PSP may reject for it; the Originator PSP may refuse the instruction for the same reason.",
+  "triggers": [
+    "The IBAN fails format checks",
+    "The IBAN is well formed but no such account exists at the Beneficiary PSP",
+    "The guidance does not rank the causes, which can sit with either customer: on the Originator's side, a technical fault while the instruction was built, or account data taken wrongly from its own records; on the Beneficiary's side, an invalid IBAN handed to the payer"
+  ],
+  "actions": [
+    "Originator: get the correct IBAN from the Beneficiary before paying again"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Only with corrected account details. Nothing settled, so nothing is re-presented. The Originator may start a new NCT Inst instruction once the cause is dealt with. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "NCT Inst, in any NPC Scheme Currency"
+  },
+  "caveat": "The Originator PSP checks IBAN format and plausibility before sending (NPC010-01 2025 v1.2 section 4.3.1 CT-01.02 and section 5.7 item 13), so an invalid-format reject further down the chain should be rare [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.csm-or-beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.reject-by-a-csm-or-the-beneficiary-psp"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AC03"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:RC01"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AC04"
+    }
+  ],
+  "basis": {
+    "sources": "NPC020-01 v3.2 section 3, AC01; NPC012-01 2025 v1.2 section 2.2.2 (pacs.002 reject reason codes); NPC010-01 2025 v1.2 sections 4.2.3 B to D (5-second target, 7-second time-out, 9th-second relay, no unilateral reject by the Originator side), 4.3.1 CT-01.02 (Originator PSP checks), 4.3.2.1 (CT-01.05R, CT-01.06R, CT-01.08R), 4.6.1 AT-R002 and AT-R004 (who may reject, and the reasons open to each) and 5.7 item 13. Wording history: restated 2026-10-10 under the cite-do-not-reproduce rule; revised 2026-10-11 (F40) after the V14 validator found trigger 2 ranked the causes (usually, sometimes) where the guidance does not: trigger 2 now groups them by whose side they sit on, unranked. Every cited section was read on 2026-10-11 in the 2026-10-09 editions from the NPC's 2025 NCT Inst documents archive. The record stays draft until a validator that did not write the wording checks it; its earlier checks are kept. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "The 2025 rulebook first took effect on 2025-10-05 as v1.0, and v1.1 of the rulebook and Inter-PSP IG took effect on 2025-11-21. Version 1.2 of both, and version 3.2 of the reason code guidance, were issued and took effect on 2026-10-09; they change only the unstructured address end date (rulebook v1.2 notice and change history; NPC020-01 v3.2 version history). The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC020-01 v3.2 (2026-10-09); NPC010-01 2025 v1.2 (2026-10-09); NPC012-01 2025 v1.2 (2026-10-09)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc020-01-nct-inst-reason-codes-v3-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the name and meaning, an invalid or non-existent IBAN, and the reject classification against NPC020-01 v3.1 section 3, AC01. Confirms the reject window against NPC010-01 2025 v1.1 section 4.2.3. Confirms the CSM and Beneficiary PSP as inter-PSP senders, and the Originator PSP's own IBAN format and plausibility check before sending, against the rulebook reject reason table in section 4.6.1 AT-R004 and step CT-01.02."
+      },
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Documents read in the archive: rulebook NPC010-01 version 1.2, Inter-PSP IG NPC012-01 version 1.2, reason code guidance NPC020-01 version 3.2. Guidance 3.2 AC01 row supports the meaning (invalid format, or no such account at the Beneficiary PSP), the three unranked causes split between the Originator side and the Beneficiary side, and the action of obtaining the correct IBAN from the Beneficiary. Rulebook 4.6.1 AT-R004 lists the incorrect account identifier reason among the Originator PSP, CSM and Beneficiary PSP rejects. 4.3.1 CT-01.02 and 5.7 item 13 support the Originator PSP checking IBAN format and plausibility. 4.2.3 and 4.3.2.1 support the nothing-settled retry. The no retry limit statement and the rarity point carry their own markers in the record."
+      }
+    ]
+  }
+}

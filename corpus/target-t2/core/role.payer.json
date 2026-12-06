@@ -1,0 +1,53 @@
+{
+  "uid": "target-t2:role.payer",
+  "id": "role.payer",
+  "rail": "target-t2",
+  "class": "Role",
+  "name": "Payer (the participant whose account a T2 payment debits)",
+  "summary": "In a T2 payment the payer holds the moment of finality: the instant its RTGS DCA is debited, the payment can no longer be revoked. In a credit transfer or return the payer also sends the order, directly or through a multi-addressee, an indirect participant or its central bank, and so controls it until it settles. At sending, priority is the payer's choice only for a credit transfer, normal or high, and it can switch between the two while the order waits; a return can only go at normal priority, and urgent is reserved to central banks for payment orders. In a credit transfer it may also set an earliest or latest settlement time; a return has no element for either, since RTGS takes the settlement time stamp itself. For any of these orders it can re-order the order within its priority while it is queued, and can revoke it while it is queued, warehoused or earmarked. Once the money has gone it can only ask for it back, by a recall request on a settled customer or interbank credit transfer, which the payee may refuse. In a direct debit the roles split: the payee sends the order, and the payer acts in advance, by authorising that payee through its own central bank, and afterwards may change the priority or queue position of the queued debit on its account.",
+  "kind": "institution",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 18(1)(a); Part III Articles 10(2) and (3), 12(1), 16 and 18(1) and (2); Annex III, definitions of payer and recall request"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.1 (Table 25), 3.5.3.2 (Tables 31 and 32), 3.5.3.3, 3.5.3.7 (Table 37), 3.5.3.8, 5.3.4.2.3 (pacs.004 elements) and 5.3.4.3.3 (pacs.008 elements) (printed pages 73 to 74, 83 to 85, 85 to 86, 90 to 91, 93, 699 to 702 and 709 to 711)"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:role.sending-participant"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 18(1)(a) (irrevocable when the participant's account is debited); Part III Articles 10(2) and (3) (the payer changes priority and queue position), 12(1) (recall request), 16 (settlement time indicators) and 18(1) and (2) (direct debit authorisation through the central bank); the Annex III definitions of payer and recall request. T2 RTGS UDFS R2026.NOV Table 25 in section 3.5.3.1 (who submits which order), Tables 31 and 32 in section 3.5.3.2 (priorities by order type and sender; a return, pacs.004, allows normal only), 3.5.3.3 (execution time), 5.3.4.2.3 (the pacs.004 return element list has no from, till or reject time, allows normal priority only, and RTGS overwrites its settlement time indication) and 5.3.4.3.3 (the pacs.008 list carries a settlement time request with till, from and reject times), 3.5.3.7 with Table 37 and its note (modifications, including by the payer on a direct debit) and 3.5.3.8 (revocation of queued, warehoused or earmarked orders; recall only of pacs.008 and pacs.009). Both read 2026-10-24; the execution time point re-read 2026-10-25 against 3.5.3.3, 5.3.4.2.3 and 5.3.4.3.3. Grouped by the debit, control before settlement, after settlement and the direct debit case, not in the order of either source.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The operational detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026). Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Annex I Part I Article 18(1)(a) supports finality at the moment of the debit. Part III Article 10(2) and (3) support the payer changing priority (not for urgent orders) and queue position, Article 12 supports the recall request on a settled payment order that the payee may answer either way, Article 16 supports the earliest and latest debit time indicators, and Article 18 supports the payer authorising the payee for a direct debit through a prior authorisation to the central bank. Does not address which message types allow which priority or which elements a return carries."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Section 3.5.3.1 with Table 25 supports sending directly or through a multi-addressee, an indirect participant or a central bank. Section 3.5.3.2 with Tables 31 and 32 supports normal or high for a customer credit transfer, normal only for a return, and urgent for orders other than the payer's. Section 3.5.3.3 supports earliest and latest debit time for payment orders, and 5.3.4.2.3 against 5.3.4.3.3 supports a return carrying no from, till or reject time while a credit transfer does. Section 3.5.3.7 with Table 37 and its note supports priority switching and re-ordering within a priority by the account holder to be debited, including on a direct debit. Section 3.5.3.8 supports revocation while queued, warehoused or earmarked, and recall limited to settled customer and interbank credit transfers."
+      }
+    ]
+  }
+}

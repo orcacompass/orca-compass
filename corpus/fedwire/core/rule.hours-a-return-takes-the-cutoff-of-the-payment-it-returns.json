@@ -1,0 +1,70 @@
+{
+  "uid": "fedwire:rule.hours-a-return-takes-the-cutoff-of-the-payment-it-returns",
+  "id": "rule.hours-a-return-takes-the-cutoff-of-the-payment-it-returns",
+  "rail": "fedwire",
+  "class": "Rule",
+  "name": "A payment return has no cutoff of its own; it takes the cutoff of the payment it returns",
+  "statement": "The local instrument code on a payment return (pacs.004) is the code of the message being returned, and the schedule sets the return's cutoff by that code. Returns of special-account transfers stop at 5:00 p.m. ET, returns of a core customer transfer or customer drawdown transfer at 6:45 p.m. ET, and returns of a core bank transfer, bank drawdown transfer or core cover payment at 7:00 p.m. ET. A participant returning a late-day customer payment therefore has less time than one returning a bank transfer.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "processing times table, the return rows of each cutoff group"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "page 9 (Table 2 and its footnote 8)"
+    },
+    {
+      "type": "binds",
+      "to": "fedwire:role.receiving-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.customer-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.bank-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.drawdown-transfer"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service operating hours page (live page) processing times table, the return rows of each cutoff group; Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) page 9 (Table 2 and its footnote 8). All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-12-05",
+    "effective_to": null,
+    "effective_note": "2025-12-05 is the date of the operator's disclosure, whose table matches the live hours page read 2026-10-16; the page prints no effective date, so the earlier date is the earliest the sources read support. The guide page cited is dated 2025-02-27.",
+    "source_edition": "Operating hours page as live on 2026-10-16 (no effective date printed); Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table, the return rows in each cutoff group. Support: a payment return (pacs.004) taking the local instrument code of the payment it returns and the cutoff set by that code, with returns of special-account transfers at 5:00 p.m. ET, returns of a core customer transfer or customer drawdown transfer at 6:45 p.m. ET, and returns of a core bank transfer, bank drawdown transfer or core cover payment at 7:00 p.m. ET."
+      },
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Page 9 (Table 2 and its footnote 8) read. Supports the local instrument code shown on a payment return being that of the message returned. The guide is the 2025-02-27 revision read from a participant bank's host, so it is used for structure only."
+      }
+    ]
+  },
+  "facet": "hours"
+}

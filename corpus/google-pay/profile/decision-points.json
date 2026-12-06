@@ -1,0 +1,92 @@
+{
+  "uid": "google-pay:decision-points",
+  "id": "decision-points",
+  "rail": "google-pay",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Who decides what, and when, in a Google Pay payment?",
+  "statement": "The merchant decides most of what the wallet can decide, and the issuer decides the payment. Before checkout the merchant sets its card parameters, choosing which authentication methods, card networks, card classes and issuer countries it will take, and it may call isReadyToPay to learn whether Google Pay is available at checkout, and where the terms permit it may also show the buyer some details of their Google Pay options in its own screens; whatever the check returns must be deleted right after use. The buyer picks a card and completes the sheet. The merchant then verifies the payload in order, checking the intermediate signing key against a non-expired root key, checking it has not expired, checking the payload signature, decrypting, checking the message has not expired, and only then charging the payment method. Reading assuranceDetails and, for a card-on-file payment or an unauthenticated one, running 3-D Secure, is the merchant's call too. The issuer authorises. Google's own decisions are about conduct rather than payments: it may change its acceptable use policy at any time, enforce it at its sole discretion, take corrective action, disable a transaction or a partner account for any reason it deems prudent, require a merchant to drop a platform provider, and update or modify the API.",
+  "rules": [
+    "google-pay:rule.card-filtering-parameters",
+    "google-pay:rule.is-ready-to-pay-use",
+    "google-pay:rule.payload-verification-steps",
+    "google-pay:rule.assurance-details",
+    "google-pay:rule.google-may-take-corrective-action",
+    "google-pay:rule.platform-provider-acts-for-the-merchant"
+  ],
+  "exceptions": [
+    "Google's rights to act against a transaction or a partner carry no notice period, no procedure and no review on the pages read.",
+    "Nothing on the pages read says what a merchant tells the buyer or Google when it rejects a payload."
+  ],
+  "applies_to": "Google Pay used to pay a merchant with a credit, debit or prepaid card, on the web, in the two forms the API returns: a card stored as an Android device token (CRYPTOGRAM_3DS) and a card stored on file with the user's Google Account (PAN_ONLY). Not Google's stored balance or bank transfer features, not Google Pay in India, not Google Wallet passes, and not a purchase from Google itself.",
+  "caveat": "The decision that matters most to the payment, whether the issuer authorises it, is not on this rail at all. Read visa:decision-points or mastercard:decision-points for it.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:decision-points",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:decision-points",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:decision-points",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Payment data cryptography; request objects reference; response objects reference; Google Pay Acceptance Terms of Service (formerly Google Pay API Terms of Service) section 3, edition effective 2026-10-15, re-read 2026-10-21 for the isReadyToPay wording; the other sources read 2026-09-20; Google Pay and Wallet APIs Acceptable Use Policy.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-15",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Google pages saved that day; the isReadyToPay sentence was restated 2026-10-21 against the terms now titled Google Pay Acceptance Terms of Service. The date is the effective date those terms state for themselves; the developer pages carry their own last-updated dates and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Payment data cryptography for merchants, last updated 2026-02-20 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.web-request-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page last updated 2026-10-20). Supports: the merchant builds the card parameters itself, choosing the authentication methods, the card networks, whether prepaid and credit cards are accepted and an issuer country allow list or block list, and Google filters a payer's cards by those options; assuranceDetailsRequired is an optional merchant setting. Correction to the 2026-09-20 note: this page does not say isReadyToPay is only for showing or hiding the button; it advises against using the existing-payment-method option to decide whether to render the button. The terms, not this page, set the permitted uses of the readiness check."
+      },
+      {
+        "source": "google-pay:src.google-pay-api-tos",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21, edition effective 2026-10-15 (formerly Google Pay API Terms of Service). Supports: Section 3, the readiness check and related buyer data may be used to find out whether Google Pay is available at checkout, where permitted a merchant may show some details of the buyer's Google Pay options in its own interface, and all data received through that API is to be deleted right after use; Google may require a merchant to stop using a platform provider it holds responsible for a breach or harm; Google may update or modify the acceptance methods at its discretion (Section 2)."
+      },
+      {
+        "source": "google-pay:src.acceptable-use-policy",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21; the policy now states effective 2026-10-21 and carries a change log whose entries include one with an impossible date. Supports Google's reserved powers as the record lists them: it may expand or edit the policy at any time, interprets and enforces it at its sole discretion, may take corrective action it deems appropriate against a partner or transaction it believes or suspects is in breach, illegal or unsuitable, and may disable any transaction or partner account for a reason it deems prudent. No notice period, procedure or review is described, which is an absence in the page."
+      },
+      {
+        "source": "google-pay:src.web-response-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21 (page last updated 2026-10-21). Supports: assuranceDetails is returned only where the merchant asked for it; where both flags are true no step-up of the credential is needed, and otherwise the page recommends the merchant apply the same risk checks and authentication it uses for card transactions, which can include 3-D Secure where applicable, so the choice to run it is the merchant's. The page does not mention card-on-file payments by name; the sca guide (last updated 2025-03-11) separately names 3-D Secure for PAN_ONLY transactions where applicable."
+      },
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page last updated 2026-10-16). Supports the order of the merchant's payload checks: fetch the root signing keys, verify the intermediate signing key against a non-expired root key, check that the intermediate key has not expired, verify the payload signature, decrypt, check the message has not passed its expiry, and only then use the payment method to charge."
+      },
+      {
+        "source": "google-pay:src.sca-guide",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21 (page last updated 2025-03-11). Supports: merchants run their own or their processor's risk checks on what the wallet returns and apply 3-D Secure where a payment is flagged, including for PAN_ONLY payments, which are the cards stored with the user's Google Account; with assuranceDetails, a false cardholder-authenticated flag is the cue for risk checks and a step-up where applicable. Applying 3-D Secure is therefore the merchant's decision, not a blanket requirement."
+      }
+    ]
+  }
+}

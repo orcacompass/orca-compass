@@ -1,0 +1,78 @@
+{
+  "uid": "ke-mpesa-result:rail.ke-mpesa-result",
+  "id": "rail.ke-mpesa-result",
+  "class": "Rail",
+  "rail": "ke-mpesa-result",
+  "name": "M-Pesa Daraja API Result Codes (provider)",
+  "governing_authority": "Safaricom PLC (provider API; not a scheme or CBK rule)",
+  "country": "KE",
+  "currency": "KES",
+  "operators": [
+    "Safaricom PLC, which defines these codes on its Daraja developer pages for the M-Pesa APIs it offers to organisations"
+  ],
+  "record_label": "API Result Codes",
+  "brief": "docs/rails/ke-pesalink-mpesa.md",
+  "snapshot": "2026-10-25",
+  "scheme": "ke-mpesa:rail.ke-mpesa",
+  "watch": {
+    "running": true,
+    "cadence": "monthly",
+    "inputs": [
+      "Daraja result code pages (TransactionStatus, BusinessToCustomer, Reversal, CustomerToBusiness, MpesaExpressSimulate, MpesaRatiba, Business Pay Bill): page text hashes checked quarterly by a person, not by the scheduled task (decision 6a)"
+    ],
+    "inputs_seen": [
+      "Daraja page hashes: human-check baseline of 2026-10-24 held in the ke-mpesa watch block; not re-read by the task (2026-10-26)"
+    ],
+    "last_run": "2026-10-26",
+    "result": "watched with ke-mpesa by the ke-mpesa watch; no change"
+  },
+  "known_gaps": [
+    "these are Safaricom's own processing outcomes as its undated developer pages describe them; no scheme rulebook, no CBK text and no ISO 20022 code list defines any of them, and none is linked to an ISO code",
+    "no page offers one consolidated list: the codes are spread across the B2C, Reversal, C2B, M-Pesa Express, M-Pesa Ratiba and Transaction Status pages, and one value can mean different things on different APIs (2001 is the API user's credentials on B2C and Reversal and the customer's wrong PIN on a Ratiba prompt)",
+    "the single-character result codes 1, 2, 3, 4 and 8 cannot be record ids (an id needs at least two characters, and padding would invent a code Safaricom does not write); their meanings are stated in ke-mpesa:limits instead (decision 5a)",
+    "the Daraja gateway errorCode values (such as 400.002.02 and 500.003.02) are API transport errors, not payment outcomes, and are not held (decision 4a)",
+    "Ratiba code 1051 (a malformed request) is left out with the gateway errors, as a request error rather than a payment outcome; the B2C and Reversal codes 0 and the Transaction Status code 0 mean success and are not records",
+    "the codes Business Buy Goods, Tax Remittance, B2C Account Top Up, Pull Transactions and the other Daraja APIs may return were not read; only the B2C, Reversal, C2B, M-Pesa Express, M-Pesa Ratiba, Transaction Status and Business Pay Bill pages were"
+  ],
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa-result:src.daraja-b2c",
+      "section": "Result Codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa-result:src.daraja-reversal",
+      "section": "Result Codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa-result:src.daraja-c2b",
+      "section": "Response Codes, Validation Response and Result Codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+      "section": "Error Codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa-result:src.daraja-transaction-status",
+      "section": "Result codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa-result:src.daraja-mpesa-express",
+      "section": "Callback Payload, unsuccessful sample"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa-result:src.daraja-business-pay-bill",
+      "section": "Unsuccessful Result Body"
+    },
+    {
+      "type": "see_also",
+      "to": "ke-mpesa:rail.ke-mpesa"
+    }
+  ]
+}

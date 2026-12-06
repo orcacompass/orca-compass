@@ -1,0 +1,88 @@
+{
+  "uid": "gcc-afaq-reject:RJ23",
+  "id": "RJ23",
+  "rail": "gcc-afaq-reject",
+  "class": "ReasonCode",
+  "name": "Return refused: duplicate return",
+  "group": "administrative",
+  "summary": "A return was refused as a duplicate: a return for the same original payment had already been accepted. Each payment can be returned successfully only once. This record reports SAMA's rules for Saudi direct participants.",
+  "triggers": [
+    "The returning bank sent the same return twice, for example after a timeout on its side [Inference]",
+    "Two teams at the returning bank each returned the same payment [Inference]"
+  ],
+  "actions": [
+    "Returning participant: check that the first return succeeded and cancel any internal duplicate",
+    "Do not resend; the money has already gone back"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not allowed: only one successful return is permitted for each payment (OR 42068309 section 7.9)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Return payments sent by a Saudi receiving direct participant under SAMA's rules (circular 42068309, section 7.9 and Appendix 2): a return that the AFAQ Central Component refuses when it checks it against the original payment; the code goes back to the participant that tried to return. Participants in other GCC countries follow their own central bank's rules, which were not read."
+  },
+  "caveat": "This code refuses a return, not a payment: the original payment stands, and the money stays with the participant that tried to send it back until a valid return goes through. SAMA publishes only a short label for each RJ code.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.refusal-of-a-return"
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.central-component-checking-a-return",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.refusal-of-a-return-at-validation",
+      "evidence": [
+        {
+          "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+          "section": "section 7.9 and Appendix 2 (codes RJ20 to RJ23)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ20"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ21"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ22"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:return"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA rulebook portal, English pages read 2026-09-18: Operating Rules for Cross Currency Payments using AFAQ Service, circular 42068309 (2021-05-05), Appendix 2 (Return and Rejection Codes, also read as its own page) for the code and its label. How the service handles it rests on section 7.9. The portal says its pages carry no legal effect, so the class is public_primary. SAMA gives each RJ code a short label only; triggers and actions marked [Inference] are Orca's reading. The GPC Operating Rules and Regulations were not used. Nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "In SAMA's Appendix 2 since circular 42068309 (2021-05-05, 1442-09-24 H), In-Force with no later version shown on 2026-09-18. The appendix says the Central Component's code dictionary may be updated from time to time, so the live list may differ from the published one.",
+    "source_edition": "OR 42068309 Appendix 2 (2021-05-05)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Appendix 2 supports the label for the code. Section 7.9 supports only one successful return being allowed per received payment and the Central Component rejecting a return once one has been accepted, which covers the summary, the no-retry guidance and the action not to resend. The triggers are inference, as marked."
+      }
+    ]
+  }
+}

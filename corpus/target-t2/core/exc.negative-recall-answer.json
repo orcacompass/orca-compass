@@ -1,0 +1,74 @@
+{
+  "uid": "target-t2:exc.negative-recall-answer",
+  "id": "exc.negative-recall-answer",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Recall refused by the payee (camt.029)",
+  "summary": "The payee has looked at a recall request outside T2 and decided not to return the money. It says so with a resolution of investigation (camt.029) sent to RTGS, which acknowledges it to the payee with a receipt (camt.025) and passes the refusal on to the payer that asked. That ends the matter as far as T2 is concerned: the settled payment stays where it is, RTGS has no further step, and the payer's only routes left lie outside T2, with the payee or under the rules that govern their relationship [Inference].",
+  "money_moves": false,
+  "outcome": "The original payment stands and nothing moves. The payer learns of the refusal from the forwarded camt.029.",
+  "relations": [
+    {
+      "type": "decided_by",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "follows",
+      "to": "target-t2:exc.recall-request",
+      "condition": "the payee decides not to return the funds"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Article 12(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "section 3.5.3.8, Example 2 with Table 39 (printed pages 95 to 97)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "section 1.4.3.6 (printed pages 29 to 30)"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:exc.negative-beneficiary-reply"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part III Article 12(2) (the payee may answer negatively). T2 RTGS UDFS R2026.NOV section 3.5.3.8, Example 2 with Table 39 (check outside RTGS, camt.029 to RTGS, camt.025 to the payee, camt.029 forwarded to the requester). T2 RTGS URD R2026.NOV section 1.4.3.6 (RTGS forwards the answer to the receiver named in it). All read 2026-10-24. What the payer can do afterwards is not addressed in the T2 texts read.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part III Article 12(2) supports the payee being free to answer a recall request negatively. Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 3.5.3.8, Example 2 with Table 39 (printed pages 95 to 97), supports, in the record's order: the payee checking the recall outside T2 and sending a camt.029 refusal to RTGS; RTGS acknowledging with a camt.025 to the payee; the refusal being forwarded to the requesting payer; and no further RTGS step, the original payment staying settled. What the payer can do afterwards is the record's marked inference and is not addressed by the source."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1.4.3.6 (printed pages 29 to 30), requirement RTGS.UR.HVP.PAYC.060.010, supports RTGS forwarding the answer to the receiver named in it."
+      }
+    ]
+  }
+}

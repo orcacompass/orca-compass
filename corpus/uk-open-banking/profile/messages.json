@@ -1,0 +1,90 @@
+{
+  "uid": "uk-open-banking:messages",
+  "id": "messages",
+  "rail": "uk-open-banking",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages carry an open banking payment, and how do errors and statuses come back?",
+  "statement": "A PISP talks to the payer's bank in REST calls with JSON bodies whose payment fields are a flattened version of ISO 20022 pain.001; from v4 OBL re-coded its own enumerations to four-character codes, though some values, such as the VRP types, are still namespaced strings. Two signals come back and must be read separately: the HTTP status says how the call went, and a Status field inside the consent or payment says where it stands. A refused call carries an error body listing one or more errors, each with a mandatory four-character ErrorCode from OBL's status reason list, an optional field path and link, and a free-text message that means nothing across banks; a missing or invalid token gets a bare 401 instead. Once the bank sends the payment into a scheme, the scheme's own message takes over: for Faster Payments the bank marks a PISP payment with an A sub-type and a VRP with a V sub-type in field 61.1, names the PISP in field 122, and fits the end-to-end reference into 31 characters. Where the bank offers it, a payment details endpoint can report the scheme's own status, Faster Payments rejection codes included.",
+  "rules": [
+    "uk-open-banking:rule.messages-an-error-response-lists-coded-errors",
+    "uk-open-banking:rule.messages-http-status-reports-the-call-and-status-reports-the-resource",
+    "uk-open-banking:rule.messages-faster-payments-marks-pisp-and-vrp-payments",
+    "uk-open-banking:rule.messages-the-schemes-own-status-can-surface-in-payment-details"
+  ],
+  "exceptions": [
+    "A bank still on v3.1.x of the standard returns namespaced error strings such as UK.OBIE.Field.Missing instead of four-character codes, and a VRP consent created on v3 can still be used on v4 endpoints.",
+    "OBL's status reason list holds three owners' codes: a Faster Payments code or an ISO 20022 code seen in an API response keeps its owner's meaning and is not an Open Banking error.",
+    "The Faster Payments sub-type and field 122 requirements are Faster Payments rules that OBL reproduces as guidance, not part of OBL's own standard."
+  ],
+  "applies_to": "The Open Banking Read/Write API Standard v4.0.1 as used for domestic payment initiation and domestic VRPs in the United Kingdom, between PISPs and the payer's bank",
+  "caveat": "The codes the error body carries are listed one by one in the companion directory uk-open-banking-error, as they are drafted. Message formats inside Bacs and CHAPS are mapped by OBL too but are not described here.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-open-banking-error:rail.uk-open-banking-error"
+    }
+  ],
+  "basis": {
+    "sources": "The four Rules listed, each read against OBL's Read/Write Data API Profile v4.0.1, the VRP OpenAPI v4.0.1, OBL's internal code set v4.0.1, the domestic-vrps and domestic-payments resource pages v4.0.1 and the Domestic Payment Message Formats page v4.0.1, all read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1 pages, OpenAPI files and code set, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Design Principles, HTTP Status Codes, Errors, Error Response Structure and Idempotency support the REST and JSON design, the two signals, the error body with mandatory code and unstandardised message, and the bare 401."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Error schemas and the namespaced VRP type enumeration support the four-character code and the namespaced strings that remain."
+      },
+      {
+        "source": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "OBExternalStatusReason1Code rows support the list's mixed makeup."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Payment-details section supports the optional endpoint reporting scheme status."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payments-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Payment-details section supports the same for single payments."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Release Management supports a consent created on an earlier version still being usable to create VRP payments on a newer version."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "ISO 20022 and ISO 8583 sections support the flattened pain.001 basis, the v4 recoding, the A and V sub-types, field 122, the 31-character reference, and Faster Payments codes in the list. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

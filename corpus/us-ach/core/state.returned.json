@@ -1,0 +1,117 @@
+{
+  "uid": "us-ach:state.returned",
+  "id": "state.returned",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Returned",
+  "summary": "The entry has gone back toward the ODFI carrying a return reason code, and the operator has settled the return like any other item, so value has moved in the opposite direction. Who sent it and on what clock depends on the reason. The receiving bank has 2 banking days from the original entry's settlement date for most reasons and up to 60 calendar days for an unauthorised debit to a consumer account, which it may only return on a written statement from the Receiver. An entry that fails the operator's own format edits is a different case and may not belong in this state at all: the CBS Bank guide says the operator either returns such an entry or rejects the whole batch or file, and that a rejected entry was never delivered to the intended institution, which sits badly with a settled return. BMO's guide gives the timeframe of the next file delivery after processing to R13, R26 and R28 only, and the CBS Bank operator-reject table gives no timeframe; neither says the return is made at processing or names the operator as the sender [Unverified]. A Gateway and a federal agency have reasons reserved to them. Returned is not the end: the originating side can dishonour the return, a debit that came back for want of funds may be presented twice more, and one the Receiver says was never authorised may not be sent again at all without a new authorisation.",
+  "terminal": false,
+  "money_moved": "yes",
+  "visible_as": "not stated in any source read [Unverified]; what the Originator or the Receiver is shown when an entry is returned depends on their institutions and no source read describes it",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "us-ach:state.return-dishonored"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-the-mechanism"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-how-a-return-settles",
+      "note": "why money_moved is yes"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.written-statement-of-unauthorized-debit",
+      "note": "what the 60 day route needs before the state can be entered"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-operator-reject",
+      "note": "the operator's own route into this state"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-returns-can-be-sent-back-again",
+      "note": "leaving the state"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.reinitiation-after-funds-return",
+      "note": "what may follow a funds return, as a new entry"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.no-reinitiation-without-new-authorization",
+      "note": "what may not follow an unauthorised return"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened for this record. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] The return Exception and its window Rules are already linked to the 90 us-ach reason codes; this record is the condition those Rules leave the payment in, and adds no window of its own.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known.",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Paragraphs 14.1 and 14.2 support a return going back through the operator by the schedule deadline and settling on the settlement date like any other item, in the opposite direction. Paragraph 15.1 supports the originating side disputing a return."
+      },
+      {
+        "source": "us-ach:src.fedach-processing-schedule-2022-09-12",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "The electronic return items table supports return transmission deadlines and settlement times, which is how a return settles. It does not address operator rejects."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 1 supports the 2 banking day and 60 calendar day windows and the written statement for the 60 day rows. Page 7 supports operator rejects being returned or rejecting a whole batch or file, rejected entries not reaching the intended institution, and no timeframe in that table. Pages 3 and 6 support gateway codes R80 to R85 and federal agency enrollment codes R40 to R47."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Chapter 4 section D supports a return being dishonored when any of four fields differs from the original payment, which shows a return can be sent back."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Pages 2 and 3 support a next-file-delivery timeframe for R13, R26 and R28 only. The guide does not name the operator as the sender of those returns and has no entry for R18 or R19, so it does not support operator-applied returns beyond that timeframe."
+      },
+      {
+        "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the receiving bank needing the receiver written statement for the 60 day unauthorized return and the 60 day timeframe."
+      },
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Return table supports R01 resubmission up to two further times within 180 days without new authorization, and R05 and similar codes barring further entries until new account details and authorization are obtained."
+      }
+    ]
+  }
+}

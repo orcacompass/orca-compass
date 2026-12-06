@@ -1,0 +1,54 @@
+{
+  "uid": "eps:rule.guarantee-on-ok",
+  "id": "rule.guarantee-on-ok",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "Debtor bank guarantee on status OK",
+  "statement": "Where the merchant's eps contract is a guaranteed one, the debtor bank takes on the guarantee for a credit transfer it confirms with status OK. The guarantee comes from the merchant contract alone: the field in which a merchant could ask for a guarantee payment by payment (atrul:Realization, code GAR) is reserved for future use and not supported.",
+  "rests_on": "rule",
+  "facet": "liability",
+  "parameters": {
+    "liability_holder": {
+      "role": "eps:role.debtor-bank",
+      "condition": "status OK sent under a guaranteed eps merchant contract",
+      "text": "the debtor bank, for a payment it confirmed with OK under a guaranteed merchant contract"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "section 1.2 (Guaranteed Payment); section 6.3.1; section 7.1.12"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "applies_to",
+      "to": "eps:txn.eps-payment"
+    }
+  ],
+  "basis": {
+    "sources": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), sections 1.2, 6.3.1 and 7.1.12, read 2026-09-19. The merchant contracts that carry the guarantee terms are not public and were not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 1.2 (definition of a guaranteed payment) and the status overview in section 7.1.12 support the guarantee attaching to OK under a guaranteed merchant contract; sections 6.3.1 and 7.1.12 support that guarantee terms are handled by the merchant contract and that the per-payment request field (atrul:Realization, code GAR) is reserved for future use and unsupported in online banking. The contract terms themselves were not read."
+      }
+    ]
+  }
+}

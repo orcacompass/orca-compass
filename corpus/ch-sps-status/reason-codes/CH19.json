@@ -1,0 +1,108 @@
+{
+  "uid": "ch-sps-status:CH19",
+  "id": "CH19",
+  "rail": "ch-sps-status",
+  "class": "ReasonCode",
+  "name": "Dates moved to the next business or TARGET day (SEPA DD)",
+  "group": "technical",
+  "summary": "The bank moved the settlement and collection date of a SEPA direct debit to the next possible banking or TARGET day, because the order came too late for the date requested. The collection goes ahead on the later date.",
+  "triggers": [
+    "A SEPA direct debit that misses the delivery deadline agreed with the bank, where the bank moves the date rather than rejecting the group (SDD IG v2.7 element 2.18)"
+  ],
+  "actions": [
+    "Book the later collection date as the expected cash date",
+    "Check whether the new date still fits the pre-notification given to the debtor, and tell the debtor if not [Inference]",
+    "Send future collections earlier"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing to resend: the collection is kept and moved to a later date. Sending it again would collect twice [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Swiss Payment Standards customer-to-bank status report (pain.002), on SEPA direct debit (pain.008) submissions only; Table 10 shades it grey and its entry names SEPA direct debit; B level."
+  },
+  "caveat": "The SEPA direct debit guide lets a bank either move the date or reject the payment group, and names CH03, CH04, CH19 and DT06 for that element without saying which case uses which; reading CH19 as the moved-date notice follows its Table 10 description [Inference]. The status is presumably ACWC, accepted with change [Inference from IG-SR v2.1 Table 5]. The SPS are a voluntary market practice. A bank may answer with any ISO status reason, with NARR plus its own text, or with a proprietary code, and handles faulty orders under its own customer terms (BR v3.2 section 1.4.2; IG-SR v2.1 section 3.2.4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sps-status:exc.send-a-status-reason-in-a-pain-002"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sps-status:role.submitters-swiss-financial-institution",
+      "note": "The published deadline row names this Role as the party that sends the status reason. It is the customer's own bank answering the customer in a pain.002 message. The guides read do not say whether these letters also appear in interbank SIC messages [Unverified]."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sps-status:rule.status-reason-no-deadline-the-banks-own-offer",
+      "evidence": [
+        {
+          "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+          "section": "section 3.2.4, Table 10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:DT06"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH03"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH04"
+    }
+  ],
+  "basis": {
+    "sources": "SPS Implementation Guidelines Status Report (pain.002) v2.1 of 2024-02-20, SPS 2024 (IG-SR v2.1) sections 3.1.1, 3.2.3 and 3.2.4 Table 10 (payment-type shading read from the rendered page), Annex B Table 21; SPS Implementation Guidelines SEPA Direct Debit (pain.008) v2.7, SPS 2021 (SDD IG v2.7) section 2.2, error code column; IG-SR v2.1 section 3.1.2 Table 5; SPS Business Rules v3.2, SPS 2025 (BR v3.2) section 1.4.2; IG-SR v2.2 of 2026-02-20, SPS 2026, section 3.2.4 Table 10 (unchanged).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-11-18",
+    "effective_to": null,
+    "effective_note": "IG-SR v2.1 (SPS 2024) applies from 2024-11-18 and is still the current pain.002 guide under SPS 2025, because SIX has published no SPS 2025 edition of it [Inference from the SIX download center, read 2026-09-18]. IG-SR v2.2 (SPS 2026, dated 2026-02-20) applies from 2026-11-14 and keeps this code in Table 10 with the same meaning and the same payment-type shading; that edition changes only tracker data and the status sequence annex. The SPS 2021 guide (v1.1.2, from 2021-11-19) also lists it. BR v3.2 section 2.2 says the 2009 maintenance release (pain.008.001.02 with pain.002.001.03) stays supported for direct debits with no plan to move to a newer one, so when that older guide stops applying is not stated in any source read [Unverified]. Use of the code before 2024-11-18 is not dated here [Unverified].",
+    "source_edition": "IG-SR v2.1 (SPS 2024); IG-SR v2.2 (SPS 2026); SDD IG v2.7 (SPS 2021); BR v3.2 (SPS 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Table 10 in section 3.2.4 lists CH19 with the moved-date meaning in the summary and shades it grey with a SEPA direct debit only note, which supports the scope in applies_to. Table 5 in section 3.1.2 gives a changed value date as an example of the ACWC status, the only basis for the status inference the caveat marks. The title page gives 2024-11-18 as the start of the edition. The table does not say which level carries the code; that comes from the SEPA direct debit guide."
+      },
+      {
+        "source": "ch-sps-status:src.sps-business-rules-v3-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 1.4.2 supports the caveat: the SPS are a voluntary market practice, and cut-off times, the handling of faulty orders and the reporting of specific order statuses sit in each institution's own customer offering. Section 2.2 supports the effective note on the 2009 maintenance release (pain.008.001.02 with pain.002.001.03): it stays supported for direct debits with no current plan to move to a newer version, which is why no end date is given for the older guide."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the effective note: this edition applies from 2026-11-14 (title page), its Table 10 in section 3.2.4 lists CH19 with the same meaning and the same shading as the 2024 edition, and its change history records only tracker data and the status sequence annex as changed."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v1-1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the effective note: this older edition applies from 2021-11-19 (title page) and its status reason code list already carries CH19."
+      },
+      {
+        "source": "ch-sps-status:src.sps-implementation-guidelines-sepa-direct-debit-pain-008-sps",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Element 2.18 (requested collection date, B level) supports the summary, the trigger and the caveat: when the delivery deadline agreed with the provider is missed, the collection date can be moved to the next TARGET day or the whole payment group rejected, the creditor is told in the status report either way, and CH03, CH04, CH19 and DT06 all sit on that element without a rule for which applies. The marked inferences about the debtor pre-notification and double collection are the record own reading."
+      }
+    ]
+  }
+}

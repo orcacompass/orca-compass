@@ -1,0 +1,99 @@
+{
+  "uid": "pix:settlement",
+  "id": "settlement",
+  "rail": "pix",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does a Pix actually settle, and in whose money?",
+  "statement": "A Pix between two participants settles gross, one payment at a time, in central bank money, across Conta PI accounts that direct participants hold at the Banco Central do Brasil. There is no netting and no clearing cycle. The SPI blocks the payer bank's funds on receipt, asks the receiving bank to confirm it can take the payment, then swaps the two balances; that swap is settlement. A Pix between two users of the same bank, or two banks that settle through the same settling participant, never reaches the SPI and settles in that participant's own books. It is still a Pix and still carries the same clock.",
+  "rules": [
+    "pix:rule.settlement-what-the-spi-is",
+    "pix:rule.settlement-credit-push-only-national-currency-immediate",
+    "pix:rule.settlement-step-one-the-spi-blocks-the-sending-banks-funds",
+    "pix:rule.settlement-balance-checks-need-not-follow-arrival-order",
+    "pix:rule.settlement-step-two-the-receiving-bank-confirms-it-can-take",
+    "pix:rule.settlement-step-three-the-balance-swap-is-settlement",
+    "pix:rule.settlement-the-banks-own-authorization-step-comes-first",
+    "pix:rule.settlement-two-message-channels-two-clocks",
+    "pix:rule.settlement-settlement-outside-the-spi",
+    "pix:rule.settlement-liquidity-for-the-conta-pi",
+    "pix:rule.settlement-service-levels-not-just-deadlines"
+  ],
+  "exceptions": [
+    "Insufficient available balance in the issuing participant's Conta PI at the moment of the block, or reaching the minimum operating balance the participant has configured, causes immediate and definitive rejection of the order (Regulamento do SPI art. 36 par. 4, wording in force from 2026-03-30 by Resolucao BCB n. 554/2026).",
+    "The BCB may suspend SPI services temporarily for a stated period where extraordinary facts justify it, telling participants in good time (Regulamento do SPI art. 9).",
+    "Service level indicators exclude several transaction types, among them Pix Agendado, scheduled Pix Cobranca, payments held under the extended fraud authorization window, and returns (Manual de Tempos 4.1.1.1 and 4.1.2.1).",
+    "Clock skew is the participant's problem: clocks of servers at different institutions may not be used together to compute indicators, and each institution must keep its own servers synchronized (Manual de Tempos 4.1, premises a and b).",
+    "A Pix Saque or Pix Troco also triggers a monthly operating-cost reimbursement that runs beside the settlement of the Pix itself, owed by the payer's account provider (Regulamento Pix art. 96-B). For orders settled in the SPI, the BCB charges it monthly from the settled orders and each direct participant pays its net debit to the others by TED or by an STR or PAG message (IN BCB n. 199/2021 arts. 1 and 3). For orders settled in a participant's own systems, the rule on that reimbursement in IN BCB n. 199/2021 art. 4 narrows from 2026-07-01 to credit cooperatives and the central cooperative or cooperative bank they belong to, and IN BCB n. 200/2021 is revoked from the same date (IN BCB n. 728/2026 arts. 2 and 3). What happens to the other own-system orders after 2026-07-01 is not described in the sources read [Unverified]."
+  ],
+  "applies_to": "settlement of a Pix credit order, whether in the SPI between Conta PI accounts or in a participant's own systems",
+  "caveat": "Do not model Pix as a clearing rail. There is no cycle, no net position and no settlement window to miss. What a bank must manage is a funded Conta PI at every hour of every day and a system that answers the SPI inside seconds, because a payment that is not settled inside 40 seconds is not delayed, it is rejected.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:participants"
+    }
+  ],
+  "basis": {
+    "sources": "Regulamento do SPI, annex to Resolucao BCB n. 195 de 3/3/2022, consolidated text read for this record from the BCB normativos data endpoint: art. 2 (definitions), arts. 8 to 12 (hours and monitoring), art. 18 (direct participant duties), arts. 31 to 43 (type and value, issuance, prior blocking, confirmation of capacity to receive, settlement, irrevocability, maximum settlement time). Regulamento Pix, annex to Resolucao BCB n. 1/2020, consolidated version 41: arts. 33, 34, 36, 43, 44; art. 96-B (Saque and Troco cost reimbursement), read again 2026-10-19 in consolidated version 43. Instrucao Normativa BCB n. 199/2021 arts. 1 to 4 (with the wording in force from 2026-07-01) and n. 728/2026 arts. 2 and 3, and the revocation of n. 200/2021, read 2026-10-19 on the BCB normativos data. Manual de Tempos do Pix, version 7.0: sections 1.1 to 1.4 and 4.1 with its subsections. Catalogo de Servicos do SFN, Volume VI, version 5.12: transmission channels chapter, pp. 13 and 14. No secondary source was used.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-04-01",
+    "effective_to": null,
+    "effective_note": "The Regulamento do SPI approved by Resolucao BCB n. 195/2022 took effect 2022-04-01 and revoked Circular BCB n. 4.027/2020, which governed SPI settlement before it. That Circular was not read, so how far the mechanics described here predate 2022-04-01 is [Unverified]. Art. 36 par. 4 carries a newer wording effective 2026-03-30 (Resolucao BCB n. 554/2026) adding the configurable minimum operating balance.",
+    "source_edition": "Regulamento do SPI (Resolucao BCB n. 195/2022), consolidated text, latest amendment listed Resolucao BCB n. 554 de 24/3/2026; Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41; Manual de Tempos do Pix 7.0; Catalogo de Servicos do SFN Vol. VI 5.12 dated 2026-03-27",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-resolucao-195-2022-regulamento-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read again on the BCB normativos data, consolidated version 6 with amendments through Resolucao BCB n. 554/2026. Art. 2 inciso I defines the SPI as gross, real time settlement across Conta PI accounts at the central bank. Art. 36 blocks the issuing participant's funds on processing and rejects the order at once and for good when the balance is short; paragraph 4, wording in force from 2026-03-30, adds reaching the participant's configured minimum operating balance as a second ground. Art. 37 has the receiving side confirm its capacity to take the order before settlement, arts. 38 to 40 make the swap of Conta PI balances the settlement, and art. 42 rejects an order that reaches the maximum settlement time. Art. 9 lets the central bank suspend SPI services for a stated period when extraordinary facts justify it, with timely notice. Arts. 31 to 33 limit the SPI to credit orders in national currency for immediate settlement, with no value ceiling."
+      },
+      {
+        "source": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read version 7.0 sections 1.1 to 1.3 and 4.1 with subsections 4.1.1.1, 4.1.1.2, 4.1.2.1 and 4.1.2.2. Section 1.1 sets 40 seconds for an order on the primary channel and says an order not settled in time is rejected by the SPI. Section 1.3 gives orders settled outside the SPI the same 40 second limit, or 45 minutes for scheduled Pix and scheduled due-date charges. Sections 4.1.1.1 and 4.1.2.1 leave scheduled Pix, scheduled due-date charges, payments under the extended fraud authorization time and returns out of the service level indicators. The premises in section 4.1 bar mixing clocks of different institutions and make each institution responsible for keeping its own servers synchronized."
+      },
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read again on the BCB normativos data, consolidated version 43. Art. 33 sends payments between different participants to the SPI, and its single paragraph sends them to the settling participant's own systems when the participants share one settling participant. Art. 34 settles a Pix between customers of one participant in that participant's own systems. Art. 36 treats a payment as authorized when the payer's participant finds enough balance and blocks the amount for SPI settlement, with no block needed when it settles in the participant's own systems. Art. 96-B puts the operating-cost reimbursement for Pix Saque and for the cash part of Pix Troco on the payer's account provider; its sums changed from 2026-07-01 under Resolucao BCB n. 559/2026 and the record does not state them."
+      },
+      {
+        "source": "pix:src.instrucao-normativa-bcb-n-199-2021-consolidated",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read the consolidated text on the BCB normativos data, version 2 with the wording from 2026-07-01. Art. 1 has the central bank charge the Saque and Troco reimbursement from orders settled in the SPI, monthly, on the month before. Art. 3 has each direct participant with a net debit pay the others, by TED under the caput and by an STR or PAG message under paragraph 2, by the tenth business day. Art. 4, as reworded from 2026-07-01, limits the own-system reimbursement rule to the single credit cooperative and the central cooperative or cooperative bank it belongs to. The text read does not say what applies to other own-system orders after that date."
+      },
+      {
+        "source": "pix:src.instrucao-normativa-bcb-n-728-2026",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read the text on the BCB normativos data, dated 2026-04-27. Art. 2 rewrites art. 2 paragraph unico inciso II and art. 4 of IN BCB n. 199/2021 so that the own-system rule covers only credit cooperatives and the central cooperative or cooperative bank they belong to. Art. 3 inciso II revokes IN BCB n. 200/2021, the instrument on reimbursement for orders settled outside the SPI. Art. 4 sets the start at 2026-07-01."
+      }
+    ]
+  }
+}

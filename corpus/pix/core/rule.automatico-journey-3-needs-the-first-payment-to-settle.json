@@ -1,0 +1,83 @@
+{
+  "uid": "pix:rule.automatico-journey-3-needs-the-first-payment-to-settle",
+  "id": "rule.automatico-journey-3-needs-the-first-payment-to-settle",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: in journey 3 the first payment is a condition of the authorisation",
+  "statement": "Only journey 3 ties the authorisation to a payment. There the payer confirms an immediate first payment and the authorisation in one step, the app must show that the first payment settling is a condition of the authorisation, and if that payment does not go through for any reason the authorisation is not concluded and the payer must be told at once. The payee's bank refuses such an authorisation with pain.012 code AP08 when it cannot find the first payment. If the payment settles and the authorisation still fails, the payer gets the receipt and is told to contact the business to arrange later payments. In journeys 1, 2 and 4 the authorisation is given before any collection and no first payment activates it.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+      "section": "chapter 15 items 20, 22 and 23"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+      "section": "art. 11-Q par. 1 incisos I and VII alinea c"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+      "section": "PAIN012.xlsx domain table, RejectReason AP08"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "section 6.3.3"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.receiver-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    }
+  ],
+  "basis": {
+    "sources": "The Requisitos Minimos 7.3 chapter 15 items 20, 22 and 23, Regulamento Pix art. 11-Q, the pain.012 domain table in spi.5.12.1.zip, and the Manual de Padroes para Iniciacao do Pix 2.10.0 section 6.3.3, all read 2026-09-22.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024, and IN BCB n. 513/2024 art. 17 II puts the Pix Automatico procedures in force on 2025-06-16, which is used here as the date the product's rules began to bind.",
+    "source_edition": "Requisitos Minimos para a Experiencia do Usuario version 7.3 of December 2025; its cover announces version 7.4 in force from 2027-03-01; Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text as served on 2026-09-22, Chapter V, Section II; SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables; Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read chapter 15 of the Requisitos Minimos 7.3 on 2026-10-19, the journey 3 items. Supports, in the record's order: in journey 3 the payer confirms the immediate first payment and the authorisation together; the app must show prominently that the payment settling is a condition of the authorisation, with a tick box to confirm the future recurring payments; if the first payment fails for any reason the payer is told at once that the authorisation was not concluded; and if the payment settles but the authorisation fails the payer gets the receipt and is told to contact the business to arrange later payments."
+      },
+      {
+        "source": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read the PAIN012.xlsx domain table in spi.5.12.1.zip and spi.5.13.2.zip on 2026-10-19. Supports the AP08 sentence of the record: AP08 is the reject reason for an associated immediate first payment that could not be identified, valid only for the journey 3 authorisation and filled by the business's bank; the code stays in 5.13.x."
+      },
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read Annex IV sections 4.1.5 and 4.4 of the Manual de Padroes para Iniciacao do Pix 2.10.0 on 2026-10-19. Supports the first and last sentences of the record: only in journey 3 does the payee's bank allow the recurrence to be confirmed solely if the immediate first payment is confirmed, the payer's bank flagging that payment as a QR code payment; if the payment went through but the authorisation failed the business must use another journey or send the request again for a later period; and the composite QR code of journey 3 carries the immediate charge plus the recurrence, where journeys 2 and 4 do not tie authorisation to a first payment."
+      },
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read art. 11-Q par. 1 item I and item VII letter c of the Regulamento Pix in the text served on 2026-10-19 (VersaoNormativo 43). Supports the record's journey definitions: the authorisation is given once, before the first instruction, and journey 3 is the one in which the payer reads a QR code with the recurrence and the immediate first payment and grants the authorisation while starting that payment."
+      }
+    ]
+  }
+}

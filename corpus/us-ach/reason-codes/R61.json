@@ -1,0 +1,93 @@
+{
+  "uid": "us-ach:R61",
+  "id": "R61",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Misrouted return",
+  "group": "administrative",
+  "summary": "The ODFI sends a return back because the RDFI addressed it to the wrong routing number: the receiving institution field on the return does not name the bank that sent the original entry.",
+  "triggers": [
+    "The RDFI or its processor keyed the wrong routing number into the return",
+    "A return reached an institution that did not originate the entry"
+  ],
+  "actions": [
+    "As the RDFI, check the routing number of the original entry and the return you built from it",
+    "Contest with R71 only if it was the dishonor that went to the wrong place; otherwise the original return has to reach the right ODFI [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A dishonor is the ODFI's answer to a return, not a failed payment to resend. The RDFI's next step, if it disagrees or can fix the return, is a contested dishonored return within 2 banking days."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [
+      "us-ach:txn.iat"
+    ],
+    "text": "every SEC code except IAT"
+  },
+  "caveat": "The public guides read describe the code but not how the misrouted return is then re-sent; that step is [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.dishonored-return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-window-5-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-codes-exclude-iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R71"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Commerce Bank code table (2022), Jefferson Bank Obligations of Originators (March 2022) and Bank of North Dakota ACH overview (2024), read 2026-09-19. Nacha Operating Rules, dishonored return provisions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the dishonored-return and contested-dishonored-return sections and the R61 and R71 rows. Supports the ODFI as the party using R61, the meaning (the return carries a receiving institution routing number that is not the original entry's ODFI), the every-entry-except-IAT scope, the 5 banking day dishonor deadline counted from the return's settlement, the 2 banking day contest deadline for the RDFI, and R71 as the code for a dishonor that itself went to the wrong institution."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R61 row. Supports the meaning, consumer or non-consumer scope, and the 5 banking day dishonor deadline counted from the settlement date of the return entry."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Dishonored Returns, Contested Dishonored Returns and dishonored-return code list. Supports the ODFI as the dishonoring party, the meaning (the RDFI put an incorrect routing number in the receiving DFI field), misrouting as a ground for dishonor, the 5 banking day dishonor deadline from the return's settlement, the RDFI's 2 banking day response window from the dishonored return's settlement, correcting return data as a ground for answering a dishonor, and R71 for a dishonor that itself carries the wrong routing number."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the dishonored and contested return code lists. Supports R61 as an ODFI dishonor code, the 5 banking day dishonor limit, and the 2 banking day contest limit for a dishonor that was inaccurate or untimely or to correct the original return."
+      }
+    ]
+  }
+}

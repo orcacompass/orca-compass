@@ -1,0 +1,83 @@
+{
+  "uid": "uk-bacs:settlement",
+  "id": "settlement",
+  "rail": "uk-bacs",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and when does Bacs settle, and who carries the risk?",
+  "statement": "Bacs settles net, once a day, in central bank money. Payments clear through the central infrastructure all through the cycle; Vocalink nets what each direct participant owes and is owed; and at 09:30 on each processing day the Bank of England settles the net amount in RTGS. Settlement is pre-funded: each direct participant holds cash at the Bank of England sized to its own net debit position, so there is no credit risk between participants, and a debit cap per participant is monitored with two alert thresholds. Unlike Faster Payments, where the system stops a participant exceeding its position at once, Bacs requires a cap breach to be fixed by closedown on the day, by raising the cap or extracting credits. Pay.UK's onboarding guide says settlement fails for everyone if a participant lacks funds.",
+  "rules": [
+    "uk-bacs:rule.deferred-net-settlement-in-central-bank-money",
+    "uk-bacs:rule.daily-settlement-at-0930-on-processing-days",
+    "uk-bacs:rule.settlement-fully-pre-funded",
+    "uk-bacs:rule.settlement-fails-for-all-if-a-participant-lacks-funds",
+    "uk-bacs:rule.each-participant-has-a-debit-cap",
+    "uk-bacs:rule.debit-cap-breach-is-fixed-by-closedown",
+    "uk-bacs:rule.breach-tools-raise-the-cap-or-extract-credits"
+  ],
+  "exceptions": [
+    "Pay.UK keeps contingency processes for a settlement that cannot finish within the value day, such as asking for RTGS extensions or delaying settlement cycles.",
+    "Some newer participants have shallow liquidity or few outgoing credits and may be unable to fix a breach with either tool; Pay.UK rates Bacs as broadly observed on the liquidity principle for that reason."
+  ],
+  "applies_to": "Bacs Direct Credit and Bacs Direct Debit in the United Kingdom, in sterling, among Pay.UK's direct participants and the indirect PSPs, bureaux and service users they carry",
+  "caveat": "The onboarding guide's statement that settlement fails for all if one participant lacks funds and the self-assessment's statement that pre-funding is designed to guarantee settlement describe different ends of the same risk; neither is a complete account of the settlement agreement, which is not public.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs System Principles v18 section 6.3; Pay.UK 2025 PFMI self-assessment sections 2.2, 4.2, 7.1, 7.2 and 8.2. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 in Orca Core form from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when each provision first applied is [Unverified]; the dates given are the editions of the public documents that describe them.",
+    "source_edition": "Bacs System Principles v18 (2 January 2026); Pay.UK's 2025 PFMI self-assessment (position as at end of August 2025, published November 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.payuk-pfmi-self-assessment-2025",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 2.2 supports net settlement in central bank money with the net amounts worked out by Vocalink, pre-funding sized to each participant's own net debit position and no credit risk between participants. Key consideration 4.2 supports the contrast with Faster Payments and the Bacs cap breach having to be fixed by closedown. Key consideration 7.1 supports raising the cap or extracting credits, the shortfall for newer participants and the broadly observed rating, and 7.2 supports a cap monitored with two alert thresholds (plus a third early warning for Pay.UK operations). Key consideration 8.2 supports the contingency processes in the first exception. Position as at end of August 2025."
+      },
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The settlement and debit cap paragraphs under the participant requirements support daily settlement at 09:30 on each processing day, the required Bank of England settlement account and collateral account, a monitored cap with warning thresholds, and the statement that settlement fails for all participants if one lacks funds. This is the only source for the failure statement. It gives no detail of the two threshold levels."
+      },
+      {
+        "source": "uk-bacs:src.bank-of-england-summary-of-the-rtgs-daily-timetable",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The timetable lists a single Bacs settlement event in the RTGS day, at 9.30am, which supports settling once a day at 09:30 in the central bank's real time gross settlement service. It does not mention netting, pre-funding or caps."
+      },
+      {
+        "source": "uk-bacs:src.bank-of-england-real-time-gross-settlement-service-service-d",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The October 2017 service description, paragraphs IV.9, IV.49 to IV.51 and the daily timetable table, supports deferred net settlement in central bank money, a separate segregated pre-funding account per participant sized to its cap on net debit position, use of that cash to complete settlement if a participant defaults, and Bacs settlement at 09:30. It is nine years old, uses reserves and settlement collateralisation account names, and does not mention the closedown rule or the two alert thresholds."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "uid": "ca-acss:902",
+  "id": "902",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "No account matches the number given",
+  "group": "account",
+  "summary": "The receiving institution has no account under the number on the item at that branch, so it cannot post the credit or the debit. [Inference] Where 912 says the number itself is wrong or invalid, this code says a well formed number leads nowhere.",
+  "triggers": [
+    "The payor or payee gave the branch or institution of a different account [Inference]",
+    "Digits were transposed in a way that still passes the format check [Inference]",
+    "The account was moved and the payment originator's file still holds the old details [Inference]"
+  ],
+  "actions": [
+    "Get the account details again from the payor or payee, in writing, before sending anything further [Inference]",
+    "For a PAD, the new details need the payor's authority. A Notice of Change from the payor's institution counts as that authority only for an administrative change that does not move the payor to another institution (Rule H1 s.8(c))",
+    "For a credit, the payee has not been paid. [Inference] Whatever you owe the payee is still owed until a corrected payment lands"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The rules allow re-presentment only after 901 or 908 (Rule F1 s.22; Rule F4, 'Re-presentment and Rejected Returned ISO Transactions'). [Inference] Once the underlying problem is fixed, a fresh item goes as a new transaction, and for a PAD it still needs a valid agreement and any Pre-notification that agreement requires."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT credits and debits"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.institution-the-item-was-addressed-to",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-by-the-receiving-institution-next-business-day",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "Part III, 'Time Limitation for Return'"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:912"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:905"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:914"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 paras 5 and 6 and Appendix I (return reason code list, category 900 to 914); Rule F1 Part III, 'Time Limitation for Return' and 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee', and s.22 on re-presentment; Rule F4 Part III, same headings; Rule H1 s.22(a) and (c). Payments Canada PDFs read 2026-09-18. Rule H1 s.8(c) on Notices of Change.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Paras 5 and 6 and Appendix I support the code's meaning (account not found), its place in the 900 to 914 range for returns by an institution, and the any-credit-or-debit scope, since this code carries no debit-only marking. The implementation date of 2016-04-18 and amendment 10 (2026-07-03, one transaction code description, no return reason code) are supported by the standard's own revision list. Does not set any return window."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Part III, time limitation for return, supports the next-Business-Day return window cited by the governed_by link, counted from the first unit able to decide, for a debit or credit alike. Part III on dishonoured items supports returning with a Standard 007 code, and section 22 supports re-presentment only after 901 or 908, so retry is not allowed. The amendment list supports the 2026-07-27 edition. Does not address the account-not-found scenario itself."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 8(c) supports the Notice of Change action: such a notice stands as the payor's authority to change routing details only where the change is administrative and does not move the payor to another institution. Section 22(c) supports the re-presentment limit, and amendment 13 supports the 2026-07-27 edition. The summary contrast with 912 and the triggers are the record's own marked inferences and nothing read contradicts them."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f4",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Part III, re-presentment and rejected returned ISO transactions, supports the same limit for ISO-form items: only items returned for 901 or 908 may be re-presented, matching the retry guidance. The amendment list supports the 2026-07-27 edition."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The revision list supports the effective_note statement that the code list left this standard for Standard 007 with effect 2016-04-18 (item 21), and the source_edition statement that the standard's latest amendment took effect 2024-07-22. The earlier first-effective date of the code remains unverified, as the record says."
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "uid": "ca-rtr:return",
+  "id": "return",
+  "rail": "ca-rtr",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "How does an RTR payment get sent back, and who decides?",
+  "statement": "Only the receiving participant sends money back on the RTR, and Rule 7 says when. Before the payee is credited, a return is required in a closed set of cases tied to the message, the account or the payee's own request (and allowed, as one option, for suspected malicious or harmful content), and it must start by the receiver's next business day after the Settlement Outcome Message; a law or court order that blocks crediting follows its own path with no fixed day. After crediting, the payment is final except on the Rule 7 grounds (either kind of fraud, an error by the payor or a participant, a payee who has died, or a legal duty to remove the funds), and on those grounds the receiver may return the money as soon as reasonably practicable; at the payee's own request it may do so within 90 calendar days of the original message. Every return carries a named reason in words, with no code. No RTR message for a return is shown to exist [Inference: absence; Rules 1 to 15 name no ISO 20022 return message], and the money goes back by a method the receiver uses itself, agrees with the sender, or takes from the returns procedures document.",
+  "rules": [
+    "ca-rtr:rule.return-before-crediting-by-the-next-business-day",
+    "ca-rtr:rule.return-law-or-court-order-blocks-crediting",
+    "ca-rtr:rule.decision-points-foreign-currency-account-convert-or-return",
+    "ca-rtr:rule.decision-points-malicious-or-harmful-content",
+    "ca-rtr:rule.finality-payee-funds-final-except-rule-7-cases",
+    "ca-rtr:rule.return-after-crediting-as-soon-as-reasonably-practicable",
+    "ca-rtr:rule.return-at-the-payees-request-within-90-calendar-days",
+    "ca-rtr:rule.return-every-return-names-a-rule-7-reason",
+    "ca-rtr:rule.return-made-outside-the-rtr-message-set"
+  ],
+  "exceptions": [
+    "The pacs.002 reject is not a return: before settlement the receiver may refuse a payment with one of seven coded reasons, and nothing settles (Rule 6 s.12).",
+    "Where an event beyond the receiver's reasonable control stops it crediting the payee, nothing is returned; it credits once its systems work again (Rule 7 s.5).",
+    "The sender cannot make a return happen; it can only send a Payment Return Request, which the receiver may refuse (Rule 7 ss.13 to 19)."
+  ],
+  "applies_to": "RTR Exchange payments (pacs.008) after they settle in RTR Clearing and Settlement",
+  "caveat": "The Request for Returns/Returns Procedures Document, which may describe how a return is sent, has not been read, so whether it names a message is not known. A receiver's next business day turns on its own business hours (Rule 1 s.2 defines a Participant Business Day by local business hours) [Inference]. The system is not shown to be live; launch is announced for Q4 2026.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ca-rtr:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.return-before-crediting"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.return-after-crediting"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:return"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:return"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 10 (SOR/2026-133) on Justice Laws and RTR Rules 1 to 15 as PDFs from payments.ca, read in full 2026-10-10 (Rules 3 and 11 read; Rule 11 is not cited). Every detail line is a Rule citing its own rule and section. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24; RTR Rule 1, Interpretation, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Sections 2 to 8 and 21 support the pre-crediting cases and the next business day limit after the Settlement Outcome Message, with the legal bar having no fixed day. Sections 10 to 12 support the after-crediting grounds, the as soon as reasonably practicable start and the 90 day payee request route. Sections 9 and 22 support named reasons in words with no code. Section 21 supports the three return methods. Section 5 supports the no-return event beyond control exception. Sections 13 to 19 support the sender only having a request that the receiver may refuse."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 12 supports the seven coded pacs.002 reject reasons as a refusal before settlement, distinct from a return. Section 1 supports the pacs.008 message being the only payment item the exchange carries, which with Rule 7 section 21 underlies the statement that the Rules name no return message."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 43 subsection 3 and section 45 support finality of the credited payment except in the Rule cases and the exceptional circumstances that lead to returns before crediting. Section 36 subsection 2 and section 40 subsection 2 support a rejected payment not settling."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-1-interpretation",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 2, definition of Participant Business Day, supports the caveat that a receiver next business day turns on its own local business hours, marked as inference. Section 7 supports the Returns Procedures Document being a document the Rules are read with."
+      },
+      {
+        "source": "ca-rtr:src.payments-canada-rtr-testing-and-launch",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "The page supports the caveat that launch is announced for the fourth quarter of 2026 and says nothing showing that the system is live."
+      }
+    ]
+  }
+}

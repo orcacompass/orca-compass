@@ -1,0 +1,121 @@
+{
+  "uid": "us-ach:R06",
+  "id": "R06",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Returned per ODFI's request",
+  "group": "administrative",
+  "summary": "The ODFI asked the receiving institution to send an entry back, and the receiving institution agreed. Since 2024 an ODFI may make that request for any reason.",
+  "triggers": [
+    "Originator sent an erroneous entry, such as a wrong amount, wrong account, or duplicate, and asked its ODFI to recover it",
+    "A credit was induced by fraud, such as business email compromise or a spoofed vendor banking change",
+    "A credit was originated without the originator's authorization",
+    "Any other reason the ODFI chose to request a return under the expanded rule"
+  ],
+  "actions": [
+    "Treat R06 as the answer to a request your side made. If you did not ask for it, contact your ODFI",
+    "Reconcile the returned amount against the original entry and the request",
+    "If the RDFI declines, the funds stay with the receiver and recovery becomes a matter between you and the receiver. Since 2025-04-01 the RDFI must tell the ODFI its decision or status within 10 banking days of the request",
+    "Your ODFI indemnifies the RDFI for honoring the request, and your origination agreement likely passes that exposure to you [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The return was requested, so there is nothing to retry. Send a new, corrected entry only if the original was erroneous and a correct payment is still owed."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any"
+  },
+  "caveat": "RDFI compliance with an ODFI request is voluntary. R06 is often the only network path to recover a misdirected or fraud-induced credit, and it often fails because the funds are already gone. An R06 return the ODFI did not request can be dishonored. An R06 on a debit counts toward Nacha's overall return rate because Nacha counts all return reason codes there. [Inference]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-odfi-request",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.request-for-return-indemnity"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R31"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha public rule pages: Risk Management Topics, October 1, 2024, and Risk Management Topic, April 1, 2025 (expanded Request for Return, indemnity, 10 banking day status response). Nacha Operating Rules, return reason code definitions (not consulted). Nacha public overall return rate methodology.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-10-01",
+    "effective_to": null,
+    "effective_note": "Expanded use of the ODFI Request for Return took effect 2024-10-01. The RDFI status response within 10 banking days took effect 2025-04-01. The code itself is long-standing.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the return window is undefined and set by the ODFIs request rather than a fixed deadline, and that the RDFI executes the return."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "RDFI codes table (R06 row) and the dishonored return section (R70 entry) read. Supports that the ODFI asks the RDFI to return an entry, that the RDFI chooses whether to comply, that the ODFI indemnifies the RDFI, that no return deadline is defined and the two institutions settle it, and that an R06 return the ODFI did not request can be dishonored with R70. Does not address the 2024 expansion or the ten banking day status duty."
+      },
+      {
+        "source": "us-ach:src.risk-management-topics-october-1-2024",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Technical section on the expanded ODFI request for return read. Supports that since the rule took effect on 2024-10-01 an ODFI may request a return for any reason, that the ODFI indemnifies the RDFI, that RDFI compliance stays optional, and that an RDFI must report its decision or the request status to the ODFI within ten banking days of receipt, a duty starting 2025-04-01. Does not address the return window, dishonor of an unrequested R06, or rate treatment."
+      },
+      {
+        "source": "us-ach:src.risk-management-topic-april-1-2025",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Details and Technical sections read. Supports that the RDFI duty to report its decision or the request status to the ODFI within ten banking days of receipt starts 2025-04-01, that RDFI compliance with the request stays optional, that the ODFI indemnifies the RDFI, and that the any-reason request took effect 2024-10-01. Does not address the return window or rate treatment."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Preliminary inquiry section read. Supports that the 15 percent overall return rate level counts debit entries returned for any reason except RCK, the basis for an R06 return of a debit counting toward it. The document does not name R06."
+      }
+    ]
+  }
+}

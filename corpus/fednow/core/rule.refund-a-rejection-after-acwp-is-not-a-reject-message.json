@@ -1,0 +1,54 @@
+{
+  "uid": "fednow:rule.refund-a-rejection-after-acwp-is-not-a-reject-message",
+  "id": "rule.refund-a-rejection-after-acwp-is-not-a-reject-message",
+  "rail": "fednow",
+  "class": "Rule",
+  "name": "A rejection after ACWP is not a reject message",
+  "statement": "The money moves back as a refund payment, which is a new value message with its own settlement, timeout clock and network limit check. It is not a reversal of the original entry.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.frb-operating-circular-8-2026-04-01",
+      "section": "section 9.2.5(c)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.fednow-service-operating-procedures-2026-04",
+      "section": "section 15.2.a, p.91"
+    },
+    {
+      "type": "part_of",
+      "to": "fednow:exc.refund-payment-after-an-acwp-is-rejected"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of fednow:refund by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to Operating Circular 8, section 9.2.5(c); Operating Procedures v3.6 section 15.2.a, p.91. Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out of fednow:refund by the 2026-09 Orca Core migration; no rule change identified. The line's own claim is not new on the fact's date, so effective_since is recorded as long-standing; the fact carries its own date.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version); 12 CFR 210 subpart C and 12 CFR 1005 subpart A as published on eCFR for 2026-09-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read section 9.2.5(c). Supports a refund payment being initiated after a rejection or cancellation following accept without posting."
+      },
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read sections 15.2.a, 15.2.b and 15.d. Supports funds being returned by a pacs.004 payment return that follows the same end-to-end processing as a pacs.008 and is checked against the network limit."
+      }
+    ]
+  }
+}

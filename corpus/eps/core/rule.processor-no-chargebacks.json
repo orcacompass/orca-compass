@@ -1,0 +1,54 @@
+{
+  "uid": "eps:rule.processor-no-chargebacks",
+  "id": "rule.processor-no-chargebacks",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "Processors report no chargebacks on EPS",
+  "statement": "Stripe says EPS payments cannot turn into disputes that end in chargebacks, because the buyer authenticates the payment with their bank; Adyen marks chargebacks as not supported for EPS. This is how two processors run their own EPS acceptance, not an eps rule.",
+  "rests_on": "practice",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.stripe-eps-payments",
+      "section": "Disputes section and payment method properties (dispute support)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.adyen-eps",
+      "section": "feature table (Chargebacks column)"
+    },
+    {
+      "type": "applies_to",
+      "to": "eps:txn.eps-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Stripe Docs, EPS payments, and Adyen Docs, EPS, both read 2026-09-19. Secondary sources describing processor practice.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.stripe-eps-payments",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The Disputes section and the Capabilities list (partial and full disputes unsupported) support that Stripe treats EPS as outside its dispute process because the buyer authenticates with their own bank, with no chargeback and no balance debit. A processor statement of its own handling, not an eps scheme rule."
+      },
+      {
+        "source": "eps:src.adyen-eps",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The payment method feature table has a crossed mark in the Chargebacks column for EPS (the marks are images with alternative text, read from the page HTML), which supports Adyen marking chargebacks as not supported. Processor documentation, not an eps scheme rule."
+      }
+    ]
+  }
+}

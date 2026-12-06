@@ -1,0 +1,88 @@
+{
+  "uid": "klarna-dispute:rule.fw2026-evidence-request-up-to-21-days-from-opening",
+  "id": "rule.fw2026-evidence-request-up-to-21-days-from-opening",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "FRAMEWORK_2026: the evidence request opens with the dispute and gives up to 21 days",
+  "statement": "Under FRAMEWORK_2026 there is no separate waiting period before Klarna asks for evidence: opening and the evidence request are one state (INITIATED), and the merchant has up to 21 days from the dispute's opening to answer. The exact deadline is on each dispute (representment.expires_at, also sent as evidence_response_deadline_at) and Klarna says it varies by dispute reason; Klarna may extend it and then sends a deadline-extended event, after which the merchant works to the new date. The 21 days are the same for disputes opened before and from 2026-11-01.",
+  "rests_on": "guidance",
+  "parameters": {
+    "time_window": {
+      "count": 21,
+      "unit": "calendar_day",
+      "from": "receipt",
+      "actor": "klarna-dispute:role.merchant",
+      "text": "up to 21 days from the dispute's opening; the deadline on the dispute governs and may be extended"
+    }
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "FRAMEWORK_2026 disputes"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "part_of",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Framework comparison; Phased feature rollout; Key differences from FRAMEWORK_2020; Handling deadline extensions"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "INITIATED, response deadline; Timelines"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeRepresentment.expires_at; payment.dispute.updated"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna migration guide, Disputes lifecycle and V4 API, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Disputes migration to V4; undated; read 2026-10-25; Klarna, Disputes lifecycle (V4); undated; read 2026-10-25; Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Key differences and phased rollout sections support INITIATED combining opening and the evidence request, up to 21 days from day one, the same 21 days before and from 2026-11-01, and the deadline living in representment.expires_at; deadline extension handling supports the merchant working to the new expiry."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Timelines and INITIATED section support up to 21 days, the deadline varying by dispute reason, and the deadline-extended webhook."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Update webhook schema supports the extended deadline being carried as evidence_response_deadline_at."
+      }
+    ]
+  }
+}

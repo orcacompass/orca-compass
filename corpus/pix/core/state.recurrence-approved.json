@@ -1,0 +1,64 @@
+{
+  "uid": "pix:state.recurrence-approved",
+  "id": "state.recurrence-approved",
+  "rail": "pix",
+  "class": "LifecycleState",
+  "name": "Pix Automatico recurrence: approved by the payer",
+  "summary": "The payer has authorised the recurrence, so the business's bank may now send collection instructions under it. On the messages it is confirmed by the payer (CFDB). Only in this state does the payer's bank schedule a collection; an instruction against any other status is refused (pain.014 MSUC).",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": "API Pix recurrence status APROVADA; pain.012 MandateStatus CFDB; listed under Active authorisations in the payer's app",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "pix:state.recurrence-expired"
+    },
+    {
+      "type": "precedes",
+      "to": "pix:state.recurrence-cancelled"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-the-payers-bank-schedules-within-2-hours-or-refuses"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "Annex I section 5.1 item VII, and Annex IV sections 2.1.4 and 2.1.6"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 Annex I section 5.1 item VII and Annex IV section 2.1, read 2026-09-22. The message statuses that match (PDNG, CFDB, CCLD) are in the pain.012 domain table of spi.5.12.1.zip, read the same day. The MSUC refusal is from the pain.014 domain table of the same archive.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The states are the API Pix states the Manual de Padroes para Iniciacao do Pix defines for the recurrence object.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19; SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 2.10.0 read on 2026-10-19. Annex I section 5.1 item VII supports that the approved status marks a recurrence the payer accepted. Annex V section 3.2 supports that the pain.012 status CFDB communicates the permission the payer granted for recurring payments. Annex IV section 2.3 supports that the payer's PSP schedules only collections that conform to the recurrence parameters, which carries the claim that the business's bank may send collection instructions once the recurrence is authorised. The refusal code MSUC is supported by the message definitions source."
+      },
+      {
+        "source": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "PAIN014.xlsx domain table in archive 5.12.1, read on 2026-10-19 together with the same table in archive 5.13.2 (unchanged for this code), supports the claim that a collection instruction is refused with code MSUC when the recurrence status is anything other than CFDB, the status that corresponds to the payer's confirmation, with the payer's participant filling the code. PAIN012.xlsx in the same archive supports that CFDB means confirmed by the payer."
+      },
+      {
+        "source": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 7.3 of December 2025, chapter 15 (Pix Automatico), page 83, read on 2026-10-19. Supports the record's statement of what the payer sees: the Pix Automatico menu must hold an active authorisations item listing authorisations the payer granted that are still active. Says nothing about the message codes or scheduling claims, which rest on the other sources."
+      }
+    ]
+  }
+}

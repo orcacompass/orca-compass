@@ -1,0 +1,97 @@
+{
+  "uid": "uk-open-banking:codeset.vrp-consent-status",
+  "id": "codeset.vrp-consent-status",
+  "rail": "uk-open-banking",
+  "class": "CodeSet",
+  "name": "VRP consent statuses (OBInternalConsentStatus1Code)",
+  "summary": "The five values a domestic VRP consent's Status can take. Only AWAU and RJCT can come back when the consent is first submitted. The single payment consent uses a different list, with COND and without CANC or EXPD.",
+  "values": [
+    {
+      "code": "AWAU",
+      "name": "registered, waiting for the payer to authorise it",
+      "terminal": false,
+      "signals": "uk-open-banking:state.vrp-consent-awaiting-authorisation"
+    },
+    {
+      "code": "RJCT",
+      "name": "rejected; never usable",
+      "terminal": true,
+      "signals": "uk-open-banking:state.vrp-consent-rejected"
+    },
+    {
+      "code": "AUTH",
+      "name": "authorised by the payer; payments may be made",
+      "terminal": false,
+      "signals": "uk-open-banking:state.vrp-consent-authorised"
+    },
+    {
+      "code": "CANC",
+      "name": "access stopped at the bank, by the payer or by the bank",
+      "terminal": false,
+      "signals": "uk-open-banking:state.vrp-consent-cancelled"
+    },
+    {
+      "code": "EXPD",
+      "name": "past its end date",
+      "terminal": true,
+      "signals": "uk-open-banking:state.vrp-consent-expired"
+    }
+  ],
+  "owner": "Open Banking Limited",
+  "complete": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "schema OBInternalConsentStatus1Code"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+      "section": "code set OBInternalConsentStatus1Code"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "State Model - VRP consents"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-open-banking:mandate.domestic-vrp-consent"
+    }
+  ],
+  "basis": {
+    "sources": "VRP OpenAPI v4.0.1, OBInternalConsentStatus1Code; OBL internal code set, the same list (five rows); Domestic VRP Consents resource page v4.0.1, state model. All read 2026-10-25. Names are Orca's own words. Terminal for EXPD is [Inference], as on the state record.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "VRP OpenAPI 4.0.1, OBL internal code set v4.0.1 and the domestic-vrp-consents page, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Schema OBInternalConsentStatus1Code supports the five values and that only AWAU and RJCT come back on initial submission."
+      },
+      {
+        "source": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "OBInternalConsentStatus1Code rows support the five values and the CANC and EXPD meanings."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "State Model supports the five statuses and the absence of COND for VRP consents. The EXPD terminal flag is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

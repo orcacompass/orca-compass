@@ -1,0 +1,88 @@
+{
+  "uid": "uk-bacs:rule.collector-liable-for-fraudulent-or-missing-authority-under-auddis",
+  "id": "rule.collector-liable-for-fraudulent-or-missing-authority-under-auddis",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "Under AUDDIS the service user is liable for a defective authority",
+  "statement": "AUDDIS puts the loss on the service user when a Direct Debit was collected against a forged signature or an authority the service user cannot produce. The paying PSP still refunds the payer immediately and then claims from the service user by indemnity claim, which is how the Guarantee is delivered to the payer.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-faqs",
+      "section": "AUDDIS, who's responsible if a payment is made against a fraudulent signature; what happens if a copy isn't provided"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-auddis-service-guide",
+      "section": "page 7"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs FAQs (AUDDIS answers); AUDDIS service guide page 7. Both read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk FAQs page (live page, undated); AUDDIS service guide (version 1.1, April 2021)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The AUDDIS answers support all three points: the service user is liable for a payment made against a fraudulent signature; the same liability can follow if a copy of the DDI cannot be supplied in time or the service user cannot produce it on the paying PSP's request; and under the Guarantee the paying PSP refunds the customer at once and then reclaims the amount from the service user by indemnity claim. The page is live and undated."
+      },
+      {
+        "source": "uk-bacs:src.bacs-auddis-service-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Page 7 (version 1.1, April 2021) supports the second and third points: AUDDIS leaves the Guarantee untouched, the customer's PSP stays responsible for an immediate refund after an error, and where the service user caused the error the PSP reclaims the amount from it. It does not mention forged signatures or missing authority, so the first point rests on the other sources."
+      },
+      {
+        "source": "uk-bacs:src.acquired-documentation-bacs-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The DDIC messages table, read live, supports from an independent host the AUDDIS scope of both exposures: an indemnity claim for no instruction held and one for a fraudulent or mismatched signature are each marked as applying to AUDDIS service users only, and the challenge guidance for the first lists evidence the service user itself retains. It does not itself describe the refund-then-reclaim sequence."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-help-centre-guide-to-bacs-reports-and-associ",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "This vendor help article, read live, supports from an independent host the record's refund-then-reclaim sequence: an indemnity claim advice follows a customer disputing a Direct Debit and leads to an immediate refund by the bank, with the amount reclaimed from the service user's organisation. It does not mention AUDDIS, forged signatures or missing authority."
+      },
+      {
+        "source": "uk-bacs:src.gocardless-the-direct-debit-guarantee-gocardless-com",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "A payments provider's guide, last edited September 2025, supports the third point from an independent host: the Guarantee works through the payer's bank crediting a full refund and then raising an indemnity claim, with the amount reclaimed from the collector. It is not specific to AUDDIS and does not address forged signatures."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "liability",
+  "parameters": {
+    "liability_holder": {
+      "role": "uk-bacs:role.service-user",
+      "condition": "a payment is made against a fraudulent signature or a DDI authority the service user cannot produce",
+      "text": "the service user bears the loss under AUDDIS; the paying PSP refunds the payer first and reclaims from the service user"
+    }
+  }
+}

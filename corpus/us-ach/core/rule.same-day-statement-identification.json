@@ -1,0 +1,51 @@
+{
+  "uid": "us-ach:rule.same-day-statement-identification",
+  "id": "rule.same-day-statement-identification",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Telling same day from next day on Federal Reserve statements and advices",
+  "statement": "On Federal Reserve accounting statements, same day origination and receipt post under their own accounting transaction codes, apart from next day items, with credits and debits totalled separately. FedACH puts no marker in its output files saying which window an entry settles in: the transmission deadlines and an entry's eligibility decide that, and the settlement advices separate the two. Each advice covers one settlement: the first what settles at 13:00 Eastern, the second at 17:00, the third at 18:00, a fourth only for prefunded origination, and an end of day advice for entries posting at 08:30 Eastern on a later settlement date. Files are lettered in the order created (A, B, C) by window and volume, so one bank's A file may arrive with another's B file, a file may mix same day and next day items, forward entries and returns, and advices may not match files one to one, though they always balance to Federal Reserve accounting.",
+  "rests_on": "guidance",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-same-day-ach-faq",
+      "section": "Same Day Entry Fee and Accounting: identifying items on accounting statements; Same Day ACH Transaction Transmission and Settlement; Advices and Balancing"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.settlement-same-day-settlement-clock-times"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.settlement-future-dated-settlement-clock-time"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from the public sources its sourced_from links name, each opened and read that day; the Nacha Operating Rules themselves were not consulted. The accounting transaction code values themselves are not given on the page.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-03-19",
+    "effective_to": null,
+    "effective_note": "Describes FedACH with three same day windows, in place since 2021-03-19, per the FAQ updated 2022-03-23.",
+    "source_edition": "Federal Reserve Same Day ACH FAQ (updated 2022-03-23), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-same-day-ach-faq",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Sections on same day entry fee and accounting, transmission and settlement, and advices and balancing support the record's claims in order: same day origination and receipt carry their own accounting transaction codes with credits and debits totalled apart, no settlement marker in output files with the deadlines and eligibility deciding the window and the advices separating the two, the advice sequence by settlement time including the prefunded-only fourth advice and the end of day advice for later dated settlement, file letters running in order of creation by window and volume, mixed same day and next day and forward and return content, and advices that need not match files but always balance to Federal Reserve accounting. The page is marked as updated in March 2022 and shows the third window starting 2021-03-19."
+      }
+    ]
+  }
+}

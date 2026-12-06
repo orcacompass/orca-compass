@@ -1,0 +1,55 @@
+{
+  "uid": "sepa-sct-inst:rule.messages-vop-how-an-error-answer-is-built",
+  "id": "rule.messages-vop-how-an-error-answer-is-built",
+  "rail": "sepa-sct-inst",
+  "class": "Rule",
+  "name": "How a refused payee check is answered: error body and message codes (VOP API)",
+  "statement": "From the EPC VOP API specification v1.1.1. A request the payee's PSP will not process gets an HTTP error status instead of 200. Where the payee's PSP gives details, the body follows RFC 7807 problem details with media type application/problem+json, and two of its fields are mandatory: type, a URI naming the kind of problem, and code, one of the scheme's four message codes. Optional fields can point at the part of the request at fault, explain the error at more length, give it a short title (which may be in a local language), and repeat the status. The headers X-Request-ID and X-Response-Timestamp are mandatory on an error too. The specification's table of error cases, which it presents as examples rather than a full list, pairs the codes with statuses this way, grouped by where the fault lies. In the request: FORMAT_ERROR, which covers headers as well as body and arises in three ways (the request is not readable as JSON at all; its fields are the wrong set, because one is not defined by the specification, name and identification code are both present although only one may be, or a mandatory one is left out; or a field holds a value in the wrong form, such as a badly formed IBAN) and TIMESTAMP_INVALID (a request time stamp outside the accepted period), both with 400. In the caller: CLIENT_INVALID (a caller with a valid certificate that the scheme directory does not list) and CLIENT_INCONSISTENT (the authorisation number in the caller's certificate and the BIC in the request do not match the directory), both with 401. Two rows carry no message code: a certificate that is invalid, revoked or not a PSD2 QWAC (401), and a failure inside the payee's PSP (500).",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+      "section": "sections 2.2, 4.2.8, 4.4, 4.4.1.1, 4.4.1.2, 4.4.1.3 and 4.4.2"
+    },
+    {
+      "type": "about",
+      "to": "sepa-sct-inst:msg.vop-response"
+    },
+    {
+      "type": "binds",
+      "to": "sepa-sct-inst:role.vop-responding-psp"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:codeset.vop-api-error-message-codes"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:rule.messages-vop-the-four-http-statuses"
+    }
+  ],
+  "basis": {
+    "sources": "EPC103-24 VOP Inter-PSP API Specifications 2026 v1.1.1, sections 2.2, 4.2.8 and 4.4 to 4.4.2, read 2026-10-25, with the 4.4.2 table also read in its printed layout to see which rows carry a message code. The grouping by where the fault lies is Orca's; the table's own order differs. The FORMAT_ERROR cases were restated 2026-10-25 by cause (unreadable body, wrong set of fields, wrong value), re-read against the 4.4.2 table of the EPC103-24 v1.1.1 file fetched that day, after a validator found the earlier list followed the table's five examples in nearly their own order.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-09-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 by the epc-vop batch 1 drafting session from the document named in basis, opened and read that day. effective_since is the date API 2026 v1.1.1 took effect; v1.1.1 (Annex C) clarified the media type of error responses.",
+    "source_edition": "EPC103-24 VOP Inter-PSP API Specifications 2026 v1.1.1 (issued 2026-05-04, effective 2026-09-20)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-round2-2026-10-25",
+        "notes": "Sections 4.2.8, 4.4, 4.4.1.1, 4.4.1.2, 4.4.1.3, 4.4.2 and 4.5 support every part: an error status in place of 200; an error body following the problem details standard with the problem media type where details are given; mandatory type and code and optional pointer, detail, title and status fields; the request id and response time stamp headers mandatory on an error; the error table offered as examples; FORMAT_ERROR for headers and body with its three causes (an unreadable body; a wrong set of fields, meaning an unknown field, a name sent with an identification code, or a missing mandatory field; a malformed value such as an IBAN), all with 400; TIMESTAMP_INVALID with 400; CLIENT_INVALID and CLIENT_INCONSISTENT with 401, the latter tied to the directory check of the authorisation number and BIC in section 2.4.2; and, read in the page image of the table, the certificate row (401) and the internal failure row (500) carrying no message code. The grouping in the record is its own."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "uid": "uk-open-banking:rule.hours-each-bank-chooses-to-refuse-or-roll-after-its-cut-off",
+  "id": "rule.hours-each-bank-chooses-to-refuse-or-roll-after-its-cut-off",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "Each bank chooses whether a payment order after its cut-off is refused or carried to the next working day",
+  "statement": "The standard has no opening hours and no cut-off time of its own. A bank may return a CutOffDateTime with a payment consent, and it must document what happens before and after it. It picks one of two approaches. If it refuses late orders, everything about the late payment is refused openly: the consent request, the payer's authorisation (no access token is issued and the consent is set to RJCT) and the payment order itself, so the PISP must get authorisation and the order in before the cut-off, or start again as a scheduled payment for the next working day (OBL's example is a Bacs payment tried after 16:00). If it accepts late orders, the consent, the authorisation and the order all go through and the payment is executed on the next available working day, which the PISP and payer only learn from the expected execution and settlement dates the bank may add. The times themselves are each bank's.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "CutOffDateTime Behaviour, Reject the Payment-Order and Accept the Payment-Order"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-open-banking:txn.domestic-payment"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-open-banking:exc.payment-order-after-cut-off"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:hours"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Payment Initiation API Profile v4.0.1, CutOffDateTime Behaviour with its Reject and Accept subsections, read 2026-10-25. The VRP pages read say nothing about cut-off times, so this Rule is tied to the domestic payment only. That the standard has no hours of its own is [Inference] from the absence of any in the pages read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: PIS profile page as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "CutOffDateTime Behaviour with Reject and Accept subsections supports: an optional cut-off in the consent response, the duty to document behaviour, both approaches with the steps refused or accepted, no token and RJCT on refusal, the scheduled-payment retry example, next-available-day execution and optional expected dates. The standard having no hours of its own is a marked inference."
+      }
+    ]
+  }
+}

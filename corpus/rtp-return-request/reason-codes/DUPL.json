@@ -1,0 +1,108 @@
+{
+  "uid": "rtp-return-request:DUPL",
+  "id": "DUPL",
+  "rail": "rtp-return-request",
+  "class": "ReasonCode",
+  "name": "Duplicate payment",
+  "group": "administrative",
+  "summary": "The sending participant asks for money back because the payment was a duplicate. The public TCH guidelines name DUPL as a return request reason and link it to duplicated files or payments; the receiving participant has ten banking days to respond.",
+  "triggers": [
+    "A file of payments was released into the network twice",
+    "A single payment was sent twice by the sender, the sending participant, or its service provider [Inference]"
+  ],
+  "actions": [
+    "Sending participant: send one request per duplicated payment; the network has no bulk return request (2021 guidelines, use case note 1)",
+    "Sending participant: when a whole batch of duplicates has gone out, deal directly with each receiving participant affected on how to recover, and let TCH know straight away (2021 guidelines, lessons learned)",
+    "Sending participant: consider the standard optional indemnity, which the guidelines expect to accompany DUPL often",
+    "Receiving participant: answer within ten banking days; if only some of the money is still in the account, return that part rather than refuse the request (2021 guidelines item 2)",
+    "Everyone: since an RTP payment cannot be recalled once sent, the defence is controls in every sending channel that catch a duplicate before it is released"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Not after a negative response with reason CUST (Operating Rules VII.D.4), unless TCH requires it. The 2021 guidelines (item 8) allow one more request: for the balance after a partial return, after a NOAS answer or no answer within ten banking days, or where the parties agree."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a settled RTP credit transfer that duplicated another"
+  },
+  "caveat": "An RTP payment is final and irrevocable once accepted, and the sender cannot cancel it (Operating Rules I.E, III.E). A Request for Return of Funds is a non-financial message, not a cancellation, not a debit, and not an ACH-style return (VII.D). The receiving participant must answer it but need not return funds (VII.D.1). If funds come back, they travel as a new payment, never a reversal: a wire, an ACH credit, another RTP credit transfer or, discouraged by the guidance, a check (2021 guidelines item 4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.request-for-return-of-funds"
+    },
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.response-to-a-request-for-return-of-funds"
+    },
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.return-of-funds-as-a-new-payment"
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.sending-participant-debtor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.receiving-participant-creditor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.request-within-60-calendar-days-as-a-guideline"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.answer-within-10-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.return-within-2-business-days-of-a-yes-as-a-guideline"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:TECH"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:CUST"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:NOAS"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule II.J.1 (duplicate payment is a recognized error), VII.D, VII.D.1, VII.D.2 (ten banking days), VII.D.4. TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), use case note 1, items 2, 4, 5, 6 (names DUPL and pairs it with duplicated files), 8, and lessons learned. BNY ISO 20022 webcast Module 7, camt.056 and camt.029 (September 2020, secondary, cross-border CBPR+ context) for the generic ISO code name only: DUPL is the ISO code Duplicate Payment. The Operating Rules do not name DUPL; its RTP meaning is taken from the guidelines and the ISO name [Inference]. Group administrative chosen because a duplicate is a processing error on the sending side, not a funds, account, or authorization problem. Restated 2026-10-10 under the cite-do-not-reproduce rule: actions 1, 3 and 4, which tracked the 2021 guidelines' lessons learned and item 2 clause by clause, the retry rule's list of the item 8 conditions in the guidelines' order, and the caveat's list of payment methods in the item 4 order; they were compared with the the 2021 guidelines, fetched and read again on 2026-10-10, and rewritten in Orca's own structure with the same meaning. The record stays draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2019-11-18",
+    "effective_to": null,
+    "effective_note": "The ten banking day response deadline took effect 2019-11-18 (then Rule VII.C.2, now VII.D.2). The date DUPL became a permitted RTP code is not stated in any public source read [Unverified].",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VII.D.2; TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), items 5, 6, 8",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp-return-request:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Rule VII.D.2 supports the ten banking day response (DUPL is not among the exempt codes), VII.D.1 supports the answer without any duty to return, VII.D.4 supports the CUST resubmission bar in the retry text, III.E and I.E support the finality line in the caveat, and VII.D supports the request not being a cancellation. The Operating Rules do not name DUPL; its meaning comes from the guidelines. Read in the edition effective 2026-06-01; unchanged in the edition effective 2026-10-04."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Operating guideline 6.I supports DUPL being named as a return request reason tied to duplicated files and the indemnity being expected to accompany it; use case note 1 supports one request per payment and no bulk request; the lessons learned page supports the controls in every sending channel, direct work with affected banks and informing TCH; guideline 2 supports returning part of the money where only part remains; guideline 8 supports the further request cases; guideline 4 supports the payment methods in the caveat. The record marks as inference the trigger of a single payment sent twice and says the date DUPL became permitted is unverified; the effective date comes from the ten banking day rule. Guidance, not a rule."
+      }
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "uid": "paypal-dispute:CANCELED_RECURRING_BILLING",
+  "id": "CANCELED_RECURRING_BILLING",
+  "rail": "paypal-dispute",
+  "class": "ReasonCode",
+  "name": "Canceled recurring billing",
+  "group": "consumer-dispute",
+  "summary": "The buyer says they were charged under a subscription or other recurring payment after cancelling it. PayPal spells the value the American way. The US agreement gives the buyer a stop right on recurring automatic payments and puts duties on sellers that take them, so this reason usually turns on whether and when the buyer cancelled. Filed with PayPal (channel INTERNAL) it is decided by PayPal; the value also labels a card chargeback or bank reversal for the same complaint (channel EXTERNAL), which the issuer or bank decides.",
+  "triggers": [
+    "A recurring charge arrived after the buyer cancelled the billing agreement or subscription in PayPal or with the seller",
+    "Seller restarted a stopped recurring payment without new written authorisation",
+    "Buyer asked the card issuer to charge back a recurring card-funded PayPal payment (arrives as EXTERNAL)"
+  ],
+  "actions": [
+    "Check dispute_channel first: INTERNAL is decided by PayPal, EXTERNAL by the card issuer or bank",
+    "Check the cancellation date against the charge date: a personal account holder's stop is due at least 3 Business Days before the payment",
+    "If the charge was wrong, refund it through PayPal and give the refund identifier as PROOF_OF_REFUND evidence",
+    "If it was owed, give the subscription or billing agreement terms and the cancellation record as OTHER evidence",
+    "Keep the seller duties in view: prior authorisation for amount, frequency and duration; an easy online cancellation route for online sign-ups; no restart without written authorisation; and 10 days' notice when amounts vary",
+    "Answer by the seller_response_due_date; a seller that misses it loses the case to the buyer"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "INTERNAL: a seller that loses PayPal's decision may appeal through PRE_ARBITRATION and then ARBITRATION within the appeal period PayPal sets. EXTERNAL: PayPal forwards the seller's response to a chargeback through the card network to the card issuer for its decision (PayPal developer guide, Disputes Overview, External disputes); whether the seller gets a further round, and how a bank reversal is answered, are [Unverified: no source read states them]. Do not charge the buyer again under the cancelled agreement without new written authorisation."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Recurring and automatic payments under the US User Agreement; channel INTERNAL and EXTERNAL"
+  },
+  "caveat": "Cancelling stops future payments only; the buyer may still owe the seller for goods or services received or already authorised. UK and Irish accounts treat an unexpected billing agreement payment as a problem to raise within eight weeks, with PayPal answering within ten Business Days (PayPal User Agreement (UK), 2026-07-15, and (Ireland), 2026-01-22, Resolving Problems).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.buyer-stops-a-recurring-automatic-payment"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.buyer-opens-a-dispute-with-paypal-internal"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.seller-responds"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.buyer-personal-account",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.buyer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.seller",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.card-issuer-or-buyers-bank",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.stop-a-recurring-payment-3-business-days-ahead",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+          "section": "Automatic payments (buying part)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.open-a-dispute-no-window-stated-for-this-reason"
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.seller-responds-by-the-response-due-date",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+          "section": "schema dispute, property seller_response_due_date"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.external-window-set-by-the-card-or-bank-rail"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:CREDIT_NOT_PROCESSED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:INCORRECT_AMOUNT"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.2"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0), schemas dispute_reason, dispute_channel, dispute (seller_response_due_date); PayPal User Agreement (US), last updated 2026-09-14 (https://www.paypal.com/us/legalhub/paypal/useragreement-full), Automatic payments (buying part) and Accepting preauthorized payments; PayPal developer guide, Dispute reasons and evidence and Disputes Overview (undated); PayPal User Agreement (UK), 2026-07-15, and (Ireland), 2026-01-22, Resolving Problems. Nothing is quoted. Medium because PayPal's agreements do not say how this reason is handled when filed with PayPal; the stop right and seller duties are stated directly.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Stop right and seller duties dated from the US User Agreement edition read (last updated 2026-09-14). The value is in Disputes 1.11 (repository last pushed 2026-04-07) and unchanged in the served 1.12. The date the value first took effect is unknown.",
+    "source_edition": "Disputes 1.11 (1.12 served); PayPal User Agreement (US) 2026-09-14; developer guide as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The reason enumeration supports the value and its meaning of a charge after a subscription or recurring transaction was cancelled, with the American spelling. The channel enumeration supports the INTERNAL and EXTERNAL split, the seller response due date field supports the last action (the dispute closes in the customer's favour if the merchant does not answer by then), and the lifecycle stages support the appeal stages named in the retry guidance."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Automatic payments supports the summary and actions: a personal account holder can cancel a recurring payment 3 Business Days or more before the next one and PayPal is liable if it fails to act on a timely order, cancelling stops future payments under that seller agreement but leaves what the buyer already owes, and a varying amount needs 10 days notice. Accepting preauthorized payments supports the seller duties: prior authorisation of amount, frequency and duration, a simple online cancellation procedure for online sign-ups, no restart without written authorisation, and the stop ability up to 3 Business Days ahead."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Supports the summary and the rewritten EXTERNAL sentence of the retry guidance: billing or subscription errors are a buyer issue handled directly as claims, an internal dispute is adjudicated by PayPal, and in an external dispute the bank or card issuer adjudicates while PayPal forwards the merchant's response through the card network to the issuer. The guide says nothing about a further round or how a bank reversal is answered, so those Unverified markers are honest."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-lifecycle",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Claim stage supports the INTERNAL retry guidance: a merchant can appeal an unfavourable decision first in PRE_ARBITRATION and then in ARBITRATION, each within an appeal period."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-dispute-reasons-and-evidence-2026-06-05",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The section for the reason supports the evidence actions: proof of refund by refund identifier, and other evidence such as a subscription agreement."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-uk-2026-07-15",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Resolving Problems supports the UK half of the caveat: an unexpected billing agreement payment is a named problem, PayPal reimburses or explains within ten Business Days after being told, and there is an eight week reporting limit, which the agreement pairs with a second ground that the caveat leaves out."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-ireland-2026-01-22",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Resolving Problems supports the Irish half of the caveat on the same terms as the UK agreement: an unexpected billing agreement payment, the eight week limit and the ten Business Day answer."
+      }
+    ]
+  }
+}

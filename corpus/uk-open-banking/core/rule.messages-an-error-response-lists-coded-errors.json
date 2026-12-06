@@ -1,0 +1,80 @@
+{
+  "uid": "uk-open-banking:rule.messages-an-error-response-lists-coded-errors",
+  "id": "rule.messages-an-error-response-lists-coded-errors",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "A refused API call returns an error body listing one or more coded errors",
+  "statement": "When a bank refuses a call it answers with OBL's error structure (OBErrorResponse1), and every technical or business validation failure has to come back this way; the same reason may also be written into the consent's status reason. The body holds an Errors array with at least one entry, so one refusal can report several faults at once. Each entry must carry an ErrorCode, a four-character value from OBL's list OBExternalStatusReason1Code, which mixes OBL's own U-codes with ISO 20022 and Faster Payments codes (the data dictionary's illustrative value, AC17, is not among the 330 values of that list in the v4.0.1 code set file); it may add the JSON path of the offending field, a link to help, and a free-text Message of up to 500 characters that OBL leaves unstandardised, so the Message means nothing across banks. An optional Id of up to 40 characters identifies the error instance for audit. The top-level Code and Message fields are deprecated in v4. In OBL's worked example a 400 carries two entries, U004 for a missing field and U027 for an unsupported account scheme. Before v4 the same errors were namespaced strings (UK.OBIE.Field.Missing and the like); OBL's example still shows such a string inside the free-text Message.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Errors (API Calls); Error Response Structure and its data dictionary; Usage Examples, JSON Error Response"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "schemas OBError1, OBErrorResponse1 and OBExternalStatusReason1Code"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+      "section": "ISO 20022 (changes from version 4); ISO 8583 (Faster Payments status codes in OBExternalStatusReason1Code)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+      "section": "code set OBExternalStatusReason1Code (330 rows; U004, U027)"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-open-banking:exc.api-error-response"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Read/Write Data API Profile v4.0.1: Errors, Error Response Structure with its data dictionary, and the JSON Error Response example; VRP OpenAPI v4.0.1 schemas OBError1, OBErrorResponse1 and OBExternalStatusReason1Code; Domestic Payment Message Formats v4.0.1, ISO 20022 section, on four-character re-coding from version 4. All read 2026-10-25. The make-up of OBL's list (OBL, ISO 20022 and Faster Payments codes) is from the code set CSV and the Message Formats page.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01. Four-character codes date from version 4 (v4.0 was released 2024-06-28 per OBL's release list); an ASPSP still on v3.1.x returns the older namespaced strings.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: R/W Data API Profile page and VRP OpenAPI file 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Errors, Error Response Structure and the JSON error example support the structure, mandatory error array and code, optional path and url, unstandardised message, optional id, deprecated top-level fields, the worked example with two coded entries, and all validation errors being returned this way."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Schemas OBError1, OBErrorResponse1 and OBExternalStatusReason1Code support the four-character type and the length limits."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "ISO 20022 and ISO 8583 sections support the v4 recoding to four characters and Faster Payments codes in the list."
+      },
+      {
+        "source": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "OBExternalStatusReason1Code rows support the 330 values, the mixed makeup, and AC17 not being among them. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "uid": "apple-pay:exc.merchant-ignores-the-transaction",
+  "id": "exc.merchant-ignores-the-transaction",
+  "rail": "apple-pay",
+  "class": "Exception",
+  "name": "Merchant ignores the transaction after a failed token check",
+  "summary": "The merchant or its payment processor checks an Apple Pay payment token and the check fails: the signature does not verify, a hash does not match, the signing time is more than five minutes from the transaction time so the token may be a replay, a payment with the same transaction identifier is already processed, or the currency, amount or application data do not match the original payment request.",
+  "money_moves": false,
+  "outcome": "The merchant ignores the transaction, which the reference states twice as the outcome of a failed check. Nothing is presented to the card network, so the payment does not happen. The reference sets no message back to Apple or to the cardholder, and none was found [Unverified].",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "apple-pay:role.merchant"
+    },
+    {
+      "type": "decided_by",
+      "to": "apple-pay:role.merchant"
+    },
+    {
+      "type": "governed_by",
+      "to": "apple-pay:rule.signature-and-decryption-checks"
+    },
+    {
+      "type": "governed_by",
+      "to": "apple-pay:rule.token-signing-time-five-minutes"
+    },
+    {
+      "type": "governed_by",
+      "to": "apple-pay:rule.duplicate-transaction-id-check"
+    },
+    {
+      "type": "governed_by",
+      "to": "apple-pay:rule.merchant-verifies-then-processes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "steps 1, 5, 6 and 7"
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, steps 1 to 7, read in full 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The reference carries no date or version, so when this text took effect cannot be given [Unverified].",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read steps 1 to 7 of the verification procedure in the saved page data of 2026-09-20. Supports, in the record's order: the merchant or processor runs the checks; the failing conditions are an invalid signature or hash mismatch (step 1), a signing time more than five minutes from the transaction time flagged as a possible replay (step 1), an already processed transaction identifier (step 5), and a mismatch of currency, amount or application data against the original request (step 6); the stated outcome in steps 1 and 7 is to ignore the transaction. That nothing reaches the network follows from not processing it, and the absence of any message back is marked unverified in the record."
+      }
+    ]
+  }
+}

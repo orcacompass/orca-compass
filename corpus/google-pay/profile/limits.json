@@ -1,0 +1,76 @@
+{
+  "uid": "google-pay:limits",
+  "id": "limits",
+  "rail": "google-pay",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What limits does Google Pay put on a payment or a merchant?",
+  "statement": "No amount limit of Google's own was found in the pages read. The amount rule Google does set runs the other way: a merchant may not set a minimum or a maximum purchase amount specific to a buyer paying through the API, may not add a surcharge specific to such a buyer, and may not ask that buyer for card or other instrument account numbers on top of what the API returns. The rest of the limits are on what may be sold and by whom. The API may be used only for a payment a buyer starts for a genuine sale of the merchant's own products or services, not to move money that does not come from such a purchase; a merchant whose primary type is non-profit may take donations; digital goods may be sold through a web browser but not through mobile applications; and a merchant in regulated financial services warrants that it holds the licences. The acceptable use policy adds a long list of restricted products and services, and bars the staged wallet case where a second payment completes the first or a substitute merchant of record stands in. Google may change that policy at any time and enforce it at its sole discretion.",
+  "rules": [
+    "google-pay:rule.no-buyer-specific-minimum-maximum-or-surcharge",
+    "google-pay:rule.bona-fide-sale-only",
+    "google-pay:rule.restricted-products-and-services",
+    "google-pay:rule.no-staged-wallet-behind-google-pay",
+    "google-pay:rule.google-may-take-corrective-action",
+    "google-pay:rule.card-filtering-parameters"
+  ],
+  "exceptions": [
+    "A merchant whose primary product or service type is non-profit, and which meets its own legal and other requirements, may use the API to receive donations.",
+    "Gambling is allowed only in certain limited geographies and for restricted integration types, and financial or healthcare services only where the partner holds the relevant licence or supervision.",
+    "A merchant may narrow what a buyer can choose through its own card parameters: card networks, prepaid and credit cards, and an issuer country allow list or block list, which are mutually exclusive.",
+    "Any amount limit on the payment itself is the card's and the network's, not the wallet's."
+  ],
+  "applies_to": "Google Pay used to pay a merchant with a credit, debit or prepaid card, on the web, in the two forms the API returns: a card stored as an Android device token (CRYPTOGRAM_3DS) and a card stored on file with the user's Google Account (PAN_ONLY). Not Google's stored balance or bank transfer features, not Google Pay in India, not Google Wallet passes, and not a purchase from Google itself.",
+  "caveat": "No amount limit means none was found in these pages, not that none exists. The restricted list is Google's own categories described in Orca's structure, not a reproduction of the policy, and Google states its list is not exhaustive.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:limits",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:limits",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:limits",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Google Pay API Terms of Service sections 2 and 4; Google Pay and Wallet APIs Acceptable Use Policy, read in full; request objects reference; read 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2021-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Google pages saved that day. The date is the effective date the Google Pay API Terms of Service state for themselves; the developer pages carry their own last-updated dates and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Google Pay API Terms of Service, effective 2021-03-01 as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.google-pay-api-tos",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21, Sections 2 and 4. The live page is now headed Google Pay Acceptance Terms of Service, effective 2026-10-15, a later edition than the 2021-03-01 text the record cites; section 4 also gained a fourth bar on using the personal information for authentication or identity checks, which the record does not list but does not contradict. Supports, in the record's order: a merchant may not set a buyer-specific minimum or maximum purchase amount, may not add a buyer-specific surcharge, and may not require extra card or instrument account numbers beyond what the API supplies; use is limited to a payment an End User starts for a bona fide sale of the merchant's goods or services; a non-profit merchant may take donations; digital goods are covered only for web-browser transactions and not mobile applications; regulated financial services use carries a warranty of licences."
+      },
+      {
+        "source": "google-pay:src.acceptable-use-policy",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page states effective 2026-10-21; a prediction markets section was added that day and is not covered by the record). Supports: the policy carries a long non-exhaustive list of restricted products and services; financial services are barred unless the partner holds a licence from, or is supervised by, a competent national authority, and the same section bars a second payment made to complete the first and a substitute merchant of record; healthcare is barred unless licensed or supervised or delivered through certified people or bodies; gambling is allowed only in certain limited geographies and for restricted integration types; Google may expand or edit the policy at any time and enforces it at its sole discretion."
+      },
+      {
+        "source": "google-pay:src.web-request-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page last updated 2026-10-20), whole page searched for any amount ceiling or floor and Card Parameters read. Supports: no purchase amount limit of Google's own appears in the request objects (the only limits are on text lengths and button sizes); the merchant may narrow choice by card network, by switching off prepaid or credit cards, and by an issuer country allow list or block list, which are mutually exclusive; credit cards are a required setting for United Kingdom gambling merchants."
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "uid": "uk-bacs:exc.ddi-amended-or-cancelled",
+  "id": "exc.ddi-amended-or-cancelled",
+  "rail": "uk-bacs",
+  "class": "Exception",
+  "name": "DDI amended or cancelled (ADDACS)",
+  "summary": "A change to a live DDI is passed by the paying PSP to the service user as an ADDACS advice with a reason code. Pay.UK's guide names three cases: the customer cancels or moves within the same bank, the customer moves to a new bank, and the paying bank cancels the DDI. Vendor code tables add disputed notices, amended details and reinstatement [Inference from those tables]. ADDACS is also how an account switch reaches the service user. No money moves on the advice itself.",
+  "money_moves": false,
+  "outcome": "The service user receives the amendment or cancellation as an advice in a report and must apply it, so that later collections are not sent against an instruction that no longer stands.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.addacs-advices-available-from-0800-next-working-day"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.central-redirection-covers-full-switches-only"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.payer-may-cancel-direct-debit-at-any-time"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-addacs-page",
+      "section": "the page body"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-addacs-guide",
+      "section": "pages 3 and 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-iso20022-translation-guide",
+      "section": "section 10.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.payuk-bacs-system-principles-v18",
+      "section": "section 6, Bacs Messaging Service"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs ADDACS page; ADDACS guide pages 3 and 4; ISO 20022/Bacs Translation Guide section 10.3; Bacs System Principles v18 section 6. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk ADDACS page (live page, undated); ADDACS guide (copyright line 2019); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017); Bacs System Principles v18 (2 January 2026)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 6, Bacs Messaging Service, supports ADDACS as the advice service that tells Direct Debit service users of changes to and cancellations of the DDIs they lodged, that every advice carries a reason code, that the Current Account Switch Service and Bulk Payment Redirection Service can also generate ADDACS advices, and that advices are messages compiled into reports for the service user, which fits the record's remark that no money moves on the advice. Version 18, January 2026."
+      },
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 10.3 of the version 1.1 guide (29 November 2017) supports the three cases the record names for an ADDACS advice: the customer cancels or moves within the same bank, the customer moves to a new bank, and the paying bank cancels the DDI. It also supports that Bacs and the account switch service generate ADDACS advices in redirection cases. The guide is from 2017 and no later Pay.UK text restates the three cases."
+      },
+      {
+        "source": "uk-bacs:src.bacs-addacs-page",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The live ADDACS page supports ADDACS as an electronic message to service users that a DDI was changed, with cancellation and an account moved under the Current Account Switch Service or Bulk Payment Redirection Service as the examples, delivered as reports. The page is undated."
+      },
+      {
+        "source": "uk-bacs:src.acquired-documentation-bacs-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The ADDACS table on this vendor page supports the record's remark that vendor code tables add three further changes beyond the Pay.UK cases: an advance notice disputed, an instruction amended, and a cancelled instruction reinstated. It also supports that an ADDACS advice carries a reason code for each case. The page shows a relative update stamp of about two months at the time it was read, not a date."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

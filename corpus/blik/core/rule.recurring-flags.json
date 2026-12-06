@@ -1,0 +1,59 @@
+{
+  "uid": "blik:rule.recurring-flags",
+  "id": "rule.recurring-flags",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Recurring payment flags and the one public BLIK error code",
+  "statement": "A merchant can send refuseNoPayId set to true so BLIK rejects the transaction when the user's bank does not support recurring payments, and handle the error. Without that flag, and with such a bank, a set-up carried on a transaction above zero is shown to the user as a plain payment without the recurring invitation, while a zero-amount set-up is rejected by BLIK with error code ER_PAYID_UNHANDLED and never reaches the bank. The NODELAY flag (models A and O) skips the 72 hour retry period. Every acquirer must support both flags.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-recurring-payments-introduction",
+      "section": "refuseNoPayID mechanism; NODELAY flag"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.acquirer"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.recurring"
+    },
+    {
+      "type": "part_of",
+      "to": "blik:exc.decline"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK Recurring Payments introduction page, read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "BLIK Recurring Payments introduction page (undated) as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.blik-recurring-payments-introduction",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Recurring Payments Introduction page read on 2026-10-19, refuse flag and NODELAY sections. Supports, in the record's order: a merchant that sends the refuse flag as true gets the transaction rejected by BLIK when the identified bank lacks recurring support, and can handle the error; without the flag and with such a bank, a set-up carried on a transaction above zero is shown as a plain payment without the invitation; a zero-amount set-up is rejected by BLIK with the error code ER_PAYID_UNHANDLED and never forwarded to the bank; the NODELAY flag, available in models A and O only, skips the 72 hour period; all acquirers must support both flags. This is the only error code named on the Introduction page or the three model pages, which fits the record's title."
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "uid": "paypal:return",
+  "id": "return",
+  "rail": "paypal",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "How can money come back after a PayPal payment, and who decides?",
+  "statement": "Apart from a refund the seller chooses to give (see the refund fact), money goes back to a PayPal payer through one of three processes, and each has a different decider. A claim filed with PayPal under its buyer protection program is decided by PayPal. A chargeback filed with the card issuer that funded the payment is decided by that issuer under card network rules, with PayPal only passing evidence along. A reversal through the payer's bank is handled by the bank, which asks PayPal to reverse the payment (PayPal's developer guide lists ACH returns among what the bank or card issuer manages); [Inference: the bank rail's own rules govern it, which no source read states]. PayPal's dispute interface labels the first INTERNAL and the other two EXTERNAL, and uses the same ten reason values for all of them, so the reason alone never says which process is running. A card-funded buyer must choose between PayPal and the card issuer; the two cannot run together.",
+  "rules": [
+    "paypal:rule.return-claim-with-paypal",
+    "paypal:rule.return-filing-windows-for-a-paypal-claim",
+    "paypal:rule.return-card-chargeback",
+    "paypal:rule.return-bank-reversal",
+    "paypal:rule.return-one-path-at-a-time",
+    "paypal:rule.return-channel-and-stage-labels",
+    "paypal:rule.return-pre-chargeback-alert"
+  ],
+  "exceptions": [
+    "UK accounts: the Buyer Protection page frames three options, a PayPal claim, a card issuer claim or other statutory rights, and says a PayPal claim that is denied or closed does not stop the buyer relying later on card issuer or statutory rights; a buyer who goes to the issuer first still cannot claim with PayPal later (PayPal's Buyer Protection Program (UK), last updated 2026-09-07).",
+    "Irish accounts funded from a bank: the payer keeps an 8-week right to reclaim a SEPA Direct Debit from their own bank (PayPal User Agreement (Ireland), 2026-01-22, Linking and Unlinking a Funding Source).",
+    "UK and Irish accounts: unexpected billing agreement payments, incorrect payments and unauthorised transactions are raised under the agreement's Resolving Problems section, not under Buyer Protection (PayPal User Agreement (UK), 2026-07-15, and (Ireland), 2026-01-22, Resolving Problems).",
+    "No PayPal claim lies for friends and family payments, payments not sent from the buyer's PayPal account, payouts, bill payment services, and several excluded categories such as vehicles, real estate and cash equivalents (PayPal's Purchase Protection Program (US), 2026-01-26, Ineligible Items and Transactions).",
+    "Agreements for regions other than the US, the UK and Ireland were not read."
+  ],
+  "applies_to": "Goods and services payments made from PayPal accounts under the US User Agreement; UK and Irish accounts as noted in exceptions",
+  "caveat": "Never apply PayPal's 180-day, 30-day or 20-day figures to an EXTERNAL case: a card chargeback runs on the card network's time limits (PayPal's developer guide, Disputes Overview), and [Inference: a bank reversal runs on the time limits of the bank's own rail; no source read states it].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "paypal:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_RECEIVED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:UNAUTHORISED"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MD06"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19 with a plain fetch: PayPal's Purchase Protection Program (US), last updated 2026-01-26 (https://www.paypal.com/us/legalhub/paypal/buyer-protection), in full; PayPal User Agreement (US), PayPal, Inc., last updated 2026-09-14, section Payments that are invalidated and reversed; PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0); PayPal developer guide, Disputes Overview (https://developer.paypal.com/disputes/overview.md, undated); PayPal's Buyer Protection Program (UK), 2026-09-07; PayPal User Agreement (UK), 2026-07-15, and (Ireland), 2026-01-22. Nothing is quoted. High because the three paths, their deciders and the choice rule follow directly from PayPal's agreements; the two guidance lines are marked. Restated 2026-10-07 under the cite-do-not-reproduce rule: the detail lines Claim with PayPal and One path at a time tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Dated from the US User Agreement edition read (last updated 2026-09-14). The US Purchase Protection page was last updated 2026-01-26, the UK Buyer Protection page 2026-09-07. The specification is Disputes 1.11 in PayPal's repository (last pushed 2026-04-07); the developer site serves 1.12 with the same channel and stage values. The US Policy Updates page (last updated 2026-08-06) listed no notice with a later effective date on 2026-09-19.",
+    "source_edition": "Purchase Protection (US) 2026-01-26; PayPal User Agreement (US) 2026-09-14; Disputes 1.11; UK Buyer Protection 2026-09-07; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-purchase-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Read against the whole record. Online Dispute Resolution Process and Opening Disputes: Timeframes support the PayPal claim path and the 180, 30 and 20 day figures the caveat tells readers not to carry to external cases. Dispute with PayPal or Your Card Issuer supports the card-funded buyer choosing between PayPal and the issuer, not running both, issuer first closing the PayPal route, a lost PayPal claim leaving the issuer route, and PayPal covering a shortfall caused by its own delay. Ineligible Items and Transactions supports the exception on payments with no PayPal claim (friends and family, payments not sent from the buyer account, payouts, bill payment, vehicles, real estate, cash equivalents)."
+      },
+      {
+        "source": "paypal:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Parties involved in dispute management and Types of external disputes support the new bank reversal wording: the bank requests that PayPal reverse a payment, and the guide lists ACH returns among what the bank or card issuer manages. They also support the card path (issuer decides, PayPal passes the merchant response and evidence through the card network) and the caveat that a card chargeback runs on the card network's timelines. Nothing in the guide says the bank rail's own rules or time limits govern a bank reversal, so those two points stay marked inferences in the record, which is honest."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Payments that are invalidated and reversed and the dispute fee section support the three reversal processes (a claim with PayPal, a card chargeback decided by the issuer, a bank reversal that PayPal investigates for fraud) and the seller bearing them."
+      },
+      {
+        "source": "paypal:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The channel enumeration supports the INTERNAL and EXTERNAL labelling (a customer filing with PayPal versus with a card issuer or bank), and the dispute reason enumeration lists exactly ten values, which every channel uses, so the reason alone does not identify the process."
+      },
+      {
+        "source": "paypal:src.paypal-buyer-protection-program-uk-last-updated-2026-09-07",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Supports exception 1: three options (a PayPal claim, a card issuer claim, other statutory rights), no PayPal claim at the same time as an issuer claim, a denied or closed PayPal claim not blocking later issuer or statutory rights, and an issuer dispute first ruling out a later PayPal claim."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-uk-2026-07-15",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Resolving Problems supports the third exception for UK accounts: unexpected billing agreement payments, incorrect payments and unauthorised transactions go through that section and not through Buyer Protection."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-ireland-2026-01-22",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Linking and Unlinking a Funding Source supports the exception on Irish bank funding: a SEPA Direct Debit mandate and the payer keeping a right to claim a refund from their own bank for 8 weeks after the debit. Resolving Problems supports the same third exception as the UK agreement, that unexpected billing agreement payments, incorrect payments and unauthorised transactions are handled there."
+      }
+    ]
+  }
+}

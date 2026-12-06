@@ -1,0 +1,53 @@
+{
+  "uid": "co-bre-b:messages",
+  "id": "messages",
+  "rail": "co-bre-b",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages, formats, timestamps and directories carry an order?",
+  "statement": "Systems exchange settlement messages with the MOL, and with each other, in ISO 20022 over API-REST in JSON; directory traffic, including the participant-to-directory link, is JSON over API-REST; on the participant-to-system clearing link the Bank requires timestamps and the standardised error list without naming a message standard [Inference, 2026-11-01]. A key is looked up first in the payer's own federated directory and only then in the Bank's central directory, and a key that resolves to another system turns the order into an inter-system order. Clocks follow Colombia's legal-time service, timestamps are kept and added along the flow with named marks, and a federated directory holds a fixed minimum record per key. The message formats are in technical specification documents the Bank sends to administering entities when they join (the circulars describe confidentiality undertakings at onboarding); Orca found no public error code list and infers the lists sit in those documents [Inference, 2026-11-01].",
+  "rules": [
+    "co-bre-b:rule.iso-20022-sobre-api-rest-entre-spbvi-y-mol",
+    "co-bre-b:rule.mensajeria-de-directorios-en-json",
+    "co-bre-b:rule.conexion-participante-easpbvi-y-etiquetas-opcionales",
+    "co-bre-b:rule.marcas-de-tiempo-y-hora-legal",
+    "co-bre-b:rule.marcas-de-tiempo-de-pago-y-de-llaves",
+    "co-bre-b:rule.estructura-minima-del-directorio-federado",
+    "co-bre-b:rule.orden-de-consulta-de-los-directorios",
+    "co-bre-b:rule.contenido-sincronizacion-y-controles-del-dice",
+    "co-bre-b:rule.codigos-de-error-no-publicos",
+    "co-bre-b:rule.documentos-tecnicos-confidenciales"
+  ],
+  "exceptions": [
+    "Only two ISO 20022 message names appear in public text, a pacs.028 status query and its pacs.002 answer in the time-out flow.",
+    "Orca holds no reason code records for this rail because it found no public code list.",
+    "The pre-MOL timestamp tables of DSP-465 Anexo 5 describe a flow that is historical once the MOL runs [Inference]."
+  ],
+  "applies_to": "Messages between participants, administering entities, the federated directories, the Bank's MOL and the Bank's DICE in the Colombian low-value immediate payment systems",
+  "caveat": "The interbank message format is not public, so this fact is capped at medium and records no field layouts, message versions or code values.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "au-npp:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Synthesis of the Rules it lists, drafted from Res. 6 de 2023, DSP-465, DSP-470 and DSP-471 (editions in currency.source_edition); read 2026-11-01. Decreto 2555 de 2010 not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-06",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-11-01 in Orca Core form. The date is that of sheets 18-A5-15 and 18-A5-16 of DSP-465, which the circular of 2026-08-06 replaced and put in force on publication, and on which part of this record rests; the other circular sheets cited are dated 2026-03-31, and the in-force clause of the 2026-03-31 issues is not reproduced in the compendia [Unverified]. The provisions of Res. Externa 6 de 2023 cited have been in force since 2023-10-31.",
+    "source_edition": "Resolución Externa No. 6 del 31 de octubre de 2023, Boletín de la Junta Directiva No. 40 of 2023-10-31; PDF of 15 pages read in Spanish on 2026-11-01; Compendium of Circular Reglamentaria Externa DSP-465, text of 2026-03-31 (Document OT/PF/MAR/2026/128045) with sheets 18-A5-15 and 18-A5-16 of 2026-08-06 (Document OT/PF/AUG/2026/148649); PDF of 102 pages read in Spanish on 2026-11-01; Circular Externa Operativa y de Servicios DSP-470 of 2026-03-31 (Document OT/PF/MAR/2026/128135); PDF of 35 pages read in Spanish on 2026-11-01; Circular Externa Operativa y de Servicios DSP-471 of 2026-03-31 (Document OT/PF/MAR/2026/128184); PDF of 48 pages read in Spanish on 2026-11-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "uid": "affirm-dispute:codeset.dispute-statuses",
+  "id": "codeset.dispute-statuses",
+  "rail": "affirm-dispute",
+  "class": "CodeSet",
+  "name": "Affirm dispute statuses (Disputes API V3)",
+  "summary": "Affirm's own dispute policy, not a scheme. The five status values of an Affirm dispute in Disputes API V3, exactly as Affirm writes them. Two are open and three are closed. They replaced V1's five statuses one for one: won became closed_merchant_favor, lost became closed_customer_favor, partially_won became closed_customer_partial_favor, needs_review became action_required_merchant and under_review became no_merchant_action_needed; V3 neither returns nor accepts the V1 values (V1 to V3 Changelog). A new dispute is opened as action_required_merchant when the customer's evidence is already in, otherwise as no_merchant_action_needed while Affirm gathers it (About Disputes API V3, purchase_dispute_opened). Affirm's lifecycle diagram also shows stages where the customer or an Affirm agent must act; the API has no status of its own for them [Inference: they read as no_merchant_action_needed].",
+  "values": [
+    {
+      "code": "action_required_merchant",
+      "name": "open; the merchant must answer by response_due_by",
+      "terminal": false
+    },
+    {
+      "code": "closed_customer_favor",
+      "name": "closed; decided for the customer, or the merchant accepted and refunded",
+      "terminal": true
+    },
+    {
+      "code": "closed_customer_partial_favor",
+      "name": "closed; the customer won part of the disputed amount (customer_won_amount says how much)",
+      "terminal": true
+    },
+    {
+      "code": "closed_merchant_favor",
+      "name": "closed; decided for the merchant",
+      "terminal": true
+    },
+    {
+      "code": "no_merchant_action_needed",
+      "name": "open; nothing is asked of the merchant for now",
+      "terminal": false
+    }
+  ],
+  "owner": "Affirm, Inc.",
+  "complete": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+      "section": "components/schemas/Dispute, property status"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-disputes-api-v3-list-disputes",
+      "section": "parameter status"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-dispute-api-v1-to-v3-changelog",
+      "section": "Response body: status updates, V1 to V3 mapping"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-about-disputes-api-v3",
+      "section": "Dispute Lifecycle; Dispute Events; purchase_dispute_resolved, customer_won_amount"
+    },
+    {
+      "type": "see_also",
+      "to": "affirm-dispute:rule.merchant-answers-by-response-due-by"
+    },
+    {
+      "type": "see_also",
+      "to": "affirm-dispute:rule.outcome-decides-who-bears-the-amount"
+    }
+  ],
+  "basis": {
+    "sources": "Values from the status enum in Get dispute and List disputes (updated 2026-05-01), the V1 mapping from the V1 to V3 Changelog (updated 2026-03-18), the opening statuses and customer_won_amount from About Disputes API V3 (updated 2026-07-13), all read 2026-10-25. Listed in alphabetical order; the mapping is given in Orca's order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Affirm's pages give the date each page was last updated, not when each rule took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Affirm's own developer pages and its US and Canadian Business Hub dispute pages, each opened and read that day. Scope is the United States and Canada.",
+    "source_edition": "Affirm Disputes API V3, Get dispute reference (Markdown copy), OpenAPI 3.0.1, info.version 0.0.1, page updated 2026-05-01; read 2026-10-25; Affirm Disputes API V3, List disputes reference (Markdown copy), OpenAPI 3.0.1, info.version 0.0.1, page updated 2026-05-01; read 2026-10-25; Affirm, Dispute API V1 to V3 Changelog (Markdown copy), page updated 2026-03-18; read 2026-10-25; Affirm, About Disputes API V3 (Markdown copy), page updated 2026-07-13; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The status property of the Dispute object supports all five status values exactly as written, the open and closed split, and response_due_by as the merchant deadline field."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-disputes-api-v3-list-disputes",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The status filter parameter lists the same five values in the same spelling."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-dispute-api-v1-to-v3-changelog",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The V1 to V3 mapping table supports every V1 to V3 correspondence the record states, and the statement that V3 neither returns nor accepts the V1 values."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-about-disputes-api-v3",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "Dispute Lifecycle supports closure for the customer when the merchant accepts and refunds, and the opening webhook supports a new dispute starting as action_required_merchant or no_merchant_action_needed depending on whether customer evidence is in. The resolved webhook supports customer_won_amount and the three closed statuses. The reading that a partial outcome is a share of the amount won is the record's own inference from the field name and status name."
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "uid": "target-tips-reject:TM01",
+  "id": "TM01",
+  "rail": "target-tips-reject",
+  "class": "ReasonCode",
+  "name": "Payment timed out (code to the payee's side)",
+  "group": "technical",
+  "summary": "The time-out code TIPS sends to the beneficiary side. It reaches that side in both cases where a payment it had been sent runs out of time: its own yes arrived too late, or no answer arrived at all and TIPS closed the payment. Either way nothing settles, the payer's reservation is lifted, and the originator side receives AB05 or AB08 for the same payment.",
+  "triggers": [
+    "The beneficiary side's positive answer reached TIPS after the deadline counted from the payment's SCT Inst timestamp (UDFS section 4.1, check 010002); the originator side gets AB05",
+    "No answer had arrived when the sweep, or an investigation from the originator side, found the payment still waiting past the deadline (UDFS section 4.1, check 010003); the originator side gets AB08"
+  ],
+  "actions": [
+    "Beneficiary side: treat the payment as not settled, whatever it answered [Inference: what it then does with its customer's account is a matter for the SCT Inst scheme, not TIPS]",
+    "Beneficiary side: check why its answer was late or missing; TIPS does not retry delivery, so a gap in its connection loses messages (UDFS section 1.2.1)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing for the beneficiary side to retry: an answer sent now finds no reserved payment and is refused with AG09. Only the originator side can start the payment again, as a new order."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [
+      "target-tips:txn.sip-instant-payment"
+    ],
+    "text": "euro instant payments settled with reservation of funds, including the TIPS leg of a cross-currency payment"
+  },
+  "caveat": "Orca's sepa-sct-inst:TM01 records the scheme use, a time-out used only between the Beneficiary PSP and its CSM; on TIPS the platform sends it to the beneficiary side for any time-out on a payment that side had received. The 7,000 ms default behind it is a TIPS parameter.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.timeout-expiry",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 010003; section 2.2.1.1, Table 23 step 3a"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.beneficiary-reply-refused-by-tips",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 010002; section 2.2.1.2.6"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "target-tips:role.responsible-central-bank",
+      "note": "TIPS applies the check and sends the code automatically; the Guideline makes the participant's central bank the party that rejects (Annex I Part I Article 17(2))."
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.refused-on-arrival-and-reported-at-once"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.a-time-out-gives-each-side-its-own-code",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 010002 and 010003"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.hours-the-time-out-clock"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.messages-real-time-delivery-without-retry"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:AB05"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:AB08"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:TM01",
+      "note": "Same ISO code in the SCT Inst scheme, used there between the Beneficiary PSP and its CSM; on TIPS it is the platform's time-out notice to the beneficiary side. Compare, do not carry the meaning over."
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 4.1, checks 010002 and 010003 (TM01 to the beneficiary side in both); section 4.2.1, row TM01; section 2.2.1.1 with Table 23 (step 3a, report to the beneficiary side); sections 2.2.1.2.6 and 2.2.1.2.7 (worked examples); section 1.2.1 (no retry of delivery). All read 2026-10-10. The name is Orca's label; restated in Orca's own words; no table text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the code; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10 from the UDFS edition describing release R2026.NOV. The R2026.JUN edition, in production on that date, was not read, so whether this code or its check differs there is [Unverified].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), sections 4.1 and 4.2.1, read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 4.1 checks 010002 and 010003 are the two checks naming TM01, always to the beneficiary side with AB05 or AB08 to the originator side; section 4.2.1 lists the code; section 2.2.1.1 with Table 23 step 3a supports the report to the beneficiary side after a sweep or investigation; sections 2.2.1.2.6 and 2.2.1.2.7 are the worked examples, including a later answer being refused with AG09; section 1.2.1 supports no retry of delivery; section 1.7.1 Table 19 supports the 7,000 ms default. The SEPA comparison matches Orca own SCT Inst TM01 record, a time-out between the beneficiary PSP and its CSM."
+      }
+    ]
+  }
+}

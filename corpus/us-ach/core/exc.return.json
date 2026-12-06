@@ -1,0 +1,74 @@
+{
+  "uid": "us-ach:exc.return",
+  "id": "exc.return",
+  "rail": "us-ach",
+  "class": "Exception",
+  "name": "Return",
+  "summary": "An entry sent back toward the ODFI with a return reason code, usually by the RDFI and for some codes by the ACH Operator, a federal government agency or a Gateway. It settles in the opposite direction to the original entry.",
+  "money_moves": true,
+  "outcome": "The ODFI, and through it the Originator, receives the entry back with its reason code and acts on it.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.federal-government-agency"
+    },
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "decided_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.written-statement-of-unauthorized-debit"
+    },
+    {
+      "type": "enters",
+      "to": "us-ach:state.returned"
+    }
+  ],
+  "basis": {
+    "sources": "Written for the 2026-09 Orca Core migration from general knowledge of the US ACH network and the us-ach reason code records that name it; no source consulted for this record. [Unverified]",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 1 to 5, the RDFI, ENR, Gateway and ACH Operator code tables and their lead-in text, read. Supports an entry coming back with a return reason code, usually from the RDFI, and for some codes from a federal agency (ENR returns R40 to R47), a Gateway (R80 to R85) or the ACH Operator (its edit rejects, which the guide says were never delivered to the receiving institution)."
+      },
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Paragraphs 10.2, 14.1 and 14.2 read. Supports a receiving bank returning a debit or credit item through the Reserve Bank, and the settlement of a returned item running opposite to the original: on the settlement date the sending bank account receives the credit or debit that reverses what the original item did to it. Does not address return reason codes or which party may use which code."
+      },
+      {
+        "source": "us-ach:src.nicolet-ach-quick-reference-guide",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 6, the ACH Returns text, read. Supports a return being an entry the RDFI cannot post, the ODFI notifying the Originator of every return with a code giving the reason, and the Originator having to act on each return, which is the outcome line. Does not address the direction of settlement or the non-RDFI parties that can return."
+      }
+    ]
+  }
+}

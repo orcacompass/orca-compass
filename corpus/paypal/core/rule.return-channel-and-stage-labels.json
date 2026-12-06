@@ -1,0 +1,43 @@
+{
+  "uid": "paypal:rule.return-channel-and-stage-labels",
+  "id": "rule.return-channel-and-stage-labels",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "Channel and stage labels",
+  "statement": "The Disputes API marks each case with a channel: INTERNAL (filed with PayPal), EXTERNAL (filed with the card issuer or bank) or ALERT (an issuer's warning before a chargeback). Its lifecycle stage named CHARGEBACK is PayPal's own claim stage for INTERNAL cases, and PayPal states it is not a card chargeback.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-disputes-openapi-1-11",
+      "section": "schemas dispute_channel and dispute_lifecycle_stage"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:rule.messages-channel"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of paypal:return by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to PayPal Disputes OpenAPI specification, customer_disputes_v1.json, Disputes 1.11, schemas dispute_channel and dispute_lifecycle_stage. Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the see_also link to the Rule that states the same provision at another scope.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Split out of paypal:return by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Purchase Protection (US) 2026-01-26; PayPal User Agreement (US) 2026-09-14; Disputes 1.11; UK Buyer Protection 2026-09-07; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "The dispute_channel schema supports the three channel values and their meanings (filed with PayPal, filed with the card issuer or bank, and a pre-chargeback alert); the dispute_lifecycle_stage schema supports the CHARGEBACK stage being PayPal's own claim stage for INTERNAL channel cases and not a card chargeback."
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "uid": "us-ach:R33",
+  "id": "R33",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Return of XCK entry",
+  "group": "check-conversion",
+  "summary": "The receiving institution chose to return a destroyed check entry (XCK). The bank guides read give the institution's sole discretion as the basis. [Inference] The return may therefore say little about the payer or the account; no source read says so.",
+  "triggers": [
+    "The receiving institution declines to honor XCK entries as a matter of policy",
+    "The receiving institution cannot match the entry to a check it would have paid [Inference]"
+  ],
+  "actions": [
+    "[Inference] Treat the underlying check as unpaid; the XCK route to collect it looks closed for this item, though no source read says so",
+    "Pursue the item through whatever non-ACH process your institution uses for lost or destroyed checks, such as a copy or affidavit presented through check channels [Inference]",
+    "[Inference] Do not read the return as a funds or authorization problem unless the receiving institution tells you so"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the item as XCK. The receiving institution has already exercised its discretion on it."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.xck"
+    ],
+    "excludes": [],
+    "text": "XCK debit"
+  },
+  "caveat": "The sources read do not say who originates XCK entries or how often R33 appears. The XCK rules also limit which items qualify; those limits are not restated here. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.xck",
+      "evidence": [
+        {
+          "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    }
+  ],
+  "basis": {
+    "sources": "Drafted mostly from general knowledge. Nacha Operating Rules, XCK entry rules and return reason code definitions (not consulted). BMO ACH Return Reason Codes guide, May 2025 (secondary), for the sole-discretion basis and the 60 calendar day timeframe. Nacha, How to calculate administrative or overall return rate levels (https://www.nacha.org/system/files/2024-01/Calculate_Admin_or_Overall_Return_Rate.pdf), for the overall rate counting debits returned for any reason.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R33 row on page 3. Supports the receiving institution having sole discretion, consumer or non-consumer scope, and the 60 calendar day window."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R33 row on page 3. Supports use for a destroyed check entry at the receiving institution sole discretion, consumer or non-consumer scope, the 60 calendar day window, and that no written statement is needed. Its transaction code section shows credits are not permitted for XCK, which grounds the debit direction."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R33 and R36 rows on page 4. Supports use only for XCK entries at the receiving institution sole discretion, consumer or non-consumer scope, the 60 calendar day window, and that credits are barred for XCK, which grounds the debit direction."
+      },
+      {
+        "source": "us-ach:src.nacha-how-to-calculate-administrative-or-overall-return-rate",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the basis line and the rate link: the overall return rate level counts returns under every reason code, with only RCK entries open to exclusion, so an XCK debit returned as R33 is inside it."
+      }
+    ]
+  }
+}

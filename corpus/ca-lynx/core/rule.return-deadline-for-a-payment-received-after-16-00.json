@@ -1,0 +1,88 @@
+{
+  "uid": "ca-lynx:rule.return-deadline-for-a-payment-received-after-16-00",
+  "id": "rule.return-deadline-for-a-payment-received-after-16-00",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "A payment received after 16:00 and then returned: best efforts before Settlement Window 2, otherwise by the end of the next cycle",
+  "statement": "Where the payment message itself reached the receiving participant after 16:00 and the receiving participant must or chooses to return it under Rule 10, the return is a best efforts obligation for that day: it must try to have the money back with the sending participant before Settlement Window 2 opens at 18:00, and if it cannot, the return is due by the close of the following payments processing cycle at the latest. Any such return may attract interest compensation under Rule 14, and use-of-funds compensation applies where the money goes back on a later business day than the one on which it was received. The two participants may agree other terms in writing.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "16:00",
+        "18:00"
+      ],
+      "timezone": "America/Toronto",
+      "on": "business_day",
+      "text": "payment received after 16:00: best efforts to return before Settlement Window 2 opens at 18:00, otherwise by the end of the next payments processing cycle"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-10-finality-and-return",
+      "section": "ss.15, 16"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-14-claims-and-compensation",
+      "section": "s.11"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-2-general",
+      "section": "s.2"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.receiving-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Lynx Rule 10 ss.15, 16; Lynx Rule 14 s.11; Lynx Rule 2 s.2, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-07-27",
+    "effective_to": null,
+    "effective_note": "2026-07-27 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed. Rule 10 amendment 8, effective 2026-07-27, added email as a way to give the notice required before a return of more than $25,000,000.",
+    "source_edition": "Lynx Rule 10, Finality and Return, implemented 2021-08-29, eight amendments, the last (email added as a way to give notice of returns over $25 million) approved by the Board 2026-05-28 and effective 2026-07-27; Lynx Rule 14, Claims and Compensation, implemented 2021-08-29, five amendments, the last two effective 2025-11-24; Lynx Rule 2, General, implemented 2021-08-29, five amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-rule-10-finality-and-return",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read Lynx Rule 10 ss.15 and 16, 2026 edition (amendment 8 effective 2026-07-27). Supports: when the payment message itself arrived after 16:00 and the receiving participant must or chooses to return it under ss.2, 7, 10, 11 or 12, it must use best efforts to have the money back before Settlement Window 2 begins, failing which the return is due by the end of the next payments processing cycle; any such return may carry Rule 14 interest compensation; the two participants may agree different terms in writing. The 16:00 point here is arrival time of the message, distinct from the 16:00 decision time in s.14(a)(ii) and the 17:00 point in s.6."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-14-claims-and-compensation",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read Lynx Rule 14 s.11, 2025 edition. Supports: where the receiving participant returns on a business day other than the day the original message was received, the sending participant may request use-of-funds compensation."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-2-general",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read Lynx Rule 2 s.2 operating schedule, 2025 edition. Supports: Settlement Window 2 opens at 18:00 (Settlement Window 1 runs 00:30 to 18:00). Rule 2 gives these as clock hours and does not itself name a time zone; the record's America/Toronto zone rests on Rule 1 s.4, which treats Lynx time references as Eastern Time."
+      }
+    ]
+  }
+}

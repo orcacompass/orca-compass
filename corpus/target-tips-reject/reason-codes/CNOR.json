@@ -1,0 +1,142 @@
+{
+  "uid": "target-tips-reject:CNOR",
+  "id": "CNOR",
+  "rail": "target-tips-reject",
+  "class": "ReasonCode",
+  "name": "Payee's BIC cannot be credited or answered for on TIPS",
+  "group": "network",
+  "summary": "TIPS's code for a problem on the receiving side's set-up. Sent to the originator side, it means TIPS found no TIPS account or CMB the creditor BIC may use in the payment's currency, or the BIC is set to handle only recalls and investigations, or, for a cross-currency payment, the receiving side is not enabled for it. Sent to the beneficiary side, it means the technical sender of its answer is not registered to answer for that BIC; if the payment was still reserved, TIPS then ends it. Nothing settles in any of these cases.",
+  "triggers": [
+    "No TIPS account or CMB linked to the creditor BIC, open on the business date and in the payment's currency (UDFS section 4.1, check 000005)",
+    "The creditor BIC is flagged R-only by its account holder, so it may take part in recalls and investigations but not in new payments (UDFS section 4.1, check 0000013; section 1.3.2.1)",
+    "For a cross-currency payment or recall, the receiving BIC is not set to accept cross-currency transactions, or not for that corridor and currency (UDFS section 4.1, checks 0000011 and 090004)",
+    "The technical sender of a beneficiary answer, or of a recall answer, is not routed for the creditor BIC it answers for (UDFS section 4.1, check 000009)"
+  ],
+  "actions": [
+    "Originator side: confirm the beneficiary BIC against the TIPS directory and ask the beneficiary's bank whether it is reachable in TIPS for euro instant payments [Inference]",
+    "Originator side: tell the payer the payment did not go through; if the beneficiary bank is not reachable on TIPS, another route may be needed [Inference]",
+    "Beneficiary side, when its answer was refused: fix the routing of its instructing party in the reference data with its central bank [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resending to the same BIC fails until the receiving side's reference data change; TIPS takes most reference data from the common reference data component once a day (UDFS section 1.5.1). A payment refused before reservation can be sent again as a new order once the cause is fixed [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "payments, beneficiary answers, recalls, recall answers and cross-currency returns on TIPS for euro"
+  },
+  "caveat": "Orca's sepa-sct-inst:CNOR records the scheme use, a CSM that has the Beneficiary PSP not registered under the BIC used; on TIPS the code also covers a payee BIC without a usable account or CMB in the currency, an R-only BIC, cross-currency enablement and a beneficiary answer from an unregistered sender. The code alone does not say which.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.reject-by-tips",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 000005, 0000011, 0000013 and 090004; section 2.2.1, Table 22 steps 2 and 2e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.beneficiary-reply-refused-by-tips",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 000009; section 2.2.1, Table 22 steps 13p, 13n and 13e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.positive-recall-answer",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 000005 and 000009; section 2.3.1, Table 34 steps 6p and 6e"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "target-tips:role.responsible-central-bank",
+      "note": "TIPS applies the check and sends the code automatically; the Guideline makes the participant's central bank the party that rejects (Annex I Part I Article 17(2))."
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.refused-on-arrival-and-reported-at-once"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.one-code-can-stand-for-several-checks",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 000005, 000009, 0000011, 0000013 and 090004"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.first-failed-check-decides-the-code"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.participants-tips-directory"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:DNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:TBL2"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:CNOR",
+      "note": "Same ISO code in the SCT Inst scheme, raised there by a CSM for an unregistered Beneficiary PSP; on TIPS it covers several creditor-side set-up checks. Compare, do not carry the meaning over."
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 4.1, checks 000005, 000009, 0000011, 0000013 and 090004, each naming CNOR; section 4.2.1, row CNOR; section 1.3.2.1 (R-only BIC: recalls and investigations only); section 1.5.1 (reference data propagated from CRDM daily); section 2.2.1, Table 22; section 2.3.1, Table 34. All read 2026-10-10. The name is Orca's label; restated in Orca's own words; no table text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the code; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10 from the UDFS edition describing release R2026.NOV. The R2026.JUN edition, in production on that date, was not read, so whether this code or its checks differ there is [Unverified]. The R-only check is read in the R2026.NOV edition, whose release note lists the R-only BIC functionality (TIPS-0080-SYS) among its changes [Inference: that the check arrives with that change].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), sections 1.3.2.1, 1.5.1, 2.2.1, 2.3.1, 4.1 and 4.2.1, read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 4.1 checks 000005, 000009, 0000011, 0000013 and 090004 are the checks naming CNOR, matching the four triggers (no account or CMB in the currency, the recalls-only flag, cross-currency enablement, an unregistered technical sender for a beneficiary or recall answer); section 1.3.2.1 supports the recalls-and-investigations-only BIC; section 1.5.1 supports reference data coming from the common repository once a day; Table 22 steps 13p to 13e and Table 34 steps 6p and 6e support the beneficiary-side and recall-answer flows; section 4.2.1 lists the code. The SEPA comparison matches Orca own SCT Inst CNOR record."
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "uid": "sepa-sct:rule.negative-answer-to-a-non-receipt-inquiry-within-10-days",
+  "id": "rule.negative-answer-to-a-non-receipt-inquiry-within-10-days",
+  "rail": "sepa-sct",
+  "class": "Rule",
+  "name": "Negative answer to an inquiry (claim of non-receipt): within 10 Banking Business Days of receiving it",
+  "statement": "Within 10 Banking Business Days after receiving the inquiry",
+  "rests_on": "rule",
+  "parameters": {
+    "time_window": {
+      "count": 10,
+      "unit": "banking_day",
+      "from": "receipt",
+      "text": "Within 10 Banking Business Days after receiving the inquiry"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+      "section": "section 4.4.2"
+    },
+    {
+      "type": "part_of",
+      "to": "sepa-sct:exc.negative-answer-to-an-inquiry-claim-of-non-receipt"
+    },
+    {
+      "type": "binds",
+      "to": "sepa-sct:role.beneficiary-psp"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the published deadline rows of sepa-sct:ARDT, sepa-sct:ARJT, sepa-sct:NOOR, sepa-sct:RJNR, sepa-sct:RNPR and sepa-sct:RR04 by the 2026-09 Orca Core migration; the claim and its wording are the row's, which cites section 4.4.2 of the EPC125-05 SCT Rulebook 2025 v1.1. Added by the migration from the row's own words, and unchecked: the typed window, which restates the row's own count and the part_of and binds links, which name the path and the party the row names.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "Split out of the deadline rows of the sepa-sct codes by the 2026-09 Orca Core migration; no rule change identified. effective_since is the codes'.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 4.4.2 supports the Beneficiary PSP being the party that answers an SCT inquiry and doing so within 10 Banking Business Days after receiving the inquiry message, with a breach of the rulebook if it does not. The period applies to the final outcome whether positive or negative, and section 4.4.1 lists the claim of non-receipt as an inquiry reason, so it covers a negative answer to that claim. Attribute AT-Q004 in 4.6.1 supports the negative answer reporting non-receipt, regulatory non-execution or an earlier Reject or Return. Chapter 7 supports a Banking Business Day being a T2 day. Version 1.2 reads the same in these sections."
+      }
+    ]
+  }
+}

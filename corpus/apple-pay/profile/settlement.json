@@ -1,0 +1,71 @@
+{
+  "uid": "apple-pay:settlement",
+  "id": "settlement",
+  "rail": "apple-pay",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does money actually move for an Apple Pay payment?",
+  "statement": "The pages read describe how the credential reaches the merchant, not how money moves. For payments in apps, on websites and in Business Chat, the privacy notice says the payment information reaches Apple encrypted, is decrypted there for a moment and encrypted again under a key specific to the merchant, which leaves only the merchant, the developer or their payment processor able to decrypt it; on a Mac to which a card cannot be added, the Mac and the authorising device talk over an encrypted channel through Apple's servers. The developer license agreement says Apple is not a party to payment transactions made through the Apple Pay APIs and not responsible for them, and puts those transactions between the developer and its bank, acquirer, card networks or other processing parties. Reading that as an ordinary card payment through the merchant's own bank, acquirer and card networks, with Apple outside the money flow, is Orca's inference [Inference]. None of the cited pages says whether Apple holds funds or takes part in clearing or settlement, and no settlement cycle, value date or netting rule of Apple's own was found in them. The developer overview links to a way to find a payment service provider that supports Apple Pay; it does not say a merchant must use one.",
+  "rules": [
+    "apple-pay:rule.apple-reencrypts-the-credential",
+    "apple-pay:rule.merchant-processes-through-its-own-chain",
+    "apple-pay:rule.apple-is-not-a-party",
+    "apple-pay:rule.merchant-never-sees-the-card-number"
+  ],
+  "exceptions": [
+    "No exception of Apple's own was found in the pages read. Exceptions to how a card payment settles are held in the network records visa:settlement and mastercard:settlement, which are linked as the network side and which no Apple page read says govern an Apple Pay payment [Inference]."
+  ],
+  "applies_to": "Apple Pay used to pay a merchant with a credit, debit or prepaid card held in Wallet, in an app or on the web (the privacy notice's re-encryption passage covers apps, websites and Business Chat). Whether it holds for an in-store purchase was not read: no saved page describes the in-store flow. Not Apple Cash, not Apple Card, not Wallet passes, and not a purchase from Apple itself.",
+  "caveat": "Apple re-encrypting the credential is described by the notice as transmission of the payment information; the notice does not call it authorisation or settlement. That Apple is outside the money flow is Orca's reading of the license agreement's not-a-party clause, not a statement in it [Inference].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:settlement",
+      "note": "Visa's settlement facet, linked as the network side."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:settlement",
+      "note": "Mastercard's settlement facet, linked as the network side."
+    },
+    {
+      "type": "see_also",
+      "to": "google-pay:settlement",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Apple Pay and privacy notice, Apple Transmits But Does Not Store Your Payment Information; Developer Program License Agreement 3.3.9(C)(i); Apple Pay developer overview, closing links; read 2026-09-20 and again 2026-10-21 from the copies saved 2026-09-20. The reading that Apple is outside the money flow is an inference [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the notice states no effective date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Apple pages saved that day. The date is the last-updated date the Developer Program License Agreement gives for itself and Schedule 1; the other pages carry no date, and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Apple Pay and privacy notice, page with no stated version, whose saved copy ends with 2026-09-14 before the footer; read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.apple-pay-privacy-notice",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21; the page ends with the date 2026-09-14. The section on Apple transmitting but not storing payment information supports the record: in apps, websites and Business Chat the information reaches Apple encrypted, is briefly decrypted and re-encrypted under a merchant-specific key so only the merchant, developer or their processor can decrypt it, and on a Mac that cannot hold a card the Mac and authorising device talk over an encrypted channel through Apple servers. The notice describes credential handling only and says nothing on holding funds, clearing or settlement; it does not describe the in-store flow, matching the record's narrowed scope."
+      },
+      {
+        "source": "apple-pay:src.developer-program-license-agreement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21. 3.3.9(C)(i), first item, supports the record: Apple is not a party to payment transactions made through the Apple Pay APIs and is not responsible for them, and those transactions sit between the developer and its bank, acquirer, card networks or other processing parties. The agreement gives no settlement cycle, value date or netting rule and does not say whether Apple holds funds; the record's reading of Apple as outside the money flow is marked as inference."
+      },
+      {
+        "source": "apple-pay:src.apple-pay-developer-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21. The closing links include one for finding a payment service provider that supports Apple Pay, and the page does not say a merchant must use one, as the record states. The overview says nothing on settlement, clearing or funds."
+      }
+    ]
+  }
+}

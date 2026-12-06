@@ -1,0 +1,130 @@
+{
+  "uid": "uk-bacs-advice:ADDACS.R",
+  "id": "ADDACS.R",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Instruction reinstated",
+  "group": "authorization",
+  "summary": "A DDI that had been cancelled has been reinstated by the payer's PSP. Access PaySuite, in its blog and its help article, says collections may resume under it and that reinstatement can come up to two months after the cancellation. Acquired also says the service user may resume but adds in the same cell that a new DDI must be lodged, which contradicts it; Numeral gives the label only. The two month window rests on Access alone.",
+  "triggers": [
+    "The paying PSP reinstated a previously cancelled DDI"
+  ],
+  "actions": [
+    "Service user: act on the advice in its report within three working days of the report becoming available.",
+    "Service user: carry on collecting under the reinstated DDI from the next due date"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Collect under the reinstated instruction going forward, as Access says; Acquired also says a new DDI must be lodged, and no other source settles the point [Inference: Orca follows Access]."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a live Direct Debit Instruction that has been changed or cancelled, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. The two month window is stated only by Access (two pages, one family) and is [Unverified]. Acquired says the service user may resume under the reinstated instruction and, in the same cell, that a new DDI must be obtained and lodged; the two statements conflict and the second is not followed here.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.ddi-amended-or-cancelled",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "ADDACS reason code R"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "ADDACS reason code R"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+          "section": "ADDACS reason code R"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-addacs",
+          "section": "ADDACS reason code R"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ],
+      "note": "[Inference] the Pay.UK glossary entry for ADDACS has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any ADDACS code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.addacs-advices-available-from-0800-next-working-day"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ADDACS.1"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "Row R in the ADDACS table supports the meaning (a cancelled instruction reinstated by the payer's PSP) and that the service user may resume under it. The same cell also says a new instruction must be lodged, which is the conflict the record states and declines to follow; the record reports that accurately. The page gives no two month window and no action window."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-help-addacs",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "The code R row supports the meaning and the two month limit from cancellation, and says the reinstated contract continues with its rolling payments without collecting missed ones, which fits collecting going forward from the next due date. It does not say a new instruction is needed for this code. It gives no action window."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "The code R row supports the meaning, the within-two-months qualifier and resuming collections under the reinstated instruction; the page also advises acting on ADDACS reports within three working days. It is the same vendor family as the help centre article, so the two month window rests on one organisation, as the record says."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-faqs",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "The answer on ADDACS says service users must act on its advices within three working days of the report being available, which supports the action window on this record. It lists no reason codes, so it supports no meaning for code R."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

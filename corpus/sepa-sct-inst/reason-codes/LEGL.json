@@ -1,0 +1,109 @@
+{
+  "uid": "sepa-sct-inst:LEGL",
+  "id": "LEGL",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Legal reasons (answer to a recall or RFRO)",
+  "group": "administrative",
+  "summary": "The Beneficiary PSP answers no because it is not legally allowed to return the funds.",
+  "triggers": [
+    "A legal reason prevents the Beneficiary PSP from reimbursing the funds; the guidance gives no example (EPC059-18 v7.1 section 3)"
+  ],
+  "actions": [
+    "Beneficiary PSP: explain the legal reason in clear text (CT-02.03R)",
+    "Originator (and Originator PSP, if the recall was for its own error): contact the Beneficiary directly to recover the funds outside the scheme"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not within the scheme. After the Beneficiary PSP answers, the Originator PSP may not send another recall or RFRO for the same SCT Inst Transaction (EPC004-16 2025 v1.1 sections 4.3.2.2 and 4.3.2.3). Any recovery is between Originator and Beneficiary."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "A negative answer ends the recall or RFRO; the Originator PSP may not send another one for the same transaction (EPC004-16 2025 v1.1 sections 4.3.2.2 and 4.3.2.3). Recovery then happens outside the scheme.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.response-to-a-recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.response-to-an-rfro"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.response-to-a-recall-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.response-to-an-rfro-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:CUST"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AM04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:FRAD"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for LEGL; EPC004-16 2025 v1.1 section 4.3.2.2 and CT-02.01 to CT-02.07 (recall reasons, 10 Banking Business Days or 13 months, one recall, 15 Banking Business Day answer), 4.6.1 AT-R051 and AT-R057; chapter 7 (Banking Business Day is a T2 day); EPC004-16 2025 v1.1 section 4.3.2.3 and PR-03 steps 1 to 5 (13 months, one RFRO, 15 Banking Business Day answer), 4.6.1 AT-R071 and AT-R077; chapter 7 (Banking Business Day is a T2 day).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms LEGL as a negative recall/RFRO response ('Legal reasons', AT-R057 and AT-R077) and the 15 Banking Business Day windows."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Section 3 entry supports negative answer to a recall or RFRO because the beneficiary PSP may not reimburse for legal reasons, no example being given, and direct recovery outside the scheme."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "CT-02.03R supports explaining a legal reason in clear text on a recall; AT-R057 and AT-R077 list legal reasons for recall and RFRO answers; sections 4.3.2.2 and 4.3.2.3 support one recall or RFRO per transaction with no second after a response."
+      }
+    ]
+  }
+}

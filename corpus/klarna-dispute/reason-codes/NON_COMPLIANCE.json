@@ -1,0 +1,99 @@
+{
+  "uid": "klarna-dispute:NON_COMPLIANCE",
+  "id": "NON_COMPLIANCE",
+  "rail": "klarna-dispute",
+  "class": "ReasonCode",
+  "name": "Non-compliance (merchant in Klarna's risk program)",
+  "group": "administrative",
+  "summary": "The merchant faces a dispute because of its own standing with Klarna, not a customer's complaint: the reason is used only where no customer has already won a dispute on the transaction under another reason, and Klarna has found the merchant both inside its Risk Program and in major breach of its agreement with Klarna (the V4 API names Section 15.4, Partner Responsibilities). It is new in V4 and has no V2 name; V3 has the same spelling. Orca has not read the agreement, so what the breach consists of is not known.",
+  "triggers": [
+    "Klarna has placed the merchant in its Risk Program and found a major breach of the agreement section the API names",
+    "No customer dispute on the transaction has already succeeded under another reason"
+  ],
+  "actions": [
+    "Read the merchant agreement section Klarna cites and the dispute details before answering",
+    "Answer within the evidence deadline on the dispute"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No appeal is open until Klarna's appeal stage starts: a FRAMEWORK_2026 dispute then goes from REPRESENTMENT straight to CLOSED, and Klarna's migration guide gives two different start dates for the stage (conflict register: klarna-appeal-workflow-start-date). Once it runs, Klarna offers an appeal only on a lost preliminary decision where the merchant's first evidence answered everything asked, the merchant has 10 days to appeal, and a lost appeal costs a fee (Klarna, Disputes lifecycle V4). Separately, the customer may dispute the same capture again, within Klarna's limit of three disputes per capture."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Klarna disputes read through Disputes API V4 (FRAMEWORK_2026, and FRAMEWORK_2020 disputes read through V4); Klarna does not say the list differs by market [Inference: one list for every Klarna market]"
+  },
+  "caveat": "Klarna's own dispute policy, not a scheme rule: Klarna writes the reason list, runs the process and decides each case itself, and the merchant is bound through its own agreement with Klarna, which Orca has not read. The agreement section the API cites, and so what a major breach is, has not been read.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.klarna",
+      "note": "Klarna applies this reason; the trigger is the merchant's standing, not a customer claim [Inference from the API meaning]."
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.merchant",
+      "note": "The merchant is the party the dispute is against."
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-evidence-request-up-to-21-days-from-opening"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.klarna-decides-the-case"
+    }
+  ],
+  "basis": {
+    "sources": "Value and meaning from Klarna's Disputes API v4 (PaymentDisputeReason) and V3 enum; marked new in V4 in the migration guide's reason mapping. Read 2026-10-25. The group administrative is Orca's choice; the schema has no group for a provider's merchant risk program [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna Disputes API (3.0.0) page, OpenAPI 3.0.3, info.version v3; undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason meaning supports use only where no customer has succeeded under another reason and Klarna found the merchant in its risk program and in major breach of the agreement section the API names; the agreement is unread and the record says so."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v3",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "V3 reason enumeration supports the same spelling already existing in V3."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason mapping supports the value having no V2 name and being marked new in that mapping; appeal endpoint section supports the retry guidance on the appeal start."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "PRE_ARBITRATION section supports the appeal conditions and fee in the retry guidance."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v4-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Dispute limitations section supports the three per capture cap in the retry guidance."
+      }
+    ]
+  }
+}

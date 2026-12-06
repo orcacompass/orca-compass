@@ -1,0 +1,66 @@
+{
+  "uid": "uk-chaps:rule.hours-customer-payments-by-17-40-bank-payments-by-18-00",
+  "id": "rule.hours-customer-payments-by-17-40-bank-payments-by-18-00",
+  "rail": "uk-chaps",
+  "class": "Rule",
+  "name": "Customer payments must be sent by 17:40 and bank payments by 18:00",
+  "statement": "A Direct Participant must send all the customer credit transfers (pacs.008) it has accepted by 17:40 London time, and all financial institution credit transfers (pacs.009) by 18:00. The last twenty minutes, from 17:40 to 18:00, are a settlement period reserved for pacs.009. When the Bank has called an Extension, it tells participants the new deadline and settlement period instead.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "17:40",
+        "18:00"
+      ],
+      "timezone": "Europe/London",
+      "on": "business_day",
+      "text": "pacs.008 by 17:40; pacs.009 by 18:00; 17:40 to 18:00 for pacs.009 only, London time"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+      "section": "36.1, 36.4, 36.5"
+    },
+    {
+      "type": "binds",
+      "to": "uk-chaps:role.direct-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-chaps:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-chaps:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-chaps:txn.cover-payment"
+    }
+  ],
+  "basis": {
+    "sources": "CHAPS Reference Manual (30 June 2026), sections 36.1, 36.4, 36.5, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-06-30",
+    "effective_to": null,
+    "effective_note": "2026-06-30 is the date of the Reference Manual version read. Its change control register says that version changed only sections 33 to 35 and three glossary terms, so the wording of the provisions cited here is older; the register does not date each section, so when each first applied is [Unverified].",
+    "source_edition": "CHAPS Reference Manual, version 30 June 2026 (DocID E#00094); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Sections 36.1, 36.4 and 36.5 support London time, pacs.008 by 17:40, pacs.009 by 18:00, the 17:40 to 18:00 period reserved for pacs.009, and the Bank advising different times when it has called an Extension. The typed time window agrees."
+      }
+    ]
+  }
+}

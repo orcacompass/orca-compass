@@ -1,0 +1,142 @@
+{
+  "uid": "uk-bacs-advice:AUDDIS.H",
+  "id": "AUDDIS.H",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Instruction has expired",
+  "group": "authorization",
+  "summary": "The paying PSP shows the DDI as already expired, so the item cannot act on it. Expiry is likely to follow a stretch with no collections, after which a new instruction is needed [Inference from the glossary entries on expiry and dormancy].",
+  "triggers": [
+    "The DDI had no collections for longer than the dormancy period and was removed from the PSP's records [Inference]"
+  ],
+  "actions": [
+    "Service user: act on the advice in its report within three working days of the report becoming available.",
+    "Service user: the payer must authorise again; send a new instruction rather than relying on the old one"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A new DDI is needed. Acquired says the service user must hold the payer's authority to collect under a reactivated instruction."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a Direct Debit Instruction a service user lodged electronically under AUDDIS, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. Access's 2021 PDF gives the label for this character to the not-unique reference case, which every other source gives to I. Acquired words it as an instruction the service user tried to cancel; Access words it as one it tried to convert or use. The common ground is that the PSP shows the instruction expired.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.ddi-rejected",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "AUDDIS reason code H"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "AUDDIS reason code H"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-auddis-reason-codes",
+          "section": "AUDDIS reason code H"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-auddis",
+          "section": "AUDDIS reason code H"
+        },
+        {
+          "source": "uk-bacs-advice:src.payuk-bacs-system-principles-v18",
+          "section": "section 6, Bacs Messaging Service: bank returned AUDDIS advice"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.payuk-bacs-system-principles-v18",
+          "section": "section 6, Bacs Messaging Service: bank returned AUDDIS advice"
+        }
+      ],
+      "note": "[Inference] System Principles v18 section 6 (the bank returned AUDDIS advice carries a reason code) has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any AUDDIS code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.paying-psp-accepts-or-rejects-a-ddi"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.auddis-rejection-reported-within-five-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.ddi-dormancy-24-months-minimum"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.ddi-dormancy-13-months-default"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:AUDDIS.I"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's AUDDIS reason codes guide (updated 22 July 2026 by its stamp); Access PaySuite's help centre AUDDIS report article. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's AUDDIS reason codes guide (updated 22 July 2026 by its stamp); Access PaySuite's help centre AUDDIS report article. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The AUDDIS table on Acquired's Bacs Reason Codes page lists code H with a meaning that matches the record: the paying PSP shows the DDI as already expired, so a new instruction is needed. Its circumstance and handling note support the record: a new DDI is needed to reactivate, and the service user must hold the payer's authority to collect under a reactivated instruction."
+      },
+      {
+        "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Numeral's Bacs reason codes table lists code H under AUDDIS with a label that matches the record's meaning (the paying PSP shows the DDI as already expired, so a new instruction is needed). The row gives a label only, so it supports the meaning and group but not the circumstances, handling or retry guidance. The row label matches; Numeral gives no circumstance."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-auddis-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Access PaySuite's AUDDIS reason codes guide lists code H with a meaning that matches the record: the paying PSP shows the DDI as already expired, so a new instruction is needed. Its entry says the DDI has expired on the bank's database and advises submitting a new DDI to reactivate. The same guide's 2021 PDF swaps the labels for H and I and is not relied on."
+      },
+      {
+        "source": "uk-bacs-advice:src.the-little-bacs-book-version-2-july-2024",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Page 5 of The Little Bacs Book (version 2, July 2024) supports the action line's three working day duty for advices in reports generally, and Bacs System Principles v18 lists the bank returned AUDDIS advice among the advices. The FAQs and the Pay.UK ADDACS and AWACS pages name the three day limit only for ADDACS and AWACS advices."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

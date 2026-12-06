@@ -1,0 +1,80 @@
+{
+  "uid": "nct-inst:RC01",
+  "id": "RC01",
+  "rail": "nct-inst",
+  "class": "ReasonCode",
+  "name": "PSP identifier incorrect (invalid BIC)",
+  "group": "technical",
+  "summary": "The BIC in the message is wrong or unknown. The Originator PSP, a CSM or the Beneficiary PSP may reject for it.",
+  "triggers": [
+    "The Originator supplied a short BIC8 on a payment involving a PSP outside the EEA, where the BIC11 was needed",
+    "The BIC in the inter-PSP message is unknown to the BIC directory of the CSM or of the Beneficiary PSP"
+  ],
+  "actions": [
+    "Originator: for a payment involving a non-EEA PSP, get the eleven-character BIC from the Beneficiary",
+    "Originator PSP: check that the Beneficiary PSP's BIC in the inter-PSP message is right, and on a payment involving a PSP outside the EEA use its full eleven-character form"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "With a corrected BIC. Nothing settled, so nothing is re-presented. The Originator may start a new NCT Inst instruction once the cause is dealt with. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "NCT Inst, in any NPC Scheme Currency"
+  },
+  "caveat": "Inter-PSP messages accept a BIC of eight or eleven characters (NPC012-01 2025 v1.2 section 1.5.1); the guidance's point about the eleven-character form concerns only payments where one of the PSPs sits in a SEPA country or territory outside the EEA. The rulebook frames the BIC as a precondition of the Originator PSP's duties: the Beneficiary must have given the Originator the Beneficiary PSP's BIC, but only if the Originator PSP explicitly asks for it and at least one of the two PSPs is in a non-EEA SEPA country or territory (NPC010-01 2025 v1.2 section 5.7, closing paragraph); participants may be established in such places, and in Greenland and the Faroe Islands (section 5.4 item 4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.csm-or-beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.reject-by-a-csm-or-the-beneficiary-psp"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AC01"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:CNOR"
+    }
+  ],
+  "basis": {
+    "sources": "NPC020-01 v3.2 section 3, RC01; NPC012-01 2025 v1.2 sections 1.5.1 (BIC8 or BIC11) and 2.2.2 (pacs.002 reject reason codes); NPC010-01 2025 v1.2 sections 4.2.3 B to D (5-second target, 7-second time-out, 9th-second relay, no unilateral reject by the Originator side), 4.3.2.1 (CT-01.05R, CT-01.06R, CT-01.08R), 4.6.1 AT-R002 and AT-R004 (who may reject, and the reasons open to each), 5.4 item 4 and 5.7 (closing paragraph). Wording history: restated 2026-10-10 under the cite-do-not-reproduce rule; revised 2026-10-11 (F40) after the V14 validator found action 1 asked for an eleven-character BIC on every payment, where the IG allows eight or eleven: action 1 is now scoped to payments involving a non-EEA PSP, and the caveat, which had marked the non-EEA reading as an inference from a section not re-read, now cites sections 5.4 and 5.7 of the rulebook. Every cited section was read on 2026-10-11 in the 2026-10-09 editions from the NPC's 2025 NCT Inst documents archive. Caveat reworded 2026-10-18 (fixer) after V17 found it put the BIC duty on the Originator where section 5.7 closing paragraph makes it a precondition and has the Beneficiary give the BIC (re-read). The record stays draft until a validator that did not write the wording checks it; its earlier checks are kept. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "The 2025 rulebook first took effect on 2025-10-05 as v1.0, and v1.1 of the rulebook and Inter-PSP IG took effect on 2025-11-21. Version 1.2 of both, and version 3.2 of the reason code guidance, were issued and took effect on 2026-10-09; they change only the unstructured address end date (rulebook v1.2 notice and change history; NPC020-01 v3.2 version history). The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC020-01 v3.2 (2026-10-09); NPC010-01 2025 v1.2 (2026-10-09); NPC012-01 2025 v1.2 (2026-10-09)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc020-01-nct-inst-reason-codes-v3-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the name, meaning and reject classification, an incorrect or unknown BIC, against NPC020-01 v3.1 section 3, RC01. Confirms the reject window against NPC010-01 2025 v1.1 section 4.2.3. Confirms the CSM and Beneficiary PSP as inter-PSP senders against the rulebook reject reason table in section 4.6.1 AT-R004."
+      },
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-nctinst-b5-sonnet-5-5",
+        "notes": "Read in the archive of 2026-10-09 documents: guidance v3.2 section 3 (RC01 row), IG v1.2 sections 1.5.1 and 2.2.2, rulebook v1.2 sections 4.6.1 (AT-R004), 5.4 item 4 and 5.7 (closing paragraph). Supports in the record order: an incorrect or unknown BIC as the meaning; rejection open to the Originator PSP, a CSM and the Beneficiary PSP; the BIC8 where BIC11 was needed on a payment with a non-EEA PSP; a BIC unknown to the CSM or Beneficiary PSP directory; both actions, with the full BIC scoped to non-EEA payments; BIC8 or BIC11 both accepted in inter-PSP messages; the BIC being a precondition of the Originator PSP duties, supplied by the Beneficiary only when the Originator PSP asks and one PSP sits in a non-EEA SEPA country or territory; participants may be established in such places, Greenland and the Faroe Islands. The no retry limit statement is marked Unverified and was not tested."
+      }
+    ]
+  }
+}

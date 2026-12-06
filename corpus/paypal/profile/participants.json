@@ -1,0 +1,101 @@
+{
+  "uid": "paypal:participants",
+  "id": "participants",
+  "rail": "paypal",
+  "kind": "rail-fact",
+  "facet": "participants",
+  "name": "Who takes part in a PayPal payment and its disputes?",
+  "statement": "PayPal is both rule-writer and operator: one PayPal entity per region contracts with every user of that region. Users hold personal or business accounts, and the account type sets what they may do. Around them sit parties PayPal relies on or answers to: the card issuers, card networks and banks that fund payments and decide chargebacks and bank reversals, the card network member banks that process card payments PayPal takes for sellers, the FDIC-insured Program Banks that hold some US balances, and the partners and marketplaces that bring sellers to PayPal.",
+  "rules": [
+    "paypal:rule.participants-regional-paypal-entities-read",
+    "paypal:rule.participants-personal-and-business-accounts",
+    "paypal:rule.participants-card-network-member-banks",
+    "paypal:rule.participants-banks-behind-us-balances-and-account-numbers",
+    "paypal:rule.participants-parties-in-a-dispute",
+    "paypal:rule.participants-marketplaces"
+  ],
+  "exceptions": [
+    "Buyers without a PayPal account can pay through PayPal Guest Checkout or standard card payments; Purchase Protection covers only payments sent from the buyer's own PayPal account, so such payments fall outside it [Inference: Guest Checkout is not named there], and for sellers registered in 30 listed countries they are expressly outside Seller Protection (PayPal's Purchase Protection Program (US), 2026-01-26, and PayPal's Seller Protection Program (US), 2026-01-26, Ineligible Items and Transactions).",
+    "Venmo is PayPal-owned but runs under its own user agreement and Protected Purchase Program; a lost Venmo claim can still reverse a PayPal seller's payment (PayPal User Agreement (US), 2026-09-14, Payments that are invalidated and reversed).",
+    "Braintree (Enterprise Payments) card processing is a card acquiring service outside this rail; a PayPal article notes that for those merchants Seller Protection covers only purchases made with the Pay with PayPal button (PayPal Business Resource Center article on dispute transactions, 2026-07-17, footnote 3).",
+    "PayPal entities and agreements for regions other than the US, the UK and Ireland were not read."
+  ],
+  "applies_to": "PayPal accounts under the US, UK and Irish user agreements",
+  "caveat": "PayPal is not a bank in the US and does not take deposits there; the banks named hold balances or issue account numbers but are not parties to PayPal's payment rules.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "paypal:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:liability"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19 with a plain fetch: PayPal User Agreement (US), PayPal, Inc., last updated 2026-09-14 (https://www.paypal.com/us/legalhub/paypal/useragreement-full), sections Welcome to PayPal!, Opening a PayPal Account, Receiving Funds, Holding a Balance, or Transferring Funds, Commercial entity status, Marketplace sellers, Holds, Payments that are invalidated and reversed, Governing law; PayPal User Agreement (UK), PayPal UK Ltd, 2026-07-15, and PayPal User Agreement (Ireland), 2026-01-22, opening sections; PayPal's Purchase Protection Program and Seller Protection Program (US), 2026-01-26; PayPal developer guide, Disputes Overview (https://developer.paypal.com/disputes/overview.md, undated); PayPal Business Resource Center article on dispute transactions (https://www.paypal.com/us/brc/article/customer-disputes-claims-chargebacks-bank-reversals, dated 2026-07-17). Nothing is quoted. High because the parties are named in PayPal's own agreements; the dispute-role line is marked guidance. Restated 2026-10-07 under the cite-do-not-reproduce rule: the detail lines Personal and business accounts and Card network member banks tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Dated from the US User Agreement edition read (last updated 2026-09-14). The UK agreement read was last updated 2026-07-15 and the Ireland agreement 2026-01-22. The US Policy Updates page (last updated 2026-08-06) listed no notice with a later effective date on 2026-09-19.",
+    "source_edition": "PayPal User Agreement (US) 2026-09-14; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22; developer guide as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Supports the statement's parties and the US exceptions: the contracting entity per region, personal and business accounts, member bank agreements, Program Banks with Bancorp and Synchrony roles, marketplace sellers, and a lost Venmo claim being a ground to reverse a PayPal seller's payment. The caveat that PayPal is not a bank and takes no deposits is in the agreement; the clause that the named banks are not parties to PayPal's payment rules is the record's own reading and is not marked as an inference, a non-blocking point."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-uk-2026-07-15",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Supports the UK contracting entity, its territorial scope and FCA status as the regional party to the statement."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-ireland-2026-01-22",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Supports the Luxembourg entity serving the European Economic Area and its regulator as the regional party to the statement."
+      },
+      {
+        "source": "paypal:src.paypal-purchase-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Supports the first exception: Purchase Protection requires payment from the buyer's own PayPal account. The marked inference that Guest Checkout payments fall outside it is a fair reading, since the page does not name Guest Checkout."
+      },
+      {
+        "source": "paypal:src.paypal-seller-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Ineligible Items and Transactions supports the first exception: guest checkout and standard card payments are outside Seller Protection for sellers registered in a list of 30 countries."
+      },
+      {
+        "source": "paypal:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Parties involved in dispute management supports the issuers, card networks and partners named around PayPal in the statement, and the issuer or bank deciding chargebacks and reversals."
+      },
+      {
+        "source": "paypal:src.paypal-brc-what-does-dispute-transaction-mean",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "The article dated 2026-07-17, footnote 3, supports the Braintree exception: for Enterprise Payments merchants Seller Protection covers only purchases made with the Pay with PayPal button."
+      }
+    ]
+  }
+}

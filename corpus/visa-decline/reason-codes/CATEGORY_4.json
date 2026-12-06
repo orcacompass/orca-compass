@@ -1,0 +1,93 @@
+{
+  "uid": "visa-decline:CATEGORY_4",
+  "id": "CATEGORY_4",
+  "rail": "visa-decline",
+  "class": "ReasonCode",
+  "name": "Generic decline response codes (Visa category 4)",
+  "group": "administrative",
+  "summary": "Not a single code: this record covers every decline response code that Table 7-2 does not name. Visa groups them as generic responses, which issuers should use only when no named code applies. Visa places it in category 4, the generic group, so the merchant may reattempt within the cap.",
+  "triggers": [
+    "The issuer sent a decline value that Table 7-2 does not list [Inference: the rules read name none of these codes]",
+    "No named code fitted the issuer's reason"
+  ],
+  "actions": [
+    "Merchant: reattempt within the cap, or ask for another way to pay",
+    "Issuer: prefer the named code that most accurately reflects the reason, as VR 7.3.6.3 requires"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Yes, within a cap: after a category 4 decline the merchant may reattempt, up to 20 attempts in 30 days (VR 7.3.6.3, Table 7-2, ID# 0030640). A reattempt must not deliberately change data from the original request, for example the MCC, the POS entry mode, the e-commerce indicator or the merchant or acquirer country (VR 1.7.2.1, ID# 0008752). Urban mobility merchants follow their own resubmission rule instead (VR 7.3.6.2, ID# 0030046)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions: an issuer decline of an authorization request or account verification request, under VR 7.3.6.3 and Table 7-2"
+  },
+  "caveat": "Visa gives this group no code of its own; CATEGORY_4 is Orca's id, built from Visa's label for the table's fourth category. The values that fall here are set out in VisaNet manuals, which were not read. A decline moves no money and is not a return.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-reattempt"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-or-visa-stand-in",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.merchant-through-acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-response-within-the-issuer-time-limit"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-reattempt-cap",
+      "evidence": [
+        {
+          "source": "visa-decline:src.visa-rules-2026-04-18",
+          "section": "VR 7.3.6.3, Table 7-2 (ID# 0030640)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:12"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf and read with python3. Table 7-2 in VR 7.3.6.3 (ID# 0030640, last updated April 2026) gives the code, Visa's short label (used here as the name), its category and the merchant reattempt limit; VR 1.7.2.1 (ID# 0008752) bars manipulating data on a reattempt; VR 7.3.4.1 (ID# 0004385) sets the issuer response time limits. Visa gives each code a label and a category only; triggers and actions marked [Inference] are Orca's reading. Nothing is quoted apart from the label, which is Visa's defined name for the code.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Listed in Table 7-2 of the 18 April 2026 edition; the table rule was last updated in April 2026 and gives no start date for this code. Visa publishes a new edition each April and October; the next is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (Table 7-2, ID# 0030640)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-decline:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 from the 18 April 2026 edition. VR 7.3.6.3 Table 7-2 (ID# 0030640) supports a fourth category that takes every decline response code not named elsewhere in the table, the instruction to limit it to cases where no other value fits, and the merchant reattempt allowance of 20 attempts in 30 days. The same section supports the issuer duty to send the code that best fits the reason. The table names no code for this category, matching the caveat that the id is Orca's own. Codes 70 and 1A are named only for two regions, so elsewhere they fall in this category on the table's own wording. VR 1.7.2.1 (ID# 0008752) supports the bar on intentionally altering request data on a reattempt, and VR 7.3.6.2 (ID# 0030046) the separate urban mobility route. VR 1.1.1.5 supports the all-regions scope. The trigger marked Inference was not checked."
+      }
+    ]
+  }
+}

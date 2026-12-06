@@ -1,0 +1,98 @@
+{
+  "uid": "rtp:limits",
+  "id": "limits",
+  "rail": "rtp",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What limits apply to an RTP payment, and who sets them?",
+  "statement": "The network limit is $10,000,000 per payment, raised from $1,000,000 effective 2025-02-09. A sending participant may set a lower limit for its own senders; a receiving participant may not set one for its receivers. Underneath the per-payment limit sit liquidity limits that cap what a bank can send in practice: its prefunded position, a net send limit if it funds through a funding provider, and any origination control TCH chooses to impose. Those figures are set per participant and the Operating Rules state none of them. TCH has published tiers for the prefunded requirement (a reference sheet dated 2022-01-24, from $25,000 to $10 million by deposit size; the sheet does not say whether the tiers are still applied); a bank's own sender limits, a net send limit and TCH's origination controls appear in none of the TCH documents Orca read on 2026-10-10.",
+  "rules": [
+    "rtp:rule.limits-network-transaction-limit",
+    "rtp:rule.limits-when-the-current-limit-took-effect",
+    "rtp:rule.limits-a-sending-bank-may-go-lower",
+    "rtp:rule.limits-a-receiving-bank-may-not",
+    "rtp:rule.limits-liquidity-limit-the-prefunded-position",
+    "rtp:rule.limits-liquidity-limit-net-send-limit",
+    "rtp:rule.limits-operational-limit-tch-origination-controls",
+    "rtp:rule.limits-no-netting-of-fees-against-principal",
+    "rtp:rule.limits-no-stated-minimum"
+  ],
+  "exceptions": [
+    "The $10,000,000 figure is a ceiling, not an entitlement. A sender's actual limit is whatever its own bank sets under Rule II.C.2.a; no rule requires the bank to publish it, and the rules themselves give none.",
+    "A bank funding through a funding provider is additionally capped by its net send limit, whose headroom starts afresh each reconciliation window because its net position goes back to zero when a window opens (Rule VI.D.5.b).",
+    "A participant that runs short while Fedwire is closed can find TCH raising its prefunded requirement or acting in some other way (Rule VI.D.3.a).",
+    "The Operating Rules set no limit of their own on Requests for Payment or other non-payment messages, and leave message requirements to the RTP Technical Specifications (Rule II.A and VII.A.1) [Inference: any such limit would sit there]; TCH's technical documentation page makes those documents subject to its terms, and as of 2026-10-10 Orca has not read them. A return of funds sent as an RTP credit transfer is itself an RTP payment, so the $10,000,000 ceiling applies to it [Inference: from Rule II.C.2, which caps every RTP payment]."
+  ],
+  "applies_to": "each individual RTP credit transfer, and the aggregate sending capacity of an RTP participant",
+  "caveat": "Do not quote $10,000,000 to a customer as their limit. It is the network ceiling. Their bank's own limit, their bank's prefunded position and, for a bank inside a non-funding group, its net send limit all bite first. Only the prefunded requirement tiers are in a TCH document Orca has read (dated 2022-01-24); the bank's own limit and the net send limit have to come from the bank.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "rtp:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:hours"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), read in full for this record: Rule I.A.67 (prefunded requirement), II.C.2 with subsections a and b (transaction limit and who may lower it), II.D (no fee netting), V.C (permitted reject reasons), VI.D.3.a and VI.D.5 (prefunded position management and net send limits), VI.E.1 (release condition), IX.B (origination controls). The Clearing House, \"Higher $10 Million RTP Network Transaction Limit Empowers New Uses\", dated 2024-12-04 (public_primary), for the effective date and the limit history. The Clearing House public RTP network pages, read 2026-09-17 (public_primary), which state up to $10 million per transaction. Restated 2026-10-10 under the cite-do-not-reproduce rule: the detail lines Network transaction limit, A sending bank may go lower, A receiving bank may not, Liquidity limit: the prefunded position, Liquidity limit: net send limit, Operational limit: TCH origination controls and No netting of fees against principal, and exceptions 1 and 2 tracked the wording or clause order of the Operating Rules edition effective 2026-06-01, fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. Two meaning corrections were made on the way: exception 1 said the net send limit resets to zero at each reconciliation window, where Rule VI.D.5.b says the net position does; and the lines on a bank's own limit and the prefunded requirement no longer say flatly that the figures are unpublished, only that no rule requires or states them. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-10 by fixer F35 after validator V10: the statement, exception 0, exception 3 and the caveat no longer say the figures are unpublished or the specifications gated as facts about TCH. TCH's RTP Prefunded Requirement for Sending Participants (dated 2022-01-24, public_primary, read 2026-10-10 from the document library) publishes the prefunded requirement tiers, which contradicted the earlier wording; what Orca did not find is stated as a dated observation; the Technical Specifications' terms rest on TCH's technical documentation page, read the same day; and the $10,000,000 ceiling on a return of funds is marked as Orca's inference from Rule II.C.2. Rules II.C.2, II.A and VII.A.1 read the same in the edition effective 2026-10-04. Fixed 2026-10-18 by the batch 2 fixer, from the 2022-01-24 reference sheet and the Operating Rules edition effective 2026-10-04, read again that day: the statement no longer says TCH publishes the tiers it uses; it says TCH published tiers on that date and that the sheet does not say whether they are still applied. This edit returns the record to draft; the earlier checks are kept as history.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-02-09",
+    "effective_to": null,
+    "effective_note": "The $10,000,000 limit took effect 2025-02-09, per TCH's announcement of 2024-12-04. The rule that a sending participant may lower the limit and a receiving participant may not is older and its first effective date is [Unverified]. A limit change supersedes this record; the watch reads the TCH announcement pages.",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule II.C.2; TCH announcement dated 2024-12-04",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the ,000,000 network transaction limit (II.C.2); that a sending participant may set a lower limit and a receiving participant may not (II.C.2.a, II.C.2.b); the prefunded position release condition with no published dollar figure (VI.E.1, I.A.67); the funding provider net send limit on non-funding group members (VI.D.5.a); TCH's undisclosed origination controls (IX.B); the ban on netting fees against principal (II.D); and the absence of any stated minimum in Rule II.C."
+      },
+      {
+        "source": "rtp:src.tch-news-2024-12-04-10-million-limit",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "The announcement, re-read 2026-10-10, supports the raise from 1 million dollars to 10 million dollars per transaction and the effective date of 2025-02-09."
+      },
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-10-04",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "Read all 59 pages. Rule II.C.2 supports the 10 million dollar per payment ceiling, a lower limit being the sending bank option and barred for the receiving bank. Rules VI.E.1, VI.C.2.a, VI.D.3.a, VI.D.5 and VI.C.4.b.iii support the liquidity limits: the prefunded position release test, TCH fixing each requirement and the Operating Rules stating no figure, the net send limit for a non-funding group member and the net position resetting to zero when a reconciliation window opens, and TCH raising a requirement or acting otherwise when Fedwire is closed. Rule IX.B supports origination controls on gross daily value. Rule II.D supports no fee netting. The edition sets no limit of its own on Requests for Payment or other non-payment messages and points to the Technical Specifications in II.A and VII.A.1; the marked inferences stay inferences."
+      },
+      {
+        "source": "rtp:src.tch-rtp-prefunded-requirement-2022-01-24",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "The one page sheet, re-read, supports the tiers named in the statement and caveat: ten tiers keyed to deposit size from 25,000 dollars to 10 million dollars, zero for receive-only, and TCH free to set a different figure. It is dated 2022-01-24 and does not say whether the tiers are still applied, which the statement says."
+      },
+      {
+        "source": "rtp:src.tch-rtp-technical-documentation-page",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "Fetched 2026-10-18. The page makes download and use of the message specification documents subject to the terms they carry, which supports the part of exception 3 on the Technical Specifications. The documents behind the page were not opened."
+      },
+      {
+        "source": "rtp:src.tch-rtp-compendium-of-rule-change-summaries",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "Summary 7 supports the per payment limit rising from 1 million dollars to 10 million dollars through a change to Rule II.C.2, effective 2025-02-09."
+      }
+    ]
+  }
+}

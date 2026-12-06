@@ -1,0 +1,91 @@
+{
+  "uid": "eps-status-reason:121",
+  "id": "121",
+  "rail": "eps-status-reason",
+  "class": "ReasonCode",
+  "name": "Technical error at the merchant",
+  "group": "technical",
+  "summary": "The reason list names a technical error on the merchant side. The guideline shows merchant-side failures with two different outcomes. If the merchant does not answer the vitality check, no transfer is executed and the buyer is sent to the NOK URL (7.1.9, 7.1.15.2). If the bank's OK confirmation does not get through to the merchant or cannot be validated, the buyer is sent to the NOK URL with ERROR1 or ERROR2 (7.1.16), and after the bank's third attempt the buyer is told the transfer was executed and the merchant and buyer settle it between them (7.1.13). Which of these carries reason 121 is not stated [Inference: the vitality-check case is the likelier fit].",
+  "triggers": [
+    "Merchant's confirmation endpoint did not answer, answered with an error, or returned broken XML [Inference]"
+  ],
+  "actions": [
+    "Merchant: the SO's connection and read timeouts are 20 seconds each (Technisches Beiblatt v1.8, 5.2.1 and 5.2.2), so the confirmation URL endpoint has to answer the vitality check and the confirmation message within them [Inference: that fixing the endpoint is the remedy for this reason]."
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "[Inference] First establish which case it was. A vitality-check failure executes no transfer (7.1.9), but a failed delivery of the bank's OK confirmation leaves the transfer executed (7.1.13), and a new payment then could charge the buyer twice. Allowed is set to false as a caution; where only a vitality-check failure is known, a new payment is not ruled out by the guideline."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.not-completed",
+      "evidence": [
+        {
+          "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 6.2.2.8 (eps:StatusReason ReasonCode table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank",
+      "note": "[Inference] The guideline does not say who writes this reason; both the debtor bank, which writes every NOK, and the Scheme Operator could, so both are linked."
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "note": "[Inference] The guideline does not say who writes this reason; both the debtor bank, which writes every NOK, and the Scheme Operator could, so both are linked."
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.expiration-window"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.no-transfer-if-merchant-unreachable"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.so-timeouts-20-seconds"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the ReasonCode table in section 6.2.2.8, which ties a StatusReason to a declined payment; the status rules in sections 6.2.2.7, 6.2.2.11 and 7.1 (merchant failures in 7.1.9, 7.1.13, 7.1.15.2 and 7.1.16); the 20 second timeouts from the eps Technisches Beiblatt version 1.8, sections 5.2.1 and 5.2.2. Meaning in Orca's own words. The guideline does not say which party writes each reason or which status each accompanies; those links are Orca's reading and are marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 (version 2.7, PDF of 2,221,917 bytes). Section 6.2.2.8 supports the meaning of 121 as a technical error on the merchant side and its place among the reasons for a declined payment. Sections 7.1.9 and 7.1.15.2 support the unanswered vitality check ending with no transfer and a redirect to the NOK URL. Section 7.1.16 supports the ERROR1 and ERROR2 parameters when the bank OK does not reach the merchant or fails validation. Section 7.1.13 supports the three bank attempts, the buyer then being told the transfer was executed, and the merchant and buyer settling it between them. Section 4.5 hands the timeout values to the technical sheet. The guideline does not say which of these cases carries the reason or who writes it, marked as inference in the record, as are the retry guidance and the remedy."
+      },
+      {
+        "source": "eps-status-reason:src.eps-ems-eid-technisches-beiblatt-version-1-8",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22 (version 1.8, November 2025, 7 pages, PDF of 183,712 bytes). The preface (section 2) frames the sheet as technical conditions for the e-services at the Scheme Operator. Sections 5.2.1 and 5.2.2 support the connection timeout and the read timeout each being 20 seconds, uniform for all services, which the record uses for the time a merchant endpoint has to answer. The sheet does not address the choice of reason code or any remedy."
+      }
+    ]
+  }
+}

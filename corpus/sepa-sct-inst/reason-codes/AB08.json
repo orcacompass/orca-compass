@@ -1,0 +1,96 @@
+{
+  "uid": "sepa-sct-inst:AB08",
+  "id": "AB08",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Beneficiary PSP offline",
+  "group": "technical",
+  "summary": "The connection to and from the Beneficiary PSP is down, so no SCT Inst message can reach it.",
+  "triggers": [
+    "The Beneficiary PSP cannot send or receive any SCT Inst message",
+    "An outage or unannounced downtime at the Beneficiary PSP or on its link to its CSM [Inference]"
+  ],
+  "actions": [
+    "Originator PSP: suggest the Originator try again later or use another instrument such as SCT",
+    "Originator: agree another way to pay with the Beneficiary"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The rejected transaction is final as a failure and nothing is re-presented. The Originator may send a new SCT Inst Transaction later or use another instrument such as SCT, as the guidance suggests. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The EPC does not name the sender of AB08: its guidance entry names none, and the rulebook's reject reasons for the Originator PSP, the CSM and the Beneficiary PSP (EPC004-16 2025 v1.1 section 4.6.1, AT-R004) do not include this case. The guidance takes the reason from the rulebook or the implementation guidelines, and the implementation guidelines were not consulted. The sender in this record is an inference: likely the Beneficiary PSP's CSM, since an offline Beneficiary PSP cannot answer [Inference]. The rulebook requires Beneficiary PSPs to process SCT Inst 24 hours a day on every calendar day, apart from short, announced maintenance (EPC004-16 2025 v1.1 section 5.8 point 4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.not-stated-likely-the-beneficiary-psps-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-sender-not-stated-likely-the-beneficiary-csm",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AB07"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AB09"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AG11"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for AB08; EPC004-16 2025 v1.1 sections 4.3.2.1 (CT-01.05R, CT-01.06R), 4.2.3 B and C (5-second target, 7-second time-out) and 4.6.1 AT-R002 and AT-R004 (who may reject, reject reasons); EPC004-16 2025 v1.1 section 5.8 point 4 (24/7 availability).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17c",
+        "notes": "Confirms AB08 (Beneficiary PSP offline, Offline Creditor Agent) as a reject code for the Beneficiary PSP's connection being unavailable, per EPC059-18 v7.0 section 3. Confirms AT-R004 has no matching entry, EPC004-16 2025 v1.1 section 4.6.1, and the 24/7 processing duty for Beneficiary PSPs, section 5.8 point 4. Does not name who sends AB08; the record correctly says the EPC names no sender and labels the Beneficiary PSP's CSM as an inference."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of version 7.1 (30 September 2026), section 3, entry for AB08. Supports the record in its order: the code is a Reject, its use case is a Beneficiary PSP whose connection cannot carry or process any scheme message, and the suggested actions are a later retry or another instrument such as SCT plus an alternative arrangement between Originator and Beneficiary. The entry names no sender, which supports the caveat. A text comparison of versions 7.0 and 7.1 shows only the RR02 and RR03 entries differ, so the AB08 entry is unchanged from the version the basis cites. Does not address the retry limit, the outage cause or the sender, which the record marks unverified or inferred."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of version 1.2 (30 September 2026). Section 4.6.1 AT-R004 lists reject reasons for the Originator PSP, the CSM and the Beneficiary PSP and none describes an offline Beneficiary PSP, which supports the caveat that the code meaning comes from the guidance and not the rulebook; AT-R002 names only the CSM and the Beneficiary PSP as senders of Reject messages. Sections 4.2.3 B and C support the 5 second target and 7 second time-out. Section 4.3.2.1 (CT-01.05R, CT-01.06R) supports who sends a reject within the maximum execution time and the Originator PSP cancelling its reservation, which makes the reject final for that transaction. Section 5.8 point 4 with footnote 18 supports the round-the-clock processing duty with only foreseeable, short, announced downtime excepted. A word level comparison of versions 1.1 and 1.2 found only the address end date and typing changes."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "uid": "us-ach:rule.web-validation-after-noc",
+  "id": "rule.web-validation-after-noc",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "WEB account validation: a number supplied by a Notification of Change",
+  "statement": "When an account number changes because the RDFI sent a Notification of Change, the Originator need not validate the new number before debiting it: the RDFI warrants that the information in its NOC is accurate.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.web"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-supplementing-fraud-detection-web-debits",
+      "section": "FAQs: account numbers updated by a NOC; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.tompkins-originating-ach-quick-reference",
+      "section": "Notification of Change: the receiving bank's warranty"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.web-debit-account-validation"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha's public rule page and FAQs for the WEB debit account validation rule, read 2026-09-19, and the other sources its sourced_from links name; the Nacha Operating Rules text was not consulted, so no rulebook section is cited.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-03-19",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name; no rule change identified after the date given.",
+    "source_edition": "Nacha public rule pages read 2026-09-19; Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-supplementing-fraud-detection-web-debits",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "FAQ on an account number changed through a Notification of Change supports both claims: the Originator need not validate the replacement number, and the reason is that the receiving bank stands behind the accuracy of the corrected data. The FAQ ties the relief to the Originator having applied the RDFI's change correctly, a condition the record leaves implicit."
+      },
+      {
+        "source": "us-ach:src.tompkins-originating-ach-quick-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notification of Change section, pages 1 to 2: supports the receiving bank standing behind the correctness of the information it supplies in a NOC. Does not address WEB validation, which rests on the Nacha rule page."
+      }
+    ]
+  }
+}

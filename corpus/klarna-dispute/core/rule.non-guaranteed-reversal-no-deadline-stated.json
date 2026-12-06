@@ -1,0 +1,57 @@
+{
+  "uid": "klarna-dispute:rule.non-guaranteed-reversal-no-deadline-stated",
+  "id": "rule.non-guaranteed-reversal-no-deadline-stated",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "NON_GUARANTEED_PAYMENT_PROGRAM: no answer or deadline is stated for the reversal",
+  "statement": "For a NON_GUARANTEED_PAYMENT_PROGRAM dispute, Klarna's pages say only that Klarna reverses the unpaid claim to the acquiring partner under the Debit Risk payment program. None of the pages read states whether the partner may answer, by when, or on what grounds; those terms would be in the Debit Risk program's own terms, which Orca has not read [Unverified].",
+  "rests_on": "guidance",
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "transactions under Klarna's Debit Risk payment program"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.payment-service-provider-or-acquiring-partner"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "part_of",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeReason, NON_GUARANTEED_PAYMENT_PROGRAM"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V4 API reason meaning, read 2026-10-25; the absence of a stated deadline is an observation about the pages read, not a claim about Klarna's terms.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason meaning supports Klarna reversing an unpaid claim to the acquiring partner under the Debit Risk payment program only. No page read states an answer route, deadline or grounds, and the record says that is an observation about the pages read, with the program's own terms unread."
+      }
+    ]
+  }
+}

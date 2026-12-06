@@ -1,0 +1,105 @@
+{
+  "uid": "ch-sic-ip-reject:RC01",
+  "id": "RC01",
+  "rail": "ch-sic-ip-reject",
+  "class": "ReasonCode",
+  "name": "Bank identifier not correct",
+  "group": "technical",
+  "summary": "The receiving participant rejects the IP customer payment with a code that, in the ISO 20022 External Code Set, covers a bank identifier code whose format is incorrect. SIX prints only the ISO name BankIdentifierIncorrect; the format-only scope comes from ISO, not from SIX.",
+  "triggers": [
+    "A bank identifier code in the pacs.008 has a malformed format (ISO 20022 External Code Set 2Q2026, ExternalStatusReason1Code, RC01); an identifier that is merely invalid or missing is a different ISO code (RC02 to RC07 in the same list, for bank or BIC identifiers that are invalid or missing), and those are not among the 14 codes SIC IP permits [Inference that a receiving participant would use RC01 for that case too]",
+    "Participants in SIC IP are identified by their six-digit SIC IID with clearing system code CHSIC (IP-pacs.002 v2.4 section 3.5); which identifier a receiving participant would object to is not stated [Unverified]"
+  ],
+  "actions": [
+    "Sending participant: once the CNC002 arrives, treat the payment as not executed, free the amount it had reserved for the payer [Inference: the SNB says the amount is reserved first and the payment is cancelled on a negative answer], and tell the payer straight away, with the reason where the law allows (SNB-R 2025 ch. 6 footnotes 15 and 16)",
+    "Sending participant: check the format of the creditor agent and other agent identifiers it put in the pacs.008 [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not unchanged. Once the identifier is corrected, a new IP customer payment may be sent [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SIC IP service (Swiss franc instant payments, 24/7): the receiving participant's Negative IP Feedback (pacs.002 of type NEG002, status RJCT) on an IP customer payment (pacs.008). The service checks the code against a closed list of 14 and repeats it to the sending side in the IP Cancellation Information (CNC002)."
+  },
+  "caveat": "The SIC IP service routes on the SIC IID, so RC01 is most likely about a bank identifier the receiving participant checks itself, for its format [Inference]. The sending participant sees the same code in the CNC002, with the receiving participant's SIC IID as originator (IP-pacs.002 v2.4 sections 3.1.6 and 4.3). What the payer is told is up to the sending bank. The SPS pain.002 status report is a message between a bank and its customer, not a SIC message; the SPS list carries a code with the same letters, which ch-sps-status:RC01 covers for that customer-to-bank report only.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.reject-with-a-negative-ip-feedback"
+    },
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.cancel-and-pass-the-code-on"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.receiving-participant-as-originator-of-the-feedback",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.sic-ip-service",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.negative-ip-feedback-no-public-deadline",
+      "evidence": [
+        {
+          "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+          "section": "IP Status Report (pacs.002) v2.4, section 3.1.4 and Table 3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.cancellation-passing-on-the-receivers-code",
+      "evidence": [
+        {
+          "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+          "section": "IP Status Report (pacs.002) v2.4, sections 3.1.4 and 3.1.6"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:AC01"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:AG02"
+    }
+  ],
+  "basis": {
+    "sources": "IP-pacs.002 v2.4 (SIX Interbank Clearing, Instant Payments Implementation Guidelines, IP Status Report, 2026-02-27, valid from 2026-11-13) sections 3.1.4 and Table 3 (permitted NEG002 codes, checked by the service), 3.1.6 (CNC002 copies the NEG002 code) and 4.3 (elements TxSts, StsRsnInf/Orgtr, Rsn/Cd); IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21), same sections; IP-pacs.008 v2.3 (2026-02-27) element AccptncDtTm; SNB Report on the SIC System and Disclosure Report 2025 ch. 6 and footnotes 15 and 16. The code meaning rests on the ISO External Code Set 2Q2026 (JSON v3, ExternalStatusReason1Code entries RC01 to RC07, opened and read 2026-10-21 and again 2026-10-22 by the fixers), since SIX prints only the ISO code name in Table 3 and defers to the ISO set; whether SIC IP participants apply RC01 more widely than ISO defines it is not stated by SIX [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Since IP-pacs.002 v2.0 (first production edition)",
+    "effective_to": null,
+    "effective_note": "A list of permitted NEG002 codes first appears in IP-pacs.002 v1.1 (2022-05-20); v2.0 (2022-10-20) was the first edition for production, valid from the November 2023 release. The code is in v2.3, in force since 2025-11-21 with SIC platform release 5.2, and unchanged in v2.4, valid from 2026-11-13 with release 5.3. SIX plans to move all SIC IP messages to ISO 20022 2024/2025 versions in November 2027 (SIC Platform Release Notes 2026, CR2026-SIC-0002), which may change the list [Speculation].",
+    "source_edition": "IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21) and v2.4 (2026-02-27, valid from 2026-11-13)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "IP Status Report (pacs.002) v2.4 section 3.1.4 Table 3 lists RC01 among the 14 codes valid in the Reason element of a Negative IP Feedback (NEG002), with the ISO code name BankIdentifierIncorrect. Confirms the code sits on the closed list the SIC IP service checks and repeats to the sender in the IP Cancellation Information (CNC002); the table states only the ISO code name, no SIX-authored definition."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "The ISO 20022 External Code Set ExternalStatusReason1Code defines RC01, formerly named IncorrectFormatForRoutingCode, as a bank identifier code specified in the message that has an incorrect format. Confirms the record's stated meaning that a bank identifier in the payment is wrong; the ISO definition ties this specifically to a formatting fault, a distinction the record's trigger does not draw when it speaks more generally of a wrong identifier."
+      }
+    ]
+  }
+}

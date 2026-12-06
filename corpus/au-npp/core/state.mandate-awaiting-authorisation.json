@@ -1,0 +1,71 @@
+{
+  "uid": "au-npp:state.mandate-awaiting-authorisation",
+  "id": "state.mandate-awaiting-authorisation",
+  "rail": "au-npp",
+  "class": "LifecycleState",
+  "name": "PayTo agreement: created, awaiting the payer's authorisation",
+  "summary": "The business's sponsor has created the agreement record in the Mandate Management Service, and the payer has not yet said yes or no. The operator's database has sent an authorisation request to the payer's institution, which must match it to the payer by account number and put it in front of them in near real time; no payment may be requested under it yet. A migrated direct debit mandate never passes through this state, because it is active from the moment it is created.",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": null,
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "au-npp:state.mandate-active"
+    },
+    {
+      "type": "precedes",
+      "to": "au-npp:state.mandate-declined"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-mandate-is-a-record-in-the-scheme-operators-database"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-authorisation-is-delivered-in-near-real-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-request-may-not-be-sent-unless-the-mandate-is-active"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-regulations-v21",
+      "section": "Regulations 17.6(c)(i) to (v), 17.6(c)(viii) and 17.8(b), and the definition of Active in 1.1"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-payto-service-overview-v2",
+      "section": "page 7 and the worked examples on pages 18 to 21"
+    }
+  ],
+  "basis": {
+    "sources": "NPP Regulations v21.0 Regulation 17.6(c) and the definition of Active, and the PayTo Service Overview v2.0 pages 7 and 18 to 21, read 2026-09-23. The Regulations describe the step (an authorisation request delivered to the payer, and a confirmation recorded after the payer authorises or rejects) but give no name or status value for a mandate waiting at it; the Overview's worked examples describe the payer's bank being told a new agreement has been created and needs the payer's authorisation. So visible_as is null: no public source read gives the MMS status value. The Regulations read are v21.0; the current edition, v.31, has no text layer.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2020-12-02",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-23 by the product view slice 3 drafting session from the documents named in basis, each opened and read that day. The date is the drafting note on the Regulations' definition of Active, which is what this state leads to, as on the Authorised Payment Mandate; the Regulations date individual amendments, not Part 17 as a whole [Inference].",
+    "source_edition": "NPP Regulations v21.0, 24 September 2024, public redacted version; PayTo Service Overview v2.0, November 2021. The current edition, NPP Product Rules v.31 of September 2026, has no text layer and was not read.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.npp-regulations-v21",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Regulations 17.4(b), 17.6(c)(i) to (v) and (viii) and 17.8(b), read in v21.0; each anchor was also located in v22.0. Supports, in the record's order: the payer institution receives Mandate Authorisation Requests from the MMS, associates each with its customer by the account number in the record, and delivers it to the customer in near real time; it then records a confirmation in the MMS after the customer authorises or rejects; no Mandate Payment Initiation Request may be sent unless the Mandate is Active; a Migrated DDR Mandate is deemed Active on creation and the delivery duty does not apply to it, so it skips this state. The Regulations give no name or status value for the waiting step, matching the record's null visible_as."
+      },
+      {
+        "source": "au-npp:src.npp-payto-service-overview-v2",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "PayTo Service Overview v2.0, page 7 and the worked examples on pages 18 to 21. Supports, in the record's order: agreements are created and held in the MMS, which NPP Australia owns and runs; the creating side is the institution acting for the business (the PayTo User or Identified Institution sponsor in the examples, and a Connected Institution acting directly in two of them); the payer institution is told by the MMS that a new agreement exists and needs the payer to authorise it, the payer does so in the banking app, and the bank then confirms back to the MMS; payment initiation follows only after that."
+      }
+    ]
+  }
+}

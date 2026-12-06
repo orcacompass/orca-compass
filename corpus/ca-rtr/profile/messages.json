@@ -1,0 +1,89 @@
+{
+  "uid": "ca-rtr:messages",
+  "id": "messages",
+  "rail": "ca-rtr",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which messages carry an RTR payment and its status?",
+  "statement": "One payment message carries every RTR Exchange payment: the ISO 20022 pacs.008 credit transfer. Around it run non-financial messages, three of them pacs.002 status reports (the receiver's Payment Acceptance Status Message, and the Exchange's Payment Outcome Report and Settlement Outcome Message) and a pacs.028 status request. The payment message must carry both Institution Numbers, the payee's account number, the amount, a UETR that is never reused, and the identifiers of the sender's Connection Service Provider and competitive service. Every message the Exchange forwards must be answered, and the payee's remittance information must follow the funds within 60 seconds. Until 30 September 2027 the domestic leg of an international funds transfer may not be sent; from that date it may, marked INTL.",
+  "rules": [
+    "ca-rtr:rule.messages-pacs008-is-the-only-payment-item",
+    "ca-rtr:rule.messages-what-a-payment-message-must-contain",
+    "ca-rtr:rule.messages-uetr-never-reused-90-day-check",
+    "ca-rtr:rule.messages-status-messages-around-a-payment",
+    "ca-rtr:rule.messages-receiver-must-take-in-and-answer-every-payment-message",
+    "ca-rtr:rule.messages-remittance-information-to-the-payee",
+    "ca-rtr:rule.messages-no-international-transfer-leg-before-2027-09-30",
+    "ca-rtr:rule.messages-international-transfer-flag-from-2027-09-30"
+  ],
+  "exceptions": [
+    "Rule 7 does not name an RTR message for returning funds: the receiving participant returns them by its own method, under the Request for Returns/Returns Procedures Document (not read by Orca), or as agreed with the sender (Rule 7 s.21).",
+    "Between a direct participant and a Member Non-Participant the format may be proprietary, as long as the direct participant converts it to RTR ISO 20022 for the Exchange (Rule 4 Appendix I(m))."
+  ],
+  "applies_to": "Messages exchanged between participants and the RTR Exchange",
+  "caveat": "The RTR ISO 20022 Message Specifications Companion Document, which Rules 1, 4 and 6 incorporate, is not used by Orca, so element-level detail such as how the INTL flag is populated beyond the Service Level component is not held. The RTR Exchange's own validation error codes are not given in the Rules or the By-law, and the response times are in the RTR Service Level Description, which Orca has not read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ca-rtr:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.receiver-reject"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.exchange-reject"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 10 (SOR/2026-133) on Justice Laws and RTR Rules 1, 2, 4 to 10 and 12 to 15 as PDFs from payments.ca, read in full 2026-10-10; Rule 3 and Rule 11 were not used. Payments Canada's testing and launch page read 2026-10-10 for the launch status. Every detail line is a Rule citing its own rule and section. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24; RTR Rule 1, Interpretation, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 4, Participant Access, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 10, Remittance Information, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 15, Settlement-Only Direct Settlement Participant, implemented 2026-08-24, amendments list blank (TBD); Payments Canada, RTR testing and launch (web page), read 2026-10-10",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V3",
+        "notes": "Sections 1, 4, 5, 9, 10, 12, 13, 15, 16 and 17 support: the pacs.008 payment message as the only payment item, the required content, the never-reused UETR, the receiver answer duty, the status messages, and the bar on the domestic leg of an international transfer before 30 September 2027 with INTL marking after that date."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-1-interpretation",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V3",
+        "notes": "Section 2 definitions support the three pacs.002 reports and the pacs.028 status request as non-financial messages and name the Companion Document among the documents the Rules incorporate."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V3",
+        "notes": "Section 21 supports that a return is made by the receiver own method, the returns procedures document or agreement with the sender, and that Rule 7 names no RTR message for it."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-10-remittance-information",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V3",
+        "notes": "Section 4 supports remittance information following the funds within 60 seconds of the payment being made available."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-4-participant-access",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V3",
+        "notes": "Appendix I item (m) supports the proprietary or ISO 20022 format between a direct participant and a Member Non-Participant with conversion for the Exchange."
+      }
+    ]
+  }
+}

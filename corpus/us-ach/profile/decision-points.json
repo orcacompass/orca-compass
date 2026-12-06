@@ -1,0 +1,139 @@
+{
+  "uid": "us-ach:decision-points",
+  "id": "decision-points",
+  "rail": "us-ach",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Where do the rules hand the outcome to a human or a bank?",
+  "statement": "ACH looks automatic and is not. At a dozen points the text says a bank may, or judges, or must take a risk based approach, and the payment's outcome then depends on a person or a policy rather than on the rail. The receiving bank decides whether money goes back. The Reserve Bank decides whether settlement happens at all. The account holding bank decides whether a consumer's claim is an error. This record names each point and the provision that leaves it open.",
+  "rules": [
+    "us-ach:rule.decision-points-whether-to-honour-a-request-to-return",
+    "us-ach:rule.recall-the-receiving-side-is-not-obliged-to-fund-it",
+    "us-ach:rule.decision-points-whether-a-reversal-was-proper",
+    "us-ach:rule.finality-settlement-can-also-be-refused-before-it-happens",
+    "us-ach:rule.settlement-credit-given-for-a-debit-is-not-the-same-as",
+    "us-ach:rule.settlement-prefunding-where-a-reserve-bank-requires-it",
+    "us-ach:rule.decision-points-where-to-set-the-fraud-thresholds",
+    "us-ach:rule.decision-points-whether-a-consumers-claim-is-an-error",
+    "us-ach:rule.consumer-law-the-stop-payment-right",
+    "us-ach:rule.decision-points-whether-an-entry-breaches-sanctions-obligations",
+    "us-ach:rule.decision-points-whether-to-dispute-a-return",
+    "us-ach:rule.decision-points-whether-a-description-is-true",
+    "us-ach:rule.decision-points-whether-the-originator-keeps-its-access",
+    "us-ach:rule.decision-points-whether-funds-appear-before-settlement"
+  ],
+  "exceptions": [
+    "This record is Orca's reading of where the texts leave judgement open, not a list any authority publishes. It caps at medium confidence for that reason.",
+    "Decisions taken inside the paid Nacha Operating Rules that no public source describes are not listed; the rulebook was not opened.",
+    "The fraud monitoring rules do not prescribe a specific process or threshold, so what a bank sets is its own and need not match another bank's (Nacha Fraud Monitoring rule pages, effective 2026-03-20 and 2026-06-19); no figure is given. Whether banks publish their thresholds is not stated in the sources read [Unverified].",
+    "A Reserve Bank's settlement discretion is exercised toward the sending and receiving banks, which are the parties it notifies when it refuses to settle (Operating Circular 4, paragraphs 10.4 and 11.1). Paragraph 21.1(a) applies to an item other than a credit item subject to Article 4A (paragraph 22.1 sends those credit items to Article 4A), and for those items it names only a sending bank, a receiving bank or another Reserve Bank as able to hold a Reserve Bank liable. [Inference] An originator therefore has no route of its own in the circular to ask a Reserve Bank for a decision.",
+    "Where a decision point involves a consumer account, Regulation E constrains the outcome even though the decision is the bank's (12 CFR 1005.11)."
+  ],
+  "applies_to": "points in the ACH flow where a published provision leaves the outcome to a bank's judgement, a Reserve Bank's discretion or a person's choice",
+  "caveat": "An agent should read this facet as the list of places where automation stops. Some of these decisions carry a published clock, which limits how long the bank may take and says nothing about which way it decides: Regulation E gives a bank 10 business days to decide a consumer's error claim, or up to 45 days (90 in listed cases) if it credits the amount provisionally (12 CFR 1005.11(c)); an oral stop-payment order lapses after 14 days unless the written confirmation the bank may require arrives (1005.10(c)(2)); an RDFI must tell the ODFI its decision or the status of a request for return within ten banking days (Nacha, Risk Management Topic of April 1, 2025); and a Reserve Bank's unwind of a debit settlement window follows noon, 5:30 pm and 4:00 pm ET steps (Operating Circular 4, paragraph 11.1(b)). [Inference] For the other points the sources read give no timetable, and none gives the originator a right of appeal; several belong to a bank with no relationship to the originator at all. Building a flow that assumes any of them resolves in your favour is a design error.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "us-ach:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:return"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:participants"
+    }
+  ],
+  "basis": {
+    "sources": "Each line names the provision that leaves the decision open. Federal Reserve Banks Operating Circular 4, effective 2026-01-05, read in full for this record: paragraphs 5.3, 10.4, 11.1, 15.1 and 21.1. Regulation E, 12 CFR 1005.10(c)(2) and 1005.11(b)(2) and (c), read on eCFR 2026-09-17. Nacha public rule pages (nacha.org), read 2026-09-17: Reversals and Enforcement, rule effective 2021-06-30; the two Fraud Monitoring pages, effective 2026-03-20 and 2026-06-19; Company Entry Descriptions, effective 2026-03-20; New Return Reason Code for Sanctions Compliance Obligations, effective 2028-03-17; The ABCs of ACH. Popular Bank ACH Rules Awareness Guide for Businesses, revised 2025-04-02 (secondary), for the receiving bank's freedom over returns and reversals and for the originator's access. For the 2026-10-21 restatement of the caveat and the Reserve Bank exception, paragraphs 10.4, 11.1(b) and 21.1(a) of the circular, 12 CFR 1005.10(c)(2) and 1005.11(c) and the Nacha Risk Management Topic of April 1, 2025 (Details, Technical) were re-read 2026-10-21; the April 2025 page is not among this record's recorded corroborations. The rulebook itself was not opened, so decision points visible only there are missing.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Most of these provisions are long-standing in the sources read. Dated ones: the improper reversal return from 2021-06-30, fraud monitoring from 2026-03-20 and 2026-06-19, company entry descriptions from 2026-03-20, and the sanctions return decision from 2028-03-17.",
+    "source_edition": "Federal Reserve Banks Operating Circular 4, effective 2026-01-05; 12 CFR 1005 as on eCFR 2026-09-17; Nacha public rule pages read 2026-09-17; Popular Bank guide revised 2025-04-02",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Paragraph 10.4 supports the Reserve Bank discretion to stop and refuse to settle, notifying the sending and receiving banks. Paragraph 11.1(b) supports the noon, 5:30 p.m. and 4:00 p.m. ET unwind steps. Paragraph 21.1(a) with 22.1 supports the liability scope, limited to items other than Article 4A credit items, and the three parties it names. The no-route-for-an-originator conclusion is the record's own marked inference."
+      },
+      {
+        "source": "us-ach:src.nacha-reversals-and-enforcement",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the 2021-06-30 date in the effective note and the receiving bank's ability to return an improper reversal, which is a point where it judges whether the reversal was proper."
+      },
+      {
+        "source": "us-ach:src.reg-e-12-cfr-1005",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Sections 1005.10(c)(2) and 1005.11(a) to (c) support the 14 day lapse of an oral stop-payment order without written confirmation, the definition of error, and the 10 business day, 45 day and extended investigation periods with provisional credit."
+      },
+      {
+        "source": "us-ach:src.risk-management-topic-april-1-2025",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the receiving bank owing the originating bank its decision or the status of a request for return within 10 banking days, even when it declines the request."
+      },
+      {
+        "source": "us-ach:src.nacha-fraud-monitoring-phase-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the 2026-03-20 first phase, and the page stating that the rules prescribe no specific fraud-monitoring process and allow a risk-based approach. Says nothing on whether banks publish their thresholds."
+      },
+      {
+        "source": "us-ach:src.nacha-fraud-monitoring-phase-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the 2026-06-19 second phase and the risk-based, institution-set nature of the fraud monitoring duty."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 2 R06 row supports the receiving bank choosing whether to return at the originating side request, with the originating bank indemnifying."
+      },
+      {
+        "source": "us-ach:src.nacha-sanctions-compliance-return-code",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the effective note date of 2028-03-17 for the sanctions return code and the receiving bank deciding on sanctions grounds, with a 2 banking day return clock from its determination."
+      },
+      {
+        "source": "us-ach:src.nacha-company-entry-descriptions",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the 2026-03-20 date given in the effective note for the standardized company entry descriptions."
+      }
+    ]
+  }
+}

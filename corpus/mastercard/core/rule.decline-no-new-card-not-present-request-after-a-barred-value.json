@@ -1,0 +1,46 @@
+{
+  "uid": "mastercard:rule.decline-no-new-card-not-present-request-after-a-barred-value",
+  "id": "rule.decline-no-new-card-not-present-request-after-a-barred-value",
+  "rail": "mastercard",
+  "class": "Rule",
+  "name": "No new card-not-present request after a value that bars retries",
+  "statement": "On a card-not-present Mastercard POS transaction (one conducted with a Mastercard Card), once the issuer answers an authorization request with response code 04, 14, 15, 41, 43 or 54, the merchant may never send another authorization request for that transaction with the same account number and expiry date. This is in the Mastercard POS procedures (TPR 3.3.1, whose scope the applicability table on p. 25 sets as POS transactions conducted with a Mastercard Card); the Maestro POS procedures (3.3.2) carry no such bar in the text read, and the advice-code retry guidance for merchant-initiated transactions is a separate, advisory rule.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "mastercard:src.transaction-processing-rules-2026-06-09",
+      "section": "rule 3.3.1, Card-Not-Present Transaction Declines and Resubmissions (pp. 123 to 124), with the applicability table (p. 25) and rule 3.3.2 (p. 125)"
+    },
+    {
+      "type": "part_of",
+      "to": "mastercard:exc.card-not-present-new-request"
+    },
+    {
+      "type": "binds",
+      "to": "mastercard:role.merchant"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the published deadline rows of mastercard-decline:04, mastercard-decline:14, mastercard-decline:15, mastercard-decline:41, mastercard-decline:43 and mastercard-decline:54 by the 2026-09 Orca Core migration; the claim and its wording are the row's, which cites rule 3.3.1 (pp. 123 to 124) of the Transaction Processing Rules, 9 June 2026 edition. Added by the migration from the row's own words, and unchecked: the part_of and binds links, which name the path and the party the row names.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Split out of the deadline rows of the mastercard-decline codes by the 2026-09 Orca Core migration; no rule change identified. effective_since is the codes'.",
+    "source_edition": "Transaction Processing Rules, 9 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/transaction-processing-rules.pdf)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mastercard:src.transaction-processing-rules-2026-06-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rule 3.3.1 (pp. 123 to 124) supports the bar on any further authorization request for the same card-not-present transaction with the same account number and expiry date after response code 04, 14, 15, 41, 43 or 54; the applicability table (p. 25) supports the Mastercard POS scope; rule 3.3.2 (p. 125) carries no such bar for Maestro POS; the merchant advice code table in 3.3.1 is advisory, as the record says."
+      }
+    ]
+  }
+}

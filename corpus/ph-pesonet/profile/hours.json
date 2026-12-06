@@ -1,0 +1,90 @@
+{
+  "uid": "ph-pesonet:hours",
+  "id": "hours",
+  "rail": "ph-pesonet",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When does PESONet run, and when does the payee get the money?",
+  "statement": "PESONet clears and settles only on banking days, in three batches with switch cut-offs at 10:00, 13:00 and 16:00, Philippine time [Inference: the sources give no zone]; the midday batch was added on 2024-07-08. A payment sent after the bank's cut-off, or on a weekend or holiday, is credited on the next banking day. By regulation the payee must be credited within two hours of the clearing advice or by the next cycle, which PPMI shows as credit by about 13:00, 16:00 and 19:00 for the three batches. Each bank advises customers of its own cut-off within each window [Inference: earlier than the switch time, since the bank must pass the payment on first]. The cycle times come from BSP and PPMI public pages; [Inference: absence, 2026-10-12] Orca found no ACH rule text behind them on the BSP or PPMI pages read that day.",
+  "rules": [
+    "ph-pesonet:rule.hours-banking-days-only",
+    "ph-pesonet:rule.hours-three-switch-cut-offs",
+    "ph-pesonet:rule.hours-when-the-payee-is-credited",
+    "ph-pesonet:rule.hours-the-rollout-grace-hour",
+    "ph-pesonet:rule.hours-your-banks-cut-off-comes-first",
+    "ph-pesonet:rule.hours-failed-transfers-come-back-within-two-hours-of",
+    "ph-pesonet:rule.hours-what-is-not-public"
+  ],
+  "exceptions": [
+    "The 2018 BSP FAQ describes one clearing cycle a day, which is out of date: the BSP's 2024 FAQ says two cycles ran before a third was added on 2024-07-08, and the date the second began is not established here (BSP PESONet FAQ, 2018; BSP PESONet 3MBS FAQ, 2024).",
+    "The BSP's InstaPay FAQ comparison table describes PESONet as same day and available 24/7 on banking days only; read with the PPMI page, this means customers can submit at any time but batches run on banking days [Inference].",
+    "Philippine time is UTC+8 [Inference: general knowledge, not taken from a BSP text]."
+  ],
+  "applies_to": "PESONet credit transfers between participating banks and e-money issuers in the Philippines",
+  "caveat": "Quote the bank's own cut-off to a customer, not the 10:00, 13:00 and 16:00 switch cut-offs, and never promise same day credit for a transfer submitted after the bank's last cut-off or on a non-banking day.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:return"
+    }
+  ],
+  "basis": {
+    "sources": "BSP PESONet 3MBS FAQ as of 2024-08-27 (https://www.bsp.gov.ph/PaymentAndSettlement/FAQs_3MBS_of_the_PESONet.pdf); PPMI PESONet page (https://www.philpayments.org.ph/pesonet), read 2026-09-18; BSP PESONet FAQ, 2018 (https://www.bsp.gov.ph/PaymentAndSettlement/FAQ_PESONet.pdf); BSP InstaPay FAQ, March 2021, comparison table; BSP Manual of Regulations for Payment Systems, updated December 2025, secs. 701.2, 1104.3, 1203.4. Read 2026-09-18. The two cycle-time sources are from different organisations (BSP and PPMI) in their own wording. The PESONet rulebook is not published, so this record is flagged primary_not_public. Corrected 2026-10-11 in the Phase 2 rule 3 pass: exception 0 dated the end of the single daily cycle to 2024-07-08, where the BSP PESONet 3MBS FAQ (as of 2024-08-27), question 2, read again that day, says two cycles ran before the third was added on 2024-07-08; the exception now says so. The detail lines were read beside their sources and left as written (figures, a cycle table and short timing statements). The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited by fixer F56 on 2026-10-12 to meet the V30 finding (the zone was unmarked, the earlier bank cut-off and the any-hour submission were unsourced, and the unpublished rule text was a claim about the operator), from the BSP PESONet 3MBS FAQ, PPMI's PESONet page, MORPS (updated December 2025) sec. 1104.3 item a and the BSP InstaPay FAQ comparison table, fetched again that day by a plain compressed request; the edited sentences are in Orca's own structure. The record was and stays draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-07-08",
+    "effective_to": null,
+    "effective_note": "Third (13:00) cycle added 2024-07-08 per the BSP 3MBS FAQ. Cut-off and credit times are current on PPMI's page read 2026-09-18.",
+    "source_edition": "BSP PESONet 3MBS FAQ as of 2024-08-27; PPMI PESONet page as read 2026-09-18; MORPS updated December 2025",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-pesonet-3mbs-faq-2024-08-27",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Re-read 2026-10-12. Supports the three batches with cut-offs at 10:00, 13:00 and 16:00 and their coverage windows, the midday batch added on 2024-07-08, two cycles a day before it, credit typically within two hours of the clearing advice, and the one-hour rollout grace allowing up to three hours. The source gives no time zone; the zone clause is the record's marked inference."
+      },
+      {
+        "source": "ph-pesonet:src.ppmi-pesonet-page",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Re-read 2026-10-12. Supports the same three cut-offs paired with credit at 13:00, 16:00 and 19:00, a payment after the bank's cut-off or on a weekend or holiday being credited the next banking day, each bank advising its own cut-off within each window, and the page's description of processing in batches within the banking day. The page gives no time zone and does not say the bank's cut-off is earlier than the switch time; the record marks both as inference. On 2026-10-12 the page showed no ACH rule text, matching the record's dated absence observation."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, sec. 1104.3 item a. Supports the regulatory credit ceiling for batched transfers: within two hours of the receiving institution's receipt of the clearing advice, or no later than the next settlement cycle where several run."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-instapay-faq",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, the comparison table of transfer methods. Lists PESONet as same day and available 24/7 on banking days only, which supports the record's exception reading it with the PPMI page as submission at any time but batches on banking days; that reading is the record's marked inference."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-pesonet-faq-2018",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, key feature 2. Supports the record's exception: the 2018 FAQ says the industry limited clearing and settlement to one cycle a day at the start, with frequency to follow the participants' agreement, which later sources show was superseded by two and then three cycles."
+      }
+    ]
+  }
+}

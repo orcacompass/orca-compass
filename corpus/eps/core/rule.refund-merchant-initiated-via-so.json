@@ -1,0 +1,51 @@
+{
+  "uid": "eps:rule.refund-merchant-initiated-via-so",
+  "id": "rule.refund-merchant-initiated-via-so",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "Only the merchant starts a refund, through the Scheme Operator",
+  "statement": "After an eps payment has completed, the merchant, and only the merchant, may ask for a refund by sending an XML refund request to the Scheme Operator, whatever workflow the payment used. The merchant authorises it with its PIN in a SHA-256 fingerprint or with an XML signature. The SO checks the payment and the amount and sends a payment order to the merchant's bank for the buyer's account. Refunds need eps protocol version 2.6.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-refundierung-1-0-1",
+      "section": "sections 1, 2.2, 7.1.6"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "applies_to",
+      "to": "eps:txn.eps-refund"
+    }
+  ],
+  "basis": {
+    "sources": "eps Refundierung version 1.0.1 (22 October 2018), sections 1, 2.2 and 7.1.6, read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Section 2.2 supports the merchant initiating the refund by XML request after a completed eps transaction whatever the workflow, the PIN authorisation, and the SO checking the payment and amount before sending the payment order to the merchant bank for the buyer account. Section 7.1.6 supports authorisation by merchant ID with a SHA-256 fingerprint over the merchant PIN or by XML signature; this merchant-credential requirement is what makes the merchant the only initiator, as the document defines no other requester. Section 1 supports the protocol version 2.6 requirement."
+      }
+    ]
+  }
+}

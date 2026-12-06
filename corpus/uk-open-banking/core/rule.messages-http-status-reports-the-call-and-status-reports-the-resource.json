@@ -1,0 +1,69 @@
+{
+  "uid": "uk-open-banking:rule.messages-http-status-reports-the-call-and-status-reports-the-resource",
+  "id": "rule.messages-http-status-reports-the-call-and-status-reports-the-resource",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "The HTTP status reports the API call; a Status field reports the consent or payment",
+  "statement": "Two separate signals come back. The HTTP status says only how the call itself went, and the coded errors in the body say why it failed; the Status field inside a consent or payment resource says where that consent or payment stands. A successful call is 200 for a read or a replacement, 201 for a creation and 204 for a deletion. On failure: 400 for a malformed or non-compliant request, and also, unusually, for a resource identifier that does not exist (404 is kept for paths the standard does not define or the bank has not built); 401 when the token is missing or invalid, with no error body, or when it has expired, with a body and a consent status change; 403 for a token with the wrong scope or a resource the TPP may not touch, including where the bank wants the payer to re-authenticate; 405, 406 and 415 for an unsupported method, accept header or media type; 429 when the bank throttles calls beyond the fair usage policy it must publish, ideally with a Retry-After header; 500 for a failure inside the bank; and 503, recommended rather than required, for an API version the bank no longer runs. The VRP OpenAPI file also declares 409 and a 422 it labels a duplicate idempotency key. A bank may still return other standard HTTP codes from gateways, and errors in the OAuth redirect flow follow the OpenID Connect error codes rather than OBL's structure.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Design Principles, Status Codes; Basics, HTTP Status Codes, 400 (Bad Request) v/s 404 (Not Found), 403 (Forbidden), 401 (Unauthorized), 429 (Too Many Requests)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "Status Codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "paths (declared responses) and components.responses 409Error, 422Error, 429Error"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-open-banking:exc.api-error-response"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Read/Write Data API Profile v4.0.1: Status Codes (Design Principles), the HTTP Status Codes table and the 400 v/s 404, 403, 401 and 429 sections; Payment Initiation API Profile v4.0.1, Status Codes; VRP OpenAPI v4.0.1, the responses each path declares and the response definitions. All read 2026-10-25. The profile's table does not list 409 or 422; when a bank uses each is not stated in the pages read [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: R/W Data API Profile and PIS Profile pages, VRP OpenAPI file 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Design Principles, HTTP Status Codes, 400 versus 404, 403, 401 and 429 sections support the two-signal design, the success codes, each failure code with its conditions, the Retry-After expectation, the 503 recommendation, other gateway codes and OAuth errors following OpenID Connect."
+      },
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Status Codes supports the two signals for consents and payment orders."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Declared responses and the 409 and 422 definitions (the 422 labelled a duplicate idempotency key) support the closing remark; when each is used is marked unverified. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

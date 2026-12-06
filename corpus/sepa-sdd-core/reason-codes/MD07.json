@@ -1,0 +1,99 @@
+{
+  "uid": "sepa-sdd-core:MD07",
+  "id": "MD07",
+  "rail": "sepa-sdd-core",
+  "class": "ReasonCode",
+  "name": "Debtor deceased",
+  "group": "account",
+  "summary": "The debtor has died.",
+  "triggers": [
+    "The debtor PSP has been told the debtor has died"
+  ],
+  "actions": [
+    "Close the agreement with the deceased debtor",
+    "Stop all collections under the mandate",
+    "Pursue any amount still owed through the estate, outside the scheme [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not collect again under this mandate."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD Core"
+  },
+  "caveat": "Data protection law in certain SEPA countries bars this code, and debtor PSPs there send MS03 instead (EPC173-14 v8.0 section 3). The guidance does not name the countries.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.reject-before-settlement-on-the-due-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.return-settled-within-5-inter-psp-business-days"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MS03"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:AC04"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for MD07 (R-transaction types, use cases, root causes, suggested creditor action); EPC016-06 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC016-06 2025 v1.1 sections 4.2, 4.3.4, 4.6.4 PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+5 Inter-PSP Business Days).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC016-06 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD Core rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC016-06 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD Core rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC016-06 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-0-sdd-reason-codes",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the code name and meaning and the R-transaction types reject and return for SDD Core per EPC173-14 v8.0 section 3. Confirms each return_windows entry against EPC016-06 2025 v1.1: reject before settlement, return by D+5, both as above. Does not name which SEPA countries restrict this code under data protection law; the guidance does not name them either."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 3 entries for MD07 and MS03 read from the saved copy of v8.1 (published 30 September 2026) and checked against the record, in its order. Supports: the code means the debtor has died; it is a Reject and Return code under both SDD rulebooks; the suggested creditor step is to close the agreement with the deceased debtor, from which the record stop-collecting and no-retry lines follow as a reading; the code cannot be used in certain SEPA countries for data protection reasons, with MS03 named as the alternative and the countries not named. The guidance gives no root cause, so the record trigger (the Debtor PSP has been told of the death) is the record own wording. The estate-recovery action is marked as inference in the record and is not addressed. No reject or return timing is set here."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of 2025 version 1.2 (issued 30 September 2026); the same sections were compared word by word with version 1.1 and read the same apart from the address end date. Supports, in the record order: debtor deceased is a reason for a Reject by the CSM or Debtor PSP and for a Return by the Debtor PSP (4.8.37 AT-R002, 4.8.39 AT-R004), and 4.2 and 4.4 name a deceased debtor as an example of why the Debtor PSP cannot accept a collection; a Reject happens before inter-PSP settlement (4.4, PT-04.06, PT-04.08); a Return is made by the Debtor PSP and must settle by D+5 Inter-PSP Business Days (4.2, 4.3.4, PT-04.10)."
+      }
+    ]
+  }
+}

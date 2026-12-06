@@ -1,0 +1,66 @@
+{
+  "uid": "bancontact:rule.payer-bank-credits-segregated-account",
+  "id": "rule.payer-bank-credits-segregated-account",
+  "rail": "bancontact",
+  "class": "Rule",
+  "name": "The payer's bank pays Bancontact Company, which keeps the funds apart",
+  "statement": "Under Bancontact Pro only payments the payer's bank approves are credited to the merchant. Each successful payment is paid by the payer's bank into a Bancontact Company account, held separately from Bancontact Company's own money; the payouts guide describes it as a credit transfer from the consumer's account to a segregated account. The merchant reconciles through a report from the API or the Merchant Portal.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "article 7.2.1"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-payouts-052025",
+      "section": "Remittance Information"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.payer-bank"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.bancontact-company"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.mobile-p2m"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.pro-wero"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C article 7.2.1; payouts guide, Remittance Information; read 2026-09-19. For the Bancontact leg, how the card transaction reaches that account (through the acquirer named in the terms) is not described [Unverified].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Merchant T&C with version date 2026-03-01. The date is that edition's version date; the provision may be older, and when it first applied was not traced [Unverified].",
+    "source_edition": "General Terms and Conditions, Merchants (Bancontact Pro Acceptance Service), version date 2026-03-01 (file name 260129), English PDF of 20 pages, read in full 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 7.2.1, re-read on 2026-10-21. Supports, in the record's order: only payments approved by the payer's bank are credited to the merchant; each successful payment is credited by the payer's bank to a Bancontact Company account whose funds are kept separate from its own; the merchant can get a reconciliation report through the API or the Merchant Portal. The guide-description sentence rests on the payouts guide recorded here."
+      },
+      {
+        "source": "bancontact:src.portal-payouts-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Remittance Information section of the Payouts, Bulking and Remittance Information guide, re-read on 2026-10-21. Supports the record's sentence that the guide describes the flow as a credit transfer from the consumer's account to a segregated Bancontact Company account, from which payouts are made as bulked or individual."
+      }
+    ]
+  }
+}

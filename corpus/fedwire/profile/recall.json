@@ -1,0 +1,78 @@
+{
+  "uid": "fedwire:recall",
+  "id": "recall",
+  "rail": "fedwire",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can the sender get a Fedwire payment recalled, and who decides?",
+  "statement": "A recall is a request, not a reversal. The sender asks by sending a return request (camt.056), a nonvalue message that the Reserve Banks forward to the participant named and do nothing else with: they have no duty to cancel or amend an accepted order. Whether the request is effective is governed by Article 4A section 211 [Unverified: not read], and the operator's disclosure says such a reversal request does not revoke an order a Reserve Bank has accepted (printed page 52, footnote 96). The receiver decides whether to honour the request and is expected, not required, to answer with a camt.029. A requester may be liable under section 211 unless the request states NO INDEMNITY. In a Protracted Outage the default is that a cancellation request has effect only if verified through the outage security procedures and an amendment request has none, but a Reserve Bank may agree otherwise in writing (Appendix B section 7.1).",
+  "rules": [
+    "fedwire:rule.recall-a-return-request-is-a-nonvalue-message",
+    "fedwire:rule.recall-reserve-banks-only-pass-the-request-on",
+    "fedwire:rule.recall-whether-a-request-works-is-for-article-4a-section-211",
+    "fedwire:rule.recall-the-requester-may-be-liable-unless-it-says-no-indemnity",
+    "fedwire:rule.recall-the-receiver-answers-with-a-return-request-response",
+    "fedwire:rule.recall-protracted-outage-cancellation-needs-a-verified-request",
+    "fedwire:rule.recall-a-message-in-fedpayments-manager-can-be-cancelled-before-release"
+  ],
+  "exceptions": [
+    "Before it is released from FedPayments Manager a message can be cancelled by its creator, and nothing binds Fedwire until it receives it (Operating Circular 6 Appendix D sections 3.1 and 3.3).",
+    "In a Protracted Outage, unless a Reserve Bank has agreed otherwise in writing, a verified cancellation request is treated as covering every order in its file, and a Reserve Bank need not cancel an accepted order (Operating Circular 6 Appendix B sections 7.1 and 7.2).",
+    "A Reserve Bank's liability for mishandling a request is capped at the fee paid (Operating Circular 6 sections 8.1.3 to 8.1.5).",
+    "Article 4A section 211 was not read; it is cited as Operating Circular 6 section 8.1.4 and the disclosure (printed page 52) cite it."
+  ],
+  "applies_to": "US dollar payment orders and related messages sent through the Fedwire Funds Service among funds participants, settled on Reserve Bank master accounts; not FedNow (Regulation J subpart C, Operating Circular 8), FedACH (Operating Circular 4), CHIPS, the Fedwire Securities Service (Operating Circular 7) or the National Settlement Service (Operating Circular 12)",
+  "caveat": "The same shape as the FedNow return request, under a different circular and message set; compare, do not copy.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:return"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:finality"
+    }
+  ],
+  "basis": {
+    "sources": "Operating Circular 6 (effective 2026-01-05) sections 8.1.3 to 8.1.5 and Appendices B and D; 2025 Fedwire Funds PFMI Disclosure (2025-12-05) printed page 52; Fedwire ISO 20022 Quick Reference Guide (revised 2025-02-27, read on bankers-bank.com) page 3; Fedwire operating hours page (live 2026-10-16) processing times table. All read 2026-10-16. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-01-05",
+    "effective_to": null,
+    "effective_note": "2026-01-05 is the effective date of the Operating Circular 6 edition read; the disclosure and the guide are dated earlier.",
+    "source_edition": "Operating Circular 6 effective 2026-01-05 (supersedes the 2025-02-18 edition); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05; Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com); Operating hours page as live on 2026-10-16 (no effective date printed). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.oc6-2026-01-05",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, second round)",
+        "notes": "Read 2026-10-17 in the January 2026 edition. Section 8.1.4 supports a request to cancel or amend being forwarded by the Reserve Banks with no duty to cancel or amend, effectiveness being governed by Article 4A section 211, and a requester's possible liability unless the request says the stated no-indemnity words; sections 8.1.3 to 8.1.5 support the nonvalue nature and the fee cap; Appendix B sections 7.1 and 7.2 support the Protracted Outage default and the written-agreement exception; Appendix D sections 3.1 and 3.3 support cancelling before release from FedPayments Manager and no Reserve Bank obligation before receipt."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, second round)",
+        "notes": "Read 2026-10-17, document dated 2025-12-05. Printed page 52 and its footnote 96 support a reversal request sent as a nonvalue message being forwarded to the receiver named and not revoking an order a Reserve Bank has accepted, and revocation being in practice unavailable once accepted. Article 4A section 211 was not opened, as the record says."
+      },
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, second round)",
+        "notes": "Read 2026-10-17 from the participant bank's copy, revised 2025-02-27, structure only. Page 3 supports the return request (camt.056) as a nonvalue message, the response (camt.029) being optional for the receiver to send, and the receiver being expected to tell the requester whether the request will be honoured."
+      }
+    ]
+  }
+}

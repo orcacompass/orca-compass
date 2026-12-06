@@ -1,0 +1,79 @@
+{
+  "uid": "fedwire:hours",
+  "id": "hours",
+  "rail": "fedwire",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When is Fedwire open, and what are the cutoffs?",
+  "statement": "A Fedwire business day opens at 9:00 p.m. Eastern Time the evening before and closes at 7:00 p.m. Eastern Time, on every day that is not a Reserve Bank holiday, about 22 hours. Four cutoffs fall inside it: 5:00 p.m. for Treasury tax payments and special-account transfers, 6:45 p.m. for core customer transfers and customer drawdowns, 7:00 p.m. for core bank transfers, cover payments, bank drawdowns and most nonvalue messages (a status request on a drawdown request is in this group), and 7:15 p.m. for a status request on a value message, an account reporting request and a retrieval request. A payment return takes the cutoff of the payment it returns. Online nonvalue messages start processing at 8:35 p.m. the evening before and value messages at 9:00 p.m. A participant can queue messages after the close for release when processing starts the next day, and the queuing windows differ by channel. The Reserve Banks may extend a cutoff or the day, or change the schedule, at their discretion. Planned change, no date fixed: the Board of Governors announced on 2025-11-17 that the Reserve Banks will expand Fedwire Funds Service hours to 22 hours a day, six days a week, Sunday to Friday and including weekday holidays, in 2028 or 2029; the notice leaves the go-live date open and no schedule other than the one above is in force.",
+  "rules": [
+    "fedwire:rule.hours-the-business-day-opens-the-evening-before",
+    "fedwire:rule.hours-the-reserve-banks-publish-the-funds-schedule",
+    "fedwire:rule.hours-cutoff-5-pm-tax-payments-and-special-accounts",
+    "fedwire:rule.hours-cutoff-6-45-pm-customer-transfers",
+    "fedwire:rule.hours-cutoff-7-pm-bank-transfers-and-most-other-messages",
+    "fedwire:rule.hours-cutoff-7-15-pm-status-reporting-and-retrieval-requests",
+    "fedwire:rule.hours-a-return-takes-the-cutoff-of-the-payment-it-returns",
+    "fedwire:rule.hours-cutoff-minutes-are-inclusive-and-the-close-can-run-late",
+    "fedwire:rule.hours-processing-starts-before-the-day-opens-for-queued-messages",
+    "fedwire:rule.hours-the-reserve-banks-may-extend-a-cutoff-or-the-day"
+  ],
+  "exceptions": [
+    "Each cutoff and the close are counted to the end of the minute they name, an extended cutoff included, so the first message that misses a line is the one arriving a minute later; the Reserve Banks may also keep the service running beyond 7:00 p.m. while it works through messages that beat their cutoff (hours page, footnotes to the processing times table).",
+    "An extension may be requested for a significant operating problem at a bank or major dealer where delayed transfers would exceed 3 billion dollars, at least 15 minutes before the cutoff, and may be refused (Operating Circular 6 sections 10.5 and 10.6; disclosure printed page 16).",
+    "After a Friday close the queuing times for the next business day differ by channel (hours page, queuing tables).",
+    "The disclosure (2025-12-05) and the live page (2026-10-16) differ on which channels start processing nonvalue messages at 8:35 p.m.; the live page is followed (disclosure printed page 14; hours page, processing times paragraph)."
+  ],
+  "applies_to": "US dollar payment orders and related messages sent through the Fedwire Funds Service among funds participants, settled on Reserve Bank master accounts; not FedNow (Regulation J subpart C, Operating Circular 8), FedACH (Operating Circular 4), CHIPS, the Fedwire Securities Service (Operating Circular 7) or the National Settlement Service (Operating Circular 12)",
+  "caveat": "The hours page is live and undated and the Reserve Banks may change it from time to time (Operating Circular 6 section 2.13); each cutoff line must be re-read against it on the day of use.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:return"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire operating hours page (live 2026-10-16) processing times and queuing tables; Operating Circular 6 (effective 2026-01-05) sections 2.7, 2.9, 2.13 and 10.1 to 10.6; 2025 Fedwire Funds PFMI Disclosure (2025-12-05) printed pages 14 to 16; Fedwire ISO 20022 Quick Reference Guide (revised 2025-02-27, read on bankers-bank.com) page 9. All read 2026-10-16. Planned change: Board of Governors service announcement, Federal Register document 2025-19942 (Docket OP-1870, published 2025-11-17), summary and sections II and IV.A, read 2026-10-17. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-12-05",
+    "effective_to": null,
+    "effective_note": "2025-12-05 is the date of the disclosure whose cutoff table matches the live hours page read 2026-10-16; the page prints no effective date.",
+    "source_edition": "Operating hours page as live on 2026-10-16 (no effective date printed); Operating Circular 6 effective 2026-01-05 (supersedes the 2025-02-18 edition); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05; Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17 as served live. The Fedwire Funds Service schedule supports the business day opening the evening before at 9:00 p.m. ET and closing at 7:00 p.m. ET with weekends and Reserve Bank holidays excluded; the four cutoff groups (5:00 p.m. for tax payments and special accounts, 6:45 p.m. for core customer transfers and customer drawdowns, 7:00 p.m. for bank transfers, cover payments, bank drawdowns and most nonvalue messages including a status request on a drawdown request, 7:15 p.m. for status requests on value messages, account reporting and retrieval); a return taking the cutoff of the payment returned; online nonvalue messages starting at 8:35 p.m. and value messages at 9:00 p.m.; the queuing windows differing by channel and by the Friday rules; the minute-inclusive cutoff and a close that may run past 7:00 p.m.; and the Reserve Banks being able to extend a cutoff or the day. The page prints no effective date."
+      },
+      {
+        "source": "fedwire:src.oc6-2026-01-05",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17 in the edition effective 2026-01-05. Sections 2.7, 2.9, 2.13 and 10.1 to 10.6 support the Funds Schedule fixing the opening, closing and cutoffs, the business day beginning on the preceding calendar day, cutoffs differing by message category, queuing at the scheduled times, the Reserve Banks extending a cutoff or the day for special market needs, extension requests being considered under published guidelines and refused at will, and the schedule being amendable from time to time. The 3 billion dollar and 15 minute extension thresholds are not in the circular; they come from the disclosure."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17, document dated 2025-12-05. Printed pages 14 to 16 support the roughly 22 hour day from 9:00 p.m. ET the evening before to 7:00 p.m. ET, the cutoff table and its groupings, the 8:35 p.m. start for online nonvalue messages through the FedPayments Manager channel (the live hours page also names FedLine Direct, as the exceptions say), and extensions for a significant operating problem where delayed transfers would exceed 3 billion dollars, requested at least 15 minutes before the cutoff, with the Reserve Banks keeping discretion to shorten or extend."
+      },
+      {
+        "source": "fedwire:src.federal-reserve-board-federal-reserve-action-to-expand-fedwi",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17 as the Federal Register full text, document 2025-19942 in Docket OP-1870, published 2025-11-17. The summary and the section on implementing 22x6 hours support the planned expansion to 22 hours a day, six days a week, Sunday to Friday including weekday holidays, in 2028 or 2029, with the go-live date left open and the Reserve Banks to narrow the time frame later. The notice is an announcement, not a rule change in force, so the schedule on the hours page stays current."
+      }
+    ]
+  }
+}

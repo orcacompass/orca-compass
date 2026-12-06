@@ -1,0 +1,85 @@
+{
+  "uid": "ca-lynx:rule.settlement-liquidity-comes-from-collateral-and-an-intraday-loan",
+  "id": "rule.settlement-liquidity-comes-from-collateral-and-an-intraday-loan",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "Liquidity comes from collateral: a daily credit limit and an intraday loan from the Bank of Canada",
+  "statement": "Every participant other than the Bank of Canada funds its Lynx payments by borrowing intraday from the Bank against collateral. Before 23:45 on the evening before the business day it pledges collateral the Bank accepts and allocates value to Lynx; the Bank values it, applying its margins, and before the cycle starts sets a credit limit equal to the allocated value, which the participant may raise or lower during the day as long as the limit stays at or above its loan balance (where it asks for less, Lynx first repays enough of the loan from its RTM balance if that balance allows, and otherwise refuses the decrease). The participant then apportions amounts from its credit limit to its settlement mechanisms, and the Bank lends it each amount as an intraday loan, credited first to its RTM account and passed straight on to the chosen mechanism. At any moment the liquidity a participant has for Lynx payments is its credit limit, plus what it has received from settled Lynx payments, minus what it has paid. Each participant manages its own liquidity, and the Bank may not revalue allocated collateral between setting the credit limit and the end of the cycle.",
+  "rests_on": "law",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+      "section": "ss.18, 19, 21, 22, 25"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+      "section": "ss.1 to 5, 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-4-commencement",
+      "section": "s.1(a), (b)"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.bank-of-canada"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.reserved-collateral-payment"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9 ss.18, 19, 21, 22, 25; Lynx Rule 8 ss.1 to 5, 8; Lynx Rule 4 s.1(a), (b), read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; Lynx Rule 4, Commencement, implemented 2021-08-29, one amendment, effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 18, 19, 21, 22 and 25 support the record's parts: every participant other than the Bank pledges collateral and allocates part of its assessed value, the Bank assessing it before the cycle and not reassessing allocated collateral until the cycle ends (s.18); the credit limit equals the allocated assessed value and is reset if the allocation changes (s.19); apportionment from the limit to each mechanism and the matching intraday loan (ss.21, 22); available liquidity as limit plus receipts minus payments sent (s.25). Allocation changes are allowed until the finalization window, provided the allocation stays at or above the loan balance (s.18(3))."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 1 to 5 and 8 support the mechanics: the Bank values pledged collateral with margins and the allocated value is the credit limit (s.1(a), (b)); adjustment during the cycle, with a decrease allowed only if the limit stays at or above the loan balance, first repaying from the RTM balance where that suffices and otherwise being rejected (s.1(c), (d)); the loan arises on apportionment, limited by the communicated limit (s.2); apportionment amounts and the entries that credit the RTM account and pass the funds straight on to the chosen mechanism (ss.3 to 5); each participant manages its own liquidity (s.8(a))."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-4-commencement",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1(a) and (b) support the start-of-day timing: each participant other than the Bank pledges collateral and indicates the value to allocate to Lynx before 23:45 on the day before the business day, and the Bank informs the Association of each credit limit before 00:00."
+      }
+    ]
+  }
+}

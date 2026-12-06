@@ -1,0 +1,93 @@
+{
+  "uid": "boleto:exc.interbank-devolucao",
+  "id": "exc.interbank-devolucao",
+  "rail": "boleto",
+  "class": "Exception",
+  "name": "Interbank devolução and acerto de diferença",
+  "summary": "The destination institution sends money back to the receiving institution (devolução), or the two settle a difference in amount (acerto de diferença), for a boleto payment that should not stand, such as a boleto settled twice or a payment taken out of conformity. It runs between institutions through the system that settled the original. The payer cannot start it, though for a non-conforming payment the payer can ask the receiving institution, which approaches the destination institution (art. 34, items I and II); the payer is repaid by the receiving institution afterwards. It differs from a Pix devolução, which Res. BCB 1 (art. 40 par. 1, art. 41 par. 1) has the Pix recipient start, with the recipient's participant debiting the account and sending the funds on.",
+  "money_moves": true,
+  "outcome": "Funds move from the destination institution back to the receiving institution through STR or SILOC, as the original did, and under the 2021 convention the receiving institution then makes the money available to the payer within one business day. The 2021 convention (art. 32) refers the reason codes to the central database's operations manual, which Orca has not read.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "boleto:role.destination-institution"
+    },
+    {
+      "type": "initiated_by",
+      "to": "boleto:role.receiving-institution",
+      "note": "Under the 2021 convention annex VII the receiving institution may ask for a devolução of a boleto paid in its own network."
+    },
+    {
+      "type": "decided_by",
+      "to": "boleto:role.destination-institution"
+    },
+    {
+      "type": "governed_by",
+      "to": "boleto:rule.devolucao-same-system"
+    },
+    {
+      "type": "governed_by",
+      "to": "boleto:rule.devolucao-next-business-day"
+    },
+    {
+      "type": "governed_by",
+      "to": "boleto:rule.str-transfers-by-noon"
+    },
+    {
+      "type": "governed_by",
+      "to": "boleto:rule.devolucao-convention-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "boleto:rule.nonconforming-payment-reversal-attempt"
+    },
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.bcb-resolucao-443",
+      "section": "art. 16 §3; art. 18"
+    },
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.convencao-cobranca-2021",
+      "section": "arts. 31 and 32; annexes VI and VII"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:return"
+    }
+  ],
+  "basis": {
+    "sources": "Res. BCB 443 arts. 16 and 18; 2021 convention arts. 31 and 32 and annexes VI and VII; read 2026-09-19. Convention art. 34 items I and II and Res. BCB 1 arts. 40 and 41 (Pix) read 2026-10-22 by the fixer, not yet checked by a validator.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-02-03",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from Res. BCB 443, consolidated version 3.0. The date is the day the resolution entered into force (art. 26). The lines from the 2021 convention carry its own doubt: The 2021 convention entered into force on 2021-02-10 (art. 36) and was made under Circular 3.598/2012, which Res. BCB 443 revoked; Res. 443 art. 20 §4 required changes to the convention to be submitted to the BCB, and whether a later edition replaces the 2021 text was not established [Unverified].",
+    "source_edition": "Resolução BCB nº 443 of 2024-12-12, consolidated text version 3.0 (amended by Res. BCB 467/2025 and 515/2025), read in Portuguese from the BCB normativos data endpoint on 2026-09-19; Convenção entre instituições participantes do SFN sobre a emissão, apresentação, processamento e liquidação interbancária dos boletos de pagamento, FB-0061/2021, signed 2021-02-05, in force from 2021-02-10; PDF of 39 pages read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.bcb-resolucao-443",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Confirms art. 18 (returns of funds and difference settlements between the destination and receiving institutions go through the system that settled the original obligation, by that system's procedures and hours, by the next business day after settlement where detection can be automated, and by 12:00 when through STR) and art. 16 par. 3 (on the multilateral route the return communication follows the settlement system's regulation). Read from the current consolidated text."
+      },
+      {
+        "source": "boleto:src.convencao-cobranca-2021",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Confirms art. 31 and annexes VI and VII (the destination institution sends the settlement back to the receiving institution through the original settlement route, by the next business day on the annex VI grounds, within five business days on the receiving institution's request, fraud at any time). Confirms art. 32: the receiving institution makes the funds available to the payer within one business day of the destination institution's return, for reasons held in the central database operations manual, which Orca has not read. Confirms art. 34 items I and II: a payer with a non-conforming payment is directed to the receiving institution, which approaches the destination institution about a reversal, so the payer does not start the interbank return itself. File checked byte-identical to the recorded hash."
+      },
+      {
+        "source": "boleto:src.resolucao-bcb-n-1-2020-regulamento-pix-consolidated-text",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the summary's Pix comparison from the current consolidated text: art. 40 par. 1 has the Pix recipient start a Pix return, on its own or at the payer's request, and art. 41 par. 1 has the recipient's participant debit the recipient's account on authorisation and send the funds to the payer's participant. The text does not address boletos, so the boleto side of the contrast rests on the convention and Res. BCB 443."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "uid": "apple-pay:messages",
+  "id": "messages",
+  "rail": "apple-pay",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What does an Apple Pay payment message carry?",
+  "statement": "A payment token, made by the Secure Element when an app or website sends a payment request. The token carries four keys: the encrypted payment data, a header, a detached signature over the payment and header data, and a version that reads EC_v1 for elliptic curve encryption or RSA_v1 for RSA, the choice being made by the Secure Element from the merchant capabilities in the request. The header carries an optional application data hash, an ephemeral public key or a wrapped symmetric key depending on the version, the hash of the merchant certificate's public key, and a transaction identifier generated on the device. Decrypted, the data holds the device-specific account number, the expiry as YYMMDD, the ISO 4217 numeric currency code as a string, the amount, an optional cardholder name, a device manufacturer identifier and a payment data type of either 3DSecure or EMV, plus authentication responses for a multitoken request and a merchant token identifier and metadata for a merchant token request. The 3DSecure form carries an online payment cryptogram and optionally an ECI indicator, which a merchant that receives one has to hand on to its payment processor, the reference saying the transaction fails otherwise; the EMV form carries the Secure Element's EMV structure and, for RSA_v1 only, a PIN encrypted under the bank's key. There is no Apple Pay reason code list; the authorisation message the merchant sends next is the network's.",
+  "rules": [
+    "apple-pay:rule.payment-token-structure",
+    "apple-pay:rule.decrypted-payment-data-fields",
+    "apple-pay:rule.detailed-payment-data-3dsecure-and-emv",
+    "apple-pay:rule.eci-indicator-must-be-passed-on",
+    "apple-pay:rule.merchant-token-for-recurring-charges",
+    "apple-pay:rule.signature-and-decryption-checks"
+  ],
+  "exceptions": [
+    "The application data hash is omitted where the original request carried no application data.",
+    "The encrypted PIN appears only in the EMV form and only for RSA_v1.",
+    "Apple's PassKit error codes, which an application sees when a payment fails, were not read and are not held here."
+  ],
+  "applies_to": "Apple Pay used to pay a merchant with a credit, debit or prepaid card held in Wallet, in an app, on the web, or in a store. Not Apple Cash, not Apple Card, not Wallet passes, and not a purchase from Apple itself.",
+  "caveat": "These are the wallet's fields, not the network's. Nothing here says what an issuer sends back or what a decline means; that is visa:messages and mastercard:messages. Field and value names are Apple's defined terms and stay as Apple writes them.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:messages",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "google-pay:messages",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, read in full 2026-09-20; Apple Pay and privacy notice for the merchant-specific account number.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Apple pages saved that day. The date is the last-updated date the Developer Program License Agreement gives for itself and Schedule 1; the other pages carry no date, and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the page as served on 2026-10-21 (its documentation data, since the HTML is a script shell). Supports each part of the record: four top-level token keys; version value tied to ECC or RSA encryption and chosen by the Secure Element from the merchant capabilities in the request; the header keys, with the application data hash optional and absent when the original request had none, the ephemeral key tied to EC_v1 and the wrapped key to RSA_v1, the merchant certificate key hash, and the device-generated transaction identifier; the decrypted payment data keys including the YYMMDD expiry, ISO 4217 numeric currency as a string, optional cardholder name, payment data type, multitoken authentication responses and merchant token identifier and metadata; the 3D Secure form with its cryptogram and optional ECI indicator that a merchant who receives one must pass to its processor or the transaction fails; the EMV form with the Secure Element output and a PIN block for RSA_v1 only. The statement that the authorisation message that follows is the network's is outside this page and rests on the card network facts it links."
+      },
+      {
+        "source": "apple-pay:src.pkpaymenterror-code-passkit-documentation",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the page as served on 2026-10-21. It lists six app-side error codes, all about coupons, billing or shipping contact details and an unserviceable shipping address, plus an unknown error; none is a payment decline or return reason. This supports the record's statement that Apple holds no payment reason code list, and the exception that PassKit error codes are not held in the record."
+      }
+    ]
+  }
+}

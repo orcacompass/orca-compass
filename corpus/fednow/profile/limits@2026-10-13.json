@@ -1,0 +1,74 @@
+{
+  "uid": "fednow:limits@2026-10-13",
+  "id": "limits@2026-10-13",
+  "rail": "fednow",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What are the amount limits, and who sets them?",
+  "statement": "There are two layers. The Reserve Banks set network limits that no participant may exceed: 10,000,000 US dollars for a customer credit transfer, a payment return and a liquidity management transfer alike. Underneath that, each sending bank sets its own maximum, which starts at a default of 100,000 dollars for customer credit transfers and 2,500,000 dollars for liquidity management transfers and can be raised up to the network limit. A third layer, any limit a bank puts on its own customers, is the bank's own choice. The service lets it set velocity and cumulative value thresholds for groups of sender accounts (Operating Circular 8 Appendix D 1.2.1 and 4.1), but neither the circular nor the public Operating Procedures states any bank's figures, and the procedures section on those thresholds (10.4) is withheld from the public version. [Inference] Whether a bank tells its customers what their limits are is up to that bank.",
+  "rules": [
+    "fednow:rule.limits-network-maximum-customer-credit-transfer",
+    "fednow:rule.limits-network-maximum-payment-return",
+    "fednow:rule.limits-network-maximum-liquidity-management-transfer@2026-10-13",
+    "fednow:rule.limits-participant-default-customer-credit-transfer",
+    "fednow:rule.limits-participant-default-liquidity-management@2026-10-13",
+    "fednow:rule.limits-a-return-is-measured-against-the-network-limit",
+    "fednow:rule.limits-minimum-amount",
+    "fednow:rule.limits-time-limits-which-also-bound-a-payment",
+    "fednow:rule.limits-velocity-and-cumulative-value-controls-are",
+    "fednow:rule.limits-limits-on-an-end-customer-are-not-published"
+  ],
+  "exceptions": [
+    "A receiving bank cannot impose a lower amount limit through the service; the configurable maximum transaction value limit applies to sending only.",
+    "Payment returns bypass the participant's own value limit, as above.",
+    "Liquidity management transfers are additionally bounded by the LMT window, so an in limit pacs.009 sent outside 7 p.m. to 7 a.m. ET on a weekday is rejected anyway.",
+    "A message may pass the limit check and still be rejected on insufficient balance or overdraft capacity, which is a different control with a different cause.",
+    "No published minimum or maximum applies to a Request for Payment (pain.013) itself, and a zero dollar RFP is an established market practice used to test readiness."
+  ],
+  "applies_to": "Per message value limits on the FedNow Service, in US dollars. Network limits apply to every participant; the configurable limits apply per routing number with a Participant Profile.",
+  "caveat": "Limits move faster than rules. The Federal Reserve publishes network and default figures in Appendix C of the Operating Procedures, which the Reserve Banks may change at any time, and features have shipped between versions. The 10,000,000 dollar figure is stated by the April 2026 edition; the date the Reserve Banks first set it is not established by the documents read here.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:hours"
+    }
+  ],
+  "basis": {
+    "sources": "FedNow Service Operating Procedures April 2026 version 3.6, public version, Appendix C and sections 8.1, 10.2, 15 and 15.2, read. Operating Circular 8 effective 2026-04-01 Appendix D, read. frbservices.org FedNow pages fetched 2026-09-17 carry no other limit. Restated 2026-10-10 under the cite-do-not-reproduce rule: detail lines 6 and 8 tracked the sentence order and wording of the Operating Procedures April 2026 version 3.6 sections 15.g and 10.2.a, fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. The other lines and the exceptions were read beside Appendix C, sections 8.1, 15.a, 15.b and 15.2.b and Operating Circular 8 Appendix D and judged figures or Orca's own structure. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-11 by fixer F37 after reading Operating Circular 8 effective 2026-04-01 Appendix D and the public Operating Procedures version 3.6 (sections 8.1, 10.2 and the withheld-section notice for 10.4): the statement's last sentence no longer says customer limits are published by no one; it scopes the absence to those two texts, names the account activity thresholds a bank can set through the service, and marks the rest as inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-28",
+    "effective_to": "2026-10-13",
+    "effective_note": "The date used is the version date of the public Operating Procedures that states these figures, not the date the Reserve Banks set them. The 10,000,000 dollar network maximum predates this edition; its start date is not established by any public document read for this record. Figures may change between Operating Procedures versions without a circular change. Superseded on 2026-10-13 by limits (https://www.frbservices.org/wp-content/uploads/101326-fednow-service-operating-procedures.pdf): the liquidity management transfer maximum became 500,000,000 dollars and its default became the maximum.",
+    "source_edition": "FedNow Service Operating Procedures April 2026 version 3.6 (public version, file dated 2026-04-28); Operating Circular 8 effective 2026-04-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "superseded",
+    "superseded_by": "limits",
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read Appendix C, sections 8.1 (with its sending-only footnote), 10.2, 10.4 (shown as withheld), 15.2.b and 15.3.b and the zero-dollar request for payment text in 16.1. Supports the 10,000,000 dollar network limits for credit transfers, returns and liquidity transfers, the 100,000 and 2,500,000 dollar defaults adjustable up to the network limit, the limit applying to sending only, returns skipping the participant's own limit, the 20 second timeout, and the withheld status of the thresholds section."
+      },
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read Appendix D sections 1.2.1 and 4.1. Supports the velocity and cumulative value thresholds a bank can configure for groups of sender accounts. Does not address the amount limits themselves, which rest on the Operating Procedures."
+      },
+      {
+        "source": "fednow:src.frbservices-fednow-operating-hours",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Fetched the page. Supports the liquidity management transfer processing hours of 7 p.m. to 7 a.m. ET on weekdays behind the exception that an in-limit liquidity transfer outside them is rejected."
+      }
+    ]
+  }
+}

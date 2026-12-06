@@ -1,0 +1,81 @@
+{
+  "uid": "us-ach:rule.format-dishonored-return-addenda",
+  "id": "rule.format-dishonored-return-addenda",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "What the addenda of a dishonored return points back to",
+  "statement": "A dishonored return is built by the ODFI from the return it refuses, and its type 99 addenda looks back two steps. It names the dishonor reason (R61, R62 or R67 to R70), and it identifies both earlier items: the return being dishonored, by its trace number, its settlement date and its return reason code, and the forward entry, by its full 15 digit trace number and the routing number it was sent to. For R69 the addenda information field lists each field found in error as a two digit code, joined by asterisks; the fields that can be flagged are the amount, the account number, the effective date, the trace number, the transaction code, and the individual or company identification.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.dishonored-return"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-addenda99-dishonored-source",
+      "section": "Addenda99Dishonored fields and accepted codes; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.treasury-green-book-2025-03",
+      "section": "Chapter 4, Returns, D, Dishonored Returns; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-dishonored-return-fax-form-instructions-2024-04",
+      "section": "fields 9, 22, 24 and 25; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R69"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R61"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.dishonor-window-5-banking-days"
+    }
+  ],
+  "basis": {
+    "sources": "An open source library's source code, the Green Book and the Federal Reserve's dishonor form instructions, read 2026-09-19. Where the original trace number sits in the record is held in the source code and the paid rulebook, not here. The Nacha Operating Rules were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Green Book edition published 2025-03; FedACH form instructions version 3.1; moov-io/ach source read 2026-09-19; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-dishonored-return-fax-form-instructions-2024-04",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Sections 3 and 3.1 and field instructions 9, 22, 24 and 25 of version 3.1. Supports: an institution dishonoring a return it received identifies that return by its trace number and return reason code and states the dishonor reason code; the field error codes apply to R69 only, more than one may be chosen, and between them they cover the dollar amount, account number, effective entry date, trace number, transaction code and the individual and company identification numbers."
+      },
+      {
+        "source": "us-ach:src.moov-ach-addenda99-dishonored-source",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Addenda99Dishonored struct, its parse positions and the list of accepted dishonor codes. Supports: the type 99 dishonored addenda holds the dishonor reason code, the original entry trace number of 15 digits, the original receiving DFI identification, the trace number of the return, the settlement date of the return and the return reason code; the codes accepted as dishonor reasons are R61, R62, R67, R68, R69 and R70. Source code, not a rule text."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Chapter 4 section D, Dishonored Returns (page 4-7). Supports: the book lists dishonor codes R61, R67, R68, R69 and R70 and does not list R62; for R69 each error found is written in the addenda information field as a two digit code, with an asterisk between codes; the error codes span the amount, account number, effective entry date, original trace number, transaction code, and the individual and company identification numbers; a financial institution that receives a dishonored return corrects it and sends a contested return."
+      }
+    ]
+  }
+}

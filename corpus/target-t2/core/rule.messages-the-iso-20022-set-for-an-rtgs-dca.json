@@ -1,0 +1,78 @@
+{
+  "uid": "target-t2:rule.messages-the-iso-20022-set-for-an-rtgs-dca",
+  "id": "rule.messages-the-iso-20022-set-for-an-rtgs-dca",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "RTGS speaks ISO 20022: four pacs messages for payment orders, camt.050 for liquidity, camt.056 and camt.029 for revocation and recall",
+  "statement": "What a participant exchanges with RTGS in A2A mode is an ISO 20022 XML message carrying a business application header (head.001), with one exception: the receipt acknowledgement (admi.007) that RTGS returns for a technical-validation error on a single message or on a file travels without one. Several messages sent together as a file add a business file header (head.002). Payment orders use four pacs messages: pacs.008 for a customer credit transfer, pacs.009 (CORE or COV) for an interbank one, pacs.010 for an interbank direct debit and pacs.004 for a return, with pacs.002 reporting their status. A liquidity transfer is a camt.050. Revoking or recalling a payment uses camt.056. The result of a revocation or recall request comes back in camt.029, and a recalled payment can also end in the counterparty sending a pacs.004 return. Changes a participant makes while orders wait (queue position, priority and debit times by camt.007; limits by camt.011 and camt.012; reservations by camt.048 and camt.049) have matching query and answer messages. A receipt (camt.025) is how RTGS reports the outcome of a payment order modification and of a counterparty's answer to a recall, and it reports a liquidity transfer order whichever way that went: rejected, failed or, where the settlement is one the submitting actor is notified of, settled. Account reporting comes as camt.053 statements and camt.054 debit and credit notifications. Ancillary systems use three variants of pain.998, and admi.004, admi.005 and admi.007 carry broadcasts and system events, report queries and technical acknowledgements. Each participant must follow the message structure and field rules the UDFS lays down. Several orders can also be keyed in the GUI instead, but a direct debit (pacs.010) cannot.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Appendix I paragraphs 3(a) and (b) and 4(b)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.1.1, 3.5.2 (Table 24), 3.5.3.8 (recall outcomes), 4.1.4.2, 4.1.6.2, 4.1.9 (liquidity transfer fail and settlement notifications), 5.2.2.1 and 5.2.3 (printed pages 70, 72, 93 to 94, 245, 249, 261, 269 to 270, 356 to 358 and 362 to 367)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-direct-debit"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.liquidity-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.messages-iso-20022-following-the-sct-inst-datasets"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Appendix I paragraph 3(a) (compliance with the UDFS message structure and fields), 3(b) (head.001 and head.002) and 4(b) (message types processed on RTGS DCAs: admi.004, 005 and 007; camt.003 to 007, 009 to 012, 018, 019, 021, 025, 029, 046 to 050, 053, 054 and 056; pacs.002, 004, 008, 009 and 010; three pain.998). T2 RTGS UDFS R2026.NOV: 3.5.1.1 (files and messages, BAH and BFH, page 70); 3.5.2 Table 24 (order types, message identifiers and whether GUI initiation is possible, page 72); 4.1.4.2 and 4.1.6.2 (revocation, recall and modification messages, pages 245 and 249); 5.2.2.1 and 5.2.2.1.1 (BAH and BFH; the BAH does not apply to the two admi.007 technical-validation acknowledgements, page 357; pages 356 to 358); 5.2.3 (usage of messages table, opening rows, pages 362 to 364, and the camt.025 rows on pages 366 to 367); 3.5.3.8 (a recalled payment may come back as camt.029 or as a pacs.004 return, pages 93 to 94); 4.1.9 (liquidity transfer order fail notification and settlement notification as camt.025, the latter only where settlement is subject to notification of the submitting actor, pages 261 and 269 to 270). All read 2026-10-24; the camt.025 and recall points re-read 2026-10-25. Grouped by business purpose, not in the Appendix's alphabetical order; the purposes of the query messages not named here were not read.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1). Appendix I paragraphs 3 and 4(b) carry no amendment marker in the consolidated text read. The message detail is cited from the R2026.NOV UDFS (11 September 2026).",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026). Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Annex I Appendix I paragraph 3(a) supports the duty to follow the UDFS message structure and fields, 3(b) supports head.001 and head.002, and 4(b) supports the full list of message types on RTGS DCAs: the pacs set, camt.050, camt.056 and camt.029, the modification, limit and reservation messages, camt.025, camt.053 and camt.054, the three pain.998 variants and the admi messages. Does not address when a receipt is sent or which orders the GUI accepts."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Section 3.5.1.1 and 5.2.2.1 support the header on each message, the file header for files, and the admi.007 technical acknowledgements that travel without one. Section 3.5.2 Table 24 supports the order types and message identifiers and that a direct debit cannot be keyed in the GUI. Section 3.5.3.8 supports camt.056 for revocation and recall, camt.029 answers and the recall ending in a return. Sections 4.1.4.2 and 4.1.6.2 support the modification and receipt messages, 4.1.9 supports camt.025 for a liquidity transfer failure and settlement notification where the submitter is notified, and 3.5.1.3 supports camt.025 for a camt.050 rejection. One carve-out noted: a pacs.009 liquidity transfer with the SBTI code word for settlement procedure D is reported by pacs.002, outside the record's camt.050 framing."
+      }
+    ]
+  }
+}

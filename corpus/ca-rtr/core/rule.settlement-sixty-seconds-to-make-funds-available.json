@@ -1,0 +1,93 @@
+{
+  "uid": "ca-rtr:rule.settlement-sixty-seconds-to-make-funds-available",
+  "id": "rule.settlement-sixty-seconds-to-make-funds-available",
+  "rail": "ca-rtr",
+  "class": "Rule",
+  "name": "Funds reach the payee within 60 seconds of the Settlement Outcome Message",
+  "statement": "The receiving participant's clock starts when the Settlement Outcome Message confirming settlement reaches it. From then it must put the amount at the payee's disposal promptly, with 60 seconds as the outer limit. Rule 7 sets the cases in which the receiver is excused (By-law s.45). The 60 seconds have a second anchor elsewhere in the rules: the terms a direct settlement participant must put in its agreement with a Member Non-Participant (Rule 4 Appendix I(c)) count the same 60 seconds from receipt of the RTR Payment Message, not from the Settlement Outcome Message. By-law s.43(1) itself leaves the time limit to the Rules.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "parameters": {
+    "time_window": {
+      "count": 60,
+      "unit": "second",
+      "from": "receipt",
+      "actor": "ca-rtr:role.receiving-participant",
+      "text": "60 seconds from the receiving participant's receipt of the Settlement Outcome Message"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+      "section": "s.19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-4-participant-access",
+      "section": "Appendix I(c)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+      "section": "ss.43(1), 45"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+      "section": "s.1"
+    },
+    {
+      "type": "binds",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:role.member-non-participant"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 s.19, Rule 4 Appendix I(c), Rule 7 s.1 and By-law No. 10 ss.43(1) and 45, read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). Restated in Orca's own words and order; nothing is quoted. Rule 6 s.19 is the anchor; the Appendix I(c) wording is noted because it counts from a different event.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 4, Participant Access, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24; RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V3",
+        "notes": "Section 19 supports the central claim: the clock starts at the receiving participant receipt of the Settlement Outcome Message, the amount must reach the payee promptly and no later than 60 seconds from that receipt, and the Rule 7 exceptions are carved out. Section 16 supports that the Exchange sends that message after settlement is confirmed."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-4-participant-access",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V3",
+        "notes": "Appendix I item (c) supports the second anchor: the mandatory terms for an agreement between a direct settlement participant and a Member Non-Participant count the same 60 seconds from receipt of the RTR Payment Message, and point back to Rule 6."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V3",
+        "notes": "Sections 43(1) and 45 support that the time limit is left to the Rules and that the exceptional circumstances relieve the receiver of the duty to make funds available within it."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V3",
+        "notes": "Section 1 supports that the receiver is relieved of the Rule 6 funds availability limit only where an exceptional circumstance exists, and must then follow the Rule 7 procedures instead."
+      }
+    ]
+  }
+}

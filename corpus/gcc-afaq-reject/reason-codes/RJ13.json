@@ -1,0 +1,89 @@
+{
+  "uid": "gcc-afaq-reject:RJ13",
+  "id": "RJ13",
+  "rail": "gcc-afaq-reject",
+  "class": "ReasonCode",
+  "name": "Returned at cut-off, not delivered",
+  "group": "network",
+  "summary": "The payment had not been delivered when the day closed, so AFAQ sent it back at the cut-off. SAMA's rules have the Central Component return, at the end of the day, any payment it could not deliver to the receiving country's gateway. The sender had been debited when the payment was booked, and this return brings the money back the same day [Inference]. This record reports SAMA's rules for Saudi direct participants.",
+  "triggers": [
+    "The receiving country's gateway was unreachable until the end of the exchange period [Inference]",
+    "A queue in the Central Component or receiving gateway that did not clear before cut-off [Inference]"
+  ],
+  "actions": [
+    "Sending participant: treat the payment as not delivered and reconcile the returned amount",
+    "Resend as a new payment on the next day both countries work, after checking the receiving side is available",
+    "Tell the customer the transfer will go on a later day at that day's rate"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The refused payment stays refused. Once the cause is fixed, the sending participant may send it again as a new payment with a new unique message reference; it must not reuse the original reference, but it may keep the same UETR (OR 42068309 section 7.3). On a later joint working day."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFAQ cross-currency payments sent by a Saudi direct participant under SAMA's rules (circular 42068309, Appendix 2): a payment that a Regional Payment Gateway or the AFAQ Central Component refuses, reported back to the sending participant as a return payment that carries this code. Participants in other GCC countries follow their own central bank's code list, which was not read."
+  },
+  "caveat": "This code reaches the sender as a return payment, but it is a rejection by AFAQ itself, not a return by the receiving bank. SAMA publishes only a short label for each RJ code, with no definition, so the triggers here are a reading of the operating rules.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.end-of-day-return-of-an-undelivered-payment"
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.central-component-through-the-sending-gateway",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.rj13-end-of-day-return",
+      "evidence": [
+        {
+          "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+          "section": "section 5.1 item 8"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ10"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ07"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:hours"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA rulebook portal, English pages read 2026-09-18: Operating Rules for Cross Currency Payments using AFAQ Service, circular 42068309 (2021-05-05), Appendix 2 (Return and Rejection Codes, also read as its own page) for the code and its label. How the service handles it rests on sections 5.1 item 8, 7.3, 7.5 and 7.13. The portal says its pages carry no legal effect, so the class is public_primary. SAMA gives each RJ code a short label only; triggers and actions marked [Inference] are Orca's reading. The GPC Operating Rules and Regulations were not used. Nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "In SAMA's Appendix 2 since circular 42068309 (2021-05-05, 1442-09-24 H), In-Force with no later version shown on 2026-09-18. The appendix says the Central Component's code dictionary may be updated from time to time, so the live list may differ from the published one.",
+    "source_edition": "OR 42068309 Appendix 2 (2021-05-05)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Appendix 2 supports the label for the code. Section 5.1 item 8 supports the Central Component automatically returning, in the end-of-day step, payments it could not deliver to the receiving gateways. Section 7.3 supports the rejection-to-return path and the resend rule, 7.5 the completion check before end of day, and 7.13 the point at which the sender is debited. That the money comes back the same day, and the triggers, are inference as marked."
+      }
+    ]
+  }
+}

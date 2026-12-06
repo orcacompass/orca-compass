@@ -1,0 +1,104 @@
+{
+  "uid": "target-t2:rule.settlement-gross-in-central-bank-money",
+  "id": "rule.settlement-gross-in-central-bank-money",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Each T2 order settles on its own, in euro central bank money, with debit and credit booked together",
+  "statement": "T2 is a gross system. Every cash transfer order is booked at its own full amount on the payer's and the payee's accounts at the central bank, and the debit and the credit are posted in one step, so neither side is ever booked alone. What RTGS does to save liquidity happens before the booking, not in place of it: when it tests whether an order can settle it may take into account orders flowing the other way between the same two accounts, or run optimisation algorithms over the queues, and orders cleared together in that way are still each posted gross and at the same moment. The money is euro central bank money, held on RTGS dedicated cash accounts for interbank and customer payments and ancillary system business, and on main cash accounts in CLM for central bank operations and as the source of liquidity for the other accounts. T2 does not convert between currencies.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 3(1) to (3); Appendix I paragraphs 8 and 9"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.1 and 3.5.3.9.1 (printed pages 9 to 10 and 99 to 102)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-clm-udfs-r2026-nov",
+      "section": "sections 3.1 and 3.5.3, Objective for settlement (printed pages 10 to 11 and 92)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirements RTGS.UR.HVP.PAYT.070.010, 070.070 and 070.100 in section 1.2.3.7 (printed pages 18 to 19)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-direct-debit"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.liquidity-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.mca-holder"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.settlement-one-payment-at-a-time-in-central-bank-money"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 3(1) to (3) (TARGET as euro payment systems settling in central bank money; the account types); Appendix I paragraph 8 (offsetting checks) and paragraph 9 (the four optimisation algorithms and simultaneous settlement). T2 RTGS UDFS R2026.NOV section 3.1 (CLM as the source of liquidity, RTGS DCAs, no currency conversion) and section 3.5.3.9.1 (settlement in central bank money, immediate irrevocable posting, simultaneous debit and credit, offsetting). T2 CLM UDFS R2026.NOV section 3.1 (MCA as central source of liquidity, no conversion) and section 3.5.3 (settlement objective). T2 RTGS URD R2026.NOV requirements RTGS.UR.HVP.PAYT.070.010 (gross posting, offsetting only in the provision check), 070.070 (all-or-none update) and 070.100 (final booking). All read 2026-10-24. Arranged by what is booked, how liquidity is saved and in what money, not in the order of any source.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. Operational detail is cited from the R2026.NOV UDFS and URD (September 2026); earlier releases were not read.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 CLM UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV section 3.1 (printed pages 9 to 11) and 3.5.3.9.1 (pages 99 to 102). Supports: CLM holds the MCAs as the central source of liquidity while RTGS DCAs serve customer, interbank and ancillary system settlement; settlement is in central bank money with immediate irrevocable posting, debit and credit settled together on the two DCAs; offsetting and optimisation are liquidity-saving steps in entry disposition and queue handling; the platform offers no currency conversion. The record euro wording is a rail scope choice: the platform also settles Danish krone, which the record leaves out."
+      },
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read Annex I Part I Article 3(1) to (3) and Appendix I paragraphs 8 and 9 of the consolidated text 02022O0912-20260615 (read from the Publications Office resolver for the same CELEX number). Supports: TARGET is a set of euro payment systems settling in central bank money, with MCAs for central bank operations and RTGS DCAs for large-value payments; offsetting checks and extended offsetting checks; four optimisation algorithms whose released orders settle simultaneously."
+      },
+      {
+        "source": "target-t2:src.t2-clm-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read CLM UDFS R2026.NOV section 3.1 (printed pages 10 to 11) and the settlement objective in section 3.5.3 (page 92). Supports: the MCA is the central source of liquidity for central bank operations and for funding the other accounts; the T2 Service offers no currency conversion; cash transfers in CLM settle in central bank money, immediately and irrevocably. CLM is multi-currency, so the euro wording of the record is its rail scope choice."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS URD R2026.NOV section 1.2.3.7, requirements RTGS.UR.HVP.PAYT.070.010, 070.070 and 070.100 (printed pages 18 to 19). Supports: every payment order is posted gross; offsetting enters only the provision check, with orders settling together and each posted gross within one logical second; the balance updates run together as all or none; once booked, debits and credits are final."
+      }
+    ]
+  }
+}

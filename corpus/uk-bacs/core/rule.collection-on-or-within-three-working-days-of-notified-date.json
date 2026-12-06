@@ -1,0 +1,80 @@
+{
+  "uid": "uk-bacs:rule.collection-on-or-within-three-working-days-of-notified-date",
+  "id": "rule.collection-on-or-within-three-working-days-of-notified-date",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A collection may be taken on or within three working days of the notified date",
+  "statement": "The glossary treats a collection taken on the payment date given in the advance notice, or within three bank working days of it, as matching that notice. A collection later than that probably falls outside what the payer was told [Inference: the glossary does not say so; the reading comes from a vendor's ARUDD 9 explanation].",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "On or immediately after"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.returned-unpaid"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "counted_on",
+      "to": "uk-bacs:cal.bacs-processing-days"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs glossary (On or immediately after), read 2026-10-16. The 'from' is the notified payment date; the schema has no exact value for that. The consequence for a later collection is a vendor reading (ARUDD 9), not a Pay.UK statement.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk glossary (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The entry for the phrase on or immediately after supports the first sentence: it is read as on, or within three bank working days of, the payment date named in the advance notice. The entry is undated and says nothing about what happens to a collection outside that span, which the record rightly marks as an inference."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-arudd-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "This vendor blog, posted September 2022 and read live, supports from an independent host the three working day tolerance and the record's inference: its code for presentation overdue is raised when a payment is presented more than three working days after the due date or advance notice date. It does not use the glossary's phrase."
+      },
+      {
+        "source": "uk-bacs:src.acquired-documentation-bacs-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The ARUDD table, read live, supports from a third host the same three working day span: its code for presentation overdue means a collection attempted more than three working days after the date the customer was notified, and the service user must then give fresh advance notice. This backs the record's reading that a later collection falls outside what the payer was told."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "parameters": {
+    "time_window": {
+      "count": 3,
+      "unit": "business_day",
+      "from": "statement",
+      "actor": "uk-bacs:role.service-user",
+      "text": "on or within three bank working days of the payment date in the advance notice"
+    }
+  }
+}

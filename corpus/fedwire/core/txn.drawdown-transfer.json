@@ -1,0 +1,62 @@
+{
+  "uid": "fedwire:txn.drawdown-transfer",
+  "id": "txn.drawdown-transfer",
+  "rail": "fedwire",
+  "class": "TransactionType",
+  "name": "Drawdown transfer (pacs.008 CTRD and pacs.009 BTRD)",
+  "summary": "The payment a bank sends when it honours a drawdown request: CTRD (a pacs.008, customer drawdown transfer, cutoff 6:45 p.m. ET) or BTRD (a pacs.009, bank drawdown transfer, cutoff 7:00 p.m. ET). The request that asks for it is a pain.013 nonvalue message with local instrument code DRRC (customer) or DRRB (bank), so Fedwire itself stays credit push: the debit to the payer's account happens at the paying bank when it chooses to honour. Fedwire does not allow the transfer to be directed to a bank other than the one that sent the request; a three-bank case needs two separate messages.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "Fedwire Funds Service schedule, processing times table"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "pages 4, 8 to 9 and 21 to 24"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service operating hours page (live page) Fedwire Funds Service schedule, processing times table; Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) pages 4, 8 to 9 and 21 to 24. All read 2026-10-16. account_types follows who the parties are: bank-to-bank types are non_consumer, the others any. sec_code is null because it is a Nacha field; the local instrument codes are named in the summary.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-07-14",
+    "effective_to": null,
+    "effective_note": "2025-07-14 is the go-live date of the ISO 20022 message set that carries these local instrument codes (disclosure printed page 5); the codes were set out in the guide before that date. The kinds of payment are older: the guide says the codes replace the proprietary format's business function codes.",
+    "source_edition": "Operating hours page as live on 2026-10-16 (no effective date printed); Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table. Support: the customer drawdown transfer CTRD cutoff of 6:45 p.m. ET and the bank drawdown transfer BTRD cutoff of 7:00 p.m. ET, with drawdown requests under DRRC and DRRB."
+      },
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Pages 4, 8 to 9 and 21 to 24 read. Support: the drawdown request being a pain.013 nonvalue message with DRRC or DRRB, the paying bank debiting the payer's account when it honours the request, the transfer going only to the bank that sent the request, and a three-bank case needing two separate messages. The guide is the 2025-02-27 revision read from a participant bank's host, so it is used for structure only."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Printed page 47 (Principle 7 introduction) read. Supports the service being a credit push system."
+      }
+    ]
+  }
+}

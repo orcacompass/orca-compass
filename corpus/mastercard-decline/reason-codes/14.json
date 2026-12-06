@@ -1,0 +1,151 @@
+{
+  "uid": "mastercard-decline:14",
+  "id": "14",
+  "rail": "mastercard-decline",
+  "class": "ReasonCode",
+  "name": "Invalid card number",
+  "group": "account",
+  "summary": "Decline because the card number is not valid at the issuer. Under the Mastercard POS rules a card-not-present merchant may never retry the same transaction with that number and expiry date.",
+  "triggers": [
+    "The primary account number does not match a valid card at the issuer [Inference from Mastercard's label; the defining text is in technical specifications not public to Orca]"
+  ],
+  "actions": [
+    "Merchant (card-not-present, Mastercard Card): stop; send no further authorization request for this transaction with this PAN and expiry date (TPR 3.3.1, pp. 123 to 124; p. 25 applicability table).",
+    "Merchant (deferred card-present, not transit; Mastercard or Maestro POS): do not resubmit (TPR 2.7.1, p. 54).",
+    "Transit acquirer: a first ride risk claim for 14 may be rejected by the Global Clearing Management System with error 2358 when the tap came from a digitized card on a closed account; after that rejection the debt may be claimed with a Fee Collection/1740 message (TPR 4.5.5, p. 165).",
+    "Transit acquirer: may claim the first ride debt at once with a First Presentment/1240 carrying no approval, up to the country's first ride risk limit (TPR 4.5.5, pp. 163 to 165)."
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No. In the Mastercard POS section (TPR 3.3.1, pp. 123 to 124), after this code a merchant must never send another authorization request for the same card-not-present transaction with the same PAN and expiry date; the applicability table on p. 25 limits that section to POS transactions conducted with a Mastercard Card, and the Maestro POS section (3.3.2, p. 125) holds no such bar. A declined deferred card-present authorization outside transit, whether Mastercard or Maestro POS, must not be resubmitted either (TPR 2.7.1, p. 54). The bar is tied to that PAN and expiry date; the rules read do not bar a request made with different card data [Inference from the wording of the bar]. Transit debt recovery and claims follow the transit table instead (TPR 4.5.5)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "The retry rules from 3.3.1 sit in the Mastercard POS section, which the applicability table on p. 25 limits to POS transactions conducted with a Mastercard Card; the Maestro POS section (3.3.2, p. 125) holds no such rule, and the table lists Cirrus Cards only against ATM and bank-branch cash transactions. The deferred card-present resubmission rule (2.7.1) names Mastercard or Maestro POS transactions. The transit categories (Tables 23 and 24) apply to contactless transit aggregated transactions sent through the Dual Message System in countries that have adopted First Ride Risk, and Australia has its own table (Table 24)."
+  },
+  "caveat": "The transit categories come from the First Ride Risk framework: they cover contactless transit aggregated transactions sent through the Dual Message System by a transit merchant in a country that has adopted the framework, in general only for cards issued in that country, and they are not a general retry rule (TPR 4.5.5, p. 162). Any valid response code missing from Table 23 counts as Unrecoverable. Table 22 still refers to this table as Table 7, a stale internal reference.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "mastercard:exc.decline",
+      "evidence": [
+        {
+          "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+          "section": "rule 4.5.5, Table 23 (pp. 163 to 164)"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "mastercard:exc.card-not-present-new-request"
+    },
+    {
+      "type": "raised_in",
+      "to": "mastercard:exc.deferred-card-present-resubmission"
+    },
+    {
+      "type": "raised_in",
+      "to": "mastercard:exc.first-ride-risk-claim"
+    },
+    {
+      "type": "raised_in",
+      "to": "mastercard:exc.transit-australia"
+    },
+    {
+      "type": "returned_by",
+      "to": "mastercard:role.merchant",
+      "note": "The published deadline row names this Role as the party that acts on the code. It does not send the code; the issuer, Stand-In or, for the values it reserves, Mastercard does. returned_by is the only link the projection reads a row's actor from."
+    },
+    {
+      "type": "returned_by",
+      "to": "mastercard:role.transit-acquirer",
+      "note": "The published deadline row names this Role as the party that acts on the code. It does not send the code; the issuer, Stand-In or, for the values it reserves, Mastercard does. returned_by is the only link the projection reads a row's actor from."
+    },
+    {
+      "type": "returned_by",
+      "to": "mastercard:role.transit-merchant-and-acquirer-australia",
+      "note": "The published deadline row names this Role as the party that acts on the code. It does not send the code; the issuer, Stand-In or, for the values it reserves, Mastercard does. returned_by is the only link the projection reads a row's actor from."
+    },
+    {
+      "type": "governed_by",
+      "to": "mastercard:rule.decline-no-new-card-not-present-request-after-a-barred-value",
+      "evidence": [
+        {
+          "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+          "section": "rule 3.3.1 (pp. 123 to 124)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "mastercard:rule.decline-no-deferred-resubmission-after-a-barred-value",
+      "evidence": [
+        {
+          "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+          "section": "rule 2.7.1 (p. 54)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "mastercard:rule.decline-transit-unrecoverable",
+      "evidence": [
+        {
+          "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+          "section": "rule 4.5.5, Tables 22 and 23 (pp. 162 to 164)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "mastercard:rule.decline-transit-australia-not-claimable",
+      "evidence": [
+        {
+          "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+          "section": "Asia/Pacific Region rule 4.5.5, Table 24 (pp. 175 to 176)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:15"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:46"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:54"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Transaction Processing Rules, 9 June 2026 edition, sections 3.3.1, 2.7.1, 4.5.4, 4.5.5 Tables 22 and 23, Asia/Pacific Region 4.5.5 Table 24. Label and category read from Table 23 on pp. 163 to 164, with each entry's column fixed from its position on the page; placed Not Claimable in Table 24 (pp. 175 to 176). Read from a copy downloaded from Mastercard's public rules page on 2026-09-19. Nothing is quoted. Medium: the label, category and retry rules follow from the cited sections, but what makes an issuer send this code is inferred from the label, and the defining specifications are not public to Orca.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Label and category as in the 9 June 2026 edition of the Transaction Processing Rules, whose summary of changes says it updated the Table 23 categories and removed past effective dates, so neither when this code's category began nor what it was before is shown. No dated change to this code was found in the edition. Mastercard reissues the manual on no fixed calendar [Inference].",
+    "source_edition": "Transaction Processing Rules, 9 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/transaction-processing-rules.pdf)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the 9 June 2026 edition: p. 25 applicability table, 3.3.1 pp. 123 to 125, 3.3.2 p. 125, 2.7.1 pp. 53 to 54, 4.5.5 pp. 162 to 165, Table 24 pp. 175 to 176. Supports in the record order: the card-not-present bar on any further request for the same transaction with the same PAN and expiry date, limited to POS transactions with a Mastercard Card and absent from Maestro POS 3.3.2; the deferred card-present never-resubmit rule for Mastercard or Maestro POS; the possible clearing rejection with error 2358 for a first ride claim on a digitized card and the fee collection route that follows (the source names the clearing system with a slightly different word than the record, which is not material); the immediate first ride claim in the global table, and the not claimable category in the Australian table; the framework scope, unlisted-code and stale Table 7 points. The meaning of the code beyond its label is marked inference."
+      }
+    ]
+  }
+}

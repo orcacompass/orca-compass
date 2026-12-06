@@ -1,0 +1,101 @@
+{
+  "uid": "pix-reject:DU03",
+  "id": "DU03",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Duplicate Transaction",
+  "group": "administrative",
+  "summary": "The receiving participant refuses a Pix for a charge already paid another way. The BCB's comment presents it as a guard against paying twice, and names a boleto as an example of the other arrangement that settled the charge first. The receiving participant raises it. Valid from 2026-10-25 [Inference: that is the SPI production date of catalog 5.13 on the BCB data communication page, which does not name DU03; no BCB text read gives a start date for this code].",
+  "triggers": [
+    "A charge that can be paid by Pix or by boleto was already paid by boleto, and a Pix for it arrives"
+  ],
+  "actions": [
+    "Payer: check whether the bill was already paid before paying by Pix",
+    "Receiving participant: keep charge status current across arrangements [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same reason. The charge is already paid. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "Not valid before 2026-10-25 is an inference from the catalog 5.13 SPI production date, not a stated start date for DU03 [Inference]. DUPL covers two Pix with the same receiver reconciliation id.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-receiving-participant-inside-the-time-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DUPL"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:BE17"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:INDT"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.13.1 (spi.5.13.1.zip), PACS002.xlsx, Tabela de Domínios, entry DU03 (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), version 5.13.1; BCB Comunicação eletrônica de dados page (SPI production date). Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary's account of the BCB comment tracked the comment clause by clause, its example included and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no start date is stated for DU03; the date in the effective note is an inference [Inference]",
+    "effective_to": null,
+    "effective_note": "Added in catalog 5.13.1. That it is in force from 2026-10-25 is an inference from the catalog 5.13 SPI production date, which the BCB data communication page lists without naming DU03 [Inference]; pending at snapshot 2026-09-17",
+    "source_edition": "SPI message catalog 5.13.1 (spi.5.13.1.zip, PACS002.xlsx, pacs.002 v1.17, 2026-07-24); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-1",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V7-sonnet-2026-10-04",
+        "notes": "Archive for catalog edition 5.13.1, which answered not found to a plain request on 2026-10-04 and was replaced by the 5.13.2 archive; the same domain table entry and release notes were read in 5.13.2, see that entry. Supports only the meaning and the raising participant of the code and that it was added in the 5.13.1 release. Does not support any reject deadline or the time limits, which come from the Manual de Tempos do Pix 7.0, and does not state a start date for the code."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-sonnet-2026-10-04",
+        "notes": "Covers only the valid-from date. The page schedule for catalog 5.13 lists SPI implementation in production on 2026-10-25, with SPI homologation from 2026-10-13 and the SPI catalog update dated 2026-10-02. The page does not name DU03; that DU03 is new in the 5.13 line comes from the release notes in the 5.13.2 archive (version 5.13.1 section, domain table item for DU03), which give publication dates only. Reading 2026-10-25 as the date DU03 can first be used is an inference from the catalog production date, not a statement of the page. Page read through the BCB page data endpoint on 2026-10-04 and lists 5.13.2 of 2026-10-02 as the current SPI message archive."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V7-sonnet-2026-10-04",
+        "notes": "Read the domain table entry for the code and the cumulative release notes. Confirms the ISO name, that the BCB comment describes a payment order rejected to avoid paying twice a charge already settled by another payment arrangement such as a boleto, that the participant raising the error is the receiving user's participant, and that the release notes list the code as a domain added in version 5.13.1 of 2026-07-24 so the receiving PSP can reject a Pix already paid by boleto. Also confirms that the table entry for the neighbouring code DUPL concerns the same receiver reconciliation id for one receiving user. Does not give any start date for the code and does not address time limits."
+      },
+      {
+        "source": "pix-reject:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V7-sonnet-2026-10-04",
+        "notes": "Read sections 1.1, 1.2 and 4.1.1.2. Confirms the 40 second maximum for a Pix on the primary message channel and the 45 minute maximum on the secondary channel, that unsettled transactions are rejected, that only scheduled Pix Agendado and scheduled due-date Pix Cobranca orders go to the secondary channel, and the receiving side authorization indicator of 1.4 seconds at the 50th percentile and 2.3 seconds at the 95th, which excludes secondary channel orders and operations ended by a timeout at the SPI. Does not name any reject code and does not say that a rejection with this code must fall inside those limits, which the record states as inside the Pix time limit."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V7-sonnet-2026-10-04",
+        "notes": "Read the idempotency chapter on pages 15 and 16 and the transfer message section on page 18. Confirms that repeating the same operation returns the earlier answer, that the key for a payment order is its end to end id and for a return its operation id, and that the principle runs on a 24 hour window for the basic transfer and return cycles. Version 5.13 of the same volume carries the same text on the same pages. Does not state a retry limit and does not say how a corrected payment should be sent, which the record marks as inference or unverified."
+      }
+    ]
+  }
+}

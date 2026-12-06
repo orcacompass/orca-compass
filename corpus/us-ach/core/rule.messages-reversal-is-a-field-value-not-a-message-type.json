@@ -1,0 +1,54 @@
+{
+  "uid": "us-ach:rule.messages-reversal-is-a-field-value-not-a-message-type",
+  "id": "rule.messages-reversal-is-a-field-value-not-a-message-type",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "REVERSAL is a field value, not a message type",
+  "statement": "A reversal is an ordinary entry whose company entry description says REVERSAL and whose company identification, SEC code and amount match the original. [Inference] The sources read format a reversal only as an ordinary entry and describe no separate cancellation message, but neither says the Network has none.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-reversals-and-enforcement",
+      "section": "reversals rule effective 2021-06-30"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.recall-how-a-reversal-must-be-formatted",
+      "note": "The same formatting rule from the same two sources. That record adds that other fields may change only as far as processing requires; this one adds that a reversal is an ordinary entry."
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of us-ach:messages by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out of us-ach:messages by the 2026-09 Orca Core migration; no rule change identified. The fact's date belongs to its other lines, so this one is recorded as long-standing.",
+    "source_edition": "Nacha public rule pages read 2026-09-17; Green Book edition published 2025-03; Federal Reserve Banks Operating Circular 4, effective 2026-01-05; Stripe documentation read 2026-09-17",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-reversals-and-enforcement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The reversals rule, effective 2021-06-30, requires the company entry description to read REVERSAL in capitals and the company identification (originator identification on an IAT), SEC code and amount to match the original entry, with other fields changeable only as processing needs. The page describes a reversal as an entry and mentions no separate cancellation message type, but it does not say the Network lacks one, so the inference marker in the statement is right. The recorded effective date reads long-standing, whereas the matching-field rule dates from 2021-06-30."
+      },
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The reversals section treats a reversal as a reversing entry, or a reversing file, for the full amount and sent within five banking days, and says the word REVERSAL goes in the company batch header field when a file is reversed. It does not list the company identification or SEC code matching requirement, which rests on the Nacha page alone."
+      }
+    ]
+  }
+}

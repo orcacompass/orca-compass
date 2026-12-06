@@ -1,0 +1,91 @@
+{
+  "uid": "fednow:finality",
+  "id": "finality",
+  "rail": "fednow",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does a payment become final, and what does final not mean?",
+  "statement": "Finality on FedNow has layers, and they settle at different moments. Settlement between the banks is final in seconds and cannot be undone: the credit to the receiving bank is final and irrevocable when made. Acceptance by the receiving bank, which is what obliges it to pay the beneficiary, is a separate event that can lag where the bank answers accept without posting: to the ACWP Target Deadline, midnight ET of the next day that is neither a weekend day nor a holiday the participant observes, so longer across a weekend or holiday, and longer still where the bank believes accepting or rejecting might break the law (Operating Circular 8 sections 2.9 and 9.2.5(b)). And a consumer's right to be made whole by their own bank is a third thing again, which can exist after both of the others have closed. A payment that is final is not a payment that cannot come back; it comes back, if at all, only as a new payment, whether one the holder chooses to send or the refund payment a receiving bank must promptly start when it rejects a payment it had answered accept without posting (9.2.5(c)).",
+  "rules": [
+    "fednow:rule.finality-layer-one-settlement-between-the-banks",
+    "fednow:rule.finality-what-the-law-calls-that-credit",
+    "fednow:rule.finality-finality-does-not-waive-everything",
+    "fednow:rule.finality-layer-two-acceptance-by-the-receiving-bank",
+    "fednow:rule.finality-so-the-money-can-move-and-the-payment-still-fail",
+    "fednow:rule.finality-layer-three-the-customers-own-claim",
+    "fednow:rule.finality-no-reversal-in-any-layer",
+    "fednow:rule.finality-and-no-duty-on-the-reserve-banks-to-help-you",
+    "fednow:rule.finality-when-finality-has-not-yet-happened",
+    "fednow:rule.finality-funds-availability-follows-acceptance-not",
+    "fednow:rule.finality-the-record-of-what-happened-is-the-reserve-banks"
+  ],
+  "exceptions": [
+    "A liquidity management transfer has no request for confirmation and no acceptance response, so layers one and two collapse into one for a pacs.009; it is returned only by a new pacs.009.",
+    "Nothing in subpart C or the circular waives the Reserve Banks' claims under the law of mistake and restitution, so they outlast finality; the commentary notes that a Reserve Bank can give such a claim up by express written agreement.",
+    "A participant may object to a debit to its settlement account under Article 4A section 4A-505, with one year to bring the action.",
+    "Finality is stated for settlement, not for the accounting view: balance reports may lag by up to about a minute and a provisional balance can stand from cycle day rollover until about 9 p.m. ET.",
+    "The Reserve Banks may reject a payment order for any reason before accepting it, so a message in flight is not a payment."
+  ],
+  "applies_to": "FedNow Service value messages between participants. United States only. The consumer layer applies only where a consumer account is on one end.",
+  "caveat": "Do not reduce this to a yes or no. An agent that reads 'final and irrevocable' and stops will tell a customer nothing can be done, which is wrong: a return request exists, the receiving bank must help investigate, and a consumer may have a claim against their own bank whatever happens between the banks. An agent that reads 'there is a return request' and stops will promise a refund that no one is obliged to give.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:return"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:refund"
+    }
+  ],
+  "basis": {
+    "sources": "Operating Circular 8 effective 2026-04-01 sections 7.1, 9.1, 9.2, 9.3, 9.6, 9.8 and 13.2, read. 12 CFR 210 subpart C sections 210.40, 210.44, 210.46 and 210.47 with appendix A commentary, read from eCFR for 2026-09-01. FedNow Service Operating Procedures April 2026 version 3.6 public version, sections 4, 5, 15.d and Appendix B, read. Restated 2026-10-10 under the cite-do-not-reproduce rule: every detail line and exception 1 tracked the clause order, or listed items in the order, of Operating Circular 8 effective 2026-04-01 (sections 7.1, 9.1.1, 9.1.3, 9.2.3, 9.2.4, 9.2.5, 9.3, 9.6, 9.8.6 and 13.2) or Regulation J subpart C with its appendix A commentary (210.40(b)(4), 210.44(b), 210.46(a), 210.47(c)), all fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. Line 4 now also names the subrogation 9.2.5(f) gives the sender, which the old line left out, and line 6 marks as [Inference] that no message reverses an entry, which section 9.6 does not say in terms. Exception 1 no longer says the claim may be waived only by express written agreement: the commentary to 210.47(c) says a Reserve Bank may waive it that way, not that this is the only way. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-11 by fixer F37 after reading Operating Circular 8 sections 2.9, 9.2.4 and 9.2.5 and Regulation J 210.44(b)(1): the last statement sentence names the compulsory refund of 9.2.5(c) beside a return the holder chooses; the acceptance lag is stated from 2.9 and 9.2.5(b) rather than as a day; the caveat drops the unsourced claim that the money is usually still in the named account.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Operating Circular 8 effective 2026-04-01; Regulation J subpart C as current on eCFR for 2026-09-01. The Reserve Banks may amend the circular at any time without prior notice.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; 12 CFR 210 subpart C as published on eCFR for 2026-09-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read sections 2.9, 7.1, 9.2.3 to 9.2.5, 9.6, 9.7.3, 9.8.4, 9.8.6 and 21.3. Supports settlement finality, acceptance as a separate later event with the accept-without-posting deadline and its law-based extension, the compulsory refund payment after a rejected accept without posting, a liquidity transfer having no acceptance step, the one year limit to act on a debit objection, and a return coming back only as a new payment."
+      },
+      {
+        "source": "fednow:src.regulation-j-12-cfr-210-subpart-c",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read 210.44(b)(1), 210.46(a) and 210.47(c) with their commentary on the eCFR text for 2026-09-01. Supports the credit to the receiving bank being final and irrevocable when made, the beneficiary credit duty following acceptance, and the Reserve Banks' recovery claims surviving finality unless waived by express written agreement."
+      },
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read sections 5.d, 6.b, 15.2.a and 15.d and Appendix B and C. Supports the payment timeout clock framing finality in seconds, the account balance report lag of up to about a minute, the provisional balance after cycle day rollover, and a settled payment returning through a new payment return."
+      }
+    ]
+  }
+}

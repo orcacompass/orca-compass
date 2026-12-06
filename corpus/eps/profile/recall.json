@@ -1,0 +1,78 @@
+{
+  "uid": "eps:recall",
+  "id": "recall",
+  "rail": "eps",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a sent eps payment be recalled, and who decides?",
+  "statement": "Not within eps. None of the messages PSA defines lets the merchant, the buyer or a bank pull a payment back once the bank has sent OK. A buyer who wants money back can ask the merchant for a refund, which only the merchant can start, or ask their own bank, whose interbank route is the SCT recall on the grounds that scheme allows, decided by the merchant's bank [Inference].",
+  "rules": [
+    "eps:rule.no-eps-return-or-recall",
+    "eps:rule.no-cancel-after-ok",
+    "eps:rule.refund-merchant-initiated-via-so",
+    "eps:rule.funds-move-as-sepa-credit-transfer"
+  ],
+  "exceptions": [
+    "Before OK, the buyer can still cancel in online banking, which ends the payment with NOK [Inference: status reason 030 names a buyer cancel, and section 7.1.7 requires NOK on a cancel, but the guideline does not tie the two]."
+  ],
+  "applies_to": "eps payments (eps-Überweisung) routed through PSA's Scheme Operator under eps protocol versions 2.4 to 2.7, and eps refunds from protocol 2.6",
+  "caveat": "The recall route is Orca's reading: the eps documents neither describe nor exclude a bank using the SCT recall on an eps payment.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:DUPL"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:TECH"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:FRAD"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:CUST"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:refund"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, sections 5, 6.4 to 6.13 and 7.1.7; eps Refundierung version 1.0.1, sections 2.2 and 7; read 2026-09-19. The SCT recall is in the linked SEPA records.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published that day. The SEPA layer is dated in the linked sepa-sct and sepa-sct-inst facts.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as the Rules cite them, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 5, 6.4 to 6.13 and 7.1.7 of version 2.7 support the claims in order: none of the defined messages lets the merchant, buyer or a bank pull back a payment after OK; and before OK a buyer's cancel in online banking is answered with NOK (status reason 030 names a buyer cancel). The SCT recall route is marked as inference in the record and is not checked against this document."
+      },
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 2.2 and 7 of version 1.0.1 support the claim that a refund can be started only by the merchant, through a request authorised with its PIN, and that the document defines no buyer-side or bank-side recall message."
+      }
+    ]
+  }
+}

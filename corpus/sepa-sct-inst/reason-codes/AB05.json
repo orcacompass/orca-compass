@@ -1,0 +1,97 @@
+{
+  "uid": "sepa-sct-inst:AB05",
+  "id": "AB05",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Time-out at the Beneficiary PSP",
+  "group": "technical",
+  "summary": "The Beneficiary PSP rejects because the SCT Inst Transaction reached it after the time-out deadline. A technical reject: nothing was credited and nothing settled.",
+  "triggers": [
+    "The Beneficiary PSP receives the initial transaction after the 7-second time-out deadline, or after a shorter deadline agreed between participants",
+    "A connection, processing or validation delay somewhere from the Originator PSP through the CSMs to the Beneficiary PSP"
+  ],
+  "actions": [
+    "Originator PSP: cancel the reservation of the amount and tell the Originator at once (CT-01.05R, CT-01.06R)",
+    "Originator PSP: suggest the Originator try again later or use another instrument such as SCT",
+    "Originator: agree another way to pay with the Beneficiary if the instant route keeps failing"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The rejected transaction is final as a failure and nothing is re-presented. The Originator may send a new SCT Inst Transaction later or use another instrument such as SCT, as the guidance suggests. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "TM01 is kept for the leg between the Beneficiary PSP and its CSM and may not go to the Originator PSP; the guidance points to AB05 or AB06 instead (EPC059-18 v7.0 section 3, TM01). If no confirmation at all reaches the Originator PSP within 10 seconds of the Time Stamp, it must lift the reservation and may start a status investigation, but must keep settlement certainty until a confirmation arrives (EPC004-16 2025 v1.1 section 4.2.3 D). A positive confirmation can still arrive later; what follows is outside the scheme.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-for-time-out"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.time-out-reject-by-the-beneficiary-psp",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.2.3 C"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AB06"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:TM01"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AG09"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for AB05; EPC004-16 2025 v1.1 sections 4.2.3 C and D (7-second time-out, 9th second, 10-second rule), 4.3.2.1 (CT-01.08R, CT-01.11R, CT-01.12R, CT-01.13R), 4.5.3 DS-03 and 4.6.1 AT-R004 (time-out reason).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms name, trigger and reject action match EPC059-18's AB05 entry; confirms the Beneficiary PSP sends this reject and the 7-second time-out and 9-second relay deadlines against rulebook section 4.2.3 C. Does not address the retry limit, which the scheme leaves open."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 3, entry for AB05, in version 7.1 of 30 September 2026, supports the record in its order: the code is the time-out reason at the Beneficiary PSP and is a reject, the trigger is a late-arriving initial transaction against the rulebook deadline or a shorter bilateral one, the root cause is a connection, processing or validation problem anywhere along the chain, and the suggested actions are a later retry or another instrument for the Originator PSP to propose and an alternative arrangement with the Beneficiary. The TM01 entry in the same section supports the caveat that TM01 is barred toward the Originator PSP and AB05 or AB06 stands in. Does not address the retry limit, which the record marks unverified."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 1.2 of 30 September 2026. Section 4.2.3 C supports the 7-second time-out, the shorter bilateral option, and the Beneficiary PSP rejecting on a late arrival; 4.2.3 D supports the 10-second rule, lifting the reservation, keeping settlement certainty and the optional status investigation; 4.3.2.1 (CT-01.05R, CT-01.06R, CT-01.11R to CT-01.13R) supports cancelling the reservation, informing the Originator and the late confirmation case; 4.6.1 AT-R004 lists a time-out reason for the Beneficiary PSP. These sections read the same as the v1.1 passages the record cites. Does not address the retry limit."
+      }
+    ]
+  }
+}

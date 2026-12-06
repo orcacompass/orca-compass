@@ -1,0 +1,103 @@
+{
+  "uid": "ca-acss:909",
+  "id": "909",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Item currency differs from the account's currency",
+  "group": "account",
+  "summary": "The item is in one currency and the account it names is held in another, so the institution will not post it. [Inference] The usual case is a Canadian dollar item aimed at a US dollar account held at a Canadian institution.",
+  "triggers": [
+    "The payor or payee gave the number of a US dollar account for a Canadian dollar payment [Inference]"
+  ],
+  "actions": [
+    "Ask for an account held in the currency of the payment [Inference]",
+    "US dollar AFT between Canadian institutions runs under Rule K8, which has its own exchange timing and settles in New York through entries in the US Bulk Exchange (Rule K8 ss.8 and 9; Payments Canada, Retail batch payment system page); Rule F1 applies to it subject to Rule K8 (Rule F1, Scope). These Orca records cover Canadian dollar AFT only"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The rules allow re-presentment only after 901 or 908 (Rule F1 s.22; Rule F4, 'Re-presentment and Rejected Returned ISO Transactions'). [Inference] Once the underlying problem is fixed, a fresh item goes as a new transaction, and for a PAD it still needs a valid agreement and any Pre-notification that agreement requires."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT credits and debits"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.institution-the-item-was-addressed-to",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-by-the-receiving-institution-next-business-day",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "Part III, 'Time Limitation for Return'"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:902"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:912"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 paras 5 and 6 and Appendix I (return reason code list, category 900 to 914); Rule F1 Part III, 'Time Limitation for Return' and 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee', and s.22 on re-presentment; Rule F4 Part III, same headings; Rule H1 s.22(a) and (c). Payments Canada PDFs read 2026-09-18. Rule F1 Scope. Corrected 2026-10-11 during the cite-do-not-reproduce pass, after reading Payments Canada Rule F1 (latest amendment in force 2026-07-27) and the retail batch payment system page, fetched and read again on 2026-10-11; no field tracked its source's wording. Action 1 cited Rule F1, Scope for US dollar AFT being outside this rail, where that Scope applies Rule F1 to US dollar AFT subject to Rule K8's exceptions; the Canadian dollar limit is Orca's own scope (meta.json), and the action now says so. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited 2026-10-18 (fixer) after reading Rule K8 ss.8 and 9 (amendment in force 2025-11-24) and the retail batch page, fetched that day: the action ended in a marker saying Rule K8 was not read, which was stale; it now cites K8 for the separate USD timing and New York settlement. The record returns to draft again until a validator checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Appendix I lists 909 in the institution-dishonoured category as a currency and account mismatch code, not limited to debits, which supports the meaning and the any-direction applicability. Rule 6 of the standard places it among the 900 to 914 codes. The summary inference about a US dollar account is marked as such and is not a source claim."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Scope supports the Rule applying to Canadian and US dollar AFT subject to Rule K8. Part III re-presentment paragraph supports re-presentment of a debit only after code 901 or 908 and only once within 30 calendar days for the same amount, which supports the retry guidance. Time limitation for return supports the next Business Day link carried by the governing Rule record. Rule F4 Part III, read in full, has the same re-presentment limits."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-k8-u-s-dollar-automated-funds-transfer",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Read in full at the 2025-11-24 edition. Section 8 supports US dollar AFT having its own exchange timing, with files exchanged only in the morning period before 09:30 Eastern, and settlement in New York. Section 9 supports the debit entries in the national bulk exchange point streams. Section 1 and the scope section support US dollar files being separate from Canadian dollar files under this Rule."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-retail-batch-payment-system",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "The page supports the ACSS and the US Bulk Exchange being the two halves of the retail batch system, and settlement of US dollar items being effected through correspondent banks in New York. It does not address return code 909."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f4",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Part III, Re-presentment and Rejected Returned ISO Transactions, supports that an ISO AFT debit is re-presented only after 901 or 908, matching the retry guidance. The Scope section applies Rule F4 to Canadian and US dollar ISO AFT subject to Rule K8."
+      }
+    ]
+  }
+}

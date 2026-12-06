@@ -1,0 +1,113 @@
+{
+  "uid": "uk-bacs:exc.returned-unpaid",
+  "id": "exc.returned-unpaid",
+  "rail": "uk-bacs",
+  "class": "Exception",
+  "name": "Direct Debit returned unpaid (ARUDD)",
+  "summary": "A collection the paying PSP will not pay is sent back after the fact. The paying PSP raises a return item that re-debits the service user's side, with a reason code in the item, and Bacs reports it to the service user as an ARUDD entry. The original collection is not unwound at settlement: the amount comes back as a separate item, and in some cases the service user may present the collection again.",
+  "money_moves": true,
+  "outcome": "The collected amount is debited back to the service user's account through a return item, the ARUDD report names the reason code, and the service user decides what to do next, including re-presenting inside the scheme's one month window where that applies.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unpaid-direct-debit-returns-through-arudd"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.returns-are-new-items-with-accounts-switched"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unpaid-debit-recovered-two-or-three-working-days-after-credit"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unpaid-debit-may-be-re-presented-within-a-month"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.direct-debit-recall-agreement-can-restrict-the-unpaid-process"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.collection-on-or-within-three-working-days-of-notified-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.arudd-and-arucs-reports-one-to-two-working-days-after-payment-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.reports-should-be-actioned-immediately"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Automated Return of Unpaid Direct Debits, Returned unpaid, Re-presentation"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-iso20022-translation-guide",
+      "section": "section 8.3.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-direct-debit-introduction",
+      "section": "page 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-little-bacs-book",
+      "section": "pages 5 and 12"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs glossary; ISO 20022/Bacs Translation Guide section 8.3.2; Direct Debit introduction page 8; Little Bacs Book pages 5 and 12. All read 2026-10-16. Timing differs by document and vintage (see the return fact).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk glossary (live page, undated); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017); Direct Debit, an introduction to the service (version 1.1, stamped 2.1.19, copyright line 2015); The Little Bacs Book V2 (July 2024)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 8.3.2 of the version 1.1 guide (29 November 2017) supports the mechanism: a debit the paying PSP cannot apply comes back as a separate return item built from the original with the accounts swapped, a return transaction code and a reason code, so the original collection is not unwound, and the service user is told through an ARUDD report. The guide says the PSP will typically hold the item in a suspense account first; the record omits the word typically."
+      },
+      {
+        "source": "uk-bacs:src.bacs-direct-debit-introduction",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Page 8 of the version 1.1 brochure (copyright line 2015) supports that an unpaid Direct Debit is debited back to the service user after the original credit, that the service user is given the reason, and that the item may be presented again if appropriate within a month for the same amount. The brochure is the oldest source for this record."
+      },
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The entries on the unpaid Direct Debit return service, returned unpaid and re-presentation support the opening claim that a collection the paying PSP will not pay is returned, that Bacs reports it to the service user with the reason, and that a returned item may be submitted again."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-help-centre-automated-return-of-unpaid-direc",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "This vendor help article, read live, supports from an independent host that an ARUDD report lists Direct Debit payments returned unpaid, that each carries a reason code, and that a service user with its own number has unpaid debits taken back from its account by its sponsoring bank. It does not describe the return item itself or re-presentation rules in Bacs terms. It shows only a relative update stamp."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

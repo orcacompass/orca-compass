@@ -1,0 +1,95 @@
+{
+  "uid": "sepa-sct-inst:decision-points",
+  "id": "decision-points",
+  "rail": "sepa-sct-inst",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Where does the rail stop and a human decide?",
+  "statement": "Inside the payment the rulebook leaves little to judgement: a five second target with a hard time-out at seven seconds, and most steps prescribed as instant or automatic. Some choices remain there, mostly for the sending bank. Participants may agree shorter targets and time-outs between themselves (EPC004-16 2025 v1.2, section 4.2.3 B and C), and the sending bank may either reserve the amount or debit it at the start (chapter 7, Reservation of the Amount). If no confirmation of any kind has come ten seconds after the Time Stamp, it must restore the account and tell the customer, and it then picks between starting a status investigation, using other channels or simply waiting (section 4.2.3 D). If a success arrives late, it must tell the customer at once, and anything further it does about that is outside the scheme (CT-01.13R). Most of the discretion sits either side of the payment. Before it, two decisions rest with the customer, and both come from Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886 rather than from the rulebook: whether to authorise a transfer after a payee-mismatch warning (Article 5c(1), (5) and (7)), and what ceiling to set on its own instant sending (Article 5a(6)). After the payment, the beneficiary and its bank decide whether any money comes back, with up to 15 Banking Business Days to answer. That contrast, seconds forward and weeks back, is the defining feature of this rail. Each line below names the provision that leaves the decision open.",
+  "rules": [
+    "sepa-sct-inst:rule.decision-points-the-customers-decision-before-the-payment",
+    "sepa-sct-inst:rule.decision-points-the-ceiling-the-customer-sets",
+    "sepa-sct-inst:rule.decision-points-the-beneficiarys-consent-to-give-money-back",
+    "sepa-sct-inst:rule.decision-points-whether-the-bank-has-to-ask-at-all",
+    "sepa-sct-inst:rule.decision-points-whether-the-sending-bank-passes-the-request-on",
+    "sepa-sct-inst:rule.decision-points-whether-the-receiving-bank-charges-for-a-yes",
+    "sepa-sct-inst:rule.decision-points-what-a-bank-does-with-ten-seconds-of-silence",
+    "sepa-sct-inst:rule.decision-points-what-a-bank-does-with-a-very-late-success",
+    "sepa-sct-inst:rule.decision-points-what-a-banks-own-limits-are",
+    "sepa-sct-inst:rule.decision-points-whether-a-customers-denial-is-accepted"
+  ],
+  "exceptions": [
+    "Whether a receiving PSP may debit a customer without asking is fixed by national law and the account contract, so the same Recall is automatic in one Member State and a customer decision in another (EPC004-16 2025 v1.1, CT-02.03).",
+    "The scheme constrains the discretion it grants in one direction only: the answer is compulsory even where the outcome is not. Fifteen Banking Business Days on a Recall or a Request for Recall, and a receiving PSP that does not answer is in breach (EPC004-16 2025 v1.1, sections 4.3.2.2 and 4.3.2.3).",
+    "A negative answer is not free text. It has to carry one of the listed reasons, so a refusal is at least classified even when it is not explained (EPC004-16 2025 v1.1, CT-02.03R and AT-R057).",
+    "Inside the payment there is little discretion apart from the sending bank's choices described above. Rejects are instant and reasoned, the time-out is mechanical, and a party that cannot meet the deadline is told what to do rather than asked (EPC004-16 2025 v1.2, sections 4.2.3 C and D and 4.3.2.1).",
+    "Business customers can opt out of the payee check for bulk submissions, which removes the check itself and so the mismatch decision for those payments. The sending bank must still give an opted-out customer that is not a consumer the warning that the money may reach an account the intended payee does not hold (Regulation (EU) No 260/2012 as amended, Article 5c(6) and the second sentence of 5c(7)).",
+    "This list is Orca's reading of where the rulebook and the applicable law leave judgement open. It is not an EPC list."
+  ],
+  "applies_to": "points before and after a SEPA Instant Credit Transfer where the rulebook or the applicable law leaves the outcome to a Participant or to a payment service user rather than prescribing it",
+  "caveat": "The asymmetry is the thing to design around. Forward, the rail aims for an answer within five seconds and asks for little judgement once the payment is underway. Backward, it gives a request that can be refused, and the answer may take up to fifteen Banking Business Days. Anything that depends on being able to undo a payment belongs on the pre-payment side of that line, which in practice means the verification of payee warning and the customer's own limit. Those two pre-payment decisions rest on the Regulation, not on the rulebook, which only lets the sending bank apply value limits under its own risk appetite (EPC004-16 2025 v1.2, section 2.5); the Regulation provisions are Articles 5a(6), 5c(1), 5c(5) and 5c(7) in the consolidated text of 2024-04-08.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:hours"
+    }
+  ],
+  "basis": {
+    "sources": "EPC004-16 SEPA Instant Credit Transfer Scheme Rulebook 2025 version 1.1 (effective 2025-10-05, marked Public), read for this record: sections 2.5, 4.2.3 C and D with CT-01.13R, 4.3.2.1, 4.3.2.2 with CT-02.01R, CT-02.03, CT-02.03A and CT-02.03R, 4.3.2.3 with steps 3 and 4A, 4.4, 4.6.1 (AT-R057) and 5.9.2 point 1. Directive (EU) 2015/2366 consolidated 2024-04-08, Articles 72 and 73, and Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886, Articles 5a(6), 5c(1)(a), 5c(5), 5c(6) and 5c(7), read on EUR-Lex.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "Every rulebook provision cited is in the 2025 SCT Inst rulebook, issued and effective 2025-10-05. The two pre-payment customer decisions came from Regulation (EU) 2024/886 and bind euro area PSPs from 2025-10-09 for the payee check and from the point the customer asks for the sending ceiling. The reading of these provisions as decision points is Orca's, made for this record, and the facet caps at medium confidence for that reason. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC004-16 SCT Inst Scheme Rulebook 2025 version 1.2 (2026-09-30); Directive (EU) 2015/2366 consolidated 2024-04-08; Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the beneficiary consent discretion on RFRO (4.3.2.3 step 3, CT-02.03R), the three national-law-dependent Recall postures (CT-02.03, CT-02.03A), the sending PSP's own gatekeeping of grounds and windows (CT-02.01R, 4.3.2.3), the uncapped optional fee on a positive Recall or RFRO answer (4.3.2.2, 4.3.2.3 step 4A), the choice of what to do after ten seconds of silence including the optional status investigation (4.2.3 D, 4.4), the late-success handling and its liability cap (4.2.3 D, CT-01.13R, 5.9.2 point 1), and the sending PSP's own value limits with no scheme maximum (2.5). Does not independently confirm Directive 2015/2366 Articles 72 or 73(1), or Regulation 260/2012 Articles 5a(6), 5c(1)(a), 5c(5), 5c(6) or 5c(7) as amended by 2024/886; EUR-Lex remains unreachable."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read sections 2.5, 4.2.3 B to D, 4.3.2.1, 4.3.2.2 with CT-02.01R, CT-02.03, CT-02.03A and CT-02.03R, 4.3.2.3 with PR-03 steps 3 and 4A, CT-01.13R, 4.6.1 AT-R057 and the chapter 7 Reservation of the Amount entry. Supports the statement and exceptions that rest on the rulebook: the 5 and 7 second marks and the bilateral freedom to shorten them; reserve-or-debit as the sending bank's choice; the three options after 10 seconds of silence; the late-success duty to inform with anything further outside the scheme; the beneficiary's consent and 15 Banking Business Day answer period, with breach if unanswered; the national-law and contract dependence of debiting without asking; negative answers carrying a listed reason; instant, reasoned rejects; value limits left to the originator PSP's risk appetite; and the closing line that the list is Orca's own reading. The ten Rules listed in the facet are separate records and were not re-read."
+      },
+      {
+        "source": "sepa-sct-inst:src.regulation-260-2012-consolidated-2024-04-08",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read Articles 5a(6), 5c(1)(a), 5c(5), 5c(6), 5c(7) and 5c(9) in the saved consolidated text of 2024-04-08. Supports the two pre-payment customer decisions (authorising after a payee-mismatch warning; setting a ceiling on instant sending), the business opt-out for bulk submissions with the warning still owed to an opted-out non-consumer, and the euro-area date of 9 October 2025 for the payee check."
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "uid": "ph-instapay:finality",
+  "id": "finality",
+  "rail": "ph-instapay",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does an InstaPay transfer become final, and can it be reversed?",
+  "statement": "Finality on InstaPay has two layers that happen at different times. The payee is credited within seconds of the clearing advice, and the BSP describes that credit as final. The banks settle with each other later, as net positions in the BSP's Peso RTGS. If a payment proves not to have been owed, the two participants deal with it as a fresh claim between themselves, because the RTGS settlement was final from the moment both settlement accounts were posted. [Inference: absence, 2026-10-12] Orca found no InstaPay ACH rule on finality between participants on the BSP or PPMI pages read that day. A final credit can still be held after the fact under the anti-scam rules, and a mistaken credit can be sent back if the receiver agrees, but neither is a reversal of the original payment.",
+  "rules": [
+    "ph-instapay:rule.finality-what-the-bsp-means-by-an-instant-payment",
+    "ph-instapay:rule.finality-the-customer-layer-credit-in-seconds",
+    "ph-instapay:rule.finality-the-interbank-layer-settlement-in-the-peso-rtgs",
+    "ph-instapay:rule.finality-credit-comes-before-settlement-and-prefunding",
+    "ph-instapay:rule.finality-the-achs-own-finality-rule-is-not-public",
+    "ph-instapay:rule.finality-how-money-comes-back-without-a-reversal"
+  ],
+  "exceptions": [
+    "A payment the switch rejects for lack of prefunding never becomes final: a participant whose instant payment position reaches zero cannot send until it is positive again (MORPS sec. 701.2 item f(1)(c)).",
+    "A timed-out transfer may or may not have succeeded; the BSP's definition leaves its outcome open, and the sender is refunded within one hour under the return rule (MORPS sec. 1104.3.b; BSP Circular No. 1195 glossary).",
+    "Funds already credited can be held for up to 30 calendar days in total under the anti-scam rules; during the hold they count as credited but cannot be withdrawn (MORPS sec. 1105.5).",
+    "[Inference: no text read ties RTGS settlement finality to who bears a loss between customer and bank; the consumer protection rules answer that question (see ph-instapay:liability).]"
+  ],
+  "applies_to": "a peso account-to-account credit transfer through the InstaPay ACH between accounts at BSP-supervised banks and e-money issuers in the Philippines",
+  "caveat": "[Inference: Orca's reading of how the BSP texts use the word finality.] Finality here means that neither the credit to the payee nor the interbank settlement is unwound. Money can still move back through a hold under the anti-scam rules or with the receiver's consent, as a new movement.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ph-instapay:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:finality"
+    }
+  ],
+  "basis": {
+    "sources": "BSP Manual of Regulations for Payment Systems, updated December 2025 (https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf), secs. 101.5, 701, 1104, 1105, 1203.4, 1401.9; BSP Circular No. 980 (2017, https://www.bsp.gov.ph/Regulations/Issuances/2017/c980.pdf); Circular No. 1000 (2018, .../2018/c1000.pdf); Circular No. 1135 (2022, .../2022/1135.pdf); Circular No. 1195 (2024, .../2024/1195.pdf); Memoranda M-2018-012 and M-2022-031; BSP InstaPay FAQ, March 2021 (https://www.bsp.gov.ph/PaymentAndSettlement/FAQ_Instapay.pdf). All read 2026-09-18 by plain GET, text extracted with pypdf. The InstaPay ACH operating guidelines were not available. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail lines 0, 2 and 4 followed the clause order of Circular No. 1000 sec. 1 (the definition of an instant retail payment), of MORPS sec. 1401.9 item g with Circular No. 980 Appendix part D item f, and of MORPS secs. 101.5 item c and 1203.4; each was read beside the section it cites, fetched from bsp.gov.ph and read again on 2026-10-11, and rewritten in Orca's own structure. Line 0 opened with the BSP's definition and now says what the stream does (docs/validator.md, definitional records); line 4's statement that PPMI does not publish its rulebook is now given as what Orca found. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited by fixer F56 on 2026-10-12 to meet the V29 finding (EXC3 and the caveat reading of the word finality were unmarked inferences, the second statement sentence followed MORPS sec. 1401.9 item g clause by clause, and the ACH finality rule was called not public as a fact), from MORPS (updated December 2025) secs. 1401.9 item g and 1105, the BSP InstaPay FAQ and PPMI's InstaPay page, fetched again that day by a plain compressed request; the edited sentences are in Orca's own structure. The record was and stays draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2018-04-23",
+    "effective_to": null,
+    "effective_note": "Circular No. 1000 dates from 2018-04-23 and took effect on publication; the customer credit clock dates from M-2018-012 (2018-03-21) and was restated by Circular No. 1195 in 2024. The RTGS finality text is as consolidated in MORPS, December 2025. The interbank finality point in the InstaPay rulebook is unknown.",
+    "source_edition": "MORPS updated December 2025; BSP Circulars 980, 1000, 1135, 1195; BSP InstaPay FAQ, March 2021",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-instapay:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. Supports: the 2 to 3 second credit window (sec. 1104.3 item a); settlement as net positions in the Peso RTGS with prefunded accounts, and rejection of an uncovered payment with suspension of a participant at zero position (sec. 701.2 items c and f(1)(c)); RTGS settlement final and irrevocable once both accounts are posted, with a later return a new obligation (sec. 1401.9 item g); the one hour return for rejected, returned and timed-out transfers (sec. 1104.3 item b); and the up to 30 calendar day hold during which funds count as credited but cannot be withdrawn (sec. 1105.5). The Manual states no InstaPay finality rule between participants, consistent with the record's marked absence observation. The caveat reading of the word finality is the record's own."
+      },
+      {
+        "source": "ph-instapay:src.bsp-instapay-faq",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. The erroneous transfers answer supports the BSP describing an InstaPay credit as made almost immediately and with finality, and a receiver of unknown money being asked to authorize its return. The how-InstaPay-operates answer supports settlement through the BSP's real time gross settlement system with prefunding. Neither the FAQ nor PPMI's InstaPay page states an ACH rule on finality between participants."
+      },
+      {
+        "source": "ph-instapay:src.bsp-circular-1195-consumer-redress-for-a2a-efts",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. The glossary entry for a timed-out transaction supports the exception that a timed-out transfer may or may not have succeeded; sec. 1104.3 item b as created by the circular supports the one hour refund."
+      }
+    ]
+  }
+}

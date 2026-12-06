@@ -1,0 +1,85 @@
+{
+  "uid": "target-tips:rule.refund-no-refund-of-its-own-at-the-settlement-layer",
+  "id": "rule.refund-no-refund-of-its-own-at-the-settlement-layer",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "TIPS offers no refund of its own; money comes back only if a participant sends it",
+  "statement": "Nothing in TIPS refunds a payer. When the specification speaks of a refund it means money a participant decides to send back through TIPS: a positive answer to a recall, which the beneficiary side may give or refuse, or, after a cross-currency payment failed beyond TIPS, a Return from the Leg Exit PSP. Both are started by a participant, never by a customer, and TIPS does not check them against the original payment. Customers are outside TIPS altogether: what passes between each bank and its own payer or payee is that bank's business. Whether a payer can claim money back from its bank is therefore a question for the SCT Inst scheme and EU payments law, which the TIPS conditions do not address [Inference: no TIPS source read mentions customer refund rights].",
+  "rests_on": "rule",
+  "facet": "refund",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "euro instant payments settled on TIPS"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 1.5.2.1 (opening paragraph); section 1.5.2, Table 14 (Recall, Recall Response and Return rows); section 1.5.2.3; sections 2.3.1 and 2.3.3 (opening paragraphs)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part V Articles 4(1) and 7"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.originator-side"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.beneficiary-side"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:refund"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 1.5.2.1, opening paragraph (TIPS's perimeter is the participants; communication between the actual originator and beneficiary is outside it and handled by each participant); section 1.5.2, Table 14 (the recall asks for the transaction to be refunded; the positive answer refunds the cash; the Return re-funds the originator side after a failed destination leg); section 1.5.2.3; sections 2.3.1 and 2.3.3, opening paragraphs (recall and Return independent of the original transaction; the actors own the refund agreement). Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part V Article 4(1) (the transactions processed on a TIPS DCA: no refund type among them) and Article 7 (recall request answered by the payee). All read 2026-10-10. The last sentence is Orca's inference and is marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); it is the earliest date the sources read support. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 1.5.2.1 opening supports TIPS dealing only with participants and customer-level communication being outside its scope; section 1.5.2 Table 14 and sections 1.5.2.3, 2.3.1 and 2.3.3 support money going back only as a positive recall answer or a Return, both started by participants and independent of the original payment. The closing sentence on customer rights is marked as inference and no TIPS text addresses it."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Part V Article 4(1) lists the transactions processed on a TIPS DCA (instant payment orders, one-leg out orders, positive recall answers, liquidity transfers) and names no refund type; Article 7 supports the recall request being answered by the payee."
+      }
+    ]
+  }
+}

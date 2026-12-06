@@ -1,0 +1,60 @@
+{
+  "uid": "au-becs:rule.limits-amount-above-zero-in-ten-digits-of-cents",
+  "id": "rule.limits-amount-above-zero-in-ten-digits-of-cents",
+  "rail": "au-becs",
+  "class": "Rule",
+  "name": "Each item's amount must be above zero and fit ten digits of cents",
+  "statement": "The amount of a user item sits in positions 21 to 30 of the detail record as cents, digits only, with no punctuation or sign, and it must be greater than zero, so the smallest item is one cent. The field holds ten digits, so the largest amount it can carry is 9,999,999,999 cents, that is 99,999,999.99 dollars [Inference: arithmetic on the field width; the public Procedures state no maximum in words].",
+  "rests_on": "rule",
+  "facet": "limits",
+  "parameters": {
+    "limit": {
+      "amount": 0.01,
+      "currency": "AUD",
+      "per": "entry",
+      "kind": "floor",
+      "text": "the amount must be greater than zero, in whole cents"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "au-becs:src.becs-procedures-v072",
+      "section": "Annexure C1 (record type 1, positions 21 to 30) and clause 12.5"
+    },
+    {
+      "type": "binds",
+      "to": "au-becs:role.lodgement-fi"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "The public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026, Annexure C1. Read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-01",
+    "effective_to": null,
+    "effective_note": "effective_since is the effective date of the edition read, not the date the field took this form: the footnote to Annexure C1 gives last amended effective 24 January 2012 against a version number (058) that took effect in 2017, so the true date is uncertain. Drafted 2026-10-25 from the public edition of AusPayNet's BECS Procedures Version 072.",
+    "source_edition": "BECS Procedures Version 072 (public edition), effective 1 October 2026, read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-becs:src.becs-procedures-v072",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-au-becs-sonnet-2026-10-25",
+        "notes": "Annexure C1 (record type 1, positions 21 to 30) and clause 12.5 support cents without punctuation, digits only, unsigned, greater than zero and a ten position field. The maximum is arithmetic from the width and is marked as a reading. The Annexure C1 footnote carries conflicting amendment dates, which the record reflects in its effective date note."
+      }
+    ]
+  }
+}

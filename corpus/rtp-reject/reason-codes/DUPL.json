@@ -1,0 +1,153 @@
+{
+  "uid": "rtp-reject:DUPL",
+  "id": "DUPL",
+  "rail": "rtp-reject",
+  "class": "ReasonCode",
+  "name": "Duplicate of another payment",
+  "group": "administrative",
+  "summary": "The payment duplicates one already sent. An ISO 20022 status reason code (ExternalStatusReason1Code). The meaning given is the one the public bank and processor pages agree on for RTP; ISO's generic definition is a fallback only where they say nothing more. No public source read says whether the receiving participant or the RTP System sends it, so both are linked [Inference]; the Oracle page marks it as used by both the FI and the CI, and TCH may refuse a message that looks like a duplicate (Rule IV.A.3).",
+  "triggers": [
+    "The same payment message was sent twice, for example after a timeout on the sending side [Inference]",
+    "A file of payments was released twice [Inference]"
+  ],
+  "actions": [
+    "Sending participant: check whether the first payment settled before doing anything else",
+    "Do not send the payment again; if a duplicate did settle, one route back is a request for return of funds (rtp-return-request:DUPL)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend: the payment already exists. Check the status of the first one."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "rtp-reject:txn.credit-transfer"
+    ],
+    "excludes": [],
+    "text": "an RTP credit transfer"
+  },
+  "caveat": "A reject DUPL stops a duplicate before settlement. A settled duplicate cannot be rejected. One route back is a request for return of funds, which the receiving participant is not obliged to grant (Operating Rules VII.D) and which is a separate record (rtp-return-request:DUPL); the Rules also speak of a request for return made by other means (V.E.2.a.ii, in a rule about returns to closed accounts) and of an RTP payment that itself returns funds from a prior payment (III.H.6 in the edition effective 2026-10-04), so the request message is not shown to be the only route. Same code, different rail: FedNow, SEPA and other ISO 20022 rails use their own lists and meanings, so never carry a meaning over from them.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp-reject:exc.reject",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.crossriver-instant-request-response-codes"
+        },
+        {
+          "source": "rtp-reject:src.trice-rtp-system-codes"
+        },
+        {
+          "source": "rtp-reject:src.cuanswers-rtp-return-codes"
+        },
+        {
+          "source": "rtp-reject:src.oracle-us-rtp-reason-code-mapping"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.receiving-participant",
+      "note": "[Inference] No public source read says which side sends this code; both possible senders are linked."
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.rtp-system",
+      "note": "[Inference] No public source read says which side sends this code; both possible senders are linked."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reason-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.receiver-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-response-timeout"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.system-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.system-reject-on-receipt"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:DUPL"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+      "note": "The ISO code set that lists this code, for its generic meaning only; v0 has no typed link from a code to the code set it comes from."
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an RTP reject code by the Cross River Bank request and response codes page (family A); the Trice RTP system codes page (family B); the CU*Answers RTP Return Codes PDF, Appendix B (family C); the Oracle US RTP reason code mapping page (family D), all read 2026-09-19; the families agree on the meaning. ISO 20022 External Code Sets 2Q2026: in ExternalStatusReason1Code. Reject mechanics from the TCH RTP Operating Rules effective 2026-06-01, Rules IV.A, V.C and V.E.3. No TCH code list was consulted: the permitted list sits in the RTP Technical Specifications, under terms Orca has not accepted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source dates it",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on RTP [Unverified]. The pages it rests on were published or updated between 2023 and 2026.",
+    "source_edition": "RTP Message Specifications not consulted (terms not accepted); the record rests on public bank and processor pages read 2026-09-19, and on the RTP Operating Rules effective 2026-06-01 for how a reject works",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "rtp-reject:src.trice-rtp-system-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "RTP list on the system codes page, a list headed as the errors that can be reported when an RTP transfer or request for payment is sent, read 2026-10-21. Lists DUPL as a duplicate, which matches the record's meaning that the payment duplicates another. It names no sender of the code, no timing and no action."
+      },
+      {
+        "source": "rtp-reject:src.cuanswers-rtp-return-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Appendix B, the common message codes for a rejected credit transfer, read 2026-10-21. Lists DUPL as a payment that is a duplicate, which supports the record's meaning. It gives no sender of the code, no timing and no action. DUPL also appears in Appendix A, a notification list for camt.056 cancellation messages; that entry backs only the record's link to the separate return request record, not this reject."
+      },
+      {
+        "source": "rtp-reject:src.crossriver-instant-request-response-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Result code table of the instant payments page, read 2026-10-21. Lists DUPL as a duplicate payment that was detected, which matches the record's meaning. The page also lists DUPL among its return request reasons for RTP via TCH, which backs the record's link to the separate return request record. The page does not tie the result code table to RTP alone. It gives no sender of the code, no timing and no action."
+      },
+      {
+        "source": "rtp-reject:src.oracle-us-rtp-reason-code-mapping",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Mapping table of the US RTP reason code mapping page in the 14.7 user guide, read 2026-10-21. Lists DUPL as an ISO reason code for a payment that duplicates another, marked as used by both the financial institution and the clearing infrastructure column. This supports the record's meaning and its statement that either side may send it, which the record itself marks as an inference since the page does not expand the column headings. It gives no timing."
+      },
+      {
+        "source": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "ExternalStatusReason1Code in the 2Q2026 external code sets file, read 2026-10-21. DUPL is a member, with a generic meaning of a payment or charge that duplicates another. Supports the record's statement that it is an ISO 20022 status reason code. It says nothing about RTP use or about who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rules IV.A.2, IV.A.3, V.E.2.a.ii, V.E.3, VI.E.5 and VII.D in the June 1, 2026 edition, read 2026-10-21. Covers how an RTP reject works, not this code. IV.A.3: TCH may decline to process a payment message it believes erroneous, including one that looks like a duplicate. V.E.3 and VI.E.5: a receiver reject needs a valid, fitting reason code and the rejected payment is not settled. VII.D: a request for return of funds is not a cancellation, and the receiving participant has no duty to return the funds. V.E.2.a.ii refers to a request for return made through the request message or other means, so the request message is not shown to be the only route. It does not list this code and does not say who sends it."
+      },
+      {
+        "source": "rtp-reject:src.rtp-operating-rules-effective-october-4-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rules IV.A.2, IV.A.3, III.H.6, V.E.2.a.ii, V.E.3, VI.E.5 and VII.D in the October 4, 2026 edition, read 2026-10-21. Covers how an RTP reject works, not this code. IV.A.3, V.E.3, VI.E.5 and VII.D say the same as the June 1, 2026 edition on the points used: TCH may decline a suspected duplicate, a rejected payment is not settled, and a request for return of funds does not oblige the receiver to return the money. V.E.2.a.ii refers to a request for return made through the request message or other means. III.H.6 sets what a payment must carry when it is used to return funds from a prior RTP payment, so a return can also travel as a payment. The request message is therefore not shown to be the only route. It does not list this code and does not say who sends it."
+      }
+    ]
+  }
+}

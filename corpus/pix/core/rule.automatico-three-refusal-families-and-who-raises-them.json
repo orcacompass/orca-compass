@@ -1,0 +1,49 @@
+{
+  "uid": "pix:rule.automatico-three-refusal-families-and-who-raises-them",
+  "id": "rule.automatico-three-refusal-families-and-who-raises-them",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: the three places a collection can be refused, and who refuses",
+  "statement": "Refusals fall in three families, each on its own message with its own code list, and each code in the domain tables names the side that fills it. The authorisation is refused on the pain.012 (27 reasons in catalog 5.12.1): mostly by the payer's bank (account not found, closed or blocked, salary account, payer does not recognise the business or declines), some by the payee's bank (request expired, first payment not found in journey 3), and four by the SPI. The instruction is refused on the pain.014 (25 errors in 5.12.1): all but five by the payer's bank (amount over the maximum or not the fixed amount, wrong business or payer, bad date, too early or too late, no confirmed recurrence, retry rules broken), the other five by the SPI. The payment itself is refused on the pacs.002 like any Pix, where the receiving bank has UPAY for no valid recurrence and CN01 for one already cancelled. Each list has a catch-all to be used only when no specific code fits: GRER on pain.014, CH16 on pain.012, and OTHS for cancellations. A shortfall of balance or limit on the day is not a refusal code at all; it is a failed attempt the payer is notified of. From catalog 5.13.1, in production on 2026-10-25, the SPI-raised codes leave both lists (pain.012 goes to 23, pain.014 to 20).",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+      "section": "PAIN012.xlsx and PAIN014.xlsx domain tables in 5.12.1 and 5.13.1"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "arts. 6 par. 1 and 7 par. 1"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:rule.messages-pix-automatico-authorization-messages"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:rule.messages-pix-automatico-instruction-messages"
+    }
+  ],
+  "basis": {
+    "sources": "The pain.012 and pain.014 domain tables in spi.5.12.1.zip and spi.5.13.1.zip, read 2026-09-22, which give each code and the side that fills it; IN BCB n. 513/2024 arts. 6 and 7 for why funds are not a refusal code. UPAY and CN01 are the pix-reject rail's records and are not restated here. The full lists are pix:codeset.pain012-authorisation-rejection-reasons and pix:codeset.pain014-instruction-errors.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-06-28",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. effective_since is the production date of catalog 5.12.1, the version whose counts are given.",
+    "source_edition": "SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables; Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

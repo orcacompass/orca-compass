@@ -1,0 +1,148 @@
+{
+  "uid": "klarna-dispute:PRODUCTS_OR_SERVICES_NOT_RECEIVED",
+  "id": "PRODUCTS_OR_SERVICES_NOT_RECEIVED",
+  "rail": "klarna-dispute",
+  "class": "ReasonCode",
+  "name": "Products or services not received",
+  "group": "consumer-dispute",
+  "summary": "The merchant is asked to prove delivery or put things right: the customer has told Klarna that the goods or service did not reach them, and Klarna's V4 meaning frames it as a failure by the merchant to supply. A parcel never dispatched, misdelivered, lost or late all ends up here, and Klarna's protection terms also cover part of an order missing. The merchant either shows delivery with carrier evidence that meets Klarna's proof rules, or cancels and refunds. Earlier names for the same reason: goods_not_received in V2 (Klarna's V2 to V4 mapping) and PRODUCTS_NOT_RECEIVED in V3 [Inference: matched by meaning; Klarna maps V2 to V4 only].",
+  "triggers": [
+    "The order, or part of it, never arrived",
+    "The parcel was lost in transit; Klarna's protection terms treat a parcel as lost after 2 weeks without tracking movement for a domestic order or 30 days for an international one",
+    "The merchant never dispatched the order, or cancelled it, yet the customer was charged",
+    "A digital good, ticket or service was not delivered"
+  ],
+  "actions": [
+    "Read configuration.base_framework first: FRAMEWORK_2026 gives up to 21 days from opening to answer; FRAMEWORK_2020 follows the V3 clocks (a 21-day settling period, then up to 14 days for the first request)",
+    "Answer with carrier proof meeting Klarna's proof of delivery annex: delivery date and status, an address matching the one approved at checkout, the names, and the last mile tracking ID; above USD 750 or the equivalent a recipient signature or an accepted substitute is needed",
+    "For intangible goods, show the date sent and that it was sent to, or received or used by, the recipient approved at checkout",
+    "If the order was not sent or the parcel is lost, refund the customer through Klarna rather than contest",
+    "A late or incomplete answer loses the case and the Merchant Protection Program then does not apply"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No appeal is open until Klarna's appeal stage starts: a FRAMEWORK_2026 dispute then goes from REPRESENTMENT straight to CLOSED, and Klarna's migration guide gives two different start dates for the stage (conflict register: klarna-appeal-workflow-start-date). Once it runs, Klarna offers an appeal only on a lost preliminary decision where the merchant's first evidence answered everything asked, the merchant has 10 days to appeal, and a lost appeal costs a fee (Klarna, Disputes lifecycle V4). Separately, the customer may dispute the same capture again, within Klarna's limit of three disputes per capture."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Klarna disputes read through Disputes API V4 (FRAMEWORK_2026, and FRAMEWORK_2020 disputes read through V4); Klarna does not say the list differs by market [Inference: one list for every Klarna market]"
+  },
+  "caveat": "Klarna's own dispute policy, not a scheme rule: Klarna writes the reason list, runs the process and decides each case itself, and the merchant is bound through its own agreement with Klarna, which Orca has not read.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.customer",
+      "note": "The customer raises this reason when opening the dispute with Klarna; returned_by is the link that names who acts on the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.merchant",
+      "note": "The merchant is the party that must answer the evidence request for this reason."
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.framework-fixed-by-opening-date-against-v4-onboarding"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-evidence-request-up-to-21-days-from-opening"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-missed-deadline-or-accepted-loss-closes-lost"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2020-evidence-request-deadlines"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2020-resolution-time-before-klarna-steps-in"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.three-disputes-per-capture"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.klarna-decides-the-case"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.dispute-fee-for-merchants-with-a-direct-agreement"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.merchant-protection-program-conditions"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.1",
+      "note": "Another system's reason for a similar complaint; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_RECEIVED",
+      "note": "Another system's reason for a similar complaint; Orca does not assert that the two are equivalent or handled alike."
+    }
+  ],
+  "basis": {
+    "sources": "Value and meaning from Klarna's Disputes API v4 (PaymentDisputeReason); evidence and examples from the V4 overview (Products or Services not Received) and the V3 guide (Products Not Received); proof rules and the lost-parcel periods from the Merchant Protection Program (section 2.5 and the annex); V2 name from the migration guide's reason mapping. All read 2026-10-25. Summary written in Orca's order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Dispute Management V4 overview; undated; read 2026-10-25; Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25; Klarna, Merchant Protection Program, Version July, 2026 (day not given); PDF read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason meaning supports the customer reporting the goods or service did not arrive because the merchant did not supply them; value spelled as Klarna writes it."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v4-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Products or Services not Received section supports shipping delays, wrong delivery and non-dispatch as causes, the cancel or prove delivery paths, and the evidence of shipping confirmation, tracking and recipient name; dispute limitations supports the retry cap."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Products Not Received section supports the V3 name matching this reason by meaning (marked as an inference), the 14 day request deadline, the 21 day settling period of the earlier framework, and the delivery evidence by goods type."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-merchant-protection-program-2026-07",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Section 2.5, section 3, the proof of delivery annex and the goods not received decision rules support the lost parcel periods (2 weeks domestic, 30 days international), the carrier proof contents, the recipient signature or accepted substitute above 750 USD or equivalent, the intangible goods proof, the refund where the order was not sent or the parcel is lost, and the loss of protection for a late or incomplete answer."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason mapping supports the V2 name goods_not_received mapping to this value; framework comparison supports the 21 day window under FRAMEWORK_2026; appeal endpoint section supports the retry guidance."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "PRE_ARBITRATION section supports the appeal conditions, the 10 day window and the appeal fee in the retry guidance."
+      }
+    ]
+  }
+}

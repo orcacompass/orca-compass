@@ -1,0 +1,83 @@
+{
+  "uid": "target-t2:rule.settlement-three-priorities",
+  "id": "rule.settlement-three-priorities",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Three priorities set the order in which RTGS settles: urgent, high and normal",
+  "statement": "Every order on an RTGS DCA carries one of three priorities. On a given account an urgent or high order waits while one of equal or higher rank is queued ahead of it, and a normal one waits while anything urgent or high is queued. Urgent is not a choice a bank makes for its own payments: RTGS assigns it to liquidity transfers and to ancillary system business (AS transfer orders and transfers to a technical account for settlement procedure D), and central banks may send interbank credit transfers and direct debits as urgent. A bank may mark its own payment orders high; anything it leaves unmarked is normal, and a payment return (pacs.004) can only be normal. Urgent and high orders keep strict arrival order within their class, and the automated liquidity transfers that cover central bank operations always stand at the front of the urgent queue. Normal payments are not held to arrival order: a later one settles ahead of earlier ones whenever the balance covers it. A higher class yields only where letting a lower order through allows an offsetting payment to settle and leaves the payer with more liquidity than before. While a payment waits, the bank whose account is to be debited (or its central bank on its behalf) can do two separate things to it. It can switch it between high and normal, never into or out of urgent; the switched payment keeps its original submission time and takes its place in the queue of its new priority by that time. It can also move it to the top or the end of the queued orders of the same priority, though nothing can be placed ahead of an automated liquidity transfer waiting at the top of the urgent queue. The sources read give the keep-the-submission-time effect for a change of priority only, so nothing is claimed here about the submission time of a payment that is merely re-ordered.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Articles 8 and 10(1) to (4); Appendix I paragraph 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.2 (Tables 30 to 32), 3.5.3.7 (Table 37), 3.5.3.9 (Table 41), 3.5.3.9.1 and 3.5.3.9.2 (Tables 43 to 46) (printed pages 83 to 85, 90 to 92 and 98 to 105)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirements RTGS.UR.HVP.PAYT.040.010 to 040.040 in section 1.2.3.4 (printed pages 13 to 14)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-direct-debit"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.liquidity-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.responsible-central-bank"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 8 (the three priorities, automatic urgent, high at the holder's discretion), Article 10(1) to (4) (queue order, automated liquidity transfers first, changing priority and position, FIFO breaches for offsetting); Appendix I paragraph 8 (offsetting checks). T2 RTGS UDFS R2026.NOV section 3.5.3.2 with Tables 30 to 32 (priority characteristics, default and allowed priorities, which actor may set which: pacs.004 normal only, urgent pacs.009 and pacs.010 by a central bank), section 3.5.3.7 with Table 37 (modifiable parameters), section 3.5.3.9 with Table 41 (effective settlement order), sections 3.5.3.9.1 and 3.5.3.9.2 with Tables 43 to 46 (FIFO by-passing for normal orders; changing priority keeps the submission time, stated for a priority change only; re-ordering to the top or end of a queue, and the automated liquidity transfer that stays on top, printed pages 103 to 105). Guideline Part III Article 10(2) and (3) (payer may change priority and queue position). T2 RTGS URD R2026.NOV requirements RTGS.UR.HVP.PAYT.040.010 to 040.040. All read 2026-10-24. The urgent order types are grouped by Orca, not listed in the Guideline's order.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. Operational detail is cited from the R2026.NOV UDFS and URD (September 2026); earlier releases were not read.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read Annex I Part III Articles 8, 9(1) and 10 and Appendix I paragraph 8 of consolidated text 02022O0912-20260615 (read from the Publications Office resolver for the same CELEX number; the EUR-Lex address itself answers with a bot challenge). Supports: three priority levels; AS transfer orders, liquidity transfer orders including automated ones, and orders to an AS technical account for procedure D are urgent automatically; everything else is normal unless the holder marks a payment order high; strict arrival order inside each class with automated transfers first among urgent; high waits while urgent is queued and normal waits while urgent or high is queued; the payer can change the priority of non-urgent orders and move its orders in the queue; a lower order can go first only when netting with incoming payments gives the payer more liquidity, and normal orders can bypass earlier normal ones when funds suffice. The Guideline puts a moved order behind the automated transfer or at the queue end; the top-of-queue option comes from the UDFS."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV section 3.5.3.2 with Tables 30 to 32 (printed pages 83 to 85), section 3.5.3.7 with Table 37 (pages 90 to 92), section 3.5.3.9 with Table 41 and sections 3.5.3.9.1 and 3.5.3.9.2 with Tables 43 to 46 (pages 98 to 105). Supports: urgent orders are first in, first out with the automated transfer from CLM always on top; high waits while urgent is queued; normal bypasses first in, first out when the balance covers it; defaults and allowed priorities by message (pacs.004 normal only; pacs.009 and pacs.010 urgent only from a central bank; high for pacs.008, pacs.009 and pacs.010 by a holder or central bank); liquidity transfers and AS transfer orders urgent by default; only normal to high and high to normal changes are possible, by the account holder to be debited or its central bank on its behalf, and a changed order keeps its submission time and is placed by the new priority and that time; re-ordering to the top or end of a same-priority queue by the same actors, with the automated transfer staying on top; high and normal yield to queued higher classes only when an offsetting order leaves the debited account with more liquidity. The sources read tie the kept submission time to a change of priority only (Table 45); Table 46 says nothing about it for re-ordering, as the record states."
+      }
+    ]
+  }
+}

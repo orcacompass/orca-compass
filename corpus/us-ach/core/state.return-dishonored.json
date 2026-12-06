@@ -1,0 +1,76 @@
+{
+  "uid": "us-ach:state.return-dishonored",
+  "id": "state.return-dishonored",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Return dishonored by the ODFI",
+  "summary": "The ODFI has sent the return back to the receiving bank as a dishonored return. What that does to the value is not stated in any source read (Operating Circular 4 has no text on how a dishonored return settles); that it undoes the return and moves value back toward the receiving side is an [Inference]. The ODFI has 5 banking days from the return's own settlement date (Jefferson Bank, Obligations of Originators, p.15), not from the original entry's, and the grounds are narrow. The bank return-code guides list them as: the return arrived late, went to the wrong place, repeated a return already made, carried data that does not match the original entry, claimed a request or an agreement the ODFI never gave, or came back as an erroneous or reversing debit under the reversal process (R62, limited to two reversal situations; that ground rests on the CBS Bank guide's R62 row, and the Green Book list does not include it). For payments Treasury disburses, the Green Book says Treasury dishonours a return where any of four fields differs from the original payment. The receiving bank has 2 banking days after the dishonoured return's settlement date to contest it; the guides read do not say what follows if it does not [Unverified]. An IAT never reaches this condition, because the process does not run for IAT at all.",
+  "terminal": false,
+  "money_moved": "unknown",
+  "visible_as": "not stated in any source read [Unverified]; what the Originator sees of a dishonored return, and whether value moves back toward the receiving side, are open",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "us-ach:state.dishonor-contested"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-window-5-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-returns-can-be-sent-back-again",
+      "note": "the grounds, and Treasury's four field test"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.iat-no-dishonored-returns",
+      "note": "the entries that cannot enter this state"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contest-window-2-banking-days",
+      "note": "leaving the state"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened for this record. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] The dishonour window Rule and the Exception it governs already carry the grounds and the clock. What the state adds is that the payment is not finished; whether value moves a second time is not stated in any source read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known.",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Pages 5 and 6 support the 5 banking day dishonor window counted from the returned entry settlement, the six dishonor grounds R61, R62, R67, R68, R69 and R70 with R62 limited to two reversal situations, use for all entries except IAT, and the 2 banking day contest window. Nothing on how a dishonor settles or what follows an uncontested dishonor."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Chapter 4 section D supports Treasury dishonoring a return when any of four fields differs from the original payment, and its dishonor code list omits R62."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-web",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports automated dishonored returns not being available for IAT, with any dishonor or contest handled outside the ACH Network."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 15 supports the dishonor window running from the settlement date of the return entry rather than the original entry, via the untimely dishonored return description, and the grounds list including R62."
+      }
+    ]
+  }
+}

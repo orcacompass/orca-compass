@@ -1,0 +1,57 @@
+{
+  "uid": "google-pay:hours",
+  "id": "hours",
+  "rail": "google-pay",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When does Google Pay operate, and what deadlines does it set?",
+  "statement": "Google Pay keeps no operating hours, no cut-off times and no settlement calendar, because it settles nothing. The clocks it does set are security clocks, none of them a payment deadline. Per message, the decrypted payload carries messageExpiration, an absolute time in UTC milliseconds since the epoch, and the merchant should reject any message past it; checking that is one of the steps for consuming a payload, and the intermediate signing key must also be checked for expiry before its signature is trusted. Google publishes no figure for how long a payload lives, so there is no duration to record, only a field to read. Per merchant, the page expects encryption keys to be rotated yearly, says Google may stop fulfilment for a merchant that does not rotate, and requires the old private key to stay usable for decryption for eight days after the old public key is taken out. On Google's side, it issues a new root signing key five years before the longest-lived current one expires, and the production key it names is valid to 2038 in normal circumstances. Every timing that decides a payment belongs to the card network.",
+  "rules": [
+    "google-pay:rule.message-expiration",
+    "google-pay:rule.payload-verification-steps"
+  ],
+  "exceptions": [
+    "The per-message expiry is carried as an absolute time, so no payload lifetime is quotable and none is recorded here. The merchant key-rotation and root-key timings are fixed periods on the same page but govern keys, not payments, and are not modelled as Core time windows."
+  ],
+  "applies_to": "Google Pay used to pay a merchant with a credit, debit or prepaid card, on the web, in the two forms the API returns: a card stored as an Android device token (CRYPTOGRAM_3DS) and a card stored on file with the user's Google Account (PAN_ONLY). Not Google's stored balance or bank transfer features, not Google Pay in India, not Google Wallet passes, and not a purchase from Google itself.",
+  "caveat": "messageExpiration is not a Core time window in this record: the schema types a duration or a daily deadline, and this is an absolute time set per message, so it lives in the Rule's statement and cannot be queried.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:hours",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:hours",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:hours",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Payment data cryptography, read in full 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-02-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Google pages saved that day. The date is the effective date the Google Pay API Terms of Service state for themselves; the developer pages carry their own last-updated dates and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Payment data cryptography for merchants, last updated 2026-02-20 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21; the page now states last updated 2026-10-16, later than the 2026-02-20 edition the record cites, with no change to the points below. Supports: no operating hours or payment deadline; a per-message messageExpiration given as an absolute UTC millisecond time that a merchant should reject once passed, one step among the payload checks, with the intermediate signing key also checked for expiry; no relative payload lifetime stated; merchants are expected to rotate encryption keys once a year and Google may stop fulfilling requests for one that does not; the old private key must still decrypt for eight days after the old public key is removed; a new root signing key is issued five years before the longest-lived current one expires, and the production key named runs to 14 April 2038 barring compromise. The record's remark that Google settles nothing is a reading of the whole integration, not a line on this page [Inference]."
+      }
+    ]
+  }
+}

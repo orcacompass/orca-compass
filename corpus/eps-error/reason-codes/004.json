@@ -1,0 +1,92 @@
+{
+  "uid": "eps-error:004",
+  "id": "004",
+  "rail": "eps-error",
+  "class": "ReasonCode",
+  "name": "Merchant identification failed",
+  "group": "authorization",
+  "summary": "The merchant could not be identified or authenticated. From the Scheme Operator this means the merchant is deleted, disabled or unknown, or the signature or fingerprint does not check out; a debtor bank may send it when the SO's own authentication toward it fails.",
+  "triggers": [
+    "Merchant UserID unknown, deleted or disabled at the SO",
+    "MD5 fingerprint or XML signature does not verify, for example a wrong merchant PIN or certificate"
+  ],
+  "actions": [
+    "Merchant: check the UserID, the merchant PIN used for the fingerprint, or the signing certificate; if the merchant is disabled, contact the creditor bank or acquirer"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Only after the credentials or the merchant's status are fixed; the same request draws the same error."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.error-response",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (general error table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (error table for messages from the SO)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "sections 6.5 and 7.1.4 (error codes a debtor bank may send in epsp:BankResponseDetails)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.so-validates-initiation"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the general error table in section 4.10, the Scheme Operator's table in section 4.10; the debtor bank lists in sections 6.5 and 7.1.4 (which say who may send it). Meaning in Orca's own words; triggers, actions and retry guidance are Orca's reading of the workflow in section 7.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 from the downloaded PDF: sections 1.2, 4.10, 6.4 (merchant identification), 6.5, 7.1.3, 7.1.4. Supports, in the record's order: 004 is an identification fault; the Scheme Operator's own list ties it to a merchant that is deleted, disabled or not found, or to a signature or checksum that does not verify; a merchant identifies itself either by user id plus an MD5 fingerprint built with the merchant PIN, or by user id plus a signature and certificate, which is what the record's trigger and action refer to; the debtor bank lists in 6.5 and 7.1.4 also carry 004, and 7.1.4 has the bank check the SO's user id and signature before answering, which is the basis for the record's statement about the SO's own authentication toward a bank; the merchant's contract partner is the creditor bank or acquirer, which the contact action relies on. Retry and action guidance are Orca's reading."
+      }
+    ]
+  }
+}

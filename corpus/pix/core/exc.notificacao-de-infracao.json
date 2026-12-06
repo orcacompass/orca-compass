@@ -1,0 +1,42 @@
+{
+  "uid": "pix:exc.notificacao-de-infracao",
+  "id": "exc.notificacao-de-infracao",
+  "rail": "pix",
+  "class": "Exception",
+  "name": "Notificacao de infracao (infraction notice)",
+  "summary": "A fraud flag lodged in the DICT about a Pix with a well-founded suspicion of fraud, of two kinds (DICT Manual 8.5 section 10). The refund-request kind is not a free-standing message: the DICT opens it by itself when the payer's PSP starts a funds recovery (Recuperacao de Valores), the receiving user's PSP analyses and closes it as a stage of that recovery, and it can be cancelled only by cancelling the recovery. The fraud-marker kind is lodged by a PSP about its own customer alone and asks nothing of another participant. The notice itself does not move money [Inference from section 10, which describes a flag and its analysis, not a payment].",
+  "money_moves": false,
+  "outcome": "In the refund-request kind, an accepted notice makes the DICT create a fraud marker on the receiving user, and cancelling a closed notice cancels that marker (section 10.1). Wider consequences for the account, and any liability for rejecting a notice without just cause, are not established by this record [Unverified]; see pix:rule.liability-an-accepted-notice-shuts-the-account-out-of-pix.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "pix:role.pix-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "pix:role.receiver-psp"
+    }
+  ],
+  "basis": {
+    "sources": "Corrected 2026-10-04 (D2 audit fix) against Manual Operacional do DICT 8.5 (public, BCB), section 10 and its footnote 7, section 10.1 and section 10.2, read in full for this edit; the original text was written by the 2026-09 Orca Core migration from rail facts with no source opened. The summary's two kinds and the refund-request kind's tie to a funds recovery follow section 10 and 10.1; the fraud-marker kind follows 10.2. The outcome beyond the automatic fraud marker is [Unverified] here.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "Regulamento Pix (Resolucao BCB n. 1/2020) consolidated version 41; Regulamento do SPI (Resolucao BCB n. 195/2022); Manual de Tempos do Pix 7.0; Manual Operacional do DICT 8.5; Catalogo de Servicos do SFN Vol. VI 5.12",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-operacional-dict-8-5",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V2-sonnet-2026-10-04",
+        "notes": "Read in full for this check: section 10 with its footnote 7, section 10.1, section 10.1.1 and section 10.2, in Portuguese. Covers that an infraction notice is for a Pix with a well-founded suspicion of fraud and comes in two kinds created through two separate DICT calls; that the refund-request kind is opened by the DICT itself when the payer PSP starts a funds recovery, is analysed and closed by the receiving user PSP as part of the recovery analysis stage, and cannot be cancelled on its own, only through cancelling the recovery; that the fraud-marker kind is created by a PSP about its own customer and only marks that customer, with no response asked of another participant; that an accepted refund-request notice automatically produces a fraud marker on the receiving user and that cancelling a closed notice cancels that marker. Does not address any wider effect on the account or any liability for rejecting a notice, which the record itself marks as not established, and does not state that the notice moves no money, which the record marks as its own inference."
+      }
+    ]
+  }
+}

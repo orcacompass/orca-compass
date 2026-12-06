@@ -1,0 +1,54 @@
+{
+  "uid": "apple-pay:rule.merchant-key-and-payload-security",
+  "id": "rule.merchant-key-and-payload-security",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "Keys are held securely and payment data is never decrypted on the device",
+  "statement": "A developer using the Apple Pay APIs must hold any private keys it is given securely and as the documentation says, for example encrypted on a server. It must not store end user payment information unencrypted on an iPhone or iPad, and it may not decrypt that information on either of those devices. Separately, the token reference tells whoever decrypts a token to use the public key hash it carries to find which merchant public key Apple used and then fetch that key's certificate and private key (step 2). Neither source says which systems hold the key or do the decrypting, other than the bar on iPhone and iPad.",
+  "rests_on": "rule",
+  "facet": "liability",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.developer-program-license-agreement",
+      "section": "3.3.9(C)(i), second bullet"
+    },
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "step 2"
+    },
+    {
+      "type": "binds",
+      "to": "apple-pay:role.merchant"
+    }
+  ],
+  "basis": {
+    "sources": "Developer Program License Agreement 3.3.9(C)(i); payment token format reference, step 2; read 2026-09-20 and again 2026-10-21 from the copies saved 2026-09-20. The agreement's bar on device decryption and the reference's step 2 are stated as two separate points; no join between them is asserted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the public copy of the agreement. The date is the last-updated date its own footer gives for the Agreement and Schedule 1. The provision may be older, and when it first applied was not traced [Unverified]. The binding version is the one a developer accepts in its account, which Orca cannot read.",
+    "source_edition": "Apple Developer Program License Agreement, public copy; the page states the Agreement and its Schedule 1 were last updated 2026-08-18, Schedules 2 and 3 on 2025-12-17 and their exhibits on 2026-08-27, and that the version accepted in a developer account is the binding one; read 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.developer-program-license-agreement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21; the page footer then gave a later last-updated date than the record's 2026-08-18, and the Apple Pay provisions of 3.3.9(C) read the same as the copy saved 2026-09-20. 3.3.9(C)(i), second item, supports the three developer duties: private keys held securely and per the documentation (a server is given as an example), no storing of end user payment information unencrypted on an iPhone or iPad, and no decrypting it on either. The same item names no other system as the place keys sit or decryption happens."
+      },
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21. Step 2 of the verify and decrypt procedure supports the separate point in the record: the public key hash in the token header identifies which merchant public key Apple used, and the holder then fetches that key's certificate and private key. Neither step 2 nor any other step names the system that holds the key or runs the decryption, as the record says."
+      }
+    ]
+  }
+}

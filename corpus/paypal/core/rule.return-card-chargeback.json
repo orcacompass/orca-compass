@@ -1,0 +1,69 @@
+{
+  "uid": "paypal:rule.return-card-chargeback",
+  "id": "rule.return-card-chargeback",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "Card chargeback",
+  "statement": "Where a card funded the payment, the buyer may instead dispute it with the card issuer, whose rights can be wider than PayPal's. The issuer, not PayPal, decides whether the chargeback succeeds. In such an external dispute PayPal opens a case, tells the merchant, and forwards the merchant's refund or evidence through the card network to the issuer.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-user-agreement-us-2026-09-14",
+      "section": "Payments that are invalidated and reversed"
+    },
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-purchase-protection-us-2026-01-26",
+      "section": "Dispute with PayPal or Your Card Issuer"
+    },
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-developer-guide-disputes-overview",
+      "section": "External disputes (undated, read 2026-09-19)"
+    },
+    {
+      "type": "part_of",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "binds",
+      "to": "paypal:role.card-issuer-or-buyers-bank"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of paypal:return by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to PayPal User Agreement (US), last updated 2026-09-14, Payments that are invalidated and reversed; PayPal's Purchase Protection Program (US), 2026-01-26, Dispute with PayPal or Your Card Issuer; PayPal developer guide, Disputes Overview, External disputes (undated, read 2026-09-19). Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Split out of paypal:return by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Purchase Protection (US) 2026-01-26; PayPal User Agreement (US) 2026-09-14; Disputes 1.11; UK Buyer Protection 2026-09-07; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Payments that are invalidated and reversed supports the issuer, not PayPal, deciding whether a buyer succeeds with a chargeback on a card-funded transaction."
+      },
+      {
+        "source": "paypal:src.paypal-purchase-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Dispute with PayPal or Your Card Issuer supports the card-funded buyer's option to dispute with the issuer and the issuer's chargeback rights being potentially wider than the program."
+      },
+      {
+        "source": "paypal:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "External disputes supports PayPal creating the case, notifying the merchant, and forwarding the merchant's refund or evidence through the card network to the issuer, who adjudicates."
+      }
+    ]
+  }
+}

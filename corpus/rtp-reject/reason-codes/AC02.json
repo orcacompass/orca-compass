@@ -1,0 +1,147 @@
+{
+  "uid": "rtp-reject:AC02",
+  "id": "AC02",
+  "rail": "rtp-reject",
+  "class": "ReasonCode",
+  "name": "Sender's account number wrong or missing",
+  "group": "account",
+  "summary": "The account number given for the sender (the debtor, in ISO terms) is wrong or missing. An ISO 20022 status reason code (ExternalStatusReason1Code). The meaning given is the one the public bank and processor pages agree on for RTP; ISO's generic definition is a fallback only where they say nothing more. No public source read says whether the receiving participant or the RTP System sends it, so both are linked [Inference]; a receiving participant has little reason to check the sender's account, so a sending side or network check is more likely.",
+  "triggers": [
+    "The sender's account number was mistyped or left out when the message was built",
+    "The sending participant's system mapped the account field wrongly [Inference]"
+  ],
+  "actions": [
+    "Sending participant: check the sender's account number in the message against its own records, correct it and send a new payment"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send a new payment message once the fault is fixed; the rejected payment never settled, so there is nothing to reverse or return."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "rtp-reject:txn.credit-transfer"
+    ],
+    "excludes": [],
+    "text": "an RTP credit transfer"
+  },
+  "caveat": "Same code, different rail: FedNow, SEPA and other ISO 20022 rails use their own lists and meanings, so never carry a meaning over from them.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp-reject:exc.reject",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.crossriver-instant-request-response-codes"
+        },
+        {
+          "source": "rtp-reject:src.trice-rtp-system-codes"
+        },
+        {
+          "source": "rtp-reject:src.cuanswers-rtp-return-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.receiving-participant",
+      "note": "[Inference] No public source read says which side sends this code; both possible senders are linked."
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.rtp-system",
+      "note": "[Inference] No public source read says which side sends this code; both possible senders are linked."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reason-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.receiver-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-response-timeout"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.system-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.system-reject-on-receipt"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AC13"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AC03"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+      "note": "The ISO code set that lists this code, for its generic meaning only; v0 has no typed link from a code to the code set it comes from."
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an RTP reject code by the Cross River Bank request and response codes page (family A); the Trice RTP system codes page (family B); the CU*Answers RTP Return Codes PDF, Appendix B (family C), all read 2026-09-19; the families agree on the meaning. ISO 20022 External Code Sets 2Q2026: in ExternalStatusReason1Code. Reject mechanics from the TCH RTP Operating Rules effective 2026-06-01, Rules IV.A, V.C and V.E.3. No TCH code list was consulted: the permitted list sits in the RTP Technical Specifications, under terms Orca has not accepted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source dates it",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on RTP [Unverified]. The pages it rests on were published or updated between 2023 and 2026.",
+    "source_edition": "RTP Message Specifications not consulted (terms not accepted); the record rests on public bank and processor pages read 2026-09-19, and on the RTP Operating Rules effective 2026-06-01 for how a reject works",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "rtp-reject:src.trice-rtp-system-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "RTP list on the system codes page, a list headed as the codes that can come back when an RTP transfer or request for payment is sent, read 2026-10-19. Lists AC02 with the meaning: debtor account number invalid or missing. Supports the record's meaning. It gives no sender, timing or action."
+      },
+      {
+        "source": "rtp-reject:src.cuanswers-rtp-return-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Appendix B, the common message codes for a rejected credit transfer, read 2026-10-19. Lists AC02 as: debtor invalid account. Supports the record's meaning. It gives no sender, timing or action; Appendix A (request for return reasons) was not used."
+      },
+      {
+        "source": "rtp-reject:src.crossriver-instant-request-response-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Reject and reason code table of the result code field, read 2026-10-19. Lists AC02 as: debtor account invalid. The page names TCH as the network platform for RTP payments. Supports the record's meaning and that the code appears among the RTP result codes. It does not say who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "ExternalStatusReason1Code definition in the 2Q2026 external code sets file, read 2026-10-19. AC02 is a member, with the generic ISO meaning: debtor account number invalid or missing. Supports the record's statement that it is an ISO 20022 status reason code and its generic fallback meaning. It says nothing about RTP use or about who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Rules IV.A, V.C and V.E.3 read 2026-10-19 in the June 1, 2026 edition. Covers how a reject works on RTP, not this code. IV.A.2: TCH may review an incoming payment message and reject one that fails the rules or the Technical Specifications. V.C: the grounds on which a receiving participant may decline. V.E.3: a receiving participant's reject needs a valid and fitting reason code, and rejected payments are not settled. VI.E.1, VI.E.3 and VI.E.5: the system rejects a message whose release conditions fail, and a rejected message changes no receiver position, which backs the statement that the rejected payment never settled. It does not list this code or any reject code and does not say who sends it."
+      },
+      {
+        "source": "rtp-reject:src.rtp-operating-rules-effective-october-4-2026",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Rules IV.A, V.C and V.E.3 read 2026-10-19 in the October 4, 2026 edition. Covers how a reject works on RTP, not this code. IV.A.2: TCH may review an incoming payment message and reject one that fails the rules or the Technical Specifications. V.C: the grounds on which a receiving participant may decline. V.E.3: a receiving participant's reject needs a valid and fitting reason code, and rejected payments are not settled. VI.E.1, VI.E.3 and VI.E.5: the system rejects a message whose release conditions fail, and a rejected message changes no receiver position, which backs the statement that the rejected payment never settled. It does not list this code or any reject code and does not say who sends it."
+      }
+    ]
+  }
+}

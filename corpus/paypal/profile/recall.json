@@ -1,0 +1,91 @@
+{
+  "uid": "paypal:recall",
+  "id": "recall",
+  "rail": "paypal",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can the sender of a PayPal payment cancel or recall it?",
+  "statement": "Only before the recipient has the money. The US agreement lets the sender cancel for a full refund until the designated recipient has received the payment, while noting that most payments arrive within seconds; once a payment has reached the recipient's account, it gives the sender no step to pull it back. The UK and Irish agreements say so outright, allowing cancellation only of payments under a billing agreement. Otherwise, money returns to the sender without a dispute only where the payment never completed: the recipient declines it, fails to claim it, or PayPal's own risk review cancels it. Future automatic payments can be stopped ahead of time. Anything else goes through a refund from the recipient or one of the reversal processes in the return fact.",
+  "rules": [
+    "paypal:rule.recall-no-sender-recall",
+    "paypal:rule.recall-declined-or-unclaimed-personal-payments",
+    "paypal:rule.recall-unclaimed-and-pending-purchases",
+    "paypal:rule.recall-payment-review",
+    "paypal:rule.recall-stopping-future-automatic-payments",
+    "paypal:rule.recall-paypals-own-re-presentment-of-bank-debits"
+  ],
+  "exceptions": [
+    "UK and Irish accounts: a payment instruction cannot be cancelled once given, except one under a billing agreement; a payment the recipient refuses, or does not claim within 30 days, comes back to the payer's balance (PayPal User Agreement (UK), PayPal UK Ltd, 2026-07-15, and (Ireland), 2026-01-22, Cancelling your payment instruction; When your payment is not accepted by the recipient; Refunds to your account).",
+    "UK and Irish accounts: a payment sent to the wrong recipient or for the wrong amount can be raised as an incorrect payment within 13 months; PayPal traces it and puts the account right where the error is PayPal's, but not where the payer gave the wrong details (PayPal User Agreement (UK), 2026-07-15, and (Ireland), 2026-01-22, Resolving Problems).",
+    "UK accounts: money a user sent out of PayPal to a UK bank account by Faster Payments or CHAPS after being tricked may be reimbursed under the authorised push payment fraud rules, up to 85,000 pounds per claim, for payments from 7 October 2024 (PayPal User Agreement (UK), 2026-07-15, Authorised Push Payment (APP) Fraud).",
+    "Agreements for regions other than the US, the UK and Ireland were not read."
+  ],
+  "applies_to": "Payments sent from PayPal accounts under the US User Agreement; UK and Irish accounts as noted in exceptions",
+  "caveat": "A sender who paid the wrong person has no recall right under the US agreement once the recipient has the payment; the misdirected payment category in PayPal's developer guide describes a buyer complaint, not a recall.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R01"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R09"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19 with a plain fetch: PayPal User Agreement (US), PayPal, Inc., last updated 2026-09-14 (https://www.paypal.com/us/legalhub/paypal/useragreement-full), read in full, sections Revoking your authorization, Sending money, How to purchase something or make a donation, Payment review, Automatic payments, Accepting preauthorized payments, Bank account transfers; PayPal User Agreement (UK), PayPal UK Ltd, 2026-07-15, and PayPal User Agreement (Ireland), 2026-01-22, sections Cancelling your payment instruction, When your payment is not accepted by the recipient, Refunds to your account, Resolving Problems, and the UK section Authorised Push Payment (APP) Fraud; PayPal developer guide, Disputes Overview (undated), common buyer issues. Nothing is quoted. High because the absence of a recall right is stated outright in the UK and Irish agreements and matches the US agreement read in full. Restated 2026-10-07 under the cite-do-not-reproduce rule: the detail lines No sender recall, Declined or unclaimed personal payments, Stopping future automatic payments and PayPal's own re-presentment of bank debits tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Dated from the US User Agreement edition read (last updated 2026-09-14). The UK agreement read was last updated 2026-07-15 and the Ireland agreement 2026-01-22. The US Policy Updates page (last updated 2026-08-06) listed no notice with a later effective date on 2026-09-19.",
+    "source_edition": "PayPal User Agreement (US) 2026-09-14; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Read against the whole record. The Miscellaneous notice on consumer fraud supports the new lead of the statement: a sender may cancel for a full refund until the designated recipient has the payment, and the agreement itself remarks that most payments are received within seconds. Elsewhere it gives no step to pull a payment back after receipt, which supports the narrowed No and the caveat about a payment to the wrong person. The sections on sending money, buying, payment review, automatic payments and unlinking support the decline and 30 day unclaimed returns, the review cancellation, the three Business Day stop notice, and the bank debit re-presentment point. The developer guide pointer in the caveat is not a US agreement matter and was read separately."
+      },
+      {
+        "source": "paypal:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Common buyer issues lists misdirected transactions as a buyer complaint that the dispute process handles, which supports the caveat that the category is a complaint and not a recall right. Nothing else in the record rests on this page."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-uk-2026-07-15",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Covers the UK half of the cancellation point and exceptions 1 to 3: a given payment instruction cannot be cancelled except under a billing agreement; a refused or unclaimed payment (30 days) returns to the payer; the incorrect payment route has a 13 month reporting limit, tracing, and no cover where the payer supplied wrong details; the authorised push payment fraud rules refund up to 85,000 pounds per claim for Faster Payments or CHAPS payments, with payments before 7 October 2024 excluded."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-ireland-2026-01-22",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Covers the Irish half of the cancellation point and exceptions 1 and 2: a given payment instruction cannot be cancelled except under a billing agreement; a refused or unclaimed payment (30 days) comes back to the payer; the incorrect payment route has the 13 month limit and no cover where the payer gave wrong details. The UK only authorised push payment fraud exception is not in this agreement and was not claimed from it."
+      }
+    ]
+  }
+}

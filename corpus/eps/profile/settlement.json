@@ -1,0 +1,62 @@
+{
+  "uid": "eps:settlement",
+  "id": "settlement",
+  "rail": "eps",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does settlement work, and does eps hold the money?",
+  "statement": "eps has no settlement of its own. The Scheme Operator routes XML messages between merchant and debtor bank and holds no funds [Inference from its role as a routing service]. The debtor bank executes a SEPA credit transfer from the buyer's account to the merchant's IBAN once the merchant has answered the vitality check; if the merchant does not answer, nothing is executed. The transfer then clears and settles like any SCT, through the banks' own clearing and settlement mechanisms [Inference].",
+  "rules": [
+    "eps:rule.so-routing-mandatory",
+    "eps:rule.bank-executes-after-vitality-check",
+    "eps:rule.no-transfer-if-merchant-unreachable",
+    "eps:rule.funds-move-as-sepa-credit-transfer",
+    "eps:rule.eps-fields-map-to-pacs008"
+  ],
+  "exceptions": [
+    "Whether a debtor bank executes the transfer as SCT or as SCT Inst is not stated in any eps document read [Unverified]; the guideline maps only to SCT.",
+    "The approval time in the confirmation is when the bank wrote the confirmation, which the guideline says is most likely not when the merchant is credited (section 6.2.2.5)."
+  ],
+  "applies_to": "eps payments (eps-Überweisung) routed through PSA's Scheme Operator under eps protocol versions 2.4 to 2.7, and eps refunds from protocol 2.6",
+  "caveat": "When the merchant's account is credited is a question for the SCT or SCT Inst scheme and the banks, not eps.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:messages"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, sections 1.1, 3.1, 6.2.2.5, 7.1.3 and 7.1.7 to 7.1.10 and 9.1, read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published that day. The SEPA layer is dated in the linked sepa-sct and sepa-sct-inst facts.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as the Rules cite them, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Sections 1.1, 1.2 and 3.1 support the SO as a central routing service for XML messages between merchant and bank and the standard not being a product; the no-funds and no-own-settlement conclusions are the record own marked inference. Sections 7.1.9 and 7.1.10 support the debtor bank settling the credit transfer only after a positive vitality check and nothing being executed otherwise; section 9.1 maps the eps fields only to the SEPA credit transfer interbank message, which fits the statement that the guideline maps only to SCT. Section 6.2.2.5 supports the approval time probably not being the date the merchant is credited. Sections 7.1.7 and 7.1.3 support the buyer authorising and the SO routing role."
+      }
+    ]
+  }
+}

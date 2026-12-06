@@ -1,0 +1,56 @@
+{
+  "uid": "uk-fps-reject:rule.reject-means-the-payment-never-reaches-the-payee",
+  "id": "rule.reject-means-the-payment-never-reaches-the-payee",
+  "rail": "uk-fps-reject",
+  "class": "Rule",
+  "name": "A rejected payment is not credited to the payee; an asynchronous one is sent back by the scheme",
+  "statement": "A rejection is the receiving participant's answer to a payment, given with a Rejection Code instead of an acceptance. [Inference] The payee is not credited, so a rejected immediate payment needs no return; Pay.UK does not say this in terms, it is Orca's reading of the line Pay.UK draws between a rejection and a Return Payment. A Return Payment is different: it covers funds that were accepted and then could not be made available, and goes as a new payment. The exception is an asynchronous payment (forward dated, standing order or direct corporate access) that the receiving participant received and rejected: there the FPS central infrastructure itself sends a Scheme Return Payment to return the funds. The sending institution must still tell its customer what happened.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "uk-fps-reject:role.receiving-fps-institution"
+    },
+    {
+      "type": "binds",
+      "to": "uk-fps-reject:role.sending-fps-institution"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-fps-reject:src.payuk-fps-system-principles-v11",
+      "section": "Required Elements, Availability of Funds to the Beneficiary, Fate of Payment, Returns; sections 5.4 and 5.5"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:return"
+    }
+  ],
+  "basis": {
+    "sources": "Faster Payments System Principles v11, the Availability of Funds to the Beneficiary, Fate of Payment and Returns rows of the Required Elements table, read 2026-09-20, and section 5.4 (Return Payments) and section 5.5 (Scheme Return Payments), re-read 2026-10-04 for the asynchronous exception. That a rejected immediate payment needs no return, and that the payee is not credited, is Orca's reading of the distinction Pay.UK draws between a rejection and a Return Payment [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. Pay.UK does not publish the FPS Procedures, Appendix B, FPS Codes, where the code list lives, so when this provision or this code first applied is [Unverified]; the dates given are the editions of the public documents read.",
+    "source_edition": "Faster Payments System Principles v11 (2 January 2026) and Pay.UK's Certainty of Fate proposed rule clarification v1.0 (January 2026), both read 2026-09-20.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-fps-reject:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V2-sonnet-2026-10-04",
+        "notes": "Read in this check, sections 5.4 and 5.5 and the Availability of Funds to the Beneficiary, Fate of Payment and Returns rows of the Required Elements table. Covers that a receiving participant answers each payment with acceptance, qualified acceptance or a rejection carrying a code, that a return payment is for funds accepted and later unavailable and goes as a new payment, that for forward dated, standing order and direct corporate access payments the central infrastructure alone sends a scheme return payment for funds a participant received but rejected, and that the sending participant must tell its customer the outcome after a rejection. Does not state that a rejected immediate payment is never credited or needs no return, which the record marks as its own inference."
+      },
+      {
+        "source": "uk-fps-reject:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V2-sonnet-2026-10-04",
+        "notes": "Read in this check, the annex quoting FPS Rule 10.1. Covers that a receiving institution that rejects a payment states a rejection code in its response and that returns are sent as separate return payments carrying a return reason. Does not cover the scheme return payment for asynchronous payments or the sending institution duty to tell its customer."
+      }
+    ]
+  }
+}

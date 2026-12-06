@@ -1,0 +1,127 @@
+{
+  "uid": "ch-sps-status:CH16",
+  "id": "CH16",
+  "rail": "ch-sps-status",
+  "class": "ReasonCode",
+  "name": "Element content in the wrong form",
+  "group": "technical",
+  "summary": "An element is present but its content breaks the guide's rules, for instance an invalid IBAN, a character outside the restricted reference character set, a text longer than the length limit, or a value the payment type does not allow. Pattern violations and empty or missing mandatory elements are reported as FF01 or CH21 instead (IG-SR v2.1 section 3.2.2). It is one of the reason codes the Swiss element tables name most often.",
+  "triggers": [
+    "An invalid IBAN, or a reference or message identification with characters outside the restricted reference character set (CT IG v2.2 section 3.2 and chapter 4); the SIX example of a C-level reject for an invalid creditor IBAN uses CH16 (IG-SR v2.1 chapter 5, Table 20)",
+    "A text longer than the limit for its element, for instance a name over 70 characters in a SEPA payment, or a clearing system code other than the one the guide permits (CT IG v2.2 chapter 4)",
+    "Content outside what the element tables allow for the payment type (CT IG v2.2 chapter 4; IG-SR v2.1 section 3.2.1 calls these technical validation errors)",
+    "The same kinds of error in a pain.008 (SDD IG v2.7; CH-DD IG v1.2)"
+  ],
+  "actions": [
+    "Look for the additional information text, which a bank may add to the reason code and which is capped at 105 characters; the guide does not say it names the faulty element for this code, so it may or may not help (IG-SR v2.1 section 3.1.5)",
+    "Fix the payment software or master data that produced the value",
+    "Send the corrected payments again in a new message"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected order stays rejected: RJCT is a final status (IG-SR v2.1 Annex B, Table 21). Fix the cause and send the payment again in a new message. Give that message a new Message Identification, because most Swiss banks check it for duplicates over at least 90 days (CT IG v2.2 section 3.8). The SPS set no retry limit."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Swiss Payment Standards customer-to-bank status report (pain.002), on credit transfer (pain.001) and direct debit (pain.008) submissions."
+  },
+  "caveat": "The SPS are a voluntary market practice. A bank may answer with any ISO status reason, with NARR plus its own text, or with a proprietary code, and handles faulty orders under its own customer terms (BR v3.2 section 1.4.2; IG-SR v2.1 section 3.2.4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sps-status:exc.send-a-status-reason-in-a-pain-002"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sps-status:role.submitters-swiss-financial-institution",
+      "note": "The published deadline row names this Role as the party that sends the status reason. It is the customer's own bank answering the customer on the pain.002 report, not an interbank party."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sps-status:rule.status-reason-no-deadline-the-banks-own-offer",
+      "evidence": [
+        {
+          "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+          "section": "section 3.2.4, Table 10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH17"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH21"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:FF01"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:AC01"
+    }
+  ],
+  "basis": {
+    "sources": "SPS Implementation Guidelines Status Report (pain.002) v2.1 of 2024-02-20, SPS 2024 (IG-SR v2.1) sections 3.1.1, 3.2.3 and 3.2.4 Table 10 (payment-type shading read from the rendered page), Annex B Table 21; SPS Implementation Guidelines Credit Transfer (pain.001) v2.2 of 2025-02-24, SPS 2025 (CT IG v2.2) chapter 4, error code column of the element tables; SPS Implementation Guidelines SEPA Direct Debit (pain.008) v2.7, SPS 2021 (SDD IG v2.7) section 2.2, error code column; Implementation Guidelines Swiss Direct Debits (pain.008) v1.2 of 2018-04-06 (CH-DD IG v1.2) section 2.2, error code column; IG-SR v2.1 sections 3.1.5 and 3.2.1, chapter 5 Table 20; SPS Business Rules v3.2, SPS 2025 (BR v3.2) section 1.4.2; IG-SR v2.2 of 2026-02-20, SPS 2026, section 3.2.4 Table 10 (unchanged).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-11-18",
+    "effective_to": null,
+    "effective_note": "IG-SR v2.1 (SPS 2024) applies from 2024-11-18 and is still the current pain.002 guide under SPS 2025, because SIX has published no SPS 2025 edition of it [Inference from the SIX download center, read 2026-09-18]. IG-SR v2.2 (SPS 2026, dated 2026-02-20) applies from 2026-11-14 and keeps this code in Table 10 with the same meaning and the same payment-type shading; that edition changes only tracker data and the status sequence annex. The SPS 2021 guide (v1.1.2, from 2021-11-19) also lists it. BR v3.2 section 2.2 says the 2009 maintenance release (pain.008.001.02 with pain.002.001.03) stays supported for direct debits with no plan to move to a newer one, so when that older guide stops applying is not stated in any source read [Unverified]. Use of the code before 2024-11-18 is not dated here [Unverified].",
+    "source_edition": "IG-SR v2.1 (SPS 2024); IG-SR v2.2 (SPS 2026); CT IG v2.2 (SPS 2025); SDD IG v2.7 (SPS 2021); CH-DD IG v1.2 (2018); BR v3.2 (SPS 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Table 10 in section 3.2.4 lists CH16 with the formally-incorrect-content meaning and leaves it unshaded, so it is valid for credit transfer and direct debit, which supports applies_to. Section 3.2.2 supports the summary sentence that pattern violations and empty or missing mandatory elements are reported as FF01 or CH21. Section 3.2.1 supports the technical validation error trigger. Section 3.1.5 supports the action: additional information is optional and limited to 105 characters; the action no longer claims it names the element, which fits. Chapter 5 Table 20 supports the invalid creditor IBAN example reported with CH16. Annex B Table 21 gives RJCT as a final status. Title page gives 2024-11-18 as the start of the edition."
+      },
+      {
+        "source": "ch-sps-status:src.sps-business-rules-v3-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 1.4.2 supports the caveat and the retry text: the SPS are a voluntary market practice, and handling of faulty orders and status reporting sit in each institution own customer offering. Section 2.2 supports the effective note: the 2009 maintenance release (pain.008.001.02 with pain.002.001.03) stays supported for direct debits with no current plan to move, so no end date is given for the older guide on that use; the credit transfer parallel phase to November 2026 in section 6.1.2 is not stated in the note, which is marked Unverified."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the effective note: this edition is dated 2026-02-20 and applies from 2026-11-14 (title page), its Table 10 in section 3.2.4 lists CH16 with the same meaning and the same lack of shading as the 2024 edition, and its change history records only tracker data and the status sequence annex as changed."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v1-1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the effective note: this older edition applies from 2021-11-19 (title page) and its status reason code list already carries CH16."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-credit-transfer-v2-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 3.2 and the message identification row in section 4.1 support the trigger on reference characters outside the restricted set (CH16 is listed with DU01 on that row). Section 4.2 supports the invalid IBAN trigger (CH16 on the debtor and creditor IBAN rows) and the clearing system code trigger (only one code permitted for Switzerland, CH16 on that row). Sections 4.2 and 4.3 support the length-limit trigger: names are limited to 70 characters for SEPA and CH16 is on those rows. Section 3.8 supports the retry text on a new message identification and the 90-day duplicate check. CH16 is among the three codes most often named in the element tables, which supports the summary sentence on frequency."
+      },
+      {
+        "source": "ch-sps-status:src.sps-implementation-guidelines-swiss-direct-debit-procedure-p",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 2.2 supports the fourth trigger: CH16 is listed on many element rows of the Swiss direct debit message, covering invalid IBAN, name length limits and reference or identification content. It also supports the claim that CH16 is one of the codes the element tables name most often."
+      },
+      {
+        "source": "ch-sps-status:src.sps-implementation-guidelines-sepa-direct-debit-pain-008-sps",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 2.2 supports the fourth trigger for SEPA direct debits: CH16 is listed on element rows of the SEPA direct debit message, so the same kinds of content error are reported with it."
+      }
+    ]
+  }
+}

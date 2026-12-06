@@ -1,0 +1,50 @@
+{
+  "uid": "ke-mpesa:rule.ratiba-a-standing-order-is-consented-by-pin-and-runs-on-a-schedule",
+  "id": "rule.ratiba-a-standing-order-is-consented-by-pin-and-runs-on-a-schedule",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "A Ratiba standing order is set up by the organisation, consented by the customer's PIN, and runs on a set schedule",
+  "statement": "An organisation that has signed Safaricom's commercial agreement (any registered company may apply; a Paybill or Till is recommended but not required) sends the order's details through the API: a name unique for that customer, the Paybill or Till to pay, the amount, the start and end dates and a frequency (Ratiba Prerequisites; FAQ 4; request parameters). Safaricom then sends the customer a PIN prompt; entering the PIN proves the customer holds the phone number, and a customer not yet opted in to Ratiba is opted in (Ratiba How It Works steps 2 and 3). Whether that one PIN is the only approval is unresolved on the page. How It Works step 2 calls the PIN consent to all the operations that come after it, which reads as a single approval at creation. FAQ 5 says a deduction succeeds only if the wallet holds enough and the customer has authorised the payment by PIN on an M-Pesa prompt, which reads as an approval at each deduction. The page does not reconcile the two, and Orca does not choose between them. The organisation then gets a callback with the outcome, the order's identifier and its status (Ratiba How It Works step 4; callback parameters). The frequency is a code from 1 to 9: one-off, daily, weekly, bi-weekly, monthly, bi-monthly, quarterly, half-yearly or yearly (Ratiba request parameters, Frequency). Each execution takes the amount from the customer's balance only if it holds enough (Ratiba FAQ 5). How a customer cancels or changes an order is not on the page read.",
+  "rests_on": "guidance",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-ratiba",
+      "section": "Overview; Prerequisites; How It Works; Request Parameter Definition; Callback Parameter Definition; FAQs 4 and 5"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.customer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.ratiba-standing-order-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja M-Pesa Ratiba page, Overview; Prerequisites; How It Works; Request Parameter Definition; Callback Parameter Definition; FAQs 4 and 5, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "Prerequisites and FAQ 4 support the signed commercial agreement and who may apply; the request parameters support the order details, the unique name per customer and the nine frequency codes; How It Works steps 2 to 4 support the PIN prompt proving phone ownership, the opt-in and the callback. How It Works step 2 and FAQ 5 are both present and point to different readings of whether the PIN is asked once or per deduction, which the record states as unresolved. FAQ 5 supports the balance test on each execution. The page has no cancel or change procedure, as the record says."
+      }
+    ]
+  }
+}

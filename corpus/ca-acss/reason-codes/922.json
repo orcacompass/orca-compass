@@ -1,0 +1,114 @@
+{
+  "uid": "ca-acss:922",
+  "id": "922",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Payee refused a credit",
+  "group": "administrative",
+  "summary": "The payee, not their institution, turned down a credit paid into their account and asked for it to go back. Rule F1 also makes this the code for a customer refusing an error correction that credits them.",
+  "triggers": [
+    "The payee did not expect the payment or says it was meant for someone else [Inference]",
+    "The customer refuses an error correction credit, Standard 005 record type F, which reverses an earlier PAD (Rule F1, 'Time Limit for Error Correction Refusal')"
+  ],
+  "actions": [
+    "The payee has 90 calendar days, counting from the day the credit was processed to their account and including the 90th, to refuse it through the clearing; a later refusal is settled outside it (Rule F1 s.19; Rule F4, creditor-initiated exception)",
+    "As payment originator, find out why before paying again [Inference]",
+    "A return gets no second round: once the original sender's file edit accepts it, it cannot be sent back through the clearing, and a disagreement about it is handled as an Item in Dispute under Rule A6 (Rule F1, 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee'). Rule A6 has the disputing institution give written notice to the drawee branch within 60 calendar days and hold the item instead of clearing it back (A6 ss.3 and 4); its wording speaks of encashment and deposit of items, which suggests paper [Inference], and its scope clause does not list AFT among the electronic items it excludes, so how its steps apply to an AFT return beyond Rule F1's cross-reference is [Unverified]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No re-presentment; the rules allow it only for debits returned under 901 or 908 (Rule F1 s.22). [Inference] A payment the payee refused should not be sent again without the payee's agreement."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT credits only, including error correction credits (record type F) the customer refuses"
+  },
+  "caveat": "[Inference] Rule F1 s.19 gives the payee the 90 day right without naming a code; 922 is the only code in Standard 007's customer-initiated credit category, so the pairing is by category. On error corrections, Standard 007 note 5 and Rule F1 look inconsistent but are not [Inference]: F1 pairs 922 with record type F, which Standard 005 defines as the reversal of a PAD, so note 5's wording names the kind of item being corrected rather than the correction.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.refuse-a-credit"
+    },
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.refuse-an-error-correction-credit"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.payee-through-their-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.customer-through-their-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.refusal-of-a-credit-within-90-days",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "s.19"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.refusal-of-an-error-correction-credit-within-90-days",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "Part III, 'Time Limit for Error Correction Refusal'"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:915"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 para 6 (category 922) and Appendix I note 5; Rule F1 s.19 and headings 'Time Limit for Error Correction Refusal' and 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee'; Rule F4, exceptions for creditor-initiated returns and 'Time Limit for Refusal of an ISO AFT Payment Reversal Transaction'; Standard 005 Section D, purposes of record types E and F. Payments Canada PDFs read 2026-09-18. Restated 2026-10-11 under the cite-do-not-reproduce rule: actions 0 and 2 tracked the clause order of Rule F1 s.19 and 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee'; each was read beside the section it cites in Payments Canada Rule F1 (latest amendment in force 2026-07-27) and Rule F4 (latest amendment in force 2026-07-27), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited 2026-10-18 (fixer) after reading Rule A6 ss.2 to 4 (Items in Dispute), fetched that day: action 2 ended in a marker saying A6 was not read; it now states what A6 says and what stays unverified. The record returns to draft again until a validator checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Paragraph 6 and Appendix I place 922 as the lone code for a customer-initiated return of a credit, credit only, which supports the meaning, the credits-only applicability and the category pairing noted in the caveat. Appendix I note 5 supports the use of 915 and 922 for refused error corrections and the wording tension the caveat describes."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Part III exceptions paragraph (section 19) supports the payee refusing a credit up to and including 90 calendar days after processing to its account, with later refusals dealt with outside the clearing. The error correction refusal paragraph supports 922 returning a type F correction within 90 calendar days of posting. The unposted and dishonoured paragraph supports a returned transaction accepted by the initial file edit not being returnable again and being treated as an item in dispute under Rule A6, and the re-presentment paragraph supports no re-presentment outside codes 901 and 908. Rule A6 on payments.ca (2024 amendment) sections 3 and 4 support written notice within 60 calendar days to the drawee branch and the item being held, section 2 does not list AFT among its exclusions, and its wording on encashment and deposit leans to paper, all as the action marks; Rule A6 has no source record and is checked here only."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "The record layout purpose for type F supports a credit error correction that reverses a PAD record, which supports the trigger and the caveat statement that F is a reversal of a PAD."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f4",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Part III supports the creditor refusing an ISO credit up to and including 90 calendar days after processing, with later refusals outside the clearing, and the refusal of a reversal within 90 calendar days of posting returned with 922 for credits and 915 for debits."
+      }
+    ]
+  }
+}

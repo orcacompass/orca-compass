@@ -1,0 +1,160 @@
+{
+  "uid": "sepa-sct-inst:messages",
+  "id": "messages",
+  "rail": "sepa-sct-inst",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages exist on this rail, and what standard are they in?",
+  "statement": "The rulebook names no ISO message. It defines ten datasets and a list of attributes and leaves the ISO 20022 XML mapping to two Implementation Guidelines it makes binding but does not contain. The inter-PSP guideline puts the seven inter-PSP datasets on six ISO 20022 messages: pacs.008, pacs.002, camt.056, camt.029, pacs.004 and pacs.028. The shape is different from SEPA Credit Transfer (SCT) in two ways worth knowing. There is no Reject dataset, because the confirmation message carries both the yes and the no. And there is one extra dataset that SCT has no equivalent for: the notification the beneficiary PSP sends its own customer to say the money is there.",
+  "rules": [
+    "sepa-sct-inst:rule.messages-the-ten-datasets",
+    "sepa-sct-inst:rule.messages-one-message-does-two-jobs",
+    "sepa-sct-inst:rule.messages-the-message-sct-does-not-have",
+    "sepa-sct-inst:rule.messages-where-the-iso-mapping-lives",
+    "sepa-sct-inst:rule.messages-the-iso-message-behind-each-inter-psp-dataset",
+    "sepa-sct-inst:rule.messages-which-iso-release-and-when-it-moves",
+    "sepa-sct-inst:rule.messages-what-the-guideline-adds-that-the-rulebook-does",
+    "sepa-sct-inst:rule.messages-the-customer-side-is-binding-only-for-bulk-files",
+    "sepa-sct-inst:rule.messages-which-standard-and-why",
+    "sepa-sct-inst:rule.messages-the-attribute-that-makes-the-timing-enforceable",
+    "sepa-sct-inst:rule.messages-what-every-exception-message-has-to-carry",
+    "sepa-sct-inst:rule.messages-one-field-for-the-customer-who-has-to-sue",
+    "sepa-sct-inst:rule.messages-where-the-reason-code-values-come-from",
+    "sepa-sct-inst:rule.messages-the-message-change-with-a-date-on-it",
+    "sepa-sct-inst:rule.messages-the-rulebook-calendar",
+    "sepa-sct-inst:rule.messages-the-two-routes-that-skip-the-notice-period",
+    "sepa-sct-inst:rule.messages-what-notice-this-edition-actually-gave"
+  ],
+  "exceptions": [
+    "The customer-side datasets, DS-01, DS-04 and DS-10, are mapped in the SCT Inst Customer-to-PSP Implementation Guidelines, which were not read for this record, so no pain or camt name is asserted for them. [Unverified: the Customer-to-PSP guidelines were not read.]",
+    "The guideline's own section 1.7 still names 22 November 2026 for the end of unstructured addresses. Its cover, published on 6 October 2025, says every such reference is to be read as 15 November 2026 (EPC122-16 2025 v1.0, cover and section 1.7). The EPC then postponed that end date on 9 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline), and rulebook v1.2 removes it, so neither date now applies and no new date is set yet. The copy of EPC122-16 read was saved on 2026-09-23, which is before the EPC republished its SCT and SDD inter-PSP guidelines on 30 September 2026 (covers of EPC115-06, EPC114-06 and EPC301-07) with a front note saying to disregard the 22 November 2026 date; the postponement itself was decided on 9 September 2026 and announced on 10 September 2026. Whether the EPC has republished this guideline is [Unverified].",
+    "Knowing a code's ISO definition is not enough: the meaning the rulebook and its guidelines give the code is the one that governs, and EPC059-18 is a document of its own, separate from the SCT reason code guidance (EPC059-18 v7.1, sections 2 and 3).",
+    "The remittance field is the same 140 characters as on SCT, structured or unstructured, passed on whole and unaltered by every hop. Any instant information a beneficiary PSP gives its customer on top of that is outside the obligation (EPC004-16 2025 v1.2, section 2.7).",
+    "The BIC is not normally needed from the customer. It becomes mandatory on the customer-side dataset only where the sending PSP cannot derive it from the IBAN for an account in a non-EEA SEPA country or territory, and it stays mandatory on the inter-PSP message (EPC004-16 2025 v1.2, section 4.5.1 remarks).",
+    "The 2027 SCT Inst rulebook and its guidelines are due for publication in November 2026 and are expected to take effect in November 2027, on the dates the watch log in the rail's unpublished planning brief records. When they take effect this record is superseded, not edited. [Unverified: EPC011-26 and the EPC publication notice were not read for this record.]"
+  ],
+  "applies_to": "the business messages of the SCT Inst scheme and the ISO 20022 standard they are expressed in, in both the customer to PSP space and the inter-PSP space",
+  "caveat": "The confirmation message is the whole control flow on this scheme, so the mapping matters more than on SCT: the same pacs.002 says yes or no, and a returned recall arrives as a pacs.004 rather than as a fresh payment. Field names, cardinalities and message identifiers live in the Implementation Guidelines, which are binding and separate from the rulebook. The identifiers here come from the inter-PSP guideline for the 2025 rulebook; the next rulebook edition brings its own guideline, which may move the ISO version.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:participants"
+    }
+  ],
+  "basis": {
+    "sources": "EPC004-16 SEPA Instant Credit Transfer Scheme Rulebook 2025 version 1.2 (issued and effective 2026-09-30, marked Public; compared word by word with version 1.1), read for this record: the cover IMPORTANT MESSAGE, sections 0.2, 0.5, 2.7, 4.3.2.1 to 4.3.2.3, 4.5 with 4.5.1, 4.5.3, 4.5.6, 4.5.9 and 4.5.10, 4.6.1 (AT-T056, AT-R004, AT-R051, AT-R057, AT-R078, AT-P005, AT-E004), chapter 7, Annex II (EPC207-14 v5.0, sections 4.2.3, 4.2.7, 4.2.8, 4.2.9 and 4.5) and Annex IV. EPC122-16 SCT Inst Inter-PSP Implementation Guidelines 2025 version 1.0 (issued 2024-11-28, effective 2025-10-05, file published 2025-10-06), read from the copy saved on 2026-09-23: cover, sections 0.1, 1, 1.5.2, 1.7, 2.1 to 2.12 and chapter 3. EPC131-17 Clarification Paper v4.0 (2025-10-05), section 2.3. EPC059-18 v7.1 (2026-09-30), sections 1 and 3. EPC153-22 v2.2 (2026-09-30), sections 0, 2, 6 and 7.2.1. Regulation (EU) No 260/2012, Articles 1(1) and 5(1) and Annex points (1)(a) to (1)(c), read in the consolidated text of 2024-04-08, and Directive (EU) 2015/2366, Article 88(3), read in its Official Journal text; both read from the Publications Office PDFs saved on 2026-09-24, whose public addresses are https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02012R0260-20240408 and https://eur-lex.europa.eu/eli/dir/2015/2366/oj. EPC059-18 sections 1 to 3 re-read from the v7.1 copy saved on 2026-10-02.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT Inst rulebook and its inter-PSP guideline were both issued for, and took effect at 03:30 CET on, 2025-10-05. Version 1.1 of the rulebook moved the end of the unstructured address format from 22 November 2026 to 15 November 2026 at 03:30 CET, and the guideline's cover carries the same correction. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline), and version 1.2 of the rulebook, issued and in force on 2026-09-30, removes the date and sets no new one; EPC153-22 v2.2 says the same. This edition also required millisecond precision on the time stamp and removed the maximum amount reject reason. The message identifiers here hold until the next rulebook edition and its guideline take effect; when they do, this record is superseded rather than edited. The scheme management rules in Annex II are EPC207-14 v5.0, dated 2023-03-28 and applying to this scheme since 2023-11-28.",
+    "source_edition": "EPC004-16 SCT Inst Scheme Rulebook 2025 version 1.2 (2026-09-30) with Annex II EPC207-14 v5.0; EPC122-16 SCT Inst Inter-PSP Implementation Guidelines 2025 version 1.0 (effective 2025-10-05); EPC131-17 Clarification Paper v4.0 (2025-10-05); EPC059-18 v7.1 (2026-09-30); Regulation (EU) No 260/2012 (consolidated text of 2024-04-08); Directive (EU) 2015/2366 (Official Journal text of 2015-12-23); EPC153-22 v2.2 (2026-09-30)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the ten datasets DS-01 to DS-10 in section 4.5, that DS-03 serves as both positive and negative confirmation with no separate Reject dataset (4.3.2.1, 4.5.3), DS-10 titled 'Positive Notification Message to the Beneficiary Dataset' as the message SCT has no equivalent for (4.5.10), the ISO mapping pushed to the two Implementation Guidelines (0.5), the AT-T056 millisecond-precision time stamp (4.6.1, Annex IV), the AT-R078 attribute letting a Request for Recall refusal carry information to support a legal claim (4.5.9), and the 15 November 2026 03:30 CET address cutover on the cover notice and Annex IV. Does not independently confirm Regulation 260/2012 Article 5(1) and Annex points (1)(a)-(1)(c), or Directive 2015/2366 Article 88(3); EUR-Lex remains unreachable."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc122-16-sct-inst-inter-psp-ig-2025-v1-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the cover, chapter 1 with its table of datasets against ISO messages, section 1.7 and section 2.7.1 of the copy saved 2026-09-23. Supports the statement that seven inter-PSP datasets sit on six ISO 20022 messages (pacs.008, pacs.002, camt.056, camt.029, pacs.004, pacs.028). Supports the exception that the cover of 6 October 2025 tells readers to treat the 22 November 2026 reference as 15 November 2026 while section 1.7 still prints the older date. That copy predates the 30 September 2026 republication of sister guidelines, and whether this one was republished was not checked, as the record says."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc131-17-clarification-paper-v4-0",
+        "checked_on": "2026-09-24",
+        "checked_by": "Claude validator (Sonnet)",
+        "notes": "Confirms section 2.3: the customer-to-PSP Implementation Guidelines bind a PSP to accept the EPC bulk file format only where that PSP offers its Originators an electronic bulk file service, and that Originators using online banking or paper keep their existing file set-up."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc207-14-payment-scheme-management-rules-v5-0",
+        "checked_on": "2026-09-24",
+        "checked_by": "Claude validator (Sonnet)",
+        "notes": "Confirms section 4.2.7: a change release cycle opens at least every two years, at most one change package is approved in a year, a public consultation targets 90 calendar days, and implementation waits at least six months after publication, longer for complex changes. Confirms sections 4.2.8 and 4.2.9: an exceptional change for a material flaw and a change for regulatory reasons may both take effect from the business day after PSMB publication on a case by case date, skipping the standard notice period."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-0-sct-inst-reason-codes",
+        "checked_on": "2026-09-24",
+        "checked_by": "Claude validator (Sonnet)",
+        "notes": "Confirms the guidance table lists each code with its ISO definition and the reason the SCT Inst rulebook or its Implementation Guidelines attach to it, and confirms section 2's statement that Beneficiary PSPs had been using incorrect reason codes and are reminded to use the ones the rulebook describes. Confirms the document covers only three R-transaction types: Rejects, Recalls and Requests for Recall by the Originator. Does not name the ISO 20022 Registration Authority anywhere in sections 1 to 3."
+      },
+      {
+        "source": "sepa-sct-inst:src.regulation-260-2012-consolidated-2024-04-08",
+        "checked_on": "2026-09-24",
+        "checked_by": "Claude validator (Sonnet)",
+        "notes": "The copy read was the Official Journal PDF from the EU Publications Office, saved 2026-09-24. Confirms Article 1(1): the Regulation covers euro credit transfer and direct debit transactions where both PSPs, or the sole PSP, are located in the Union. Confirms Article 5(1)(a) and (b): PSPs must use the payment account identifier in Annex point (1)(a) and the message format in Annex point (1)(b). Confirms Annex points (1)(a) and (1)(b): the identifier is IBAN and the message format standard is ISO 20022 XML."
+      },
+      {
+        "source": "sepa-sct-inst:src.directive-2015-2366-psd2",
+        "checked_on": "2026-09-24",
+        "checked_by": "Claude validator (Sonnet)",
+        "notes": "The copy read was the Official Journal PDF from the EU Publications Office, saved 2026-09-24. Confirms Article 88(3): once the payer's PSP's reasonable efforts to recover funds sent under an incorrect unique identifier fail, it must give the payer, on written request, all information it holds that is relevant for the payer to bring a legal claim to recover the funds."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc-news-address-format-migration-2026-09-10",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the saved page text of the news item dated 10 September 2026. Supports the exceptions and the currency note: the PSMB decided on 9 September 2026 to delay the end date of the unstructured address format under all five EPC rulebooks, the notice itself set no new date, and revised documentation was expected by October 2026."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the cover notice, sections 0.2, 0.5, 2.7, 4.5 (the dataset list, DS-01 remarks, DS-03, DS-04, DS-10), chapter 7 and the Annex II cover of EPC207-14 v5.0, plus Annex IV. Supports the statement that the rulebook names no ISO message, defines ten datasets and leaves the XML mapping to two binding guidelines, that one dataset carries both the yes and the no, and that the beneficiary notification dataset has no equivalent in the credit transfer rulebook (checked against that rulebook's dataset list). Supports the exceptions on the 140 character remittance field and its handling, the BIC rule for non-EEA SEPA accounts, and the customer-side datasets being mapped elsewhere. Supports the currency note on the 03:30 CET effect, the v1.1 and v1.2 address-date history, millisecond time stamps, the removed reject reason, and the Annex II management rules edition and its dates."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc153-22-v2-2-provision-of-addresses",
+        "checked_on": "2026-10-02",
+        "checked_by": "validator-sonnet-2026-10-02-v12",
+        "notes": "Read from the locally saved copy of EPC153-22 v2.2, issued and effective 30 September 2026, on 2026-10-02. Confirms that no end date is set for the unstructured address format under the EPC schemes, that unstructured addresses stay allowed until one is set and only structured and hybrid ones after it, and that an unstructured address will then lead to a reject (sections 0, 2, 6.2 and 6.3); that the end date once given was 22 November 2026 and was changed to 15 November 2026 in version 2.1 to align with the Swift MX release of November 2026 (section 0); that the EPC recommends starting the move to structured addresses now (section 6.5); and that the time of day for SCT Inst is 03h30 CET (sections 2 and 6.3). Does not address the message identifiers, the customer-side datasets or the reason code values."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read sections 1 to 3 of the v7.1 copy saved 2026-10-02. Supports the exception that the code definitions and the rulebook reason are separate columns in a document of its own, that participants are reminded to use the codes the rulebook describes, and that the guidance covers rejects, recalls and requests for recall. Does not name any ISO registration authority."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc115-06-sct-inter-psp-implementation-guidelines-2025-v1-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the cover of the copy saved 2026-10-02. Supports the exception's statement that the credit transfer inter-PSP guideline carries a front note marked as published on 30 September 2026 telling readers to disregard the 22 November 2026 reference, with the delayed end date still to be set."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc114-06-sdd-core-inter-psp-implementation-guidelines-2025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the cover of the copy saved 2026-10-02. Supports the exception's statement that the direct debit core inter-PSP guideline carries the same front note marked as published on 30 September 2026 about disregarding the 22 November 2026 date."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc301-07-sdd-b2b-inter-psp-implementation-guidelines-2025-v",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the cover of the copy saved 2026-10-02. Supports the exception's statement that the direct debit business-to-business inter-PSP guideline carries the same front note marked as published on 30 September 2026 about disregarding the 22 November 2026 date."
+      }
+    ]
+  }
+}

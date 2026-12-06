@@ -1,0 +1,61 @@
+{
+  "uid": "bancontact:recall",
+  "id": "recall",
+  "rail": "bancontact",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a payer or merchant pull a Bancontact payment back?",
+  "statement": "The app terms give a payer no way to recall a Mobile Bancontact Transaction once confirmed; questions go to the card issuer. A Bancontact Pro merchant that uses the void service can hold bulked funds and cancel a payment before confirming it, within 168 hours of its creation, and Bancontact Company then tries to return the money to the payer. Once the void window is over, the merchant terms offer a refund service for bulked payments that have succeeded and were created no more than a year earlier. For a Wero payment the payer's bank can also reverse a settled payment by a chargeback, which the merchant terms say a Bancontact payment cannot suffer and which they keep out of reach where the payer claims not to have authorised the payment; the merchant does not start it. The merchant terms, read in full, name no other route. That a Wero payment's recall between banks follows SEPA Instant is [Inference]; EPI's rules were not read.",
+  "rules": [
+    "bancontact:rule.void-hold-168-hours",
+    "bancontact:rule.no-payer-recall-in-app-terms",
+    "bancontact:rule.wero-leg-sepa-instant",
+    "bancontact:rule.wero-chargeback",
+    "bancontact:rule.bancontact-leg-no-chargeback",
+    "bancontact:rule.refund-api-conditions"
+  ],
+  "exceptions": [
+    "A payment the merchant does not confirm within 168 hours is voided automatically.",
+    "The chargeback route covers Wero payments only, and a payer's claim of no authorisation is outside it."
+  ],
+  "applies_to": "Bancontact in Belgium, in euro: Bancontact card payments at terminals and online, Mobile Bancontact Transactions in the Bancontact Pay app (person to merchant and person to person), and Bancontact Pro payments settled by Bancontact or by Wero",
+  "caveat": "That no payer recall exists is inferred from the app terms read in full; issuers' terms were not read [Inference].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:refund"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C articles 1 (Chargeback definition), 7.5, 8, 9.2 and 9.3 (including 9.3.3); App T&C articles 6.2 and 21; errors and statuses guide; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the version date of the Merchant T&C and the start date of App T&C version 8.0; lines from the 2014 scheme answer, the developer guides and processors carry their own dates in their Rules.",
+    "source_edition": "Merchant T&C version date 2026-03-01; Bancontact Pay App T&C version 8.0; the scheme's May 2014 SEPA compliance answer; bancontact.com pages; Bancontact Pro developer guides versioned 052025; Stripe and Adyen Bancontact pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in full on 2026-10-22. Articles 9.2.2 and 9.2.3 support the void service: funds held while bulked, the 168 hour window from creation, and the operator's effort to return funds on cancellation or time-out. Article 9.3.3 supports the refund conditions (bulked, Succeeded, created within one year). The Chargeback definition in article 1, with 7.5 and 8, supports the Wero-only chargeback started by the payer's bank, the statement that a Bancontact payment cannot be charged back, and the carve-out for a payer who claims no authorisation. The full read found no other route. The Wero and SEPA Instant link stays an inference."
+      },
+      {
+        "source": "bancontact:src.app-terms-8-0",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in full on 2026-10-22. Articles 6.2.4 and 21 support that questions about a Mobile Bancontact Transaction go to the card issuer. The full read found no payer recall mechanism, which supports the record's inference that none exists in the app terms; issuer terms were not read."
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "uid": "target-tips:rule.hours-the-time-out-clock",
+  "id": "rule.hours-the-time-out-clock",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "TIPS times a payment out 7 seconds after its SCT Inst timestamp, with configurable offsets",
+  "statement": "TIPS measures time from the timestamp the payment carries, not from when TIPS received it. The default window after which a euro instant payment is rejected for time-out is 7,000 milliseconds (20,000 for a cross-currency payment). A payment that already arrives more than 6,000 milliseconds after its own timestamp (the window less a 1,000 millisecond originator offset) is refused on receipt and marked expired, and one stamped more than 100 milliseconds in the future is refused too. On the beneficiary side the offset is zero: a payment expires if the beneficiary's reply is missing, or carries a timestamp past the 7,000 milliseconds, and a background sweep looks for such payments every 2 seconds. All of these are system parameters that the TIPS Operator configures and may change. The UDFS presents the 7,000 millisecond default as the time-out window of the SCT Inst scheme; it does not compare it with the scheme's maximum execution time, which Orca holds in sepa-sct-inst [Inference: whether the two coincide is not stated in the UDFS].",
+  "rests_on": "rule",
+  "facet": "hours",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.5.2.1, 1.7.1 (Table 19 and Figure 21) and 2.2.1.1"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.beneficiary-side"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.originator-side"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:rule.hours-where-the-ten-seconds-come-from"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 1.5.2.1 (expiry on receipt of an already stale message), section 1.7.1 with Table 19 (SCTInst Timestamp Timeout 7,000 ms, Cross-currency Timestamp Timeout 20,000 ms, Originator Side Offset -1,000 ms, Beneficiary Side Offset 0 ms, Acceptable Future Time Window 100 ms) and Figure 21, and section 2.2.1.1. Read 2026-10-10. No typed time_window is given: the schema's from values hold no anchor for the payment's own timestamp, and receipt would misstate it. Table 19 describes the SCTInst Timestamp Timeout as the scheme's time-out window; the SCT Inst rulebook was not read for this record, so no comparison with the scheme's own execution deadline is stated as fact.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the parameter values; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. Table 19 gives default values the TIPS Operator configures and may change; the edition read describes the release due in production in late November 2026 [Inference: the time-out parameters are not among the changes the release note lists].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Table 19 in section 1.7.1 supports every figure: the 7,000 millisecond default for euro and 20,000 for cross-currency, the minus 1,000 originator offset, the zero beneficiary offset, the 100 millisecond future allowance and the 2 second sweep, all configured by the operator. The same table describes the 7,000 figure as the time window foreseen in the SCT Inst scheme, and nothing in the UDFS compares it with the scheme's execution deadline, as the record says. Section 1.5.2.1 supports refusal on receipt of an already stale message and the Expired status. Section 2.2.1.1 supports the sweep and the beneficiary-side expiry."
+      }
+    ]
+  }
+}

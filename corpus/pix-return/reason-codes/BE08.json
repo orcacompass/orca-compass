@@ -1,0 +1,123 @@
+{
+  "uid": "pix-return:BE08",
+  "id": "BE08",
+  "rail": "pix-return",
+  "class": "ReasonCode",
+  "name": "BankError",
+  "group": "technical",
+  "summary": "A return under the Special Return Mechanism (MED) for an operational failure in a participant's IT systems. Per the BCB's comment on the code, the sender inside the MED is always the payee's participant, and two routes lead to it: its own systems failed, or the payer's participant asked for the return citing a failure on its side. It is a pacs.004 from the payee's participant, never a pull by the payer's side.",
+  "triggers": [
+    "The payer's participant made an error that cost the payer money, such as sending funds the payer never confirmed, sending the same Pix twice, or sending another amount than the one instructed (DICT 8.5 section 17.1)",
+    "The payee's participant finds an operational failure in its own systems that affected the Pix (Reg. art. 41-C, I)"
+  ],
+  "actions": [
+    "Payer's participant: raise a DICT refund request with reason operational_flaw for no more than the original amount; for this reason the free-text comments are mandatory and should give the payee's participant enough to verify the failure, and no infraction notice has to come first (DICT 8.5 sections 17, 17.1, 17.1.1 steps 1 and 2)",
+    "Payer's participant: do not use this path when the payer chose the wrong key or account, sent two orders on purpose, or when the Pix was correctly started and credited; those are not operational failures (Reg. art. 41-B section 3; DICT 8.5 section 17.1)",
+    "Payer's participant: for fraud or scams open a Recuperacao de Valores instead (FR01); for a faulty Pix Automatico payment use reason pix_automatico, which is refunded by a pacs.008 with purpose REFU, not by BE08 (DICT 8.5 sections 17.1 and 17.3)",
+    "Payee's participant: once satisfied both that the failure is operational and that the payee's account has the funds, send the BE08 pacs.004 straight away, close the request in the DICT as accepted in full or in part, and inform the payee (DICT 8.5 section 17.1.1 steps 5 to 9; Reg. art. 41-F)",
+    "Payee's participant: otherwise close the request as rejected with reason invalid_request (not an operational failure, with an explanation), no_balance, account_closure or other; no later monitoring of the account is required (DICT 8.5 sections 17 and 17.1)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The texts read give no path to reopen a refund request after the payee's participant closes it; a request can be cancelled by the payer's participant only while it is still open (DICT 8.5 section 17). A BE08 return cannot be contested through a Recuperacao de Valores (DICT 8.5 sections 20.1.1 and 20.1.9)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a Pix affected by an operational failure in the IT systems of the payer's or the payee's participant, other than a Pix Automatico payment error, a Pix Saque withdrawal or the cash part of a Pix Troco"
+  },
+  "caveat": "MED returns need a prominent clause in the payee's account contract allowing blocks and returns (Reg. art. 41-C section 1), and they depend on funds in the payee's account (Reg. art. 41-A, I). The participant that asked for a MED return is responsible for it (Reg. art. 41-H). The 48 hour figure is a percentile service level, not a per-case deadline. For an indirect DICT participant the request and answer pass through its direct-access participant, which sends the pacs.004 (DICT 8.5 section 17.1.2). The DICT enumeration value is operational_flaw; BE08 is the ISO code on the pacs.004 that results. The payee's own-failure path is taken from the catalog comment and Reg. art. 41-C, I; the DICT manual read describes only the payer-side request flow.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.operational-flaw-refund-request"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.analysis-of-the-refund-request"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.be08-return-after-acceptance"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.be08-return-for-own-failure"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.paying-participant",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-payees-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-on-its-own-initiative",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.be08-refund-request-for-a-pix-of-the-last-90-days",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-manual-operacional-dict-8-5",
+          "section": "section 17.1.1 step 2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.be08-refund-request-closing-service-level-48-hours"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.be08-return-straight-after-acceptance",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-manual-operacional-dict-8-5",
+          "section": "section 17.1.1 step 6"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.be08-own-failure-return-within-90-days"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-return:FR01"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-return:MD06"
+    }
+  ],
+  "basis": {
+    "sources": "BCB SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS004.xlsx Tabela de Dominios entry for BE08 (ISO name and BCB comment); catalog 5.13.1 PACS004.xlsx checked, unchanged. Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text version 41, arts. 41-A (I, II), 41-B (II and section 3, Res. BCB 402/2024 and 403/2024), 41-C (I, II b, section 1), 41-F, 41-H. Manual Operacional do DICT version 8.5 (in force from 2026-09-01, published under versoes_futuras), sections 17, 17.1, 17.1.1, 17.1.2, 17.3, 20.1.1, 20.1.9. Manual de Tempos do Pix version 7.0, section 4.2.1.9. Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary's account of the BCB comment, the first trigger, and the first and fourth actions tracked the comment's clauses, the examples of DICT 8.5 section 17.1, the request fields of step 2 and steps 5 to 9 of section 17.1.1 in their order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-01",
+    "effective_to": null,
+    "effective_note": "Date DICT manual 8.5, the MED text used here, took effect; its revision history lists no change to section 17.1 against 8.4 [Inference: section 17.1 is unchanged]. The operational failure exclusion in Reg. art. 41-B section 3 dates from Res. BCB 403/2024; the MED itself took effect on 2021-11-16 (Res. BCB 103/2021). The 48 hour indicator was added to the Manual de Tempos in the 2026-02-02 revision of version 7.0. Code list per SPI catalog 5.12.1; 5.13.1 leaves the pacs.004 codes unchanged. A further 8.5 change on 2026-10-26 touches infraction notices only.",
+    "source_edition": "SPI catalog 5.12.1 (2026-03-27); Regulamento Pix consolidated version 41; Manual Operacional do DICT 8.5; Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-return:src.bcb-manual-operacional-dict-8-5",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the operational failure refund request flow end to end: the 90 day window to open a request (DICT 8.5 section 17.1.1 step 2, matching Reg. art. 41-A section II), the rejection reasons invalid_request, no_balance, account_closure and other (DICT 8.5 section 17), the indirect participant flow routed through a direct access participant (section 17.1.2), and that section 17.1 is textually identical to DICT 8.4. Confirms the 95th percentile 48 hour closing indicator is a service level, not a per case deadline (Manual de Tempos 7.0 section 4.2.1.9). Confirms a devolucao from operational failure cannot be contested through Recuperacao de Valores (DICT 8.5 sections 20.1.1 and 20.1.9). Confirms the MED contract clause and the responsibility rule for the requesting participant (Reg. arts. 41-C section 1, 41-H). Does not confirm any deadline for the payee participant's own initiative return beyond the general 90 day rule in Reg. art. 41-A section II; that stays an open check."
+      }
+    ]
+  }
+}

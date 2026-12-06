@@ -1,0 +1,64 @@
+{
+  "uid": "us-ach:rule.dishonor-codes-exclude-iat",
+  "id": "rule.dishonor-codes-exclude-iat",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Dishonor and contest codes are not for IAT entries",
+  "statement": "The domestic dishonored return codes (R61, R62, R67 to R70) and contested dishonored return codes (R71 to R77) may be used on every kind of entry except IAT. For cross-border items sent through FedGlobal, the Reserve Banks warn that a return may not be possible to dishonor under the foreign system's rules.",
+  "rests_on": "rule",
+  "facet": "return",
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [
+      "us-ach:txn.iat"
+    ],
+    "text": "every SEC code except IAT"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "each dishonored and contested dishonored code description"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-operating-circular-4-2026-01-05",
+      "section": "Appendix G, paragraph 1(a)"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-no-dishonored-returns",
+      "note": "The same exclusion stated from the other side, and neither record contains the other. That record rests on Nacha's IAT FAQs for what happens instead, that an ODFI cannot dishonor a returned IAT through the network, that an RDFI cannot contest one there, that the dispute is handled outside the ACH Network, and that no return reason code is barred from an IAT; this one names the excluded codes, R61, R62, R67 to R70 and R71 to R77, which is what the reason codes link to it for."
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025) for the code usage; Operating Circular 4 (effective 2026-01-05) Appendix G for cross-border items; both read 2026-09-19. How an IAT return is disputed instead was not found and is left to the IAT records.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 5 and 6, descriptions of R61, R62, R67 to R70 and R71 to R77, support the first sentence of the record: each of those dishonored and contested dishonored codes is stated as usable for all entries except IAT."
+      },
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Appendix G paragraph 1(a) supports the second sentence of the record: for cross-border items sent through FedGlobal, the Reserve Banks warn that foreign law and payment system rules can change outcomes, including that a returned item may not be able to be dishonored."
+      }
+    ]
+  }
+}

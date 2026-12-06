@@ -1,0 +1,60 @@
+{
+  "uid": "ph-pesonet:rule.messages-settlement-legs-with-the-rtgs",
+  "id": "rule.messages-settlement-legs-with-the-rtgs",
+  "rail": "ph-pesonet",
+  "class": "Rule",
+  "name": "Settlement legs with the RTGS",
+  "statement": "The switch operator (PCHC, since 2026-06-01 a trading name of Payments Network of the Philippines, Inc.) submits PESONet's batch result to the Peso RTGS as an institution to institution credit transfer (pacs.009) and receives a status report (pacs.002) with credit or debit notifications (camt.054). Whether it also receives the account balance report (camt.052) is unclear in the BSP rulebook v1.6: sec. 4.25 says the switch operator receives a copy where the bank's account is a secured settlement account, while sec. 4.17, on liquidity transfers into such an account, says only InstaPay receives that report at present.",
+  "rests_on": "law",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.bsp-iso-20022-rulebook-v1-6",
+      "section": "secs. 4.17, 4.25 and 4.26 and the PESONet business scenarios"
+    },
+    {
+      "type": "binds",
+      "to": "ph-pesonet:role.philippine-clearing-house-corporation"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.bsp-circular-letter-cl-2026-029",
+      "section": "whole letter (merger and new corporate name)"
+    }
+  ],
+  "basis": {
+    "sources": "First split out of ph-pesonet:messages by the 2026-09 Orca Core migration. Restated by fixer F56 on 2026-10-12 to meet the V30 finding (it said only InstaPay, not PESONet, receives camt.052, where rulebook sec. 4.25 has the switch operator receive it for batch transfers where the account is a secured settlement account), from the BSP ISO 20022 rulebook v1.6 (2026-05-29) secs. 4.17 and 4.25, and BSP Circular Letter CL-2026-029, each fetched by a plain compressed request and read that day beside the new wording; the sentences are in Orca's own structure and its sources are those its sourced_from links name. Links other than sourced_from were added by the migration and are unchecked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out of ph-pesonet:messages by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "BSP Circular No. 1223 corrected copy; MORPS updated December 2025; BSP ISO 20022 rulebook v1.6; PPMI PESONet page as read 2026-09-18",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-iso-20022-rulebook-v1-6",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, secs. 4.17, 4.25 and 4.26. Sec. 4.25 supports a clearing switch operator sending a batch gross or net credit transfer (pacs.009) to the BSP system for a bank and receiving a settled status report (pacs.002) with a credit notification or a copy of the credit transfer and a debit notification (camt.054), and additionally a copy of the account balance report (camt.052) where the bank's account is a secured settlement account. Sec. 4.17 supports the statement that only InstaPay receives that balance report at present, so the two sections do disagree for the batch case. Sec. 4.26 covers the rejection flow. The rulebook never names PESONet or PCHC; the link to PESONet is carried by the separate PESONet source."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-pesonet-faq-2018",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12. Supports PESONet being a batch ACH whose clearing switch operator (the clearing house corporation) settles netting results through the BSP's real time gross settlement system from participants' demand deposit accounts, which is the link between the rulebook's third-party batch flow and PESONet."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-circular-letter-cl-2026-029",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12. Supports BancNet absorbing the Philippine Clearing House Corporation effective 2026-06-01, with the survivor renamed Payments Network of the Philippines, Inc. and doing business also as the Philippine Clearing House and PCHC."
+      }
+    ]
+  }
+}

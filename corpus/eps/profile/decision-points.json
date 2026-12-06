@@ -1,0 +1,61 @@
+{
+  "uid": "eps:decision-points",
+  "id": "decision-points",
+  "rail": "eps",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Who decides at each step of an eps payment?",
+  "statement": "Four parties decide. The Scheme Operator decides whether an initiation passes its checks and may stop a payment for a possible fraud check. The debtor bank decides whether to execute and answers OK or NOK. The merchant decides whether a confirmation validates, and must acknowledge it or answer with an error. For refunds, the merchant's bank decides whether the merchant may refund at all and whether each refund order is carried out. The buyer decides to pay by eps, picks the debtor bank, chooses which account to pay from after logging in, and authorises or cancels the transfer in online banking.",
+  "rules": [
+    "eps:rule.so-validates-initiation",
+    "eps:rule.so-fraud-abort",
+    "eps:rule.debtor-bank-decides-execution",
+    "eps:rule.merchant-confirms-confirmation",
+    "eps:rule.refund-needs-bank-agreement",
+    "eps:rule.refund-acceptance-not-guarantee"
+  ],
+  "exceptions": [
+    "An error written by the Scheme Operator carries the prefix SO: in its message, which tells the merchant whether the SO or the bank refused.",
+    "The Scheme Operator's fraud criteria are not published [Unverified]."
+  ],
+  "applies_to": "eps payments (eps-Überweisung) routed through PSA's Scheme Operator under eps protocol versions 2.4 to 2.7, and eps refunds from protocol 2.6",
+  "caveat": "Where the eps documents leave a choice to a bank or the SO without criteria, this fact can only name who decides, not how.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:participants"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, sections 4.10, 6.2.2.7, 6.2.2.8, 7.1.1, 7.1.2, 7.1.7, 7.1.11, 7.1.13 and 7.2.1; eps Refundierung version 1.0.1, sections 3.2, 7.2 and 8.3; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published that day. The SEPA layer is dated in the linked sepa-sct and sepa-sct-inst facts.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as the Rules cite them, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Sections 7.1.2 and 6.2.2.8 support the Scheme Operator's initiation checks and its abort for a possible fraud check; 6.2.2.7 and 7.1.7 the debtor bank's OK or NOK; 7.1.13 the merchant's validate-or-error answer; 7.1.1, 7.1.7 and 7.2.1 the buyer's choice of method, bank and account and authorise-or-cancel; 4.10 the SO prefix on Scheme Operator errors; the preamble the 2.4 floor for the routing scope. The guideline gives no fraud criteria, which matches the record's unverified marker."
+      },
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Section 3.2 supports the merchant's bank deciding whether the merchant may refund at all, with the merchant authorised by that bank; section 8.1 the check that the merchant bank supports refunds; section 7.2 and section 8.3 the merchant bank's later decision on each refund order, since limit and block checks and a manual release can still stop it. The foreword supports the refund scope starting at protocol 2.6."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "uid": "klarna-dispute:state.representment",
+  "id": "state.representment",
+  "rail": "klarna-dispute",
+  "class": "LifecycleState",
+  "name": "REPRESENTMENT (evidence under review)",
+  "summary": "The merchant has answered and Klarna is reviewing; the merchant cannot add evidence now (Disputes lifecycle, REPRESENTMENT). Klarna's review takes up to 60 days for FRAMEWORK_2026 disputes opened before 2026-11-01 and up to 30 days for those opened from that day (migration guide, phased rollout). A preliminary WON closes the case; a preliminary LOST moves it to PRE_ARBITRATION once Klarna's appeal stage runs, and until then the case goes straight from REPRESENTMENT to CLOSED with no appeal (Disputes lifecycle; migration guide, appeal endpoint). The appeal stage's start date is logged as a conflict (klarna-appeal-workflow-start-date).",
+  "terminal": false,
+  "money_moved": "unknown",
+  "visible_as": "state REPRESENTMENT with substate EVIDENCE_RECEIVED in the V4 API",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "klarna-dispute:state.pre-arbitration"
+    },
+    {
+      "type": "precedes",
+      "to": "klarna-dispute:state.closed"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-review-up-to-60-days-for-disputes-opened-before-2026-11-01"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-review-up-to-30-days-for-disputes-opened-from-2026-11-01"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "REPRESENTMENT"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Phased feature rollout; Appeal endpoint (V4 only)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeState"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna Disputes lifecycle, migration guide and V4 API, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Disputes lifecycle (V4); undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25; Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "REPRESENTMENT section supports Klarna reviewing the evidence, no further evidence being accepted, a preliminary WON closing the case, and a preliminary LOST moving it to PRE_ARBITRATION."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Phased rollout and appeal endpoint sections support the review of up to 60 days before 2026-11-01 and 30 days from it by opening date, and the direct move to CLOSED while the appeal stage is not running; the appeal start date is left unstated by the record because the page gives two."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Representment substate definitions support the EVIDENCE_RECEIVED substate being what shows in this state."
+      }
+    ]
+  }
+}

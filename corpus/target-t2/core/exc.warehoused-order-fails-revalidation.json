@@ -1,0 +1,61 @@
+{
+  "uid": "target-t2:exc.warehoused-order-fails-revalidation",
+  "id": "exc.warehoused-order-fails-revalidation",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Warehoused payment order rejected when revalidated",
+  "summary": "A payment order sent ahead of its settlement date, up to ten calendar days in advance, waits in RTGS with the status warehoused. Passing validation on the day it arrived is not enough: at the start of every business day until its date, RTGS checks it again against the business rules and the reference data as they then stand, so a change in the meantime (for example a closed account or a changed mandate [Inference: examples]) makes it fail, and RTGS then rejects it. A release that changes the message schemas adds a second trap: warehoused orders dated after the release's implementation date are not accepted, and the sender gets an error code. An order that survives is taken into processing at the opening of the settlement window for customer and interbank payments on its date, ahead of other orders of the same priority. If the account it would settle on is blocked, its central bank must confirm it on that day first.",
+  "money_moves": false,
+  "outcome": "The order is rejected before its settlement date and nothing settles; the sender receives a rejection notice and must send a new order if it still wants to pay [Inference: no source read says so in terms].",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Article 17"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.4, 3.5.3.6 and 3.5.8 (printed pages 86, 90 and 213)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirement RTGS.UR.HVP.PAYT.020.025 in section 1.2.3.2 (printed page 10)"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 17 (up to 10 calendar days ahead; submitted for processing at the start of the settlement window on the date, ahead of orders of the same priority). T2 RTGS UDFS R2026.NOV section 3.5.3.4 (warehoused status, revalidation at each start of day, rejection on failure, schema-change releases), 3.5.3.6 (failed revalidation at start of day is a rejection; mandatory notice) and 3.5.8 (warehoused orders on a blocked account need the central bank's confirmation on the settlement day). T2 RTGS URD R2026.NOV requirement RTGS.UR.HVP.PAYT.020.025 (ten calendar days; authorisation checks on receipt). All read 2026-10-24.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The detail is cited from the R2026.NOV UDFS, whose deployment to production the ECB's milestones workbook starts on 2026-11-28.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part III Article 17 supports orders being submitted up to ten calendar days ahead and, on their date, being taken into processing at the start of the settlement window for customer and interbank payments and placed ahead of orders of the same priority. Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.3.4 (printed page 86), 3.5.3.6 (page 90) and 3.5.8 (page 213) support, in the record's order: the warehoused status for orders sent up to ten calendar days ahead; revalidation at the start of every business day against the rules and reference data then current, with rejection and a mandatory notice on failure; warehoused orders dated beyond a schema-changing release being refused with an error code; processing on the settlement date ahead of orders of the same priority; and the central bank's confirmation being needed on the day if the account is blocked. The examples of what can change in between, and the sender's next step, are the record's marked inference."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Requirement RTGS.UR.HVP.PAYT.020.025 (printed page 10) supports the ten calendar day limit for warehoused orders and the authorisation checks being made on receipt, before the value date."
+      }
+    ]
+  }
+}

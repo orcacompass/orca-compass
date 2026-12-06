@@ -1,0 +1,77 @@
+{
+  "uid": "us-ach:rule.format-file-header-and-control",
+  "id": "rule.format-file-header-and-control",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "A file opens with one header record and closes with one control record",
+  "statement": "Every ACH file has exactly one header record first and one control record last, and one or more batches between them. The header says, by routing number, which institution sent the file and which one is to receive it, and dates it; a one character modifier lets the receiver tell apart two files sent on the same day, which is how duplicate files are caught. The control record restates totals for the whole file: how many batches and blocks, how many entry and addenda records, a hash, and the debit total and credit total. Those totals exist so the receiving side can prove nothing was dropped or altered. Records in the wrong order, or a mandatory record left out, get all or part of the file rejected.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-overview",
+      "section": "Record Sequence and Record Overview; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-details",
+      "section": "ACH File Header and Trailer; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-file-structure",
+      "section": "Sequence of records and description; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.messages-the-record-types-a-payment-uses"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.messages-the-record-line"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha's public developer guide (file overview and file details pages) and the moov-io/ach file structure documentation, read 2026-09-19. The rejection consequence rests on the moov-io page alone. The Nacha Operating Rules, Appendix Three, were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Nacha's public ACH Guide for Developers read 2026-09-19; moov-io/ach documentation read 2026-09-19; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-details",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the ACH File Header and Trailer tables. Supports: the header names the receiving institution and the sending institution by routing number and carries a creation date; the one character file ID modifier exists so each file sent on a processing day has a unique identifier for duplicate file identification; the file control record carries the batch count, block count, entry and addenda count, entry hash, and total debit and credit amounts for the whole file."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Record Sequence and Record Overview. Supports: a file always begins with a single file header record and always ends with a single file control record, with one or more batches between; records must follow a set order; the control record holds counts of batches and entries, debit and credit sums and a hash total meant to confirm the file was generated correctly."
+      },
+      {
+        "source": "us-ach:src.moov-ach-file-structure",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the introduction and the File Header and File Control descriptions. Supports: a file starts with a header record, holds any number of batches and ends with a control record; the sequence is the same for every SEC code, and an out-of-sequence record or a missing mandatory record makes all or part of the file reject (this consequence rests on this page alone); the control record accumulates dollar, entry and hash totals and counts blocks and batches."
+      }
+    ]
+  }
+}

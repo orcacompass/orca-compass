@@ -1,0 +1,60 @@
+{
+  "uid": "au-npp:rule.refund-reported-between-10-business-days-and-7-months",
+  "id": "rule.refund-reported-between-10-business-days-and-7-months",
+  "rail": "au-npp",
+  "class": "Rule",
+  "name": "Reported between 10 business days and 7 months, and the recipient gets a chance to show entitlement first",
+  "statement": "This process applies where the report comes between 10 business days and 7 months after the payment, the sending institution is satisfied a mistaken payment occurred, and the unintended recipient's account holds enough to cover it (clause 31.1). Where the account holds too little, clause 34 applies instead: the receiving institution weighs both customers' interests and decides how much to pursue, and the time-based tiers are read across (34.2 and 34.3). Under this process the receiving institution must finish investigating within 10 business days of the request. If it is satisfied a mistaken payment happened it must stop the recipient withdrawing the money for a further 10 business days and tell the recipient it will take the money back unless they establish in that period that they are entitled to it. If they do not, the receiving institution must return the funds within 2 business days after that period ends. If the receiving institution is not satisfied a mistaken payment occurred, it may seek the recipient's consent to return the funds (31.5); the sending institution returns any funds it receives to the payer as soon as practicable (31.6).",
+  "rests_on": "guidance",
+  "facet": "refund",
+  "parameters": {
+    "time_window": {
+      "count": 2,
+      "unit": "business_day",
+      "from": "notice_of_refusal",
+      "actor": "au-npp:role.receiving-adi",
+      "text": "2 business days to return the funds, counted from the expiry of the ten further business days in which the unintended recipient could establish entitlement. The receiving institution must finish its investigation within ten business days of the request before that period starts."
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.epayments-code-2022",
+      "section": "clauses 31.1 to 31.6, 34.2 and 34.3"
+    },
+    {
+      "type": "binds",
+      "to": "au-npp:role.receiving-adi"
+    },
+    {
+      "type": "binds",
+      "to": "au-npp:role.sending-adi"
+    },
+    {
+      "type": "part_of",
+      "to": "au-npp:exc.mistaken-internet-payment"
+    }
+  ],
+  "basis": {
+    "sources": "ASIC's ePayments Code as published 2 June 2022, at the clauses named in the record's sourced_from link, read 2026-09-21.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-06-02",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-21 from ASIC's own current text of the ePayments Code. The Code was published 2 June 2022 with a transition period that starts that day; subscribers must comply by 2 June 2023 (page 4 of the Code), which is the date used here. Whether the same tier applied under the earlier edition of the Code is not held [Unverified]. The Code is voluntary and binds subscribers only; which institutions subscribe was not established here.",
+    "source_edition": "ePayments Code as published by ASIC on 2 June 2022, read 2026-09-21.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.epayments-code-2022",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Clause 31.1 supports the tier scope and its two conditions. Clause 31.2 supports the 10 business day investigation period, 31.3 the further 10 business day hold and the notice to the recipient, and 31.4 the 2 business day return after the hold ends, which matches the typed time window. Clause 31.5 supports the may seek consent branch and 31.6 the onward return as soon as practicable. Clauses 34.2 and 34.3 support the insufficient funds route with the time based tiers read across. The transition statement on page 4 supports the 2 June 2023 compliance date."
+      }
+    ]
+  }
+}

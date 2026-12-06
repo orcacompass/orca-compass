@@ -1,0 +1,63 @@
+{
+  "uid": "ke-mpesa:rule.decision-points-the-organisation-validates-c2b-payments",
+  "id": "rule.decision-points-the-organisation-validates-c2b-payments",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "An organisation may accept or reject a C2B payment before M-Pesa completes it, and sets what happens if it is silent",
+  "statement": "An organisation that asks Safaricom to switch on external validation for its short code (off by default, enabled by email in about six hours) gets each incoming Paybill or Till payment at its validation URL before M-Pesa completes it, and must answer within about eight seconds: ResultCode 0 to accept, or one of C2B00011 to C2B00016 to reject, which M-Pesa then cancels and the customer gets a more fitting message (C2B How It Works; Response Codes; FAQs 6, 7 and 9). If M-Pesa cannot reach the validation URL or gets no answer in time, it applies the default the organisation registered, Completed or Cancelled; an organisation that registered no URLs has its payments completed (C2B How It Works steps 6 and 7; ResponseType parameter). Without validation, M-Pesa completes the payment and posts a confirmation to the confirmation URL (C2B How It Works step 5). In production the URLs are registered once and changed only by deleting and registering again (C2B note and FAQ 4).",
+  "rests_on": "guidance",
+  "facet": "decision-points",
+  "parameters": {
+    "time_window": {
+      "count": 8,
+      "unit": "second",
+      "from": "receipt",
+      "text": "about 8 seconds from M-Pesa's validation request; after that the registered default action applies"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-c2b",
+      "section": "How It Works; Request Parameter Definition, ResponseType and ValidationURL; Response Codes; FAQs 4, 6, 7 and 9"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-paybill"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-till"
+    },
+    {
+      "type": "part_of",
+      "to": "ke-mpesa:exc.c2b-payment-stopped-at-validation"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja C2B page, How It Works; Request Parameter Definition, ResponseType and ValidationURL; Response Codes; FAQs 4, 6, 7 and 9, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Customer To Business (C2B) page (undated, unversioned; page text SHA-256 6d4ef7137a573c787d23d0cd1fe85c3545d46160c4336e11ea220d2dd8c669cc, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-c2b",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "How It Works, the ResponseType and ValidationURL parameters, Response Codes and FAQs 4, 6, 7 and 9 support validation being optional and off by default, enablement by email in about six hours, the answer within about eight seconds, acceptance with 0 or rejection with C2B00011 to C2B00016, the default action when the organisation is unreachable, completion when no URLs are registered, and one-time registration in production."
+      }
+    ]
+  }
+}

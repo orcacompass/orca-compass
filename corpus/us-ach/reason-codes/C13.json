@@ -1,0 +1,88 @@
+{
+  "uid": "us-ach:C13",
+  "id": "C13",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Addenda format error",
+  "group": "technical",
+  "summary": "The entry posted, but its addenda record was unclear or not in an accepted format, for example a CCD addenda not following the ANSI or Nacha banking conventions.",
+  "triggers": [
+    "Remittance data in the addenda did not follow an endorsed format",
+    "The addenda text could not be read by the RDFI"
+  ],
+  "actions": [
+    "Agree a corrected addenda format with your ODFI; the NOC carries no corrected data",
+    "Update the stored data before the next entry, within the time the linked Rule gives"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing to retry: the entry was handled and no money came back. Do not resend it. Send later entries to this account with the corrected data."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "the corporate and consumer SEC codes CBS Bank lists for it (CCD, CIE, CTX, MTE, PPD, POS, SHR) and IAT"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-originator-applies-the-change"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-rdfi-warrants-the-corrected-data"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-corrected-data-layout"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cor",
+      "note": "The code travels in a COR entry."
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), BMO NOC table (May 2025), Commerce Bank code table (2022), Jefferson Bank Obligations of Originators (March 2022) and First Hawaiian Bank NOC codes, read 2026-09-19. Nacha Operating Rules, NOC provisions and change code definitions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Notifications of Change table (C13 row) read. Supports the meaning (entry detail correct but the addenda unclear or not in an ANSI or Nacha endorsed convention), that change fields stay blank with the fix agreed between Originator and ODFI, and the entry types CCD, CIE, CTX, MTE, PPD, POS, SHR and IAT."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "NOC reason codes section (C13 entry) and the NOC overview read. Supports that the entry detail record was correct and the entry posted, that the addenda record was unclear or badly formatted with a CCD addenda lacking ANSI X12 content as the example, and that an NOC asks for a correction without returning the value of the entry."
+      }
+    ]
+  }
+}

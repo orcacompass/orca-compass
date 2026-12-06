@@ -1,0 +1,45 @@
+{
+  "uid": "us-ach:rule.recall-before-the-file-leaves-it-is-a-different",
+  "id": "rule.recall-before-the-file-leaves-it-is-a-different",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Before the file leaves, it is a different question",
+  "statement": "Stopping a payment before it posts is a different question from undoing one after it has. At Stripe, a debit payment that has not yet posted to the bank can be cancelled, and a merchant whose customer revokes a mandate is told to cancel or capture the pending payments tied to it. Once an ACH Direct Debit has been paid, the route is a refund, which Stripe always sends as a separate credit to the customer's bank account and never as a reversal, and which cannot be cancelled. [Inference] Other banks and processors may let a queued payment be stopped on the same logic, but the sources read here state it only for Stripe.",
+  "rests_on": "practice",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.stripe-ach-direct-debit",
+      "section": "Cancel mandates, and Refunds (refund process), read 2026-10-21; the cancel-a-payment rule for debits not yet posted is on Stripe's Refund and cancel payments page (https://docs.stripe.com/refunds), section Cancel a payment, which this record does not yet list as a source"
+    }
+  ],
+  "basis": {
+    "sources": "Restated 2026-10-21 to what Stripe's ACH Direct Debit page (Cancel mandates; Refunds, refund process) and Stripe's Refund and cancel payments page (Cancel a payment: a debit not yet posted to the bank can be cancelled in the Dashboard) support. The earlier general claim that any queued payment can usually be stopped had no source and is now marked as inference. Split out of the detail lines of us-ach:recall by the 2026-09 Orca Core migration.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out of us-ach:recall by the 2026-09 Orca Core migration; no rule change identified. The fact's date belongs to its other lines, so this one is recorded as long-standing.",
+    "source_edition": "Nacha public rule pages read 2026-09-17; Federal Reserve Banks Operating Circular 4, effective 2026-01-05; Popular Bank guide revised 2025-04-02",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.stripe-ach-direct-debit",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21. Cancel mandates: on a customer's revocation the merchant is told to cancel or capture pending payments tied to the mandate. Refunds: an ACH Direct Debit refund is always a separate credit to the customer's bank and never a reversal, and it cannot be cancelled. The page defers the question of cancelling a payment to Stripe's refunds page."
+      },
+      {
+        "source": "us-ach:src.stripe-documentation-refund-and-cancel-payments",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21, section Cancel a payment. A payment can be cancelled in the Dashboard when it is a debit that has not yet posted to the bank, or when its status is uncaptured. The page speaks of Stripe's own processing and says nothing about other banks or processors."
+      }
+    ]
+  }
+}

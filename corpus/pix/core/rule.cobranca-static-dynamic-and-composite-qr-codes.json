@@ -1,0 +1,47 @@
+{
+  "uid": "pix:rule.cobranca-static-dynamic-and-composite-qr-codes",
+  "id": "rule.cobranca-static-dynamic-and-composite-qr-codes",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix QR codes: static, dynamic and composite",
+  "statement": "A static QR code carries everything inside the image: a DICT key, which is compulsory, and optionally a transaction identifier, free text, an amount and a withdrawal facilitator. A dynamic QR code carries the key and a URL at the payee's bank; the charge itself, with amount, identifier and the rest, is fetched from that URL when the code is read, so it can change over time and must be validated and queried after reading. A composite QR code adds a second URL pointing at Pix Automatico recurrence terms, with or without a static or dynamic charge alongside it. All three follow the BR Code layout. What the payer's bank does when it cannot read the recurrence part of a composite code depends on the charge alongside it: with a static charge it runs the journey for a static code, and with a due date charge the journey for a due date charge, in each case without offering Pix Automatico. When the composite code pairs the recurrence with an immediate charge (authorisation journey 3), an error in either link makes the bank show an error and stop the payment and the authorisation. For the codes with a due date charge (journey 4), an error in the charge link or its data also stops the payment, whatever the recurrence link returns.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "sections 2.4, 2.6, 2.7, 2.7.2, 2.8 and 3.3.2, and Annex I sections 6.3.2 (footnote 87) and 6.3.4 (footnote 88)"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-cobranca"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 sections 2.4 to 2.8 and 3.3.2, and Annex I sections 6.3.2 and 6.3.4, read 2026-09-22 and 2026-10-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the three kinds predate version 2.10.0 and their dates were not traced",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. Pix Cobranca entered the Regulamento on 2020-11-03 (Resolucao BCB n. 30/2020); the manual details read are those of version 2.10.0.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Sections 2.4.1 and 2.4.2 support the static code contents (compulsory DICT key and four optional items) and the dynamic code design (key plus a URL at the payee bank, details fetched on reading). Section 2.7.2 supports validating and querying the URL after reading. Section 2.8 supports the three composite configurations and the added recurrence URL. Footnotes 87 and 88 with sections 6.3.2 and 6.3.4 support the fallback to the static or due date journey when the recurrence data cannot be fetched, with no Pix Automatico offer. Section 3.3.2 supports the stop-and-error behaviour for journeys 3 and 4. Read in version 2.10.0."
+      }
+    ]
+  }
+}

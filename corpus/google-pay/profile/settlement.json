@@ -1,0 +1,71 @@
+{
+  "uid": "google-pay:settlement",
+  "id": "settlement",
+  "rail": "google-pay",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does money actually move for a Google Pay payment?",
+  "statement": "On the card network, not through Google. Google's part ends at the credential: it returns a signed, encrypted payment method token that the merchant verifies and decrypts with its own private key. Google strongly recommends its Tink library for the decryption work, and it expects a merchant that decrypts directly to rotate its encryption keys once a year and supply updated PCI documentation, failing which Google may stop fulfilling that merchant's requests. The cryptography page is written for merchants and says it is not meant for payment service providers. From there the merchant charges the payment method through the card acquiring agreement it is solely responsible for establishing, bearing its fees and complying with it and with the applicable payment network rules. No settlement cycle, value date or netting rule of Google's own was found in the pages read, and the Terms of Service describe Google's part as sharing payment credentials; that Google therefore holds no funds, runs no clearing and performs no settlement is Orca's reading of those pages, not a line in them [Inference].",
+  "rules": [
+    "google-pay:rule.payload-encrypted-to-the-merchant",
+    "google-pay:rule.merchant-needs-its-own-acquiring-agreement",
+    "google-pay:rule.google-is-not-a-party",
+    "google-pay:rule.payload-verification-steps"
+  ],
+  "exceptions": [
+    "None of Google's own: no settlement path in the wallet was found to make an exception to [Inference]. Every exception that matters is the card network's, and sits in visa:settlement and mastercard:settlement."
+  ],
+  "applies_to": "Google Pay used to pay a merchant with a credit, debit or prepaid card, on the web, in the two forms the API returns: a card stored as an Android device token (CRYPTOGRAM_3DS) and a card stored on file with the user's Google Account (PAN_ONLY). Not Google's stored balance or bank transfer features, not Google Pay in India, not Google Wallet passes, and not a purchase from Google itself.",
+  "caveat": "Handing over an encrypted payload is transport, not settlement and not authorisation. Nothing Google does here puts Google in the money flow [Inference].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:settlement",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:settlement",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:settlement",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Payment data cryptography (page last updated 2026-10-16), sections on merchant encryption keys and key rotation; Google Pay Acceptance Terms of Service (effective 2026-10-15) section 1; live pages read 2026-10-21. The claim that Google holds no funds and runs no clearing is an inference from them.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-15",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20, restated 2026-10-21 against the live pages. The date is the effective date the Google Pay Acceptance Terms of Service state for themselves; the cryptography page prints its own last-updated date (2026-10-16) and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Payment data cryptography page, last updated 2026-10-16 as the page states; Google Pay Acceptance Terms of Service, effective 2026-10-15 as the page states; live pages read 2026-10-21",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page last updated 2026-10-16. Supports the token being signed and encrypted, the merchant verifying and decrypting it with its own private key, the strong Tink recommendation, the yearly key rotation with updated PCI documentation and Google's power to stop fulfilling a merchant that does not rotate, and the page being for merchants and not payment service providers. Says nothing on settlement cycles, value dates or netting, and nothing on a gateway decrypting."
+      },
+      {
+        "source": "google-pay:src.google-pay-api-tos",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Effective 2026-10-15, section 1 supports Google's part being the sharing of payment credentials, Google not being a party to the sale, enablement not implying authorisation, processing or freedom from later reversal, and the seller alone establishing and paying for a card acquiring agreement and complying with it and the network rules. Does not state that Google holds no funds or runs no clearing, which the record marks as an inference."
+      },
+      {
+        "source": "google-pay:src.web-request-objects",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page last updated 2026-10-22. Supports the scope line only: PAN_ONLY as cards held on file with the user's Google Account and CRYPTOGRAM_3DS as Android device tokens, the two forms the API returns for a card on the web. Does not address settlement."
+      }
+    ]
+  }
+}

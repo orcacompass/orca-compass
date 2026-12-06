@@ -1,0 +1,70 @@
+{
+  "uid": "uk-open-banking:state.vrp-consent-rejected",
+  "id": "state.vrp-consent-rejected",
+  "rail": "uk-open-banking",
+  "class": "LifecycleState",
+  "name": "VRP consent: rejected (RJCT)",
+  "summary": "The consent never became usable: the payer refused it, did not finish authorising it, or failed authentication, or the bank refused it when it was submitted. No payment can be made on it, it can change no further, and the bank must not start an authorisation with it. The reason should appear in the consent's status reason. A PISP that still needs a consent starts a new one.",
+  "terminal": true,
+  "money_moved": "no",
+  "visible_as": "Status RJCT in the domestic-vrp-consents resource",
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.a-vrp-consent-moves-through-five-statuses"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.decision-points-the-payer-authorises-a-consent-whole-at-the-bank"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "State Model - VRP consents"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "schema OBInternalConsentStatus1Code"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Error Condition; Changes to an Intent's Authorized State"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic VRP Consents resource page v4.0.1 (state model); VRP OpenAPI v4.0.1 (OBInternalConsentStatus1Code, RJCT returnable on submission); Read/Write Data API Profile v4.0.1 (Error Condition; RJCT terminal when authorisation is not completed). All read 2026-10-25. That a PISP starts a new consent is [Inference] from the state being terminal.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: domestic-vrp-consents page, VRP OpenAPI 4.0.1 and R/W Data API profile, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "State Model supports RJCT when the payer rejects the consent."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "OBInternalConsentStatus1Code supports RJCT being returnable on initial submission."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Error Condition and Changes to an Intent's Authorized State support failure to complete authorisation ending in RJCT, no further state change, and no authorisation grant being allowed on such a consent. Needing a new consent is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

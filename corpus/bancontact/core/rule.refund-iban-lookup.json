@@ -1,0 +1,51 @@
+{
+  "uid": "bancontact:rule.refund-iban-lookup",
+  "id": "rule.refund-iban-lookup",
+  "rail": "bancontact",
+  "class": "Rule",
+  "name": "Looking up the payer's IBAN for a refund",
+  "statement": "The API can return the IBAN of the payer of an original payment, for refund processing, checks or audit; the call moves no money and needs only the API key. It is refused for a person to person payment or where the payer's details are not available.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-refunds-052025",
+      "section": "Get Refund IBAN"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.mobile-p2m"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.pro-wero"
+    }
+  ],
+  "basis": {
+    "sources": "Refunds guide, read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the guide gives no effective date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Bancontact Pro developer portal guide versioned 052025. The guide gives no effective date; the version suffix suggests May 2025 [Inference].",
+    "source_edition": "Bancontact Pro Developer Portal, Refunds, guide version 052025, read from the page data on 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.portal-refunds-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Get Refund IBAN section of the Refunds guide, re-read on 2026-10-21. Supports, in the record's order: the endpoint returns the payer's IBAN for an original payment, for refund processing, validation or audit; it moves no money; it is called with the API key alone and needs no activation in the back end; it is refused with a 422 error where the payment is person to person or the debtor details are not available."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "uid": "bancontact:settlement",
+  "id": "settlement",
+  "rail": "bancontact",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and when does money reach the merchant?",
+  "statement": "Under Bancontact Pro the payer's bank pays each successful payment into Bancontact Company's segregated account, and Bancontact Company pays the merchant by SEPA credit transfer: by default in one bulk per closing-time period on the next Belgian working day, or one transfer per payment for the invoice product. In the default bulk the day's refunds are subtracted and representments added; chargebacks may be subtracted the same way, but Bancontact Company only reserves the right to do so and may instead send the merchant a payment request. Wero is defined in the terms as built on SEPA instant credit transfer; that the leg between banks therefore settles as one is [Inference], since the terms say nothing about interbank settlement. For card payments the scheme said in 2014 (May 2014 answer to the Eurosystem, question 9 a) that authorisation, clearing and settlement may run on different providers and that it offers its own outsourced service. No source read on 2026-09-19 described how card payments settle today [Unverified].",
+  "rules": [
+    "bancontact:rule.payer-bank-credits-segregated-account",
+    "bancontact:rule.bulked-payout-next-working-day",
+    "bancontact:rule.individual-payout-invoice",
+    "bancontact:rule.wero-leg-sepa-instant",
+    "bancontact:rule.card-scheme-processing-model"
+  ],
+  "exceptions": [
+    "Bancontact Company may change the payout frequency after notice.",
+    "A negative balance after chargebacks stops the payout and carries forward until later payments cover it."
+  ],
+  "applies_to": "Bancontact in Belgium, in euro: Bancontact card payments at terminals and online, Mobile Bancontact Transactions in the Bancontact Pay app (person to merchant and person to person), and Bancontact Pro payments settled by Bancontact or by Wero",
+  "caveat": "A SUCCEEDED status means Bancontact Company owes the merchant; the money itself arrives with the next payout, later over weekends.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:hours"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C article 1 (Wero), articles 7.2.1, 7.4, 7.5 and 9.3.2; payouts guide (Payouts, Payment Bulking); SCF response questions 6 a, 9 a and 15 (May 2014); read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the version date of the Merchant T&C and the start date of App T&C version 8.0; lines from the 2014 scheme answer, the developer guides and processors carry their own dates in their Rules.",
+    "source_edition": "Merchant T&C version date 2026-03-01; Bancontact Pay App T&C version 8.0; the scheme's May 2014 SEPA compliance answer; bancontact.com pages; Bancontact Pro developer guides versioned 052025; Stripe and Adyen Bancontact pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Version dated 2026-03-01, read in full. Article 1 defines Wero as based on SEPA instant credit transfer and says nothing about interbank settlement, which fits the inference marking. Article 7.2.1 supports the payer bank crediting a BC account with funds kept apart from BC own funds. Article 7.4 supports bulking per 24 hours after the merchant chosen closing time, payout on the next Working Day, Belgian business days by the article 1 definition, and the right to change payout frequency on prior notice. Article 7.5 supports chargebacks being a right to net with a payment request as the alternative, the negative balance carry-over, and representments being added by default. Article 9.3.2 supports refunds being netted by default. Does not address the 2014 card model or the individual payout product."
+      },
+      {
+        "source": "bancontact:src.portal-payouts-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page read 2026-10-21. Supports payouts by SEPA credit transfer, funds first held in a segregated BC account, the default of one bulked payout the working day after, and individual per-transaction payouts as the only mode for the invoice product. Does not address chargeback or refund netting, Wero interbank settlement or card payments."
+      },
+      {
+        "source": "bancontact:src.scf-response-2014",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Document dated May 2014, read in full 2026-10-21. Question 9 a on page 4 supports the card processing sentence: the three stages can sit with different systems and providers, and the scheme offers a package of the three stages outsourced to a third party. It is a 2014 description and says nothing about how card payments settle today, which the record already marks unverified."
+      }
+    ]
+  }
+}

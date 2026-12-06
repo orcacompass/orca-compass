@@ -1,0 +1,133 @@
+{
+  "uid": "target-tips-reject:MS01",
+  "id": "MS01",
+  "rail": "target-tips-reject",
+  "class": "ReasonCode",
+  "name": "TIPS error with no more specific ISO code",
+  "group": "technical",
+  "summary": "TIPS's fallback code, used where ISO has no code that fits the error. For a payment it means TIPS cannot work out where to deliver it: the creditor BIC has no single delivery address in TIPS's routing table, or, cross-currency, the Entry Leg PSP has none. For an investigation it means the payment exists but has not reached a final status yet. For a balance query it means the request mixed accounts and CMBs. A refused payment is never reserved and settles nothing.",
+  "triggers": [
+    "The creditor BIC has no entry, or more than one, in TIPS's outbound routing table, so TIPS cannot address the payment to the beneficiary side (UDFS section 4.1, check 010006)",
+    "Cross-currency: the Entry Leg PSP has no single entry in that table (UDFS section 4.1, check 090001)",
+    "An investigation on a payment TIPS holds that has not reached a final status (UDFS section 4.1, check 030003)",
+    "A balance query that asks about accounts and CMBs in the same message (UDFS section 4.1, check 070002)"
+  ],
+  "actions": [
+    "Originator side, for a payment: report the routing gap for the beneficiary BIC to its central bank or the beneficiary's bank; the payer's side cannot fix it [Inference]",
+    "Originator side, for an investigation: wait for the payment to reach a final status and ask again [Inference]",
+    "Either side: read the code together with the message that failed, since MS01 alone does not name the cause"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A payment refused for routing settled nothing and can be sent again as a new order once the beneficiary BIC is routable [Inference]; resending at once to the same BIC meets the same check. An investigation refused because the payment is not final can be repeated later."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "payments, recalls, cross-currency returns, investigations and queries on TIPS for euro"
+  },
+  "caveat": "No SCT Inst twin in Orca: the TIPS list marks MS01 as absent from the SEPA document, and sepa-sct-inst holds MS02 and MS03 but not MS01. The TIPS list itself describes MS01 as the generic code for errors ISO has no code for, so later releases may route new errors to it [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.reject-by-tips",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 010006 and 090001; section 2.2.1, Table 22 steps 2 and 2e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.recall-request",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 010006; section 2.3.1, Table 34 steps 2 and 2e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.investigation",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 030003; section 2.4.1, Table 37 step 3"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "target-tips:role.responsible-central-bank",
+      "note": "TIPS applies the check and sends the code automatically; the Guideline makes the participant's central bank the party that rejects (Annex I Part I Article 17(2))."
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.refused-on-arrival-and-reported-at-once"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.one-code-can-stand-for-several-checks",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 010006, 030003, 070002 and 090001; section 4.2.1, row MS01"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.first-failed-check-decides-the-code"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:CNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:AG09"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 4.1, checks 010006 (beneficiary correctly configured), 090001 (Entry Leg PSP correctly configured), 030003 (investigation: payment in final status) and 070002 (query uniformity), each naming MS01; section 4.2.1, row MS01, re-read row by row in a page-layout extraction (comment: generic error where ISO defines no related code; not present in the SEPA document); section 2.2.1, Table 22; section 2.3.1, Table 34; section 2.4.1, Table 37. All read 2026-10-10. Orca's sepa-sct-inst reason-code directory holds no MS01. The name is Orca's label; restated in Orca's own words; no table text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the code; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10 from the UDFS edition describing release R2026.NOV. The R2026.JUN edition, in production on that date, was not read, so whether this code or its checks differ there is [Unverified].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), sections 2.2.1, 2.3.1, 2.4.1, 4.1 and 4.2.1, read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 4.1 checks 010006, 090001, 030003 and 070002 are the checks naming MS01, matching the four triggers (no single outbound routing entry for the creditor BIC, the same for the Entry Leg PSP, an investigation on a payment not yet final, a balance query mixing accounts and CMBs); section 4.2.1 describes it as the generic code where ISO has none and marks it absent from the SEPA document; Table 22, Table 34 and Table 37 support the flows. Orca own SCT Inst list holds MS02 and MS03 but no MS01, as the caveat says."
+      }
+    ]
+  }
+}

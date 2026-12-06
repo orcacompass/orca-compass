@@ -1,0 +1,67 @@
+{
+  "uid": "uk-open-banking:state.vrp-consent-awaiting-authorisation",
+  "id": "state.vrp-consent-awaiting-authorisation",
+  "rail": "uk-open-banking",
+  "class": "LifecycleState",
+  "name": "VRP consent: awaiting authorisation (AWAU)",
+  "summary": "The bank has registered the PISP's copy of the consent and given it a ConsentId, but the payer has not yet confirmed it. Every VRP consent starts here. Nothing can be paid and no funds check answered: both need AUTH. The payer's decision at the bank moves it on, to AUTH if accepted or RJCT if refused or not completed.",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": "Status AWAU in the domestic-vrp-consents resource",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "uk-open-banking:state.vrp-consent-authorised"
+    },
+    {
+      "type": "precedes",
+      "to": "uk-open-banking:state.vrp-consent-rejected"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.a-vrp-consent-moves-through-five-statuses"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.decision-points-the-payer-authorises-a-consent-whole-at-the-bank"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "POST /domestic-vrp-consents; State Model - VRP consents"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "schema OBInternalConsentStatus1Code"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic VRP Consents resource page v4.0.1, POST, funds confirmation and state model; VRP OpenAPI v4.0.1, OBInternalConsentStatus1Code. Read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: domestic-vrp-consents page and VRP OpenAPI 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST and State Model support AWAU as the starting status, funds confirmation answered only for AUTH, and the move to AUTH or RJCT after the payer's decision."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "OBInternalConsentStatus1Code supports AWAU and RJCT as the only values returned on submission. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

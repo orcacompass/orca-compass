@@ -1,0 +1,52 @@
+{
+  "uid": "us-ach:rule.overall-return-rate-threshold",
+  "id": "rule.overall-return-rate-threshold",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Overall return rate level: 15 percent",
+  "statement": "An Originator's rate of debit returns for any reason above 15 percent triggers an inquiry.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "limit": {
+      "rate": 15,
+      "unit": "percent",
+      "measured_over": "debit entries over the preceding 60 days [Unverified]",
+      "text": "15%"
+    }
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the rates block of corpus/us-ach/meta.json and the counts_toward lists of the us-ach codes by the 2026-09 Orca Core migration. No source has been checked for it.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Glossary entries for overall return rate and overall return rate level read. Supports the 15 percent level and that the rate counts debit returns for any reason, with RCK entries left out."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-network-risk-and-enforcement-topics",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Topic 2 on the inquiry process and its FAQs read. Supports the record: the overall return rate level of 15 percent applies to all return reasons on debit entries (RCK left out), and a rate above it starts a preliminary inquiry by Nacha into the Originator or Third-Party Sender without being a rule violation in itself."
+      }
+    ]
+  }
+}

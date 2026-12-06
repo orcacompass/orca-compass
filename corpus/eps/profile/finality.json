@@ -1,0 +1,73 @@
+{
+  "uid": "eps:finality",
+  "id": "finality",
+  "rail": "eps",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is an eps payment final, and can it be reversed?",
+  "statement": "The eps documents describe reporting and do not say when a payment becomes final. The debtor bank may send status OK only after the buyer has authorised the transfer and the merchant has answered the vitality check, and it sends OK when the transfer is settled (IG sections 7.1.7, 7.1.10 and 7.1.11); Orca reads that as the money having left the buyer's account by the time OK is sent [Inference]. Under a guaranteed merchant contract the bank also stands behind that OK. The guideline defines no message to undo a payment once OK is sent. Orca expects finality, return and recall after OK to follow the SEPA credit transfer scheme, or SCT Inst where the bank executes instantly [Inference: no eps document says so; IG section 9.1 only maps fields onto pacs.008].",
+  "rules": [
+    "eps:rule.ok-only-after-authorisation-and-vitality-check",
+    "eps:rule.guarantee-on-ok",
+    "eps:rule.vok-without-guarantee",
+    "eps:rule.no-cancel-after-ok",
+    "eps:rule.funds-move-as-sepa-credit-transfer"
+  ],
+  "exceptions": [
+    "UNKNOWN is not a refusal: the Scheme Operator writes it when the bank's confirmation is late, and the transfer may already have been executed.",
+    "VOK, given where the merchant contract is not guaranteed or a future date is set, reports a payment that will be executed but carries no bank guarantee [Inference from IG section 7.1.12].",
+    "If the bank cannot deliver its confirmation in three attempts, the transfer stands even though the merchant was not told."
+  ],
+  "applies_to": "eps payments (eps-Überweisung) routed through PSA's Scheme Operator under eps protocol versions 2.4 to 2.7, and eps refunds from protocol 2.6",
+  "caveat": "The guarantee is contractual: the guideline says the guaranteed option is handled by the eps merchant contract (IG section 7.1.12), so a processor summary that calls EPS guaranteed without that condition says more than the standard does. Orca did not read any merchant contract; none was among the documents on PSA's download list when it looked on 2026-10-19. The guideline says the bank sends only OK or NOK, yet its status table gives VOK; who writes VOK is not stated [Unverified].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), sections 1.2, 5, 6.2.2.5, 6.2.2.7, 6.3.1, 6.4 to 6.13, 7.1 and 9.1, read 2026-09-19. The SCT layer rests on the linked SEPA facts and their own sources.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published that day. The SEPA layer is dated in the linked sepa-sct and sepa-sct-inst facts.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as the Rules cite them, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Sections 7.1.7, 7.1.10 and 7.1.11 support the order of authorisation, vitality check and settlement before OK and the base of the marked inference on money leaving the account; section 1.2 and the 7.1.12 table support the bank standing behind OK only under a guaranteed merchant contract and VOK sitting with a non-guaranteed one; 7.1.13 supports the three attempts and the transfer standing though the merchant is not told; 6.2.2.7 supports the OK or NOK only note and the VOK listing; 6.2.2.11 supports UNKNOWN written by the Scheme Operator; 9.1 maps fields onto the interbank pacs.008 and says nothing on finality, as the record states. No finality statement or undo message was found in the guideline, matching the opening negative claim. The SCT follow-on is the record's own marked inference."
+      },
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Supports only the record's scope line: the foreword makes protocol version 2.6 a precondition for a refund. It defines refunds as a new payment order from the merchant account, not an undo message, consistent with the record saying no message undoes a payment."
+      }
+    ]
+  }
+}

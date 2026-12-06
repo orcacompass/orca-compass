@@ -1,0 +1,71 @@
+{
+  "uid": "target-tips-reject:rule.first-failed-check-decides-the-code",
+  "id": "rule.first-failed-check-decides-the-code",
+  "rail": "target-tips-reject",
+  "class": "Rule",
+  "name": "One failed message, one code: the first check it fails",
+  "statement": "When TIPS turns a message down it reports one code, belonging to the first of its checks that the message did not pass. Each kind of message (a payment, a beneficiary answer, a recall, a recall answer, a cross-currency return, an investigation) meets its own fixed sequence of checks, and processing stops at the first failure, so a message with two faults is reported only for the one met first. The code goes in a payment status report to the technical sender of the failed message, and for two cases TIPS reports further. If a reserved payment never gets a beneficiary answer in time, both sides are told. If TIPS refuses a beneficiary answer while the payment is still reserved, it also releases the funds and sends the originator side a report carrying the code. For the checks Table 22 lists for an answer (access rights, the instructing party, a pending payment and, for a positive answer, the beneficiary-side timeout), the table ends the payment Failed. A late answer that finds nothing reserved is reported to its sender alone. One case is not settled by the source: a beneficiary answer that arrives after the time-out while the funds are still reserved. Table 22 (step 14e) says Failed, but the worked example in UDFS 2.2.1.2.6 shows the payment turned Expired, with AB05 to the originator side and TM01 to the beneficiary side (the codes the beneficiary-side timeout check 010002 in section 4.1 assigns), and the status model of UDFS 1.5.2.1 (Figure 6 and its list) sends a missing beneficiary reply to Expired and an error after a beneficiary answer to Failed. The UDFS tables on one side and its worked example on the other differ on this point, one part of the same source against another, and the UDFS does not say which governs [Unverified which governs]; the status model does not name the late-answer case itself, and the AB05 and TM01 pair comes only from the example and from check 010002. A payment refused before any money is reserved ends Expired if it failed the time check and Failed for any other check. The two code lists of UDFS section 4.2 are called exhaustive for the codes TIPS generates; the reason in a refusal that the beneficiary side itself sends is not among them, and TIPS passes that refusal on to the originator side.",
+  "rests_on": "rule",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "instant payments and the messages that follow them (beneficiary answers, recalls and recall answers, cross-currency returns, investigations) settled or handled on TIPS for euro"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips-reject:src.tips-udfs-r2026-nov",
+      "section": "section 2.2.1, Table 22 steps 2e, 5e, 7e, 13e, 14e and 15e; section 2.2.1.1, Table 23 steps 3, 3a, 4 and 5; example 2.2.1.2.6 (Beneficiary side timeout); section 1.5.2.1 with Figure 6 and its status list; section 2.3.1, Table 34 steps 2e, 6e, 7e and 12e; section 2.3.3, Table 36 step 2e; section 2.4.1, Table 37 steps 2e to 4e; section 1.5.2 Table 14 (Beneficiary Reply row); sections 4.1, 4.2.1 and 4.2.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips-reject:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 17(2); Appendix I section 6"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.responsible-central-bank"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.messages-how-a-rejection-is-reported"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:exc.negative-beneficiary-reply"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV: Table 22 in section 2.2.1 (each error step stops at the first negative check and reports to the sender's DN; step 2e sets Expired for the originator-side time check and Failed otherwise; steps 14e and 15e release the reserve, set Failed and report to the originator DN once a beneficiary answer has failed its checks and the pending payment exists), Table 23 in section 2.2.1.1 (a time-out reports to both DNs; a late answer is reported to its sender only), Table 34 in section 2.3.1, Table 36 in section 2.3.3 and Table 37 in section 2.4.1 (the same stop-at-first-failure for recalls, recall answers, returns and, per payment referenced, investigations), section 1.5.2 Table 14 (a negative beneficiary answer is forwarded to the originator side), section 4.1 (each check names its code) and sections 4.2.1 and 4.2.2 (each list called exhaustive). Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part I Article 17(2) and Appendix I section 6 (rejection reported in a pacs.002 as UDFS chapter 4.2 describes). Example 2.2.1.2.6 (a beneficiary answer arriving after the timeout while the payment is Reserved: transaction turned Expired, AB05 to the originator side, TM01 to the beneficiary side) and the status model in section 1.5.2.1 (Figure 6 and its list: missing beneficiary reply to Expired; an error after a beneficiary answer to Failed; the model does not carry reason codes) were re-read 2026-10-10 against Table 22 step 14e (Failed), and they differ; the UDFS does not resolve it. The AB05 and TM01 pair for this case is read from the example and from the beneficiary-side timeout check 010002 in section 4.1. All read 2026-10-10. That a message with two faults is reported for the first only is Orca's consequence of the stop-at-first-failure wording. Restated in Orca's own order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the checks; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read, so whether its checks or codes differ is [Unverified]. The Guideline provisions cited apply from 2023-03-20 (consolidated text, Article 25(2) and (3)).",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

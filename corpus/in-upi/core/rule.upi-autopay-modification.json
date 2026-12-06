@@ -1,0 +1,53 @@
+{
+  "uid": "in-upi:rule.upi-autopay-modification",
+  "id": "rule.upi-autopay-modification",
+  "rail": "in-upi",
+  "class": "Rule",
+  "name": "UPI AutoPay: changing a live mandate's amount or payee",
+  "statement": "A registered AutoPay mandate can be changed without being cancelled and set up again, and the change leaves it live [Inference: the circular treats amount, end date and payee UPI ID as changes to a mandate and defines no modified or pending state]. The amount is changed on the merchant's side: the payee PSP must see that its merchants give the customer a way to do it. The end date is changed through the customer's bank, under the validity rule. The merchant's own UPI ID on a mandate is different: a merchant may move to a new UPI ID while keeping its merchant identifier code and every other mandate term, but the payee PSP may let the payee UPI ID on an active mandate change only when a regulator directs it or the payee PSP stops offering the service.",
+  "rests_on": "rule",
+  "facet": "consumer-law",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.npci-upi-consolidated-circular-2026",
+      "section": "sections 14.16, 14.17, 14.24.6 and 14.24.7"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.merchant",
+      "note": "sections 14.17 and 14.24.7 put the duty on the payee PSP, acting through or on its merchants; Orca holds no separate Role for a payee PSP"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.remitter-bank",
+      "note": "section 14.16, changing the validity period"
+    },
+    {
+      "type": "applies_to",
+      "to": "in-upi:txn.recurring"
+    }
+  ],
+  "basis": {
+    "sources": "NPCI/UPI/CC/01 version 1.0 of 18 September 2026, sections 14.16, 14.17, 14.24.6 and 14.24.7, read 2026-09-24. That a modified mandate stays live rather than passing through a state of its own is [Inference]: the circular names modification as an operation that must be notified (section 14.3) and defines no pending or modified status. Whether an amount change needs the customer's additional factor of authentication is not stated in the circular; the Reserve Bank's E-mandate Framework 2026 requires it for a modification (in-upi:rule.e-mandate-registration-and-withdrawal).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-24 from NPCI's UPI Consolidated Circular version 1.0, read from a copy the maintainer saved from npci.org.in on 2026-09-23 because a plain automated request to its website answered HTTP 403 on 2026-09-20 and 2026-10-04 (an observation about Orca's access). The date is the circular's issue date. The circular consolidates Operating Circulars issued up to 31 July 2026 and says it changes none of their effective dates; those circulars were not read, so the rule may have applied earlier.",
+    "source_edition": "NPCI/UPI/CC/01, UPI Consolidated Circular version 1.0, issued 18 September 2026; copy saved 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V11-sonnet-2026-10-04",
+        "notes": "Read from the saved PDF copy of NPCI/UPI/CC/01 version 1.0, 54 pages. Section 14.16 puts the facility to change the validity period or end date on the remitter bank; section 14.17 makes the payee PSP responsible for merchants offering the customer a way to change the amount; section 14.24.6 lets a merchant update its own UPI ID without altering the merchant identifier code or other mandate terms; section 14.24.7 allows the payee UPI ID on an active mandate to be updated only for a regulatory direction or the payee PSP ending its service. Section 14.3 lists modification among the operations that must be notified, and the circular defines no modified or pending status, which is the basis of the marked inference that a change leaves the mandate live; the circular states no general rule on this, so that sentence is judged only for contradiction and none was found. The circular does not say whether an amount change needs the extra factor. The circular's footnote says it leaves the effective dates of earlier Operating Circulars unchanged, which supports the note on the date."
+      }
+    ]
+  }
+}

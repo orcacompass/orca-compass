@@ -1,0 +1,71 @@
+{
+  "uid": "bancontact:rule.refund-api-conditions",
+  "id": "rule.refund-api-conditions",
+  "rail": "bancontact",
+  "class": "Rule",
+  "name": "When a merchant may refund through the API",
+  "statement": "A merchant may refund a payment through the Refund API only if its payments are bulked, it has implemented JSON Web Signatures, and Bancontact Company's support has activated the create refund endpoint. The payment must be SUCCEEDED and created no more than one year before; the refund may be full or partial and needs no reason. The merchant sets an idempotency key per refund: the same key when retrying after a 4xx or 5xx error, a new one for a deliberate second refund of the same payment.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "article 1, definition of Refund"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "articles 9.3.1 to 9.3.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-refunds-052025",
+      "section": "Introduction; Create Refund"
+    },
+    {
+      "type": "part_of",
+      "to": "bancontact:exc.refund"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.mobile-p2m"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.pro-wero"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C articles 1 and 9.3; refunds guide; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Merchant T&C with version date 2026-03-01. The date is that edition's version date; the provision may be older, and when it first applied was not traced [Unverified].",
+    "source_edition": "General Terms and Conditions, Merchants (Bancontact Pro Acceptance Service), version date 2026-03-01 (file name 260129), English PDF of 20 pages, read in full 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 1 definition of Refund and articles 9.3.1 to 9.3.3, re-read on 2026-10-21. Supports, in the record's order: the Refund API is available only where payments are bulked and the merchant has implemented digital signatures and integrated the API (9.3.1); the payment must have status Succeeded and be no more than one year old (9.3.3); a refund may be full or partial and the merchant may make it for any reason (9.3.2). The activation by support and the idempotency key rules rest on the refunds guide recorded here."
+      },
+      {
+        "source": "bancontact:src.portal-refunds-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Introduction and Create Refund sections of the Refunds guide, re-read on 2026-10-21. Supports the record's activation and retry claims: the create refund endpoint needs a JSON Web Signature and activation by Bancontact Company's support team; the payment must be SUCCEEDED; the same idempotency key is kept when retrying after a 4xx or 5xx failure and changed when deliberately making another refund on the same payment."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "uid": "uk-chaps:exc.sender-cancels-an-unsettled-payment",
+  "id": "exc.sender-cancels-an-unsettled-payment",
+  "rail": "uk-chaps",
+  "class": "Exception",
+  "name": "Sender cancels a payment before it settles",
+  "summary": "A sending Direct Participant withdraws a CHAPS payment that has not yet settled, for example one waiting in the liquidity saving queue. It can do so until RTGS changes the payment's status to settling; after that neither it nor anyone else can revoke it (RM 9.2(b); PFMI 2023 key consideration 8.3, which predates the April 2025 change to section 9). Separately, Direct Participants must agree bilaterally with each other how they exchange query and cancellation messages that move no money (RM 26.7). The Bank plans to add an optional automated route in its ISO 20022 release scheduled for November 2026: a camt.056 request to cancel an unsettled CHAPS payment, aimed especially at forward-dated and timed payments, answered by RTGS with a camt.029 (CR Dec 2025 pages 2 and 20).",
+  "money_moves": false,
+  "outcome": "The payment never settles and no money moves; once the payment shows as settling this path is closed.",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+      "section": "9.2(b), 26.7"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-rtgs-chaps-pfmi-self-assessment-2023",
+      "section": "Principle 8, key consideration 8.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-iso20022-change-request-nov-2026-chaps-dps",
+      "section": "pages 2 and 20"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-news-november-2026-release-deferred-2026-08-27",
+      "section": "whole statement (currency note only)"
+    },
+    {
+      "type": "initiated_by",
+      "to": "uk-chaps:role.direct-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-chaps:role.direct-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-chaps:rule.finality-no-one-can-revoke-a-payment-once-rtgs-shows-it-settling"
+    }
+  ],
+  "basis": {
+    "sources": "CHAPS Reference Manual (30 June 2026), sections 9.2(b), 26.7; RTGS and CHAPS PFMI self-assessment (as at 31 October 2023), Principle 8, key consideration 8.3; ISO 20022 change request for November 2026, CHAPS DPs (as at 19 December 2025), pages 2 and 20, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-04-28",
+    "effective_to": null,
+    "effective_note": "The change control register records that the version effective 2025-04-28 aligned section 9's finality definitions with the renewed RTGS service, and that the 30 June 2026 version changed only sections 33 to 35 and three glossary terms, so section 9 as read has applied since 2025-04-28. The self-assessment describes the service as at 31 October 2023, before the renewed RTGS service the Reference Manual was aligned to in April 2025 (change control register, row effective 28/04/25). The camt.056 route is planned for the release scheduled for November 2026 and is not in force at the snapshot. Watch note, 2026-10-26: on 27 August 2026 the Bank deferred its whole November 2026 RTGS standards release, CHAPS messaging changes included, after Swift postponed its own release, and gave no revised date; its ISO 20022 page (last updated 27 August 2026) expects the November 2026 changes to move into the November 2027 scope, subject to confirmation. The summary's November 2026 date is therefore the December 2025 plan, not a live date; no go-live for camt.056 is confirmed in any source read.",
+    "source_edition": "CHAPS Reference Manual, version 30 June 2026 (DocID E#00094); Bank of England self-assessment of the RTGS and CHAPS services against the PFMI 2023, as at 31 October 2023, published September 2024 (web page last updated 27 January 2025); Bank of England, ISO 20022 Change Management, November 2026: CHAPS DPs, planned changes as at 19 December 2025; all read 2026-10-25; Bank of England news of 27 August 2026 on the delay to the November 2026 RTGS standards release, read 2026-10-26",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Sections 9.2(b) and 26.7 support revocation closing at the settling status and the bilateral agreement on query and cancellation messages."
+      },
+      {
+        "source": "uk-chaps:src.boe-rtgs-chaps-pfmi-self-assessment-2023",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Principle 8 key consideration 8.3 supports cancellation of unsettled payments, including queued ones, as described at 31 October 2023, and the record notes this predates the April 2025 change to section 9."
+      },
+      {
+        "source": "uk-chaps:src.boe-iso20022-change-request-nov-2026-chaps-dps",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Pages 2 and 20 support the planned optional camt.056 cancellation request for unsettled, especially forward-dated and timed, payments, answered by camt.029, in the release scheduled for November 2026. The final date and scope remain a plan."
+      }
+    ]
+  }
+}

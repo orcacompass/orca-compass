@@ -1,0 +1,70 @@
+{
+  "uid": "klarna-dispute:rule.dispute-fee-for-merchants-with-a-direct-agreement",
+  "id": "rule.dispute-fee-for-merchants-with-a-direct-agreement",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "Klarna's dispute fee: charged to direct-agreement merchants on certain lost cases, doubled above a 1.5 percent escalation rate",
+  "statement": "Klarna charges its own dispute fee only to Klarna Payments merchants that hold a direct agreement with Klarna; a merchant integrated through a payment service provider is not charged by Klarna directly, though the provider may pass fees on. The fee is applied when Klarna's investigation is complete and the dispute is closed, and only where the closing reason is one Klarna lists as fee-bearing: no fee is charged when the customer fails to supply what is needed, is found at fault, or cancels, among other closing reasons. The standard fee is per lost case and set per market; examples are USD 15 in the United States, CAD 20 in Canada, EUR 15 in the euro markets Klarna lists, GBP 10 in the United Kingdom, and SEK 150 in any market not in the table. An excessive fee of twice the standard applies to a merchant id whose escalation rate (escalated disputes of all types in a month divided by captures that month) is above 1.5 percent for three months running on more than 100 orders, and falls back to standard after three months below. Each merchant id is measured on its own.",
+  "rests_on": "guidance",
+  "parameters": {
+    "fee": {
+      "amount": 15,
+      "currency": "EUR",
+      "per": "entry",
+      "paid_by": "klarna-dispute:role.merchant",
+      "received_by": "klarna-dispute:role.klarna",
+      "text": "per lost case on a fee-bearing closing reason; EUR 15 standard in the euro markets Klarna lists, other markets in their own currency (for example USD 15, CAD 20, GBP 10, SEK 150 for unlisted markets); twice the standard as the excessive fee"
+    },
+    "limit": {
+      "rate": 1.5,
+      "unit": "percent",
+      "measured_over": "escalated disputes over captures per month, per merchant id, three consecutive months, more than 100 orders",
+      "kind": "threshold",
+      "text": "above 1.5 percent for three months running on more than 100 orders triggers the excessive fee"
+    }
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Klarna Payments merchants with a direct agreement with Klarna; not charged by Klarna directly to merchants on a payment service provider"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+      "section": "Dispute fees; Dispute Fee Structure; Excessive Dispute Fee Criteria; When Dispute Fees Are Charged; Dispute fee per market"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V3 guide, dispute fees, read 2026-10-25. Amounts and the rate are facts from the page; five markets are named as examples out of the table's full list. The V4 dispute fee page was not opened.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Dispute fees section supports the fee applying to Klarna Payments merchants with a direct agreement and not charged directly to payment service provider merchants, the timing at closure, the no-fee closing reasons, the standard and doubled fee, the 1.5 percent three month and 100 order test per merchant id, and the example amounts for US, Canada, euro markets, UK and unlisted markets. The amounts come from the V3 guide; the V4 fee page was not read and the record's basis says so."
+      }
+    ]
+  }
+}

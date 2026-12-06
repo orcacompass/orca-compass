@@ -1,0 +1,53 @@
+{
+  "uid": "rtp:exc.request-for-payment-warranty-claim",
+  "id": "exc.request-for-payment-warranty-claim",
+  "rail": "rtp",
+  "class": "Exception",
+  "name": "Request for Payment warranty claim",
+  "summary": "The bank whose customer paid a Request for Payment claims, starting with a camt.056, that the bank which sent the request broke the Request for Payment warranty.",
+  "money_moves": true,
+  "outcome": "If the claim is conceded or lost in TCH arbitration, the responding payment goes back to the claimant bank, which credits its customer.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "rtp:role.bank-whose-customer-paid-the-request-for-payment"
+    },
+    {
+      "type": "decided_by",
+      "to": "rtp:role.bank-that-sent-the-request-for-payment"
+    },
+    {
+      "type": "decided_by",
+      "to": "rtp:role.tch",
+      "note": "Only when the claim goes to TCH arbitration"
+    }
+  ],
+  "basis": {
+    "sources": "Written by the 2026-09 Orca Core migration from the rtp and rtp-return-request records whose lines name this path; no source was opened for this record. [Unverified]",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC); TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (guidance); TCH RTP Rules Interpretation, Fraud Reporting and Acting on Alerts, dated 2026-09-14",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Rule VII.C.3.a supports the claim being started by the bank whose customer paid, using the Request for Return of Funds message; VII.C.6 and VII.C.7 support the sending bank deciding whether to pay and TCH deciding in arbitration; VII.C.6.d and VII.C.7.d support the outcome that the responding payment goes back and the claimant bank credits its customer. Unchanged in the edition effective 2026-10-04, which adds an RTP/Zelle Messages carve-out that the record does not mention."
+      },
+      {
+        "source": "rtp:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "The use case page supports the Request for Return of Funds message being the camt.056. Guidance, not a rule."
+      }
+    ]
+  }
+}

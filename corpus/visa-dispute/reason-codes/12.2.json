@@ -1,0 +1,200 @@
+{
+  "uid": "visa-dispute:12.2",
+  "id": "12.2",
+  "rail": "visa-dispute",
+  "class": "ReasonCode",
+  "name": "Incorrect Transaction Code",
+  "group": "administrative",
+  "summary": "Processing-error dispute where a transaction went through as the wrong type: a credit posted as a debit, a debit posted as a credit, or a credit refund processed where a Reversal or an Adjustment should have been used.",
+  "triggers": [
+    "A debit was processed as a credit, or a credit as a debit",
+    "A credit refund was processed instead of a Reversal or an Adjustment (an exchange-rate shortfall for the cardholder is one illustration the rules give, not a requirement)"
+  ],
+  "actions": [
+    "Issuer: for a reversed-direction error, dispute twice the Transaction amount; this is the one condition where a dispute may exceed the Transaction amount (VR 11.9.1.2, Table 11-53, ID# 0030281; VR 11.4.1, ID# 0030217)",
+    "Issuer: for a refund used instead of a reversal, dispute only the gap between the refund and the original debit, explain why the refund was an error, and give the dates of the original and the credit (VR 11.9.1.5, Table 11-56, ID# 0030283)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry here means the Acquirer's right to contest. The Acquirer answers with a dispute response; the Issuer may reply with a pre-arbitration attempt, the Acquirer accepts it or declines it, and a case still open goes to arbitration filed by the Issuer (VR 11.2.3, Table 11-2, ID# 0030213). For 12.2 the dispute response may, for a wrong-direction error, prove with a receipt or other record that the Transaction code was right or show an unaddressed merchant credit or reversal; for a refund used instead of a reversal, it may show an unaddressed reversal or give the reason a credit was used (VR 11.9.1.6, Table 11-57, ID# 0030284). An Acquirer may answer a dispute only once, and a merchant must not put a disputed and returned transaction through again; it may still seek payment from the customer outside the Visa system (VR 11.2.1, ID# 0030211; VR 5.10.1.2, ID# 0003022)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions"
+  },
+  "caveat": "The only invalid case listed is a Mobile Push Payment Transaction (VR 11.9.1.3, Table 11-54, ID# 0030551). A T&E Transaction may be disputed under this condition only if the Transaction amount or the partial Dispute amount is at least USD 25 or the local equivalent; the minimum does not apply to Brazil domestic Installment Transactions (VR 11.4.3, Table 11-5, ID# 0030219). Day counts are calendar days unless stated, and the processing date of the event that starts a count is not itself counted (VR 11.2.1, ID# 0030211).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-attempt"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.arbitration"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-nigeria-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-12-2-credit-refund-in-place-of-a-reversal",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.9.1.4, Table 11-55"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-nigeria",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.arbitration-filing-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:12.5"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.6"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition: VR 11.9.1.1 to 11.9.1.6 (ID# 0030280, 0030281, 0030551, 0030282, 0030283, 0030284), Tables 11-52 to 11-57; VR 11.4.1 (ID# 0030217); VR 11.4.3, Table 11-5 (ID# 0030219); VR 11.2.1 (ID# 0030211); VR 11.2.3, Table 11-2 (ID# 0030213, stage deadlines and country notes); VR 5.10.1.2 (ID# 0003022); VR 11.6.1, Table 11-7 (ID# 0030222, region labels).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Rules as in the 18 April 2026 edition of the Visa rules. Each rule cited carries its own last-updated month in its ID# footer, which the watch compares edition to edition. The next edition is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition (Visa Public), https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-dispute:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 from the public PDF of the 18 April 2026 edition: 11.9.1.1 to 11.9.1.6 (Tables 11-52 to 11-57), 11.4.1, 11.4.3 (Table 11-5), 11.2.1, 11.2.3 (Table 11-2), 5.10.1.2, 11.6.1. Supports the three grounds in the summary and triggers, with the exchange-rate shortfall correctly treated as an example and not a condition (Table 11-52), the double-amount rule for reversed direction and the only exception to the amount ceiling (Table 11-53 and 11.4.1), the gap-only amount for a refund used in place of a reversal, the explanation and dates the issuer supplies (Table 11-56), the dispute response routes for each ground (Table 11-57), the 30, 30, 30 and 10 day cycle (Table 11-2), Mobile Push Payment as the only invalid case (Table 11-54), the USD 25 T&E minimum with the Brazil installment carve-out (Table 11-5), and one response only with no resubmission of a returned transaction. The 120 day limit measured from the credit refund date for the refund ground rests on Table 11-55, and the issuer-side 11.9.1.5 cite on the gap-only action is imprecise because that limit sits in Table 11-53."
+      }
+    ]
+  }
+}

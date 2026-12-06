@@ -1,0 +1,170 @@
+{
+  "uid": "ke-mpesa-result:R000001",
+  "id": "R000001",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Original payment already reversed",
+  "group": "administrative",
+  "summary": "M-Pesa refused a reversal because the payment named by the TransactionID (the M-Pesa receipt number) has already been reversed. Safaricom sends it in the result callback of the Reversal API.",
+  "triggers": [
+    "Reversal: the receipt number given has already been reversed (Reversal Result Codes, row R000001)",
+    "A second reversal request sent for the same payment, for example after a callback went missing [Inference]"
+  ],
+  "actions": [
+    "Do not reverse again; check the earlier reversal's result, by Transaction Status if its callback did not arrive (Transaction Status FAQ 2)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Never resend: the payment is already reversed, and a fresh request for the same receipt will be refused again."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.customer-to-paybill",
+      "ke-mpesa:txn.customer-to-till",
+      "ke-mpesa:txn.mpesa-express-payment"
+    ],
+    "excludes": [],
+    "text": "Reversals of customer to business payments (Paybill, Till, M-Pesa Express)"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. ",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.reversal-of-a-customer-payment-by-the-organisation",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row R000001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "FAQ 2"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row R000001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "FAQ 2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.return-no-time-limit-is-stated-for-a-reversal",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row R000001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "FAQ 2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.return-the-reversal-api-reverses-payments-an-organisation-received",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row R000001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "FAQ 2"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-paybill",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row R000001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "FAQ 2"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-till",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row R000001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "FAQ 2"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.mpesa-express-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row R000001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "FAQ 2"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ke-mpesa-result:R000002"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja Reversals page, Result Codes, row R000001; Daraja Transaction Status page, FAQ 2, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja Transaction Status page (undated, unversioned; page text SHA-256 6f06deb84d42ed08fc849d39e44d76bc62c39fd14b7f90c69bcced6d4b649417, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row R000001, supports the code value, the Reversal API, and the meaning that the receipt number given was already reversed. The overview and use cases support that the API reverses customer to business payments to a Paybill or Till. The page lists no other code of this kind and says nothing of retry; the record's retry line follows from the meaning. Page text unchanged against the recorded SHA-256; undated."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-transaction-status",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Use Cases section supports querying a transaction whose callback is delayed, and FAQ 2 supports that a reversal can be queried, which together support the record's action of checking the earlier reversal by status query. Page text unchanged against the recorded SHA-256; undated."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "FAQ 7 supports that an M-Pesa Express payment can be reversed through the Reversal API, which supports listing M-Pesa Express among the payment types the record applies to. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

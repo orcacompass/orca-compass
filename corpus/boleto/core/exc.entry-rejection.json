@@ -1,0 +1,51 @@
+{
+  "uid": "boleto:exc.entry-rejection",
+  "id": "exc.entry-rejection",
+  "rail": "boleto",
+  "class": "Exception",
+  "name": "Title entry rejected by the issuing bank",
+  "summary": "When a beneficiary sends a title for registration in a CNAB240 remittance file, the bank may answer with movement code 03 (entry rejected) and up to five occurrence reasons from list A of field C047. The standard's events table treats the return as a positive or negative answer to the bank's acceptance of the title. A rejection is a file answer about the entry, not a payment, so no money moves. What the beneficiary does next is not stated; correcting the data and sending the title again is the likely course [Inference].",
+  "money_moves": false,
+  "outcome": "The bank reports the title as rejected at entry, with up to five reasons. The standard does not say whether a rejected title can still be presented or paid: field C044 also has a code for settlement of a title not registered with the bank, so an unregistered title is not necessarily unpayable [Inference].",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "boleto:role.issuing-institution"
+    },
+    {
+      "type": "decided_by",
+      "to": "boleto:role.issuing-institution"
+    },
+    {
+      "type": "governed_by",
+      "to": "boleto:rule.entry-rejection"
+    },
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.febraban-cnab240-v11-0",
+      "section": "3.2.1 events (p. 66); C044 (pp. 177 to 178); C047 list A (pp. 179 to 181)"
+    }
+  ],
+  "basis": {
+    "sources": "CNAB240 v11.0 3.2.1, C044 and C047, read 2026-09-19. A bank-to-client file standard. The events-table wording and the C044 code for an unregistered title (code 17) are from the 2026-10-21 re-check validator's reading of the same edition; the fixer did not open them.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-11",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from CNAB240 version 11.0, which Febraban marks preliminary (5.2). The date is that edition's date; the fields and codes cited are older, and when each first appeared was not traced.",
+    "source_edition": "Layout Padrão Febraban 240 posições, version 11.0 of 2026-09-11, marked preliminary; PDF of 260 pages, relevant sections read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.febraban-cnab240-v11-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Reread 2026-10-21 against every part of the record. The events table in 3.2.1 (p. 66) supports the return being a positive or negative answer on title entry. C044 (pp. 177 to 178) supports movement code 03 as the rejection and code 17 as settlement of a title not registered with the bank. C047 list A (pp. 179 to 181) and its lead text support up to five occurrence reasons. The standard gives no rule on whether a rejected title can still be presented or paid, so the record marks those consequence lines as inference. File matches the recorded edition by size and SHA-256."
+      }
+    ]
+  }
+}

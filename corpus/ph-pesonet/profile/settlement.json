@@ -1,0 +1,105 @@
+{
+  "uid": "ph-pesonet:settlement",
+  "id": "settlement",
+  "rail": "ph-pesonet",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and where do PESONet payments settle between institutions?",
+  "statement": "PESONet is a deferred net settlement system with three batch cycles each banking day. The switch, run by the Philippine Clearing House Corporation (since 2026-06-01 a trading name of Payments Network of the Philippines, Inc., which absorbed it; BSP Circular Letter CL-2026-029), nets each cycle's instructions and sends the net result to the BSP's Peso RTGS, where it settles in the participants' prefunded demand deposit accounts. A participant short of funds must top up before the cut-off or within a grace period; if it does not, all its instructions are dropped from that cycle and the net result is recomputed without them. Only after settlement does the switch release the files that let receiving institutions credit their customers.",
+  "rules": [
+    "ph-pesonet:rule.settlement-operator-and-venue",
+    "ph-pesonet:rule.settlement-prefunded-accounts-at-the-bsp",
+    "ph-pesonet:rule.settlement-how-the-switch-checks-funding",
+    "ph-pesonet:rule.settlement-when-a-participant-is-short",
+    "ph-pesonet:rule.settlement-three-cycles-a-day",
+    "ph-pesonet:rule.settlement-reserves-and-surplus-funds",
+    "ph-pesonet:rule.settlement-what-is-not-public"
+  ],
+  "exceptions": [
+    "The RTGS can reject the switch's instruction, for example after the settlement cut-off or with an invalid account (BSP ISO 20022 rulebook v1.6, sec. 4.26).",
+    "The BSP may act against a participant that breaches the settlement arrangement regardless of ACH sanctions (MORPS sec. 701.2, closing paragraph).",
+    "The 2018 BSP FAQ describes PCHC as switch operator for a two-year transitional period and one cycle a day; both statements are out of date (BSP PESONet FAQ, 2018; CL-2022-055; BSP PESONet 3MBS FAQ, 2024)."
+  ],
+  "applies_to": "interbank settlement of obligations arising from PESONet transfers among direct participants and settlement sponsors holding demand deposit accounts at the BSP",
+  "caveat": "A missed funding call by one participant does not stop a cycle; it removes that participant's payments from it. [Inference: a customer whose bank misses funding sees a delayed or returned transfer, not a settlement failure.]",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:participants"
+    }
+  ],
+  "basis": {
+    "sources": "BSP Manual of Regulations for Payment Systems, updated December 2025 (https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf), secs. 701 and 1203.4; BSP Circular No. 980 (2017); Circular No. 1135 (2022, https://www.bsp.gov.ph/Regulations/Issuances/2022/1135.pdf); BSP Circular Letter CL-2022-055; BSP ISO 20022 rulebook v1.6 (https://www.bsp.gov.ph/PaymentAndSettlement/ISO20022-Rulebook.pdf); BSP PESONet 3MBS FAQ as of 2024-08-27 (https://www.bsp.gov.ph/PaymentAndSettlement/FAQs_3MBS_of_the_PESONet.pdf); BSP PESONet FAQ 2018; PPMI PESONet page and News and Updates page (https://www.philpayments.org.ph). Read 2026-09-18. Circular No. 1196 has no text layer and was not read. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail lines 0, 1, 2, 3 and 5 followed the clause order of Circular No. 980 Appendix part D item f and of MORPS sec. 701.2 items a to g and sec. 701.4; each was read beside the section it cites, fetched from bsp.gov.ph and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited by fixer F56 on 2026-10-12 to meet the V30 finding (the caveat on what a customer sees was unmarked, and what Circular No. 1196 changed is now read), from MORPS (updated December 2025) sec. 701.2 and Circular No. 1196 (page images and signature field), fetched again that day by a plain compressed request; the edited sentences are in Orca's own structure. The record was and stays draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-07-08",
+    "effective_to": null,
+    "effective_note": "Three daily cycles since 2024-07-08 (BSP 3MBS FAQ). The batch settlement rules date from Circular No. 1135 (signed 2022-01-21). Circular No. 1196 (2024, digitally signed 2024-06-27), read from its page images on 2026-10-12, amends only MORPS sec. 701.2 items b and e: separate settlement accounts for instant and batch payments unless the BSP approves a single one.",
+    "source_edition": "MORPS updated December 2025; BSP PESONet 3MBS FAQ as of 2024-08-27; BSP ISO 20022 rulebook v1.6",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Re-read 2026-10-12, sec. 701.2. Supports prefunded BSP demand deposit accounts for net clearing obligations, the switch comparing positions to balances each cycle, a short participant funding before the cut-off or within the agreed grace period, the switch dropping all its instructions from the cycle's net results and reprocessing to a revised net settlement report excluding them, and the closing paragraph keeping BSP enforcement open despite ACH sanctions. Circular No. 1196 is separately confirmed to amend only items b and e."
+      },
+      {
+        "source": "ph-pesonet:src.ppmi-news-and-updates-page",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms PESONet's 2024 key milestones included the transition to a single DDA and three daily clearing cycles, supporting the record's claim that PESONet moved to a single settlement account in 2024."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-circular-1196-settlement-amendments",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12 from the two page images. Supports the circular amending only sec. 701.2 items b and e on separate or single settlement accounts for instant and batch payments unless the BSP approves otherwise, as the record's currency note says."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-pesonet-faq-2018",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12. Supports settle before clear, with net settlement through the BSP demand deposit accounts succeeding for all participants before the switch releases the inward clearing file, credit by receiving institutions starting only on receipt of that file, settlement through the BSP's Peso RTGS, and the clearing house corporation as switch operator for a two-year transitory period and one cycle a day at the start, the out-of-date statements the record's exception names."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-pesonet-3mbs-faq-2024-08-27",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, questions 2 and 3. Supports three batch settlement cycles within a business day (10:00, 13:00, 16:00), the 13:00 cycle added on 2024-07-08, and two cycles a day before it."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-circular-980-nrps-framework",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, appendix on the clearing switch operator, key principle f. Supports each ACH settling its clearing results individually through the BSP-operated Peso RTGS, through its designated clearing switch operator."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-iso-20022-rulebook-v1-6",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, secs. 4.25 and 4.26. Supports a clearing switch operator sending a batch gross or net transfer instruction to the BSP's settlement system on a bank's behalf, and the system rejecting instructions on listed grounds including submission after the settlement cut-off and an invalid participant account, as the record's first exception says. The rulebook does not name PESONet, so tying these flows to PESONet's batch settlement rests on the other sources."
+      }
+    ]
+  }
+}

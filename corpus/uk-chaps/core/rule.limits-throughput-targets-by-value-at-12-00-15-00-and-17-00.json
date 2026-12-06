@@ -1,0 +1,75 @@
+{
+  "uid": "uk-chaps:rule.limits-throughput-targets-by-value-at-12-00-15-00-and-17-00",
+  "id": "rule.limits-throughput-targets-by-value-at-12-00-15-00-and-17-00",
+  "rail": "uk-chaps",
+  "class": "Rule",
+  "name": "Larger participants must have settled set shares of their payment value by 12:00, 15:00 and 17:00",
+  "statement": "Category A and Category B Direct Participants are held to throughput targets, stated in value terms and averaged monthly. The targets are 50% by 12:00 London time, 75% by 15:00 and 90% by 17:00 [Inference: the Manual gives the percentages without naming the base, and Orca reads it as the participant's payment value for the day]. Category A is flagged when it falls below 48%, 73% or 88% at the respective checkpoint, a tolerance of 2 points; Category B is flagged below 44%, 69% or 84%, a tolerance of 6 points. Category C and Category X participants have no target, unless the Bank chooses to apply one to them at levels it considers proportionate. The targets sit on top of the general duty to settle payments as soon as reasonably practicable once a participant's own checks are done.",
+  "rests_on": "rule",
+  "facet": "limits",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "12:00",
+        "15:00",
+        "17:00"
+      ],
+      "timezone": "Europe/London",
+      "on": "business_day",
+      "text": "throughput checkpoints for Category A and B Direct Participants, London time (RM 36.1, 36.11, Table A)"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+      "section": "36.1, 36.7 to 36.11 and Table A"
+    },
+    {
+      "type": "binds",
+      "to": "uk-chaps:role.direct-participant"
+    },
+    {
+      "type": "binds",
+      "to": "uk-chaps:role.bank-as-chaps-operator"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-chaps:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-chaps:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-chaps:txn.cover-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-chaps:rule.settlement-the-sender-releases-a-payment-after-its-own-checks"
+    }
+  ],
+  "basis": {
+    "sources": "CHAPS Reference Manual (30 June 2026), 36.1, 36.7 to 36.11 and Table A, read 2026-10-31. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-30",
+    "effective_to": null,
+    "effective_note": "2026-06-30 is the date of the Reference Manual version read. Its change control register says that version changed only sections 33 to 35 and three glossary terms, so the wording of the provisions cited here is older; the register does not date each section, so when each first applied is [Unverified].",
+    "source_edition": "CHAPS Reference Manual, version 30 June 2026 (DocID E#00094); all read 2026-10-31",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+        "checked_on": "2026-10-31",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 2, 2026-10-31",
+        "notes": "Clauses 36.1, 36.7 to 36.9 and 36.11 and Table A on page 56 support London time, the Category A and B scope, the monthly averaging by value, the 50, 75 and 90 percent targets at 12:00, 15:00 and 17:00, the flag levels of 48, 73 and 88 for Category A and 44, 69 and 84 for Category B, and no target for Categories C and X. The table columns were confirmed in layout-mode extraction of page 56. The manual names no base for the percentages, which the record marks as an inference."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "uid": "affirm-dispute:role.affirm",
+  "id": "role.affirm",
+  "rail": "affirm-dispute",
+  "class": "Role",
+  "name": "Affirm (provider and decision maker)",
+  "summary": "Affirm runs the dispute and decides it. When a dispute opens it withholds the disputed funds from the merchant; it collects the customer's side first where needed, then the merchant's; an Affirm agent may go back to either side for more evidence and adjudicates the case (About Disputes API V3, lifecycle and webhooks). Its test is which side's claim is better supported, as Affirm reasonably judges it, and it keeps the right to reopen a decision later, even after the merchant's agreement has ended (Business Hub, Resolution). When the customer wins, Affirm refunds the customer and recovers the amount and its dispute fee from the merchant (Business Hub). Affirm notes that card network processes may differ from this one (Business Hub); that no outside body or card network decides these disputes is Orca's reading, not a statement on any page read [Inference].",
+  "kind": "operator",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-about-disputes-api-v3",
+      "section": "Dispute Lifecycle; Dispute Webhooks"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+      "section": "Disputes Process Overview; Resolution"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+      "section": "Dispute Process Overview; Resolution"
+    }
+  ],
+  "basis": {
+    "sources": "About Disputes API V3 and the Business Hub US and Canada pages, read 2026-10-25. Written as what Affirm does in a dispute.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Affirm's pages give the date each page was last updated, not when each rule took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Affirm's own developer pages and its US and Canadian Business Hub dispute pages, each opened and read that day. Scope is the United States and Canada.",
+    "source_edition": "Affirm, About Disputes API V3 (Markdown copy), page updated 2026-07-13; read 2026-10-25; Affirm Business Hub (US), Dispute Resolution, process last updated 2024-07-15; text taken from a browser reading on 2026-10-25; Affirm Business Hub (Canada), Dispute Resolution, no process date shown; text taken from a browser reading on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "affirm-dispute:src.affirm-about-disputes-api-v3",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31. Supports funds being withheld when a dispute opens and the lifecycle of evidence requests then adjudication."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31 through the Help Center JSON because the HTML page returns 403 to curl. Supports the better-supported-claim test, the right to alter a decision, the customer refund with merchant reimbursement and a dispute fee, and the note that card network processes may differ."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31 through the Help Center JSON. Supports the same Canadian points: the better-supported-claim test, refund and reimbursement, and that card network processes may differ."
+      }
+    ]
+  }
+}

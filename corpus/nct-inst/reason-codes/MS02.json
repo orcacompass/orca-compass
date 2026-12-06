@@ -1,0 +1,74 @@
+{
+  "uid": "nct-inst:MS02",
+  "id": "MS02",
+  "rail": "nct-inst",
+  "class": "ReasonCode",
+  "name": "Refusal by the Beneficiary",
+  "group": "authorization",
+  "summary": "The Beneficiary PSP turns the payment away on the instruction of its own customer, the Beneficiary, who does not want payments of this kind. The guidance describes the refusal as happening when the payment is presented and does not say when the instruction was given.",
+  "triggers": [
+    "The Beneficiary has instructed its PSP to refuse a kind of payment, for example one from a particular payer, and this payment falls under that instruction"
+  ],
+  "actions": [
+    "Originator: if money is still owed to the Beneficiary, agree directly with the Beneficiary how to pay it"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not by the same route while the Beneficiary's instruction stands. Nothing settled, so nothing is re-presented. The Originator may start a new NCT Inst instruction once the cause is dealt with. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "NCT Inst, in any NPC Scheme Currency"
+  },
+  "caveat": "A refusal of a recall or RFRO by the Beneficiary uses CUST, not MS02.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.reject-by-the-beneficiary-psp-inside-the-execution-time"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:CUST"
+    }
+  ],
+  "basis": {
+    "sources": "NPC020-01 v3.2 section 3, MS02 and CUST; NPC012-01 2025 v1.2 section 2.2.2 (pacs.002 reject reason codes); NPC010-01 2025 v1.2 sections 4.2.3 B to D (5-second target, 7-second time-out, 9th-second relay, no unilateral reject by the Originator side), 4.3.2.1 (CT-01.05R, CT-01.06R, CT-01.08R) and 4.6.1 AT-R002 and AT-R004 (who may reject, and the reasons open to each). Wording history: restated 2026-10-10 under the cite-do-not-reproduce rule; revised 2026-10-11 (F40) after the V14 validator found the summary and trigger 0 still kept the guidance's three blocking criteria, reordered: they now give the mechanism and a single example, and the action is put in Orca's own words. Every cited section was read on 2026-10-11 in the 2026-10-09 editions from the NPC's 2025 NCT Inst documents archive. Summary and trigger 0 reworded 2026-10-18 (fixer) after V17 found the summary said the customer told its PSP in advance, which the NPC020-01 v3.2 MS02 row does not say (row re-read). The record stays draft until a validator that did not write the wording checks it; its earlier checks are kept. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "The 2025 rulebook first took effect on 2025-10-05 as v1.0, and v1.1 of the rulebook and Inter-PSP IG took effect on 2025-11-21. Version 1.2 of both, and version 3.2 of the reason code guidance, were issued and took effect on 2026-10-09; they change only the unstructured address end date (rulebook v1.2 notice and change history; NPC020-01 v3.2 version history). The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC020-01 v3.2 (2026-10-09); NPC010-01 2025 v1.2 (2026-10-09); NPC012-01 2025 v1.2 (2026-10-09)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc020-01-nct-inst-reason-codes-v3-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the name, meaning and reject classification, a refusal on the Beneficiary's own instruction, against NPC020-01 v3.1 section 3, MS02. Confirms the reject window against NPC010-01 2025 v1.1 section 4.2.3. Confirms the Beneficiary PSP as the sender against the rulebook reject reason table in section 4.6.1 AT-R004, which lists this reason for the Beneficiary PSP only, and that a recall or RFRO refusal instead uses CUST, by the separate RCG entries for MS02 and CUST."
+      },
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-nctinst-b5-sonnet-5-5",
+        "notes": "Read in the archive of 2026-10-09 documents: guidance v3.2 section 3 (MS02 and CUST rows), IG v1.2 section 2.2.2, rulebook v1.2 sections 4.3.2.1 and 4.6.1 (AT-R004). Supports in the record order: a Beneficiary PSP rejection made on its own customer instruction; refusal at the moment of presentation with nothing said about when the instruction was given; the blocking mechanism with a particular payer as one example; the action of settling any debt directly with the Beneficiary; the Beneficiary PSP as the only party listed for this reason; a refusal of a recall or RFRO using CUST instead. The retry reading follows from the blocking mechanism the guidance describes, and the no retry limit statement is marked Unverified in the record and was not tested."
+      }
+    ]
+  }
+}

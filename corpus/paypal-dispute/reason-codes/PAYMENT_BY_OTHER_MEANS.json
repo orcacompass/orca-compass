@@ -1,0 +1,155 @@
+{
+  "uid": "paypal-dispute:PAYMENT_BY_OTHER_MEANS",
+  "id": "PAYMENT_BY_OTHER_MEANS",
+  "rail": "paypal-dispute",
+  "class": "ReasonCode",
+  "name": "Payment by other means",
+  "group": "administrative",
+  "summary": "The buyer says the purchase was already paid some other way, so the PayPal payment was charged for nothing. It is a processing problem, not a complaint about the goods. PayPal gives the value only a one-line meaning. Filed with PayPal (channel INTERNAL) PayPal decides it; the value also labels a card chargeback or bank reversal for the same complaint (channel EXTERNAL), which the issuer or bank decides. The seller either refunds the PayPal payment or shows that the other payment was for something else or never completed.",
+  "triggers": [
+    "Buyer paid the seller by card, bank transfer or cash and was also charged through PayPal for the same order [Inference: PayPal gives no examples]",
+    "A failed checkout was retried with another method while the PayPal payment also went through [Inference]",
+    "Buyer asked the card issuer to charge back a card-funded PayPal payment as paid by other means (arrives as EXTERNAL)"
+  ],
+  "actions": [
+    "Check dispute_channel first: INTERNAL is decided by PayPal, EXTERNAL by the card issuer or bank",
+    "If the order was paid twice, refund the PayPal payment through PayPal and give the refund identifier as PROOF_OF_REFUND evidence",
+    "If the other payment was for a different order or failed, show it with OTHER evidence such as order records or the other payment's status",
+    "Answer by the seller_response_due_date; a seller that misses it loses the case to the buyer"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "INTERNAL: a seller that loses PayPal's decision may appeal through PRE_ARBITRATION and then ARBITRATION within the appeal period PayPal sets. EXTERNAL: PayPal forwards the seller's response to a chargeback through the card network to the card issuer for its decision (PayPal developer guide, Disputes Overview, External disputes); whether the seller gets a further round, and how a bank reversal is answered, are [Unverified: no source read states them]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "PayPal accounts under the US User Agreement; channel INTERNAL and EXTERNAL"
+  },
+  "caveat": "The group follows the processing-error category card schemes use for a purchase paid by other means [Inference until a card network brief confirms it]. Seeking to be paid back twice for one transaction, once by PayPal and again by the seller, the bank or the card issuer, is a restricted activity under the US agreement (PayPal User Agreement (US), 2026-09-14, Restricted Activities).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.buyer-opens-a-dispute-with-paypal-internal"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.seller-responds"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.buyer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.seller",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.card-issuer-or-buyers-bank",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.open-a-dispute-no-window-stated-for-this-reason",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+          "section": "Internal disputes (undated, read 2026-09-19)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.seller-responds-by-the-response-due-date",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+          "section": "schema dispute, property seller_response_due_date"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.external-window-set-by-the-card-or-bank-rail"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:DUPLICATE_TRANSACTION"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:INCORRECT_AMOUNT"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:12.6"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0), schemas dispute_reason, dispute_channel, dispute (seller_response_due_date); PayPal developer guide, Dispute reasons and evidence and Disputes Overview (https://developer.paypal.com/disputes/reasons-evidence.md and /overview.md, undated); PayPal User Agreement (US), last updated 2026-09-14, Restricted Activities. Nothing is quoted. Medium because PayPal gives the value only a one-line meaning and its agreements do not say how it is handled; triggers are inferred and marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-07",
+    "effective_to": null,
+    "effective_note": "Dated from the last push to PayPal's specification repository (2026-04-07), which holds Disputes 1.11; the served 1.12 has the same value. The US User Agreement read was last updated 2026-09-14. The date the value first took effect is unknown.",
+    "source_edition": "Disputes 1.11 (1.12 served); developer guide as read 2026-09-19; PayPal User Agreement (US) 2026-09-14",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The reason enumeration supports the value and its one line meaning of a purchase paid through other means. The channel enumeration supports the INTERNAL and EXTERNAL split, the seller response due date field supports the last action (the dispute closes in the customer's favour if the merchant does not answer by then), and the lifecycle stages support the appeal stages in the retry guidance."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Supports the INTERNAL versus EXTERNAL decider statements and the rewritten EXTERNAL sentence of the retry guidance: the bank or card issuer adjudicates an external case while PayPal forwards the merchant's response through the card network to the issuer. The guide gives this value no dedicated process, matching the record, and says nothing about a further round or how a bank reversal is answered, so those Unverified markers are honest."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Restricted Activities supports the caveat's second sentence: attempting to receive funds for one transaction both from PayPal and from the seller, bank or card issuer during a dispute is listed as a restricted activity. The first sentence of the caveat (the card scheme category) is a marked inference and no source here addresses it."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-lifecycle",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Claim stage supports the INTERNAL retry guidance: a merchant can appeal an unfavourable decision first in PRE_ARBITRATION and then in ARBITRATION, each within an appeal period."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-dispute-reasons-and-evidence-2026-06-05",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The section for the reason supports the evidence actions: proof of refund by refund identifier, and other notes or documents."
+      }
+    ]
+  }
+}

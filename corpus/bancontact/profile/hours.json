@@ -1,0 +1,62 @@
+{
+  "uid": "bancontact:hours",
+  "id": "hours",
+  "rail": "bancontact",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "What clock do Bancontact Pro payouts and deadlines run on?",
+  "statement": "Payouts run on a bulk period from closing time to closing time, 00:00 CET unless the merchant sets another, and a bulk goes out on the next Belgian working day; weekend payments may reach the merchant only on Monday or Tuesday, depending on its bank. The void service holds a payment for up to 168 hours, and a merchant asked for evidence to contest a Wero chargeback has at most 15 days. No card scheme hours are public, and the Wero leg follows SEPA Instant's hours.",
+  "rules": [
+    "bancontact:rule.bulk-closing-time",
+    "bancontact:rule.bulked-payout-next-working-day",
+    "bancontact:rule.void-hold-168-hours",
+    "bancontact:rule.representment"
+  ],
+  "exceptions": [
+    "A merchant with individual payouts is paid per payment rather than per bulk period."
+  ],
+  "applies_to": "Bancontact in Belgium, in euro: Bancontact card payments at terminals and online, Mobile Bancontact Transactions in the Bancontact Pay app (person to merchant and person to person), and Bancontact Pro payments settled by Bancontact or by Wero",
+  "caveat": "The payouts guide says CET; whether it means Belgian local time including summer time is [Inference].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C articles 1, 7.4, 7.5 and 9.2; payouts guide; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the version date of the Merchant T&C and the start date of App T&C version 8.0; lines from the 2014 scheme answer, the developer guides and processors carry their own dates in their Rules.",
+    "source_edition": "Merchant T&C version date 2026-03-01; Bancontact Pay App T&C version 8.0; the scheme's May 2014 SEPA compliance answer; bancontact.com pages; Bancontact Pro developer guides versioned 052025; Stripe and Adyen Bancontact pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Articles 1 (Working Day, Bulk Instruction), 7.4, 7.5 and 9.2.2 of the 2026-03-01 edition. Supports, in the record's order: the merchant defines the bulk closing time; a bulk covers a 24 hour period after that time and is paid on the following Belgian working day; the void hold lasts up to 168 hours from creation of the payment; evidence requested for a chargeback case is due as soon as possible and within 15 days at the latest. Which payment or chargeback timings apply to the Wero leg between banks is not stated in the terms, and no card scheme hours appear in any document read."
+      },
+      {
+        "source": "bancontact:src.portal-payouts-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Payouts and Payment Bulking sections of the payouts guide (version 052025). Supports, in the record's order: the bulk period runs from one closing time to the next, with 00:00 on the CET clock as the default; the bulk is credited on the next working day; Friday to Sunday payments follow the same rule but may reach the merchant only on Monday or Tuesday depending on its bank; the individual payout exception, where each succeeded payment is credited on its own. The guide writes CET without saying whether summer time applies, as the record's caveat states."
+      }
+    ]
+  }
+}

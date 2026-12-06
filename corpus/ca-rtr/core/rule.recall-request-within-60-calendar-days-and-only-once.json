@@ -1,0 +1,60 @@
+{
+  "uid": "ca-rtr:rule.recall-request-within-60-calendar-days-and-only-once",
+  "id": "rule.recall-request-within-60-calendar-days-and-only-once",
+  "rail": "ca-rtr",
+  "class": "Rule",
+  "name": "One Payment Return Request per payment, within 60 calendar days",
+  "statement": "A sending participant has 60 calendar days, counted from the date the payment message was exchanged, to make a Payment Return Request, and it may make only one for any given payment.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "parameters": {
+    "time_window": {
+      "count": 60,
+      "unit": "calendar_day",
+      "from": "processing_date",
+      "actor": "ca-rtr:role.sending-participant",
+      "text": "within 60 calendar days from the date the payment message was exchanged; one request per payment"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+      "section": "s.13(a)"
+    },
+    {
+      "type": "binds",
+      "to": "ca-rtr:role.sending-participant"
+    },
+    {
+      "type": "part_of",
+      "to": "ca-rtr:exc.payment-return-request"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 7 s.13(a), read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). Restated in Orca's own words and order; nothing is quoted. The time_window from value processing_date stands for the date the payment message was exchanged, which is the anchor the rule names.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 13 paragraph (a) supports the 60 calendar day window counted from the date the message was exchanged and the limit of one request per original message."
+      }
+    ]
+  }
+}

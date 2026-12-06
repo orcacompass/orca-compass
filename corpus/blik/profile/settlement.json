@@ -1,0 +1,63 @@
+{
+  "uid": "blik:settlement",
+  "id": "settlement",
+  "rail": "blik",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and when do BLIK participants settle with each other?",
+  "statement": "PSP clears every mobile transaction net, fees included, and settles in central bank money in NBP's SORBNET3: one net debit per issuer and credits to acquirers and Mastercard from PSP's auxiliary account, in one run, within one business day, Monday to Friday except Polish public holidays. Single-session participants close each clearing session at midnight; multi-session participants follow a non-public timetable. If an issuer cannot pay, the other issuers cover it in a reserve run, and failing that the banks settle bilaterally on PSP's instructions. Contactless BLIK settles with Mastercard as a party; transfer requests credit the requester as soon as the payer accepts.",
+  "rules": [
+    "blik:rule.net-clearing",
+    "blik:rule.sorbnet3-settlement-run",
+    "blik:rule.sessions-single-session-edition",
+    "blik:rule.sessions-multi-session-edition",
+    "blik:rule.settlement-guarantee",
+    "blik:rule.settlement-entity",
+    "blik:rule.blik-c-mastercard-position",
+    "blik:rule.p2p-request-requester-credited-on-acceptance"
+  ],
+  "exceptions": [
+    "Phone transfers settle internally or through Express Elixir unless both banks implemented the BLIK-system route.",
+    "Transactions authorised on a public holiday wait for the first business day's session."
+  ],
+  "applies_to": "BLIK in Poland, in PLN: code payments, cash, refunds to the user, contactless BLIK-C, phone transfers and transfer requests, and recurring payments, among PSP's participants",
+  "caveat": "The two rulebook editions (texts approved 7 July 2026) differ mainly on sessions, but not only there. Beyond the session wording, the multi-session text leaves out the business-day qualifier where PSP runs clearing (16.2), generates clearing data (29.5) and issues reconciliation files (29.9); it leaves out the statement in 31.9 that the bank holding the technical account does not retain the funds; and at 7.2 q its issuer sanctions-screening duty omits institutional users. Cite the edition that binds the participant's model when timing or duties matter.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mastercard:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "blik:finality"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook single-session §3.4, §4, §7.2, §16.2, §23.2, §29 and §31, and multi-session §2, §16.2 and §29; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form from the BLIK rulebook editions approved on 15 April 2026 and PSP's public pages. The rulebook prints no effective date, so when each provision first applied is [Unverified].",
+    "source_edition": "BLIK rulebook single-session and multi-session editions approved 15 April 2026; BLIK FAQ and recurring payments pages; Express Elixir rulebook 1.91; Stripe and Adyen BLIK pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The 7 July 2026 single-session text supports the record: net clearing with fees (3.4, 29.8), settlement in SORBNET3 within one business day Monday to Friday excluding Polish public holidays (31.1, 31.4, 31.5), one net debit per issuer with credits to acquirers and the cooperating scheme, defined in section 2 as Mastercard's, from PSP's auxiliary account in one run (31.6, 31.8, 31.9), the midnight close of a clearing session (29.6), holiday transactions joining the next business day's session (29.7), the reserve runs and bilateral fallback (31.11 to 31.14), and the requester being credited at once on acceptance of a transfer request (23.2 d). The phone-transfer routing exception follows 23.1 c and 23.2 d, which make settlement in the BLIK system available only where both banks implemented it."
+      },
+      {
+        "source": "blik:src.psp-blik-rulebook-multi-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "A word-level comparison of the 7 July 2026 multi-session and single-session PDFs supports the record and its caveat: the multi-session text moves the session timetable to a non-public operating procedure and uses settlement sessions in place of the midnight close (29.6, 29.7); it omits the business-day qualifier in 16.2, 29.5 and 29.9, omits the 31.9 statement that the bank holding the technical account retains no funds, and omits institutional users from the issuer sanctions-screening duty in 7.2 q. Other differences found are punctuation or layout, plus minor wording outside settlement."
+      }
+    ]
+  }
+}

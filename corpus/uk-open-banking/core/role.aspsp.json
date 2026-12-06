@@ -1,0 +1,71 @@
+{
+  "uid": "uk-open-banking:role.aspsp",
+  "id": "role.aspsp",
+  "rail": "uk-open-banking",
+  "class": "Role",
+  "name": "Account Servicing Payment Service Provider (ASPSP, the payer's bank)",
+  "summary": "The provider that keeps the payer's payment account, in plain terms the payer's bank, which does almost all the work on this rail. It hosts the API, creates and holds each consent and its status, authenticates the payer, executes the payment through whichever scheme it uses, and reports the payment's status back to the PISP. For VRP it checks every payment order against the consent's control parameters and refuses one that would breach them. It also fills in what the standard leaves open. Three of its choices it must put on its developer portal: whether a payment arriving after its cut-off is refused or carried to the next working day, its fair usage and throttling policy, and which conditional and optional endpoints and fields it has implemented. Two others the profiles say only should be documented there: its maximum amounts and other payment restrictions, and, for VRPs that are not sweeping, any limits of its own beyond the standard's control parameters. For VRPs that are not sweeping it may also let a consent leave its control parameters or its payee to be supplied at payment time, and, for any VRP, may rely on the PISP to carry out the payer's authentication; the VRP profile ties each to a contract with the PISP, and no page read requires the bank to publish whether it offers them (the Read/Write profile says only that a bank supporting the jwt-bearer grant for authentication by a third party should advertise it on its discovery endpoint). It may cancel a VRP consent's access on suspicion of fraud or when authentication is due again. Each of the CMA9 is one.",
+  "kind": "institution",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Basics, Actors (ASPSP); Categorisation of Implementation Requirements; HTTP Status Codes and 401 (Unauthorized); Pre-conditions for ASPSPs; Discovery of support for jwt-bearer grant-type"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "Payment Restrictions; CutOffDateTime Behaviour"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Payment Restrictions; Deferred specification of VRP Consent Parameters; PSU Authentication Methods; Consent Re-authentication"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+      "section": "POST /domestic-vrps"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Read/Write Data API Profile v4.0.1 (Actors, Categorisation of Implementation Requirements, HTTP Status Codes, 401, Pre-Conditions); Payment Initiation API Profile v4.0.1 (Payment Restrictions, CutOffDateTime Behaviour); VRP API Profile v4.0.1 (Payment Restrictions, deferred parameters, PSU Authentication Methods, Consent Re-authentication); Domestic VRPs resource page v4.0.1 (POST). All read 2026-10-25. The list of what an ASPSP decides is Orca's grouping of choices the pages leave to it in several places. The split between what it must publish (cut-off behaviour, fair usage policy, implemented conditional and optional endpoints and fields) and what the profiles say only should be documented (payment restrictions, extra non-sweeping VRP limits) follows the pages' own modal verbs; no page read requires publishing whether deferred parameters or authentication by the PISP are accepted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). When each provision first entered the standard was not traced.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1, specification site pages as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-11-01",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Actors supports the ASPSP as the provider keeping the payer payment account and the CMA9 all being ASPSPs. Categorisation of Implementation Requirements supports the duty to make available documentation of implemented conditional and optional endpoints and fields. The 429 section supports the duty to document the fair usage policy, with throttling left to each bank. The 401 section supports cancelling a consent on suspected fraud or when authentication is due again. Discovery of support for jwt-bearer grant-type supports that a bank supporting the grant should, not must, advertise it. The pre-conditions are onboarding in the directory and certificates, not publication duties. Does not address VRP control parameter checks. OBL material on several hosts is one author."
+      },
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-11-01",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Payment Restrictions supports that maximum amounts and other restrictions are each bank own determination and that they should, not must, be documented on the developer portal. CutOffDateTime Behaviour supports that a bank must document whether it rejects or accepts a payment arriving after the cut-off, with acceptance meaning execution on the next working day. Scheme Agnostic supports the API being independent of the scheme that carries out the payment. Does not address VRP limits. OBL material on several hosts is one author."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-11-01",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Payment Restrictions supports that extra limits for non-sweeping VRPs beyond the control parameters are the bank own choice and should be documented. Deferred specification sections support that for non-sweeping VRPs a bank may permit a consent without control parameters or payee, only with a contract in place with the PISP. PSU Authentication Methods and SCA through the PISP support reliance on authentication by the PISP under a contract, usable for any VRP. Consent Re-authentication supports revoking access tokens for fraud and risk reasons. Consent Authorisation supports the bank authenticating the payer and issuing the consent identifier. No section read requires publishing whether deferred parameters or PISP authentication are accepted. OBL material on several hosts is one author."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-11-01",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "POST section supports that the bank keeps each VRP payment within the consent control parameters and answers a breach with an error whose field names the offending parameter. Payment status is made available to the PISP through the response and the status and payment-details reads. Does not address publication duties. OBL material on several hosts is one author."
+      }
+    ]
+  }
+}

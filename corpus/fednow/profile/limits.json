@@ -1,0 +1,74 @@
+{
+  "uid": "fednow:limits",
+  "id": "limits",
+  "rail": "fednow",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What are the amount limits, and who sets them?",
+  "statement": "There are two layers. The Reserve Banks set network limits that no participant may exceed: 10,000,000 US dollars for a customer credit transfer and for a payment return, and, since the October 2026 Operating Procedures took effect on 2026-10-13, 500,000,000 US dollars for a liquidity management transfer. Underneath that, each sending bank sets its own maximum: for customer credit transfers it starts at a default of 100,000 dollars and can be raised up to the network limit, and for liquidity management transfers it starts at the network maximum itself and can be lowered (section 8.1 with footnote 39 points to the network limit, so that the default equals the network maximum is [Inference] from the Appendix C line). Operating Circular 8 section 9.7.4 adds that liquidity management transfers are subject to their own transaction value limit and a daily volume limit, set in the Operating Procedures, and to Cutoff Times of their own set in the FedNow Service Schedule; no daily volume figure appears in the public Operating Procedures version 3.7 text read for this record. A third layer, any limit a bank puts on its own customers, is not addressed in either text read; [Inference] it is the bank's own matter. The service lets it set velocity and cumulative value thresholds for groups of sender accounts (Operating Circular 8 Appendix D 1.2.1 and 4.1), but neither the circular nor the public Operating Procedures states any bank's figures, and the procedures section on those thresholds (10.4) is withheld from the public version. [Inference] Whether a bank tells its customers what their limits are is up to that bank.",
+  "rules": [
+    "fednow:rule.limits-network-maximum-customer-credit-transfer",
+    "fednow:rule.limits-network-maximum-payment-return",
+    "fednow:rule.limits-network-maximum-liquidity-management-transfer",
+    "fednow:rule.limits-participant-default-customer-credit-transfer",
+    "fednow:rule.limits-participant-default-liquidity-management",
+    "fednow:rule.limits-a-return-is-measured-against-the-network-limit",
+    "fednow:rule.limits-minimum-amount",
+    "fednow:rule.limits-time-limits-which-also-bound-a-payment",
+    "fednow:rule.limits-velocity-and-cumulative-value-controls-are",
+    "fednow:rule.limits-limits-on-an-end-customer-are-not-published"
+  ],
+  "exceptions": [
+    "A receiving bank cannot impose a lower amount limit through the service; the configurable maximum transaction value limit applies to sending only.",
+    "Payment returns bypass the participant's own value limit, as above.",
+    "Liquidity management transfers are additionally bounded by LMT operating hours: Appendix C of the October 2026 Operating Procedures (version 3.7, p.121) says a pacs.009 sent outside them is rejected, and points to the Operating Hours page, which read 2026-10-17 gives no separate LMT hours. The earlier statement that an in limit pacs.009 sent outside 7 p.m. to 7 a.m. ET on a weekday is rejected has no version 3.7 source [Unverified]; its old source was the April 2026 edition (version 3.6, Appendix C and section 6.a) and the hours page as read in 2026-10.",
+    "A message may pass the limit check and still be rejected on insufficient balance or overdraft capacity, which is a different control with a different cause.",
+    "No published minimum or maximum applies to a Request for Payment (pain.013) itself, and a zero dollar RFP is an established market practice used to test readiness."
+  ],
+  "applies_to": "Per message value limits on the FedNow Service, in US dollars. Network limits apply to every participant; the configurable limits apply per routing number with a Participant Profile.",
+  "caveat": "Limits move faster than rules. The Federal Reserve publishes network and default figures in Appendix C of the Operating Procedures, which the Reserve Banks may change at any time. The liquidity management transfer figure moved between the April 2026 and October 2026 editions; the 10,000,000 dollar customer credit transfer and payment return figures are the same in both. Whether the Reserve Banks announced the liquidity change before the edition date is not established by the documents read here.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:hours"
+    }
+  ],
+  "basis": {
+    "sources": "Updated 2026-10-17 by the watch after reading October 2026 version 3.7 Appendix C (p.121) and section 8.1 (p.25) and comparing them with the April edition through the published redline: only the liquidity management transfer lines changed (maximum 500,000,000 dollars; default now the maximum); the other limits lines and the exceptions are unchanged in the redline. The earlier checks belong to limits@2026-10-13 and are not carried here. Before that: FedNow Service Operating Procedures April 2026 version 3.6, public version, Appendix C and sections 8.1, 10.2, 15 and 15.2, read. Operating Circular 8 effective 2026-04-01 Appendix D, read. frbservices.org FedNow pages fetched 2026-09-17 carry no other limit. Restated 2026-10-10 under the cite-do-not-reproduce rule: detail lines 6 and 8 tracked the sentence order and wording of the Operating Procedures April 2026 version 3.6 sections 15.g and 10.2.a, fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. The other lines and the exceptions were read beside Appendix C, sections 8.1, 15.a, 15.b and 15.2.b and Operating Circular 8 Appendix D and judged figures or Orca's own structure. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-17 (fix pass): the LMT window exception was reworded as above after reading version 3.7 Appendix C p.121, section 15.3 p.93 and the live hours page (fetched 2026-10-17); the velocity and cumulative value sentence was checked against Operating Circular 8 effective 2026-04-01 Appendix D sections 1.2.1, 2.3 and 4.1 (read 2026-10-17, public) and the version 3.7 notice that section 10.4 is withheld from the public version (read 2026-10-17); how the thresholds are calculated and what defaults apply sits in that withheld section and is not known to Orca. Fixed 2026-10-17 (final fix pass for V37): the unsourced bank-choice sentence is now marked [Inference], the unsourced features-have-shipped remark was removed, and Operating Circular 8 effective 2026-04-01 section 9.7.4 (read 2026-10-17) is cited for liquidity transfers having their own value and daily volume limits and Service Schedule cutoffs; a search of the version 3.7 text for a daily volume figure found none. Fixed 2026-10-11 by fixer F37 after reading Operating Circular 8 effective 2026-04-01 Appendix D and the public Operating Procedures version 3.6 (sections 8.1, 10.2 and the withheld-section notice for 10.4): the statement's last sentence no longer says customer limits are published by no one; it scopes the absence to those two texts, names the account activity thresholds a bank can set through the service, and marks the rest as inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-13",
+    "effective_to": null,
+    "effective_note": "In force from the effective date of Operating Procedures October 2026 version 3.7, which moved the liquidity management transfer maximum to 500,000,000 dollars and made it the default; the earlier assertion is kept as limits@2026-10-13. Figures may change between Operating Procedures versions without a circular change.",
+    "source_edition": "FedNow Service Operating Procedures October 2026 version 3.7 (public version, effective 2026-10-13); Operating Circular 8 effective 2026-04-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-10",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V38-2026-10-17",
+        "notes": "Appendix C p.121 supports the three network figures, the 100,000 customer credit transfer default raisable to the network figure, the 20 second timeout and the LMT hours rejection; section 8.1 p.25 with footnotes 38 and 39 supports sending-only application, a configurable limit equal to or below the network figure and the LMT default being the maximum (the footnote placement leaves that reading an inference, as the record marks it); section 15.2 p.87 supports returns bypassing the participant limit; section 15.3 p.91 supports lowering the LMT limit; section 10.4 p.45 is withheld; Appendix C intro p.121 supports participants adjusting settings only within network limits. The redline page 125 shows the LMT figure moving from 10,000,000 to 500,000,000 with the 2,500,000 default struck, and the other two figures unchanged. Section 15.4 gives no amount limit for a request for payment, and a daily volume figure was not found anywhere in the text."
+      },
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V38-2026-10-17",
+        "notes": "Section 9.7.4 supports liquidity transfers carrying their own transaction value and daily volume limits set in the procedures and their own cutoff times set in the service schedule. Appendix D sections 1.2.1 and 4.1 support velocity and cumulative value thresholds on sender accounts, with criteria set by the participant and segment codes. Read from the current circular PDF on 2026-10-17."
+      },
+      {
+        "source": "fednow:src.frbservices-fednow-operating-hours",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V38-2026-10-17",
+        "notes": "Supports the limits fact's remark that no separate liquidity transfer hours are given: the page, read on 2026-10-17, describes instant and liquidity transfer messages together on the same daily cycle, with the business day rolling over at about 7:01 p.m. ET."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "uid": "blik:rule.recurring-retry-72-hours",
+  "id": "rule.recurring-retry-72-hours",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Recurring transaction short of funds: 72 hours of bank retries",
+  "statement": "When a recurring transaction cannot be authorised because funds are short or a limit is exceeded, the bank has the next 72 hours to tell the user why and ask for funds or a limit change, and tries again to authorise; if the problem remains it declines. In models A and O the merchant can skip that period with the NODELAY flag, and the transaction is marked unsuccessful at once; the merchant may then retry manually, and PSP recommends leaving 24 hours between attempts. PSP's FAQ adds that a recurring payment not made for lack of funds may be retried by the bank or the merchant.",
+  "rests_on": "guidance",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-recurring-payments-introduction",
+      "section": "unsuccessful recurring transactions; NODELAY flag"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-faq",
+      "section": "no money on the account when a recurring payment is due"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.recurring"
+    },
+    {
+      "type": "part_of",
+      "to": "blik:exc.decline"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK Recurring Payments introduction page and BLIK FAQ, read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "BLIK Recurring Payments introduction page and BLIK FAQ as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.blik-recurring-payments-introduction",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Recurring Payments Introduction page read on 2026-10-19, unsuccessful transactions and NODELAY sections. Supports, in the record's order: on a funds or limit shortfall the bank has the next 72 hours to tell the user the cause, ask for funds or a limit change and try to authorise again, declining if the problem remains; the NODELAY flag, for models A and O only, skips that period and the transaction is marked unsuccessful at once; the merchant may then retry manually, with 24 hours as the recommended gap between attempts."
+      },
+      {
+        "source": "blik:src.blik-faq",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "FAQ page read on 2026-10-19, answer on a payment falling due without funds. Supports that a recurring payment not made for lack of funds may be retried by the bank, the shop or the service."
+      }
+    ]
+  }
+}

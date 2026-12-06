@@ -1,0 +1,81 @@
+{
+  "uid": "uk-bacs:rule.unpaid-debit-recovered-two-or-three-working-days-after-credit",
+  "id": "rule.unpaid-debit-recovered-two-or-three-working-days-after-credit",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "An unpaid debit is recovered two or three working days after the credit (2015 text)",
+  "statement": "Pay.UK's Direct Debit introduction (a 2015 text) says that where a Direct Debit is returned unpaid, the amount is debited from the service user's account two or three working days after it was credited, and the service user is told the reason. Pay.UK's 2024 guide gives a shorter range for when the report is available (one to two working days), so the two figures describe different things or different vintages and are not merged.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-direct-debit-introduction",
+      "section": "page 8"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.returned-unpaid"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "counted_on",
+      "to": "uk-bacs:cal.bacs-processing-days"
+    }
+  ],
+  "basis": {
+    "sources": "Direct Debit, an introduction to the service, page 8 (version 1.1, 2015 copyright line), read 2026-10-16. The oldest operational statement used; no newer public text repeats the figure.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "Direct Debit, an introduction to the service (version 1.1, stamped 2.1.19, copyright line 2015)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-direct-debit-introduction",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Page 8, the payment process section, supports the first sentence: a Direct Debit returned unpaid is debited from the service user's account two or three working days after it was credited, and the service user is given the reason. Version 1.1 with a 2015 copyright line."
+      },
+      {
+        "source": "uk-bacs:src.bacs-little-bacs-book",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The submission checklist on page 12 of version 2 (July 2024) supports the second sentence: ARUDD and ARUCS reports are available within one to two PSP working days after the payment or collection date, a report timing figure kept separate from the debit back timing. It does not state when the debit is taken back."
+      },
+      {
+        "source": "uk-bacs:src.gocardless-direct-debit-timings-gocardless-com",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The collecting against an existing mandate section supports the mechanism behind the first sentence: a failed collection is still credited on the due day and is then reversed through a further three day Bacs cycle, with the payer's bank sending the failure notice on the due day or, in roughly one case in a hundred, a day later. That structure fits a gap of two or three working days, but the page states its own confirmation times in a different framing and gives no debit-back figure, and it does not say the service user is told the reason."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 3,
+      "unit": "business_day",
+      "from": "settlement_date",
+      "actor": "uk-bacs:role.service-user",
+      "text": "debited back two or three working days after the collection was credited (Direct Debit introduction, 2015 vintage)"
+    }
+  }
+}

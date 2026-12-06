@@ -1,0 +1,83 @@
+{
+  "uid": "uk-open-banking:codeset.domestic-payment-consent-status",
+  "id": "codeset.domestic-payment-consent-status",
+  "rail": "uk-open-banking",
+  "class": "CodeSet",
+  "name": "Domestic payment consent statuses (OBInternalConsentStatus2Code)",
+  "summary": "The four values a single domestic payment consent's Status can take. A new consent is always AWAU. Unlike a VRP consent it ends in COND once a payment order has been made from it, and it has no CANC or EXPD.",
+  "values": [
+    {
+      "code": "AWAU",
+      "name": "registered, waiting for the payer to authorise it",
+      "terminal": false
+    },
+    {
+      "code": "RJCT",
+      "name": "rejected by the payer or failed the bank's own checks",
+      "terminal": true
+    },
+    {
+      "code": "AUTH",
+      "name": "authorised by the payer; the payment order may be created",
+      "terminal": false
+    },
+    {
+      "code": "COND",
+      "name": "used: a payment order was created from it (says nothing about how that payment fared)",
+      "terminal": true
+    }
+  ],
+  "owner": "Open Banking Limited",
+  "complete": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-openapi-v4-0-1",
+      "section": "schema OBInternalConsentStatus2Code"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+      "section": "code set OBInternalConsentStatus2Code"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+      "section": "Status sections; State Model"
+    }
+  ],
+  "basis": {
+    "sources": "Payment Initiation OpenAPI v4.0.1, OBInternalConsentStatus2Code; OBL internal code set, the same list (four rows); Domestic Payment Consents resource page v4.0.1, status sections and state model. All read 2026-10-25. Names are Orca's own words; terminal flags for RJCT and COND are [Inference] from the state model, which describes no move out of either.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "PIS OpenAPI 4.0.1, OBL internal code set v4.0.1 and the domestic-payment-consents page, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-pis-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Schema OBInternalConsentStatus2Code supports the four values AWAU, RJCT, AUTH and COND."
+      },
+      {
+        "source": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "OBInternalConsentStatus2Code rows support the same four values and COND being the consumed status."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Status sections and State Model support AWAU as the initial status, RJCT after payer refusal or a failed bank check, AUTH on authorisation, and COND once a payment is created, saying nothing of the payment's outcome. Terminal flags are marked inferences. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

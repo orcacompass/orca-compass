@@ -1,0 +1,96 @@
+{
+  "uid": "sa-sarie:messages",
+  "id": "messages",
+  "rail": "sa-sarie",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages carry a payment and its exceptions on this rail?",
+  "statement": "sarie follows ISO 20022, according to a SAMA assistant governor's signed 2025 article in International Banker (SAMA's own sarie page could not be read on 2026-10-11, so it is not a source here), but no message catalogue, usage guidelines, or status or reason codes for it were found in public [Inference: absence; searched 2026-10-11, see the Rule on what was not found]. What the public can see are the services the messages carry: a credit transfer to an account identified by IBAN or by a registered alias, an account verification check that returns the payee's name and bank before a payee is added or a quick transfer is sent, alias registration for which customers agree to share some personal data with Saudi Payments, and, at some banks, a lookup of which banks hold active accounts for a national ID or residence permit. Which ISO messages implement each, and what a reject or return looks like, no text read says. SAMA's launch circular (42047169) sends banks to technical and operational documents shared by the Saudi Payments team, and the 2023 verification circular (44075612) sends them to a requirements document for that service without saying who issued it; neither document was found in public.",
+  "rules": [
+    "sa-sarie:rule.messages-standard",
+    "sa-sarie:rule.messages-account-verification-before-a-new-payee",
+    "sa-sarie:rule.messages-addressing-by-alias",
+    "sa-sarie:rule.messages-account-finder",
+    "sa-sarie:rule.messages-what-is-not-public"
+  ],
+  "exceptions": [
+    "SAMA's 2020 amendment on beneficiary identification (circular 42008925, 2020-10-05, 1442-02-18 H, paragraph 4.4.3) lets a legal-entity sender identify the payee by ID number instead of name alongside the IBAN. It amends the operating rules of the system the circular calls Sarie (the Saudi Fast Payments System in its title) and predates the instant payment system; the circular never says RTGS or instant system, so that it amends the RTGS rules is [Inference: from its date], and whether the instant system applies the same rule is [Unverified].",
+    "A transfer above the single payment ceiling is not sent as an instant payment (Riyad Bank routes it by its normal local transfer method), so what is said here about sarie's messages does not describe it; which system and messages carry it was not established [Unverified].",
+    "Which ISO 20022 messages sarie uses (for example pacs.008 for the credit and pacs.002 for status) is not stated in any text read; any such mapping is [Speculation] until a published source states it."
+  ],
+  "applies_to": "sarie instant credit transfers, account verification and alias addressing between participating Saudi banks",
+  "caveat": "Do not map sarie to ISO message names or reason codes from another scheme. The only SAMA code list found in public is AFAQ's (Appendix 2 to its operating rules, circular 42068309). It mixes two kinds of code: rejection codes about exchange rates, receiving-country calendars and the AFAQ gateway, which belong to cross-currency handling, and general ISO 20022 reason codes (for example a closed account, a bank error, fraud, or a return the end customer asked for) that are not specific to cross-border payments. Whether sarie uses any code from that list is [Unverified]; the list is AFAQ's own and says nothing about sarie.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sa-sarie:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "sa-sarie:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sa-sarie:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "Signed article by SAMA's Assistant Governor for Executive Affairs in International Banker, 2025-05-28 (secondary); Tanmeya article on sarie (tanmeya.com.sa, undated as read, secondary and weak: it cites no source). SAMA rulebook portal, English translations read 2026-09-18: circular 44075612 (2023-04-16), circular 42008925 (2020-10-05), launch circular 42047169 (2021-02-17), and the AFAQ Operating Rules Appendix 2 (circular 42068309, 2021-05-05) for what the portal's one code list covers (public_primary). Participant bank pages read 2026-09-18: The Saudi Investment Bank, Bank Albilad, Riyad Bank, Banque Saudi Fransi leaflet dated 2024-04-15. No message specification was found in public (portal searches, 2026-10-11; SAMA's own sarie page could not be read), hence primary_not_public and low. Nothing is quoted. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail line 1 followed the clause order of circular 44075612 items 1 and 2; it was read beside the circular (English page, fetched and read again on 2026-10-11) and The Saudi Investment Bank's page (read again the same day) and rewritten in Orca's own structure, now naming the financial institutions the circular also addresses. The Tanmeya article line 0 cited could not be found again on 2026-10-11. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Fixer F48 (2026-10-11) restated the statement's two not-public clauses as dated observations, replaced the alias register held by Saudi Payments (no page read says so) with the data-sharing consent The Saudi Investment Bank's page describes, and rewrote exception 1, which had said an above-ceiling transfer travels in another route's messages. Line 0 now rests on the International Banker article alone, not on the Tanmeya article (F48 had added SAMA's own sarie page as a second source; fixer F49 removed it on 2026-10-11 because it was read with a changed User-Agent against the watch rule), and line 2 no longer uses the Banque Saudi Fransi leaflet. Fixer F50 (2026-10-11) reread circular 42008925 (English page, plain request) after V24 found that exception 0 stated as fact that it amends the RTGS rules, which the circular never says; that reading is now marked as inference from the date. Fixer F52 (2026-10-11) reread circulars 42047169 and 44075612 (English pages, plain requests): only the launch circular names Saudi Payments as the source of technical and operational documents; item 1 of 44075612 names a requirements document without an issuer, and the last sentence of the statement now says so. Fixer F53 (2026-10-11) reread AFAQ Appendix 2 (English page, plain request) after V27 found the caveat unsupported: it also lists general ISO reason codes, so the caveat now describes both kinds and marks whether sarie uses any as unverified.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2023-05-11",
+    "effective_to": null,
+    "effective_note": "Dated from the readiness deadline for account verification in circular 44075612 (issued 2023-04-16, 1444-09-25 H). ISO 20022 as the standard dates from launch in February 2021 per the 2025 article. Bank pages as read 2026-09-18.",
+    "source_edition": "International Banker article 2025-05-28; SAMA circular 44075612 (2023-04-16); SAMA circular 42008925 (2020-10-05); SAMA circular 42047169 (2021-02-17); bank pages as read 2026-09-18, BSF leaflet 2024-04-15",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "sa-sarie:src.sama-circular-44075612-account-verification",
+        "checked_on": "2026-09-19",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms every bank must implement account verification before completing addition and activation of a beneficiary for transfers on both the instant payment system and the RTGS, following the service's own operational and technical requirements document, with a 2023-05-11 readiness deadline. Does not name a message standard or list any status or reason codes."
+      },
+      {
+        "source": "sa-sarie:src.saib-sarie-service-page",
+        "checked_on": "2026-09-19",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the bank runs an account verification check returning the payee's name and bank from the IBAN before both a quick transfer and an add or activate beneficiary request, and offers an account finder listing which participating banks hold an active account for a national ID or Iqama number. Confirms aliasing by mobile number, national ID, Iqama or email for transfers up to SAR 2,500. Does not name a message standard or describe reject or return codes."
+      },
+      {
+        "source": "sa-sarie:src.international-banker-aldeheem-2025-05-28",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-v28-2026-10-11",
+        "notes": "Supports the statement's ISO 20022 sentence: the signed article says the instant payment system was built to that standard and has run since 2021. It names no message types, status codes or reason codes, which fits the statement and the third exception that the mapping to specific messages is not stated. Author role and date as the statement gives them."
+      },
+      {
+        "source": "sa-sarie:src.sama-circular-42047169-instant-payments-launch",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-v28-2026-10-11",
+        "notes": "The first item of the circular supports the statement that banks are sent to technical and operational documents shared by the Saudi Payments team, and that the circular names that team as their source. The circular lists no message catalogue, status codes or reason codes itself. It also sets a single transaction limit and a quick transfer limit, which supports the second exception's reference to a single payment ceiling."
+      },
+      {
+        "source": "sa-sarie:src.sama-circular-42008925-beneficiary-identification",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-v28-2026-10-11",
+        "notes": "Supports the first exception: the circular amends paragraph 4.4.3 of the operating rules of the system it calls Sarie, letting a legal-entity sender identify the payee by ID number in place of the name alongside the IBAN, and carries the date 2020-10-05, before the February 2021 instant payment launch. Its title names the Saudi Fast Payments System and it never says RTGS or instant system, which is why the record marks that reading as inference. Whether the instant system applies the same rule is not addressed."
+      },
+      {
+        "source": "sa-sarie:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-v28-2026-10-11",
+        "notes": "Appendix 2 supports the caveat on both points. Its first block is made of rejection codes about exchange rates, working-day calendars of the sending and receiving countries, the participant directory and the gateway, which belong to cross-currency handling. Its second block lists general ISO 20022 style reason codes such as a closed account, a bank error, fraud and a return requested by the end customer, which are not specific to cross-border payments. The appendix describes AFAQ only and never mentions the instant payment system, so whether sarie uses any code from it stays unverified, as the caveat says. The circular number and the date of 5 May 2021 match the record."
+      },
+      {
+        "source": "sa-sarie:src.riyad-bank-instant-payment-service-page",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-v28-2026-10-11",
+        "notes": "Supports the second exception: this bank states a ceiling of SAR 20,000 for instant transfers to a saved or added beneficiary, with larger amounts sent through its normal local bank transfer method, and a quick transfer limit of SAR 2,500 for IBAN or alias transfers. Also shows aliases such as mobile number, national ID or residence number, or email being used as transfer identifiers, consistent with the statement's alias service. Says nothing about message formats or codes."
+      }
+    ]
+  }
+}

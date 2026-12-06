@@ -1,0 +1,85 @@
+{
+  "uid": "us-ach:rule.format-batch-header-holds-what-entries-share",
+  "id": "rule.format-batch-header-holds-what-entries-share",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "The batch header holds what every entry in the batch shares",
+  "statement": "A batch groups entries that share one set of descriptive data, and that data is written once, in the batch header: the SEC code, the company entry description, the effective entry date the Originator wants, the Originator's company name and the company identification its ODFI assigned, the ODFI's routing number and a batch number. If any of these differs, for instance a bonus run beside a salary run, or a second effective date, the entries need a batch of their own. The header also carries a service class code saying whether the batch holds credits only (220), debits only (225) or both (200); the batch control repeats that code and must match. One field, the settlement date, is left for the ACH Operator to fill in.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-overview",
+      "section": "ACH Files, Record Overview and Service Class Codes; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-details",
+      "section": "ACH Batch Header and Trailer; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-file-structure",
+      "section": "Company/Batch Header Record description; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.messages-the-standard-entry-class-code"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.messages-the-description-field-is-becoming-meaningful"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.messages-reversal-is-a-field-value-not-a-message-type"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha's public developer guide and the moov-io/ach documentation, read 2026-09-19; the Nacha Operating Rules were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Nacha's public ACH Guide for Developers read 2026-09-19; moov-io/ach documentation read 2026-09-19; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-details",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the ACH Batch Header and Trailer tables. Supports: the batch header carries the SEC code, company entry description, effective entry date, company name, the company identification assigned by the ODFI, the originating DFI routing number and the batch number; it carries a service class code that the batch control repeats; and the settlement date field is left for the ACH Operator to insert."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Record Overview and Service Class Codes. Supports: a batch header describes the type and purpose of every entry in the batch and names the Originator; any variation in the description, effective date, company identification or company name calls for a separate batch; the service class code is 200 for mixed debits and credits, 220 for credits only and 225 for debits only, and the value in the batch header and in the batch control must be the same."
+      },
+      {
+        "source": "us-ach:src.moov-ach-file-structure",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Company/Batch Header Record description and the file introduction. Supports: the batch header information applies to every entry in the batch, and varying any of it, such as separate regular and bonus payments, means creating a separate batch."
+      }
+    ]
+  }
+}

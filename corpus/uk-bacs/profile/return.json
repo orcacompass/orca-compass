@@ -1,0 +1,90 @@
+{
+  "uid": "uk-bacs:return",
+  "id": "return",
+  "rail": "uk-bacs",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "How does an unpaid or unapplied Bacs item come back?",
+  "statement": "Bacs returns work as a new item after the fact, not as an undoing. A Direct Debit the paying PSP will not pay comes back through ARUDD: the PSP books the item to suspense and sends a return item with the accounts swapped, a return transaction code, a reason code and the original originator's service user number, and the service user receives an ARUDD report. A Direct Credit the receiving PSP cannot apply comes back the same way through ARUCS. Pay.UK's 2024 guide puts the reports one to two working days after the payment date, while its 2015 introduction says an unpaid debit is taken back two or three working days after it was credited; the figures are of different vintages and are not merged. An unpaid Direct Debit may be presented again within one month for the same amount, where that is appropriate. Under a Direct Debit Recall Agreement, Pay.UK, and in exceptional circumstances the participants, can restrict a paying PSP's use of the unpaid process.",
+  "rules": [
+    "uk-bacs:rule.unpaid-direct-debit-returns-through-arudd",
+    "uk-bacs:rule.returns-are-new-items-with-accounts-switched",
+    "uk-bacs:rule.unpaid-debit-recovered-two-or-three-working-days-after-credit",
+    "uk-bacs:rule.unpaid-debit-may-be-re-presented-within-a-month",
+    "uk-bacs:rule.unapplied-credit-returns-through-arucs",
+    "uk-bacs:rule.direct-debit-recall-agreement-can-restrict-the-unpaid-process"
+  ],
+  "exceptions": [
+    "The reason codes for ARUDD and ARUCS live in the gated Guide and Rules; the ARUDD codes are drafted in uk-bacs-advice from independent vendor sources and the ARUCS codes are not drafted.",
+    "A full account switch is centrally redirected and the payment reaches the new account; the payment transfer service is not redirected, so a Direct Debit is returned unpaid with reason 3 and a credit may be returned through ARUCS."
+  ],
+  "applies_to": "Bacs Direct Credit and Bacs Direct Debit in the United Kingdom, in sterling, among Pay.UK's direct participants and the indirect PSPs, bureaux and service users they carry",
+  "caveat": "A return is not a reversal and not a recall: the original item stands and a second item moves the money back. Orca does not average the 2015 and 2024 timing figures, and a vendor help article gives a third range (one to three working days) that is not Pay.UK's.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "us-ach:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:return"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:return"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs glossary; ISO 20022/Bacs Translation Guide section 8.3.2; Direct Debit introduction page 8; Little Bacs Book page 12; Bacs ARUCS page; Pay.UK 2025 PFMI self-assessment Table 1. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 in Orca Core form from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when each provision first applied is [Unverified]; the dates given are the editions of the public documents that describe them.",
+    "source_edition": "the bacs.co.uk glossary (live page, undated); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017); Direct Debit, an introduction to the service (version 1.1, stamped 2.1.19, copyright line 2015); The Little Bacs Book V2 (July 2024); the bacs.co.uk ARUCS page (live page, undated); Pay.UK's 2025 PFMI self-assessment (position as at end of August 2025, published November 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 8.3.2 of the version 1.1 guide (29 November 2017) supports the mechanism for both sides: the receiving PSP typically books an item it cannot apply to a suspense account and then sends a return built from the original (accounts swapped, a return transaction code, a reason code, the original service user number), so a return is a new item and not an undoing; credits come back through ARUCS and debits through ARUDD. The guide says typically; the record omits the word."
+      },
+      {
+        "source": "uk-bacs:src.payuk-pfmi-self-assessment-2025",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Table 1 in section 2.2.1 supports the last sentence: under the Direct Debit Recall Agreement Pay.UK as the Bacs operator, and its participants in exceptional circumstances, can restrict a paying PSP's right to use the Direct Debit unpaid process. Position as at end of August 2025, published November 2025."
+      },
+      {
+        "source": "uk-bacs:src.bacs-little-bacs-book",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 2 (July 2024) page 12 supports that ARUDD and ARUCS reports are available within one to two PSP working days after the payment or collection date, and that ARUDD tells the service user a debit was returned unpaid."
+      },
+      {
+        "source": "uk-bacs:src.bacs-direct-debit-introduction",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Page 8 of the version 1.1 brochure (copyright line 2015) supports the second timing: an unpaid Direct Debit is debited back to the service user two or three working days after it was credited, with the reason given, and may be presented again within a month of first presentation for the same amount if appropriate."
+      },
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The Current Account Switch Service answers support the first exception: central redirection covers full account switches only and not the Payment Transfer Service, where a collection is returned unpaid with reason 3 and a payment to the old PSP may be returned through ARUCS."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-help-centre-automated-return-of-unpaid-direc",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "This vendor help article, read live, supports the record's caveat that a vendor gives a third timing for ARUDD reports, usually one to three working days after the collection date, and that an ARUDD report lists Direct Debits returned unpaid with a reason code. It shows only a relative update stamp."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

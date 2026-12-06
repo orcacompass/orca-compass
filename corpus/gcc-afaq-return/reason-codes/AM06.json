@@ -1,0 +1,92 @@
+{
+  "uid": "gcc-afaq-return:AM06",
+  "id": "AM06",
+  "rail": "gcc-afaq-return",
+  "class": "ReasonCode",
+  "name": "Amount below the agreed minimum",
+  "group": "technical",
+  "summary": "Too small: the sum is under an agreed minimum, so the payment goes back. SAMA's list does not say who agreed the minimum with whom.",
+  "triggers": [
+    "The amount falls under a minimum the receiving side applies [Inference]"
+  ],
+  "actions": [
+    "Sending participant: find out the minimum before a new payment [Inference]",
+    "Receiving participant: send back the original amounts at the original exchange rate, in both currencies and with nothing taken off, as one message whose field 72 carries the original payment's reference (OR 7.8, 7.9)",
+    "Receiving participant: expect the Central Component to refuse the return if it differs from the original in amount, currency or rate, repeats a return already accepted, comes too late, or points at an original it cannot find (OR 7.9)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Yes, as a new payment. A returned payment may not be sent again under its original Unique Message Reference; once the cause is fixed the sending participant may send it as a new payment with a new Unique Message Reference, and may keep the same UETR (OR 7.3). That sentence sits in the paragraph on rejections and is read here as covering returns too [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFAQ cross-currency service, under SAMA's rules for Saudi direct participants: a return payment sent by the receiving direct participant for a payment it received through AFAQ and could not credit (OR 7.8), in the exchange period that accepts returns (OR 5.1 item 6)."
+  },
+  "caveat": "SAMA's AFAQ rules publish no minimum amount; whose minimum applies is not stated [Inference]. SAMA's explanation is ISO's own definition of this code (ISO 20022 ExternalReturnReason1Code, 2Q2026). This record reports SAMA's AFAQ rules for Saudi direct participants (OR 2.2, 4.2); a participant in another GCC country follows its own central bank's rules, which were not read [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.return-by-the-receiving-participant"
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.receiving-direct-participant",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.return-within-two-business-days"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:AM02"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:AM01"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA circular 42068309, Operating Rules for Cross Currency Payments using AFAQ Service (2021-05-05, 24/9/1442 H, In-Force), read in full on rulebook.sama.gov.sa on 2026-09-18: Appendix 2, table of returned payments, entry for AM06; sections 5.1 item 6, 5.3, 7.3, 7.8, 7.9. SAMA circular 43038107, Charging Policy for Cross Currency Payments Using AFAQ Service (2021-12-02), section 4.2 and Appendix 2. ISO 20022 External Code Sets 2Q2026 (2Q2026_externalcodesets_v3.json, downloaded 2026-09-18), compared by script. SAMA gives one line per code and no usage guidance, so triggers and actions beyond that line are inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "Date of SAMA circular 42068309 (24/9/1442 H), In-Force when read on 2026-09-18. The portal's Versions block shows date ranges that end before they begin, so no later edition can be read from it. The appendix says returned codes are registered in the AFAQ Central Component dictionary, which may be updated from time to time, so the live list may differ from the published one [Inference].",
+    "source_edition": "SAMA circular 42068309 (2021-05-05), Appendix 2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-appendix-2-return-and-rejection-codes",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Re-read 2026-10-24, returned-payments table. The AM06 line says the amount is under an agreed minimum and names nobody who agreed it or with whom, which backs the name, the summary and the caveat. The table heading says returned codes are registered in a dictionary that can change over time and are checked during return processing, backing the currency note. The table gives one line per code and no usage guidance, so the triggers and first action, tagged as inference, are neither supported nor contradicted."
+      },
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Re-read 2026-10-24. Section 5.1 item 6 backs the exchange period that accepts returns; sections 2.2 and 4.2 back the Saudi direct participant scope. Section 7.8 backs the receiving participant returning a payment it could not credit, at the original rate and amounts with nothing deducted, and the no use-of-funds liability inside the window. Section 7.9 backs the single message, the field 72 reference, the one successful return, the 2 business day cap counted when both countries work, and the Central Component refusing a return that mismatches, repeats, is late or lacks an original. Section 5.3 backs counting only days working in both countries. Section 7.3 backs the new payment with a new Unique Message Reference and the same UETR, written for rejections, so the record's inference tag on returns holds, and backs the relation note on how the sending gateway relays rejections. No minimum amount appears anywhere in the text, backing the caveat. Section 2.7 points to the Charging Policy for fees."
+      },
+      {
+        "source": "gcc-afaq-return:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Downloaded and read 2026-10-24 (2Q2026_externalcodesets_v3.json, dated 2026-09-02). The return reason code list carries AM06 with the same meaning as SAMA's line and names no party behind the minimum, backing the caveat that SAMA's explanation is ISO's own definition."
+      },
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-charging-policy-43038107",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Re-read 2026-10-24, section 4.2 and Appendix 2 penalty table. Backs the late-return charge shown in this code's return window: SAR 100 per payment message when a return comes after the time the Operating Rules set, plus SAMA's option to add a charge scaled to the returned amount. The policy hands the deadline itself to the Operating Rules and says nothing about what this code means or about any minimum amount."
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "uid": "ch-sic-ip-reject:rail.ch-sic-ip-reject",
+  "id": "rail.ch-sic-ip-reject",
+  "class": "Rail",
+  "rail": "ch-sic-ip-reject",
+  "name": "SIC IP Payment Rejections",
+  "governing_authority": "SIX Interbank Clearing on behalf of the Swiss National Bank",
+  "snapshot": "2026-09-18",
+  "record_label": "Reject Reasons",
+  "brief": "docs/rails/ch-sic.md",
+  "known_gaps": [
+    "the SIC IP hard time-out value and the operating detail of each status report type sit in the participant-only SIC Handbook, so no reject deadline is given",
+    "the three-digit SIC error codes carried by NOK acknowledgements are listed only in the participant-only SIC Handbook and have no records here",
+    "the ISO 20022 External Code Set definitions behind the permitted codes were not read, so meanings rest on the code names SIX prints",
+    "how a failed transfer payment from the SIC IP service is reported after release 5.3 is described only in an extranet document"
+  ],
+  "watch": {
+    "running": true,
+    "cadence": "monthly",
+    "inputs": [
+      "SIX download center (standardization/sic-eurosic/, one folder per release)",
+      "SIC IP module document pacs.002"
+    ],
+    "inputs_seen": {
+      "ip_pacs002": "release 5.3 v2.4 (2026-02-27, valid from 2026-11-13); ED06 removal unchanged, date not yet passed",
+      "release_folder": "5-3; no later release folder listed"
+    },
+    "last_run": "2026-10-08",
+    "result": "no change"
+  },
+  "scheme": "ch-sic-ip:rail.ch-sic-ip",
+  "country": "CH",
+  "currency": "CHF",
+  "operators": [
+    "SIX Interbank Clearing Ltd, on behalf of the Swiss National Bank"
+  ],
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+      "section": "IP Status Report (pacs.002) v2.4, sections 3.1.4 and 3.1.6"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:finality"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "uid": "sepa-sct-inst:codeset.vop-identification-check-outcomes",
+  "id": "codeset.vop-identification-check-outcomes",
+  "rail": "sepa-sct-inst",
+  "class": "CodeSet",
+  "name": "VOP identification code check outcomes (partyIdMatch)",
+  "summary": "The three answers a payee's PSP can give when a payee check asks whether an identification code (such as a VAT number or an LEI, for a payee that is a legal person) and an IBAN belong together, carried in partyIdMatch on an HTTP 200 response. There is no close match on a code. NOAP does double duty here: it also answers a code type the payee's PSP lists in the EPC Directory Service but does not hold for this payee, while a code type it does not list at all is refused with HTTP 400. Scheme codes, not ISO external codes.",
+  "values": [
+    {
+      "code": "MTCH",
+      "name": "Match: the code given is exactly the one the payee's PSP holds for the holder of that IBAN"
+    },
+    {
+      "code": "NMTC",
+      "name": "No Match: the code given differs from the one held for that account"
+    },
+    {
+      "code": "NOAP",
+      "name": "Verification check not possible: no result could be reached, including where the payee's PSP holds no code of that listed type for this payee"
+    }
+  ],
+  "owner": "European Payments Council",
+  "complete": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+      "section": "sections 2.3.2, 4.1.3.3, 4.2.1, 4.2.6 notes (i) and (ii), 4.3.3 and 5.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc218-23-vop-scheme-rulebook-2026-v1-1",
+      "section": "section 3.2.1 (Table 1) and attribute AT-R011"
+    },
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc288-23-vop-matching-recommendations-v1-0",
+      "section": "section III"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:rule.messages-vop-noap-has-two-meanings"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:exc.vop-payee-psp-could-not-verify"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:exc.vop-code-type-not-listed-in-the-directory"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:codeset.vop-name-check-outcomes"
+    }
+  ],
+  "basis": {
+    "sources": "EPC103-24 VOP Inter-PSP API Specifications 2026 v1.1.1, sections 2.3.2, 4.1.3.3, 4.2.1, 4.2.6, 4.3.3 and 5.2; EPC218-23 VOP Scheme Rulebook 2026 v1.1, section 3.2.1 and AT-R011; EPC288-23 matching recommendations v1.0, section III; read 2026-10-25. Three codes; the list is closed. Names are the rulebook's outcome terms followed by Orca's own gloss.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-09-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 by the epc-vop batch 1 drafting session from the documents named in basis, each opened and read that day. effective_since is the date API 2026 v1.1.1 and rulebook 2026 v1.1 took effect; rulebook v1.1 removed a fourth result for this combination as a typing error (Annex III).",
+    "source_edition": "EPC103-24 VOP Inter-PSP API Specifications 2026 v1.1.1 (issued 2026-05-04, effective 2026-09-20); EPC218-23 VOP Scheme Rulebook 2026 v1.1 (issued 2026-03-16, effective 2026-09-20); EPC288-23 v1.0 (2024-10-10)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Sections 2.3.2, 4.1.3.3, 4.2.1, 4.2.6 notes (i) and (ii), 4.3.3 and 5.2 support every part: three values MTCH, NMTC and NOAP in a closed list carried in partyIdMatch on an HTTP 200 answer; the identification path is for a legal person only, a natural person being checkable by name alone; no Close Match exists on a code; NOAP also answers a code type that the payee's PSP lists in the EPC Directory Service but does not hold for this payee, while an unlisted type gets an HTTP 400; the values are scheme codes marked as awaiting an ISO code."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc218-23-vop-scheme-rulebook-2026-v1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Section 3.2.1 Table 1 and attribute AT-R011 support three outcomes for a code check, and the Annex III change list for v1.1 supports the statement that a fourth was removed as a typing error from both. Chapter 6 supports the meaning of Match and No Match for the combination of IBAN and identification code. Both are documents of one author, the European Payments Council, so they are two documents and not two independent witnesses."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc288-23-vop-matching-recommendations-v1-0",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Section III supports that no Close Match is possible on an identification code, that the result is a Match or a No Match (or the check not being possible), and that a Match needs an exact fit between the code given and the code held. The document is a recommendation and not part of the rulebook, which the record does not contradict."
+      }
+    ]
+  }
+}

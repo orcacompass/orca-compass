@@ -1,0 +1,61 @@
+{
+  "uid": "klarna-dispute:rail.klarna-dispute",
+  "id": "rail.klarna-dispute",
+  "class": "Rail",
+  "rail": "klarna-dispute",
+  "name": "Klarna Dispute Reasons (provider policy)",
+  "governing_authority": "Klarna Bank AB (publ) (its own dispute policy; not a scheme)",
+  "record_label": "Dispute Reasons",
+  "brief": "docs/rails/bnpl-disputes.md",
+  "snapshot": "2026-10-25",
+  "watch": {
+    "running": true,
+    "cadence": "monthly",
+    "inputs": [
+      "Klarna Disputes API v3 and v4 pages: the reason and state enum lists (content compared, since the pages carry no date)",
+      "Klarna API version list in the docs navigation (Disputes API 1.0.0 to 4.0.0 today)",
+      "Klarna V4 migration guide: the dated rollout table and every statement of the appeal workflow date and the hold policy date",
+      "Klarna Dispute Management v3 overview: the dispute fee table per market, the resolution and evidence timelines, the 180-day window and the excessive-fee threshold",
+      "Klarna V4 overview and Disputes lifecycle pages: category count, the three-disputes-per-capture limit and the 21, 30, 10 and 14 day timelines",
+      "Klarna Merchant Protection Terms PDF: edition line, byte size and SHA-256 (never opened with a page reader; compared by size and hash when no text extractor is installed)"
+    ],
+    "inputs_seen": [
+      "Disputes API v3: 9 reason values (RETURN_NOT_REFUNDED, PRODUCTS_NOT_RECEIVED, PRODUCTS_FAULTY, CAPTURE_AMOUNT_INCORRECT, PURCHASE_CANCELED, PURCHASE_UNAUTHORIZED, PURCHASE_HIGH_RISK, NON_COMPLIANCE, NON_GUARANTEED_PAYMENT_PROGRAM) and 5 states (PRE_ARBITRATION, ARBITRATION_PENDING, MERCHANT_EVIDENCE_PENDING, ARBITRATION_APPEAL_WINDOW_OPEN, CLOSED); configuration enums FRAMEWORK_2020 and FRAMEWORK_2026, hold policy NONE and ON_DISPUTE_INITIATED; unchanged (read 2026-10-26)",
+      "Disputes API v4: 8 reason values (INCORRECT_AMOUNT, NON_COMPLIANCE, NON_GUARANTEED_PAYMENT_PROGRAM, PRODUCTS_DEFECTIVE_OR_NOT_AS_DESCRIBED, PRODUCTS_OR_SERVICES_NOT_RECEIVED, PURCHASE_HIGH_RISK, PURCHASE_UNAUTHORIZED, REFUND_NOT_PROCESSED) and 5 states (INITIATED, REPRESENTMENT, PRE_ARBITRATION, ARBITRATION, CLOSED); unchanged (read 2026-10-26)",
+      "Docs navigation: Disputes API 1.0.0, 2.0.0, 3.0.0 and 4.0.0 listed; unchanged (read 2026-10-26)",
+      "Migration guide (83,306 bytes): portal opt-in July 1, 2026; every remaining account moved automatically on November 1, 2026, when the 30-day review window applies to disputes opened from that day; the appeal workflow and appeal fee on March 1, 2027 for disputes opened from that day, stated in the rollout table, the feature table, the implications list, the lifecycle section and the appeal endpoint section; the ON_DISPUTE_INITIATED hold policy in a future release on a date Klarna will announce. One paragraph in the onboarding section still says November 1 is also when the appeal workflow activates, so the contradiction logged as conflict klarna-appeal-workflow-start-date is still on the page (read 2026-10-26)",
+      "Dispute Management v3 overview: fee table unchanged (USD 15 and 30, CAD 20 and 40, EUR 15 and 30, SEK 150 and 300, SEK 150 and 300 for unlisted markets); excessive fee above a 1.5 percent escalation rate for three consecutive months on more than 100 orders, per merchant id; 21-day resolution time (3 for unauthorized), 14 and 7 day evidence windows, 96 hours for a promised refund, 180 days from capture; unchanged (read 2026-10-26)",
+      "V4 overview: seven categories, three disputes per capture with at most two for a reason other than Refund Not Processed, the legal and unauthorized exceptions, the Merchant Card Service carve-out; unchanged (read 2026-10-26)",
+      "Disputes lifecycle (V4): evidence submission up to 21 days, review up to 30 days, 10 days to appeal, 14 days of arbitration review; still says the disputed amount is placed on hold from INITIATED (conflict klarna-v4-when-merchant-is-debited stays open); unchanged (read 2026-10-26)",
+      "Merchant Protection Terms PDF: 299,364 bytes, SHA-256 de9a1bcab02060aaf9cefe3d968c8b215f16787befcdbd54d18bd64b45ea02b9; no text extractor installed on this machine, so the edition line was not re-read and the size and hash are the baseline for the next monthly check (downloaded 2026-10-26)"
+    ],
+    "last_run": "2026-10-26",
+    "result": "no change to any cited page; the migration guide's self-contradiction on the appeal workflow date is still present and is reported for the conflict register"
+  },
+  "operators": [
+    "Klarna, which writes the dispute rules, runs the dispute process and decides each case itself"
+  ],
+  "known_gaps": [
+    "Klarna's agreement with the merchant (the Cooperation Agreement, including the Section 15.4 that the V4 API names for NON_COMPLIANCE) has not been read; the records describe Klarna's published API and guidance, not the contract",
+    "Klarna's consumer terms, its regulator and licence, and consumer credit law in any market are not covered; no rail facts (profile) are held for Klarna in this pass",
+    "the V4 pages on dispute states, the dispute fee, evidence guidelines and API integration, the settlement report guide and the V1 and V2 pages were not opened",
+    "when the merchant loses the disputed money under FRAMEWORK_2026 is stated by no record, because two Klarna pages disagree (conflict register: klarna-v4-when-merchant-is-debited)",
+    "the start date of Klarna's appeal stage (PRE_ARBITRATION and ARBITRATION) is stated by no record, because Klarna's migration guide gives two dates (conflict register: klarna-appeal-workflow-start-date)",
+    "the 40-plus closing reasons in dispute_outcome_detailed are outcomes of a decided case, not dispute reasons, and are not held",
+    "V3's PURCHASE_CANCELED has no V4 value and no line in Klarna's V2 to V4 mapping; where those disputes now go is not known",
+    "disputes on orders settled with Klarna-issued virtual cards (Merchant Card Service) reach the merchant as card chargebacks through its acquirer and are outside these records",
+    "Klarna's pages carry no edition dates, so every record cites the API version (v3 or v4), the framework and the date read"
+  ],
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "components/schemas/PaymentDisputeReason and PaymentDisputeState"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-dispute-management-v4-overview",
+      "section": "Dispute reasons; Dispute limitations"
+    }
+  ]
+}

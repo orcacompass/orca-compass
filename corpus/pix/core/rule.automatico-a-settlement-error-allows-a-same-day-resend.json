@@ -1,0 +1,51 @@
+{
+  "uid": "pix:rule.automatico-a-settlement-error-allows-a-same-day-resend",
+  "id": "rule.automatico-a-settlement-error-allows-a-same-day-resend",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: resending after an error in the settlement flow",
+  "statement": "If a payment fails in the settlement flow after the payer's bank has sent it, that bank must tell the payee's bank at once, and the payee's bank must resend the instruction so the payer's bank can try again the same day. The resend must carry the same amount, is still checked against the authorisation, and is accepted only until 21:00 on the original settlement date. Where the failure was the payee's own bank rejecting the payment, resending is at that bank's discretion. This same day resend is the only case in which an instruction for the same charge may be sent on the settlement date itself.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "arts. 5 par. 4 and 7 paragraphs 11 to 16"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.receiver-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    }
+  ],
+  "basis": {
+    "sources": "IN BCB n. 513/2024 art. 5 par. 4 and art. 7 paragraphs 11 to 16, in the wordings of IN BCB n. 614/2025, read 2026-09-22.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024, and IN BCB n. 513/2024 art. 17 II puts the Pix Automatico procedures in force on 2025-06-16, which is used here as the date the product's rules began to bind.",
+    "source_edition": "Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read art. 5 par. 4 and art. 7 pars. 11 to 16 of Instrucao Normativa BCB 513 in the text served on 2026-10-19, in the wording of IN BCB 614/2025. Supports, in the record's order: after an error in the settlement flow once the payer's bank has sent the order, that bank tells the payee's bank at once (art. 7 par. 11); the payee's bank resends the instruction so a new attempt can be made the same day (par. 12); the resend carries the same amount (par. 16) and is still checked against the authorisation (par. 13); the payer's bank accepts it only until 21:00 on the original settlement date (par. 14); where the payee's own bank rejected the order the resend is at that bank's discretion (par. 15); and a same-day resend for the same charge is allowed only after such an operational failure (art. 5 par. 4)."
+      }
+    ]
+  }
+}

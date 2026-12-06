@@ -1,0 +1,79 @@
+{
+  "uid": "target-t2:rule.settlement-queue-offsetting-and-optimisation",
+  "id": "rule.settlement-queue-offsetting-and-optimisation",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "A payment that cannot settle at once is queued, not refused, and RTGS keeps working the queue until the cut-off",
+  "statement": "RTGS tries to settle a payment order as soon as it is accepted, or at its earliest debit time, or, for a warehoused order, on its settlement date. It goes through only if, on the payer's side, nothing of the same or higher priority is waiting ahead of it (a test normal payments skip for other normal ones), a normal payment stays within any bilateral or multilateral limit the payer has set, and the liquidity available to that priority covers the amount. Before giving up for lack of funds RTGS looks for payments waiting in the other direction from the payee that could be set against it, first at the front of the payee's queue and then anywhere in it. If that fails too, the order goes into the urgent, high or normal queue instead of being rejected. The urgent and high queues are worked event by event, from the order at the top: incoming funds start a new attempt, and so does a change to the order at the top (its position, its priority or its revocation). A change that leaves the top as it was, such as moving a normal order or one lower down a queue, is not tried at once and is taken up at the next settlement run. The optimisation algorithms keep working the queues continuously alongside. Two general algorithms run one after the other, the first calculating every account's overall position and setting aside single orders until no position is negative, the second working account by account in pairs; two further algorithms serve ancillary system settlement. Orders that come out of a run are settled together, each still booked gross. A queued order leaves the queue by settling, by its sender revoking it, by being rejected when a reject time it carries passes, by being rejected if it fails its last settlement attempt at the cut-off for its kind of order, or by being rejected because its holder's participation has been terminated. AS transfer orders settling on sub-accounts follow an algorithm of their own: those not covered go back in the queue and, at the end of the cycle, the orders of a sub-account that still lack liquidity are rejected together. An account holder can also have an urgent or high priority payment, or an ancillary system order, that queues trigger an automatic transfer of the missing liquidity from its linked MCA.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Articles 7(3), 9, 10(4) to (6) and 14(1); Appendix I paragraphs 8 and 9"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.3.2.3, rule-based liquidity transfers due to queued orders, 3.5.3.6, 3.5.3.9.1, 3.5.3.9.2 with Tables 43 to 46, 3.5.3.9.3.1 with Table 48 and 3.5.3.9.3.3 with Table 53 (printed pages 36, 90, 98 to 106 and 111 to 112)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "section 1.2.2 and requirements RTGS.UR.HVP.PAYT.040.050, 050.030 to 050.060 and 060.010 to 060.030 in sections 1.2.3.4 to 1.2.3.6 (printed pages 7 and 14 to 18)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-direct-debit"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:exc.unsettled-at-cut-off"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 7(3) (pull from the MCA when urgent, AS or high orders lack liquidity), Article 9 (conditions for settlement; queueing), Article 10(4) to (6) (optimisation, rejection at the cut-off), Article 14(1) (queued orders rejected on termination of the holder's participation); Appendix I paragraph 8 (offsetting and extended offsetting) and paragraph 9 (partial and multiple optimisation run in sequence, two AS algorithms, simultaneous settlement, extraction of single orders). T2 RTGS UDFS R2026.NOV section 3.3.2.3 (rule-based liquidity transfers due to queued orders), section 3.5.3.6 (the grounds for rejection) and section 3.5.3.9.1 (entry disposition, offsetting position 1 and extended offsetting, queues, rejection during cut-off processing), section 3.5.3.9.2 with Tables 44 and 46 (which changes to a queued order are tried at once and which wait for the next settlement run), section 3.5.3.9.3.1 with Table 48 (events that resolve the urgent and high queues) and section 3.5.3.9.3.3 with Table 53 (sub-account algorithm, rejection at the end of the cycle). T2 RTGS URD R2026.NOV section 1.2.2 (how a queue is dissolved) and requirements RTGS.UR.HVP.PAYT.040.050, 050.030 to 050.060 and 060.010 to 060.030. All read 2026-10-24. Ordered by Orca around the life of a queued order.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. Operational detail is cited from the R2026.NOV UDFS and URD (September 2026); earlier releases were not read.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read Annex I Part III Articles 7(3), 9, 10 and 14(1) and Appendix I paragraphs 8 and 9 of consolidated text 02022O0912-20260615 (read from the Publications Office resolver for the same CELEX number; the EUR-Lex address itself answers with a bot challenge). Supports: settlement on acceptance or at the participant chosen time when liquidity, queue position and any debit limit allow; otherwise queueing; offsetting check against the payee front-of-queue orders, then an extended check across the payee queues; the partial and multiple optimisation algorithms run in sequence, and two further algorithms serve ancillary system settlement (one for simultaneous multilateral settlement, one on sub-accounts); orders in a running algorithm are settled together; queued orders are rejected when they miss the cut-off for their message type; queued orders are rejected on termination of the holder participation; an MCA can be debited by rule when urgent, AS or high priority orders lack liquidity. Not found in this text: the detailed event list for resolving the urgent and high queues, which the UDFS carries."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV sections 3.3.2.3 (printed page 36), 3.5.3.6, 3.5.3.9.1 to 3.5.3.9.3 with Tables 41 to 53 (pages 90 to 112). Supports: entry disposition tries settlement at submission, at the earliest debit time, or at the start of the settlement day for warehoused orders; the settlement checks (equal or higher priority queued, skipped for normal against normal; limits for normal orders only; reservations by priority); the offsetting position 1 check against the front of the payee queue then the extended check across it when the urgent and high queues are empty, and a bilateral offsetting check needing a liquidity increase when they are not; an order that fails goes to the urgent, high or normal queue; urgent and high queues resolve on liquidity increases and on a change at the top (position, priority, revocation), while moving a normal order or a lower one to the top or end waits for the next settlement run (Table 46); the partial and multiple optimisation algorithms, the AS-procedure-B variant and the sub-account algorithm, whose uncovered orders return to the queue and are rejected together for a sub-account at the end of the cycle (Table 53); rejection at a reject time, at the cut-off after the last attempt, and the rule-based pull from the linked MCA when urgent, high or AS orders queue; revocation of a queued order is listed under the actor sending it. Detail left out of the record: with urgent or high orders queued the offsetting rests on a liquidity-increase test and the record states only the empty-queue sequence."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "uid": "fedwire:rule.messages-ten-local-instrument-codes-name-the-kind-of-payment",
+  "id": "rule.messages-ten-local-instrument-codes-name-the-kind-of-payment",
+  "rail": "fedwire",
+  "class": "Rule",
+  "name": "Ten local instrument codes name the kind of payment; they are not reason codes",
+  "statement": "The ISO 20022 local instrument element says what kind of payment a message is, and so which cutoff applies. On pacs.008: CTRC (core customer transfer), CTRS (special account customer transfer) and CTRD (customer drawdown transfer). On pacs.009: BTRC (core bank transfer), BTRS (special account bank transfer), COVC and COVS (core and special account cover payments) and BTRD (bank drawdown transfer). On pain.013: DRRC (customer drawdown request) and DRRB (bank drawdown request). They replaced the old business function, type and subtype codes; the fed funds codes FFS and FFR no longer exist as codes and are carried in the Purpose element. These codes classify payments. They say nothing about why a payment was rejected or returned, and no Fedwire reason code list was found in the documents read.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "processing times table, Local Instrument column"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "pages 8 to 9 (Tables 1 and 2 and footnote 7)"
+    },
+    {
+      "type": "binds",
+      "to": "fedwire:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.customer-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.bank-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.drawdown-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.treasury-tax-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service operating hours page (live page) processing times table, Local Instrument column; Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) pages 8 to 9 (Tables 1 and 2 and footnote 7). All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-07-14",
+    "effective_to": null,
+    "effective_note": "2025-07-14 is the date the ISO 20022 message set went live (disclosure printed page 5); the guide read is the pre-go-live revision of 2025-02-27, so the message detail may have changed since.",
+    "source_edition": "Operating hours page as live on 2026-10-16 (no effective date printed); Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table, Local Instrument column. Support: the codes CTRC, CTRS, CTRD on pacs.008, BTRC, BTRS, COVC, COVS, BTRD on pacs.009 and DRRC, DRRB on pain.013, each setting the cutoff of the payment it labels."
+      },
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Pages 8 to 9 (Tables 1 and 2 and footnote 7) read. Support: the names of the ten codes, their replacing the old business function, type and subtype codes, and the fed funds codes FFS and FFR being carried in the Purpose element of a pacs.009 when needed. The guide is the 2025-02-27 revision read from a participant bank's host, so it is used for structure only. The statement that no reason code list was found concerns what was read and is not a claim about the source."
+      }
+    ]
+  },
+  "facet": "messages"
+}

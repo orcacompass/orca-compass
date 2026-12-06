@@ -1,0 +1,133 @@
+{
+  "uid": "us-ach:R09",
+  "id": "R09",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Uncollected funds",
+  "group": "funds",
+  "summary": "The ledger balance was sufficient but the available balance was not. The money is in the account and has not yet cleared.",
+  "triggers": [
+    "Recently deposited check still inside the availability schedule Regulation CC sets for it (12 CFR 229.12)",
+    "A deposit the bank holds longer than the standard schedule under a Regulation CC exception such as a large deposit, a new account or reasonable cause to doubt collectibility (12 CFR 229.13)",
+    "Incoming ACH credit posted but not yet made available",
+    "Other pending items reduced available balance below the entry amount"
+  ],
+  "actions": [
+    "Time the retry rather than rushing it. Unlike R01, R09 means the ledger balance covered the debit and funds still in collection kept the available balance below it, so a later presentment may find the funds available [Inference]",
+    "How long a hold lasts depends on the receiving institution and the deposit; no source read gives a typical length or a success rate for retries after R09 [Unverified]",
+    "[Inference] Repeated R09 from the same receiver may mean their deposits become available after your debit date; no source read says so. Consider moving the debit date",
+    "Do not treat R09 as a credit signal. It is a timing signal"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry permitted under the same terms as R01: two reinitiations, three presentments total, within 180 days, carrying RETRY PYMT in the Company Entry Description."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any debit"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.reinitiation-after-funds-return"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R01"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank ACH return reason codes (March 2025) and First Hawaiian Bank return reason codes for the definition and return window; Regulation CC, 12 CFR 229.12 and 229.13 (ecfr.gov, read 2026-10-19) for the hold triggers; Jefferson Bank Obligations of Originators (March 2022) for reinitiation. Nacha Operating Rules not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Code definition is long-standing. Nacha dates the RETRY PYMT description, the identical-fields requirement and the explicit prohibition on other reinitiations to 2015-09-18 and describes them as clarifying an existing reinitiation rule, so the two-reinitiation and 180-day limits are not shown to start on that date. When those limits first applied was not found in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return table (R09 row) and its lead paragraph read. Supports the meaning (ledger balance sufficient while the available balance is below the debit), the two banking day return time frame, and the lead remark that only R01 and R09 returns may be sent again. Does not address the number of retries for R09, the 180 day limit, or the hold triggers."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return table (R09 row) and the two banking day footnote read. Supports the meaning (sufficient ledger balance with an available balance below the debit amount), consumer and non-consumer accounts alike, and the two banking day return deadline. Does not address retry limits or the hold triggers."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Reinitiation section, return reason code list (R09 entry) and funds availability section read. Supports the meaning (sufficient book or ledger balance with funds in collection holding the available balance below the debit), that an entry returned for insufficient or uncollected funds may be reinitiated up to two times within 180 days of the original settlement date with matching company name, company ID and amount and RETRY PYMT in the entry description, and that a posted ACH credit can sit unavailable for a short time before the settlement-date availability deadline. The guide summary table elsewhere states a single reinitiation, which is a disagreement inside this one source; the other sources agree on two. Does not address Regulation CC."
+      },
+      {
+        "source": "us-ach:src.ach-return-codes-a-complete-guide-for-businesses",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "R09 section, the contrast with R01 and the question on whether a return can be retried read. Supports the meaning (funds present on paper but not yet cleared), the contrast with R01 behind the first action, the two banking day return time frame, and that R01 and R09 may be presented again up to two times after the original return. Does not address the 180 day limit or Regulation CC."
+      },
+      {
+        "source": "us-ach:src.12-cfr-229-12-availability-schedule-regulation-cc",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section read in full. Supports the first trigger: a check deposit is held under a set availability schedule (local checks, nonlocal checks, and ATM deposits each with their own business day limits), so a recent check can still be uncollected when a debit arrives. Does not address ACH entries or the holds in the next section."
+      },
+      {
+        "source": "us-ach:src.12-cfr-229-13-exceptions-regulation-cc",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section read in full. Supports the second trigger: a bank may hold check funds longer than the standard schedule for a new account, a large deposit above the statutory amount on one banking day, and reasonable cause to doubt the check is collectible, among other exceptions. Does not address ACH entries."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Inquiry process section and reinitiation section read. Supports that the 15 percent overall return level covers debit returns for any reason except RCK and took effect 2015-09-18, and that Nacha dated the RETRY PYMT description, the identical company name, company ID and amount requirement and the explicit bar on other reinitiations to 2015-09-18 as clarifying changes to an existing rule, which matches the effective note. Does not address the two reinitiation or 180 day limits or R09 itself."
+      }
+    ]
+  }
+}

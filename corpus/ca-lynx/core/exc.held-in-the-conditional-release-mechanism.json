@@ -1,0 +1,84 @@
+{
+  "uid": "ca-lynx:exc.held-in-the-conditional-release-mechanism",
+  "id": "exc.held-in-the-conditional-release-mechanism",
+  "rail": "ca-lynx",
+  "class": "Exception",
+  "name": "Held in the conditional release mechanism",
+  "summary": "Lynx parks settlement instructions in the conditional release mechanism instead of passing them to the chosen mechanism. Some holds come from the sender's own settings: a release time later in the cycle, a net send limit it set on that receiver in the LSM, or a step where the Rules make it validate the payment before settlement. Others come from the state of the system: the chosen mechanism is not open, or one of the two participants cannot settle for the time being. And Lynx's duplicate check holds instructions that match ones it rejected before, telling the sender through the Lynx Web Client. Held instructions go on to the mechanism once the condition clears; a net send hold is retried every time the sender's net position changes. The sender may remove what is held, release a possible duplicate or an item waiting for it to activate, add conditions, or change the order or LSM priority of what is held.",
+  "money_moves": false,
+  "outcome": "Nothing settles while instructions are held. The By-law has them rejected if they are still held when the finalization window begins; Rule 7 sets the cut-off at the end of Settlement Window 1 for instructions bound for the UPM, LSM or RCM, and at the end of Settlement Window 2 for the RTM.",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+      "section": "ss.30(2)(a), 35(b)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-7-settlement-queues-and-conditional-release-mechanism",
+      "section": "ss.5 to 7"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+      "section": "ss.16(b), 21"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+      "section": "Request PayLoad, future time capability"
+    },
+    {
+      "type": "initiated_by",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "ca-lynx:role.association"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-lynx:rule.finality-the-sender-can-withdraw-instructions-until-they-settle"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9 ss.30(2)(a), 35(b); Lynx Rule 7 ss.5 to 7; Lynx Rule 8 ss.16(b), 21; TSP-005 Request PayLoad, future time capability, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted. The causes are grouped by Orca (the sender's settings, the system's state, the duplicate check), not in the order of By-law s.30(2)(a).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 7, Settlement Queues and Conditional Release Mechanism, implemented 2021-08-29, one amendment, effective 2025-11-24; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Justice Laws text current to 2026-09-30. Section 30(2)(a) supports the grounds for holding instructions in the conditional release mechanism: a later release time directed by the sender, a participant temporarily unable to settle, the designated mechanism not open, a net send limit set by the sender, and a validation step required by the Rules. Section 35(b) supports rejection if still held when the finalization window begins."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-7-settlement-queues-and-conditional-release-mechanism",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 7 (2025 edition) section 5 supports instructions being held until the conditions are met or they are rejected. Section 6 supports the sender actions: reorder or reprioritise for the LSM, activate an item waiting for the sender, release a possible duplicate, add conditions, remove. Section 7 supports rejection when release conditions are unmet by the end of Settlement Window 1 for the UPM, LSM and RCM, or the end of Settlement Window 2 for the RTM."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 8 (2025 edition) section 16 supports the net send limit hold in the LSM and the retry whenever net send capacity changes. Section 21 supports possible duplicates matching earlier rejected instructions being placed in the conditional release mechanism with the sender notified through the Lynx Web Client."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "TSP-005 (implemented 2022-11-20, last amendment effective 2025-11-24) Request Payload part supports the sender being able to direct a later release time in the cycle through the future time element. The business validation part supports potential duplicates being placed in the conditional release mechanism."
+      }
+    ]
+  }
+}

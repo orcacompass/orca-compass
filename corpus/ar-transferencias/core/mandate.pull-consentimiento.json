@@ -1,0 +1,89 @@
+{
+  "uid": "ar-transferencias:mandate.pull-consentimiento",
+  "id": "mandate.pull-consentimiento",
+  "rail": "ar-transferencias",
+  "class": "Mandate",
+  "name": "Consent to pull transfers from an enrolled account",
+  "summary": "The authorisation behind a pull transfer. It comes from the customer whose account will be debited. NC 3.4.1.2 allows it to be granted as a single grant when that account is enrolled, and NC 3.4.3.1 lets it also be treated as given tacitly where the customer's own acts leave no doubt. It must also meet the consent points of the TO on payment services (5.5.1.5 and 5.5.2.2 to 5.5.2.4), which Orca has not read. Under the CIMPRA procedure the customer withdraws it by unlinking the account, either from the wallet or from the account provider's own channel, and unlinking drops every account of that provider enrolled in the wallet. A debit made under it can still be disowned within 60 days.",
+  "form": "Two routes, which each provider may choose between or apply by customer profile. Explicit: the CIMPRA procedure, in which the customer, starting from the wallet, signs in at the account provider and approves, so the consent is issued at the provider of the account to be debited, and that provider then issues tokens that the administrator checks before each debit. Tacit: inferred from the customer's own acts in the operation when they show the intention with certainty, so long as no objection reaches the provider where the funds arrive; NC 3.4.3.1 states no place where tacit consent is given.",
+  "scope": [
+    "pull transfers that debit the customer's account and credit an account of the same holder, the only use today",
+    "a single grant at enrolment is allowed (NC 3.4.1.2), but never for collecting anything tied to a loan",
+    "for a natural-person requester, only where that person holds or co-holds the debited account",
+    "not on legal persons' current accounts or the special account types NC 3.4.2 excludes"
+  ],
+  "constraints": {
+    "counterparties": {
+      "text": "Today the requester and the debited customer are the same holder (NC 3.4.3; the BCRA Transferencias 3.0 page). Where consent is tacit, the provider where the funds arrive must be certain the debited and credited accounts share a holder (NC 3.4.3.1)."
+    }
+  },
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "ar-transferencias:role.cliente-receptor",
+      "note": "In a pull transfer the cliente receptor is the holder of the debited account (NC 1.4.2 ii); today the same person is also the requester."
+    },
+    {
+      "type": "given_to",
+      "to": "ar-transferencias:role.billetera-digital-interoperable",
+      "note": "[Inference] NC 3.4.1.2 names no recipient; the CIMPRA procedure has the account provider issue tokens to the wallet in which the account is enrolled."
+    },
+    {
+      "type": "authorises",
+      "to": "ar-transferencias:txn.pull"
+    },
+    {
+      "type": "disputed_via",
+      "to": "ar-transferencias:exc.desconocimiento-pull"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.bcra-to-transferencias-normas-complementarias",
+      "section": "3.4.1.2, 3.4.1.3, 3.4.2, 3.4.3.1, 3.4.3.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.cimpra-pull-consentimiento",
+      "section": "section 6 pp.6 to 9; transaction flow p.12; unlinking flow pp.13 to 15"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.bcra-transferencias-3-0-page",
+      "section": "Transferencias pull paragraph"
+    }
+  ],
+  "basis": {
+    "sources": "NC 3.4.1.2, 3.4.1.3, 3.4.2, 3.4.3.1 and 3.4.3.3; the CIMPRA pull consent document, sections 6 and 10 and the unlinking flow; the BCRA Transferencias 3.0 page; read in Spanish on 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-02-13",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form for ar-transferencias batch 1, from the documents named in basis, read in Spanish and restated in Orca's own words. The date is the in-force date (vigencia) printed on the newest sheet cited; a sheet carries the date its current wording took effect, so a provision may be older than it.",
+    "source_edition": "Texto ordenado Sistema Nacional de Pagos - Transferencias - Normas complementarias, al 08/09/2026, last communication incorporated A 8477; sheets in force from 18/09/2021 (A 7400) to 09/09/2026 (A 8477), most of them from 13/02/2026 (A 8399); PDF of 31 pages read in Spanish on 2026-10-25; CIMPRA technical document, Transferencias 3.0, Transferencias inmediatas pull, Consentimiento, cover label Version 2023; PDF of 23 pages read in Spanish on 2026-10-25; BCRA web page Transferencias 3.0, as served on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ar-transferencias:src.bcra-to-transferencias-normas-complementarias",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator round 3 2026-10-25",
+        "notes": "Read in Spanish 2026-10-25, sheets in force from 13 February 2026. Section 3.4.1.2 supports the single grant at enrolment, its limit to a person who is holder or co-holder of the debited account when the requester is a natural person, and its exclusion for loan-related collection. Section 3.4.1.3 supports the pointer to the consent provisions of the payment services text, which the record says it has not read. Section 3.4.2 and 3.4.3.3 support the excluded account types and legal persons current accounts. Section 3.4.3.1 supports the two routes (explicit through the CIMPRA procedure, tacit from the ordering customer acts with no objection reaching the provider where the funds arrive), the freedom of each provider to pick one or apply by customer profile, and that no place of consent is stated for the tacit route. Section 3.4.3.2 supports the 60 day disowning period. The record cites 3.4.3.2 neither in its section list nor in its basis, which is a gap of citation only."
+      },
+      {
+        "source": "ar-transferencias:src.cimpra-pull-consentimiento",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator round 3 2026-10-25",
+        "notes": "Read in Spanish 2026-10-25 (cover label Version 2023). Section 6 and the authorisation flow support the explicit route: the customer starts in the wallet, authenticates and approves at the account provider, which issues the tokens, and the administrator checks them before each debit (transaction flow). The unlinking flow supports withdrawal from the wallet or from the account provider own channel, with every account of that provider enrolled in the wallet dropped. Supports that the explicit consent is issued at the provider of the debited account; says nothing on tacit consent."
+      },
+      {
+        "source": "ar-transferencias:src.bcra-transferencias-3-0-page",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator round 3 2026-10-25",
+        "notes": "Read in Spanish 2026-10-25. The pull paragraph supports that today these transfers run only where the same customer sends and receives the funds request, which backs the same-holder scope and the counterparties line. Does not address consent forms or the disowning period."
+      }
+    ]
+  }
+}

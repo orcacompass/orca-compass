@@ -1,0 +1,57 @@
+{
+  "uid": "google-pay:rule.eci-indicator-unaltered",
+  "id": "rule.eci-indicator-unaltered",
+  "rail": "google-pay",
+  "class": "Rule",
+  "name": "An ECI indicator must be passed on unaltered, and only device tokens carry one",
+  "statement": "The card network might provide an eciIndicator for an authenticated device-token transaction. Where it does, the merchant must pass that value on in the authorisation without altering it and without hardcoding it, or the transaction fails. The field is not always present, and it returns only for authenticated device-token transactions on Android, which is to say only for the CRYPTOGRAM_3DS authentication method. A card-on-file payment never carries one.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.payment-data-cryptography",
+      "section": "CRYPTOGRAM_3DS; eciIndicator"
+    },
+    {
+      "type": "binds",
+      "to": "google-pay:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "google-pay:txn.device-token-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:liability",
+      "note": "What an ECI value means for liability is the network's rule."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:liability",
+      "note": "What an ECI value means for liability is the network's rule."
+    }
+  ],
+  "basis": {
+    "sources": "Payment data cryptography, read 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-02-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the rule; the field or behaviour may be older [Unverified].",
+    "source_edition": "Payment data cryptography for merchants, last updated 2026-02-20 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page now shows last updated 2026-10-16), the CRYPTOGRAM_3DS fields and the eciIndicator section. Supports: the card network may supply an eciIndicator for an authenticated device-token transaction; the merchant must carry the value into the authorisation unchanged and not hardcode it, or the transaction fails; the field is not always present and comes back only for authenticated device-token transactions on Android under CRYPTOGRAM_3DS. The PAN_ONLY example payload has no such field, which fits the record's reading that a card-on-file payment never carries one."
+      }
+    ]
+  }
+}

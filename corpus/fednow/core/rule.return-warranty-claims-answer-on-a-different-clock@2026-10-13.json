@@ -1,0 +1,55 @@
+{
+  "uid": "fednow:rule.return-warranty-claims-answer-on-a-different-clock@2026-10-13",
+  "id": "rule.return-warranty-claims-answer-on-a-different-clock@2026-10-13",
+  "rail": "fednow",
+  "class": "Rule",
+  "name": "Warranty claims answer on a different clock",
+  "statement": "A WNTB claim gives the bank that sent the request for payment 20 business days from receipt of the camt.056 to answer. To refuse, it sends RJCR with either its reasons for saying the warranty was not breached or a statement, with support where it has some, that it has already provided a remedy of at least the full amount. To accept, it sends IPAY and returns the funds by pacs.004 or outside the service. Either answer carries its contact details.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 20,
+      "unit": "business_day",
+      "from": "receipt",
+      "text": "20 business days from receipt of the camt.056"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.fednow-service-operating-procedures-2026-04",
+      "section": "section 12.d, p.54"
+    },
+    {
+      "type": "part_of",
+      "to": "fednow:exc.request-for-payment-warranty-claim"
+    },
+    {
+      "type": "binds",
+      "to": "fednow:role.fednow-receiver"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of fednow:return by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to Operating Procedures v3.6 section 12.d, p.54. Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: typed parameters and the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": "2026-10-13",
+    "effective_note": "Split out of fednow:return by the 2026-09 Orca Core migration; no rule change identified. The line's own claim is not new on the fact's date, so effective_since is recorded as long-standing; the fact carries its own date. Superseded on 2026-10-13 by rule.return-warranty-claims-answer-on-a-different-clock (https://www.frbservices.org/wp-content/uploads/101326-fednow-service-operating-procedures.pdf).",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "superseded",
+    "superseded_by": "rule.return-warranty-claims-answer-on-a-different-clock",
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read section 12.d (table steps for the sender of the request for payment) of the public version 3.6. Supports the twenty business day answer from receipt of the camt.056, acceptance by IPAY with return by pacs.004 or outside the service, refusal by RJCR with either a not-breached statement or a remedy-already-given statement, and contact details in each answer."
+      }
+    ]
+  }
+}

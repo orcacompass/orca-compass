@@ -1,0 +1,66 @@
+{
+  "uid": "fednow:rule.decision-points-sending-bank-whether-a-request-for-payment-was",
+  "id": "rule.decision-points-sending-bank-whether-a-request-for-payment-was",
+  "rail": "fednow",
+  "class": "Rule",
+  "name": "Sending bank, whether a request for payment was legitimate",
+  "statement": "The bank that sent a request for payment is the one that answers a claim that the request broke the warranty. Section 12.d requires it to reply by midnight ET of the next business day after receiving the camt.056, and a refusal carries either a statement of why the warranty held or a statement, with supporting information, that the claimant already has a remedy of at least the full amount. Accepting and returning the funds is covered by section 15.2 (stage 3 says the receiver that accepts should send the pacs.004 immediately) and by Appendix A, which calls its figures guidelines that are strongly recommended. Appendix A alone adds a second answer: it is wanted only if the first answer was pending (PDCR), and for a claim sent with reason code WNTB, which is how a request-for-payment warranty claim is sent, it should go out within 20 standard business days counted from the day the camt.056 was received, not from the pending reply (the same table gives 10 days for every other reason code). The judgments behind the answer are the sender's own, and they rest on duties it carries anyway: Operating Circular 8 section 9.8.5 has it warrant each request's legitimate purpose, monitor use for abuse and take corrective action once abuse is found, and Operating Procedures section 12.b requires risk-based tracking of request volumes and an inquiry with the customer concerned when activity looks anomalous, while saying only that its procedures should provide for remedial action.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "parameters": {
+    "time_window": {
+      "count": 1,
+      "unit": "business_day",
+      "from": "receipt",
+      "text": "midnight ET of the next business day after receipt of the camt.056 for the first answer (section 12.d, required); 20 standard business days from receipt for the second answer after PDCR (Appendix A guideline, strongly recommended, not a section 12.d requirement)"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.frb-operating-circular-8-2026-04-01",
+      "section": "section 9.8.5"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.fednow-service-operating-procedures-2026-10",
+      "section": "sections 12.a, 12.b and 12.d, pp.47 to 49, section 15.2 stage 3, p.90, and Appendix A, preface p.114 and pp.115 to 116 (guidelines)"
+    },
+    {
+      "type": "supersedes",
+      "to": "fednow:rule.decision-points-sending-bank-whether-a-request-for-payment-was@2026-10-13"
+    },
+    {
+      "type": "part_of",
+      "to": "fednow:exc.request-for-payment-warranty-claim"
+    }
+  ],
+  "basis": {
+    "sources": "Written by the 2026-10-17 watch. October 2026 version 3.7 sections 12.a, 12.b and 12.d (pp.47 to 49) and Appendix A (pp.115 to 116), read on 2026-10-17 and compared with the 2026-04-28 edition through the published redline: only the answer deadline in 12.d changed (from 20 business days to midnight ET of the next business day after receipt); the sender duties in 12.a and 12.b are unchanged in the redline, and Operating Circular 8 section 9.8.5 (effective 2026-04-01, read in the 2026-10-17 fix pass) says a sender warrants legitimate purpose, shall monitor for abuse and shall take corrective action. Section 12.b (p.47) uses must for monitoring, review of reports received and an inquiry with the customer, and should for remedial action. The acceptance step is in section 15.2 stage 3 (printed p.90; should send the pacs.004 immediately) and in Appendix A p.115 (read again 2026-10-17); only the second answer is in Appendix A alone (p.116, re-read 2026-10-24): it is needed only when the first response was PDCR, and its limit runs from receipt of the camt.056, at 20 standard business days for reason code WNTB and 10 for any other reason code. Appendix A p.115 words the first response as midnight ET of the next standard business day. Appendix A's preface (p.114) calls its figures guidelines that are strongly recommended. 'Business day' in 12.d is not defined in the procedures' definitions; reading it as the standard business day is supported by Appendix A's wording for the same first response but is not stated in 12.d.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2026-10-13",
+    "effective_to": null,
+    "effective_note": "In force from the effective date of Operating Procedures version 3.7; the 20 business day wording is kept as rule.decision-points-sending-bank-whether-a-request-for-payment-was@2026-10-13.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures October 2026 version 3.7 (public version, effective 2026-10-13); 12 CFR 210 subpart C as published on eCFR for 2026-09-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-10",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck2-sonnet-2026-10-24",
+        "notes": "Read in full on the relevant pages. Sections 12.a, 12.b and 12.d (pp.47 to 49) support the sender-of-the-request role, the required first answer by midnight ET of the next business day, the two refusal contents, the must and should split on monitoring and the customer inquiry, the WNTB code being how a warranty claim is sent, and the Reserve Banks taking no view on claim sufficiency. Section 15.2 stage 3 (p.90) supports the receiver sending the pacs.004 immediately on acceptance. Appendix A pp.114 to 116 support the preface calling its figures strongly recommended guidelines, the first response limit of midnight ET of the next standard business day, a second response being needed only after a first response of PDCR, and its clock running from receipt of the camt.056 at 20 standard business days for WNTB and 10 for other codes. A text search of the whole document found no other place stating the second-response limit, so it sits in Appendix A alone. The document does not define business day for 12.d."
+      },
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck2-sonnet-2026-10-24",
+        "notes": "Section 9.8.5 supports a sender of a request for payment warranting a legitimate purpose, monitoring use for abuse and taking corrective action once abuse is identified. Section 9.8.3 supports participants responding within the times set in the operating procedures, which the procedures frame as guidelines for some steps. Read from the circular PDF dated 2026-04-01."
+      }
+    ]
+  }
+}

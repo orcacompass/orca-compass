@@ -1,0 +1,80 @@
+{
+  "uid": "target-tips-reject:rule.a-time-out-gives-each-side-its-own-code",
+  "id": "rule.a-time-out-gives-each-side-its-own-code",
+  "rail": "target-tips-reject",
+  "class": "Rule",
+  "name": "A timed-out payment: three codes for the payer's side, TM01 for the payee's",
+  "statement": "Which time-out code the originator side sees tells it where the clock ran out. AB06: the payment was already too old when TIPS received it, or carried a timestamp too far in the future, so it never reached the beneficiary side and simply expires. AB05: the beneficiary side said yes, but after the deadline. AB08: no valid answer came at all, and TIPS's background sweep, or an investigation sent on the still-waiting payment, closed it. In the last two cases the beneficiary side, which had the payment, is told too, always with TM01, and the reservation is lifted. Every deadline counts from the payment's own SCT Inst timestamp: the time-out parameter (by default 7,000 ms, or 20,000 ms for a cross-currency payment) plus an offset for the side concerned (by default minus 1,000 ms when the payment arrives, zero for the beneficiary's answer), with a 100 ms allowance for a timestamp set ahead of TIPS's clock. The sweep runs every 2 seconds by default. All of these are parameters the TIPS Operator can change.",
+  "rests_on": "rule",
+  "parameters": {
+    "time_window": {
+      "count": 7,
+      "unit": "second",
+      "from": "receipt",
+      "text": "7,000 ms by default for a euro instant payment (20,000 ms cross-currency), counted from the payment's SCT Inst timestamp, with minus 1,000 ms applied when TIPS receives the payment and 0 ms for the beneficiary's answer; all TIPS Operator parameters"
+    }
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "instant payments settled with reservation of funds; the AB06 entry check also applies to payments in the SIP model, which have no beneficiary answer"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips-reject:src.tips-udfs-r2026-nov",
+      "section": "section 4.1, checks 010001, 010002 and 010003; section 4.2.1, rows AB05, AB06, AB08 and TM01; section 2.2.1.1 with Table 23; section 2.2.1.2.6 (beneficiary side timeout) and 2.2.1.2.7; section 1.7.1, Table 19; section 2.2.3 (check list of the SIP model)"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.responsible-central-bank"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "part_of",
+      "to": "target-tips:exc.timeout-expiry"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.hours-the-time-out-clock"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:rule.hours-where-the-ten-seconds-come-from"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV: section 4.1, checks 010001 (originator-side time check and future-time window, code AB06), 010002 (beneficiary-side time check on the answer, AB05 to the originator side and TM01 to the beneficiary side) and 010003 (missing answer, AB08 and TM01); section 4.2.1, the rows for those four codes, including the comment tying AB08 to orphan payments; section 2.2.1.1 with Table 23 (the sweep, and an investigation on a still-waiting payment expiring it and informing both sides); sections 2.2.1.2.6 and 2.2.1.2.7 (worked examples: AB05 and TM01 for a late answer); section 1.7.1, Table 19 (SCTInst Timestamp Timeout 7,000, Cross-currency Timestamp Timeout 20,000, Originator Side Offset minus 1,000, Beneficiary Side Offset 0, Acceptable Future Time Window 100, Sweeping Timeout 2 seconds); section 2.2.3 (the SIP model runs the originator-side time check). All read 2026-10-10. Grouped by where the clock ran out, in Orca's order. How these platform values relate to the SCT Inst scheme's own maximum execution time is not stated in the UDFS; see sepa-sct-inst for the scheme figure.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the checks or the parameter values; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read. The values are defaults the TIPS Operator may change.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 4.1 checks 010001, 010002 and 010003 support AB06 for a payment already out of time or stamped too far ahead, AB05 with TM01 for a late yes, and AB08 with TM01 for a missing answer; section 4.2.1 supports the AB08 orphan payment comment; section 2.2.1.1 with Table 23 supports the sweep and an investigation on a waiting payment expiring it with both sides told; sections 2.2.1.2.6 and 2.2.1.2.7 the worked examples; section 1.7.1 Table 19 supports 7,000 ms, 20,000 ms, minus 1,000 ms, zero, 100 ms and the 2 second sweep, all operator parameters; section 2.2.3 supports the SIP model running the originator-side check."
+      }
+    ]
+  }
+}

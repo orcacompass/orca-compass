@@ -1,0 +1,85 @@
+{
+  "uid": "sepa-sct:DNOR",
+  "id": "DNOR",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "Originator PSP not registered under this BIC in the CSM",
+  "group": "network",
+  "summary": "The CSM does not hold the Originator PSP as an SCT scheme participant under the BIC used.",
+  "triggers": [
+    "The Originator PSP sent the transfer by mistake to a CSM it no longer uses"
+  ],
+  "actions": [
+    "Originator PSP to route the transfer through its current CSM",
+    "Originator PSP to contact the Originator if another means of payment to the Beneficiary is needed"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send again through the CSM where the Originator PSP is registered. A new transfer is a new Credit Transfer Instruction. A rejected instruction that the Originator PSP repairs and resends is also treated as a new instruction (EPC125-05 2025 v1.1 section 4.3.2.2, CT-01.03R)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "The reject is most likely sent by the CSM, since only it holds the registration [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.originator-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.reject-before-settlement-by-the-next-banking-business-day",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.1 and process step CT-01.03R"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:CNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:RC01"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.0 section 3, entry for DNOR (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC125-05 2025 v1.1 sections 4.3.2.1, 4.3.2.2 CT-01.03R and 4.6.1 AT-R002, AT-R004 (reject: before inter-PSP settlement, by the Originator PSP or the CSM, same day and at the latest the next Banking Business Day); EPC125-05 2025 v1.1 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out, setting 15 November 2026 as the date. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC125-05 SEPA Credit Transfer Rulebook 2025 version 1.1, read in the saved PDF and compared with version 1.2, which has the same text in the sections used. Section 4.3.2.1 with CT-01.03R supports the reject timing (same day, next Banking Business Day at the latest) and a repaired and resent instruction counting as a new one. Section 4.6.1 AT-R002 and AT-R004 support the Originator PSP or CSM as reject senders and the not-registered Originator PSP reason being a reject reason. The glossary supports a Banking Business Day being a T2 day. The rulebook names reasons, not ISO codes, so the code itself rests on the guidance note."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC135-18 version 6.1 (published 30 September 2026), section 3, entry for DNOR, supports the meaning (the Originator PSP is not registered under the BIC in the CSM), reject as the only type, the trigger (the Originator PSP sent the transfer to a CSM it no longer uses) and both actions (route through its current CSM; contact the Originator to agree another means of payment). The remark about who sends the reject is marked as the record's own inference. The guidance sets no window; timing is covered by the rulebook note."
+      }
+    ]
+  }
+}

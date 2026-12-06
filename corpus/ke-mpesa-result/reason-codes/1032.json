@@ -1,0 +1,146 @@
+{
+  "uid": "ke-mpesa-result:1032",
+  "id": "1032",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Customer cancelled the prompt, or it timed out",
+  "group": "technical",
+  "summary": "The PIN prompt on the customer's phone ended without approval: the customer cancelled it, or, for a Ratiba prompt, it timed out waiting, which takes one to three minutes depending on the phone. M-Pesa Express shows 1032 only as the example of an unsuccessful callback, described as a request cancelled by the user, and its page states no timeout. Safaricom sends it in the callback.",
+  "triggers": [
+    "The customer cancelled the prompt on the phone (Ratiba Error Codes, row 1032; Express unsuccessful callback sample)",
+    "A Ratiba prompt timed out with no input, after one to three minutes depending on the phone model (Ratiba Error Codes, row 1032). That an Express prompt times out and returns this code is an [Inference]: the Express page shows only a cancelled sample and gives no timeout."
+  ],
+  "actions": [
+    "For a Ratiba prompt, get the customer's agreement, and let the customer know a prompt is coming, before sending it (Ratiba Error Codes, row 1032)",
+    "For a Ratiba prompt, wait two to three minutes before sending a new prompt (Ratiba Error Codes, row 1032)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "For a Ratiba prompt, retry after two to three minutes, once the customer is ready to approve. The same advice for an Express prompt is an [Inference]; the Express page gives none for this code."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.mpesa-express-payment",
+      "ke-mpesa:txn.ratiba-standing-order-payment"
+    ],
+    "excludes": [],
+    "text": "M-Pesa Ratiba standing order prompts (cancel or timeout) and M-Pesa Express payments (cancelled by the user, as its sample callback shows)"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. ",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.pin-prompt-ends-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1032"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Callback Payload, unsuccessful sample"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1032"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Callback Payload, unsuccessful sample"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-what-ends-a-pin-prompt-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1032"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Callback Payload, unsuccessful sample"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.mpesa-express-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1032"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Callback Payload, unsuccessful sample"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.ratiba-standing-order-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1032"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Callback Payload, unsuccessful sample"
+        }
+      ]
+    },
+    {
+      "type": "concerns",
+      "to": "ke-mpesa:mandate.ratiba-standing-order",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1032"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Callback Payload, unsuccessful sample"
+        }
+      ]
+    }
+  ],
+  "basis": {
+    "sources": "Daraja M-Pesa Ratiba page, Error Codes, row 1032; Daraja M-Pesa Express page, Callback Payload, unsuccessful sample, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The Error Codes row for 1032 supports the meaning, the cancel and the one to three minute timeout depending on the phone, the advice to get the customer agreement and warn them first, and the wait of two to three minutes before a new prompt, all scoped to Ratiba as the record now says."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The unsuccessful callback sample supports 1032 carried as the ResultCode of an Express callback and described as a request cancelled by the user. The page gives no timeout and no advice for this code, which the record now says, and marks the Express timeout and retry readings as inference."
+      }
+    ]
+  }
+}

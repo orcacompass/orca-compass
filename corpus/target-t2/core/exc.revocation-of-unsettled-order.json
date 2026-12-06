@@ -1,0 +1,69 @@
+{
+  "uid": "target-t2:exc.revocation-of-unsettled-order",
+  "id": "exc.revocation-of-unsettled-order",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Revocation of an unsettled payment order",
+  "summary": "Until a payment order settles, the party that sent it can take it back. The sender, normally the payer and for a direct debit the payee, sends a cancellation request (camt.056), or uses the GUI for a queued order, naming an order that is still queued, warehoused, earmarked or waiting for its earliest debit time; this works for customer and interbank credit transfers, returns and direct debits. RTGS checks the order's status and, if it is unsettled, revokes it at once, confirming to the requester with a resolution of investigation (camt.029) and to the original sender with a payment status report (pacs.002). Three things stop it. An order inside a running optimisation algorithm counts as possibly settled: the request waits until the algorithm ends, and is refused if the order settled meanwhile. An order already rejected or revoked earns a denial with an error code. And an order already settled cannot be revoked at all: for a customer or interbank credit transfer the request becomes a recall and is forwarded to the payee, while for a settled return or direct debit RTGS forwards nothing and tells the requester the order is final. Revoking and resending is also the only way to change an order's settlement date.",
+  "money_moves": false,
+  "outcome": "A successful revocation ends the order with nothing settled; the payee never sees it. A refused revocation leaves the order where it was: still queued, or settled and final.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "target-t2:role.payer"
+    },
+    {
+      "type": "initiated_by",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 18(1)(a) and (3); Appendix I paragraph 9(h)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.7, 3.5.3.8 (Example 3, Table 40), 3.5.3.9.1 and 3.5.3.9.2 (Table 43) (printed pages 92 to 93, 97 to 98, 100 and 103)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "sections 1.4.2 and 1.4.3.2 to 1.4.3.5 (printed pages 27 to 29)"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 18(1)(a) (irrevocable once the account is debited) and 18(3) (no revocation while an algorithm runs); Appendix I paragraph 9(h) (requests wait for the algorithm; rejected if the order settled). T2 RTGS UDFS R2026.NOV section 3.5.3.7 (settlement date changed only by revoking and resending), 3.5.3.8 with Example 3 and Table 40 (camt.056; queued, warehoused or earmarked; the four order types; camt.029 and pacs.002; settled pacs.004 and pacs.010 not forwarded; GUI only for revocation), 3.5.3.9.1 (only unexecuted orders may be revoked) and Table 43 in 3.5.3.9.2 (revocation by the actor that sent the order). T2 RTGS URD R2026.NOV sections 1.4.2 and 1.4.3.2 to 1.4.3.5 (orders before their From Time are revocable; optimisation cycle; denial for rejected or revoked orders; forwarding of settled or unknown ones; the creditor revokes a direct debit). All read 2026-10-24. Grouped by who, what, the result and the three refusals, not in the order of any source.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part I Article 18(1)(a) and (3) and Appendix I paragraph 9(h) support revocation being possible until the debit, an order inside a running algorithm not being revocable, and a request made meanwhile waiting for the algorithm to finish and being rejected if the order settled. Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.3.7 (printed pages 91 to 92), 3.5.3.8 with Example 3 and Table 40 (pages 93 to 98), 3.5.3.9.1 (page 100) and 3.5.3.9.2 with Table 43 (page 103) support, in the record's order: camt.056 or the GUI revoking a queued, warehoused or earmarked order; the four order types covered; immediate revocation of an unsettled order with camt.029 to the requester and pacs.002 to the sender; a settled credit transfer turning into a forwarded recall; a settled pacs.004 or pacs.010 not forwarded and reported final; only unexecuted orders being revocable by the actor that sent them; and a settlement date being changed only by revoking and resending. The running-algorithm refusal rests on the Guideline and the URD, not on these sections."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 1.4.2 and 1.4.3.2 to 1.4.3.5 (printed pages 27 to 29) support orders not yet reaching their From Time being revocable, an order in an optimisation cycle being treated as possibly settled so that an immediate revocation is unavailable, a denial for an order already rejected or revoked, forwarding for a settled or unfound payment except a direct debit or return, and the creditor revoking a direct debit."
+      }
+    ]
+  }
+}

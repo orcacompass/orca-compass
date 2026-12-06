@@ -1,0 +1,82 @@
+{
+  "uid": "target-t2:rule.finality-only-unsettled-orders-can-be-revoked",
+  "id": "rule.finality-only-unsettled-orders-can-be-revoked",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Revocation stops only an order that has not settled; after settlement a sender can at most ask for a recall",
+  "statement": "In RTGS the line between undoing and asking falls at settlement. While a payment order (pacs.008, pacs.009, pacs.010 or a pacs.004 return) is still waiting, whether queued, warehoused for a later date or earmarked because of a blocked account or party, its sender can revoke it with a camt.056 or in the GUI, and RTGS removes it at once. Once it has settled, RTGS will not revoke it. What remains depends on the order type. For a settled customer or interbank credit transfer (pacs.008 or pacs.009) the sender may send a recall, which RTGS passes to the receiving bank as a request it is free to refuse; any money that comes back does so as a new return payment. For a settled direct debit (pacs.010) or return (pacs.004) there is not even that: RTGS does not forward the request, and tells the requester that the order is final and cannot be revoked. A recall cannot be entered in the GUI.",
+  "rests_on": "rule",
+  "facet": "finality",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Article 12"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.8 and 3.5.3.9.1 (printed pages 93 to 98 and 100)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-direct-debit"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:exc.revocation-of-unsettled-order"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:exc.recall-request"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 12 (recall of a settled payment order forwarded to the payee, who may answer either way; a positive answer does not itself return funds). T2 RTGS UDFS R2026.NOV section 3.5.3.8 (revocation of queued, warehoused or earmarked pacs.004, pacs.008, pacs.009 and pacs.010; no revocation once settled; recall of pacs.008 and pacs.009 only; settled pacs.010 or pacs.004 requests not forwarded; GUI for revocation only; return by pacs.004) and section 3.5.3.9.1 (only orders not yet executed may be revoked). All read 2026-10-24. That a recall cannot be entered in the GUI is the UDFS statement that only revocation is possible there.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. Operational detail is cited from the R2026.NOV UDFS (11 September 2026); earlier releases were not read.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read at the Publications Office copy of the same CELEX text because EUR-Lex gave an empty reply to a plain request. Annex I Part III Article 12 supports a recall request being the route for a settled payment order, its forwarding to the payee, the payee being free to answer positively or negatively, and a positive answer not itself returning funds. Revocation of unsettled orders is not set out in the Guideline text read and rests on the RTGS UDFS. Guideline and UDFS are two documents of one authority."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 3.5.3.8 (printed pages 93 to 98) supports revocation by camt.056 or in the GUI of queued, warehoused or earmarked pacs.004, pacs.008, pacs.009 and pacs.010 orders with immediate effect, no revocation once settled, recall being limited to pacs.008 and pacs.009, forwarding of a recall to the counterparty who may refuse or return the funds by a new pacs.004, a request against a final pacs.010 or pacs.004 not being forwarded with the requester told revocation is not possible, and the GUI allowing revocation only. Section 3.5.3.9.1 (page 100) supports that only orders not yet executed can be revoked."
+      }
+    ]
+  }
+}

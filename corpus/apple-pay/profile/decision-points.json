@@ -1,0 +1,56 @@
+{
+  "uid": "apple-pay:decision-points",
+  "id": "decision-points",
+  "rail": "apple-pay",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Who decides what, and when, in an Apple Pay payment?",
+  "statement": "Four decisions belong to someone other than the wallet, and two belong to Apple. The card issuer and the payment network decide whether a card may be set up in Wallet and what verification the cardholder must pass. The cardholder decides each payment by authenticating on the device. The merchant decides whether to accept the token: it verifies the signature, the certificate chain and the hashes, checks that the signing time is within five minutes of the transaction time, checks that no payment with the same transaction identifier has been processed, checks the currency, amount and application data against the original request, and then either processes the payment or ignores the transaction. The issuer decides the authorisation itself, under the network's rules. Apple's own decisions are narrow: it may disable Apple Pay on a website at any time for any reason it deems prudent, and it may require a developer to stop using a merchant that mishandles the payload.",
+  "rules": [
+    "apple-pay:rule.issuer-and-network-decide-provisioning",
+    "apple-pay:rule.cardholder-authenticates-before-every-payment",
+    "apple-pay:rule.signature-and-decryption-checks",
+    "apple-pay:rule.merchant-verifies-then-processes",
+    "apple-pay:rule.duplicate-transaction-id-check",
+    "apple-pay:rule.apple-may-disable-on-a-site",
+    "apple-pay:rule.intermediary-party-duties"
+  ],
+  "exceptions": [
+    "Apple's right to disable Apple Pay on a site carries no notice period, no procedure and no review in the guidelines.",
+    "Nothing in the pages read says what a merchant must tell the cardholder or Apple when it ignores a transaction."
+  ],
+  "applies_to": "Apple Pay used to pay a merchant with a credit, debit or prepaid card held in Wallet, in an app, on the web, or in a store. Not Apple Cash, not Apple Card, not Wallet passes, and not a purchase from Apple itself.",
+  "caveat": "The decision that matters most to the payment, whether the issuer authorises it, is not on this rail at all. Read visa:decision-points or mastercard:decision-points for it.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:decision-points",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:decision-points",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "google-pay:decision-points",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, steps 1 to 7; Acceptable Use Guidelines for Apple Pay on the Web; Apple Pay and privacy notice; Developer Program License Agreement 3.3.9(C)(ii); read 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Apple pages saved that day. The date is the last-updated date the Developer Program License Agreement gives for itself and Schedule 1; the other pages carry no date, and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

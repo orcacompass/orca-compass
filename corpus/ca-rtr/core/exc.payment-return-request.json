@@ -1,0 +1,58 @@
+{
+  "uid": "ca-rtr:exc.payment-return-request",
+  "id": "exc.payment-return-request",
+  "rail": "ca-rtr",
+  "class": "Exception",
+  "name": "Payment Return Request from the sending participant",
+  "summary": "The sending participant asks the receiving participant to send back the amount of an RTR payment, within 60 calendar days of the day the message was exchanged and at most once per payment. The request goes to the receiver's designated payment returns contact under the Request for Returns/Returns Procedures Document, names the UETR, the acceptance date and time, the amount and one of the five reasons in Rule 7 s.14 (fraud of either kind, an error by the payor or a participant, or the payor's own request). The receiver must answer within 10 calendar days by accepting, refusing or asking for more time, may ask the sender for more information, and a request it has neither accepted nor refused 30 calendar days after receipt counts as refused. It is a request, not a reversal: the receiver decides.",
+  "money_moves": false,
+  "outcome": "Nothing moves until the receiving participant accepts; if it does, it returns the amount it can by the Rule 7 s.21 method.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ca-rtr:role.sending-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+      "section": "ss.13 to 17"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-3-points-of-contact",
+      "section": "s.2(b)"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 7 ss.13 to 17 and Rule 3 s.2, read 2026-10-10. Restated in Orca's words; the five reasons are grouped by Orca, not listed in the rule's order. The procedures document was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 3, Points of Contact, implemented 2026-08-24, amendments list blank (TBD)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V1",
+        "notes": "Sections 13 to 17 support: the 60 calendar day window counted from the date the message was exchanged, one request per original payment, delivery to the receiver designated payment returns contact with the original message details, the five permitted reasons, the 10 calendar day answer (accept, refuse or seek an extension of up to 30 calendar days), the receiver asking for more information, and deemed refusal at 30 calendar days. The procedures document that governs the method of sending was not read."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-3-points-of-contact",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V1",
+        "notes": "Section 2 supports each participant designating a payment returns contact with the Association, the contact to which the return request and the answer are directed."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "uid": "target-t2:exc.earmarked-on-blocked-account",
+  "id": "exc.earmarked-on-blocked-account",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Order held (earmarked) because a party or account is blocked",
+  "summary": "When a central bank blocks one of its participants, or one account, for debits, credits or both, T2 stops settling anything that touches the blocked side on its own. Orders already queued on the account are set to earmarked, new ones that would settle there are held, immediate, automated and rule-based liquidity transfers are earmarked as they arise, and no standing order is generated to debit a blocked account; blocking a party blocks all its cash accounts, and blocking an RTGS DCA blocks its sub-accounts too. Each held order then waits for that central bank's explicit decision. If it confirms, the order goes through normal settlement and, for want of funds, queues like any payment (a liquidity transfer is instead rejected, except an automated one); if it disagrees, the order is rejected. Orders already caught in a running optimisation algorithm are not touched by the block: they settle if the algorithm succeeds and are earmarked if it fails. Unblocking releases every earmarked order without further confirmation. National rules may require other bodies to be involved before the central bank confirms. The harmonised conditions require the same kind of hold, orders stored until the central bank accepts them, when a participant is suspended on grounds other than the opening of insolvency proceedings [Inference: that blocking in the UDFS is how such a suspension is carried out].",
+  "money_moves": false,
+  "outcome": "While held, nothing moves. Once the central bank confirms, the order is processed and may settle; if it refuses, the order is rejected and the sender is told.",
+  "relations": [
+    {
+      "type": "decided_by",
+      "to": "target-t2:role.responsible-central-bank"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 17(1)(d); Part III Article 14(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.3.1.6 and 3.5.8 (Table 94) (printed pages 30 and 212 to 214)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "section 1.2.2 and section 1.2.3.5 (printed pages 7 and 14)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-clm-udfs-r2026-nov",
+      "section": "sections 3.3.1.5 and 3.5.4.2.1 (printed pages 26 and 107)"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 17(1)(d) (orders for a suspended payer or payee need its central bank's explicit consent) and Part III Article 14(2) (on suspension other than for insolvency, orders are stored and submitted only after the central bank accepts them). T2 RTGS UDFS R2026.NOV section 3.3.1.6 (blocking a party blocks its accounts in RTGS and CLM) and 3.5.8 with Table 94 (blocking options, earmarking, confirmation or disagreement, running algorithms, liquidity transfers, standing orders, sub-accounts, unblocking, national bodies). T2 RTGS URD R2026.NOV sections 1.2.2 and 1.2.3.5 (blocked-account checks before settlement). T2 CLM UDFS R2026.NOV 3.3.1.5 (party blocking in CLM) and 3.5.4.2.1 (liquidity transfers in CLM are earmarked, settled or rejected, never queued). All read 2026-10-24. Grouped by what is held, the central bank's decision, the running-algorithm case and release, not in the order of any source.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS and CLM UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part I Article 17(1)(d) and Part III Article 14(2) support the last claims of the record: an order for a suspended payer or payee needs its central bank's explicit consent, and on a suspension other than for insolvency the orders are stored and submitted only after the central bank accepts them. That blocking in the UDFS is how such a suspension is carried out is the record's marked inference. Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.3.1.6 (printed page 30), 3.3.2.5 (page 40 to 41) and 3.5.8 with Table 94 (pages 212 to 214) support, in the record's order: blocking of a party or an account for debits, credits or both by the responsible central bank; orders already queued and new ones becoming earmarked or held for that bank's explicit decision; liquidity transfers earmarked, with no standing order generated for a blocked account; party blocking reaching all its accounts and an RTGS DCA block reaching its sub-accounts; confirmation sending the order through normal settlement, where payment orders queue and liquidity transfers other than automated ones are rejected, and disagreement rejecting it; orders in a running algorithm settling if it succeeds and being earmarked if it fails; unblocking releasing earmarked orders without further confirmation; and national rules possibly involving other bodies before confirmation."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 1.2.2 (printed page 7) and 1.2.3.5 requirements RTGS.UR.HVP.PAYT.050.010 and 050.020 (pages 14 to 15) support the order being earmarked and taken out of processing when an account or party involved is blocked, to be re-released or rejected on the authorisation of the central bank concerned."
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "uid": "rtp:recall",
+  "id": "recall",
+  "rail": "rtp",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a sent payment be recalled, and who decides?",
+  "statement": "No party can recall an RTP payment. The sending participant cannot cancel or amend it once it has gone to the system, and the only cancellation in the rules is the system's own time-out. What exists instead is the Request for Return of Funds, a non-payment message asking the receiving participant to send the money back. The receiving participant must answer it, within ten banking days unless the request is a FRAD or UPAY one, and is free to say no. The decision belongs to the receiving bank, and in practice to its customer.",
+  "rules": [
+    "rtp:rule.recall-no-cancellation-by-the-senders-bank",
+    "rtp:rule.recall-the-only-cancellation-the-rules-provide",
+    "rtp:rule.recall-a-request-may-be-sent-for-any-reason",
+    "rtp:rule.recall-it-is-not-a-cancellation-and-it-carries-no-4-a",
+    "rtp:rule.recall-answer-required-return-not",
+    "rtp:rule.recall-the-response-deadline",
+    "rtp:rule.recall-when-to-send-one",
+    "rtp:rule.recall-an-indemnity-does-not-compel-a-return",
+    "rtp:rule.recall-asking-twice",
+    "rtp:rule.recall-if-the-answer-is-yes-money-moves-as-a-new"
+  ],
+  "exceptions": [
+    "A payment that has not yet been accepted is a different situation: the system, not any participant, may cancel it on time-out (Rule IV.A.4), and TCH may decline to process a message it believes erroneous or duplicate (Rule IV.A.3).",
+    "The ten banking day deadline does not apply to FRAD or UPAY requests (Rule VII.D.2).",
+    "The 60 calendar day submission expectation is guidance, not a rule. The guidance sets it aside for fraud claims and for returns of money paid in answer to a Request for Payment that is claimed not to have had a legitimate purpose; it does not speak of other warranty grounds (guidelines, operating guideline 5.I).",
+    "A separate and compulsory path exists for a Request for Payment warranty breach: the message receiving participant uses the Request for Return of Funds message to start a warranty claim, and a message sending participant that gives a positive response or loses the arbitration must return the funds (Rule VII.C.3.a, VII.C.6.d and VII.C.7.d). That is an obligation, unlike an ordinary request.",
+    "There is no bulk recall. Each request covers one payment; for a duplicated file the guidance points banks to sorting it out with each other directly (guidelines, use case note 1)."
+  ],
+  "applies_to": "a settled RTP credit transfer that the sending side wants back, and a payment message that has not yet been accepted",
+  "caveat": "The reason codes carried on a Request for Return of Funds (FRAD, UPAY, DUPL, TECH, UAPA) and the response codes (CUST, NOAS, IPAY, PECR) are described in reason-code records under corpus/rtp-return-request where they exist; at snapshot the corpus holds records for the request reasons (FRAD, UPAY, DUPL, TECH, UAPA) and for the response codes CUST and NOAS, not for IPAY or PECR. UAPA is the code for a payment the sender was fraudulently induced to make, required for RTP-native payments since 2026-03-31 under the 2026-09-14 fraud reporting interpretation (section 1.b); rtp-return-request:UAPA holds the meaning in force from 2026-09-30.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "rtp:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:return"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:hours"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), read in full for this record: Rule III.E (no right to cancel or amend), IV.A.3 and IV.A.4 (TCH cancellation and time-out), VII.C.3, VII.C.6 and VII.C.7 (Request for Payment warranty claims, which use the same message but create an obligation), VII.D and its subsections 1 to 4 (Request for Return of Funds, response duty, ten banking days with the FRAD and UPAY exception, indemnity, resubmission bar). TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), use case note 1 and operating guidelines 2, 4, 5, 6, 8 and 10. Restated 2026-10-10 under the cite-do-not-reproduce rule: every detail line (No cancellation by the sender's bank, The only cancellation the rules provide, A request may be sent for any reason, It is not a cancellation, and it carries no 4-A liability, Answer required, return not, The response deadline, When to send one, An indemnity does not compel a return, Asking twice, If the answer is yes, money moves as a new payment) and exception 4 tracked the wording or clause order of the Operating Rules edition effective 2026-06-01 and the 2021 guidelines, fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-18 by the batch 2 fixer, from the Operating Rules edition effective 2026-10-04, the 2021 guidelines, the compendium and the 2026-09-14 interpretation, all read again that day: the caveat now lists the reason-code records the corpus holds and gives UAPA from the interpretation instead of the rail brief; exception 2 follows what guideline 5.I says (fraud claims and returns of money paid for a request claimed to lack a legitimate purpose) instead of all warranty matters; the statement names the FRAD and UPAY exception to the ten banking days; the effective note cites the compendium and the interpretation it now rests on.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The provisions cited are present in the edition effective 2026-06-01, and Rule VII.D reads the same in the edition effective 2026-10-04, read again on 2026-10-18. The ten banking day response deadline and its FRAD and UPAY exemption took effect on 2019-11-18 (compendium of rule change summaries, the summary for that date, read 2026-10-18). From 2027-03-01 a fraud report (FRAD, UAPA or UPAY) must be sent within two business days of the determination that triggers it (interpretation of 2026-09-14, section 1.c, read 2026-10-18), which will bound the timing of those requests.",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VII.D; TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Rules III.E and IV.A.4 support the statement and exception 0 (no cancellation or amendment by the sending participant once sent, the only cancellation being the system time-out), IV.A.3 supports TCH power to decline erroneous or duplicate messages, VII.D and VII.D.1 support the request not being a cancellation and having to be answered without any duty to return, VII.D.2 supports ten banking days with the FRAD and UPAY exception, and VII.C.3.a, VII.C.6.d and VII.C.7.d support exception 3. The UAPA point in the caveat is marked unverified and this check does not rest on it. Read in the edition effective 2026-06-01; unchanged in the edition effective 2026-10-04."
+      },
+      {
+        "source": "rtp:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "All eight pages read. Operating guideline 2 supports the decision belonging in practice to the beneficiary, since a return generally needs contact with and approval from the customer. Operating guideline 5.I supports the third exception: the 60 calendar day expectation is guidance and is set aside for fraud claims and for returns of money paid for a Request for Payment claimed to lack a legitimate purpose, and it says nothing of other warranty grounds. Use case note 1 supports the fifth exception: no bulk return message or utility existed when written in 2021, and banks are pointed to direct bank to bank contact. Operating guidelines 4, 6, 8 and 10 and the use case page support the response and reason code names in the caveat (IPAY, NOAS, PECR, DUPL, TECH, FRAD)."
+      },
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-10-04",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "Read all 59 pages. Rules III.E and IV.A.4 support the statement and the first exception: the sending bank cannot cancel or amend a sent payment and the only cancellation anywhere in the rules is the system time-out; IV.A.3 supports TCH declining a message it thinks erroneous or duplicate. Rule VII.D with VII.D.1 supports the request being a message that must be answered with no duty to return, and VII.D.2 supports ten banking days with FRAD and UPAY requests exempt from that deadline. Rules VII.C.3.a, VII.C.6.d.i and VII.C.7.d.i support the fourth exception: a warranty claim is started with the same request message and a positive response or lost arbitration obliges the sending bank of the Request for Payment to return funds. The rules say nothing of a bulk request."
+      },
+      {
+        "source": "rtp:src.tch-rtp-compendium-of-rule-change-summaries",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "Summary 23, for changes effective 2019-11-18, supports the effective note: the response period for a Request for Return of Funds other than FRAD and UPAY requests went from two business days to ten banking days on that date, and a banking day was defined."
+      },
+      {
+        "source": "rtp:src.tch-rtp-rules-interpretation-fraud-reporting-2026-09-14",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "All five pages read. Section 1.b supports UAPA as the code for an RTP-native payment the sender was fraudulently induced to make, required since 2026-03-31. Section 1.c supports the effective note: from 2027-03-01 a FRAD, UAPA or UPAY report must go out within two business days of the determination that triggers it."
+      }
+    ]
+  }
+}

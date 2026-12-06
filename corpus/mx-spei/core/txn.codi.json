@@ -1,0 +1,45 @@
+{
+  "uid": "mx-spei:txn.codi",
+  "id": "txn.codi",
+  "rail": "mx-spei",
+  "class": "TransactionType",
+  "name": "Orden de Transferencia CoDi",
+  "summary": "The request to pay flow inside SPEI, not a rail beside it. A Cliente Beneficiario enables a mobile device with the Administrador and generates a Mensaje de Cobro; when the payer accepts it, the payer's participant sends an Orden de Transferencia CoDi. It is governed by the same Reglas, with shorter clocks at several steps and no single set of figures that replaces the ordinary ones. In seconds: 1 for the sending participant to tell the payer the request is in process, accepted or rejected (Regla 13a); 5 for its identification and authentication step (13a); 2 for a rejection notice to the payer (14a) and for the advice that reports an elimination (17a); 4 to send the order (17a) and 4 for the receiving participant to credit (19a, fracción VI); 6 for the receiver's processing advice (20a); 8 for the receiver to send a return when it did not credit in time or did not send that advice (20a, 25a fracción VII); and 10 for the processing advice on such a return (20a, 25a fracción VII, 28a). A CoDi return credits the payer in 4 seconds (27a, 31a). It also has its own processing advices under Apéndice AD of the Manual, its own elimination rule after the next clearing cycle (17a, fracción III), a delay compensation floor of one daily UMA instead of 3.5 times that value (86a), no fee to the paying customer for sending a CoDi order or to the beneficiary for generating a Mensaje de Cobro (88a), and no per operation quota on returns of CoDi orders that were not credited (90a).",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "mx-spei:src.reglas-spei",
+      "section": "Reglas 2a, fracción XXX Bis, 7a Bis, 9a Bis, 13a, 14a, 17a, 19a, fracción VI, 20a, 25a, fracción VII, 27a, 28a, 30a, 31a, 86a, 88a and 90a"
+    }
+  ],
+  "basis": {
+    "sources": "Reglas del SPEI 2a fracción XXX Bis, 7a Bis, 9a Bis, 17a, 25a fracción VII, 27a, 30a, 31a, 86a, 88a and 90a, read 2026-09-20; 13a, 14a, 19a fracción VI, 20a and 28a added and the deadline figures re-read 2026-10-22. sec_code is null. Project decision of 2026-09-20: CoDi is a TransactionType inside mx-spei, not a rail of its own, because one rulebook governs both.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2022-03-23",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form from the compiled text of Circular 14/2017 and restated 2026-10-22 after a re-check of the deadline figures. The date is the day the Diario Oficial de la Federación published Circular 1/2022, which the compiled text marks as the latest amendment on every CoDi-specific provision this record cites (13a carries 8/2019 only); the later marks on Reglas 19a and 25a (2/2025) sit on other paragraphs. Circular 9/2026 says a circular takes effect on the banking day after publication, and the transitorios of the other amending circulares were not read, so the operative date may fall one banking day later [Unverified].",
+    "source_edition": "Circular 14/2017, Reglas del Sistema de Pagos Electrónicos Interbancarios, texto compilado, published in the Diario Oficial de la Federación on 2017-07-04 and including the amendments made by Circulares 5/2018, 11/2018, 18/2018, 3/2019, 8/2019, 1/2022, 15/2022, 16/2022, 12/2023, 2/2025 and 9/2026, the last of them published in the DOF on 2026-06-17; PDF of 296 pages read in Spanish on 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mx-spei:src.reglas-spei",
+        "checked_on": "2026-09-21",
+        "checked_by": "mx-spei validator session, 2026-09-21",
+        "notes": "Confirms Regla 2a fraccion XXX Bis, 7a Bis and 9a Bis describe the CoDi Mensaje de Cobro and acceptance flow, and that Reglas 17a, 25a fraccion VII, 27a, 30a, 31a, 86a, 88a and 90a give CoDi orders their own four, eight and ten second deadlines, their own elimination point, a lower one-UMA compensation floor, and fee and quota exemptions."
+      }
+    ]
+  }
+}

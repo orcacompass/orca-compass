@@ -1,0 +1,95 @@
+{
+  "uid": "ca-lynx:rule.settlement-reserved-collateral-mechanism-only-for-payments-to-cds",
+  "id": "rule.settlement-reserved-collateral-mechanism-only-for-payments-to-cds",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "Reserved Collateral Mechanism: only payments between a participant and the Bank of Canada, for CDS",
+  "statement": "The Reserved Collateral Mechanism exists for one purpose: a participant's payments to the Bank of Canada for the account of CDS during the CDSX Payment Exchange. It is funded not by ordinary apportionment but by securities the participant pledges to the Bank out of CDSX for that purpose; once the Bank has valued them and raised the participant's credit limit, the Association apportions the whole increase into the participant's RCM account, and the participant may not otherwise move liquidity in or out. To keep that collateral for CDS, the participant's RTM account must be at zero before the Bank accepts the pledge. RCM payments settle one at a time at gross value, wait in a first-in first-out queue when the RCM account is short, are never offset, and are rejected if still queued at the close of Settlement Window 1. A payment that does not have the Bank on one side is rejected; an ordinary payment wrongly sent to the Bank through the RCM settles, and the Bank may send it back the same way. Liquidity left over is moved to the participant's RTM, and once CDS is paid in full the reserved collateral counts like any other collateral allocated to Lynx.",
+  "rests_on": "law",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+      "section": "s.1, reserved collateral mechanism"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+      "section": "ss.13(b), 18, 19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-003-system-parameters",
+      "section": "s.2.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+      "section": "Specific use pacs.009 messages; RCM Validation"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-1-interpretation",
+      "section": "s.2, Reserved Collateral and Reserved Collateral Payment Message"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.bank-of-canada"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.reserved-collateral-payment"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9 s.1, reserved collateral mechanism; Lynx Rule 8 ss.13(b), 18, 19; TSP-003 s.2.2; TSP-005 Specific use pacs.009 messages; RCM Validation; Lynx Rule 1 s.2, Reserved Collateral and Reserved Collateral Payment Message, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; TSP-003, Lynx System Parameters, implemented 2021-08-29, three amendments, the last effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24; Lynx Rule 1, Interpretation, implemented 2021-08-29, seven amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "The section 1 definition of the reserved collateral mechanism supports its restriction to obligations between the Bank and a participant where CDS is the payee. Section 23(1) also keeps the RCM account out of participant-instructed transfers."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 18 supports gross settlement, queueing and rejection at the close of Settlement Window 1, no offsetting, the zero-RTM-balance condition before the Bank accepts a pledge, valuation and automatic apportionment of the full credit limit increase to the RCM with no other liquidity movement in or out, the settling of an erroneous ordinary payment with the Bank able to reimburse through the RCM, and rejection of messages not between the Bank and the participant. Section 19 supports the return of leftover liquidity to the RTM and the collateral becoming fungible once CDS is paid. Section 13(b) supports the 15:00 active status, which the record does not itself state."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-003-system-parameters",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2.2 supports the first-in first-out sequence for the RCM queue and the absence of net send limits and selectable priorities there."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "The specific-use section on payments to the Bank for CDS supports the sole purpose of CDSX Payment Exchange payments and rejection when the receiver is any participant other than the Bank; the business validation table supports the requirement that one side of an RCM instruction be the Bank."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-1-interpretation",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2 definitions of Reserved Collateral, Reserved Collateral Payment Message and Reserved Collateral Mechanism support the securities pledged out of CDSX for the sole purpose of collateralising payments to CDS and the mechanism's restriction to Bank-participant obligations with CDS as payee."
+      }
+    ]
+  }
+}

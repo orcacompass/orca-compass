@@ -1,0 +1,51 @@
+{
+  "uid": "google-pay:exc.api-call-rejected",
+  "id": "exc.api-call-rejected",
+  "rail": "google-pay",
+  "class": "Exception",
+  "name": "The Google Pay API rejects the call",
+  "summary": "A Google Pay API method rejects its promise and returns a PaymentsError instead of payment data. The four status codes cover a Google user who cannot supply payment information, a badly formatted parameter, a site without the right permission or with the wrong merchant identifier, and a general server error.",
+  "money_moves": false,
+  "outcome": "No payment data is returned and no payment happens. Three of the four codes are the merchant's or Google's own problem rather than the buyer's, and the developer-facing statusMessage is what says which. These are not payment outcomes and there is no reason code list on this rail.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "google-pay:role.google"
+    },
+    {
+      "type": "decided_by",
+      "to": "google-pay:role.google"
+    },
+    {
+      "type": "governed_by",
+      "to": "google-pay:rule.api-status-codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.web-error-objects",
+      "section": "PaymentsError; status codes"
+    }
+  ],
+  "basis": {
+    "sources": "Error objects reference, read in full 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-02-10",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the values; they may be older [Unverified].",
+    "source_edition": "Google Pay API for web, error objects reference, last updated 2025-02-10 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.web-error-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page last updated 2025-02-10), PaymentsError and the common errors table. Supports: error objects come back from a rejected promise of a client method rather than as payment data; the four status codes cover a Google user unable to provide payment information, an improperly formatted parameter, a site lacking permission or carrying a wrong merchant identifier, and a general server error; the statusMessage is the developer-facing detail. The page describes only API-call errors and gives no payment reason codes. That no payment happens on rejection is the record's own reading, since nothing is returned to charge."
+      }
+    ]
+  }
+}

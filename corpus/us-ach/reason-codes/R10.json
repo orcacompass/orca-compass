@@ -1,0 +1,141 @@
+{
+  "uid": "us-ach:R10",
+  "id": "R10",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Customer advises originator not known or not authorized",
+  "group": "authorization",
+  "summary": "The consumer told their institution that they do not know you, or that they never authorized you to debit the account. It counts toward the unauthorized entry return rate.",
+  "triggers": [
+    "Genuine unauthorized activity: stolen account details or account takeover",
+    "Receiver does not recognize the name on their statement because your descriptor shows a legal entity rather than the brand they bought from",
+    "A trial converted to a paid subscription and the receiver did not register that it would",
+    "Someone other than the accountholder signed up using a shared or household account",
+    "Receiver authorized a single purchase and did not understand it established a recurring series"
+  ],
+  "actions": [
+    "[Inference] Pull the authorization record for this receiver, since it is the evidence you would need if the return is disputed; no source read says what record suffices",
+    "[Inference] If you cannot produce an authorization record, the problem may be in how authorizations are captured rather than in this one return",
+    "[Inference] If the receiver may simply not have recognized the name, compare the company name your entries carry with the brand the receiver knows; no source read ties descriptor mismatch to R10 volume",
+    "[Inference] Consider pausing further entries to the account while you investigate; no source read requires this",
+    "Watch the unauthorized entry return rate (Nacha, Risk and Enforcement Topics page): the rule allows it to be worked out over the preceding sixty days or two calendar months, using either of two denominators, the debits in the files that carried the original entries or all debits originated in the same period"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not reinitiate the returned entry. Nacha's comparison of R10 and R11 says only an R11 return lets the originator correct the error and resend without fresh authorization, so after R10 a new entry needs new authorization from the receiver. No source read describes what follows from re-presenting an R10 entry."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "consumer debit; also a debit with a consumer SEC code sent to a non-consumer account, and ARC, BOC and POP entries (Nacha) and IAT entries (CBS Bank only). CCD and CTX debits to non-consumer accounts use R29 and CCD or CTX debits to consumer accounts use R05"
+  },
+  "caveat": "Since 2020 R10 is narrower than it used to be. Entries where authorization existed but the debit did not match its terms now return as R11. If you are comparing R10 volumes across that boundary you are comparing two different definitions.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.written-statement-of-unauthorized-debit",
+      "evidence": [
+        {
+          "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.no-reinitiation-without-new-authorization"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.unauthorized-return-rate-threshold"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "concerns",
+      "to": "us-ach:mandate.consumer-debit-authorization"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R11"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R07"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R29"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R05"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha, Differentiating Unauthorized Return Reasons (R10 and R11 definitions, 2020 change, 60 day window, written statement); Nacha, ACH Network Risk and Enforcement Topics (unauthorized return rate calculation); CBS Bank ACH return reason codes (March 2025) for the SEC code list. Nacha Operating Rules not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2020-04-01",
+    "effective_to": null,
+    "effective_note": "R10 narrowed and R11 repurposed effective 2020-04-01. Nacha puts R11 into the Unauthorized Entry Return Rate in that same first phase; only the Unauthorized Entry Fee waited for the second phase on 2021-04-01.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Page read in full. Supports the post-2020 meaning (receiver does not know the originator, has no relationship, or never authorized the debit, including the ARC, BOC and POP source document and signature cases), the 2020-04-01 first phase date, that R11 counts in the unauthorized return rate from that phase while the fee waited until 2021-04-01, the caveat that errors in an authorized payment moved to R11, the consumer and consumer-code-to-non-consumer scope with R29 kept for CCD and CTX to non-consumer accounts, and the contrast that an R11 error can be corrected and resent without a new authorization. The 60 day window and written statement are stated for R11 as matching R10, so the R10 window rests on the bank guides. Does not state a rule for resending after R10 beyond that contrast."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return table (R10 row) and the sixty calendar day footnote read. Supports the post-2020 meaning (originator unknown to the receiver or not authorized to debit), the 60 calendar day deadline with a written statement required, the account scope (consumer accounts, and non-consumer accounts only for consumer SEC codes, ARC, BOC, POP or IAT entries), and the pointers to R05 for CCD or CTX to consumer accounts and R29 for CCD or CTX."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-network-risk-and-enforcement-topics",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Unauthorized return rate threshold question and answer entries read. Supports that R10 is among the codes counted in the unauthorized return rate, that the rate covers debits under any SEC code, and the action about how the rate is worked out: a preceding period of sixty days or two calendar months, divided either by the debits in the files that carried the original entries or by all debits originated in that same period. Does not address the R10 return window or retry."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return reason code list (R10 entry) and the reinitiation section read. Supports the return limit of 60 days from settlement with a written statement obtained by the receiving bank, the April 2020 change to the not authorized meaning, and the list of entries ineligible for reinitiation that includes those given a new authorization after the return. Describes the older broader R10 wording as well, which the record caveat treats as history."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Unauthorized return threshold, inquiry process and reinitiation sections read. Supports that R10 counts toward the unauthorized return rate (0.5 percent from 2015-09-18), that the 15 percent overall level covers returns for any reason except RCK, and that an unauthorized transaction is never to be reinitiated, which backs the do-not-reinitiate guidance. Does not address the 2020 change to R10."
+      }
+    ]
+  }
+}

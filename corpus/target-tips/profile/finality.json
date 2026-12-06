@@ -1,0 +1,88 @@
+{
+  "uid": "target-tips:finality",
+  "id": "finality",
+  "rail": "target-tips",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does a payment settled in TIPS become final, and can it be undone?",
+  "statement": "A TIPS payment passes its point of no return early: the order becomes irrevocable, in the sense the Settlement Finality Directive protects, as soon as TIPS reserves the funds on the payer's account, before the beneficiary side has even answered. It settles, in full and in central bank money, only when the beneficiary side says yes; a no, or no answer within the time-out, releases the reservation and nothing moves. A block that comes after the reservation does not stop the payment, nor does a suspension or an immediate termination under Part I Article 25(1) or (2) of the Guideline. Once settled, an SCT Inst payment cannot be reversed by TIPS or by the payer's bank alone: the only way back inside TIPS is a recall that the beneficiary side accepts, settled as a new transfer in the opposite direction [Inference: no source read says so in terms; the recall is the route the Guideline provides, and UDFS Table 14 lists no other flow back for an SCT Inst payment].",
+  "rules": [
+    "target-tips:rule.finality-irrevocable-once-funds-are-reserved",
+    "target-tips:rule.finality-settles-only-on-the-beneficiary-sides-yes",
+    "target-tips:rule.finality-full-amount-only",
+    "target-tips:rule.finality-reserved-payments-survive-blocking-and-suspension",
+    "target-tips:rule.recall-forwarded-and-answered-by-the-beneficiary-side"
+  ],
+  "exceptions": [
+    "In the Single Instructing Party model there is no reservation: when one instructing party acting for both participants submits a payment both have accepted, TIPS settles it straight away. The Guideline's irrevocability moment is written for reserved funds, and how it applies to this model is not stated in the parts read [Unverified] (TIPS UDFS R2026.NOV section 1.5.2.2; Guideline (EU) 2022/912 Annex I Part I Article 18(1)(b)).",
+    "A cross-currency payment that settled in the TIPS leg but failed in the far leg comes back by a Return that the Leg Exit PSP sends, without the beneficiary's consent being involved (TIPS UDFS R2026.NOV sections 1.5.2 Table 14 and 1.5.2.3).",
+    "From 2026-11-14 the irrevocability wording changes with Guideline (EU) 2026/1473: one-leg out payments become instant payment orders under the EPC OCT Inst scheme, and the moment stays the reservation for both (Annex III point 1(e), Annex IV point 3).",
+    "The scheme-level rules on when the payee must be credited and on recall grounds and deadlines are the EPC SCT Inst rulebook's, not TIPS's; see sepa-sct-inst:finality and sepa-sct-inst:recall."
+  ],
+  "applies_to": "Euro instant payments settled on TIPS dedicated cash accounts and TIPS AS technical accounts under the harmonised conditions of Guideline (EU) 2022/912, Annex I, among TARGET participants, the reachable parties they designate and ancillary systems; not Swedish krona or Danish krone settlement on the TIPS platform",
+  "caveat": "Finality here is settlement finality between banks in central bank money. What the payer and payee may claim from their own banks, and the scheme's execution deadline, sit in the SCT Inst rulebook and in EU payments law, not in the TIPS conditions.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:hours"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Part I Articles 3(1) and 18(1); Part V Articles 6, 7 and 10; Part VII Articles 4, 5 and 11. Guideline (EU) 2026/1473, Annexes III and IV. TIPS UDFS R2026.NOV (04/05/2026) sections 1.5.1, 1.5.2 (Table 14), 1.5.2.1 to 1.5.2.3. All read 2026-10-10. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); Guideline (EU) 2022/2250, Article 1, set that date in place of the 21 November 2022 the original act had named. It is the earliest date the sources read support. The UDFS edition cited describes release R2026.NOV, due in production in late November 2026 [Inference: none of the provisions cited here is among the changes its release note lists].",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; Guideline (EU) 2026/1473 (OJ L, 1.7.2026); TIPS UDFS R2026.NOV (04/05/2026). All read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Part I Article 18(1)(b) supports irrevocability at the moment funds are reserved, framed for the Settlement Finality Directive; Article 3(1) the legal structure. Part V Article 6(3) and (4) support reserve, settle on acceptance, release on refusal or no timely answer, and reserved funds not being usable for other orders. Part V Article 10(4) supports that a later suspension or termination under Part I Article 25(1) or (2) does not stop a reserved payment, and Part VII Articles 4, 5 and 11 give the ancillary system equivalents. Part V Article 7 supports the recall route; that it is the only way back is the marked inference of the fact. The effective date rests on Article 25(2) and (3)."
+      },
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Sections 1.5.2.1 and 1.5.2.2 support reserve then settle or release, settlement of the full amount only, a block after reservation leaving the amount eligible, and the Single Instructing Party model settling without reservation. Section 1.5.2 Table 14 and section 1.5.2.3 support the recall route, no time limit on the answer, and the Return sent by the Leg Exit PSP after a failed destination leg being settled without consent of the receiving side. Table 14 lists no other flow back for an SCT Inst payment, the basis of the marked inference."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2026-1473",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Annex III point 1(e) replaces Part I Article 18(1)(b) from 14 November 2026 so that the reservation of funds stays the moment of irrevocability for instant payment orders, and Annex IV point 3 widens the definition of an instant payment order to cover the OCTs Inst scheme alongside SCT Inst; together they support the dated exception on one-leg out payments."
+      }
+    ]
+  }
+}

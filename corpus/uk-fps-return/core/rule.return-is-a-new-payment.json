@@ -1,0 +1,66 @@
+{
+  "uid": "uk-fps-return:rule.return-is-a-new-payment",
+  "id": "rule.return-is-a-new-payment",
+  "rail": "uk-fps-return",
+  "class": "Rule",
+  "name": "A return is a new payment, not a reversal",
+  "statement": "Returned funds travel as a fresh credit push, not as an undoing of the first payment. The Principles (section 5.4) have it point back to the original payment and go over Faster Payments where possible; they describe no reversal, and neither they nor the Certainty of Fate paper say how the payee's account is treated [Unverified]. The institution that accepted the payment is the one that sends it, and annex rule 10.1 has it name a return reason. Two cases in that rule change what the returning institution has to do. First, when transaction limits stop the whole amount going back in one Return Payment, it has a duty: it must contact the originating institution and settle with it how the funds are to go back. Second, when a Return Payment is not usable (the annex gives a partial return and an inability to build one as examples), it has a choice rather than a duty: it may send an ordinary New Payment instead, but only if the initiator of the original payment agrees, and that payment carries the first 18 characters of the original FPID in its reference field. Nothing read makes the New Payment route compulsory in either case.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "uk-fps-return:role.receiving-fps-institution"
+    },
+    {
+      "type": "binds",
+      "to": "uk-fps-return:role.sending-fps-institution"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-fps-return:src.payuk-fps-system-principles-v11",
+      "section": "section 5.4; Required Elements, Returns"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-fps-return:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+      "section": "annex, rule 10.1"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:rule.return-payment-is-a-new-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:rule.return-blocked-by-a-transaction-limit-must-be-agreed",
+      "note": "The transaction limit clause of annex rule 10.1 on its own, in the uk-fps directory."
+    }
+  ],
+  "basis": {
+    "sources": "Faster Payments System Principles v11, section 5.4 and the Returns row of the Required Elements table; Pay.UK's Certainty of Fate proposed rule clarification, annex rule 10.1. Both read 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. Pay.UK does not publish the FPS Procedures, Appendix B, FPS Codes, where the code list lives, so when this provision or this code first applied is [Unverified]; the dates given are the editions of the public documents read.",
+    "source_edition": "Faster Payments System Principles v11 (2 January 2026) and Pay.UK's Certainty of Fate proposed rule clarification v1.0 (January 2026), both read 2026-09-20.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-fps-return:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-09-20",
+        "checked_by": "validator-2026-09-20",
+        "notes": "Confirms a Return Payment as a new payment referencing the original, sent via Faster Payments where possible."
+      },
+      {
+        "source": "uk-fps-return:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+        "checked_on": "2026-09-20",
+        "checked_by": "validator-2026-09-20",
+        "notes": "Confirms the transaction limit agreement duty and the New Payment route for a partial return, with the original initiator's agreement and the first 18 characters of the original payment identifier."
+      }
+    ]
+  }
+}

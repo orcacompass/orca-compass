@@ -1,0 +1,56 @@
+{
+  "uid": "ph-instapay:exc.recovery-of-an-erroneous-transfer",
+  "id": "exc.recovery-of-an-erroneous-transfer",
+  "rail": "ph-instapay",
+  "class": "Exception",
+  "name": "Recovery of an erroneous transfer",
+  "summary": "A sender who keyed the wrong account number or amount reports it to its own institution, which tells the receiving institution; both then try to recover the money.",
+  "money_moves": true,
+  "outcome": "Both institutions owe reasonable efforts to recover, not a result. [Inference: no text read lets an institution debit the payee without its consent, so in practice the money comes back only if the payee agrees.]",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ph-instapay:role.sender",
+      "note": "Reports the keying error to its own institution"
+    },
+    {
+      "type": "decided_by",
+      "to": "ph-instapay:role.payee",
+      "note": "Authorises the return [Inference: no rule read lets an institution debit the payee without it]"
+    }
+  ],
+  "basis": {
+    "sources": "Written by the 2026-09 Orca Core migration from the ph-instapay records that name this party or path. Rewritten by fixer F56 on 2026-10-12 to meet the V29 finding (the outcome said money comes back only if the payee agrees, with no marker), from Circular No. 1160 MORB sec. 1003 (erroneous transactions), the BSP InstaPay FAQ answer on erroneous fund transfers and MORPS (updated December 2025) sec. 1105.2, each fetched by a plain compressed request and read that day; the wording is Orca's own. The relations were added by the migration and are unchecked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "BSP Manual of Regulations for Payment Systems, updated as of December 2025; BSP Circulars No. 980 (2017), 1000 (2018), 1160 (2022), 1195 (2024), 1223 (2025) and 1238 (2026)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-instapay:src.bsp-circular-1160-financial-consumer-protection",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. The erroneous transactions standard supports the summary and the first outcome sentence: the sender reports a wrong-account transfer to the sending institution, which informs the receiving institution, and both are to make reasonable efforts to recover the sum, an effort and not a guaranteed result."
+      },
+      {
+        "source": "ph-instapay:src.bsp-instapay-faq",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. The erroneous fund transfers answer supports the sender reporting a wrong-account transfer to its institution as soon as possible and the receiver of money of unknown origin being asked to authorize its return. It does not say recovery turns on the payee's agreement; that is the record's marked inference."
+      },
+      {
+        "source": "ph-instapay:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. Sec. 1105.2 supports erroneous transactions being outside the temporary-holding regime and governed by the consumer protection standards; the glossary entry from Circular 1195 defines an erroneous transaction as a wrong beneficiary account number or wrong amount through the sender's encoding error."
+      }
+    ]
+  }
+}

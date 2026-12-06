@@ -1,0 +1,83 @@
+{
+  "uid": "ph-instapay:return",
+  "id": "return",
+  "rail": "ph-instapay",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "What happens when an InstaPay transfer does not reach the payee, and how fast does the money come back?",
+  "statement": "The BSP names four ways a transfer can fail before the payee is paid: the switch rejects it, the receiving institution returns it, no answer comes back in time so it times out, or it never reaches the switch or the receiver at all. For InstaPay, a rejected, returned or timed-out transfer must be back in the sender's account within one hour of the sender's instruction, and so must a double debit or a failure caused by a lapse in the sending institution's own controls. None of this covers a transfer the sender did not authorize or one the sender keyed wrongly; those follow other rules. [Inference: the codes that say why a transfer failed sit in the ACH's own guidelines or rulebooks; Orca found no published list on 2026-10-12.]",
+  "rules": [
+    "ph-instapay:rule.return-rejected-stopped-by-the-switch",
+    "ph-instapay:rule.return-returned-sent-back-by-the-receiving-institution",
+    "ph-instapay:rule.return-timed-out-no-answer-in-time",
+    "ph-instapay:rule.return-the-one-hour-clock",
+    "ph-instapay:rule.return-fees-come-back-on-the-same-clock",
+    "ph-instapay:rule.return-telling-the-sender",
+    "ph-instapay:rule.return-reason-codes-are-not-public"
+  ],
+  "exceptions": [
+    "The one hour rule does not apply to unauthorized transactions or to erroneous transactions keyed by the sender (MORPS sec. 1104.3.b, final paragraph); see ph-instapay:recall and ph-instapay:liability.",
+    "A disputed transfer already credited may instead be held and, after verification, sent back under the anti-scam rules, which run on a 30 day scale, not one hour (MORPS secs. 1105.5 and 1105.19).",
+    "Circular No. 1195, dated June 2024, takes effect on publication (sec. 4), a date not established here, and gave participants and switch operators until 2024-12-31 to comply and to revise the ACH guidelines (sec. 3)."
+  ],
+  "applies_to": "InstaPay transfers that are rejected, returned, timed out or otherwise not credited, and double debits, between the sender's institution and the sender",
+  "caveat": "A return on InstaPay is a failed credit put right, not a way to get back money that reached the payee. Once the payee is credited, the return rules stop and the recall, liability and anti-scam rules take over.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ph-instapay:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:return"
+    }
+  ],
+  "basis": {
+    "sources": "BSP Circular No. 1195, 2024 (https://www.bsp.gov.ph/Regulations/Issuances/2024/1195.pdf), glossary and sec. 1104.3, read in full; BSP Manual of Regulations for Payment Systems, updated December 2025 (https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf), secs. 701.2, 1104.3, 1105, 1203.4. Read 2026-09-18. Every line rests on BSP text cited by section; the ACH codes and timeouts are not public and are stated only as absent. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail lines 2 to 5 followed the clause order of Circular No. 1195's definition of a timed-out transaction and of MORPS secs. 1104.3.b, 1104.3.c and 1104.3.a item (1); each was read beside the section it cites, fetched from bsp.gov.ph and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. Confidence moves from high to medium with the restatement (D4: the new wording has not been checked). The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited by fixer F56 on 2026-10-12 to meet the V29 finding (EXC2 and the effective note said Circular No. 1195 took effect on publication in June 2024, a month not established, and the codes sentence was an unmarked inference), from Circular No. 1195 secs. 3 and 4 and glossary, and MORPS (updated December 2025) sec. 1203.4, fetched again that day by a plain compressed request; the edited sentences are in Orca's own structure. The record was and stays draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-12-31",
+    "effective_to": null,
+    "effective_note": "Circular No. 1195 (Monetary Board Resolution No. 616, 2024-05-30) is dated June 2024 and takes effect on publication; its publication date is not established here. 2024-12-31 is the compliance deadline it set for participants, switch operators and revised ACH guidelines.",
+    "source_edition": "BSP Circular No. 1195 (2024); MORPS updated December 2025",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-instapay:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. Sec. 1104.3 item b supports the one hour return for instant payments for rejected, returned and timed-out transfers, double debits and control-lapse failures, and the final paragraph excluding unauthorized and erroneous transactions. Secs. 1105.5 and 1105.19 support the second exception (hold up to 30 calendar days and return on waiver or tainted-funds conclusion). Sec. 1104.3 item c supports return of collected fees on the same timelines. The code-list inference and the absence observation are the record's own."
+      },
+      {
+        "source": "ph-instapay:src.bsp-circular-1195-consumer-redress-for-a2a-efts",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. The glossary entries for rejected, returned, timed-out and unsuccessful transactions support the failure categories; sec. 3 supports the 31 December 2024 compliance date for participants, switch operators and revised ACH guidelines; sec. 4 supports effectivity on publication, with the file showing only a June 2024 date line."
+      }
+    ]
+  }
+}

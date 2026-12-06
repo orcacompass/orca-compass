@@ -1,0 +1,74 @@
+{
+  "uid": "uk-fps-return:exc.return-payment",
+  "id": "exc.return-payment",
+  "rail": "uk-fps-return",
+  "class": "Exception",
+  "name": "Return Payment",
+  "summary": "The receiving institution's way of sending money back after it has accepted a payment it then cannot pass on to the payee. It is sent by that receiving institution (annex rule 10.1), as an ordinary payment of its own that carries a return reason, so the receiving side is the party that sends it. It differs from a Scheme Return Payment (Principles section 5.5), which only the FPS central infrastructure can send, and from a reversal: the Principles describe no reversal of the original, and the public documents read say nothing about how the payee's account is treated [Unverified]. Principles section 5.4 gives the return a window of one to three working days from the original payment; the receiving participant's earlier response to that payment decides which.",
+  "money_moves": true,
+  "outcome": "A new payment carrying a return reason is sent, over Faster Payments where possible, and the original payment stands because a submitted payment cannot be revoked. The public documents read name the originating institution only as the party consulted when transaction limits block a full return; they do not say who receives the returned funds [Unverified].",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-fps-return:role.receiving-fps-institution"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-fps-return:role.receiving-fps-institution"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-return:rule.return-is-a-new-payment"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-return:rule.return-reason-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps:rule.rejection-and-return-code-lists-are-not-published"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-fps-return:src.payuk-fps-system-principles-v11",
+      "section": "section 5.4; Required Elements, Returns"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-fps-return:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+      "section": "annex, rule 10.1"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:exc.return-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Faster Payments System Principles v11, section 5.4 and the Returns and Revocability rows of the Required Elements table; Pay.UK's Certainty of Fate proposed rule clarification, annex rule 10.1. Both read 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date the exception path",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. Pay.UK does not publish the FPS Procedures, Appendix B, FPS Codes, where the code list lives, so when this provision or this code first applied is [Unverified]; the dates given are the editions of the public documents read.",
+    "source_edition": "Faster Payments System Principles v11 (2 January 2026) and Pay.UK's Certainty of Fate proposed rule clarification v1.0 (January 2026), both read 2026-09-20.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-fps-return:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 5.4 and the Returns and Revocability rows support the trigger after acceptance, the separate payment sent over Faster Payments where possible, the one to three working day window tied to the Direct Participant Receiver response, and that a submitted payment cannot be revoked. Section 5.5 supports the contrast with the Scheme Return Payment sent only by the central infrastructure. The document is silent on the payee account treatment and on who receives returned funds, which the record marks Unverified."
+      },
+      {
+        "source": "uk-fps-return:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Annex rule 10.1, receiving institution obligations, supports that the receiving institution is the sender of the Return Payment, that it carries a return reason, and that the originating institution appears only in the transaction-limit contact duty. The annex does not say who receives the returned funds, which the record marks Unverified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "uid": "pix-reject:AG12",
+  "id": "AG12",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Not Allowed Book Transfer",
+  "group": "network",
+  "summary": "The SPI refuses a transfer that should have settled inside a participant. The BCB's comment applies to returns as well as payments and calls the case a book transfer: the payer's and the receiver's participants settle in the SPI through one settling participant, or both accounts sit at one participant. The SPI raises it.",
+  "triggers": [
+    "Payer and receiver hold accounts at the same participant",
+    "Payer's and receiver's participants both settle through the same settling participant in the SPI"
+  ],
+  "actions": [
+    "Participant: settle the Pix in its own systems, as the Regulamento requires (art. 33, sole paragraph; art. 34)",
+    "Participant: report the Pix settled outside the SPI to the BCB within 30 days of settlement (Manual de Tempos do Pix 7.0, section 1.4)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same reason. The SPI will refuse the same routing again; settle the transfer internally. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) and returns (devolução, pacs.004) settled in the SPI"
+  },
+  "caveat": "A Pix settled inside a participant is still a Pix, with the same 40-second and 45-minute limits (Manual de Tempos do Pix 7.0, section 1.3).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-spi-during-processing"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AGNT"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DS0G"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry AG12 (ISO name and definition, BCB comment, raising participant); Regulamento annexed to Resolução BCB nº 1/2020 (consolidated, version 41), arts. 33 and 34; Manual de Tempos do Pix 7.0, sections 1.3 and 1.4; Catálogo de Serviços do SFN Volume VI (SPI catalog) 5.12, Canais de Transmissão (pp.13 to 14). Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary's account of the BCB comment tracked the comment's two alternatives and its closing label in their order and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.02.1",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 5.02.1, published 2021-03-19 (Notas de Versão in spi.5.13.1.zip (cumulative release notes)). Release note dates are publication dates; the SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-09-21",
+        "checked_by": "validator-sonnet-2026-09-21",
+        "notes": "Confirms code AG12, ISO name NotAllowedBookTransfer, and the BCB comment naming the SPI as the raising participant for a payment or return whose funds move between accounts of the same participant or between participants that settle through the same settling participant. Confirms the participant duty to settle such a Pix in its own systems under Regulamento arts. 33 sole paragraph and 34, and the 30 day deadline to report a Pix settled outside the SPI to the BCB under Manual de Tempos do Pix 7.0 section 1.4. Confirms the 40 second primary channel and 45 minute secondary channel time limits from Manual de Tempos do Pix 7.0 sections 1.1 and 1.2, and the 24 hour idempotency window covering both payment and return cycles from the Catalogo de Servicos do SFN Volume VI 5.12 idempotency chapter."
+      }
+    ]
+  }
+}

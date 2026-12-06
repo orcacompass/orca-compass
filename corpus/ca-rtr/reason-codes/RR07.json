@@ -1,0 +1,120 @@
+{
+  "uid": "ca-rtr:RR07",
+  "id": "RR07",
+  "rail": "ca-rtr",
+  "class": "ReasonCode",
+  "name": "Suspected malicious or harmful content",
+  "group": "technical",
+  "summary": "The receiving participant refuses the payment because it has reasonable grounds to believe, or has established, that the message carries malicious or harmful content as Rule 1 s.2 defines those terms (the malicious kind is a link). On the RTR this code is about dangerous content in the message.",
+  "triggers": [
+    "The receiving participant, on reasonable grounds, believes the message carries malicious or harmful content",
+    "The receiving participant has established that the message carries such content"
+  ],
+  "actions": [
+    "Sending participant: find what the payor put into the message, most likely remittance information, and remove it before any new attempt [Inference]",
+    "Sending participant: apply its terms forbidding payors to supply malicious content (Rule 10 s.2)",
+    "Payor: send any new payment without the text or link that caused the refusal"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected payment does not settle and any funds reserved for it are released to the sender [Inference: from By-law ss.36(2) and 40(2) and Rule 8 s.27], so nothing has to be returned. Only a new message, with a new UETR and without the content that caused the refusal."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "ca-rtr:txn.rtr-payment"
+    ],
+    "excludes": [],
+    "text": "an RTR payment message (pacs.008) that the receiving participant answers with a pacs.002 rejection"
+  },
+  "caveat": "Read the meaning from Rule 6 s.12 only, not from the ISO code list or another rail. If the receiver suspects such content only after settlement it does not use this code: it may send the money back with a Rule 7 named reason that carries no code, credit the payee, or deal with the amount under its contract with the payee (Rule 7 s.4; Rule 10 s.6). No participant is obliged to scan message content (Rule 10 s.6). The rules are in force from 2026-08-24, but Payments Canada announces the launch for Q4 2026 and Orca has not established that any payment has moved on the RTR.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-rtr:exc.receiver-reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.messages-receiver-answers-within-the-service-level-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.decision-points-malicious-or-harmful-content"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.funds-held-without-return"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:messages"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 s.12, which assigns this code its meaning on the RTR, and Rule 1 s.2, Rule 6 s.9, Rule 7 s.4, Rule 10 ss.2 and 6, Rule 8 s.27 and By-law No. 10 ss.36 and 40, read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). The name is Orca's label, not the rule's. Restated in Orca's own words and order; nothing is quoted. The time within which the receiver must answer is in the RTR Service Level Description, which Orca has not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 1, Interpretation, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 10, Remittance Information, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 12 supports the code meaning and both triggers, reasonable belief and a determination. Section 9 supports a new attempt needing a new UETR."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-1-interpretation",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 2, definitions of Malicious Content and Harmful Content, supports the two kinds of content and the malicious kind being a link."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 4 supports the caveat that suspicion arising after settlement leads to a return, a credit or contractual treatment rather than this code. Section 9 supports the named return reason carrying no code."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-10-remittance-information",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 2 supports the sender terms forbidding payors from supplying malicious content. Section 6 supports no duty on any participant to scan message content."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Sections 36 subsection 2 and 40 subsection 2 support the retry guidance that a rejected payment does not settle and its reserved funds are released, marked as inference."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 27 supports the release of reserved funds back to the sending participant when the Association is not required to settle."
+      },
+      {
+        "source": "ca-rtr:src.payments-canada-rtr-testing-and-launch",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "The page supports the caveat that launch is announced for the fourth quarter of 2026 and says nothing showing that the system is live."
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "uid": "pix:refund",
+  "id": "refund",
+  "rail": "pix",
+  "kind": "rail-fact",
+  "facet": "refund",
+  "name": "Does anyone have a right to be refunded, and how does the money get back?",
+  "statement": "Pix gives one unconditional refund right and it is narrow: where the payer's PSP sent a faulty Pix Automatico payment, it must make its own client whole from its own funds, whether or not it ever recovers a cent. Everything else is conditional on money still being there. A fraud recovery that reaches the return stage gives the recovering bank 72 hours to start it, and each receiving bank pays back only up to what it blocked; it may reject for no balance, for a closed relationship, or for a generic reason, and the fraud marking stays either way. The money comes back by four different routes depending on where in the chain it sits: a pacs.004 from the root account, a pacs.008 with purpose IPRT from a later hop, a pacs.008 with purpose REFU to the payer's PSP for Pix Automatico, and a reversed pacs.008 where the contested transaction was itself a return.",
+  "rules": [
+    "pix:rule.liability-pix-automatico-the-payers-bank-pays-first",
+    "pix:rule.refund-everything-else-presupposes-funds",
+    "pix:rule.refund-the-72-hour-clock-on-the-return-stage",
+    "pix:rule.refund-how-much-each-bank-has-to-pay-back",
+    "pix:rule.refund-four-different-ways-the-money-travels",
+    "pix:rule.refund-grounds-a-receiving-bank-may-give-for-paying",
+    "pix:rule.refund-rejecting-the-refund-does-not-undo-the-fraud",
+    "pix:rule.refund-accepting-even-with-no-money-is-expected",
+    "pix:rule.refund-the-operational-failure-route-is-narrower-than",
+    "pix:rule.refund-money-must-be-unblocked-at-only-three-moments"
+  ],
+  "exceptions": [
+    "Where a recovery is cancelled after money has already come back, the recovering PSP must return what it received to each receiving PSP, subject to funds in its own user's account, and a receiving PSP of a later hop must credit its own client because that pacs.008 was paid in the participant's own name (Manual Operacional do DICT 8.5, section 20.1.10).",
+    "Where a participant's own value limits force it to split a return into several transactions, it reports the total actually returned in EffectiveRefundedAmount and may name any one of the transactions as the identifier (Manual Operacional do DICT 8.5, section 17).",
+    "Since version 8.4 a receiving PSP no longer has to keep monitoring the account after a partial return or a rejection for lack of balance, for fraud, operational failure or Pix Automatico reasons; the DICT sends MonitorAccount as false in all cases (Manual Operacional do DICT 8.5, sections 17 and 20.1.6).",
+    "The period within which the payer's PSP must refund its own Pix Automatico client from its own funds is left to a specific BCB document, which this record does not name [Unverified: IN BCB n. 513/2024 on Pix Automatico procedures was fetched for this record but not read].",
+    "The MED does not apply to Pix Saque or to the cash portion of Pix Troco. A return of those is started by the withdrawal facilitator or agent within one hour of finding it due, and the articles admit it only for that party's own error or for a disagreement before the cash is handed over (Regulamento Pix arts. 40-A, 41 paragraphs 2 and 4 and 41-B par. 2). Whether other routes exist is not stated in the articles read."
+  ],
+  "applies_to": "the stage at which money actually moves back to a payer under the Mecanismo Especial de Devolucao, and the one case where a participant must pay its own client regardless",
+  "caveat": "A blocked amount is not a refunded amount. The chain runs open case, block, analyse, then return, and the case can die at any of them: the recovering bank can miss its 72 hours, a receiving bank can reject with no balance, or the recovering bank can cancel. The one promise an operator can make without qualification is the Pix Automatico one, because there the payer's own bank pays first and chases later.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:return"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "Manual Operacional do DICT, version 8.5, read for this record: section 17 with the opening and closing field tables and 17.1 and 17.3, section 20.1.5, 20.1.6, 20.1.7 and 20.1.10. Regulamento Pix, annex to Resolucao BCB n. 1/2020, consolidated version 41, read for this record from the BCB normativos data endpoint: arts. 11-V, 41-A, 41-B, 41-C, 41-D, 41-H, 41-I and 78-G. Definicoes detalhadas das mensagens do Catalogo do SPI, archive spi.5.12.1.zip, PACS004.xlsx domain table for BE08 and FR01. No secondary source was used. The BCB document setting the period for the Pix Automatico self funded refund was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-01",
+    "effective_to": null,
+    "effective_note": "The self funded Pix Automatico refund duty came in with Resolucao BCB n. 402 de 22/7/2024. The Recuperacao de Valores shape of the fraud path, including the 72 hour return stage clock and the IPRT route from later hops, is Manual Operacional do DICT 8.4 dated 2026-07-01 and 8.5 effective 2026-09-01, on the footing of Resolucao BCB n. 493 de 28/8/2025. Version 8.5 widened the window for contesting a return to 80 days (its revision history, section 20.1.9; the earlier figure is not given in the sources read); the refund mechanics in this record are otherwise the same in 8.4 and 8.5. From 2027-03-01, version 7.4 (September 2026) of the BCB's Requisitos Minimos para a Experiencia do Usuario, adopted as part of the Regulamento, adds customer-facing duties around money that comes back: a receipt for each MED debit from a receiver's account, naming the final recipient only when the debit is on the account that took the root payment (chapter 16, items 27 and 28), notices to the payer and to each receiver when a cancelled contest sends money back (items 32 and 33), and a statement to the payer, no longer timed at 90 days after the payment, that no further amount will come where balances fell short (item 24). The refund mechanics stated here come from the DICT manual and the Regulamento, which that version does not amend (2026-10-24).",
+    "source_edition": "Manual Operacional do DICT version 8.5, effective 2026-09-01 and 2026-10-26; Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41; SPI catalog 5.12.1 dated 2026-03-27",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-operacional-dict-8-5",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 20.1.6 supports the 72 hour start window for the return stage with automatic completion if missed, the sequential requests capped by the blocked amount and the open balance, and the routes: pacs.004 from the root account, a reversed pacs.008 when the root was itself a return, and for later hops a pacs.008 sent in the returning participant's own name with the IPRT purpose. Section 17.3 supports the Pix Automatico route: the payer's participant refunds its client from its own resources first and then claims through the DICT, with the receiving side repaying by pacs.008 carrying purpose REFU. Section 17 supports the three rejection reasons for paying nothing, the separate invalid request reason for operational failure, the total returned field for split returns, and the end of account monitoring. Section 20.1.7 supports the three unblocking moments, and 20.1.10 the cancellation consequences. The revision history supports version 8.5 widening the window to contest a return to 80 days."
+      },
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Version 43 read on 2026-10-19. Art. 11-V and art. 41-A par. 2 item I support the payer's participant refunding its own client from its own resources whether or not the receiver's account can repay. Art. 41-B par. 2 supports the special mechanism not applying to Saque or the cash part of Troco, art. 40-A their return being admitted only for the facilitator's or agent's own error or a disagreement before the cash is handed over, and art. 41 pars. 2 and 4 the one hour start. The statement that no other route is stated in these articles holds for the articles read."
+      }
+    ]
+  }
+}

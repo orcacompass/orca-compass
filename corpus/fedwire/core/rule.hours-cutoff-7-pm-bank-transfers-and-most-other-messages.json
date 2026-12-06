@@ -1,0 +1,80 @@
+{
+  "uid": "fedwire:rule.hours-cutoff-7-pm-bank-transfers-and-most-other-messages",
+  "id": "rule.hours-cutoff-7-pm-bank-transfers-and-most-other-messages",
+  "rail": "fedwire",
+  "class": "Rule",
+  "name": "Cutoff of 7:00 p.m. ET for core bank transfers, cover payments, bank drawdowns and most nonvalue messages",
+  "statement": "The 7:00 p.m. Eastern Time cutoff, the same time as the close, is the widest. It stops the bank-side payments (pacs.009 core bank transfers with BTRC, core cover payments with COVC and bank drawdown transfers with BTRD) and their returns (pacs.004). It also stops the bank drawdown request (pain.013, DRRB) and most nonvalue messages: return requests (camt.056) and their responses (camt.029), drawdown responses (pain.014), status requests about drawdown requests (pacs.028), investigation requests and responses (camt.110, camt.111) and message rejects (admi.002).",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "processing times table, 7:00 p.m. ET rows, and footnote 5"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.pfmi-disclosure-2025-12-05",
+      "section": "printed pages 15 to 16 (Table 2)"
+    },
+    {
+      "type": "binds",
+      "to": "fedwire:role.sending-participant"
+    },
+    {
+      "type": "binds",
+      "to": "fedwire:role.receiving-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.bank-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.drawdown-transfer"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service operating hours page (live page) processing times table, 7:00 p.m. ET rows, and footnote 5; 2025 Fedwire Funds PFMI Disclosure (dated 2025-12-05) printed pages 15 to 16 (Table 2). All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-12-05",
+    "effective_to": null,
+    "effective_note": "2025-12-05 is the date of the operator's disclosure, whose table matches the live hours page read 2026-10-16; the page prints no effective date, so the earlier date is the earliest the sources read support.",
+    "source_edition": "Operating hours page as live on 2026-10-16 (no effective date printed); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05. Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table, 7:00 p.m. ET rows. Support: the 7:00 p.m. ET cutoff for the bank-side payments (pacs.009 BTRC, COVC, BTRD) and their returns, the bank drawdown request (pain.013 DRRB), and the nonvalue messages listed: return request and response (camt.056, camt.029), drawdown response (pain.014), status request on drawdown requests (pacs.028), investigation request and response (camt.110, camt.111) and message reject (admi.002)."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Printed pages 15 to 16 (Table 2) read. Shows the same 7:00 p.m. ET group and message types as the live page does, at the disclosure date of 2025-12-05."
+      }
+    ]
+  },
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "19:00"
+      ],
+      "timezone": "America/New_York",
+      "on": "business_day",
+      "text": "7:00 p.m. ET on the Fedwire business day for core bank transfers, cover payments, bank drawdowns, their returns and most nonvalue messages"
+    }
+  }
+}

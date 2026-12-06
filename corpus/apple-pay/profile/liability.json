@@ -1,0 +1,89 @@
+{
+  "uid": "apple-pay:liability",
+  "id": "liability",
+  "rail": "apple-pay",
+  "kind": "rail-fact",
+  "facet": "liability",
+  "name": "Who bears the loss when an Apple Pay payment goes wrong?",
+  "statement": "Not Apple, by its own terms, and the rest is the card network's. The agreement says Apple is not a party to a payment made through the Apple Pay APIs and is not responsible for one, naming the unavailability of an end user payment card and payment fraud among the things it is not responsible for. What Apple supplies is mechanism rather than a liability rule: every payment on an iPhone or iPad calls for Face ID, Touch ID or the passcode, an Apple Watch needs its passcode again each time it is put back on, the merchant never receives the real card number, and the credential travels encrypted and signed, with a cryptogram in the 3D Secure form. Whether that mechanism moves liability is decided by the card network, by the ECI value the network may put in the token, and by the dispute conditions, and the channel changes the answer. Merchants carry their own duties too: private keys held securely, no unencrypted payment data on an iPhone or iPad, and no decryption on those devices.",
+  "rules": [
+    "apple-pay:rule.apple-is-not-a-party",
+    "apple-pay:rule.cardholder-authenticates-before-every-payment",
+    "apple-pay:rule.merchant-never-sees-the-card-number",
+    "apple-pay:rule.eci-indicator-must-be-passed-on",
+    "apple-pay:rule.merchant-key-and-payload-security",
+    "apple-pay:rule.card-and-merchant-terms-keep-governing"
+  ],
+  "exceptions": [
+    "A merchant that receives an ECI indicator and does not pass it on fails the transaction outright, so the liability question never arises.",
+    "The liability question for a payment made with a merchant-specific account number for a recurring charge was not read and is not answered here."
+  ],
+  "applies_to": "Apple Pay used to pay a merchant with a credit, debit or prepaid card held in Wallet, in an app, on the web, or in a store. Not Apple Cash, not Apple Card, not Wallet passes, and not a purchase from Apple itself.",
+  "caveat": "Never read Apple's security description as a liability shift. Apple states a mechanism; the network states who pays. The two are different documents and only one of them governs, and which network condition applies depends on whether the payment was a tap in a store or a payment in an app or on the web.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:liability",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:liability",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.1",
+      "note": "Visa counterfeit fraud."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.2",
+      "note": "Visa EMV liability shift, non-counterfeit fraud."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.4",
+      "note": "Visa other fraud, card-absent environment."
+    },
+    {
+      "type": "see_also",
+      "to": "google-pay:liability",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Developer Program License Agreement 3.3.9(C)(i); Apple Pay developer overview; payment token format reference; Apple Pay and privacy notice; read 2026-09-20. No Visa or Mastercard document was read for this rail, so no network liability line is stated here; the linked records hold them.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Apple pages saved that day. The date is the last-updated date the Developer Program License Agreement gives for itself and Schedule 1; the other pages carry no date, and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Apple Developer Program License Agreement, public copy; the page states the Agreement and its Schedule 1 were last updated 2026-08-18, Schedules 2 and 3 on 2025-12-17 and their exhibits on 2026-08-27, and that the version accepted in a developer account is the binding one; read 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.developer-program-license-agreement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read section 3.3.9(C)(i), its second bullet and the closing sentence of 3.3.9(C), saved copy of 2026-09-20. Supports: Apple is not a party to or responsible for payments through the Apple Pay APIs, including an unavailable payment card and payment fraud; the developer must hold private keys securely, keep no end user payment data unencrypted on an iPhone or iPad and not decrypt it there. The agreement states no liability allocation between merchant, issuer and cardholder, which the record leaves to the card network."
+      },
+      {
+        "source": "apple-pay:src.apple-pay-developer-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the section on data security, saved copy of 2026-09-20. Supports: every transaction on an iPhone or iPad requires Face ID, Touch ID or a passcode; an Apple Watch needs its passcode entered each time it is removed from the wrist; the merchant does not receive the customer's actual card number. The page states no liability allocation."
+      },
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the payment data and detailed payment data key tables and step 7, saved page data of 2026-09-20. Supports: the credential travels as an encrypted, signed token carrying a 3D Secure form cryptogram, with an optional ECI indicator the card network may add that the merchant must pass to its processor or the transaction fails. The reference states no liability allocation."
+      }
+    ]
+  }
+}

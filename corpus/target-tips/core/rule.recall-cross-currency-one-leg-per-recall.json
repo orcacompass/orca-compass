@@ -1,0 +1,68 @@
+{
+  "uid": "target-tips:rule.recall-cross-currency-one-leg-per-recall",
+  "id": "rule.recall-cross-currency-one-leg-per-recall",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "A cross-currency recall reverses only the leg TIPS settled",
+  "statement": "For a cross-currency payment a recall cannot unwind the whole journey; each one reverses only the leg TIPS settled. Who asks whom depends on the direction. On an outgoing payment, the originator side asks the Leg Exit PSP, which was paid in TIPS, to pay back; on an incoming one, the Leg Entry PSP, which paid in TIPS, asks the beneficiary side. Before passing such a recall on, TIPS checks that the recipient is set up to take cross-currency recalls, and it checks the same setting on the side that made the recall when a positive answer comes back.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "recalls of the TIPS leg of a settled cross-currency (OCT Inst) payment"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 2.3.2 (opening paragraphs); section 1.5.2, Table 14 (Recall row); section 1.5.2.3; section 4.1, check 0000011"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.originator-side"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.leg-exit-psp"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.beneficiary-side"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.return-only-after-a-failed-cross-currency-far-leg"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 2.3.2, opening paragraphs (a cross-currency recall refunds one leg; outgoing: the originator side asks the Leg Exit PSP; incoming: the Leg Entry PSP asks the beneficiary side; amount equal or lower); section 1.5.2, Table 14 (each recall covers one settlement leg, not the whole transaction); section 1.5.2.3 (TIPS checks the assignee can receive cross-currency recalls); section 4.1, check 0000011 (cross-currency flag on the assignee of a recall request, and on the recall assigner as instructed agent of a positive answer). All read 2026-10-10. Restated in Orca's order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the cross-currency recall flow; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read. How the Guideline classes one-leg out payments, and from when, is held on target-tips:txn.cross-currency-instant-payment and was not re-read for this Rule.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 2.3.2 opening and section 1.5.2 Table 14 support a cross-currency recall reversing one settlement leg only, with the originator side asking the Leg Exit PSP on an outgoing payment and the Leg Entry PSP asking the beneficiary side on an incoming one; section 1.5.2.3 supports the check that the recall recipient accepts cross-currency recalls; section 4.1 check 0000011 supports the same flag being tested on the assigner when a positive answer returns."
+      }
+    ]
+  }
+}

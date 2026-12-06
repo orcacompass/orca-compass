@@ -1,0 +1,71 @@
+{
+  "uid": "bancontact:rule.bulk-closing-time",
+  "id": "rule.bulk-closing-time",
+  "rail": "bancontact",
+  "class": "Rule",
+  "name": "Bulk period runs from closing time to closing time",
+  "statement": "The bulk closing time is 00:00 CET unless the merchant sets another. Payments that succeed between one closing time and the next are paid out on the following day; payments on Friday, Saturday and Sunday follow the same logic, but since execution depends on the merchant's bank the money may only arrive on Monday or Tuesday.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "00:00"
+      ],
+      "timezone": "Europe/Brussels",
+      "on": "calendar_day",
+      "text": "default bulk closing time 00:00 CET, changeable by the merchant"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-payouts-052025",
+      "section": "Payment Bulking"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.bancontact-company"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.mobile-p2m"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.pro-wero"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:hours"
+    }
+  ],
+  "basis": {
+    "sources": "Payouts guide, Payment Bulking, read 2026-09-19. The guide writes CET; the time zone below is Belgium's [Inference].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the guide gives no effective date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Bancontact Pro developer portal guide versioned 052025. The guide gives no effective date; the version suffix suggests May 2025 [Inference].",
+    "source_edition": "Bancontact Pro Developer Portal, Payouts, Bulking and Remittance Information, guide version 052025, read from the page data on 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.portal-payouts-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Payment Bulking section of the payouts guide (version 052025). Supports, in the record's order: the closing time defaults to 00:00 on the CET clock; successful payments between one closing time and the next are credited the following day; Friday to Sunday payments follow the same logic but may reach the merchant only on Monday or Tuesday depending on its bank. The guide writes CET with no mention of summer time, so the Brussels time zone in the parameters stays an inference, as the basis says."
+      },
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 1 (Bulk Instruction) and article 7.4 of the 2026-03-01 edition. Supports the clause that the merchant can set another closing time: the bulk closing time is defined by the merchant, and a bulk covers the 24 hours after it. The 00:00 default and the weekend delay are not in the terms."
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "uid": "target-tips:exc.negative-beneficiary-reply",
+  "id": "exc.negative-beneficiary-reply",
+  "rail": "target-tips",
+  "class": "Exception",
+  "name": "Beneficiary side refuses the payment",
+  "summary": "After TIPS has reserved the amount and forwarded the payment, the beneficiary side answers no. TIPS lifts the reservation at once, marks the payment Rejected and passes the refusal back to the originator side. Why the beneficiary refused is for the SCT Inst scheme and the beneficiary's own checks; TIPS only carries the answer and its reason code.",
+  "money_moves": false,
+  "outcome": "The reserved funds become available again on the payer's TIPS account and nothing reaches the beneficiary. The originator side receives the beneficiary's refusal through TIPS.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "target-tips:role.beneficiary-side"
+    },
+    {
+      "type": "decided_by",
+      "to": "target-tips:role.beneficiary-side"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part V Article 6(3)(b)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.5.2 (Table 14, Beneficiary Reply) and 1.5.2.1 (Figure 6)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-2250",
+      "section": "Article 1"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part V Article 6(3)(b). TIPS UDFS R2026.NOV section 1.5.2, Table 14 (Beneficiary Reply), and section 1.5.2.1 with Figure 6. All read 2026-10-10. That TIPS passes on the beneficiary's reason code without judging it is Orca's reading of the forwarding described in Table 14 [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); Guideline (EU) 2022/2250, Article 1, set that date in place of the 21 November 2022 the original act had named. It is the earliest date the sources read support.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; TIPS UDFS R2026.NOV (04/05/2026). Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Part V Article 6(3)(b) supports the sequence: funds reserved while the payee's answer is awaited, and a payee rejection rejects the order and lifts the reservation. Article 25(2) and (3) of the Guideline body, as amended, give 20 March 2023 as the date from which the Eurosystem central banks apply the Guideline, which supports the effective date. The Guideline does not say why a payee refuses, nor that TIPS only relays the reason, which the record marks as its own reading."
+      },
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Section 1.5.2 (Beneficiary Reply row of the transaction types table) and 1.5.2.1 with the status diagram support the flow: a negative reply is passed back to the originator side, the reserved amount is released, and the payment ends as Rejected. Nothing read states why a beneficiary refuses or that TIPS passes the reason on without judging it, which the record marks as its own reading."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-2250",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Article 1 amends Article 24(1) and Article 25(2) and (3) of Guideline 2022/912 so that the Eurosystem central banks apply it from 20 March 2023 instead of 21 November 2022. This supports the record's effective date and nothing else in the record."
+      }
+    ]
+  }
+}

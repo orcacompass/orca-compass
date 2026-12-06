@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orca Rails</title>
+<style>
+__TOKENS__*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:40px 22px 56px}
+.brand{display:inline-flex;align-items:baseline;gap:7px;font-weight:700;font-size:14px;margin-bottom:26px}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--signal);display:block;transform:translateY(-1px)}
+h1{font-size:clamp(1.85rem,5vw,2.4rem);font-weight:600;letter-spacing:-0.025em;line-height:1.1;margin-bottom:12px}
+h2{font-size:15px;font-weight:600;letter-spacing:-0.01em;margin:30px 0 10px}
+.lede{font-size:16px;color:var(--soft);max-width:56ch;margin-bottom:22px}
+.rail{display:grid;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:13px 15px;margin-bottom:6px;color:var(--ink);text-decoration:none}
+.rail:hover,.rail:focus-visible{border-color:var(--ink);outline:none}
+.nm{font-size:15px;font-weight:600}
+.au{font-size:13.5px;color:var(--soft)}
+.ct{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.railnote{font-size:12.5px;color:var(--faint);line-height:1.5;margin:-4px 0 10px;max-width:66ch}
+.railnote a{color:var(--soft)}
+
+/* PS-1: one search box over every rail. Results reuse the rail pages' PS-2 tier badges. */
+.find{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:15px;margin-bottom:8px}
+.find label.lab{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
+.searchbox{position:relative}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+#q{width:100%;padding:11px 14px 11px 37px;font-family:var(--font-sans);font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;outline:none}
+#q:focus{border-color:var(--ink)}
+#q::placeholder{color:var(--faint)}
+.eg{font-size:12.5px;color:var(--faint);margin-top:7px;line-height:1.5}
+.eg button{font-family:var(--font-mono);font-size:12px;background:none;border:none;border-bottom:1px dotted var(--faint);color:var(--soft);cursor:pointer;padding:0;margin:0 2px}
+.eg button:hover,.eg button:focus-visible{color:var(--ink);border-bottom-color:var(--ink);outline:none}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.filters label{display:grid;gap:3px;font-size:11.5px;color:var(--faint);min-width:0}
+.filters select{width:100%;min-width:0;font-family:var(--font-sans);font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:6px 7px}
+.filters select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;min-height:20px}
+.count{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.clear{background:none;border:none;padding:0;cursor:pointer;font-family:var(--font-sans);font-size:12.5px;font-weight:500;color:var(--signal);text-decoration:underline;text-underline-offset:2px}
+.hits{list-style:none;margin-top:10px}
+.hit{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:12px 14px;margin-bottom:6px;color:var(--ink);text-decoration:none}
+.hit:hover,.hit:focus-visible{border-color:var(--ink);outline:none}
+.hit[data-tier="draft"]{border-style:dashed;border-color:var(--admin);border-left:4px solid var(--admin)}
+.hit[data-tier="weak"]{border-left:4px solid var(--admin-rule)}
+.hit[data-tier="ver"]{border-left:4px solid var(--go)}
+.hit[data-tier="sup"]{opacity:.78}
+.hrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.hid{font-family:var(--font-mono);font-weight:600;font-size:15px;letter-spacing:-0.02em;overflow-wrap:anywhere}
+.hname{font-size:15px;font-weight:600;line-height:1.3}
+.hrail{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+.hans{display:block;font-size:13.5px;line-height:1.5;margin-top:5px}
+.hact{display:block;font-size:13px;color:var(--soft);line-height:1.45;margin-top:4px}
+.hchips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px}
+.hsrc{display:block;font-family:var(--font-mono);font-size:11.5px;color:var(--faint);margin-top:6px;overflow-wrap:anywhere}
+.cdl{font-family:var(--font-mono);font-size:11.5px;color:var(--soft);line-height:1.35}
+.cdl b{font-weight:600;color:var(--ink)}
+.chip{font-size:11px;font-weight:600;line-height:1;padding:5px 8px;border-radius:2px;white-space:nowrap;border:1px solid}
+.chip.go{background:var(--go-bg);color:var(--go);border-color:var(--go-rule)}
+.chip.stop{background:var(--paper);color:var(--soft);border-color:var(--rule)}
+/* PS-11: what the answer depends on and Orca does not hold. Neutral, never amber: it is not a
+   doubt about the record, it is a question only the reader can answer. */
+.chip.lim{background:var(--paper);color:var(--soft);border-color:var(--rule);border-left:3px solid var(--soft);white-space:normal}
+.chip.fact{background:var(--paper);color:var(--ink);border-color:var(--rule)}
+.hit[data-tier="draft"] .chip.go,.hit[data-tier="draft"] .chip.stop{border-style:dashed}
+.tier{font-family:var(--font-sans);font-size:11px;font-weight:600;line-height:1.2;padding:4px 7px;border-radius:2px;border:1px solid var(--rule);color:var(--soft);background:var(--surface);white-space:nowrap}
+.tk-draft{border-style:dashed;border-color:var(--admin);color:var(--admin);background:var(--admin-bg)}
+.tk-weak{border-color:var(--admin-rule);color:var(--admin);background:var(--admin-bg)}
+.tk-cor{border-color:var(--rule);color:var(--ink);background:var(--surface)}
+.tk-ver{border-color:var(--go-rule);color:var(--go);background:var(--go-bg)}
+.tk-sup{border-color:var(--signal-rule);color:var(--signal);background:var(--signal-bg)}
+.more{margin-top:4px;font-family:var(--font-sans);font-size:13px;font-weight:500;padding:7px 12px;border-radius:2px;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
+.more:hover,.more:focus-visible{border-color:var(--ink);outline:none}
+.none{font-size:14px;color:var(--soft);padding:14px 2px}
+
+/* PS-7: the coverage and confidence dashboard. Static HTML written by the build; no script
+   reads it, so the page's own search script stays byte-identical between builds. */
+.dash{margin-top:34px}
+.dash h2{margin-top:0}
+.dsub{font-size:13.5px;color:var(--soft);line-height:1.55;margin-bottom:14px;max-width:62ch}
+.dkey{font-size:13.5px;line-height:1.6;margin:0 0 9px;max-width:66ch}
+.dkey b{font-family:var(--font-mono);font-weight:600}
+.dnote{font-size:12.5px;color:var(--faint);line-height:1.5;margin:0 0 14px;max-width:66ch}
+.dlist{font-size:13px;color:var(--soft);line-height:1.5;margin:0 0 6px;padding-left:18px;max-width:66ch}
+.dlist li{margin-bottom:4px}
+.dblk{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:14px 15px;margin-bottom:8px}
+.dblk h3{font-size:13px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px}
+.bar{display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--hair);margin:9px 0 3px}
+.bar i{display:block;height:100%}
+.b-draft{background:var(--admin)}
+.b-cor{background:var(--soft)}
+.b-ver{background:var(--go)}
+.b-sup{background:var(--signal)}
+.dlegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--font-mono);font-size:11.5px;color:var(--faint)}
+.dlegend span{display:inline-flex;align-items:center;gap:5px}
+.dlegend i{width:8px;height:8px;border-radius:2px;display:block}
+.dgrp{font-size:13.5px;line-height:1.6;margin:0 0 9px;max-width:66ch}
+.dgrp b{font-weight:600}
+.drow{border-top:1px solid var(--hair);padding:10px 0}
+.drow:first-of-type{border-top:none}
+.dnm{display:block;font-size:13.5px;font-weight:600}
+.dct{display:block;font-family:var(--font-mono);font-size:11.5px;color:var(--faint);line-height:1.5;margin-top:2px;overflow-wrap:anywhere}
+.dgap{display:block;font-size:12.5px;color:var(--soft);line-height:1.5;margin-top:5px}
+.dmore{margin-top:8px}
+.dmore summary{cursor:pointer;font-size:13px;font-weight:600}
+.dmore[open] summary{margin-bottom:6px}
+.dblk > .dmore:first-child{margin-top:0}
+.dblk > .dmore + .dmore{border-top:1px solid var(--hair);padding-top:9px}
+.dmore .dnote{margin-bottom:9px}
+.dmore .dnote:last-child{margin-bottom:0}
+.dash a{color:var(--ink)}
+.key{margin-top:14px;border-top:1px solid var(--hair);padding-top:12px}
+.key summary{cursor:pointer;font-size:13px;font-weight:600}
+.key .keynote{font-size:12.5px;color:var(--faint);line-height:1.5;margin-top:9px}
+.key .keynote a{color:var(--ink)}
+.key dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:baseline;margin-top:10px}
+.key dt{white-space:nowrap}
+.key dd{font-size:13px;color:var(--soft);line-height:1.5}
+@media (max-width:600px){
+  .wrap{padding:30px 16px 48px}
+  .filters{grid-template-columns:1fr 1fr}
+  .dkey,.dgrp,.dsub,.dnote,.dgap,.dlist{overflow-wrap:anywhere}
+  .dblk{padding:12px 13px}
+  .chip,.tier{white-space:normal}
+  .key dl{grid-template-columns:1fr;gap:3px}
+  .key dd{margin-bottom:7px}
+  .hans,.hact{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><i></i>Orca</div>
+<h1>Payment rails</h1>
+<p class="lede">Search every rail, open one below, or <a href="compare.html" style="color:var(--ink)">compare rails side by side</a> on the twelve questions about how money moves. For agents: <a href="data.html" style="color:var(--ink)">the data files</a>, one per record, openly licensed. Nothing here is verified yet: <a href="verify.html" style="color:var(--ink)">the verification workbench</a> ranks what a person should check first.</p>
+<section class="find" id="find" aria-labelledby="find-h" hidden>
+  <label class="lab" id="find-h" for="q">Search every rail</label>
+  <div class="searchbox">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16" y2="16"/></svg>
+    <input type="search" id="q" placeholder="A code, a symptom, a question, or a rail" autocomplete="off" spellcheck="false" aria-describedby="eg count">
+  </div>
+  <p class="eg" id="eg">Try <button type="button">R01</button> <button type="button">AC03</button> <button type="button">10.4</button> <button type="button">insufficient funds</button> <button type="button">can I retry this ACH debit</button> <button type="button">Pix rejection caused by timeout</button></p>
+  <div class="filters">
+    <label>Rail<select id="f-rail"><option value="">All rails</option></select></label>
+    <label>Region or country<select id="f-place"><option value="">Anywhere</option></select></label>
+    <label>Record type<select id="f-type"><option value="">All types</option></select></label>
+    <label>Trust tier<select id="f-tier"><option value="">Any tier</option><option value="checked">Corroborated or verified</option><option value="verified">Verified only</option><option value="draft">Drafts only</option></select></label>
+  </div>
+  <div class="meta"><span class="count" id="count" role="status" aria-live="polite"></span><button class="clear" id="clear" type="button" hidden>Reset</button></div>
+  <ol class="hits" id="hits"></ol>
+  <details class="key">
+    <summary>What the tier label on a result means</summary>
+    <p class="keynote">Every record states its basis, confidence and trust tier. <a href="llms.txt">llms.txt</a> explains the tiers and the fields to read for an agent.</p>
+    <dl>
+      <dt><span class="tier tk-draft">Draft</span></dt>
+      <dd>An agent wrote it from published material and nobody has checked it. Use it as a lead to confirm, never on its own as the basis for a retry, a return, a deadline or a compliance decision.</dd>
+      <dt><span class="tier tk-cor">Corroborated</span></dt>
+      <dd>An agent, not a person, checked it against one or more named public sources and found the same answer; the label says how many sources and on how many distinct hosts, and the class in brackets says how strong they are. "Secondary sources only" means bank, processor or industry guides and nothing from the operator or regulator. Corroborated does not mean checked against the governing rulebook, so confirm before you act.</dd>
+      <dt><span class="tier tk-ver">Verified</span></dt>
+      <dd>A person checked it against the governing authority's own current text and recorded the edition and date. The only tier that is a human check against the governing text, and still reference material, not legal or compliance advice.</dd>
+    </dl>
+  </details>
+</section>
+__DASHBOARD__
+<h2>All rails</h2>
+<p class="railnote">Each rail's own split by trust tier and source class is in <a href="#dash-h">Coverage and confidence</a> above, under "Every rail, rail by rail".</p>
+__ROWS__
+</div>
+<!-- Per-build data (the search index, built from corpus.json's records and rail facts) lives in this
+     JSON block, never in the script below, so the script is byte-identical between builds. -->
+<script type="application/json" id="orca-index">__INDEX__</script>
+<script>
+// ENGINE-START. scripts/build.mjs runs this same block to write the index, so the page and the
+// build split words alike. No DOM here.
+const STOP = new Set(("a about above after again all also am an and any are as at be been before being both but by can could did do does doing done during each either else ever every for from get gets got had has have having he her here how i if in into is it its itself just may me might more most much must my nor not no now of off on once only or other our out over own per shall she should so some such than that the their them then there these they this those through to too under until up upon us use used using very via was we were what whatever when where whether which while who whom whose why will with within without would yet you your " +
+  "happen happens happened mean means meaning say says said tell tells told want wants way ways thing things something anything someone anyone like actually really exactly kind").split(" "));
+function norm(s){ return String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
+// Raw words: letters, digits and inner dots, so "10.4" and "R01" survive whole.
+function words(s){ return norm(s).split(/[^a-z0-9.]+/).map(w => w.replace(/^\.+|\.+$/g, "")).filter(w => w.length > 1 || /\d/.test(w)); }
+const SUFFIX = [["izations","iz"],["ization","iz"],["ations","at"],["ation","at"],["ators","at"],["ator","at"],["ements",""],["ement",""],["ments",""],["ment",""],["ings",""],["ing",""],["ies","y"],["ied","y"],["ions","",1],["ion","",1],["ed",""],["al","",2],["s",""]];
+// A light suffix stripper: the same word family lands on one stem (return, returns, returned;
+// reject, rejection; authorize, authorization, authorised). Codes and numbers are left alone.
+function stem(w){
+  if(/\d/.test(w) || w.length <= 3) return w;
+  w = w.replace(/is(ation|ations|e|es|ed|ing)$/, "iz$1");
+  for(const [suf, rep, cond] of SUFFIX){
+    if(!w.endsWith(suf)) continue;
+    const base = w.slice(0, -suf.length);
+    if(base.length < (cond === 2 ? 5 : 3)) continue;
+    if(cond === 1 && !/[st]$/.test(base)) continue;
+    if(suf === "s" && /(ss|us|is)$/.test(w)) break;
+    w = base + rep; break;
+  }
+  if(w.length >= 4 && w.endsWith("e")) w = w.slice(0, -1);
+  if(/([b-df-hj-km-np-rtv-y])\1$/.test(w)) w = w.slice(0, -1);
+  return w;
+}
+function terms(s){ return words(s).filter(w => !STOP.has(w)).map(stem); }
+// A few everyday words people type for the rails' own terms. Each alternative counts for less
+// than the word itself.
+const ALIAS = { nsf:["insufficient","fund"], bounc:["return"], chargeback:["disput"], timeout:["time","expir"], "time-out":["timeout"],
+  fail:["return","reject"], failur:["return","reject"], unauthoriz:["authoriz","fraud"], fraud:["unauthoriz"], cancel:["revok","stop","recall"],
+  revok:["cancel","stop"], wrong:["invalid","incorrect"], invalid:["incorrect","wrong"], incorrect:["invalid"], refund:["return"],
+  deadlin:["window","time"], "long":["window","deadlin"], clawback:["recall","revers"], undo:["recall","revers","return"],
+  revers:["recall"], back:["return"], bank:["rdfi","odfi","participant","psp"] };
+// The index is inverted to keep it small. vocab: every word, space-separated. post: one entry per
+// word, in vocab order, listing the documents it occurs in as base-36 numbers, each
+// (gap from the previous document) * 8 + fields (1 name, 2 lead, 4 body). The build calls pack;
+// the page calls prepare. A document is a code, a rail fact's head, or one detail line of a fact.
+function pack(fields){
+  const at = new Map();
+  fields.forEach((fs, d) => fs.forEach((ws, f) => { for(const w of ws){ let m = at.get(w); if(!m) at.set(w, m = new Map()); m.set(d, (m.get(d) || 0) | (1 << f)); } }));
+  const vocab = [...at.keys()].sort();
+  const post = vocab.map(w => { let prev = -1; return [...at.get(w)].sort((x, y) => x[0] - y[0]).map(([d, m]) => { const v = (d - prev) * 8 + m; prev = d; return v.toString(36); }).join(","); });
+  return { vocab: vocab.join(" "), post: post.join(" ") };
+}
+function prepare(IX){
+  const nd = IX.docs.length;
+  const rec = IX.docs.map(d => typeof d === "number" ? d : d[0]);
+  const ans = IX.docs.map(d => typeof d === "number" ? null : d[1]);
+  const len = [0, 1, 2].map(() => new Float64Array(nd));
+  const post = new Map(), vocab = IX.vocab.split(" ");
+  IX.post.split(" ").forEach((p, i) => {
+    let d = -1; const list = [];
+    for(const x of p.split(",")){ const v = parseInt(x, 36); d += Math.floor(v / 8); const m = v % 8; list.push(d, m); for(let f = 0; f < 3; f++) if(m & (1 << f)) len[f][d]++; }
+    post.set(vocab[i], list);
+  });
+  const avg = len.map(a => a.reduce((n, x) => n + x, 0) / nd || 1);
+  // A fact's detail lines also match the words of the fact's own question (its head's name).
+  const lines = new Map(), isHead = new Uint8Array(nd);
+  rec.forEach((r, d) => { if(!lines.has(r)){ lines.set(r, []); isHead[d] = 1; } else lines.get(r).push(d); });
+  const railDocs = IX.rails.map(() => []);
+  rec.forEach((r, d) => railDocs[IX.recs[r][0]].push(d));
+  const railWords = IX.rails.map(r => new Set(r[7].split(" ")));
+  const railNames = IX.rails.map(r => new Set(r[8].split(" ")));
+  const ids = new Map();
+  // Codes only: a fact's id is its facet ("return"), a word too common in questions to act as a code.
+  IX.recs.forEach((r, i) => { if(r[1] !== 0) return; const k = norm(r[2]); (ids.get(k) || ids.set(k, []).get(k)).push(i); });
+  return { IX, nd, rec, ans, len, avg, post, lines, isHead, railDocs, railWords, railNames, ids };
+}
+// Ranks records for a query: BM25 over weighted fields (name 3, lead sentence 2, body 1, the rail's
+// own names and place 1.2, a detail line's fact question 0.8), times the share of the query's
+// weight matched, plus a large bonus for an exact code. A record ranks by its best document, and
+// a detail line that wins is shown as the answer.
+const FW = [3, 2, 1], FB = [0.3, 0.6, 0.75], W_RAIL = 1.2, W_CTX = 0.8;
+function search(P, query, keep){
+  const qs = [...new Set(terms(query))];
+  const want = qs.map(t => [t, 1]);
+  for(const t of qs) for(const a of (ALIAS[t] || [])) if(!qs.includes(a) && !want.some(x => x[0] === a)) want.push([a, 0.5]);
+  // A query that names a rail, its authority or its place ("ACH", "Pix", "Brazil") prefers that
+  // rail's records over the same words on other rails.
+  const named = new Set();
+  P.railNames.forEach((ws, r) => { if(qs.some(t => ws.has(t))) named.add(r); });
+  const railWord = t => P.railNames.some(ws => ws.has(t));
+  // The words that say what is asked, as against where: a record whose name holds all of them
+  // (the query "insufficient funds", the code named "Insufficient funds") ranks up.
+  const asked = qs.filter(t => !railWord(t)).length;
+  const acc = new Map();
+  let total = 0;
+  for(const [t, w] of want){
+    const hit = new Map(), inName = new Set(), add = (d, x) => hit.set(d, (hit.get(d) || 0) + x);
+    const list = P.post.get(t) || [];
+    for(let k = 0; k < list.length; k += 2){
+      const d = list[k], m = list[k + 1];
+      let x = 0;
+      for(let f = 0; f < 3; f++) if(m & (1 << f)) x += FW[f] / (1 - FB[f] + FB[f] * P.len[f][d] / P.avg[f]);
+      add(d, x);
+      if(m & 1) inName.add(d);
+      if((m & 1) && P.isHead[d]) for(const l of P.lines.get(P.rec[d])) add(l, W_CTX);
+    }
+    P.railWords.forEach((ws, r) => { if(ws.has(t)) for(const d of P.railDocs[r]) add(d, W_RAIL); });
+    const n = hit.size;
+    const idf = Math.log(1 + (P.nd - n + 0.5) / (n + 0.5));
+    if(w === 1) total += n ? idf : 0.5;
+    for(const [d, x] of hit){
+      if(keep && !keep(P.rec[d])) continue;
+      const a = acc.get(d) || acc.set(d, { s: 0, got: 0, nm: 0 }).get(d);
+      a.s += w * idf * x * 2.2 / (x + 1.2);
+      if(w === 1){ a.got += idf; if(inName.has(d) && !railWord(t)) a.nm++; }
+    }
+  }
+  const exact = new Set(words(query).flatMap(w => P.ids.get(w) || []));
+  const best = new Map();
+  for(const [d, a] of acc){
+    const s = a.s * (a.got / (total || 1))
+      * (named.size && named.size < P.railWords.length / 2 && named.has(P.IX.recs[P.rec[d]][0]) ? 2 : 1)
+      * (asked && a.nm === asked ? 1.5 : 1)
+      + (exact.has(P.rec[d]) ? 40 : 0);
+    const b = best.get(P.rec[d]);
+    if(s > 0 && (!b || s > b.s)) best.set(P.rec[d], { s, d });
+  }
+  for(const r of exact) if(!best.has(r) && (!keep || keep(r))) best.set(r, { s: 40, d: P.rec.indexOf(r) });
+  return [...best].map(([rec, b]) => ({ rec, score: b.s, ans: P.ans[b.d] })).sort((x, y) => y.score - x.score || x.rec - y.rec);
+}
+// ENGINE-END
+
+const IX = JSON.parse(document.getElementById("orca-index").textContent);
+const P = prepare(IX);
+// PS-11: bnd is what this answer depends on and Orca does not hold, in the same words the
+// record's own card uses. r[11] is 0 on a record with none, so a clear answer stays clear.
+const REC = IX.recs.map((r, i) => ({ i, rail: r[0], kind: r[1], id: r[2], name: r[3], answer: r[4], action: r[5], deadline: r[6], retry: r[7], tier: IX.tiers[r[8]], src: IX.srcs[r[9]], type: r[10], bnd: r[11] ? IX.bnds[r[11] - 1] : [] }));
+const $ = id => document.getElementById(id);
+const qEl = $("q"), hitsEl = $("hits"), countEl = $("count"), clearEl = $("clear");
+const sel = { rail: $("f-rail"), place: $("f-place"), type: $("f-type"), tier: $("f-tier") };
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+function opt(v, t){ return `<option value="${esc(v)}">${esc(t)}</option>`; }
+
+// Filter choices come from the index itself, so a new rail, region or record type appears on its own.
+sel.rail.insertAdjacentHTML("beforeend", IX.rails.map((r, i) => [i, r[1]]).sort((a, b) => a[1].localeCompare(b[1])).map(([i, n]) => opt(i, n)).join(""));
+const REGIONS = [...new Set(IX.rails.map(r => r[5]))].sort();
+sel.place.insertAdjacentHTML("beforeend", REGIONS.map(g => {
+  const places = [...new Set(IX.rails.filter(r => r[5] === g).map(r => r[6]))].filter(c => c !== g).sort();
+  return places.length ? `<optgroup label="${esc(g)}">${opt("r:" + g, "All of " + g)}${places.map(c => opt("c:" + c, c)).join("")}</optgroup>` : opt("r:" + g, g);
+}).join(""));
+sel.type.insertAdjacentHTML("beforeend", IX.types.map((t, i) => opt(i, t)).join(""));
+
+function keeper(){
+  const rail = sel.rail.value, place = sel.place.value, type = sel.type.value, tier = sel.tier.value;
+  if(!rail && !place && !type && !tier) return null;
+  return i => {
+    const r = REC[i], R = IX.rails[r.rail];
+    if(rail !== "" && r.rail !== Number(rail)) return false;
+    if(place && !(place.startsWith("r:") ? R[5] === place.slice(2) : R[6] === place.slice(2))) return false;
+    if(type !== "" && r.type !== Number(type)) return false;
+    const st = r.tier[2];
+    if(tier === "checked" && st !== "corroborated" && st !== "verified") return false;
+    if(tier === "verified" && st !== "verified") return false;
+    if(tier === "draft" && st !== "draft") return false;
+    return true;
+  };
+}
+
+const PAGE = 10;
+let shown = PAGE;
+function card(h){
+  const r = REC[h.rec], R = IX.rails[r.rail];
+  // kind 0 is a reason code, 1 a rail fact, 2 a product view, which has a page of its own.
+  const href = r.kind === 2 ? `${R[0]}/${r.id}.html` : `${R[0]}/index.html#${r.kind ? "fact-" : "code-"}${r.id}`;
+  const act = r.kind === 2 ? `<span class="chip fact">Product</span>` : r.kind ? `<span class="chip fact">Rail fact</span>`
+    : (r.retry === 1 ? `<span class="chip go">Retry allowed</span>` : r.retry === 0 ? `<span class="chip stop">Do not retry</span>` : "");
+  return `<li><a class="hit" href="${esc(href)}" data-tier="${esc(r.tier[0])}">
+    <span class="hrow">${r.kind ? "" : `<span class="hid">${esc(r.id)}</span>`}<span class="hname">${esc(r.name)}</span></span>
+    <span class="hrail">${esc(R[1])} · ${esc(IX.types[r.type])} · ${esc(R[2])}</span>
+    <span class="hans">${esc(r.answer)}</span>
+    ${r.action ? `<span class="hact">Do: ${esc(r.action)}</span>` : ""}
+    ${h.ans ? `<span class="hact">Matched line: ${esc(h.ans)}</span>` : ""}
+    <span class="hchips">${act}${r.deadline ? `<span class="cdl">${esc(r.deadline[0])}: <b>${esc(r.deadline[1])}</b></span>` : ""}${r.bnd.length ? `<span class="chip lim" title="Orca cannot determine this without ${esc(r.bnd.join("; "))}. The record says what each one rests on.">Depends on ${esc(r.bnd[0])}${r.bnd.length > 1 ? " +" + (r.bnd.length - 1) : ""}</span>` : ""}<span class="tier tk-${esc(r.tier[0])}">${esc(r.tier[1])}</span></span>
+    <span class="hsrc">Snapshot ${esc(R[4])} · ${esc(r.src)} · ${esc(R[0])}:${esc(r.id)}</span>
+  </a></li>`;
+}
+function run(){
+  const q = qEl.value.trim(), keep = keeper();
+  clearEl.hidden = !q && !keep;
+  if(!q && !keep){ hitsEl.innerHTML = ""; countEl.textContent = IX.recs.length + " records on " + IX.rails.length + " rails, snapshot " + IX.snapshot; return; }
+  const hits = q ? search(P, q, keep) : REC.filter(r => keep(r.i)).map(r => ({ rec: r.i, ans: null }));
+  countEl.textContent = hits.length ? (q ? hits.length + " matching record" + (hits.length === 1 ? "" : "s") + ", best first" : hits.length + " records") : "";
+  const list = hits.slice(0, shown).map(card).join("");
+  hitsEl.innerHTML = hits.length ? list + (hits.length > shown ? `<li><button class="more" type="button" id="more">Show ${Math.min(PAGE, hits.length - shown)} more of ${hits.length - shown}</button></li>` : "")
+    : `<li class="none">Nothing matches${keep ? " with these filters" : ""}. Try a code (R01, AC03), a plain phrase ("account closed"), or fewer words.</li>`;
+}
+let timer = 0;
+qEl.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { shown = PAGE; run(); }, 120); });
+Object.values(sel).forEach(s => s.addEventListener("change", () => { shown = PAGE; run(); }));
+hitsEl.addEventListener("click", e => {
+  const m = e.target.closest ? e.target.closest("#more") : null;
+  if(!m) return;
+  shown += PAGE; run();
+  const next = hitsEl.querySelectorAll(".hit")[shown - PAGE];
+  if(next) next.focus();
+});
+$("eg").addEventListener("click", e => {
+  const b = e.target.closest ? e.target.closest("button") : null;
+  if(!b) return;
+  qEl.value = b.textContent; shown = PAGE; run(); qEl.focus();
+});
+clearEl.addEventListener("click", () => { qEl.value = ""; Object.values(sel).forEach(s => { s.value = ""; }); shown = PAGE; run(); qEl.focus(); });
+$("find").hidden = false;
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+{
+  "uid": "sepa-sct:recall",
+  "id": "recall",
+  "rail": "sepa-sct",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a sent payment be recalled, and who decides?",
+  "statement": "A settled SEPA Credit Transfer can be asked back two ways, and both are requests. A Recall comes from the originator PSP and is confined to three grounds: a duplicate, a technical fault that produced a wrong transfer, and fraud behind the instruction. Everything else, a payment to the wrong IBAN or for the wrong amount included, goes as a Request for Recall by the Originator, which exists because the customer asked for it. The windows differ sharply: ten Banking Business Days for the duplicate and technical grounds, thirteen months for fraud and for any Request for Recall. Either way the beneficiary PSP owes an answer in fifteen Banking Business Days and may say no. On a Request for Recall the money moves only if the beneficiary agrees. On a Recall the beneficiary PSP may, depending on national law and its contract with the beneficiary, answer positively by debiting the account without asking (EPC125-05 2025 v1.2, section 4.3.2.3 CT-02.03 and section 4.3.2.4 steps 3 and 4A).",
+  "rules": [
+    "sepa-sct:rule.recall-who-may-start-a-recall-and-on-what-grounds",
+    "sepa-sct:rule.recall-the-two-windows",
+    "sepa-sct:rule.recall-one-request-only",
+    "sepa-sct:rule.recall-the-answer-is-compulsory-the-return-is-not",
+    "sepa-sct:rule.recall-who-actually-decides",
+    "sepa-sct:rule.recall-the-grounds-for-saying-no",
+    "sepa-sct:rule.recall-which-codes-carry-all-this",
+    "sepa-sct:rule.recall-the-other-route-for-every-other-reason",
+    "sepa-sct:rule.recall-the-warning-the-sending-bank-must-give",
+    "sepa-sct:rule.recall-how-the-money-comes-back-and-at-what-cost",
+    "sepa-sct:rule.recall-what-fraud-lets-the-sending-bank-add"
+  ],
+  "exceptions": [
+    "A Recall raised before the transaction settles is not a request to anyone. The CSM checks whether it has gone out yet and, if not, cancels it under whatever procedure it agreed with its own participants (EPC125-05 2025 v1.1, section 4.3.2.3 and CT-02.02).",
+    "A refusal on a Request for Recall ends it. The rulebook treats the beneficiary's answer as settling what becomes of the original transfer for both PSPs (EPC125-05 2025 v1.1, section 4.3.2.4 step 4B).",
+    "Thirteen months after the debit is also the time limit law gives a customer for notifying an unauthorised or badly executed transaction, in addition to doing so without undue delay on becoming aware of it. That limit does not apply where the PSP failed to provide or make available the information on the transaction that Title III requires (Directive (EU) 2015/2366, Article 71(1), first and second subparagraphs).",
+    "Neither procedure is a right to the money. Where the beneficiary has spent it, the answer comes back as not enough funds, and the scheme offers no partial return on a Recall. [Inference: the rulebook lets the returned amount differ from the original only on account of a fee, and describes no partial return.]",
+    "A Request for Status Update is not a second Recall. The Originator PSP may send one only in the exceptional case that the Beneficiary PSP has given no answer after the fifteen Banking Business Days, and it can cover one earlier Recall or Request for Recall, or several (EPC125-05 2025 v1.1, sections 4.3.2.3 and 4.3.2.4 step 4C). For an SCT inquiry, as distinct from a Recall, the Beneficiary PSP need not answer a Request for Status Update where it has already answered the inquiry it refers to (section 4.4.2).",
+    "Whether a receiving PSP may debit its customer without asking comes from national law and the account contract, not the scheme, so one Recall can behave two different ways in two SEPA countries (EPC125-05 2025 v1.1, CT-02.03)."
+  ],
+  "applies_to": "a settled SEPA Credit Transfer that the sending side wants back, through either the Recall or the Request for Recall by the Originator procedure",
+  "caveat": "Recall and Request for Recall are not two names for the same thing. Only the Originator PSP can start a Recall, and only on the three grounds of duplicate sending, technical problems producing an erroneous transfer, and fraud (section 4.3.2.3); the rulebook does not say whose error the technical ground covers. The Request for Recall belongs to the customer and covers ordinary mistakes such as the wrong IBAN or the wrong amount. Getting the wrong one is a real failure mode: a customer's wrong-account claim sent as a Recall is outside the three permitted reasons.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "EPC125-05 SEPA Credit Transfer Scheme Rulebook 2025 version 1.1 (effective 2025-10-05, marked Public), read for this record: section 4.3.2.3 (Recall) with process steps CT-02.00 to CT-02.07, section 4.3.2.4 (Request for Recall by the Originator) with steps 1 to 5, sections 4.5.5 to 4.5.8 (DS-05 to DS-08), section 4.6.1 (AT-R051 to AT-R057, AT-R071 to AT-R075), and Annex IV entries for sections 4.3.2.3 and 4.3.2.4. EPC135-18 v6.0 (2024-11-28), sections 1 and 3, for the ISO codes DUPL, TECH, FRAD, FOCR, CUST, LEGL, AC04, AM04, NOAS, NOOR, ARDT, AC03 and AM09. Directive (EU) 2015/2366 consolidated 2024-04-08, Article 71(1), read on EUR-Lex.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT rulebook was issued and took effect on 2025-10-05. Annex IV records that this edition added the single-Recall and single-Request rules, the bar on re-sending after a response, and the Request for Status Update wording. The 10 Banking Business Day and 13 month windows and the 15 Banking Business Day answer are older; the date each first took effect is [Unverified] because earlier editions were not read. [Unverified: an earlier note on this record said that a 2026 change request consultation, EPC008-26, concerns the recall reason code attributes and the recall timeline for a 2027 rulebook. No source could be read for that: the EPC page returned HTTP 403 on 2026-10-22 and no saved copy holds it.] Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC125-05 SCT Scheme Rulebook 2025 version 1.2 (2026-09-30); EPC135-18 v6.1 (2026-09-30); Directive (EU) 2015/2366 consolidated 2024-04-08",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the Recall grounds (duplicate, technical fault, fraud only), the 10 banking business day and 13 month windows counted from execution date, the 15 banking business day compulsory response and one-recall-per-transaction rule, the AT-R051 four value range, the seven AT-R057 refusal reasons, the AT-R071 four value RFRO reason range, and the AT-R052 versus AT-R073 not-obliged versus obliged free text asymmetry, all against section 4.3.2.3 and 4.3.2.4 and 4.6.1. Confirms DUPL, TECH, FRAD, FOCR, CUST, LEGL and NOAS as EPC135-18 v6.0 section 3 codes. Does not independently confirm Directive 2015/2366 Article 71(1); EUR-Lex remains unreachable."
+      },
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read v1.2 sections 4.3.2.3 with CT-02.00 to CT-02.07, 4.3.2.4 with steps 1 to 5, 4.4.2 and 4.6.1 (AT-R051, AT-R054, AT-R057, AT-R071, AT-R077) plus Annex IV. Supports each part of the statement and caveat: the Recall started only by the Originator PSP on three grounds; the Request for Recall by the Originator for other reasons, including wrong identifier and wrong amount, resting on the customer asking; ten Banking Business Days for the duplicate and technical grounds and thirteen months for fraud and for a Request for Recall (measured from execution date and debit date respectively); the 15 Banking Business Day answer owed by the Beneficiary PSP, who may refuse; money moving on a Request for Recall only on the Beneficiary agreement; the Recall positive answer by debiting the account, subject to national law and contract (CT-02.03); the rulebook not saying whose error the technical ground covers. Supports the exceptions on a Recall before settlement handled by the CSM (CT-02.02), a refusal finalising a Request for Recall (step 4B), the Request for Status Update only after silence and the inquiry exception (4.4.2), insufficient funds as a refusal reason, and no rule on partial return beyond the fee (the partial return line is marked inference). Currency note: Annex IV lists the single-Recall, single-request, bar after answer and status update wording as 2025 additions; v1.1 and v1.2 identical in the cited sections apart from typing and punctuation (text comparison 2026-10-22). The consultation sentence is marked unverified in the record and not supported here."
+      },
+      {
+        "source": "sepa-sct:src.directive-2015-2366-psd2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read Article 71(1) in the Official Journal text of 25 November 2015 from the saved copy. Supports the recall exception on the 13 month limit: the customer must notify without undue delay and no later than 13 months after the debit date to obtain rectification of an unauthorised or incorrectly executed transaction, and that limit does not apply where the PSP failed to give the Title III information. Does not address the rulebook statement or caveat."
+      }
+    ]
+  }
+}

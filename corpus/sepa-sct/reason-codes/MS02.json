@@ -1,0 +1,92 @@
+{
+  "uid": "sepa-sct:MS02",
+  "id": "MS02",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "By order of the Beneficiary",
+  "group": "authorization",
+  "summary": "The Beneficiary refused the transfer when it was presented, so the Beneficiary PSP returns it.",
+  "triggers": [
+    "The Beneficiary told its PSP not to accept funds from a particular account, Originator or payment scheme"
+  ],
+  "actions": [
+    "Originator to contact the Beneficiary directly about how to settle what is owed"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not send again without the Beneficiary's agreement [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "An SCT return is for a transfer the Beneficiary PSP cannot credit. A Beneficiary who has already been credited and wants to give the money back must send a new SCT, not a return (section 4.3.2.2).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.return-within-3-banking-business-days-of-settlement",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.2 and process step CT-01.04R"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:MS03"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:CUST"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AG01"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AC06"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.0 section 3, entry for MS02 (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC125-05 2025 v1.1 sections 4.3.2.2, CT-01.04R and 4.6.1 AT-R004, AT-R005 (return: Beneficiary PSP, after settlement, message and funds within 3 Banking Business Days after the Settlement Date); EPC125-05 2025 v1.1 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out, setting 15 November 2026 as the date. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC125-05 SEPA Credit Transfer Rulebook 2025 version 1.1, read in the saved PDF and compared with version 1.2, which has the same text in the sections used. Section 4.3.2.2 with CT-01.04R supports the return by the Beneficiary PSP within three Banking Business Days after the Settlement Date, and supports the caveat that a Beneficiary who was already credited and wants to give the money back starts a new transfer rather than a return. Section 4.6.1 AT-R004 lists a return by order of the Beneficiary and AT-R005 the settlement date of the return. The glossary supports a Banking Business Day being a T2 day. The rulebook names reasons, not ISO codes, so the code itself rests on the guidance note."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC135-18 version 6.1 (published 30 September 2026), section 3, entry for MS02, supports the meaning (refusal by the Beneficiary when the transfer is presented), return as the only type, the trigger (the Beneficiary told its PSP not to accept funds from a given account, Originator or payment scheme) and the action of the Originator contacting the Beneficiary on how to settle what is owed. The guidance sets no window; timing is covered by the rulebook note."
+      }
+    ]
+  }
+}

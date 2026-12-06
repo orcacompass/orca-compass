@@ -1,0 +1,59 @@
+{
+  "uid": "au-npp:state.mandate-declined",
+  "id": "state.mandate-declined",
+  "rail": "au-npp",
+  "class": "LifecycleState",
+  "name": "PayTo agreement: declined by the payer",
+  "summary": "The payer was shown the agreement and refused it, and their institution recorded the refusal in the Mandate Management Service. The agreement never became active and no payment may be requested under it. If the terms were wrong, the business has to create a fresh agreement for the payer to authorise.",
+  "terminal": true,
+  "money_moved": "no",
+  "visible_as": null,
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-authorisation-is-delivered-in-near-real-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-request-may-not-be-sent-unless-the-mandate-is-active"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-regulations-v21",
+      "section": "Regulations 17.6(c)(v) and 17.8(b)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.auspayplus-payto-faqs",
+      "section": "what if the details of the PayTo agreement are wrong"
+    }
+  ],
+  "basis": {
+    "sources": "NPP Regulations v21.0 Regulation 17.6(c)(v), under which the payer's institution records a confirmation after the payer authorises or rejects, and 17.8(b); AP+ PayTo FAQs, where a payer who does not want to proceed declines and the business creates a new agreement. Both read 2026-09-23. Neither gives an MMS status value, so visible_as is null. That the refused record is terminal rather than reusable is [Inference] from the FAQ's direction that the business creates a new agreement.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Unknown: the Regulations date individual amendments, not the provision as a whole",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-23 by the product view slice 3 drafting session from the documents named in basis, each opened and read that day.",
+    "source_edition": "NPP Regulations v21.0, 24 September 2024, public redacted version; AP+ PayTo FAQs, live page read 2026-09-23. The current edition, NPP Product Rules v.31 of September 2026, has no text layer and was not read.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.npp-regulations-v21",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Regulations 17.6(c)(v) and 17.8(b), read in v21.0; each anchor was also located in v22.0. Supports, in the record's order: the payer institution records a confirmation in the MMS promptly after the customer authorises or rejects the authorisation request; because no Mandate Payment Initiation Request may be sent unless the Mandate is Active, a refused agreement cannot carry a payment. The Regulations do not say a refused record is closed or that the business must start a fresh one, so those two points rest on the FAQs and on the record's marked inference."
+      },
+      {
+        "source": "au-npp:src.auspayplus-payto-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "AP+ PayTo FAQs as live on 2026-10-19, the consumer answer on wrong agreement details and the business answers on declined agreements. Supports the last claims of the record: a payer who does not want to proceed can decline and contact the business, which can then create a new agreement for the payer to authorise; the business is notified of a decline and can reissue or offer another payment option; a decline blocks debits. The sources say the business can create a new agreement, not that it has to, so the stronger wording in the record is its own marked inference."
+      }
+    ]
+  }
+}

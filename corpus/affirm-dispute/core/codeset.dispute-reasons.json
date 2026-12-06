@@ -1,0 +1,158 @@
+{
+  "uid": "affirm-dispute:codeset.dispute-reasons",
+  "id": "codeset.dispute-reasons",
+  "rail": "affirm-dispute",
+  "class": "CodeSet",
+  "name": "Affirm dispute reasons (Disputes API V3)",
+  "summary": "Affirm's own dispute policy, not a scheme. The six dispute_reason values of Affirm's Disputes API V3, exactly as Affirm writes them, in lowercase snake case. Orca's ReasonCode ids must be upper case, so under the maintainer's decision of 2026-10-25 (brief decision 2a) the values are held here and are not ReasonCode records; the lookup_code tool therefore does not return them [Inference: it reads ReasonCodes]. The API gives no meaning for any value. The names below are Orca's, drawn from Affirm's Business Hub pages, whose own list differs from the API's: it has five reasons, one of them a duplicate charge reason with no API value, and one combined cancellation or return reason where the API also has the two split values. Neither list has a fraud or unauthorized purchase reason. complete is true for the V3 enum as read.",
+  "values": [
+    {
+      "code": "cancellation_not_processed",
+      "name": "the customer says a cancellation was not honoured and they were still charged [Inference: from the value name and the Business Hub's combined reason]"
+    },
+    {
+      "code": "cancellation_or_return_not_processed",
+      "name": "the customer says a cancellation or a return, made under the merchant's own policy at the time of purchase, has not been credited"
+    },
+    {
+      "code": "incorrect_amount",
+      "name": "the customer says the amount charged is wrong (Business Hub: incorrect charge)"
+    },
+    {
+      "code": "product_not_received",
+      "name": "the customer says the purchase never arrived"
+    },
+    {
+      "code": "product_unacceptable",
+      "name": "the customer says what arrived was not as listed, damaged or the wrong item"
+    },
+    {
+      "code": "return_not_processed",
+      "name": "the customer says a return was not credited [Inference: from the value name and the Business Hub's combined reason]"
+    }
+  ],
+  "owner": "Affirm, Inc.",
+  "complete": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-disputes-api-v3-list-disputes",
+      "section": "components/schemas/DisputeReason"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+      "section": "components/schemas/Dispute, property dispute_reason"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-about-disputes-api-v3",
+      "section": "purchase_dispute_opened, dispute_reason"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+      "section": "Dispute Reasons"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+      "section": "Dispute Reasons"
+    },
+    {
+      "type": "see_also",
+      "to": "affirm-dispute:rule.affirm-agent-decides-the-case"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.1",
+      "note": "Card network reason for goods not received, beside product_not_received; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_RECEIVED",
+      "note": "Another provider's reason for goods not received, beside product_not_received; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.3",
+      "note": "Card network reason for goods not as described, beside product_unacceptable; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED",
+      "note": "Another provider's reason for goods not as described, beside product_unacceptable; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.6",
+      "note": "Card network reason for a credit not processed, beside the three cancellation and return values; Orca does not assert that they are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.7",
+      "note": "Card network reason for cancelled merchandise or services, beside the three cancellation and return values; Orca does not assert that they are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:CREDIT_NOT_PROCESSED",
+      "note": "Another provider's reason for a credit not processed, beside the three cancellation and return values; Orca does not assert that they are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:12.5",
+      "note": "Card network reason for an incorrect amount, beside incorrect_amount; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:INCORRECT_AMOUNT",
+      "note": "Another provider's reason for an incorrect amount, beside incorrect_amount; Orca does not assert that the two are equivalent or handled alike."
+    }
+  ],
+  "basis": {
+    "sources": "Values from the DisputeReason enum in Affirm's List disputes and Get dispute definitions (OpenAPI 3.0.1, updated 2026-05-01) and the three webhook tables in About Disputes API V3, all identical; names written by Orca from the Business Hub US and Canada reason lists, read 2026-10-25. Listed in alphabetical order, not Affirm's.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Affirm's pages give the date each page was last updated, not when each rule took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Affirm's own developer pages and its US and Canadian Business Hub dispute pages, each opened and read that day. Scope is the United States and Canada.",
+    "source_edition": "Affirm Disputes API V3, List disputes reference (Markdown copy), OpenAPI 3.0.1, info.version 0.0.1, page updated 2026-05-01; read 2026-10-25; Affirm Disputes API V3, Get dispute reference (Markdown copy), OpenAPI 3.0.1, info.version 0.0.1, page updated 2026-05-01; read 2026-10-25; Affirm, About Disputes API V3 (Markdown copy), page updated 2026-07-13; read 2026-10-25; Affirm Business Hub (US), Dispute Resolution, process last updated 2024-07-15; text taken from a browser reading on 2026-10-25; Affirm Business Hub (Canada), Dispute Resolution, no process date shown; text taken from a browser reading on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "affirm-dispute:src.affirm-disputes-api-v3-list-disputes",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The DisputeReason schema supports all six reason values exactly as written in lowercase, with no meaning given for any of them. Does not support the names, which come from the Business Hub pages."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The dispute_reason property of the Dispute object lists the same six values, so the set is complete for V3 as read."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-about-disputes-api-v3",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The dispute_reason field in the three webhook payload tables lists the same six values, and the example payloads use them in lowercase."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "US page, Dispute Reasons, supports the names given for the not received, not as listed, cancellation or return, and amount values, and the point that this page lists five reasons including a duplicate charge reason with no API value. The two split cancellation and return values have names the record marks as inferred, which is honest as no page gives a meaning for them. No fraud reason appears on this page."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "Canadian page, Dispute Reasons, lists the same five reasons as the US page including the duplicate charge reason, and has no fraud or unauthorized purchase reason, which supports the same names and the same notes about the combined and split values."
+      }
+    ]
+  }
+}

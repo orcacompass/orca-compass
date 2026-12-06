@@ -1,0 +1,72 @@
+{
+  "uid": "blik:rule.user-approval-window",
+  "id": "rule.user-approval-window",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Time the user has to approve in the app: processors disagree",
+  "statement": "No PSP document read states how long the user has to confirm a code payment in the banking app. Two processors state different figures: Stripe says 60 seconds from the start of the payment, after which the user needs a new code; Adyen says 45 seconds. Treat both as the processor's own description, not a BLIK rule.",
+  "rests_on": "practice",
+  "facet": "hours",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.stripe-blik",
+      "section": "overview"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.adyen-blik",
+      "section": "shopper flow, BLIK with code"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.code-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Stripe and Adyen BLIK pages, read 2026-09-19. Neither is the operator's text; the conflict is unresolved [Unverified].",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "Stripe and Adyen BLIK pages as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.stripe-blik",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Stripe BLIK page read on 2026-10-19, overview paragraph. Supports Stripe's own figure: the customer has 60 seconds to authorise after starting the payment, after which it times out and a new BLIK code is needed. The same paragraph gives the code a separate 2 minute life. This is the processor's description, not a BLIK operator rule."
+      },
+      {
+        "source": "blik:src.adyen-blik",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Adyen BLIK page read on 2026-10-19, shopper flow for BLIK with code. Supports Adyen's own figure: 45 seconds to authorise in the banking app, counted after the push notification that follows code entry, with the code itself expiring after 120 seconds. The two processors' clocks start at different points, which the record does not state. This is the processor's description, not a BLIK operator rule."
+      },
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Single-session rulebook text approved 7 July 2026, read on 2026-10-19 apart from the personal-data chapter. Supports the record's statement that PSP text read gives no approval window: the authorisation flows in section 11 and the order rules in section 12 set out the steps but give no length of time for the user to confirm, and the code validity period is left to the Technical Specification (section 2, definition of the one-time code)."
+      },
+      {
+        "source": "blik:src.blik-faq",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "FAQ page read on 2026-10-19. Gives a 2 minute life for a code but no time for the user to confirm in the app, so it supports the record's statement that PSP text read gives no approval window."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-introduction",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Recurring Payments Introduction page and the model A, M and O pages read on 2026-10-19. None gives a time limit for the user to confirm a code payment in the banking app, so they support the record's statement that PSP text read gives no approval window."
+      }
+    ]
+  }
+}

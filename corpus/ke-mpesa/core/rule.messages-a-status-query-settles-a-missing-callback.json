@@ -1,0 +1,82 @@
+{
+  "uid": "ke-mpesa:rule.messages-a-status-query-settles-a-missing-callback",
+  "id": "rule.messages-a-status-query-settles-a-missing-callback",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "When a callback does not arrive, the Transaction Status API gives the outcome",
+  "statement": "The Transaction Status API is Safaricom's fallback for reconciliation when an organisation's callback does not arrive: the organisation asks with the M-Pesa receipt number or the originator conversation ID of the transaction, and M-Pesa sends the status to its result URL (Transaction Status Overview, How It Works, request parameters). It covers payments in every direction a business takes part in (to customers, from customers and between businesses) as well as reversals and IMT transactions, and the API user needs the Transaction Status query ORG API role (Transaction Status FAQ 2; B2C How To, API roles). For B2C, the organisation's own OriginatorConversationID is unique per request so that it can check a payment's status before sending another and avoid paying twice (B2C request parameters; FAQ 23).",
+  "rests_on": "guidance",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-transaction-status",
+      "section": "Overview; How It Works; Request Parameter Definition; FAQ 2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "Request Parameter Definition, OriginatorConversationID; How To, API roles; FAQ 23"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.api-initiator"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-paybill"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-till"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.mpesa-express-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-pay-bill"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.ratiba-standing-order-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja Transaction Status page, Overview; How It Works; Request Parameter Definition; FAQ 2; Daraja B2C page, Request Parameter Definition, OriginatorConversationID; How To, API roles; FAQ 23, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Transaction Status page (undated, unversioned; page text SHA-256 6f06deb84d42ed08fc849d39e44d76bc62c39fd14b7f90c69bcced6d4b649417, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-transaction-status",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Overview, How It Works, the request parameters and FAQ 2 support the fallback use, the receipt number or originator conversation ID, delivery to the result URL, and coverage of C2B, B2B, B2C, IMT and reversal transactions. The API roles table supports the Transaction Status query role."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "The OriginatorConversationID request parameter and FAQ 23 support checking a payment's status before sending another and querying B2C payments by conversation ID or receipt."
+      }
+    ]
+  }
+}

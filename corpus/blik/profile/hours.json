@@ -1,0 +1,78 @@
+{
+  "uid": "blik:hours",
+  "id": "hours",
+  "rail": "blik",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When can BLIK be used, and how long do codes and approvals last?",
+  "statement": "Users can pay with BLIK at any hour of any day except planned technical breaks, which PSP must announce at least five days ahead; transaction time is PSP's system time. Settlement runs only on Polish business days. PSP's FAQ gives a one-time code a life of 2 minutes. The rulebook, the FAQ, the recurring payments pages and the documentation page, as read on 2026-10-19, give no figure for how long the user then has to approve in the app; Stripe and Adyen each state their own, and the two differ.",
+  "rules": [
+    "blik:rule.continuous-operation",
+    "blik:rule.downtime-notice",
+    "blik:rule.one-time-code-validity",
+    "blik:rule.user-approval-window"
+  ],
+  "exceptions": [
+    "Express Elixir, an instant transfer service one of the phone transfer routes can use (rulebook 23.1 c), also runs 24 hours a day, 7 days a week including holidays, per KIR's page (read 2026-10-22)."
+  ],
+  "applies_to": "BLIK in Poland, in PLN: code payments, cash, refunds to the user, contactless BLIK-C, phone transfers and transfer requests, and recurring payments, among PSP's participants",
+  "caveat": "The 2 minute code life comes from PSP's FAQ, not from rule text. The rulebook (7 July 2026 single-session edition, definition of the one-time code in section 2) refers a code's validity period to the Technical Specification for Participants, which it lists as annex 3 without publishing it; blik.com/dokumentacja offered no such document when read on 2026-10-22, so the validity period was not found in any rule text Orca could read, and that the document is not public anywhere is [Inference]. The approval window figures come from the Stripe page (60 seconds) and the Adyen page (45 seconds), not from any PSP text read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "blik:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook §3.1, §3.3, §6, §7.1, §15 and §31.5; BLIK FAQ; Stripe and Adyen pages; read 2026-09-19. The caveat was restated 2026-10-22 against the 7 July 2026 rulebook (section 2, one-time code definition; annex list), blik.com/dokumentacja, and the Stripe and Adyen BLIK pages, all read that day.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form from the BLIK rulebook editions approved on 15 April 2026 and PSP's public pages. The rulebook prints no effective date, so when each provision first applied is [Unverified].",
+    "source_edition": "BLIK rulebook single-session and multi-session editions approved 15 April 2026; BLIK FAQ and recurring payments pages; Express Elixir rulebook 1.91; Stripe and Adyen BLIK pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read on 2026-10-22 in the 7 July 2026 single-session text. Section 3 has the scheme running every day of the year around the clock apart from planned technical breaks, section 6.1 g has PSP give participants at least five days notice of a planned break, section 15 makes PSP system date and time the reference for recording a transaction, and section 16.2 has clearing and the start of settlement happen on each business day. The definition of the one-time code in section 2 leaves its validity period to the Technical Specification for Participants, which the annex list names as annex 3 without including it; the document contains no seconds or minutes figure for code life or for the user approval step, which is why the caveat gives those from other pages."
+      },
+      {
+        "source": "blik:src.blik-faq",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The FAQ gives a one-time code a life of 2 minutes, generated and managed centrally by PSP, and states no figure for how long the user has to approve in the app. Two minutes is the only timing it gives."
+      },
+      {
+        "source": "blik:src.stripe-blik",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The page gives the code a life of 2 minutes and the customer 60 seconds to approve in the banking app after starting the payment, after which a new code is needed. This is the 60 second figure the caveat attributes to Stripe."
+      },
+      {
+        "source": "blik:src.adyen-blik",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22 from the page source, since the rendered fetch returned only navigation. The page gives the code a life of 120 seconds and the shopper 45 seconds to approve in the banking app. This is the 45 second figure the caveat attributes to Adyen, and it differs from the other processor's 60 seconds."
+      },
+      {
+        "source": "blik:src.kir-express-elixir-bank-page",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The operator page says Express Elixir runs 24 hours a day, 7 days a week, holidays included, and lists continuous availability among its statistics. This supports the exception line on Express Elixir hours."
+      },
+      {
+        "source": "blik:src.blik-documentation-page-dokumentacja",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The page offers the two rulebook PDFs, two landing pages, a logo and a privacy PDF, and no Technical Specification for Participants or any other technical document, which supports the caveat that the code validity period was not found in rule text Orca could read."
+      }
+    ]
+  }
+}

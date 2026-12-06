@@ -1,0 +1,83 @@
+{
+  "uid": "fedwire:limits",
+  "id": "limits",
+  "rail": "fedwire",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What is the largest payment Fedwire carries, and what limits a sender?",
+  "statement": "One order can carry up to one cent less than 10 billion dollars, a figure given by the operator's disclosure and by the Board's 2025-11-17 notice on longer hours (Federal Register 2025-19942); Operating Circular 6 and Regulation J subpart B state no ceiling, so the figure comes from descriptions of the service and not from the rules. The ISO Quick Reference Guide (page 16) repeats the same top amount only for a Treasury tax payment, a narrower statement. [Inference: what limits a sender in day-to-day use is its balance and the credit its Reserve Bank allows, since the documents read set no other per-order limit.] A sender has no right to an overdraft; one that arises is due at once at the earliest of the end of the business day, the Reserve Bank declaring itself insecure, or the sender's suspension, and the Reserve Bank holds a security interest in the sender's assets it controls. A Reserve Bank may monitor a participant in real time and reject an order above its funds plus permitted credit; without monitoring, Fedwire processes an order that overdraws the account. In the outage and import contingency paths the circular lets the Reserve Banks set limits (Appendix B section 3.3 for submission and dollar limits; section 8.3.2 for the number or amount of orders); the documents read give no values, and whether the values are published elsewhere is [Unverified].",
+  "rules": [
+    "fedwire:rule.limits-single-order-ceiling-just-below-10-billion-dollars",
+    "fedwire:rule.limits-balance-monitoring-rejects-orders-above-funds-and-credit-room",
+    "fedwire:rule.limits-net-debit-cap-monitoring-is-an-optional-control",
+    "fedwire:rule.limits-no-right-to-an-overdraft-and-when-one-falls-due",
+    "fedwire:rule.limits-security-interest-in-the-senders-assets-at-the-reserve-bank",
+    "fedwire:rule.limits-overnight-overdrafts-are-not-allowed",
+    "fedwire:rule.limits-protracted-outage-submission-and-dollar-limits",
+    "fedwire:rule.limits-import-contingency-may-limit-number-or-amount"
+  ],
+  "exceptions": [
+    "Where the ceiling appears: the disclosure (printed pages 6 to 8) and the Board's notice (Federal Register 2025-19942, page 51357) state it generally; the Quick Reference Guide (page 16) states it for Treasury tax payments only; Operating Circular 6 and Regulation J subpart B state none.",
+    "Real-time monitoring and net debit cap monitoring are optional controls applied at the discretion of the Reserve Bank that holds the account, usually the Administrative Reserve Bank (disclosure printed pages 38 to 40, 43 and 47 to 48).",
+    "In a Protracted Outage each designated participant has a Submission Limit and a Dollar Limit set outside the circular (Operating Circular 6 Appendix B sections 1.2.3, 1.2.13 and 3.3).",
+    "The Import Contingency Feature may carry its own limits on the number or amount of orders (Operating Circular 6 section 8.3.2)."
+  ],
+  "applies_to": "US dollar payment orders and related messages sent through the Fedwire Funds Service among funds participants, settled on Reserve Bank master accounts; not FedNow (Regulation J subpart C, Operating Circular 8), FedACH (Operating Circular 4), CHIPS, the Fedwire Securities Service (Operating Circular 7) or the National Settlement Service (Operating Circular 12)",
+  "caveat": "No per-participant or Reserve Bank-set cap below the ceiling is stated in the documents read; the size of a participant's intraday credit is a Reserve Bank risk decision (disclosure printed page 38).",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "2025 Fedwire Funds PFMI Disclosure (2025-12-05) printed pages 6 to 8, 38 to 40, 43 and 47 to 48; Federal Register document 2025-19942 (Board notice published 2025-11-17) page 51357 (section I.A) and its liquidity discussion (section IV.C); Fedwire ISO 20022 Quick Reference Guide (revised 2025-02-27) page 16; Regulation J subpart B (eCFR text of 2026-10-01) section 210.28(b) with the commentary; Operating Circular 6 (effective 2026-01-05) section 8.3.2 and Appendix B sections 1.2.3, 1.2.13 and 3.3. All read 2026-10-16. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-12-05",
+    "effective_to": null,
+    "effective_note": "2025-12-05 is the date of the operator's disclosure, the latest document read that states the ceiling; the limits facet needs an ISO date and the ceiling's own start date is not stated.",
+    "source_edition": "2025 Fedwire Funds PFMI Disclosure dated 2025-12-05; 12 CFR part 210 subpart B, eCFR text as of 2026-10-01, amendments effective 2022-10-01 (published 2022-06-06; eCFR latest amendment date 2022-10-12, subpart text re-checked 2026-10-17); Operating Circular 6 effective 2026-01-05 (supersedes the 2025-02-18 edition). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17, document dated 2025-12-05. Printed pages 6 to 8 support the single-order ceiling of one penny under 10 billion dollars and the service handling any value from one cent up to it. Printed pages 38 to 40, 43 and 47 to 48 support real-time monitoring and net debit cap monitoring being optional controls at the discretion of the account-holding Reserve Bank (the Administrative Reserve Bank for the cap), rejection of an order above balance plus permitted credit, processing that overdraws the account when no monitoring applies, and intraday credit being a Reserve Bank risk decision on page 38."
+      },
+      {
+        "source": "fedwire:src.federal-reserve-board-federal-reserve-action-to-expand-fedwi",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17. The Background section on page 51357 gives individual Fedwire funds transfers up to one penny under 10 billion dollars, and the liquidity discussion in the section on public comment repeats it as a limit per payment order. This supports the record saying the Board notice states the same general ceiling. The notice is a description of the service, not rule text, which is consistent with the record keeping medium confidence. The page number of the liquidity sentence was not separately recorded."
+      },
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17 from the copy on a participant bank host, last revised 2025-02-27. Page 16 gives the top amount of a penny under 10 billion dollars only for a Treasury tax payment in a pacs.008, which supports the record calling it a narrower statement than a general ceiling. The guide does not address overdrafts, monitoring or outage limits."
+      },
+      {
+        "source": "fedwire:src.reg-j-subpart-b",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17 in the eCFR text as of 2026-10-01. Section 210.28(b) with its commentary supports a sender having no right to an overdraft, an overdraft falling due at once at the earliest of the end of the business day, the Reserve Bank deeming itself insecure, or the sender suspending payments or closing, and the security interest in the sender assets the Reserve Bank holds or controls. The subpart states no per-order ceiling, matching the record."
+      },
+      {
+        "source": "fedwire:src.oc6-2026-01-05",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17 in the edition effective 2026-01-05. Section 8.3.2 supports the Import Contingency procedures possibly setting limits on the number or dollar amount of orders. Appendix B sections 1.2.3, 1.2.13 and 3.3 support the Dollar Limit and Submission Limit in a Protracted Outage being set by the Reserve Banks outside the circular, in the toolkit or by notice. The circular states no per-order ceiling and gives no values for those limits, matching the record."
+      }
+    ]
+  }
+}

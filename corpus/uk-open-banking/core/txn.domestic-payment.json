@@ -1,0 +1,82 @@
+{
+  "uid": "uk-open-banking:txn.domestic-payment",
+  "id": "txn.domestic-payment",
+  "rail": "uk-open-banking",
+  "class": "TransactionType",
+  "name": "Domestic payment (single immediate payment started by a PISP)",
+  "summary": "One payment (in sterling [Inference]) that a PISP starts for the payer and the payer's bank sends straight away. It takes two calls and an authorisation in between: the PISP stages a domestic payment consent, the payer authorises it at the bank, and the PISP then submits the payment order, which has to repeat the consent's Initiation and Risk sections or the bank refuses it. The bank is meant to submit it at once, though busy periods may delay it. The API is built to be scheme agnostic: OBL maps the same payload onto Faster Payments, Bacs and CHAPS messages and says each scheme processes it as it would any other payment, so which scheme carries it is the bank's choice [Inference: the pages read do not say who picks the scheme, and the LocalInstrument field lets the PISP request one]. Scheduled payments, standing orders and international payments use other endpoints and are not drafted here.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payments-v4-0-1",
+      "section": "Overview; POST /domestic-payments; Status"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+      "section": "Overview; POST /domestic-payment-consents; Notes on OBDomestic2 (LocalInstrument)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "Scheme Agnostic; Basics, Overview and Steps"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+      "section": "ISO 8583, BACS STD18, MT103 and ISO 20022 (Execution)"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:txn.single-immediate-payment"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic Payments and Domestic Payment Consents resource pages v4.0.1; Payment Initiation API Profile v4.0.1 (Scheme Agnostic, Overview, Steps); Domestic Payment Message Formats v4.0.1. All read 2026-10-25. Sterling is [Inference] from the scope of domestic payments and the UK scheme mappings; the pages read do not restrict the currency field.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). The domestic payment endpoints existed in v3 versions; when they first appeared was not traced.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1, specification site pages as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-payments-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Overview, POST and Status support: a payment order only on an AUTH consent, Initiation and Risk matching the consent, start of the single immediate domestic payment journey with possible delay at busy times, and a new payment carrying RCVD or RJCT."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST, Status and the OBDomestic2 notes support the consent staged first, the AWAU start, the payer's authorisation, and LocalInstrument as the requested scheme in a free-text field."
+      },
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Scheme Agnostic and Basics (Overview, Steps) support the scheme-independent design and the consent then payment order flow."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "ISO 8583, Bacs STD18 and MT103 sections support the mapping onto Faster Payments, Bacs and CHAPS with each scheme processing as usual. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

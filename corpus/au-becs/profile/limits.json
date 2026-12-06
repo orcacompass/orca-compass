@@ -1,0 +1,64 @@
+{
+  "uid": "au-becs:limits",
+  "id": "limits",
+  "rail": "au-becs",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "How much can a BECS payment be, and who limits it?",
+  "statement": "BECS has a floor and, in effect, a ceiling set by its file format, and leaves the real limits to institutions. Every item must be at least one cent, and the ten-digit amount field in cents tops out at 99,999,999.99 dollars, which matches AusPayNet's public statement that direct entry is available for payments up to 100 million dollars. Below that, the controls are per user and not published: a credit user whose files another institution lodges works within a Transaction Negotiation Authority with its own processing limit, frequency and period, and a debit user's lodgements are watched by its Sponsor against an agreed figure and its normal pattern. Between institutions, an error of 2 million dollars or more in one exchange is an Error of Magnitude, though the process it triggers is withheld.",
+  "rules": [
+    "au-becs:rule.limits-amount-above-zero-in-ten-digits-of-cents",
+    "au-becs:rule.limits-auspaynet-states-a-100-million-dollar-ceiling",
+    "au-becs:rule.limits-a-tna-caps-files-lodged-through-another-institution",
+    "au-becs:rule.limits-the-sponsor-watches-debit-file-values",
+    "au-becs:rule.limits-error-of-magnitude-is-2-million-dollars"
+  ],
+  "exceptions": [
+    "A TNA Issuer may raise a TNA limit temporarily, and a User FI may approve a file over its TNA as an exception (Procedures 6.8, 6.9).",
+    "No TNA is needed where the Lodgement FI is also the User FI (Procedures 6.9)."
+  ],
+  "applies_to": "direct credits and direct debits exchanged in BECS; the limits an institution applies to its own customers are outside the scheme rules",
+  "caveat": "The 100 million dollar figure rests on AusPayNet's public web page, not on a clause of the Procedures; the field arithmetic agrees with it but is Orca's reading.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "au-npp:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:limits"
+    }
+  ],
+  "basis": {
+    "sources": "The public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026 (Annexure C1, clauses 6.8, 6.9, 7.5(d) and 7.13(e), and the definition of Error of Magnitude), and AusPayNet's Direct Entry page. Both read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-01",
+    "effective_to": null,
+    "effective_note": "effective_since is the effective date of the edition read; the individual limits carry their own dates on their Rules. Drafted 2026-10-25 from the public edition of AusPayNet's BECS Procedures Version 072 and AusPayNet's Direct Entry page.",
+    "source_edition": "BECS Procedures Version 072 (public edition), effective 1 October 2026; AusPayNet Direct Entry page (live, undated). Read 2026-10-25.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-becs:src.becs-procedures-v072",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-au-becs-sonnet-2026-10-25",
+        "notes": "Annexure C1, clauses 6.8, 6.9, 7.5(d) and 7.13(e) and the Error of Magnitude definition support the one cent floor, the ten digit field and its arithmetic maximum (a reading, as the caveat says), the per user TNA limits, the Sponsor's monitoring against an agreed figure, the TNA temporary increase and User FI excess approval, no TNA where the Lodgement FI is the User FI, and the 2 million dollar threshold with its withheld process."
+      },
+      {
+        "source": "au-becs:src.auspaynet-direct-entry-page",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-au-becs-sonnet-2026-10-25",
+        "notes": "The page supports AusPayNet's public statement that direct entry is available for payments up to 100 million dollars; the page is undated, and the caveat says the figure rests on it and not on a clause."
+      }
+    ]
+  }
+}

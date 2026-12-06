@@ -1,0 +1,72 @@
+{
+  "uid": "bancontact:exc.refund",
+  "id": "exc.refund",
+  "rail": "bancontact",
+  "class": "Exception",
+  "name": "Merchant refund",
+  "summary": "A merchant returns all or part of a SUCCEEDED, bulked Bancontact Pro payment to the payer through the Refund API, for any reason. The refund is taken from the running balance of the current bulking period and so from that day's payout.",
+  "money_moves": true,
+  "outcome": "Bancontact Company sends the refund to the payer and pays the merchant only the net of payments less refunds; a refund that would make the period's balance negative is declined. That the refund reaches the payer as a SEPA credit transfer is [Inference] from the refund remittance format in the payouts guide.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "bancontact:role.merchant"
+    },
+    {
+      "type": "decided_by",
+      "to": "bancontact:role.merchant"
+    },
+    {
+      "type": "governed_by",
+      "to": "bancontact:rule.refund-api-conditions"
+    },
+    {
+      "type": "governed_by",
+      "to": "bancontact:rule.refund-netted-from-payout"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "article 1, definition of Refund; article 9.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-refunds-052025",
+      "section": "Introduction"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C articles 1 and 9.3; refunds guide; payouts guide; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Merchant T&C with version date 2026-03-01. The date is that edition's version date; the provision may be older, and when it first applied was not traced [Unverified].",
+    "source_edition": "General Terms and Conditions, Merchants (Bancontact Pro Acceptance Service), version date 2026-03-01 (file name 260129), English PDF of 20 pages, read in full 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 1 (Refund definition) and articles 9.3.1 to 9.3.3 of the 2026-03-01 edition. Supports, in the record's order: a merchant-initiated full or partial return for any reason through the Refund API; eligibility limited to bulked payments that carry Succeeded status and are at most one year old; the refund comes out of the running balance of the current bulking period, so the payout is the net of payments less refunds; a refund that would make that balance negative is declined. The type of transfer that carries the refund to the payer is not stated here, so the record's own flag on that point stands."
+      },
+      {
+        "source": "bancontact:src.portal-refunds-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Introduction of the refunds guide (version 052025). Supports: the Refund API serves full or partial refunds tied to Succeeded payments; a successful refund is deducted from the ongoing bulk settlement payout; a refund is refused when funds are insufficient."
+      },
+      {
+        "source": "bancontact:src.portal-payouts-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Payouts and Remittance Information sections of the payouts guide (version 052025). Supports the record's flagged inference only in part: the guide gives the consumer a bank-statement text for a refund made through the Refund API and says payouts to merchants are SEPA credit transfers, but it does not state the transfer type for the refund itself, so that point stays marked as an inference in the record. Nothing else in the exception depends on this guide."
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "uid": "gcc-afaq-return:ED01",
+  "id": "ED01",
+  "rail": "gcc-afaq-return",
+  "class": "ReasonCode",
+  "name": "No correspondent route available",
+  "group": "network",
+  "summary": "A correspondent bank is not possible, and the payment is returned. SAMA's list does not say who is unable to route the payment or what route was needed; the receiving participant as that party is assumed [Inference].",
+  "triggers": [
+    "The payment is for a financial institution that banks with the receiving participant, and onward credit to it is not possible [Inference: AFAQ allows credit to an institution holding an account with the receiving participant, OR 7.2 f]"
+  ],
+  "actions": [
+    "Sending participant: find a route the beneficiary's bank can actually receive, or pay a participant directly [Inference]",
+    "Receiving participant: send back the original amounts at the original exchange rate, in both currencies and with nothing taken off, as one message whose field 72 carries the original payment's reference (OR 7.8, 7.9)",
+    "Receiving participant: expect the Central Component to refuse the return if it differs from the original in amount, currency or rate, repeats a return already accepted, comes too late, or points at an original it cannot find (OR 7.9)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Yes, as a new payment. A returned payment may not be sent again under its original Unique Message Reference; once the cause is fixed the sending participant may send it as a new payment with a new Unique Message Reference, and may keep the same UETR (OR 7.3). That sentence sits in the paragraph on rejections and is read here as covering returns too [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFAQ cross-currency service, under SAMA's rules for Saudi direct participants: a return payment sent by the receiving direct participant for a payment it received through AFAQ and could not credit (OR 7.8), in the exchange period that accepts returns (OR 5.1 item 6)."
+  },
+  "caveat": "SAMA's explanation is ISO's own definition of this code (ISO 20022 ExternalReturnReason1Code, 2Q2026). This record reports SAMA's AFAQ rules for Saudi direct participants (OR 2.2, 4.2); a participant in another GCC country follows its own central bank's rules, which were not read [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.return-by-the-receiving-participant"
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.receiving-direct-participant",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.return-within-two-business-days"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:AC14"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:IBIC"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA circular 42068309, Operating Rules for Cross Currency Payments using AFAQ Service (2021-05-05, 24/9/1442 H, In-Force), read in full on rulebook.sama.gov.sa on 2026-09-18: Appendix 2, table of returned payments, entry for ED01; sections 5.1 item 6, 5.3, 7.3, 7.8, 7.9, 7.2. SAMA circular 43038107, Charging Policy for Cross Currency Payments Using AFAQ Service (2021-12-02), section 4.2 and Appendix 2. ISO 20022 External Code Sets 2Q2026 (2Q2026_externalcodesets_v3.json, downloaded 2026-09-18), compared by script. SAMA gives one line per code and no usage guidance, so triggers and actions beyond that line are inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "Date of SAMA circular 42068309 (24/9/1442 H), In-Force when read on 2026-09-18. The portal's Versions block shows date ranges that end before they begin, so no later edition can be read from it. The appendix says returned codes are registered in the AFAQ Central Component dictionary, which may be updated from time to time, so the live list may differ from the published one [Inference].",
+    "source_edition": "SAMA circular 42068309 (2021-05-05), Appendix 2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-appendix-2-return-and-rejection-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Re-read on 2026-10-19, Appendix 2 of SAMA circular 42068309, returned-payments table (status In-Force, dated 2021-05-05). The ED01 line gives the meaning the record states, that a correspondent bank is not possible, and names no party and no route. That supports the summary's statement that the list does not say who is unable to route or what route was needed, and the record's marking of the receiving participant as that party as an assumption. The table gives one line per code, so the trigger and the sending participant action marked as inference are neither supported nor contradicted. The table heading says return codes are registered in a Central Component dictionary that may be updated, which supports the currency note."
+      },
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Re-read on 2026-10-19, SAMA circular 42068309. Section 7.2 item f supports the trigger's premise, marked inference, that AFAQ accepts a credit to a financial institution holding an account with the receiving participant. Section 7.3 is the only resend provision found in the Operating Rules, so it is the whole basis for the retry line: a returned payment goes out again as a new payment with a new Unique Message Reference and may keep the UETR, applied to returns as the record's own inference. Sections 2.2 and 4.2 support the scope as SAMA's own rules under its specific model, and the rules of the other GCC central banks were not read. Sections 5.1 item 6 and 7.8 support the scope line, a return by the receiving participant for a payment it could not credit, made in the exchange period that accepts returns. Sections 7.8 and 7.9 support both return action lines: original amounts, currencies and rate with nothing deducted, one message carrying the original reference in field 72, and refusal by the Central Component of a mismatched, repeated, late or unmatched return. Sections 7.9 and 5.3 support the return window shown with the code, a cap of 2 business days on days working in both countries, and section 7.8 the same-day preference, the next business day cut-off fallback and no compensation for use of funds inside the cap. The rules set no fee amount."
+      },
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-charging-policy-43038107",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Re-read on 2026-10-19, section 4.2 and Appendix 2 (penalty table). Supports the late-return fee shown with this code's return window: SAR 100 per payment message for a return after the time the Operating Rules set, and SAMA's option to add a charge based on the amount returned. The policy leaves the deadline itself to the Operating Rules and says nothing about the meaning of this code."
+      },
+      {
+        "source": "gcc-afaq-return:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read on 2026-10-19, the 2Q2026 JSON release, ExternalReturnReason1Code list. ED01 is listed with the same meaning as SAMA's line, which supports the caveat that SAMA's explanation is ISO's own; the list names no party that is unable to route and no route. It says nothing about any AFAQ rule, return window or fee."
+      }
+    ]
+  }
+}

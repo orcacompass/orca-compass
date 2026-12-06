@@ -1,0 +1,89 @@
+{
+  "uid": "ch-sic-ip-return-request-rejection:AC04",
+  "id": "AC04",
+  "rail": "ch-sic-ip-return-request-rejection",
+  "class": "ReasonCode",
+  "name": "Refused: payee account closed",
+  "group": "account",
+  "summary": "The receiving participant refuses a return request because the payee's account has been closed.",
+  "triggers": [
+    "The account the original payment was credited to is closed, so the receiving participant says it cannot act on it [Inference from the code name Closed Account Number]"
+  ],
+  "actions": [
+    "Receiving participant: start the first additional information line with ATR053/ for a bank-initiated request, or ATR072/ for one made on behalf of the payer, followed by the reference of the request (IP-camt.029 v2.3 chapter 4.4)",
+    "Sending participant: tell the payer that recovery through SIC IP has ended and that other steps, if any, lie outside the system [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A rejection closes the request inside SIC IP; the public guidelines give no appeal or second round [Unverified]. Recovery, if any, happens outside the SIC IP process [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SIC IP service: the IP return request rejection (camt.029, status RJCR) that the participant which received an IP customer payment sends, through the service, to refuse a return request (camt.056). The service checks the reason against a closed list of seven."
+  },
+  "caveat": "Why a closed account blocks a return, and where the funds went, is not explained by SIX [Unverified]. The rejection list is the same whatever the request code was; SIX does not restrict which rejection reason may answer which request reason, and the service does not check that the request referred to a payment processed in SIC IP (IP-camt.029 v2.3 section 3.1).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.refuse-an-ip-return-request"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.participant-that-received-the-payment-and-the-request",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.ip-return-request-rejection-no-public-deadline",
+      "evidence": [
+        {
+          "source": "ch-sic-ip-return-request-rejection:src.six-ig-sic-ip-release-5-3",
+          "section": "IP Return Request Rejection (camt.029) v2.3, section 3.1 and reason code element"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-return-request-rejection:AM04"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-return-request-rejection:LEGL"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-return-request:AC03"
+    }
+  ],
+  "basis": {
+    "sources": "IP-camt.029 v2.3 (SIX Interbank Clearing, Instant Payments Implementation Guidelines, IP Return Request Rejection, 2025-02-28, valid from 2025-11-21; the same edition sits in the release 5.3 archive) sections 2 and 3.1 and chapter 4.4 elements Conf, TxCxlSts, Rsn/Cd and AddtlInf; IP-camt.056 v2.3 (2025-02-28) element Rsn/Cd; IP-pacs.028 v2.3 (2025-02-28) section 3.1.2. The code meaning rests on the short name SIX gives next to the code; the ISO External Code Set itself was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Since IP-camt.029 v2.0 (first production edition)",
+    "effective_to": null,
+    "effective_note": "The seven codes are in IP-camt.029 v2.3, in force since 2025-11-21 with SIC platform release 5.2 and carried unchanged into the release 5.3 archive for 2026-11-13. The change history from v1.0 onward changes the additional information prefixes in v2.1 (2023-03-31) but no entry touches the code list [Inference: the list dates from the first edition]. v2.0 was the first edition for production, valid from the November 2023 release. SIX plans to move all SIC IP messages to ISO 20022 2024/2025 versions in November 2027 (SIC Platform Release Notes 2026, CR2026-SIC-0002) [Speculation whether this code changes].",
+    "source_edition": "IP-camt.029 v2.3 (2025-02-28, valid from 2025-11-21, unchanged for release 5.3)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip-return-request-rejection:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the IP Return Request Rejection guide (camt.029 v2.3, 28 Feb 2025, valid from 2025-11-21) sections 2, 3.1, 4.3 and 4.4 with Table 5, the IP Return Request guide (camt.056 v2.3) section 3.1 and its reason element, and the IP Status Request guide (pacs.028 v2.3) section 3.1.2. Supports, in the record's order: the sender is the participant that received the payment and the message answers a camt.056 through the service with status RJCR; the service validates the reason against a closed list of seven that includes AC04, printed with the ISO name for a closed account number and no SIX definition, so the trigger stays the record's labelled inference; the first additional information line starts ATR053/ for an interbank request and ATR072/ for one from the originator, then the request reference; the recipient of a return request must answer with a return or a rejection, while no guide sets a reply deadline or an appeal route, which leaves the retry guidance as the record labels it, unverified; SIX gives no reason why a closed account blocks a return; the rejection list is the same for every request code, since the camt.056 guide ties request codes to variants but the camt.029 guide ties no rejection reason to any request code; the service does not check that the referenced payment ran through SIC IP. Change history: v2.0 is the final edition valid from November 2023, v2.1 changed only additional information prefixes, v2.3 came with SIC platform release 5.2, and no entry touches the reason list."
+      },
+      {
+        "source": "ch-sic-ip-return-request-rejection:src.six-sic-platform-release-notes-2026-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read Release Notes 2026 v1.3 of 2026-09-21, sections 1.1, 1.2, 5.2.3 and 5.3. Supports the currency note: release 5.3 goes live on 2026-11-13, the list of updated IP module documents omits camt.029 and camt.056 and the XML schemas do not change, so the v2.3 edition carries into release 5.3 as stated; change request CR2026-SIC-0002 upgrades every SIC IP message to the ISO 20022 2024/2025 versions from November 2027. Whether the reason list changes then is not stated, so that point remains the record's labelled speculation."
+      }
+    ]
+  }
+}

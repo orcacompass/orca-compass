@@ -1,0 +1,222 @@
+{
+  "uid": "pix:mandate.pix-automatico-authorisation",
+  "id": "mandate.pix-automatico-authorisation",
+  "rail": "pix",
+  "class": "Mandate",
+  "name": "Pix Automatico authorisation",
+  "summary": "The standing consent behind Pix Automatico. The payer gives it once, to their own bank, before the first collection; it lets that bank pay, without asking the payer again, each instruction the named business's bank sends within its terms, and it is at the same time the payer's permission for that business to keep sending instructions. Nothing is pulled: every payment is a credit push the payer's bank makes. The payer can cancel it at any time and change some of its settings on their own; the business can have it cancelled too.",
+  "form": "A recurrence record the business creates at its bank through the API Pix (identifier starting with R; one created under Open Finance starts with C), which becomes an authorisation when the payer confirms it in their own bank's logged-in Pix app through one of four journeys. The two banks keep it in step with pain.009, pain.011 and pain.012 messages through the SPI; the confirming pain.012 records which journey was used. The payer's bank holds the authorisation and shows it under the Pix Automatico menu; the business's bank holds the recurrence. Its identifier is shown to the payer.",
+  "scope": [
+    "payments to one named business, a legal person whose CNPJ has been active for at least six months, for one stated purpose that may bundle several products or services billed together",
+    "one charge per cycle, on a period chosen from weekly, monthly, quarterly, half-yearly and yearly, from a first payment date the authorisation states, for a set term or until cancelled",
+    "a fixed amount, or variable amounts under a maximum the payer may set and the business may put a floor under",
+    "optionally, funding from a pre-approved credit line when the balance falls short, if the payer leaves that on",
+    "optionally, retries on up to three later dates within seven days of a missed due date, if the business's policy provides for it",
+    "credit pushes by the payer's bank only; no collection is ever debited by the business or its bank"
+  ],
+  "constraints": {
+    "recurrence": {
+      "max_occurrences": null,
+      "text": "The period is one of five, closed by IN BCB n. 513/2024 art. 2: weekly, monthly, quarterly, half-yearly or yearly. The typed field cannot hold the half-yearly value and cannot say one of five, so no period is typed. One charge per cycle; the number of cycles follows from the term, which may be open."
+    },
+    "counterparties": {
+      "text": "Exactly one business, named in the authorisation by its CNPJ as the Federal Revenue registers it; an instruction naming anyone else is refused (pain.014 CRNC). The payer and the debtor may differ, and both are shown."
+    }
+  },
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "pix:role.payer"
+    },
+    {
+      "type": "given_to",
+      "to": "pix:role.payer-psp",
+      "note": "Regulamento art. 11-Q par. 1 inciso I: the authorisation is given to the payer's own bank."
+    },
+    {
+      "type": "given_to",
+      "to": "pix:role.receiving-user",
+      "note": "The same act is the permission the business needs to send instructions (art. 11-Q par. 1 inciso III). given_to cannot say which of the two it is, so both are linked with a note."
+    },
+    {
+      "type": "authorises",
+      "to": "pix:txn.pix-automatico"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-a-standing-authorisation-not-a-debit-pull"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-four-journeys-to-an-authorisation"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-a-pending-request-lapses-after-30-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-journey-3-needs-the-first-payment-to-settle"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-what-an-authorisation-must-state"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-five-recurrence-periods"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-a-cycle-on-a-day-the-month-lacks"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-the-payer-sets-the-maximum-the-business-sets-its-floor"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-what-the-payer-may-edit-and-when-it-bites"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-a-pre-approved-credit-line-may-fund-it"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-who-may-offer-and-who-may-collect"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-instructions-go-2-to-10-days-ahead"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-settlement-date-is-the-due-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-the-payers-bank-schedules-within-2-hours-or-refuses"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-settles-between-00-and-08-with-an-evening-retry"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-retries-on-later-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-a-settlement-error-allows-a-same-day-resend"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-cancelling-one-scheduled-payment"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-three-refusal-families-and-who-raises-them"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.messages-pix-automatico-authorization-messages"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.messages-pix-automatico-instruction-messages"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.limits-the-user-can-drive-the-limit-in-both-directions"
+    },
+    {
+      "type": "revoked_via",
+      "to": "pix:rule.automatico-either-side-may-cancel-the-authorisation"
+    },
+    {
+      "type": "revoked_via",
+      "to": "pix:rule.automatico-cancelling-the-authorisation-stops-what-is-scheduled"
+    },
+    {
+      "type": "disputed_via",
+      "to": "pix:exc.med"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:codeset.pain011-cancellation-reasons"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+      "section": "arts. 11-Q to 11-V"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "arts. 2 to 11 and 15-A"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "sections 2.4.3 and 2.8, Annex I section 5.1, Annex IV sections 2 and 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+      "section": "chapter 15"
+    }
+  ],
+  "basis": {
+    "sources": "Regulamento Pix arts. 11-Q to 11-V, IN BCB n. 513/2024 arts. 2 to 11 and 15-A, the Manual de Padroes para Iniciacao do Pix 2.10.0 and chapter 15 of the Requisitos Minimos 7.3, all read in Portuguese on 2026-09-22. The typed constraints carry only what those sources give: no amount figure exists, and the build refuses an amount range with neither bound, so the fixed or variable amount, the payer's optional maximum and the business's floor under it are prose in scope; and the recurrence period is a closed list of five that the typed field cannot hold, so both are prose. The Regulamento's word for what the payer gives the bank is autorizacao and for what the business receives is permissao; this record treats them as one act, as art. 11-Q par. 1 inciso III does.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024, and IN BCB n. 513/2024 art. 17 II puts the Pix Automatico procedures in force on 2025-06-16, which is used here as the date the product's rules began to bind.",
+    "source_edition": "Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text as served on 2026-09-22, Chapter V, Section II; Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place; Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19; Requisitos Minimos para a Experiencia do Usuario version 7.3 of December 2025; its cover announces version 7.4 in force from 2027-03-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read arts. 11-Q, 11-S, 11-T and 11-U of the Regulamento Pix in the consolidated text served on 2026-10-19 (VersaoNormativo 43). Supports, in the record's order: the payer's own bank starts each Pix from the payer's account on the business bank's instructions under a prior specific authorisation given once before the first instruction, with no authentication per payment (art. 11-Q caput and par. 1 I); the same act as the business's permission to keep sending instructions (par. 1 III); the payer's right to cancel at any time and to change what the rules allow (par. 1 IV) and the payer's bank duty to cancel when the business withdraws its permission (par. 1 V); one specific purpose that may bundle several products billed together (par. 1 VI); the four journeys and the Open Finance route (par. 1 VII and VIII); the business side being its own account provider or an initiation participant (par. 2); a business whose CNPJ has been active at least six months (art. 11-T par. 1); and the authorisation parameters of payee, maximum with a floor the business may set, optional pre-approved credit, term, period and first payment date (art. 11-U V). Credit pushes only, with no debit by the business, follows from art. 11-Q caput."
+      },
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read the consolidated text of Instrucao Normativa BCB 513 as served on 2026-10-19. Supports, in the record's order: the closed list of five periods, weekly, monthly, quarterly, half-yearly and yearly (art. 2); one cycle per period measured from the recurrence start date (art. 5 par. 3); the business identified by its CNPJ as the Federal Revenue registers it (art. 5 par. 10); an instruction naming a business other than the authorised one being refused (art. 6 par. 1 IV); the fixed or variable amount and the maximum the payer sets (art. 6 par. 1 I and II); and retries on later dates only if the authorisation provides for them, on at most three dates within seven calendar days (art. 7 pars. 5 to 7)."
+      },
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read Annex IV (Pix Automatico) of the Manual de Padroes para Iniciacao do Pix 2.10.0 on 2026-10-19, with Annex IV section 4.4 on composite QR codes and Annex V section 3.2 on the confirming pain.012. Supports, in the record's order: the recurrence record the business creates at its bank and the bank presents to the payer for authorisation; the identifier whose first character is R for a recurrence created within Pix and C for one created through the Open Finance route (section 2.1.1); the retry policy the business picks when creating the recurrence, no retries or up to three within seven days (section 2.1.5); the journey recorded from the confirming pain.012 (section 2.1.7); the cancelled state having no onward transition in the recurrence state diagram (section 3.1); the composite QR code used by journeys 2, 3 and 4 (section 4.4); and the payer's choice to accept the retry policy or refuse the whole recurrence (section 4.1.4). Recurrences created by standardised file rather than the API Pix are not described in the record."
+      },
+      {
+        "source": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read chapter 15 (Pix Automatico) of the Requisitos Minimos para a Experiencia do Usuario 7.3 on 2026-10-19; the cover announces version 7.4 in force from 2027-03-01. Supports, in the record's order: the payer confirming in the bank's logged-in Pix environment under the Pix Automatico menu; the authorisation held and listed by the payer's bank with its identifier shown to the payer; the debtor, who may differ from the payer, shown alongside the payer before confirming; the pre-approved credit setting on by default where the bank offers it and switchable by the payer; the payer's maximum, starting off, with the business's floor honoured; and the payer's right to change the maximum, notification and credit settings and to cancel at any time."
+      },
+      {
+        "source": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read the PAIN011.xlsx, PAIN012.xlsx and PAIN014.xlsx workbooks in spi.5.12.1.zip on 2026-10-19. Supports the record's message claims: the pain.011 and pain.012 workbooks carry the cancellation and confirmation of the authorisation between the two banks; the confirming pain.012 carries a processing type AUT1 to AUT4 that records which of the four journeys was used; and an instruction naming a business other than the authorised one is refused with the pain.014 code CRNC, which the payer's bank fills."
+      },
+      {
+        "source": "pix:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read page 19 of the Catalogo de Servicos do SFN Volume VI version 5.12. Supports the record's claim that the two banks keep the authorisation in step through the SPI: the business's bank sends the confirmation request as a pain.009, the payer's bank answers and later reports the payer's acceptance with a pain.012 that the business's bank answers in turn, and either bank cancels with a pain.011 answered by a pain.012. It also confirms that the journeys that use a QR code report acceptance by the same pain.012."
+      }
+    ]
+  }
+}

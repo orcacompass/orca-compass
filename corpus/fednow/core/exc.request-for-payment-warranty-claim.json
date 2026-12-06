@@ -1,0 +1,44 @@
+{
+  "uid": "fednow:exc.request-for-payment-warranty-claim",
+  "id": "exc.request-for-payment-warranty-claim",
+  "rail": "fednow",
+  "class": "Exception",
+  "name": "Request for payment warranty claim (camt.056 with WNTB)",
+  "summary": "The bank whose customer paid a request for payment claims that the request broke the warranty of legitimate purpose and asks for the funds back.",
+  "money_moves": true,
+  "outcome": "If the claim is accepted the funds come back by pacs.004 or outside the service; if refused, any further dispute leaves the service.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "fednow:role.fednow-sender",
+      "note": "The bank whose customer paid the request for payment, which sent the credit transfer"
+    },
+    {
+      "type": "decided_by",
+      "to": "fednow:role.fednow-receiver",
+      "note": "The bank that sent the request for payment and received the credit transfer; the Reserve Banks make no determination"
+    }
+  ],
+  "basis": {
+    "sources": "Written by the 2026-09 Orca Core migration from the fednow records whose lines name this path; no source was opened for this record. [Unverified]",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "Operating Circular 8, Funds Transfers Through the FedNow Service, effective 2026-04-01; FedNow Service Operating Procedures, April 2026, version 3.6 (public version, file dated 2026-04-28); Regulation J, 12 CFR part 210 subpart C",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read sections 12.c, 12.d and 15.2.b. Supports the receiver of a request for payment who paid it claiming breach of the warranty by camt.056 with WNTB, acceptance returning funds by pacs.004 or outside the service, refusal leaving the dispute outside the service, and no Reserve Bank determination. The claimant is the FedNow Sender of the credit transfer and the answering bank its FedNow Receiver, as the link notes say."
+      }
+    ]
+  }
+}

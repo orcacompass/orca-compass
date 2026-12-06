@@ -1,0 +1,81 @@
+{
+  "uid": "target-tips:exc.reject-by-tips",
+  "id": "exc.reject-by-tips",
+  "rail": "target-tips",
+  "class": "Exception",
+  "name": "Rejection by TIPS before reservation",
+  "summary": "TIPS itself refuses an instant payment before any money is set aside: the message fails a technical, format, duplicate or authorisation check; it arrives with a timestamp already outside the time-out window; the payer's account, party or credit memorandum balance is blocked; the account lacks the funds; or the amount exceeds the credit memorandum balance that applies. Legally it is the participant's central bank that rejects an order failing the acceptance conditions or the funds check; in practice the platform applies the checks automatically and in order of arrival. The originator side gets a payment status report with an error code from the UDFS list.",
+  "money_moves": false,
+  "outcome": "Nothing is reserved or settled and the beneficiary side may never see the payment. The originator side learns the refusal at once and must deal with its customer; the payment can be sent again as a new order once the cause is fixed.",
+  "relations": [
+    {
+      "type": "decided_by",
+      "to": "target-tips:role.responsible-central-bank"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.messages-how-a-rejection-is-reported"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.limits-credit-memorandum-balance-caps-a-reachable-party"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.settlement-no-overdraft-on-a-tips-account"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 17; Part V Article 6(3)(a) and (5); Appendix I section 6"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.4.5, 1.5.1 and 1.5.2.1 (Figure 6 and the status descriptions)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-2250",
+      "section": "Article 1"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 17 (acceptance conditions and immediate rejection), Part V Article 6(3)(a) and (5), Appendix I section 6 (pacs.002 per UDFS 4.2). TIPS UDFS R2026.NOV sections 1.4.5 (CMB headroom), 1.5.1 (strict ordering of instructions) and 1.5.2.1 with Figure 6 (Received, Expired, Failed). All read 2026-10-10. Which check raises which error code is in UDFS 4.1 and 4.2, read in batch 2. That the payment can be sent again as a new order is Orca's reading [Inference]: no source read says so in terms.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); Guideline (EU) 2022/2250, Article 1, set that date in place of the 21 November 2022 the original act had named. It is the earliest date the sources read support.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; TIPS UDFS R2026.NOV (04/05/2026). Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Part I Article 17 supports that the central bank is the party that rejects an order failing the acceptance conditions and informs the participant. Part V Article 6(3)(a) supports rejection for insufficient funds and Article 6(5) supports rejection above an applicable credit memorandum balance. Appendix I section 6 supports that the holder gets a payment status report for a rejected instant payment order. Article 25(2) and (3) support the effective date. That a rejected payment can be sent again as a new order is not stated anywhere read, and the record marks it as its own reading."
+      },
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Section 1.5.2.1 and its status diagram support the failure paths before reservation: validation errors, a message whose timestamp is already too old, a blocked account or insufficient funds. Section 1.4.5 supports rejection above the credit memorandum balance headroom. Section 1.5.1 supports processing of all instructions in order of arrival, so a block received first stops the payment. Table 8 in section 1.4.1 lists blocking status of account and balance as inputs to the checks. The error code list itself is in chapter 4, which the record points to without relying on it."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-2250",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Article 1 amends Article 24(1) and Article 25(2) and (3) of Guideline 2022/912 so that the Eurosystem central banks apply it from 20 March 2023 instead of 21 November 2022. This supports the record's effective date and nothing else in the record."
+      }
+    ]
+  }
+}

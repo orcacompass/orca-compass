@@ -1,0 +1,104 @@
+{
+  "uid": "ca-acss:907",
+  "id": "907",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Account does not accept debits",
+  "group": "account",
+  "summary": "The account exists and is open, but it is set up so that a pre-authorized debit cannot be drawn on it. [Inference] Common where an account type only takes deposits.",
+  "triggers": [
+    "The payor gave the details of a savings, registered or term account that does not allow debits [Inference]",
+    "The institution restricted the account to credits only [Inference]"
+  ],
+  "actions": [
+    "Ask the payor for an account that accepts pre-authorized debits, with a new or amended PAD agreement naming it (Rule H1 Appendix II, mandatory element on authority to debit an account)",
+    "Do not re-present: only 901 and 908 allow that (Rule F1 s.22)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The rules allow re-presentment only after 901 or 908 (Rule F1 s.22; Rule F4, 'Re-presentment and Rejected Returned ISO Transactions'). [Inference] Once the underlying problem is fixed, a fresh item goes as a new transaction, and for a PAD it still needs a valid agreement and any Pre-notification that agreement requires."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT debits [Inference from the code label; Standard 007 does not mark it debit-only as it does 901 and 908]"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.payors-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-by-the-payors-institution-next-business-day",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "Part III, 'Time Limitation for Return'"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:905"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:911"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 paras 5 and 6 and Appendix I (return reason code list, category 900 to 914); Rule F1 Part III, 'Time Limitation for Return' and 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee', and s.22 on re-presentment; Rule F4 Part III, same headings; Rule H1 s.22(a) and (c). Payments Canada PDFs read 2026-09-18. Rule H1 Appendix II.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Paras 5 and 6 and Appendix I support the code's meaning (debits not allowed on the account) and its place in the 900 to 914 range for returns by an institution. The list marks 901 and 908 as debit-only but gives 907 no such marking, which supports the record's own inference-marked scope. The standard's revision list supports the 2016-04-18 implementation and amendment 10 changing no return reason code. Sets no return window."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Part III, time limitation for return, supports the next-Business-Day window cited by the governed_by link, which binds an institution returning a debit. Part III on dishonoured items supports returning with a Standard 007 code, and section 22 supports the action and the retry guidance: only items returned for 901 or 908 may be re-presented. The amendment list supports the 2026-07-27 edition."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Appendix II, the mandatory element on authority to debit an account, supports asking the payor for an agreement that names an account which accepts debits, since the authority attaches to an account the payor specifies. Section 22(c) supports the re-presentment limit. Amendment 13 supports the 2026-07-27 edition. The summary gloss and triggers are the record's own marked inferences and nothing read contradicts them."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f4",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Part III, re-presentment and rejected returned ISO transactions, supports the same limit for ISO-form debits: only items returned for 901 or 908 may be re-presented, matching the retry guidance. The amendment list supports the 2026-07-27 edition."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The revision list supports the effective_note statement that the code list left this standard for Standard 007 with effect 2016-04-18 (item 21), and the source_edition statement that the standard's latest amendment took effect 2024-07-22. The earlier first-effective date of the code remains unverified, as the record says."
+      }
+    ]
+  }
+}

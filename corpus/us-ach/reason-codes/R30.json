@@ -1,0 +1,79 @@
+{
+  "uid": "us-ach:R30",
+  "id": "R30",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "RDFI not participant in check truncation program",
+  "group": "check-conversion",
+  "summary": "The receiving institution does not take part in the check truncation program under which the debit was sent, so it cannot accept the entry. It only arises on truncated check entries (TRC and TRX), which have had no forward volume for years.",
+  "triggers": [
+    "A TRC or TRX entry was routed to an institution that never joined a check truncation program",
+    "Legacy software or a test file still emits a truncation SEC code"
+  ],
+  "actions": [
+    "Confirm the SEC code on the returned entry. If you did not intend to send TRC or TRX, the fault is in your file build, not the receiver",
+    "Collect the underlying check or obtain a different payment method from the payer. This receiving institution cannot take the entry in this form",
+    "If you see R30 at all today, ask your ODFI whether the SEC code is still recognized in the current rules edition before doing anything else [Unverified]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the same truncated entry to the same institution. Its non-participation does not change between presentments."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.trc",
+      "us-ach:txn.trx"
+    ],
+    "excludes": [],
+    "text": "TRC, TRX debit"
+  },
+  "caveat": "Nacha has said publicly that no forward check truncation entries have been sent since 2014, and it repurposed R11, the old truncation return code, in 2020. R30 still appears in secondary code lists and in a FedACH sample report dated 2017, but one current bank guide (BMO, May 2025) omits it. Whether R30 remains assigned in the current edition is open. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-next-file-delivery",
+      "note": "[Unverified] Carried from the code record, which marks this window as not confirmed."
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.trc"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.trx"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R11"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted mostly from general knowledge. Nacha Operating Rules, return reason code definitions (not consulted). Nacha, Differentiating Unauthorized Return Reasons (https://www.nacha.org/rules/differentiating-unauthorized-return-reasons), for the absence of truncation volume since 2014. FedACH sample ACH Return Reason Report (https://www.frbservices.org/binaries/content/assets/crsocms/financial-services/ach/return-reason-report.xlsx), which lists R30 as a column. Modern Treasury return code reference (secondary) for the timeframe.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code. Truncation entries have had no forward volume since 2014, per Nacha; current assignment status not confirmed.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

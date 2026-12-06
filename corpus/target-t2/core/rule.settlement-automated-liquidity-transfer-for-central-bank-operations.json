@@ -1,0 +1,77 @@
+{
+  "uid": "target-t2:rule.settlement-automated-liquidity-transfer-for-central-bank-operations",
+  "id": "rule.settlement-automated-liquidity-transfer-for-central-bank-operations",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "When an MCA cannot pay a central bank operation, CLM pulls the shortfall from the linked RTGS DCA ahead of every payment",
+  "statement": "Central bank operations are paid on the MCA while a bank's payments run on its RTGS DCA, so T2 links the two accounts. Each RTGS DCA holder names one of its DCAs to answer for its primary MCA (and, if it holds several of each, another one for its other MCAs), and its central bank records the link. When a central bank operation queues on the MCA for lack of funds, CLM sends RTGS an automated liquidity transfer for the shortfall across everything queued there. In RTGS that transfer outranks every other order: it stands at the top of the urgent queue, takes whatever the DCA holds, keeps taking incoming funds until the full amount has moved, and while it waits no other payment can be debited from that DCA. A new shortfall does not add a second transfer; RTGS drops the queued one and works on the new total. The same link serves the other direction at the holder's option: a rule that draws liquidity from the MCA when an urgent or high priority payment, or an ancillary system order, queues on the DCA, which the MCA holder must have authorised.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part II Article 6(5); Part III Articles 1(5) and (6), 7(3), 9(2)(a) and 10(1)(a)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.3.2.1 with footnote 3, 3.3.2.3, 3.5.3.2 (Table 30), 3.5.3.9.1 and 3.5.5.2.1 (printed pages 31, 34, 36, 83, 100 to 101 and 157)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-clm-udfs-r2026-nov",
+      "section": "section 3.5.3, influencing factors and entry disposition (printed pages 92 to 94)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.liquidity-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.mca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.responsible-central-bank"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part II Article 6(5) (MCA debited for queued urgent, AS or high orders on the DCA); Part III Article 1(5) and (6) (designation of the DCA for automated transfers), Article 7(3) (authorising the designated MCA to be debited), Article 9(2)(a) (partial execution and further transfers up to the full amount) and Article 10(1)(a) (automated transfers first in the urgent queue). T2 RTGS UDFS R2026.NOV section 3.3.2.1 and footnote 3 (the one-to-one MCA and DCA link set up by the central bank; automated transfer for pending central bank operations), section 3.3.2.3 (rule-based transfers due to queued orders), section 3.5.3.2 Table 30 (automated transfers on top of the urgent queue), section 3.5.3.9.1 (the queued remainder; a new automated transfer replaces the old one) and section 3.5.5.2.1 (stepwise transfer of incoming liquidity; no other payment settles first). T2 CLM UDFS R2026.NOV section 3.5.3 (CLM creates the automated transfer for the sum of queued or pending operations minus available liquidity). All read 2026-10-24.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. Operational detail is cited from the R2026.NOV UDFS (11 September 2026); earlier releases were not read.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 CLM UDFS R2026.NOV (11 September 2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV section 3.3.2.1 with footnote 3 (printed pages 31 and 34), 3.3.2.3 (page 36), 3.5.3.2 with Table 30 (page 83), 3.5.3.9 with Table 41 (page 98), 3.5.3.9.1 (pages 100 to 101) and 3.5.5.2.1 to 3.5.5.2.2 (pages 157 to 158). Supports, in the record order: the one-to-one link between an MCA and an RTGS DCA is set up by the central bank and is the condition for automated transfers; a pending central bank operation in CLM leads to an automated transfer pulling liquidity from the DCA; in RTGS it sits on top of the urgent queue and first in the settlement order; incoming liquidity moves across stepwise until the amount is covered and no other payment settles before it; a newer automated transfer replaces the queued one and uses the new total; a rule drawing from the MCA when an urgent, high or AS order queues is optional and configured in CRDM."
+      },
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read Annex I Part II Article 6(5) and Part III Articles 1(5) and (6), 7(3), 9(2)(a) and 10(1)(a) of the consolidated text 02022O0912-20260615 (read from the Publications Office resolver for the same CELEX number). Supports: a holder designates an RTGS DCA for automated transfers to the primary MCA and a further one for its other MCAs when it has several of each; the MCA holder may authorise its MCA to be debited when the designated DCA lacks liquidity for urgent, AS or high priority orders; an automated transfer that cannot be fully covered is executed in part and repeated as liquidity arrives up to the original amount; automated transfers are placed first in the urgent queue."
+      },
+      {
+        "source": "target-t2:src.t2-clm-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read CLM UDFS R2026.NOV section 3.5.3 (printed pages 92 to 95). Supports: when central bank operations are queued or pending and the MCA cannot cover them, CLM pulls liquidity from the linked RTGS DCA by an automated liquidity transfer; its amount is the total of queued and pending operations less available liquidity; a changed total produces a new transfer that replaces the one queued in RTGS."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "uid": "my-duitnow:settlement",
+  "id": "settlement",
+  "rail": "my-duitnow",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and in what money do participants settle with each other?",
+  "statement": "Under Bank Negara Malaysia's RENTAS procedures, RPP transactions settle between participants one by one, gross, in central bank money, normally within seconds of the customer transfer completing; the arrangement has been in the procedures since 2025-09-29 and the current edition took effect 2026-09-01. PayNet streams each completed transaction to a BNM module called Near Real Time Settlement (NRTS), which debits the paying participant's NRTS account at BNM and credits the receiving participant's at the same moment. The accounts are prefunded, settlement runs around the clock, and a participant short of funds has its outgoing items queued rather than rejected. Whether this has fully replaced the earlier deferred net settlement for RPP is stated by BNM's procedures but was not confirmed against any go-live notice, and the same procedures still schedule weekday net settlement for transactions they label FPX-RPP Bridge without saying which those are.",
+  "rules": [
+    "my-duitnow:rule.settlement-gross-near-real-time-per-transaction",
+    "my-duitnow:rule.settlement-the-rpp-is-on-nrts",
+    "my-duitnow:rule.settlement-settlement-asset",
+    "my-duitnow:rule.settlement-prefunding-and-queuing",
+    "my-duitnow:rule.settlement-minimum-and-maximum-balance",
+    "my-duitnow:rule.settlement-the-operators-own-duties",
+    "my-duitnow:rule.settlement-what-changed-in-2025-and-2026"
+  ],
+  "exceptions": [
+    "BNM's procedures keep a deferred net settlement for retail payments on weekends and holidays, 8.00 am to 6.00 pm, with scheduled FPX windows; the schedule names FPX only, and whether any RPP item still settles net under it is not stated [Inference: it does not] (Operational Procedures clause 9).",
+    "On business days BNM's MYR settlement schedule still carries two deferred net settlement windows for FPX-RPP Bridge transactions, due by 11.00 am and by 3.50 pm; they do not run on weekends or holidays. The procedures never define which transactions count as FPX-RPP Bridge, so whether any DuitNow Transfer settles net through these windows is not stated [Inference: they cover payments crossing between FPX and the RPP, not ordinary DuitNow Transfers, which the same procedures send to NRTS] (BNM Operational Procedures for MYR Settlement in RENTAS, BNM/RH/PD 028-28, version 1.9, 2026-09-01, clauses 8.2 and 9).",
+    "Settlement between participants does not decide what happens between a payer and their own bank or between a payee and theirs; those are set by each participant's customer terms and may also be set by the operator's scheme rules, which Orca has not seen [Inference: absence. A web search on 2026-10-11 for the DuitNow scheme rules and operating procedures found no public copy, and PayNet's own site was not searched while the rail brief holds it under its terms].",
+    "Participants that reach the RPP through a sponsor settle through that sponsor [Inference from IFTF 8.18 and 8.19; the sponsor's settlement arrangements are not published by BNM].",
+    "Cross-border DuitNow flows involve a foreign counterpart and its settlement arrangements, which no BNM text read for this record describes."
+  ],
+  "applies_to": "interbank settlement of RPP transactions, including DuitNow Transfer, between direct participants holding NRTS accounts at Bank Negara Malaysia",
+  "caveat": "The go-live of NRTS for the RPP is taken from the procedures' effective date of 2025-09-29, not from a BNM or PayNet announcement. A reader who needs to know whether a given day's RPP payments settled gross or net should confirm with BNM's RENTAS notices.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "my-duitnow:participants"
+    }
+  ],
+  "basis": {
+    "sources": "BNM Operational Procedures for Malaysian Ringgit (MYR) Settlement in the Real Time Electronic Transfer of Funds and Securities System (RENTAS), BNM/RH/PD 028-28, version 1.9 issued 2026-09-01, read from bnm.gov.my on 2026-10-02: revision history, clauses 8.2, 8.14, 9, 38.1 to 38.17 and Appendix XX. Clauses 1.5, 3.1.6, 8.1, 8.20 to 8.21 and the rest of clause 38 were read in version 1.8 (2025-09-29) and not re-read in 1.9. BNM Participation Rules for Payments and Securities Services issued 2026-09-01 (version 1.6): clauses 11.1 to 11.15 and revision history; glossary items cited to version 3 (2025-09-29) were not re-read. BNM policy document Payment System Operator, BNM/RH/PD 029-54, 2022-12-22, paragraphs 15 and 16. IFTF BNM/RH/PD 028-143, 2026-06-30, paragraph 1.1. BNM is both the governing authority and the operator of RENTAS, so these are authoritative_primary for the settlement leg. Confidence is medium, not high, because the RPP's move to NRTS was not confirmed against a go-live notice, the pre-2025 arrangement is inferred, and the date the revised balance mechanism began to apply rests on an email Orca has not seen. BNM Terms of Use (updated November 2023) bar reproduction and derivative works except as copyright law permits; nothing here is quoted. No PayNet material was consulted. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail lines 0, 2, 3, 4 and 5 followed the clause order of procedures clauses 8.14, 38.1, 38.2, 38.4, 38.5 and 38.15 and Participation Rules clauses 11.2 to 11.6 (line 2 repeated a nine-word sentence of clause 8.14); each was read beside the section it cites in the RENTAS MYR procedures version 1.9, the Participation Rules version 1.6 (2026-09-01) and the Payment System Operator policy document, fetched from bnm.gov.my and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. Glossary items 31 and 55 were re-read in version 1.6, which the lines now cite; the edition dated 2025-09-29 that they cited as version 3 is version 1.5 in the document's own revision history (version 3 is the file name), and version 1.6 changed only clause 40.1.3. Line 5 now cites the four clauses it states. Fixer F51, 2026-10-11: exception 3's not-public claim is now a dated absence (a web search that day, PayNet's site not searched under the rail brief's terms hold); the Rule on minimum and maximum balance drops the half-under-version-1.8 remark (version 1.8 no longer answers) and states the 2025-09-30 email date its footnotes give; the Rule on the RPP's name attributes each name to the BNM document that uses it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-01",
+    "effective_to": null,
+    "effective_note": "Version 1.9 of the RENTAS MYR procedures took effect 2026-09-01 and revised the NRTS minimum and maximum balance mechanisms (clause 38.15). NRTS itself entered the procedures in version 1.8, effective 2025-09-29, which the superseded record settlement@2026-09-01 holds. BNM may change the minimum balance method and the ten-minute buffer (clause 38.15).",
+    "source_edition": "Operational Procedures for MYR Settlement in RENTAS, BNM/RH/PD 028-28, version 1.9, 2026-09-01; Participation Rules for Payments and Securities Services, version 1.6, 2026-09-01 (clause 11 and glossary); Payment System Operator BNM/RH/PD 029-54, 2022-12-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "my-duitnow:src.bnm-rentas-myr-operational-procedures-v1-9",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-2026-10-11-v27",
+        "notes": "Clauses 38.1 to 38.6, 38.15 and 38.17 support gross near real time settlement within seconds, streaming of completed transactions one by one, simultaneous debit and credit of the NRTS accounts at BNM, pre-funding, queuing of outgoing items for lack of funds, and round-the-clock operation; the revision entries for versions 1.8 (2025-09-29) and 1.9 (2026-09-01) support both dates; clauses 8.1, 8.2 and 9 support the FPX-RPP Bridge windows and the weekend schedule naming FPX only, with no definition of the Bridge transactions. Read clauses 8, 9 and 38, Appendix XX and the revision history of the 140-page edition on 2026-10-11."
+      },
+      {
+        "source": "my-duitnow:src.bnm-interoperable-fund-transfer-framework",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-2026-10-11-v27",
+        "notes": "Footnote 12 to the definition of shared payment infrastructure supports the RPP being operated by PayNet; paragraphs 8.18 and 8.19 and the sponsor institution definition support participation through a sponsor, the settlement-through-sponsor point being the record's marked inference. Read all 18 pages on 2026-10-11."
+      }
+    ]
+  }
+}

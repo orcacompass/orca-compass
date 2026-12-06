@@ -1,0 +1,91 @@
+{
+  "uid": "sepa-sct-inst:TM01",
+  "id": "TM01",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Time-out between the Beneficiary PSP and its CSM",
+  "group": "technical",
+  "summary": "The Beneficiary PSP's positive confirmation did not reach its CSM within the maximum execution time. Used only between the Beneficiary PSP and its CSM.",
+  "triggers": [
+    "A connection, processing or validation problem between the Beneficiary PSP and its CSM delays the positive confirmation"
+  ],
+  "actions": [
+    "Beneficiary PSP: do not make the funds available unless it is certain its CSM received the positive confirmation in time (section 4.2.3 B and C)",
+    "CSM and Beneficiary PSP: use AB05 or AB06, not TM01, in any negative confirmation toward the Originator PSP"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The guidance gives no suggested action for TM01 itself. The code never reaches the Originator PSP, which is told AB05 or AB06 instead, and the entries for those two codes are where the guidance on re-issuing the payment later or using another instrument is found (EPC059-18 v7.1 section 3, entries TM01, AB05 and AB06). The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The guidance forbids TM01 in a negative confirmation to the Originator PSP and points to AB05 or AB06 instead. Neither the guidance nor the rulebook says whether the Beneficiary PSP, its CSM, or both send TM01 [Unverified]. The rulebook's reason for both a CSM and a Beneficiary PSP is 'Time-out, maximum execution time has been exceeded' (EPC004-16 2025 v1.1 section 4.6.1 AT-R004).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.time-out-reject-between-the-beneficiary-psp-and-its-csm"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.tm01-sender-not-stated",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.tm01-time-out-between-the-beneficiary-psp-and-its-csm",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 C and 4.6.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AB05"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AB06"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for TM01; EPC004-16 2025 v1.1 sections 4.2.3 C and D (7-second time-out, 9th second, 10-second rule), 4.3.2.1 (CT-01.08R, CT-01.11R, CT-01.12R, CT-01.13R), 4.5.3 DS-03 and 4.6.1 AT-R004 (time-out reason).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17c",
+        "notes": "Confirms TM01 may only be used on the leg between the Beneficiary PSP and its CSM and is barred from a negative confirmation to the Originator PSP, per EPC059-18 v7.0 section 3. Confirms the rulebook gives the same reason, a time-out where the maximum execution time is exceeded, to both the CSM and the Beneficiary PSP under AT-R004, and the 7-second time-out deadline that either party may act on, EPC004-16 2025 v1.1 sections 4.2.3 and 4.6.1. Does not state whether the Beneficiary PSP, its CSM, or both actually send TM01; the record correctly labels this unverified."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 3, entry for TM01, in version 7.1 of 30 September 2026, supports the summary and trigger (the confirmation leg between the Beneficiary PSP and its CSM, a connection, processing or validation fault), the limit that the code stays on that leg, and the substitution of AB05 or AB06 toward the Originator PSP. The TM01 row gives no suggested action, so the retry text correctly sends the reader to the AB05 and AB06 rows for the re-issue or other-instrument advice. The guidance does not say who sends TM01, as the record marks."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Version 1.2 of 30 September 2026. Section 4.2.3 B and C supports the first action: the Beneficiary PSP makes funds available only once it is certain its CSM holds the positive confirmation, and the 7-second deadline governs that leg. Section 4.6.1 AT-R004 supports the caveat that the CSM and the Beneficiary PSP carry the same time-out reject reason. No passage of the rulebook names the sender of TM01, as the record marks."
+      }
+    ]
+  }
+}

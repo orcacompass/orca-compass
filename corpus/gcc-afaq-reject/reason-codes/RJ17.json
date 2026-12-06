@@ -1,0 +1,115 @@
+{
+  "uid": "gcc-afaq-reject:RJ17",
+  "id": "RJ17",
+  "rail": "gcc-afaq-reject",
+  "class": "ReasonCode",
+  "name": "No active business day",
+  "group": "administrative",
+  "summary": "No AFAQ business day was open when the payment arrived. The system runs one business day at a time, from start of day to system stop, and it is closed on weekends, holidays and during any closure SAMA orders; a payment reaching it with no active day is refused [Inference: SAMA gives only the label]. This record reports SAMA's rules for Saudi direct participants.",
+  "triggers": [
+    "A payment sent before the day's start or after system stop [Inference]",
+    "A payment sent on a day AFAQ is closed [Inference]",
+    "A payment sent during a closure for maintenance or an emergency [Inference]"
+  ],
+  "actions": [
+    "Sending participant: resend as a new payment once the next business day is open",
+    "Check GPC's working hours page for the day's status",
+    "Tell the customer when the transfer will go"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The refused payment stays refused. Once the cause is fixed, the sending participant may send it again as a new payment with a new unique message reference; it must not reuse the original reference, but it may keep the same UETR (OR 42068309 section 7.3)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFAQ cross-currency payments sent by a Saudi direct participant under SAMA's rules (circular 42068309, Appendix 2): a payment that a Regional Payment Gateway or the AFAQ Central Component refuses, reported back to the sending participant as a return payment that carries this code. Participants in other GCC countries follow their own central bank's code list, which was not read."
+  },
+  "caveat": "This code reaches the sender as a return payment, but it is a rejection by AFAQ itself, not a return by the receiving bank. SAMA publishes only a short label for each RJ code, with no definition, so the triggers here are a reading of the operating rules.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.rejection-of-a-payment"
+    },
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.rejection-returned-to-the-sender"
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.central-component-or-a-regional-payment-gateway",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.sending-regional-payment-gateway",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.rejection-at-validation-no-time-limit",
+      "evidence": [
+        {
+          "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+          "section": "section 7.3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.rejection-returned-to-the-sender-same-day",
+      "evidence": [
+        {
+          "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+          "section": "section 7.3 and section 7.5"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ05"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ06"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ07"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:hours"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA rulebook portal, English pages read 2026-09-18: Operating Rules for Cross Currency Payments using AFAQ Service, circular 42068309 (2021-05-05), Appendix 2 (Return and Rejection Codes, also read as its own page) for the code and its label. How the service handles it rests on sections 5.1, 5.2, 5.6 and 8.3, with GPC's Working Hours page (read 2026-09-18). The portal says its pages carry no legal effect, so the class is public_primary. SAMA gives each RJ code a short label only; triggers and actions marked [Inference] are Orca's reading. The GPC Operating Rules and Regulations were not used. Nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "In SAMA's Appendix 2 since circular 42068309 (2021-05-05, 1442-09-24 H), In-Force with no later version shown on 2026-09-18. The appendix says the Central Component's code dictionary may be updated from time to time, so the live list may differ from the published one.",
+    "source_edition": "OR 42068309 Appendix 2 (2021-05-05)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Appendix 2 supports the label for the code only. Section 5.1 supports a business day running through a fixed sequence of events from system start to system stop. Section 5.2 supports SAMA declaring which days are business days and switching them either way, 5.3 the per-country calendar of working days and holidays, 5.6 SAMA closing the service for maintenance or other reasons, and 8.3 closure in an emergency. Section 7.3 supports the rejection-to-return path. This document does not mention weekends, so the weekend wording rests on the GPC working hours page. The refusal reading is inference as marked."
+      },
+      {
+        "source": "gcc-afaq-reject:src.gpc-working-hours-and-official-holidays-page",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The page states that the service is closed over a weekend, and a different weekend for the UAE, which supports the weekend wording the SAMA operating rules do not cover. It also shows a day timetable from morning start to afternoon settlement and a per-country status that reads not working on an official holiday in any participating country, supporting the holiday wording, the start and stop triggers and the action on checking the working hours page."
+      }
+    ]
+  }
+}

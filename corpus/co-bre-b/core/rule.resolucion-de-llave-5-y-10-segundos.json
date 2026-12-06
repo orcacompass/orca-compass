@@ -1,0 +1,60 @@
+{
+  "uid": "co-bre-b:rule.resolucion-de-llave-5-y-10-segundos",
+  "id": "rule.resolucion-de-llave-5-y-10-segundos",
+  "rail": "co-bre-b",
+  "class": "Rule",
+  "name": "Key resolution has a 5-second target for 99.5% of requests and a 10-second time-out",
+  "statement": "Looking up a payee's key happens before clearing and can end in three ways for the payer (DSP-465 Anexo 5, numerals 1.4.5.1, 1.4.5.2 and 1.4.5.4). Normal case: the answer is expected within 5 seconds, a target that must hold for 99.5% of lookups. Slow case: an answer that comes after 5 seconds but before the clock hits 10 seconds is not a failure; the texts attach no consequence to it beyond its counting against the 99.5% share [Inference, 2026-11-01]. Failure case: if the federated directory's answer has not reached the participant by 10 seconds, the lookup is timed out. The participant must tell the payer straight away, at least that the order could not be processed. Both clocks start the same way, when the participant receives the payer's request; the 10-second one stops when the directory's reply arrives at the participant. The administering entity and the participant jointly control the 10-second limit, to technical specifications that the circular leaves to DSP-470, whose public text does not contain them [Unverified]. Administering entities also keep, at least weekly, descriptive statistics on total and intermediate lookup times in the federated directories and the DICE.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "limit": {
+      "rate": 99.5,
+      "unit": "percent",
+      "measured_over": "key resolution requests, each timed from the participant's receipt of the payer's request",
+      "kind": "floor",
+      "text": "At least 99.5% of key resolutions must finish within 5 seconds; a target. The hard time-out is the separate 10 seconds."
+    },
+    "time_window": {
+      "count": 10,
+      "unit": "second",
+      "from": "receipt",
+      "actor": "co-bre-b:role.easpbvi",
+      "text": "Hard time-out for key resolution, from the participant's receipt of the payer's request to its receipt of the federated directory's response."
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-465",
+      "section": "Anexo 5 numerals 1.4.5.1, 1.4.5.2 and 1.4.5.4"
+    },
+    {
+      "type": "binds",
+      "to": "co-bre-b:role.easpbvi"
+    },
+    {
+      "type": "binds",
+      "to": "co-bre-b:role.participante-originador"
+    },
+    {
+      "type": "part_of",
+      "to": "co-bre-b:exc.time-out-de-resolucion-de-llave"
+    }
+  ],
+  "basis": {
+    "sources": "DSP-465 Anexo 5 numerals 1.4.5.1 to 1.4.5.4; read 2026-11-01.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-03-31",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-11-01 in Orca Core form. The date is that of the circular sheets cited, all dated 2026-03-31; the in-force clause of the 2026-03-31 issues is not reproduced in the compendia, so the operative date is [Unverified].",
+    "source_edition": "Compendium of Circular Reglamentaria Externa DSP-465, text of 2026-03-31 (Document OT/PF/MAR/2026/128045) with sheets 18-A5-15 and 18-A5-16 of 2026-08-06 (Document OT/PF/AUG/2026/148649); PDF of 102 pages read in Spanish on 2026-11-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

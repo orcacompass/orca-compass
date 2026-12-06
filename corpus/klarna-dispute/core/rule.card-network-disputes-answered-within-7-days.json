@@ -1,0 +1,59 @@
+{
+  "uid": "klarna-dispute:rule.card-network-disputes-answered-within-7-days",
+  "id": "rule.card-network-disputes-answered-within-7-days",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "A customer's dispute with their card issuer is decided by the issuer; the merchant has 7 days to answer Klarna",
+  "statement": "A customer who disputes with their own card issuer or bank, outside Klarna's process, starts a card network dispute that the issuer raises through the card network and that then reaches Klarna. Klarna tells the merchant at once and represents the case to the network with the merchant's evidence and its own, but the outcome is the card side's, not Klarna's. The merchant has 7 days to answer for every reason; a late answer means the case is decided for the customer and the money cannot be recovered. Network processing fees, and arbitration fees where the case escalates, are passed to the merchant and vary by network. Klarna's Merchant Protection Program does not apply. Klarna gives an average of 60 days to resolve, longer for complex cases.",
+  "rests_on": "guidance",
+  "parameters": {
+    "time_window": {
+      "count": 7,
+      "unit": "calendar_day",
+      "from": "receipt",
+      "actor": "klarna-dispute:role.merchant",
+      "text": "7 days from Klarna's notice of a card network dispute, every reason [Inference: calendar days; Klarna says days]"
+    }
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.customer"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-merchant-protection-program-2026-07",
+      "section": "section 7, Card Network Dispute(s)"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna Merchant Protection Program, Version July, 2026, section 7, read 2026-10-25. Restated in Orca's order; the 60-day average is printed in brackets in the PDF, which may mark it as a placeholder [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown day: the Merchant Protection Program edition read gives a month and year only (see source_edition)",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25; the Merchant Protection Program edition read is Version July, 2026, with no day given.",
+    "source_edition": "Klarna, Merchant Protection Program, Version July, 2026 (day not given); PDF read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-merchant-protection-program-2026-07",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Section 7 supports the card issuer path outside Klarna's process, Klarna notifying the merchant and representing the case, the outcome being the card side's, the 7 day answer window for every reason, a late answer deciding the case for the customer with funds unrecoverable, network and arbitration fees passed on, and the programme not applying. The 60 day average resolution is printed in square brackets in the document; the record states it as printed, and the calendar-day reading is marked as an inference."
+      }
+    ]
+  }
+}

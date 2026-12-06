@@ -1,0 +1,94 @@
+{
+  "uid": "blik:state.recurring-payment-active",
+  "id": "state.recurring-payment-active",
+  "rail": "blik",
+  "class": "LifecycleState",
+  "name": "BLIK recurring payment: active",
+  "summary": "The user has confirmed the merchant's invitation in their banking app, so the bank now keeps the recurring payment on its list and the merchant may start recurring transactions under it: charged automatically in models A and O, or put to the user for confirmation each time in model M. It lasts until its expiry date (required in model A, at most 10 years ahead) or, in models M and O, until cancelled if no date was set. It exists only at the bank where it was confirmed; moving bank means setting it up again.",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": null,
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "blik:state.recurring-payment-deleted-by-user"
+    },
+    {
+      "type": "precedes",
+      "to": "blik:state.recurring-payment-expired"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.recurring-consent-in-banking-app"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.recurring-models"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.recurring-cancel-in-banking-app"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-recurring-payments-introduction",
+      "section": "Recurring Payment; implementation models table (expiration row)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-recurring-payments-model-a",
+      "section": "how it works; invitation data (alias expiration date)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-faq",
+      "section": "recurring payment questions (starting, details of stored recurring payments, changing bank)"
+    }
+  ],
+  "basis": {
+    "sources": "PSP's BLIK Recurring Payments Introduction and Model A pages (English) and the BLIK FAQ recurring payment answers (Polish), all read 2026-09-23 on blik.com. The pages describe a recurring payment that exists once the user confirms it in the banking app and that runs to an expiry date or indefinitely; they give no status value for it, so visible_as is null. The Polish FAQ is summarised in Orca's own words, not translated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the pages read are undated",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-23 by the product view slice 3 drafting session from the documents named in basis, each opened and read that day. PSP's change history dates a new form of BLIK recurring payments to December 2024 at one bank, as recorded on the Mandate; when the current models first applied is [Unverified].",
+    "source_edition": "BLIK Recurring Payments Introduction and Model A pages (undated) and BLIK FAQ, as read 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.blik-recurring-payments-introduction",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Recurring Payments Introduction page read on 2026-10-19. Supports, in the record's order: the consent is started at the merchant and confirmed in the banking app, where the user can see and cancel it; the models table has later transactions authorised automatically in models A and O and confirmed by the user each time in model M; expiry is fixed in model A and open ended or dated in models M and O."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-model-a",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Model A page read on 2026-10-19. Supports that later transactions in model A are authorised automatically without the user's confirmation (the first payment with the BLIK code that starts the recurring payment is confirmed), and that the expiry date must be set and may be up to 10 years ahead."
+      },
+      {
+        "source": "blik:src.blik-faq",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "FAQ page read on 2026-10-19, recurring payment answers. Supports that the app section for stored recurring payments shows each one's detail, including whether it runs automatically or needs confirmation each time, and that after a bank switch the payment has to be created again at the new bank."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-model-m",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Model M page read on 2026-10-19. Supports that in model M every repeat transaction needs the user's confirmation and the payment may run to an expiry date or indefinitely."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-model-o",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Model O page read on 2026-10-19. Supports that in model O later transactions are authorised automatically and the payment may run to an expiry date or indefinitely."
+      }
+    ]
+  }
+}

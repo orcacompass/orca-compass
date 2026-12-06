@@ -1,0 +1,68 @@
+{
+  "uid": "us-ach:state.recredited-under-regulation-e",
+  "id": "state.recredited-under-regulation-e",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Recredited to the consumer under Regulation E",
+  "summary": "The consumer's own bank has put the disputed amount back on the account, either because it decided an error occurred or provisionally while it keeps investigating. The clock is statutory and owes nothing to the ACH windows: the consumer has 60 days from the statement that first showed the item, the bank has 10 business days to decide or up to 45 if it credits inside those 10, and longer again for a new account or certain transfers, and the credit has to be left usable. What has changed is the consumer's position, not the entry's, which settled and posted as it was: whether the bank recovers from the originating side through a return or a warranty claim is a separate question, and it may owe the recredit even after the return window has shut. A provisional credit can be taken away again after notice where the bank finds no error. An account held for business purposes has no equivalent route.",
+  "terminal": false,
+  "money_moved": "yes",
+  "visible_as": "the consumer's statement shows the money back, sometimes marked provisional or temporary while the bank finishes its investigation",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "us-ach:state.returned",
+      "note": "the bank may then try to recover from the originating side through an ACH return"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.consumer-law-the-error-clock"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.refund-the-consumers-statutory-route"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.refund-provisional-credit-while-the-bank-investigates",
+      "note": "what makes the credit provisional, and reversible"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.refund-longer-clocks-for-new-accounts-and-some",
+      "note": "the longer clocks"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.finality-third-layer-the-consumers-claim-runs-on-its-own",
+      "note": "why this state does not depend on the return windows"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.refund-a-business-has-no-equivalent-right",
+      "note": "who cannot enter this state"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened for this record. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] This is the one state Orca records that belongs to the consumer's account rather than to the entry between the banks, and it is recorded because the Regulation E error claim is the only Exception in us-ach that moves money without changing anything else about the entry. A reader asking why the money came back but the network shows a failed dispute is asking about this condition.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known. Pending and not adopted: in its request for information and comment on first-party fraud topics (comment period open to 11 December 2026), Nacha proposes that from 2027-06-18 the Nacha rules' duty to recredit promptly after a Written Statement of Unauthorized Debit would not require a consumer recredit earlier than Regulation E's provisional credit point, nor a non-consumer recredit before a comparable period to investigate, so a bank that now recredits as soon as the statement arrives could instead wait for its Regulation E point while it reviews the claim [Inference] [Unverified until adopted].",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.reg-e-12-cfr-1005",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read through the eCFR versioner API for sections 1005.11 and 1005.2. 1005.11(b) supports the 60 day notice period running from the statement that first showed the error. 1005.11(c) supports the 10 business day decision period, the 45 day period when a provisional credit is made inside the 10 days with full use of the funds, and the longer periods for new accounts and certain transfers. 1005.11(d) supports debiting a provisional credit after notice where no error is found. 1005.2(b)(1) limits Regulation E accounts to those held for personal, family or household purposes, which supports a business account having no Regulation E recredit route; the record's phrase no equivalent route is read as that. The independence of the clock from ACH return windows follows from the section naming no ACH deadline."
+      }
+    ]
+  }
+}

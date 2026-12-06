@@ -1,0 +1,88 @@
+{
+  "uid": "us-ach:rule.dishonor-window-5-banking-days",
+  "id": "rule.dishonor-window-5-banking-days",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Dishonored return: 5 banking days after the return settles",
+  "statement": "An ODFI that dishonors a return must send the dishonored return to its ACH Operator within 5 banking days after the settlement date of the return entry. The clock runs from the return, not from the original entry.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 5,
+      "unit": "banking_day",
+      "from": "settlement_date",
+      "text": "5 banking days after the settlement date of the return entry"
+    }
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.dishonored-return"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "heading to the dishonored return codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+      "section": "time frame column for R61 to R70"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+      "section": "dishonored returns, page 11"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+      "section": "ACH dishonored return reason codes"
+    }
+  ],
+  "basis": {
+    "sources": "Four independent public guides (CBS Bank, Commerce Bank, Jefferson Bank, Bank of North Dakota) state the same window; read 2026-09-19. The Nacha Operating Rules were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 5, heading above the dishonored return codes R61 to R70, supports the record: an ODFI that dishonors a return sends the dishonored return to its ACH Operator within five banking days after the settlement date of the returned entry, so the clock starts at the return."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Time frame column for R61 to R70 on pages 5 and 6 supports the record: the ODFI sends the dishonored return entry to the ACH Operator within five banking days after the settlement date of the return entry."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 11, section on dishonored returns, supports the record: the ODFI transmits a dishonored return within five banking days from the settlement date of the return entry."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-09-19",
+        "checked_by": "validator-us-ach-2026-09-19",
+        "notes": "Confirms that ACH return transactions may be dishonored within five banking days if the return was inaccurate or untimely."
+      }
+    ]
+  }
+}

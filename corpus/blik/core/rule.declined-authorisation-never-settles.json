@@ -1,0 +1,71 @@
+{
+  "uid": "blik:rule.declined-authorisation-never-settles",
+  "id": "rule.declined-authorisation-never-settles",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "A declined transaction never settles",
+  "statement": "A settlement order exists only once PSP registers a positive authorisation from the issuer, so a transaction the issuer declines, or PSP rejects before authorisation, never enters clearing and moves no money. BLIK has no return message for a settled payment; money goes back through a separate refund, a cancellation or correction, or a complaint.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+      "section": "§11.3 f; §14; §29.2"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.code-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.cash"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.refund-to-user"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.blik-c"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.recurring"
+    },
+    {
+      "type": "part_of",
+      "to": "blik:exc.decline"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook, single-session edition approved 15 April 2026, read in Polish 2026-09-19 and stated in Orca's own words and order, §11.3 f, §14 and §29.2. That no return message exists is [Inference] from the rulebook, which names none.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "Regulamin Systemu Płatności Mobilnych BLIK, single-session edition approved by the PSP Management Board on 15 April 2026, read 2026-09-19; the multi-session edition of the same date was compared by text and matches for the sections cited unless the record says otherwise",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Rulebook text approved 7 July 2026, read in full on 2026-10-19 apart from the personal-data chapter (the URL no longer serves the 15 April 2026 text; the sections cited here are numbered the same). Supports, in the record's order: the settlement order arising only when PSP registers the issuer positive authorisation (29.2) and the settlement files covering only authorised transactions (29.5), so declined or pre-authorisation rejected transactions never reach clearing; the issuer accept or reject answer (11.3 f) and PSP rejecting over-limit transactions and holding gambling-domain payments before authorisation (14.1, 14.3); refunds, cancellation or correction, and complaints as the routes for money to come back (section 2 mobile transaction item c, 12.4, 12.5, sections 9 and 10). The rulebook names no return message, which the basis marks as inference."
+      }
+    ]
+  }
+}

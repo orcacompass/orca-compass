@@ -1,0 +1,81 @@
+{
+  "uid": "eps-status-reason:122",
+  "id": "122",
+  "rail": "eps-status-reason",
+  "class": "ReasonCode",
+  "name": "Signature check failed",
+  "group": "authorization",
+  "summary": "A digital signature in the payment flow did not verify, for example the Scheme Operator's signature on the initiation or the bank's on its confirmation [Inference: the guideline does not say which].",
+  "triggers": [
+    "A signature or certificate in the eps message chain did not verify"
+  ],
+  "actions": [
+    "The guideline does not say which party corrects a signature fault. It has the SO sign the initiation it sends to the bank (7.1.3), the debtor bank sign its confirmation (7.1.11), and the merchant verify the bank's signature, answering an invalid one with an error message to the SO (7.1.12, 7.1.13.2). The SO rejects a bank confirmation with an invalid signature with HTTP status 412 to the bank (4.10, mapping tables). [Inference] No merchant action is prescribed."
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "[Inference] The guideline does not address a new payment after this reason. With a NOK the payment was not executed (7.1.12 overview). A bank OK whose signature fails at the merchant ends at the NOK URL with ERROR2 although the bank sent OK (7.1.16), so the status the failed message carried matters before a new payment."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.not-completed",
+      "evidence": [
+        {
+          "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 6.2.2.8 (eps:StatusReason ReasonCode table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank",
+      "note": "[Inference] The guideline does not say who writes this reason; both the debtor bank, which writes every NOK, and the Scheme Operator could, so both are linked."
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "note": "[Inference] The guideline does not say who writes this reason; both the debtor bank, which writes every NOK, and the Scheme Operator could, so both are linked."
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.expiration-window"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.debtor-bank-signs-confirmation"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the ReasonCode table in section 6.2.2.8, which ties a StatusReason to a declined payment; the status rules in sections 6.2.2.7, 6.2.2.11 and 7.1. Meaning in Orca's own words. The guideline does not say which party writes each reason or which status each accompanies; those links are Orca's reading and are marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-09-19",
+        "checked_by": "validator-2026-09-19",
+        "notes": "Confirms StatusReason 122 as a signature check failure, with the guideline not saying whose signature."
+      }
+    ]
+  }
+}

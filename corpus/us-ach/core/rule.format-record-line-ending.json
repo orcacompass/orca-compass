@@ -1,0 +1,58 @@
+{
+  "uid": "us-ach:rule.format-record-line-ending",
+  "id": "rule.format-record-line-ending",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "What ends one record and starts the next",
+  "statement": "Records have a fixed length of 94 characters, so a reader can find each record by position; the first character of each one (1, 5, 6, 7, 8 or 9) says what kind of record it is. First Citizens Bank requires every record in a file sent to it to end with a carriage return and line feed. None of the public sources read says whether the network format itself requires a separator, allows one, or forbids one, so the practical answer is the receiving bank's own file specification. [Unverified]",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.first-citizens-nacha-file-specifications-2024-02",
+      "section": "Best Practices, page 12; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-overview",
+      "section": "ACH Files and Record Sequence; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.messages-the-record-line"
+    }
+  ],
+  "basis": {
+    "sources": "One bank's file specification and Nacha's public developer guide, read 2026-09-19. That the network standard is silent on a separator is an inference from the sources read, not a statement any of them makes.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Nacha's public ACH Guide for Developers read 2026-09-19; First Citizens Bank specification Rev 02/2024; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read ACH Files, Record Sequence and Record Overview. Supports: each record is a line of exactly 94 characters, so records can be located by position; the first character of the line (1, 5, 6, 7, 8 or 9 for the main record types) identifies the record type. The page says nothing about a line terminator, which is consistent with the record statement that the public sources read do not settle whether the network format requires, allows or forbids a separator."
+      },
+      {
+        "source": "us-ach:src.first-citizens-nacha-file-specifications-2024-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Best Practices list on page 12 of the Rev 02/2024 specification. Supports: the bank lists a fixed 94 character length ending with a carriage return and line feed among its practices for files sent to it, which the record reads as applying to each record; this is the bank own intake requirement and the document does not say the network format itself demands a separator."
+      }
+    ]
+  }
+}

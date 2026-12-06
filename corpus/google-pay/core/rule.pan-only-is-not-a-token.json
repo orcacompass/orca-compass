@@ -1,0 +1,60 @@
+{
+  "uid": "google-pay:rule.pan-only-is-not-a-token",
+  "id": "rule.pan-only-is-not-a-token",
+  "rail": "google-pay",
+  "class": "Rule",
+  "name": "A card-on-file payment is not a tokenised payment, and the token rules do not reach it",
+  "statement": "PAN_ONLY is the authentication method for payment cards stored on file with the user's Google Account, and the payment data it returns is the personal account number with the expiration month and the expiration year. There is no cryptogram, no eciIndicator and no device account number. CRYPTOGRAM_3DS is the authentication method for cards stored as Android device tokens, and it returns a 3-D Secure cryptogram generated on the device. The difference matters beyond the fields: a card-on-file payment is an ordinary card-absent card payment that Google filled in, so every rule written for a device token, including the duty to pass an ECI indicator on and Google's liable-party table, reaches CRYPTOGRAM_3DS and nothing else. Where such a payment needs strong customer authentication, or where assuranceDetails reports the cardholder was not authenticated, the merchant runs 3-D Secure itself or through its payment service provider.",
+  "rests_on": "rule",
+  "facet": "liability",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.web-request-objects",
+      "section": "CardParameters, allowedAuthMethods"
+    },
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.payment-data-cryptography",
+      "section": "PAN_ONLY; CRYPTOGRAM_3DS; eciIndicator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.sca-guide",
+      "section": "Handle the response object"
+    },
+    {
+      "type": "binds",
+      "to": "google-pay:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "google-pay:txn.card-on-file-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:liability",
+      "note": "A card-absent card payment's liability rules are the network's."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:liability",
+      "note": "A card-absent card payment's liability rules are the network's."
+    }
+  ],
+  "basis": {
+    "sources": "Request objects reference; payment data cryptography; SCA and Google Pay API; read 2026-09-20. That a card-on-file payment is an ordinary card-absent payment to the network is what follows from the absence of a cryptogram and an ECI value [Inference]; no network document was read for this rail.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-17",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the rule; the field or behaviour may be older [Unverified].",
+    "source_edition": "Google Pay API for web, request objects reference, last updated 2026-09-17 UTC as the page states, read 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

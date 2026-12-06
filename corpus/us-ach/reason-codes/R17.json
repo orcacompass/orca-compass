@@ -1,0 +1,135 @@
+{
+  "uid": "us-ach:R17",
+  "id": "R17",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "File record edit criteria, questionable entry, or improper reversal",
+  "group": "administrative",
+  "summary": "An RDFI return with three distinct uses: the RDFI could not process a field in the entry, the RDFI believes the entry was initiated under questionable circumstances such as fraud, or the entry was an improper reversal. For the first two uses the sources read show an addenda marker (the field identified, or the word QUESTIONABLE); they name no addenda marker for the improper-reversal use, so for a reversal the entry you sent is the evidence [Inference].",
+  "triggers": [
+    "A field in the entry could not be processed by the RDFI; the addenda identifies the field",
+    "RDFI suspects fraud or False Pretenses, such as a payment induced by impersonating a vendor, employee, or business; the addenda carries the descriptor QUESTIONABLE",
+    "An entry to an invalid account number that the RDFI believes was initiated under questionable circumstances",
+    "A reversal on a non-consumer account that the receiver disputed, or one the RDFI itself identified as improper"
+  ],
+  "actions": [
+    "Read the return and its addenda first. The same code can mean a formatting fix, a fraud signal, or a reversal dispute, and each needs a different response. A named field or the word QUESTIONABLE settles the first two; if the entry you sent was a reversal and the addenda shows neither, treat it as the reversal use [Inference]",
+    "If the addenda says QUESTIONABLE, treat it as a fraud signal: pause the counterparty relationship, check for account takeover or impersonation on your side, and review recent entries involving the same account",
+    "If a field is identified, correct it and check whether other entries in the same file share the defect",
+    "If a reversal came back, check it against the permitted reasons and timing for reversals. Nacha's reversal FAQ puts the RDFI's recourse against an improper reversal inside the return process; what happens to the original erroneous entry is not stated in the sources read"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not retry until the cause is resolved (the addenda names it for the field-edit and QUESTIONABLE uses; for a reversal, work it out from the entry you sent [Inference]). Never resend after a QUESTIONABLE return without independently confirming the counterparty."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any"
+  },
+  "caveat": "The QUESTIONABLE use is optional for RDFIs and does not extend the return timeframe. R17 is not among the codes Nacha counts in the unauthorized return rate, even when it signals fraud. [Inference] On consumer accounts, a disputed improper reversal returns as R11 within the 60 day window instead.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R11"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R03"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R04"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R06"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha public rule pages: Risk Management Topics, October 1, 2024 (codified R17 use with the QUESTIONABLE descriptor), and Reversals and Enforcement (R17 for improper reversals, effective 2021-06-30). Nacha Operating Rules, return reason code definitions (not consulted). Bank quick reference guide (cbsbank.com, secondary) for the invalid account number use.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-10-01",
+    "effective_to": null,
+    "effective_note": "Return of improper reversals under R17 took effect 2021-06-30. Use for invalid account numbers initiated under questionable circumstances predates that [Unverified: date]. Broader use for suspected fraud with the QUESTIONABLE descriptor was codified 2024-10-01. Nacha Minor Topics rule change, in force 2026-01-01, clarified that the questionable use applies whether the RDFI decides before or after posting; Nacha describes the scope as unchanged (watch 2026-09-17).",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 2 R17 row supports the processing or format error use with consumer or non-consumer scope and the 2 banking day window. Does not name the addenda marker, the fraud use or the reversal use."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 3 R17 row and page 1 deadline key support the field-edit use with the field named in the return addenda, the questionable-circumstances use for invalid account information as optional with the QUESTIONABLE descriptor, consumer or non-consumer scope, and the 2 banking day window. Does not address the improper-reversal use."
+      },
+      {
+        "source": "us-ach:src.nacha-reversals-and-enforcement",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the improper-reversal use: a non-consumer account return and an RDFI-identified improper reversal both use R17 on the 2 banking day clock, a consumer account dispute uses R11 within 60 days, the rule took effect 2021-06-30, and the page puts recourse for improper reversals inside the return process. Names no addenda marker for this use and says nothing about what happens to the original erroneous entry."
+      },
+      {
+        "source": "us-ach:src.risk-management-topics-october-1-2024",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the suspected-fraud use: effective 2024-10-01, optional for the RDFI, QUESTIONABLE descriptor kept, False Pretenses covering vendor, payroll and executive impersonation, no extension of the standard 2 banking day clock, and other uses of R17 left unchanged. Does not address the field-edit or reversal uses."
+      },
+      {
+        "source": "us-ach:src.nacha-minor-topics-rule-changes",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the currency note: the change is effective 2026-01-01, drops the pre-posting reference from the R17 description so the questionable use reaches entries identified before or after posting, and is described as a clarification of existing practice. Does not address the other R17 uses."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-network-risk-and-enforcement-topics",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the caveat that R17 is outside the unauthorized return rate: the threshold page lists R05, R07, R10, R29 and R51 only. Does not address other R17 claims."
+      }
+    ]
+  }
+}

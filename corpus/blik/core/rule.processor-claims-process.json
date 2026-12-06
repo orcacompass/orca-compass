@@ -1,0 +1,64 @@
+{
+  "uid": "blik:rule.processor-claims-process",
+  "id": "rule.processor-claims-process",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Processors' account of BLIK disputes",
+  "statement": "Stripe tells merchants that BLIK has a claims process a customer can open for suspected fraud, a double payment or an amount that differs from the order; Stripe holds the amount, asks the merchant for evidence within 12 calendar days, and the outcome is BLIK's. Adyen's feature table marks chargebacks as not supported for BLIK. The rulebook itself knows only complaints between participants run by PSP; that Stripe's claims are those complaints seen from the merchant side is [Inference].",
+  "rests_on": "practice",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.stripe-blik",
+      "section": "disputes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.adyen-blik",
+      "section": "feature table"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.code-payment"
+    },
+    {
+      "type": "part_of",
+      "to": "blik:exc.complaint"
+    }
+  ],
+  "basis": {
+    "sources": "Stripe and Adyen BLIK pages, read 2026-09-19. The 12 day deadline is Stripe's, not PSP's.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "Stripe and Adyen BLIK pages as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.stripe-blik",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Stripe BLIK page read on 2026-10-19, disputes section. Supports, in the record's order: Stripe describes a BLIK claims process that customers can use for suspected fraud, a double payment or an order and charge that differ; Stripe holds the disputed amount back until BLIK resolves it; Stripe asks the merchant for evidence within 12 calendar days; the result is BLIK's, and the charge becomes permanent if BLIK sides with the customer. The 12 day limit is Stripe's, as the record says."
+      },
+      {
+        "source": "blik:src.adyen-blik",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Adyen BLIK page read on 2026-10-19, feature table. Supports that chargebacks are marked as not supported for BLIK; the same table marks refunds, partial refunds and multiple partial refunds as supported, and recurring, separate captures and partial captures as not supported."
+      },
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Single-session rulebook text approved 7 July 2026, read on 2026-10-19. Supports the record's statement about the rulebook: the only dispute-type route it sets out is the complaint process between participants and PSP run through PSP's ticket system (9), with corrections of complained amounts made by PSP (10); disputes over goods or services are left to user and merchant (8.1). It names no chargeback or user-opened claims route. That Stripe's claims are those complaints seen from the merchant side is marked as inference by the record and is not something the rulebook states."
+      }
+    ]
+  }
+}

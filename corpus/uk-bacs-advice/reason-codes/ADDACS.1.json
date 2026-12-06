@@ -1,0 +1,176 @@
+{
+  "uid": "uk-bacs-advice:ADDACS.1",
+  "id": "ADDACS.1",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Instruction cancelled by payer",
+  "group": "authorization",
+  "summary": "The payer has told their paying PSP to cancel the DDI, so the instruction is over and no further collections may be made under it.",
+  "triggers": [
+    "The payer cancelled the Direct Debit through their PSP, online or app"
+  ],
+  "actions": [
+    "Service user: act on the advice in its report within three working days of the report becoming available.",
+    "Service user: settle with the payer how any money still owed will be paid"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not collect under this instruction again. A new, lodged DDI is needed first."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a live Direct Debit Instruction that has been changed or cancelled, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.ddi-amended-or-cancelled",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "ADDACS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "ADDACS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+          "section": "ADDACS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-addacs",
+          "section": "ADDACS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-codes-guide-2021",
+          "section": "ADDACS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ],
+      "note": "[Inference] the Pay.UK glossary entry for ADDACS has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any ADDACS code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.addacs-advices-available-from-0800-next-working-day"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.payer-may-cancel-direct-debit-at-any-time"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:AUDDIS.1"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ARUDD.1"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ADDACS.R"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article; Access PaySuite's 2021 Bacs reporting and codes PDF. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article; Access PaySuite's 2021 Bacs reporting and codes PDF. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read the ADDACS table, code 1, on the saved copy of 2026-10-16. Supports the meaning (the payer told the paying bank to end the DDI, so the instruction is cancelled) and the action to work out with the payer how any outstanding money is to be paid. Does not give the three-working-day window, the 08:00 availability time, the online or app channel or the retry guidance."
+      },
+      {
+        "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read the code table on the saved copy of 2026-10-16. Code 1 is listed against the ADDACS report (and also AUDDIS and ARUDD) with a label saying the payer cancelled the instruction. Supports only the meaning and the report-qualified nature of the character; no circumstances, timing, handling or retry guidance."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read the code table and the explainer text on the saved copy of 2026-10-16. Supports the meaning (payer asked their bank to end the DDI), the instruction being over, and the guidance to agree another way to pay with the payer and not collect again without a valid DDI. States nothing about the three-working-day window, the 08:00 time or the channel the payer used."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-faqs",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read the ADDACS question on the saved copy of 2026-10-16. Supports the duty on the service user to act on ADDACS advices within three working days of the report being available, and the description of ADDACS as the service by which paying PSPs pass amendments and cancellations to service users as reports. Does not state the 08:00 time and does not list code 1."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-addacs-page-bacs-co-uk",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read the saved copy of 2026-10-16. Supports ADDACS as the channel by which changes to Direct Debit Instructions reach service users, as reports, and the duty to act within three working days of the advice being made available (with a recommendation to apply changes at once). Does not mention code 1 or the 08:00 time."
+      },
+      {
+        "source": "uk-bacs-advice:src.addacs-automated-direct-debit-amendment-and-cancellation-ser",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read page 4 of the saved PDF of 2026-10-16 (a 2019 guide). Supports the timing behind the rule the record is governed by: amendment and cancellation details are accessible at the start of the working day after the paying PSPs input the advices. It gives no clock time and does not list code 1."
+      },
+      {
+        "source": "uk-bacs-advice:src.auddis-automated-direct-debit-instruction-service",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read section 3.2 (page 8) of the saved PDF of 2026-10-16 (April 2021 edition). Supports that the paying PSP gathers the customers' changes and cancellations and passes them to the service user electronically through ADDACS, and that they can be retrieved from 8.00am on the working day after the PSP input them, which is the timing of the rule the record is governed by."
+      },
+      {
+        "source": "uk-bacs-advice:src.cancelling-a-direct-debit-directdebit-co-uk",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read the saved page of 2026-10-16. Supports the trigger: a payer can stop a Direct Debit by telling their bank or building society, online or through their banking app, and cancelling it does not clear any money still owed, which the payer must arrange another way to pay. Does not mention ADDACS or code 1."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-help-addacs",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read the reason code table on the saved copy of 2026-10-16. Code 1 is the customer telling the paying bank to cancel the DDI, and the stated consequence is that the contract is cancelled and a new DDI has to be obtained before Direct Debit can restart. Supports the meaning and the retry guidance; says nothing on timing or the channel."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

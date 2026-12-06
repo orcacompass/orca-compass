@@ -1,0 +1,80 @@
+{
+  "uid": "nct-inst:AG10",
+  "id": "AG10",
+  "rail": "nct-inst",
+  "class": "ReasonCode",
+  "name": "Agent suspended",
+  "group": "network",
+  "summary": "An agent somewhere after the Originator PSP is suspended from the instant payment system, and it cannot be told whether it is the Beneficiary PSP or another party.",
+  "triggers": [
+    "The overseer of an agent on the path has suspended it, perhaps only for a time",
+    "The suspended party cannot be identified as the Beneficiary PSP or another agent"
+  ],
+  "actions": [
+    "Originator PSP: look for another route to the Beneficiary PSP",
+    "Originator PSP: propose a later attempt, or another instrument such as NCT"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "By another route, or later once the suspension ends. Nothing settled, so nothing is re-presented. The Originator may start a new NCT Inst instruction once the cause is dealt with. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "NCT Inst, in any NPC Scheme Currency"
+  },
+  "caveat": "The guidance makes this code mandatory where the suspended party cannot be identified; if it is known to be the Beneficiary PSP, AG11 applies. The rulebook's list of reject reasons (section 4.6.1 AT-R004) has no reason that plainly matches this code [Inference from reading the list].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.reject-by-a-csm-inside-the-execution-time"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AG11"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AB07"
+    }
+  ],
+  "basis": {
+    "sources": "NPC020-01 v3.1 section 3, AG10; NPC012-01 2025 v1.1 section 2.2.2 (pacs.002 reject reason codes); NPC010-01 2025 v1.1 sections 4.2.3 B to D (5-second target, 7-second time-out, 9th-second relay, no unilateral reject by the Originator side) and 4.3.2.1 (CT-01.05R, CT-01.06R, CT-01.08R); NPC010-01 2025 v1.1 section 4.6.1 AT-R002 and AT-R004 (who may reject, and the reasons open to each).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "NPC010-01 2025 v1.1 and NPC012-01 2025 v1.1 were issued and took effect on 2025-11-21; the 2025 rulebook first took effect on 2025-10-05 as v1.0. NPC020-01 v3.1 was published and took effect on 2026-07-03 as a clarification and correction release. Version 1.2 of the rulebook and the Inter-PSP IG, and version 3.2 of NPC020-01, took effect on 2026-10-09 and change only the unstructured address end date and, in the guidance, the sentence tying it to the rulebook effective 5 October 2025 (version histories; the two guidance texts compared 2026-10-18); this record's wording, written from the earlier editions, is unaffected. The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC020-01 v3.1; NPC010-01 2025 v1.1; NPC012-01 2025 v1.1",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc020-01-nct-inst-reason-codes-v3-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the name and meaning, an unidentified suspended agent, and the reject classification against NPC020-01 v3.1 section 3, AG10. Confirms the reject window against NPC010-01 2025 v1.1 section 4.2.3. Confirms that no reason in the rulebook's reject reason table, section 4.6.1 AT-R004, plainly matches this code, so the record is right to leave the sender as inference."
+      },
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "V14 (Sonnet 5.5)",
+        "notes": "Read in rulebook version 1.2 (word-compared with 1.1, unchanged on these points): 4.2.3 B and C support the reject window of the deadline row, a 5 second target, a 7 second time-out and delivery by the 9th second. AT-R004 in 4.6 lists no reason matching this code, so its sender stays an inference, as the record says. Reason code guidance 3.2 row for AG10 is unchanged from 3.1."
+      }
+    ]
+  }
+}

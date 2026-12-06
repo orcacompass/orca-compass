@@ -1,0 +1,110 @@
+{
+  "uid": "ch-sps-status:AM02",
+  "id": "AM02",
+  "rail": "ch-sps-status",
+  "class": "ReasonCode",
+  "name": "Amount outside the allowed range",
+  "group": "technical",
+  "summary": "The amount is above what the payment type allows. For an instant payment, the ceiling is the instant payment limit.",
+  "triggers": [
+    "An amount above the ceiling the credit transfer guide sets for the payment type, for example 999,999,999.99 for SEPA (CT IG v2.2 section 4.3)",
+    "An instant payment (payment type D V2) above the instant payment limit (CT IG v2.2 section 4.3)",
+    "An amount the bank's own limits refuse [Inference]"
+  ],
+  "actions": [
+    "Check the ceiling for the payment type and the instant limit the bank applies",
+    "Send an over-limit instant payment as an ordinary payment instead; a bank may offer to do this itself (BR v3.2 section 2.1.3)",
+    "Send the corrected payment in a new message"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected order stays rejected: RJCT is a final status (IG-SR v2.1 Annex B, Table 21). Fix the cause and send the payment again in a new message. Give that message a new Message Identification, because most Swiss banks check it for duplicates over at least 90 days (CT IG v2.2 section 3.8). The SPS set no retry limit."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Swiss Payment Standards customer-to-bank status report (pain.002), on credit transfer (pain.001) and direct debit (pain.008) submissions; C level."
+  },
+  "caveat": "A bank can offer to carry out an order it rejected as an instant payment as an ordinary payment, marked with local instrument ITP and reported with status ACWC (BR v3.2 section 2.1.3). That is an optional offer, not a rule. The SPS are a voluntary market practice. A bank may answer with any ISO status reason, with NARR plus its own text, or with a proprietary code, and handles faulty orders under its own customer terms (BR v3.2 section 1.4.2; IG-SR v2.1 section 3.2.4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sps-status:exc.send-a-status-reason-in-a-pain-002"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sps-status:role.submitters-swiss-financial-institution",
+      "note": "The published deadline row names this Role as the party that sends the status reason. It is the customer's own bank answering the customer on the pain.002 report, not an interbank party. A code of the same value also exists as a SIC instant payment reject (ch-sic-ip-reject:AM02); that is a separate message between banks."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sps-status:rule.status-reason-no-deadline-the-banks-own-offer",
+      "evidence": [
+        {
+          "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+          "section": "section 3.2.4, Table 10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:AM01"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:AM03"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH20"
+    }
+  ],
+  "basis": {
+    "sources": "SPS Implementation Guidelines Status Report (pain.002) v2.1 of 2024-02-20, SPS 2024 (IG-SR v2.1) sections 3.1.1, 3.2.3 and 3.2.4 Table 10 (payment-type shading read from the rendered page), Annex B Table 21; SPS Implementation Guidelines Credit Transfer (pain.001) v2.2 of 2025-02-24, SPS 2025 (CT IG v2.2) chapter 4, error code column of the element tables; SPS Business Rules v3.2, SPS 2025 (BR v3.2) section 2.1.3 and section 1.4.2; IG-SR v2.2 of 2026-02-20, SPS 2026, section 3.2.4 Table 10 (unchanged).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-11-18",
+    "effective_to": null,
+    "effective_note": "IG-SR v2.1 (SPS 2024) applies from 2024-11-18 and is still the current pain.002 guide under SPS 2025, because SIX has published no SPS 2025 edition of it [Inference from the SIX download center, read 2026-09-18]. IG-SR v2.2 (SPS 2026, dated 2026-02-20) applies from 2026-11-14 and keeps this code in Table 10 with the same meaning and the same payment-type shading; that edition changes only tracker data and the status sequence annex. The SPS 2021 guide (v1.1.2, from 2021-11-19) also lists it. BR v3.2 section 2.2 says the 2009 maintenance release (pain.008.001.02 with pain.002.001.03) stays supported for direct debits with no plan to move to a newer one, so when that older guide stops applying is not stated in any source read [Unverified]. Use of the code before 2024-11-18 is not dated here [Unverified].",
+    "source_edition": "IG-SR v2.1 (SPS 2024); IG-SR v2.2 (SPS 2026); CT IG v2.2 (SPS 2025); BR v3.2 (SPS 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Table 10 in section 3.2.4 lists AM02 with the invalid-amount meaning and leaves it unshaded, so it is valid for credit transfer and direct debit, which supports applies_to. Section 3.2.3 supports a C level error stopping that transaction. Annex B Table 21 gives RJCT as a final status, supporting the retry text. Title page gives 2024-11-18 as the start of the edition. The table does not say that an amount above the ceiling is the case; the credit transfer guide puts AM02 on the amount element beside the allowed range, so the above-ceiling reading is drawn from that row."
+      },
+      {
+        "source": "ch-sps-status:src.sps-business-rules-v3-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 2.1.3 supports the action and the caveat: instant payment is payment type D version 2 in CHF only, a bank may offer to run a rejected instant order as an ordinary payment marked with local instrument ITP, and may tell the customer with status ACWC; it is an offer, not a rule. Section 1.4.2 supports the voluntary-practice caveat and the retry text: handling of faulty orders and status reporting sit in each institution own customer offering. Section 2.2 supports the effective note: the 2009 maintenance release (pain.008.001.02 with pain.002.001.03) stays supported for direct debits with no current plan to move, so no end date is given for the older guide on that use; the credit transfer parallel phase to November 2026 in section 6.1.2 is not stated in the note, which is marked Unverified."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-credit-transfer-v2-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 4.3 (C level), instructed amount row, supports both amount triggers: the SEPA ceiling is just under one billion euro, the domestic instant payment (D version 2) ceiling is the instant payment limit, and AM02 is listed on the row beside the range. The guide does not say which of the listed codes a ceiling breach gets; the above-ceiling reading is drawn from the range sitting on the AM02 row and AM01 covering zero. Section 3.8 supports the retry text on a new message identification and the 90-day duplicate check."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the effective note: this edition is dated 2026-02-20 and applies from 2026-11-14 (title page), its Table 10 in section 3.2.4 lists AM02 with the same meaning as the 2024 edition, and its change history records only tracker data and the status sequence annex as changed."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v1-1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the effective note: this older edition applies from 2021-11-19 (title page) and its status reason code list already carries AM02."
+      }
+    ]
+  }
+}

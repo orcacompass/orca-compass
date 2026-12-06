@@ -1,0 +1,107 @@
+{
+  "uid": "ca-lynx:rule.hours-start-of-day-deadlines",
+  "id": "rule.hours-start-of-day-deadlines",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "Start-of-day deadlines: collateral by 23:45, credit limit by midnight, online by 00:30 or 08:00, RCM active by 15:00",
+  "statement": "Before each operating schedule, every participant other than the Bank of Canada pledges collateral and enters in the Bank's High Availability Banking System the value it allocates to Lynx before 23:45 on the day before the business day, and the Bank gives the Association each participant's credit limit before midnight. A participant switches itself online, with its UPM and LSM active, by 00:30 if it will process instructions from then and in any case by 08:00; it must have its RCM active by 15:00 and be online in Settlement Window 2 to receive the RTM payments it has agreed to. A participant that misses a step is not shut out and may complete it later in the cycle, but one that cannot go online must telephone the Payment Operations Centre by the same 00:30 or 08:00 deadline.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "00:30",
+        "08:00",
+        "15:00"
+      ],
+      "timezone": "America/Toronto",
+      "on": "business_day",
+      "text": "online with UPM and LSM active by 00:30 if processing from then, otherwise by 08:00; RCM active by 15:00; collateral allocated before 23:45 the evening before"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-4-commencement",
+      "section": "ss.1, 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+      "section": "s.13"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-12-emergencies",
+      "section": "s.11"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.receiving-participant"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.bank-of-canada"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.reserved-collateral-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Lynx Rule 4 ss.1, 4; Lynx Rule 8 s.13; Lynx Rule 12 s.11, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Lynx Rule 4, Commencement, implemented 2021-08-29, one amendment, effective 2025-11-24; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; Lynx Rule 12, Emergencies, implemented 2021-08-29, nine amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-rule-4-commencement",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1(a) supports collateral pledging and the HABS allocation entry before 23:45 on the preceding day for every participant except the Bank. Section 1(b) supports the Bank passing each credit limit to the Association before midnight. Section 1(c) supports going online before 00:30 if processing from then and no later than 08:00. Section 4 supports a participant that misses a step being allowed to finish later in the cycle. Edition 2025, one amendment effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 13 supports online status with UPM and LSM active by 00:30 or at the latest 08:00, the RCM active by 15:00, and being online in Window 2 to receive agreed RTM instructions. Edition 2025, three amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-12-emergencies",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 11 supports a participant that cannot go online telephoning the Payment Operations Centre by 00:30 if processing from then and in any case by 08:00. Edition 2025, nine amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-1-interpretation",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2 definition of HABS supports reading it as the Bank of Canada High Availability Banking System; section 4 supports the Eastern Time reading of the clock times. Edition 2025, seven amendments, latest effective 2025-11-24."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "uid": "ca-lynx:rule.refund-claims-are-notified-within-90-days-and-settled-within-15-business-days",
+  "id": "rule.refund-claims-are-notified-within-90-days-and-settled-within-15-business-days",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "Claims: interest for at most 90 days, notice within 90 days, settlement within 15 business days by pacs.009 core",
+  "statement": "When a participant is owed compensation, it notifies the participant that owes it by an authenticated message, normally over Swift, naming the payee, identifying the payment (its date, its amount, and its PCRN or the sender's Instruction ID) and setting out the interest claimed (the rate, the number of days and the amount). The notice must arrive no more than 90 calendar days after the payment settled in Lynx; a later claim is left to negotiation between the two participants. Interest runs for the days the use of the money was lost, from the day the original payment settled to the day before the error was put right, and never for more than 90 calendar days. Once received, the claim must be finalized within 15 business days, and any amount owed is paid by a pacs.009 core with the details in its unstructured remittance information. The sending and receiving participant resolve any disagreement between themselves.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "parameters": {
+    "time_window": {
+      "count": 90,
+      "unit": "calendar_day",
+      "from": "settlement_date",
+      "text": "notice of claim within 90 calendar days after the Lynx settlement date; interest for at most 90 calendar days; settlement within 15 business days of receipt of the claim"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-14-claims-and-compensation",
+      "section": "ss.5 to 8"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.receiving-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Lynx Rule 14 ss.5 to 8, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Lynx Rule 14, Claims and Compensation, implemented 2021-08-29, five amendments, the last two effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-rule-14-claims-and-compensation",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read Lynx Rule 14 ss.5 to 8, 2025 edition. Supports: interest runs for the days funds were unavailable, from the day the original obligation settled to the day before the error was corrected, up to 90 calendar days; the claimant notifies by authenticated message, normally Swift, giving date, amount, PCRN or the sender's Instruction ID, payee name, and the days, amount and rate of interest; the sending and receiving participants resolve any disagreement; notice must be received within 90 calendar days after the settlement date, later claims being a matter of negotiation; settlement of a claim must be finalized within 15 business days of receipt and paid by a pacs.009 core with details in the unstructured remittance element."
+      }
+    ]
+  }
+}

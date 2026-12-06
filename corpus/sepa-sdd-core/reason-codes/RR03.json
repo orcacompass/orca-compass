@@ -1,0 +1,138 @@
+{
+  "uid": "sepa-sdd-core:RR03",
+  "id": "RR03",
+  "rail": "sepa-sdd-core",
+  "class": "ReasonCode",
+  "name": "Regulatory reason: missing creditor name or address",
+  "group": "administrative",
+  "summary": "The creditor's name is missing, or the creditor address is in a format no longer allowed.",
+  "triggers": [
+    "The collection has no creditor name; the creditor address itself is optional",
+    "The creditor address is in an invalid format, or an unstructured address is sent once the end date for them has passed (15 November 2026 in rulebook v1.1, postponed on 9 September 2026 and absent from v1.2, so no end date applies yet)"
+  ],
+  "actions": [
+    "Add the creditor name to the collection",
+    "Send any creditor address in structured or hybrid form; rulebook v1.2 (in force 30 September 2026) no longer sets an end date for unstructured addresses, so they stay allowed until the EPC announces one, and EPC153-22 v2.2 still recommends moving to structured addresses now",
+    "Contact the creditor PSP"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Complete or correct the data and collect again. A rejected collection that is corrected and presented again must keep its original sequence type: one-off stays one-off, recurrent stays recurrent (PT-04.04, PT-04.06, PT-04.08)."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD Core"
+  },
+  "caveat": "The 2025 rulebook v1.1 (EPC016-06) had set 15 November 2026 as the day unstructured addresses stop being accepted; the EPC postponed that end date on 9 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline), and rulebook v1.2, in force from 30 September 2026, takes the date out of AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) without setting another. EPC153-22 v2.2 gives the same position for all EPC schemes: unstructured addresses stay allowed until a new end date is set, only structured and hybrid ones after it, and the EPC recommends moving to structured addresses meanwhile. The guidance reissued on 30 September 2026 as EPC173-14 v8.1 names no end date for unstructured addresses under this code; the earlier v8.0 said only November 2026. Data protection law in certain SEPA countries bars this code, and debtor PSPs there send MS03 instead (EPC173-14 v8.1 section 3). The guidance does not name the countries. EPC153-22 v2.2 section 7.1 names Regulation (EU) 2023/1113 on information accompanying transfers of funds as the source of the payer (debtor) address duty where a PSP is in a SEPA country outside the EEA, and the rulebook's section 5.1 commits participants to comply with that Regulation; no text read names a regulation behind the creditor name requirement [Unverified], and the creditor address is optional.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.reject-before-settlement-on-the-due-date",
+      "evidence": [
+        {
+          "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-1",
+          "section": "sections 4.4 and 4.6.4 PT-04.06 and PT-04.08, with section 4.8.37 AT-R002"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.return-settled-within-5-inter-psp-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-1",
+          "section": "sections 4.2, 4.3.4 and 4.6.4 PT-04.10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:RR01"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:RR02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:RR04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MS03"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.1 section 3, entry for RR03 (R-transaction types, use cases, root causes, suggested creditor action); EPC016-06 2025 v1.2 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC016-06 2025 v1.2 sections 4.2, 4.3.4, 4.6.4 PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+5 Inter-PSP Business Days); EPC016-06 2025 v1.2 section 4.6.4 PT-04.04, PT-04.06, PT-04.08 (re-presented rejects keep their sequence type); EPC016-06 2025 v1.2 cover note (IMPORTANT MESSAGE), section 0.2 and Annex IV (the version 1.2 entry), sections 4.8.14 AT-E004 and 5.1 (the 15 November 2026 date of v1.1 is removed in v1.2 and no new end date is set); EPC153-22 v2.2 sections 0, 2, 6, 7.1 and 7.2.2 (unstructured addresses stay allowed until a new end date is set; Regulation (EU) 2023/1113 and the non-EEA payer address; the creditor address is optional).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC016-06 2025 v1.2 was issued and took effect on 2026-09-30 and replaces v1.1, which was issued and took effect on 2025-10-05. v1.1 had set 15 November 2026 as the end of unstructured addresses (v1.0 had said 22 November 2026). The EPC decided on 9 September 2026 to delay that end date for all five of its rulebooks and had set no new one in its notice of 10 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). v1.2 takes the date out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV and sets no new one; a word by word comparison with v1.1 on 2026-10-02 found no other change beyond typing corrections. EPC153-22 v2.2, the EPC address guidance effective 2026-09-30, gives the same position for all its payment schemes: unstructured addresses stay allowed until a new end date is set. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); v8.1 is the guidance this entry was read against on 2026-10-02, and its entry for this code names no end date for unstructured addresses. It applies to both SDD rulebooks. The next SDD Core rulebook is due for publication in November 2026 [Unverified].",
+    "source_edition": "EPC173-14 v8.1; EPC016-06 2025 v1.2; EPC153-22 v2.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-0-sdd-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Superseded edition (published 28 November 2024) read from the saved copy and compared word by word with v8.1. The RR03 entry matches v8.1 on code, Reject and Return types, use cases and suggested action, except that v8.0 ties the invalid address case to a November 2026 phase-out deadline and v8.1 names none. Used only to confirm the code and its types and that the superseded wording named only November 2026; the deadline wording is not relied on."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Sections 1 to 3 read from the saved copy of v8.1 (published 30 September 2026) and checked against the record, in its order. Supports: the code is a Reject and Return code under both SDD rulebooks; the cases are a missing creditor name with the address optional, and a creditor address format that is invalid or no longer allowed; this edition names no end date or month for unstructured addresses; the suggested creditor steps are to complete the creditor name and to contact the Creditor PSP; the code cannot be used in certain SEPA countries for data protection reasons, with MS03 named as the alternative and the countries not named. A full word comparison with v8.0 found the RR02 and RR03 wording as the only content change, v8.0 having tied the address case to a November 2026 deadline. Does not set any reject or return timing and names no regulation behind the name requirement."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of 2025 version 1.1 (effective 5 October 2025) by a full word comparison with version 1.2. The reject, return, settlement-timing, re-presentation and creditor-address sections used for RR03 (4.2, 4.3.4, 4.4, PT-04.04 to PT-04.10, 4.7.4, 4.8.14, 4.8.37 to 4.8.39) read the same in both. Supports that version 1.1 set 15 November 2026 as the end date for unstructured addresses, in the cover note and in the notes under AT-E004 and AT-P005, Annex IV recording that version 1.1 moved it from 22 November 2026. Does not name any regulation behind the name requirement or the countries where data protection law bars this code."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc-news-address-format-migration-2026-09-10",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved page text of the EPC news item of 10 September 2026. Supports: the board decided on 9 September 2026 to delay the 15 November 2026 end date of unstructured addresses under all five EPC payment scheme rulebooks, support for them continues past that date, a new date is to be set when the board reconvenes in October 2026, revised documentation is due by October 2026 at the latest, and the EPC still recommends moving to structured addresses. Does not name the five rulebooks, does not mention reason codes and says nothing of any decision taken after 10 September 2026."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of 2025 version 1.2 (issued and effective 30 September 2026). Supports, in the record order: regulatory reason is a reason for a Reject by the CSM or Debtor PSP and for a Return by the Debtor PSP (4.8.37 AT-R002, 4.8.39 AT-R004); a Reject happens before inter-PSP settlement and a CSM acts on receipt or on later days its own rules set (4.4, PT-04.06, PT-04.08); a Return is made by the Debtor PSP and must settle by D+5 Inter-PSP Business Days (4.2, 4.3.4, PT-04.10); a corrected rejected collection keeps its one-off or recurrent type (PT-04.04, PT-04.06, PT-04.08); the creditor address is optional (4.7.4, 4.8.14 AT-E004); 5.1 requires participants to comply with the Regulation on information accompanying transfers of funds; version 1.2 removed the 15 November 2026 end date from the cover note, the 0.2 change history, the notes under AT-E004 and AT-P005 and Annex IV and set no new date, with no other change beyond typing, layout and an Annex II placeholder page found by a full word comparison with version 1.1. Does not address the data protection restriction, which sits in the guidance, and names no regulation behind the creditor name requirement."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc153-22-v2-2-provision-of-addresses",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of EPC153-22 v2.2 (issued and effective 30 September 2026). Supports: no end date for unstructured addresses is set under the EPC schemes, the 15 November 2026 date having been taken out (document information and important message); unstructured addresses stay allowed until a date is set and only structured and hybrid ones after it, when an unstructured one leads to rejects (sections 2, 6.2, 6.3); the EPC recommends starting the move to structured addresses now (6.5); Regulation (EU) 2023/1113 is the legal source of the payer address duty where a PSP is in a SEPA country outside the EEA (7.1); for SDD collections the creditor address is optional and a collection settled after the end date with an unstructured address must be rejected or returned (7.2.2). Does not address reason codes, return windows or retry rules, and names no regulation behind the creditor name requirement."
+      }
+    ]
+  }
+}

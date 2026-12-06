@@ -1,0 +1,50 @@
+{
+  "uid": "us-ach:rule.r11-corrected-entry",
+  "id": "rule.r11-corrected-entry",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Corrected entry after an R11 return",
+  "statement": "After an R11 return the Originator may fix the error and send a new entry that matches the authorization. Sent within 60 days of the return, that entry is not treated as a reinitiation.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 60,
+      "unit": "calendar_day",
+      "from": "settlement_date",
+      "text": "within 60 days of the R11 return"
+    }
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-differentiating-unauthorized-return-reasons"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the retry guidance of us-ach:R11 by the 2026-09 Orca Core migration; the claim is theirs. The sources are those its relations name.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2020-04-01",
+    "effective_to": null,
+    "effective_note": "Came with the repurposed R11, effective 2020-04-01, per us-ach:R11.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Technical section and the FAQ on follow-up actions after an R11 return, read in full 2026-10-21. Supports an Originator correcting the underlying error and sending a new entry that conforms to the authorization without a fresh authorization, the new entry being originated within 60 days of the settlement date of the R11 return, the new entry not counting as a reinitiated entry once corrected, and the 2020-04-01 date from which R11 took its new purpose."
+      }
+    ]
+  }
+}

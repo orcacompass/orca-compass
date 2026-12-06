@@ -1,0 +1,81 @@
+{
+  "uid": "ca-lynx:rule.messages-localinstrument-sets-the-mechanism-and-lsm-priority",
+  "id": "rule.messages-localinstrument-sets-the-mechanism-and-lsm-priority",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "The payload names the mechanism and any LSM priority, and may set a later release time",
+  "statement": "The sender steers settlement from inside the payload. The first character of the LocalInstrument element picks the mechanism (1 for the UPM, 2 for the LSM, R for the RCM); for the LSM only, two more digits may set a priority of 01, 03 or 05, so 2, 201, 203 and 205 are the LSM values. In Settlement Window 2 the only accepted value is 1, which then means the RTM. Any other value, or none, gets the message rejected. Priorities run from 1, the highest, to 99, the lowest; 99 is the default and the only priority in the UPM and the RCM, and Lynx settles queued payments and releases held ones in priority order [Inference: Orca reads the default as applying to an LSM payment that names no priority]. The sender may also use the settlement time request (its FromTime element) to have Lynx hold the payment and release it from a stated time later in the same cycle.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+      "section": "Lynx Message Requirements (b) Request PayLoad; Lynx Business Validation Rules, LocalInstrument Validation"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-003-system-parameters",
+      "section": "s.2.2, Priorities and its footnote"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+      "section": "ss.27(2), 30(2)(a)(i)"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.reserved-collateral-payment"
+    }
+  ],
+  "basis": {
+    "sources": "TSP-005 Lynx Message Requirements (b) Request PayLoad; Lynx Business Validation Rules, LocalInstrument Validation; TSP-003 s.2.2, Priorities and its footnote; By-law No. 9 ss.27(2), 30(2)(a)(i), read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24; TSP-003, Lynx System Parameters, implemented 2021-08-29, three amendments, the last effective 2025-11-24; Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read TSP-005 Request PayLoad section (pp.5 to 6) and the LocalInstrument validation row (p.11), 2025 edition, last amendment effective 2025-11-24. Supports: the first LocalInstrument character picks the mechanism (1 UPM, 2 LSM, R RCM); only for the LSM do two further characters carry a priority, giving accepted values 2, 201, 203 and 205; in Settlement Window 2 the only valid value is 1, which sends the payment to the RTM; any other value or a blank is rejected; the settlement time request (FromTime) lets the sender have the payment released from a later time in the same cycle. The default-priority wording is not in this document."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-003-system-parameters",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read TSP-003 s.2.2 parameter table, priorities row and its footnote, 2025 edition, last amendment effective 2025-11-24. Supports: UPM and RCM carry only priority 99; LSM carries 01, 03, 05 and 99; 99 is the default; 1 is highest and 99 lowest; queued payments settle, and held payments are released, in priority order. The TSP says the default is assigned to payments sent through Swift; it does not say in terms that the default fills an LSM payment naming no priority, so that reading stays Orca's own inference as the record flags. No Minimum Liquidity Requirement figure is used by the record."
+      },
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read By-law No. 9 ss.27(2) and 30(2)(a)(i), Justice Laws text current to 2026-09-30. Supports: the sending participant must designate the settlement mechanism in the payment message, and settlement instructions are sent to the conditional release mechanism when the sender directs a transfer at a later time in the cycle. The By-law does not mention LocalInstrument or priority levels."
+      }
+    ]
+  }
+}

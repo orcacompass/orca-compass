@@ -1,0 +1,103 @@
+{
+  "uid": "us-ach:rule.iat-party-information-every-entry",
+  "id": "rule.iat-party-information-every-entry",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Party information every IAT must carry",
+  "statement": "Every IAT must carry the party details that the Bank Secrecy Act Travel Rule requires of funds transfers, whatever the amount: Nacha applies it to all IAT, not only above the Travel Rule's $3,000 threshold. The seven mandatory addenda (types 10 to 16) hold the reason for payment (a three character code in the transaction type code field of the first addendum); the receiving bank and the originating bank, each with name, identifier and branch country; and both end parties, originator and receiver, with name and physical address, which OFAC asked for. Foreign correspondent bank details are a separate matter on which the sources differ: Nacha's FAQ puts them in the optional type 18 addenda (up to five, sharing the twelve-addenda cap with remittance addenda), while the Federal Reserve's IAT FAQ lists a correspondent bank among the data in the mandatory addenda; the Nacha reading is followed here. For an inbound IAT the fourth addendum describes the foreign originating bank, while the US ODFI or Gateway is named in the batch header. Countries are written as two letter ISO 3166-1 codes. A date of birth field is added from 2027-03-19 (see its own Rule).",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-faqs-web",
+      "section": "General: Travel Rule information"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-faqs-2021-03-09",
+      "section": "questions 12, 20, 73, 74, 77 and 79"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-iat-faqs",
+      "section": "Format Questions: mandatory addenda data elements, and the transaction type code field"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-executive-summary-2008-07-31",
+      "section": "pages 2 and 3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.ofac-letters-to-nacha-1997-2004",
+      "section": "letter of 2004-11-09, page 1"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-date-of-birth-field-from-2027"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from the public sources its sourced_from links name, each opened and read that day; the Nacha Operating Rules themselves were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2009-09-18",
+    "effective_to": null,
+    "effective_note": "IAT rules in force since 2009-09-18, per Nacha's 2008 executive summary; no later change to this point identified in the sources read.",
+    "source_edition": "Nacha IAT FAQs (web page dated 2021-05-19; PDF revised 2021-03-09), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Question 12 applies Travel Rule information to every IAT whatever the amount; question 20 says OFAC asked for a physical address in the entry. Questions 66 and 67 make the first seven addenda mandatory (type codes 10 to 16) and the remaining five optional, split between foreign correspondent addenda (type 18) and at most two remittance addenda (type 17), five in all. Question 73 puts the reason for payment in the transaction type code field of the first addendum; question 74 says the fourth addendum describes the foreign originating bank on an inbound entry, with the US ODFI or Gateway in the batch header; questions 77 and 79 set two letter ISO 3166-1 alpha-2 country codes. Question 80 covers the identifier qualifier for the originating and receiving banks."
+      },
+      {
+        "source": "us-ach:src.frb-iat-faqs",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Format Question 1 lists the data elements of the mandatory addenda as originator and beneficiary name and address, originating, receiving and foreign correspondent bank name, identifier and branch code, and reason for payment, so it places the correspondent bank among the mandatory data where Nacha FAQ questions 66 and 67 treat it as optional type 18 addenda; the statement records this difference and follows Nacha. Format Question 6 says the transaction type code field is required and carries the three character reason for payment. Format Question 2 says the correspondent addendum relates to the foreign originating bank's correspondent and is used only on inbound items. Format Question 4 sets two letter alpha country codes."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-executive-summary-2008-07-31",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Pages 2 and 3 say the IAT format carries the Travel Rule data as requested by OFAC, with seven required addenda, two optional remittance addenda and up to five correspondent bank addenda. That summary calls the correspondent bank addenda required, which sits oddly with the later FAQ treating them as optional; the 2021 FAQ is the newer text and the statement follows it. The rules took effect for readiness on 2009-09-18."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-web",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The web page answers the Travel Rule question by saying the Nacha rules require the information on every IAT entry although the Bank Secrecy Act itself applies only above 3,000 dollars. It also says the seven mandatory addenda are required on an IAT prenotification. It does not carry the addenda allocation or country code questions that the March 2021 PDF holds."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-rules-changes-2026-06-12",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Supports the closing sentence only: a new field is added to the IAT format on 2027-03-19, optional to populate, and every financial institution must be ready to receive it. The page is a news post, not a rule page."
+      }
+    ]
+  }
+}

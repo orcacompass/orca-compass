@@ -1,0 +1,80 @@
+{
+  "uid": "ph-instapay:recall",
+  "id": "recall",
+  "rail": "ph-instapay",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a sender cancel or recall an InstaPay transfer after it is sent?",
+  "statement": "No public rule gives an InstaPay sender a right to cancel or recall a transfer once it is credited. What exists depends on why the sender wants it back. A transfer the sender keyed to the wrong account or for the wrong amount is an erroneous transaction: the sender reports it to their own institution, both institutions must make reasonable efforts to recover it [Inference: in practice recovery turns on the receiver's agreement, since no text read lets an institution debit a mistaken credit without it]. A transfer the sender did not authorize, or was tricked into, is a disputed transaction under the anti-scam law: the institutions may hold the funds for up to 30 days in all while they verify (only a court can extend that), and send them back on the payee's written waiver or a reasonable conclusion that the funds are tainted. Neither route is a scheme recall message.",
+  "rules": [
+    "ph-instapay:rule.recall-no-cancellation-once-sent",
+    "ph-instapay:rule.recall-wrong-account-or-wrong-amount",
+    "ph-instapay:rule.recall-the-receivers-consent-decides",
+    "ph-instapay:rule.recall-account-number-matching-is-enough",
+    "ph-instapay:rule.recall-unauthorized-or-scam-transfers-hold-and-verify",
+    "ph-instapay:rule.recall-the-payee-can-challenge-a-hold",
+    "ph-instapay:rule.recall-the-rtgs-recall-is-not-an-instapay-recall"
+  ],
+  "exceptions": [
+    "The anti-scam hold does not apply to erroneous transactions (MORPS sec. 1105.2).",
+    "Held funds already withdrawn or moved on cannot be held; the institutions report what remains and trace onward transfers (MORPS sec. 1105.8).",
+    "A person who reports a transfer as disputed maliciously or in bad faith can be criminally liable under RA 12010 (MORPS sec. 1105.24).",
+    "The InstaPay operating guidelines may contain an interbank recovery procedure for erroneous transfers; they are not public [Unverified]."
+  ],
+  "applies_to": "InstaPay transfers already credited to the payee, where the sender wants the money back because of a keying error, an unauthorized debit or a scam",
+  "caveat": "Tell a sender who mistyped an account number that recovery is an effort, not a right. Tell a scam victim to report at once through the bank's fraud channel: a hold can catch only funds still in an account along the chain, since the initial holding request can reach the receiving institution and any later institution the funds moved to, but not money already withdrawn.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ph-instapay:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:recall"
+    }
+  ],
+  "basis": {
+    "sources": "BSP InstaPay FAQ, March 2021 (https://www.bsp.gov.ph/PaymentAndSettlement/FAQ_Instapay.pdf); BSP Circular No. 1160, 2022 (https://www.bsp.gov.ph/Regulations/Issuances/2022/1160.pdf), MORB sec. 1003; BSP Circular No. 1195 (2024) glossary; BSP Circular No. 980 (2017); BSP Manual of Regulations for Payment Systems, updated December 2025 (https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf), secs. 201.4 and 1105; BSP ISO 20022 rulebook v1.6 scope. Read 2026-09-18. RA 12010 itself was not read. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail lines 1, 3, 4 and 5 followed the clause order of Circular No. 1160 (MORB sec. 1003, Erroneous Transactions), Circular No. 980 item c(3), and MORPS secs. 1105.6 to 1105.11, 1105.14 and 1105.19; each was read beside the section it cites, fetched from bsp.gov.ph and read again on 2026-10-11, and rewritten in Orca's own structure. Line 4 said the held amount goes back if verification supports the claim; MORPS sec. 1105.19 item c sends it back on a reasonable conclusion that the funds are tainted (muling, illegal sources, social engineering, no economic purpose or similar), and the line now says so. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited by fixer F56 on 2026-10-12 to meet the V29 finding (the statement said in practice money comes back only if the receiver agrees, unmarked, and the caveat said the hold catches only funds still in the receiving account), from MORPS (updated December 2025) secs. 1105.5, 1105.7, 1105.8 and 1105.19, Circular No. 1160 MORB sec. 1003 (erroneous transactions) and the BSP InstaPay FAQ, fetched again that day by a plain compressed request; the edited sentences are in Orca's own structure. The record was and stays draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-06-10",
+    "effective_to": null,
+    "effective_note": "The hold and verification rules are Circular No. 1215, dated 2025-06-10 per MORPS; its industry protocol had one year from effectivity to become fully operational. The erroneous transaction route is Circular No. 1160 (2022). The effectivity date of Circular No. 1215 is not established here [Unverified].",
+    "source_edition": "MORPS updated December 2025; BSP Circulars 980, 1160, 1195, 1215; BSP InstaPay FAQ March 2021",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-instapay:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the 5 plus 25 day hold structure and 30 day cap at secs 1105.5, 1105.7 and 1105.10, the payee's right to challenge a hold at sec 1105.14, and that the ISO 20022 rulebook's cancellation and recall messages govern the RTGS, not InstaPay, per the rulebook's own scope."
+      },
+      {
+        "source": "ph-instapay:src.bsp-circular-1160-financial-consumer-protection",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms erroneous transaction handling: the sender reports to their own institution, the OFI informs the RFI where they differ, and both make reasonable efforts to recover the funds."
+      }
+    ]
+  }
+}

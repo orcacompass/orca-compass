@@ -1,0 +1,136 @@
+{
+  "uid": "sepa-sct:FRAD",
+  "id": "FRAD",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "Fraudulently originated credit transfer",
+  "group": "authorization",
+  "summary": "Recall reason: the Originator or Originator PSP found the transfer was originated by fraud and asks for the funds back. Allowed up to 13 months after execution.",
+  "triggers": [
+    "The Originator says it was the victim of a fraudulently executed transfer",
+    "Fraudsters manipulated the Originator PSP's SCT applications or systems to send transfers"
+  ],
+  "actions": [
+    "Originator PSP to send the Recall within 13 months of the execution date, optionally with further details in AT-R052",
+    "Expect FOCR or a negative answer within 15 Banking Business Days of receipt",
+    "Set up controls against such fraud"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Only one Recall per transfer, and none after the Beneficiary PSP has answered (section 4.3.2.3). If no answer arrives in 15 Banking Business Days, the Originator PSP may send a Request for Status Update instead."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "A Recall is a request, not a right: the Beneficiary PSP may answer negatively, and depending on national law or its contract may need the Beneficiary's consent to debit the account (CT-02.03). The Beneficiary PSP is not obliged to act on the extra details in AT-R052. Fraud is the only Recall reason with a 13-month limit; duplicates and technical problems allow 10 Banking Business Days. Payer rights for unauthorised transfers under payment services law sit outside this scheme procedure [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.negative-answer-to-a-recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.positive-answer-to-a-recall"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.originator-psp-on-its-own-initiative-or-at-the-originators-request",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.recall-for-fraud-within-13-months-of-execution",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.negative-answer-to-a-recall-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.positive-answer-to-a-recall-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:DUPL"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:TECH"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:FOCR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:CUST"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:NOAS"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:LEGL"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.0 section 3, entry for FRAD (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC125-05 2025 v1.1 section 4.3.2.3, CT-02.00 to CT-02.07 and 4.6.1 AT-R051, AT-R052 (recall: three permitted reasons; 10 Banking Business Days, or 13 months for fraud, after the execution date; one Recall per transfer); EPC125-05 2025 v1.1 section 4.3.2.3, CT-02.03, CT-02.03R, CT-02-04 and 4.5.6 DS-06, 4.6.1 AT-R054 to AT-R057 (response to a Recall: Beneficiary PSP, within 15 Banking Business Days of receipt); EPC125-05 2025 v1.1 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out, setting 15 November 2026 as the date. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC125-05 SEPA Credit Transfer Rulebook 2025 version 1.1, read in the saved PDF and compared with version 1.2, which has the same text in the sections used. Section 4.3.2.3 (CT-02.00 to CT-02.07) supports a Recall coming only from the Originator PSP, fraud being the only Recall reason with a 13-month limit after execution (the other two reasons allow 10 Banking Business Days), one Recall per transfer with none after an answer, the 15 Banking Business Day answer, a fee being possible on a positive answer, the Beneficiary's authorisation possibly being needed depending on national law or contract, and the Request for Status Update when no answer arrives in time. Section 4.6.1 AT-R051 lists the Recall reason, AT-R052 supports the optional extra details on fraud that the Beneficiary PSP need not act on, and AT-R057 lists the refusal reasons. The glossary supports a Banking Business Day being a T2 day. The rulebook names reasons, not ISO codes, so the code itself rests on the guidance note."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC135-18 version 6.1 (published 30 September 2026), section 3, entry for FRAD, supports the meaning (fraudulently originated transfer), recall as its only type, the two triggers (the Originator says it was a fraud victim; fraudsters manipulated the Originator PSP's SCT applications or systems) and the action of putting controls in place. The entry for FOCR supports the positive answer to expect. The 13-month limit, the answer window and the other limits come from the rulebook note, not from this guidance."
+      }
+    ]
+  }
+}

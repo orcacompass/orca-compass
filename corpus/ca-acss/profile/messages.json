@@ -1,0 +1,94 @@
+{
+  "uid": "ca-acss:messages",
+  "id": "messages",
+  "rail": "ca-acss",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What files and messages carry AFT payments and returns?",
+  "statement": "AFT runs in two formats side by side. The older one is the Standard 005 file of fixed-length records, governed by Rule F1; the newer one is ISO 20022 messages, governed by Rule F4 and Payments Canada's ISO AFT Usage Guidelines. In both, a return carries a three-digit Standard 007 reason code, and every payment carries a three-digit transaction code telling the customer what kind of payment it is.",
+  "rules": [
+    "ca-acss:rule.messages-two-formats-two-rules",
+    "ca-acss:rule.messages-what-the-standard-005-records-do",
+    "ca-acss:rule.messages-where-the-return-code-sits-in-a-standard-005",
+    "ca-acss:rule.messages-where-the-return-code-sits-in-an-iso-return",
+    "ca-acss:rule.messages-correction-and-account-change-messages-have-iso",
+    "ca-acss:rule.messages-transaction-codes-tell-the-customer-what-the"
+  ],
+  "exceptions": [
+    "The ISO AFT Usage Guidelines Part C code list (2017) omits 990 and gives 912 the wrong label; Standard 007 governs.",
+    "Only Part C of the ISO AFT Usage Guidelines was read. The message identifiers of Parts A, B, D and E are not asserted [Unverified].",
+    "Paper PADs travel as paper items under the A rules and Standard 006, not as AFT, and stop being exchangeable on 2028-12-01 (Rule H1, s.2 note and s.20(b))."
+  ],
+  "applies_to": "Canadian dollar AFT exchanged between direct clearers in Standard 005 files or ISO 20022 AFT messages",
+  "caveat": null,
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ca-acss:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:900"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:915"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:922"
+    }
+  ],
+  "basis": {
+    "sources": "Payments Canada Standard 005, as amended in force 2024-07-22, Sections B and D (record purposes and data element dictionary); Payments Canada Standard 007, amendment 10 in force 2026-07-03 paras 1 to 5; Payments Canada Rule F1, as amended in force 2026-07-27 definitions, Introduction and Scope; Payments Canada Rule F4, as amended in force 2026-07-27 Part III; Payments Canada ISO AFT Usage Guidelines Part C (Payment Return), portfolio dated 2017-01-31; Payments Canada Rule H1, as amended in force 2026-07-27 s.20. Payments Canada PDFs fetched 2026-09-18 with a plain compressed GET and read with pypdf. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail line 1 listed the Standard 005 logical record types in the standard's own order and detail line 5 tracked its 'Transaction Type' entry clause by clause; each was read beside the section it cites in Payments Canada Standard 005 (amendment 23, in force 2024-07-22), Standard 007 (amendment 10, in force 2026-07-03) and Rule H1 (amendment 13, in force 2026-07-27), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. Line 1 now also says which records I and J send back (Standard 005, record types I and J). The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The provisions cited are in the editions listed in source_edition, which were the posted versions on 2026-09-18; Payments Canada's rules index states that posted versions are those in force. The date each provision first applied was not established [Unverified]. ISO 20022 AFT formats were admitted by amendments in force 2016-04-18 (Rule F1 and Rule H1 amendment lists).",
+    "source_edition": "Payments Canada Standard 005, as amended in force 2024-07-22; Payments Canada Standard 007, amendment 10 in force 2026-07-03; Payments Canada Rule F1, as amended in force 2026-07-27; Payments Canada Rule F4, as amended in force 2026-07-27; Payments Canada ISO AFT Usage Guidelines Part C (Payment Return), portfolio dated 2017-01-31",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Section C supports each record type's job: A opens and Z closes a payment file, C carries deposits, D carries pre-authorized debits, E and F reverse C and D as error corrections, I and J return credit-side and debit-side items, and S records sit between U and V in a separate notice of change file. The data element dictionary supports the transaction type being chosen by the originator and passed on unchanged, the 900-series code being carried in that field on I and J records, and the original code moving to the stored transaction type field."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Paragraphs 1 and 2 support Standard 007 covering both AFT and ISO AFT payment transactions and being read with Standard 005 and the ISO AFT guidelines. Paragraphs 3 and 4 support the three-digit transaction code chosen by the payment originator to identify the payment type, and paragraphs 5 and 6 the three-digit 900-series return reason codes. Does not address the ISO message identifiers."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "The Introduction and Scope support Rule F1 governing AFT exchanged as Standard 005 files and pointing ISO AFT to Rule F4. The definitions support the Return Reason Code and Transaction Code being three-digit codes defined in Standard 007, and the error correction and notice of change having ISO equivalents. Part III supports a return carrying a Standard 007 code."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f4",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "The Scope section supports Rule F4 governing ISO AFT transactions built to the ISO AFT Usage Guidelines and sending Standard 005 traffic to Rule F1. Part III supports ISO returns carrying a Standard 007 return reason code, and ISO payment reversals refused by customers being returned under 915 or 922."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-iso-aft-usage-guidelines-part-c",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Sections 5.82 and 6.20 support the return being a restricted pacs.004.001.06 with the Standard 007 code in the proprietary reason element, drawn from a Payments Canada list, and the external code element removed. The list ends at 922, so it omits 990, and it shows code 912 under a name carrying 915, which supports the exception about the 2017 list. Only Part C was read."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Section 20 supports transaction types marking Business, Cash Management and opted-out Funds Transfer PADs, and paper PADs travelling under the A rules and Standard 006. The note to section 2 supports paper PADs ceasing to be exchangeable on 2028-12-01."
+      }
+    ]
+  }
+}

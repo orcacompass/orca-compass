@@ -1,0 +1,126 @@
+{
+  "uid": "us-ach:R52",
+  "id": "R52",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Stop payment on item related to RCK entry",
+  "group": "check-conversion",
+  "summary": "The payer had stopped payment on the paper check that your re-presented check entry (RCK) collects, and the receiving institution applied that stop to the RCK entry.",
+  "triggers": [
+    "The payer stopped the check after it bounced, intending to pay another way or not at all [Unverified: no source read gives the payer's reason]",
+    "The payer disputes the purchase the check paid for [Unverified: no source read gives the payer's reason]",
+    "A stop placed before the first presentment was still in force when the RCK entry arrived [Inference]"
+  ],
+  "actions": [
+    "Stop electronic re-presentment of this check. The stop order blocks it",
+    "Contact the payer. The check was already returned once for funds, so you now have a bounced check with a stop on it: a collections matter",
+    "Review your RCK eligibility screening. Items with a stop payment on file should not be sent as RCK [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the RCK entry. Collect through other means, subject to the stop order and any dispute."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "consumer",
+    "transaction_types": [
+      "us-ach:txn.rck"
+    ],
+    "excludes": [],
+    "text": "RCK debit to a consumer account (CBS Bank lists R52 as consumer)"
+  },
+  "caveat": "Public guides describe R52 as an extended return, and at least one gives the window as 60 banking days rather than calendar days. Whether a receiver statement is required for the extended window is not confirmed here. R52 is not among the codes Nacha lists for the unauthorized return rate. Nacha's overall return rate level covers debit entries excluding RCK entries, so an R52 on an RCK entry is outside it. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.rck"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R08"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R38"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R50"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted mostly from general knowledge. Nacha Operating Rules, RCK rules and return reason code definitions (not consulted). BMO ACH Return Reason Codes guide, May 2025 (secondary), for R52 as an RCK-only extended return. Modern Treasury return code reference (secondary), which gives a 60 banking day window. Nacha, How to Calculate Unauthorized Return Rate (https://www.nacha.org/system/files/2024-01/Calculate_Unauthorized_Return_Rate.pdf), for R52 falling outside the unauthorized code list.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 4 RCK table R52 row supports the stop payment on the item behind an RCK entry, consumer scope, the 60 calendar day window, and no written statement requirement. Page 1 key defines the window."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "RCK table R52 row supports the stop payment meaning, consumer scope and a 60 calendar day window."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 4 R52 row supports RCK-only use, the receiving bank determining that a stop exists on the item, and extended return treatment."
+      },
+      {
+        "source": "us-ach:src.modern-treasury-ach-return-code-reference",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the caveat: this reference lists R52 as consumer with a 60 banking day window, which differs from the calendar day windows in the bank guides."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-network-risk-and-enforcement-topics",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the caveat that R52 is outside the unauthorized return rate: the threshold page names a different set of codes."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the caveat that the overall return rate level leaves out RCK entries, so an R52 on an RCK entry is outside it."
+      },
+      {
+        "source": "us-ach:src.modern-treasury-sec-code-rck",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the premise used in the actions that an RCK entry re-presents a paper check that earlier came back for insufficient funds."
+      }
+    ]
+  }
+}

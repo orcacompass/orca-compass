@@ -1,0 +1,98 @@
+{
+  "uid": "ca-acss:990",
+  "id": "990",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Institution in default",
+  "group": "network",
+  "summary": "The item involves an institution that has failed to settle in the ACSS, so it is sent back or dropped under the default rules instead of being posted. [Inference] The code marks items caught by a default; neither default rule names it.",
+  "triggers": [
+    "A direct clearer could not settle its net debit position or failed to pledge required collateral, and the Bank of Canada gave notice of default (Rule L1 s.3(f) and s.4, which refer to By-law No. 3 s.53(1) and (2); the By-law was read 2026-10-18 and sets the same two grounds: a settlement shortfall left without a sufficient advance, or a missed collateral pledge)",
+    "A clearing agent declared default of an indirect clearer it clears for, because a shortfall in that clearer's settlement account blocked settlement (Rule L2 s.3(a) and s.5)"
+  ],
+  "actions": [
+    "Items of the cycle in which the default was declared still settle, but who stands behind them depends on which kind of clearer failed. For a direct clearer, the surviving direct clearers fund the shortfall through Default Contributions, capped in total at the ACSS collateral pool less the defaulter's pledge, and any remainder is met by Additional Contributions from them and the Bank of Canada (Rule L1 ss.11(a) and 13, Appendix 2). For an indirect clearer, settlement of that cycle's items rests on the clearing agent that declared the default, and only for the items it cleared for the failed clearer (Rule L2 s.9)",
+    "Direct clearer in default: obligations from items involving it for any ACSS cycle after the default cycle are not cleared or settled through the ACSS (Rule L1 s.11(b)). Separately, members are allowed to purge items involving it that are value-dated after the day of default (s.11(c)); the two provisions are worded differently and the rule does not say they cover the same set",
+    "Indirect clearer in default: only items sent to the clearing agent that declared the default, and value-dated for a later cycle, must be purged, and the rule reaches only items that agent processed where the clearer has more than one agent (Rule L2 ss.4 and 10(a)); the rule does not say that later-cycle items sent elsewhere stop clearing",
+    "After either default, a listing of what was purged must reach the liquidator or trustee; neither rule says who sends it (Rule L1 s.11(c); Rule L2 s.10(b))",
+    "After a direct clearer's default, recourse for the later-cycle items lies outside the rules, for example against the estate of the defaulted institution (Rule L1 s.11(b)) [Inference as to the route]",
+    "For a payor or payee, the payment has not happened; arrange another way to pay [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not through the ACSS: once notified of the default, each member has its branches, and any indirect clearers it clears for, stop taking in for clearing any item that would move money to or from the failed institution, and blocks its exchanges with it (Rule L1 ss.8 and 9; Rule L2 s.8)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT credits and debits exchanged with a direct or indirect clearer in default"
+  },
+  "caveat": "Neither Rule L1 nor Rule L2 mentions code 990; the link rests on Standard 007's default category and the default heading of Rule F1 [Inference]. The ISO AFT Usage Guidelines Part C code list (portfolio dated 2017-01-31) omits 990, so how it travels in an ISO AFT return is [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return-or-reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.surviving-institution-holding-the-item",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.items-of-a-defaulted-clearer-under-l1-and-l2"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:900"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 para 6 (category 990) and Appendix I; Rule F1 Part V, 'Default'; Rule L1 ss.3, 4, 7, 8, 11 and 13 (latest amendment in force 2026-02-09); Rule L2 ss.3, 5, 8, 9 and 10 (latest amendment in force 2025-11-24); ISO AFT Usage Guidelines Part C, datatype CPA_ReturnReasonCodesList. Payments Canada PDFs read 2026-09-18. By-law No. 3 was not read. Restated 2026-10-11 under the cite-do-not-reproduce rule: actions 0 and 1 followed Rule L1 ss.11 and 13 in order and the retry rule used the default rules' own phrase for the items affected; each was read beside the section it cites in Payments Canada Rule L1 (amendment 14, in force 2026-02-09) and Rule L2 (amendment 8, in force 2025-11-24), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. Action 1 said members may purge later-cycle items under both default rules; Rule L2 s.10 requires the purge on an indirect clearer's default. Action 0 restated 2026-10-11 (F45) after reading Rule L1 and Rule L2 in full, fetched from payments.ca that day: it gave Bank of Canada and survivor funding for every default, where that is Rule L1's scheme for a direct clearer and Rule L2 s.9 puts the default cycle of an indirect clearer on its clearing agent; it now also says the collateral pool cap holds for Default Contributions only. Edited 2026-10-11 (F47) after rereading Rule L1 s.11 and Rule L2 ss.4, 9 and 10, fetched from payments.ca that day: the later-cycle action is split by kind of default, since Rule L1 s.11(b) stops clearing for a direct clearer's items while Rule L2 s.10(a) only requires a purge of items sent to the declaring clearing agent. The record stays draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited 2026-10-18 (fixer) after rereading Rule L1 s.11(b) and (c) and Rule L2 s.10(b), fetched that day: action 1 treated the cycle-after-default stop and the day-after-default purge permission as one set, and action 3 named the members as the senders of the purge listing, which neither rule says. Trigger 0 lost its not-read marker after Canadian Payments Association By-law No. 3 s.53 (SOR/2003-346, Justice Laws text current to 2026-09-30) was read; the By-law has no source record in the corpus. The record returns to draft until a validator checks it.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22; Rule L1 as amended in force 2026-02-09; Rule L2 as amended in force 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-rule-l1",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Read in full at the 2026-02-09 edition. Sections 3(f) and 4 support the two direct clearer default grounds and the Bank of Canada notice. Section 11(a) supports the default cycle settling under the By-law, section 13 and Appendix II the collateral pool cap on Default Contributions and the Additional Contributions from survivors and the Bank of Canada, section 11(b) the later cycle obligations not clearing and recourse outside the rules, section 11(c) the permitted purge and the listings going to the liquidator or trustee with no sender named, and sections 8 and 9 the stop on acceptance and the blocking of exchanges. By-law No. 3 section 53(1) and (2) on Justice Laws (SOR/2003-346, current to 2026-09-30) supports the settlement shortfall ground and the missed collateral pledge ground, and section 57(3) the cap; it has no source record and is checked here only."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-l2-procedures-pertaining-to-the-default",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Read in full at the 2025-11-24 edition. Sections 3(a) and 5 support the indirect clearer default and the clearing agent declaring it. Section 9 supports settlement of the default cycle resting on the declaring clearing agent for the items it cleared. Section 4 supports the Rule reaching only items processed by the declaring agent where the clearer has several agents, section 10(a) the required purge of later-valued items sent to that agent, section 10(b) the listings going to the liquidator or trustee with no sender named, and section 8 the stop on acceptance and blocking of exchanges."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Part V default paragraph supports handing returns and rejects after a default to Rule L1 for a direct clearer and Rule L2 for an indirect clearer. Neither Rule nor that paragraph names code 990, as the caveat says."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Paragraph 6 and Appendix I place 990 alone in the default category, which supports the meaning and the mapping marked as an inference in the summary."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-iso-aft-usage-guidelines-part-c",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v23-2026-10-11",
+        "notes": "Read the portfolio updated 2017-01-31, section 6.20 on the return reason code datatype. Supports the caveat that this datatype lists the codes 900 to 922 without a 990 entry. Does not say how a default return travels in an ISO message, which the record marks unverified."
+      }
+    ]
+  }
+}

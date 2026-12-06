@@ -1,0 +1,47 @@
+{
+  "uid": "target-tips:exc.investigation",
+  "id": "exc.investigation",
+  "rail": "target-tips",
+  "class": "Exception",
+  "name": "Status investigation by the originator side",
+  "summary": "For the rare case where no confirmation reached the originator side after the time-out, it can ask TIPS (pacs.028) for the last status report TIPS produced on one or several of its payments. TIPS accepts the request only after the time-out plus an investigation offset has passed, keeps the data to answer for five calendar days by default, and returns an error for a payment it holds no status report for. A request on a payment still waiting for the beneficiary makes TIPS expire that payment instead of answering. For a cross-currency payment the investigation covers the TIPS leg; a question about the far leg is an Inquiry to the Leg Exit PSP instead.",
+  "money_moves": false,
+  "outcome": "No money moves. The originator side gets the payment's final status, or an error if TIPS has none; a payment still pending is ended as expired.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "target-tips:role.originator-side"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.5.2 (Table 14), 1.5.2.4, 1.7.1 (Table 19) and 2.2.1.1"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:exc.reject-in-reply-to-a-status-investigation"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV sections 1.5.2 (Table 14, Investigation), 1.5.2.4 (who may investigate, five calendar days, availability only after time-out plus offset, investigation against inquiry), 1.7.1 (Table 19: Retention Period 5, Investigation Offset 2,000 ms, cross-currency offset 5,000 ms) and 2.2.1.1 (an investigation on a pending payment triggers its expiry). Read 2026-10-10.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the procedure; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes the release due in production in late November 2026 [Inference: the investigation procedure is not among the changes the release note lists]. The offset and retention values are system parameters the TIPS Operator can change.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V1 (Sonnet 5.5)",
+        "notes": "Sections 1.5.2 (Table 14), 1.5.2.4, 1.7.1 (Table 19), 2.2.1.1 and 2.4.1 support the record: only the originator side may investigate, the request is the pacs.028 status request, it is accepted only after the time-out plus the investigation offset, retention is five calendar days by default, an error comes back where no status advice exists, a request on a still reserved payment makes TIPS expire it instead of answering, and a far-leg question on a cross-currency payment is an Inquiry. Note for later readers: section 2.4.1 describes the waiting period as more than 5 seconds past the time-out while Table 19 lists a 2,000 millisecond offset for euro; the record states no figure in its summary, so no claim is affected."
+      }
+    ]
+  }
+}

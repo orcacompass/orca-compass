@@ -1,0 +1,53 @@
+{
+  "uid": "apple-pay:rule.payment-token-structure",
+  "id": "rule.payment-token-structure",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "The structure of an Apple Pay payment token",
+  "statement": "The Secure Element makes a payment object when an app or website using Apple Pay sends a payment request, and inside it sits the payment token. The token is a plaintext JSON dictionary carrying four keys: data, the encrypted payment data, base64 encoded; header, the version-dependent information needed to decrypt and verify; signature, a detached PKCS number 7 signature over the payment and header data, carrying the signing certificate, its intermediate certificate authority certificate and the signing algorithm; and version. Version reads EC_v1 where the data is encrypted with elliptic curve cryptography and RSA_v1 where it is encrypted with RSA. The Secure Element picks the algorithm from the merchant capabilities the payment request states; most regions use elliptic curve, and RSA is used where regulatory concerns make elliptic curve unavailable. The header carries an optional application data hash, an ephemeral public key for EC_v1 or a wrapped symmetric key for RSA_v1, the hash of the merchant certificate's public key, and the transaction identifier generated on the device.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "Overview; payment token structure; header keys and values"
+    },
+    {
+      "type": "applies_to",
+      "to": "apple-pay:txn.in-app-and-web"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:messages",
+      "note": "The authorisation message the merchant then sends is the network's."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages",
+      "note": "The authorisation message the merchant then sends is the network's."
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, read in full 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The reference carries no date or version, so when this text took effect cannot be given [Unverified].",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the Overview, the payment token structure table and the header keys table from the live documentation data (identical to the copy saved 2026-09-20). Supports, in the record's order: the Secure Element builds a payment object holding the token when a request arrives from an app or site; the token is a plaintext JSON dictionary with the four keys data, header, signature and version, each with the role the record gives; EC_v1 and RSA_v1 mark the two encryption types; the algorithm follows the merchant capabilities in the request, elliptic curve in most regions and RSA where regulatory concerns rule elliptic curve out; the header holds the optional application data hash, the ephemeral public key (EC_v1) or wrapped key (RSA_v1), the merchant certificate public key hash and the device-generated transaction identifier."
+      }
+    ]
+  }
+}

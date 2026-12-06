@@ -1,0 +1,149 @@
+{
+  "uid": "sepa-sct-inst:RR03",
+  "id": "RR03",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Regulatory reason: Beneficiary name or address missing or invalid",
+  "group": "administrative",
+  "summary": "The Beneficiary's name is missing, or its address is in a format no longer allowed.",
+  "triggers": [
+    "The Beneficiary's name is missing (the address is optional)",
+    "The Beneficiary's address format is invalid or no longer allowed; unstructured addresses stay supported until the EPC sets a new end date, since the 15 November 2026 cut-off was postponed on 9 September 2026"
+  ],
+  "actions": [
+    "Originator PSP: complete the Beneficiary's name and send a new transaction"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send a new SCT Inst Transaction with the Beneficiary's name completed. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The guidance notes that data protection law in certain SEPA countries bars this code and names MS03 as the alternative (EPC059-18 v7.1 section 3). It does not name the countries. The guidance reissued on 30 September 2026 (EPC059-18 v7.1) names no end date for unstructured addresses under this code; the earlier v7.0 said only November 2026. Rulebook v1.1 moved the unstructured address cut-off from 22 to 15 November 2026, the EPC then postponed it on 9 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline), and rulebook v1.2, in force from 30 September 2026, removes the cut-off from AT-P005 and AT-E004 without setting a new one. EPC153-22 v2.2 gives the same position, says unstructured addresses stay allowed until a new end date is set, and recommends moving to structured addresses meanwhile.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-of-the-sct-inst-instruction"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.originator-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-of-the-instruction-by-the-originator-psp",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.1 and process step CT-01.02R"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-a-csm-inside-the-maximum-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-the-beneficiary-psp-inside-the-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR01"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:BE04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:MS03"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.1 section 3, entry for RR03; EPC004-16 2025 v1.2 sections 4.3.2.1 (CT-01.05R, CT-01.06R), 4.2.3 B and C (5-second target, 7-second time-out) and 4.6.1 AT-R002 and AT-R004 (who may reject, reject reasons); EPC004-16 2025 v1.2 cover note, section 0.2, AT-P005 and AT-E004 in section 4.6.1 and Annex IV (the 15 November 2026 cut-off of v1.1 is removed in v1.2 with no new date); EPC153-22 v2.2 sections 2, 6 and 7.2.1 (unstructured addresses stay allowed until a new end date is set; the recommendation to move to structured addresses).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.2 was issued and took effect on 2026-09-30 and replaces v1.1, which was issued and took effect on 2025-10-05. v1.1 had set 15 November 2026 as the end of unstructured addresses (v1.0 had said 22 November 2026). The EPC decided on 9 September 2026 to delay that end date for all five of its rulebooks and had set no new one in its notice of 10 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). v1.2 takes the date (and the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV and sets no new one; a word by word comparison with v1.1 on 2026-10-02 found no other change beyond typing corrections. EPC153-22 v2.2, the EPC address guidance effective 2026-09-30, gives the same position for all its payment schemes: unstructured addresses stay allowed until a new end date is set. EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); v7.1 is the guidance this entry was read against on 2026-10-02, and its entry for this code names no end date for unstructured addresses. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified].",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2; EPC153-22 v2.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-10-02",
+        "checked_by": "validator-sonnet-2026-10-02",
+        "notes": "Read from the locally saved copy of the 2025 v1.1 rulebook on 2026-10-02. Confirms regulatory reason as a Reject reason for the Originator PSP, the CSM and the Beneficiary PSP in the AT-R004 value ranges of section 4.6.1, with AT-R002 naming the CSM and the Beneficiary PSP as senders of Reject messages; the duty of the Originator PSP to tell the Originator the reason (section 4.3.2.1); the CT-01.05R and CT-01.06R duties to send a negative confirmation within the maximum execution time; the 5 second target and 7 second time-out in section 4.2.3 B and C; the Beneficiary address being an optional attribute of DS-02 (AT-E004); and the cover note and change history showing that version 1.1 moved the unstructured address end date from 22 November 2026 to 15 November 2026 at 03:30 CET and changed nothing else. Does not address the retry rule or the data protection restriction on this code, which sits in the guidance."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc-news-address-format-migration-2026-09-10",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the page text of the EPC news item of 10 September 2026, as saved on 2026-10-01. Supports that the EPC board decided on 9 September 2026 to delay the November 2026 end date for unstructured addresses under all five EPC rulebooks, that unstructured addresses stay supported beyond 15 November 2026, and that the board would meet again in October 2026 to set a new date. On 2026-10-21 a web search found no announced new date, an observation about Orca's search and not a statement about the EPC. Does not mention reason codes."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of version 7.1 (30 September 2026), section 3, entry for RR03. Supports the record in its order: the code is a Reject, the use cases are a missing Beneficiary name with the address optional and a Beneficiary address format that is invalid or no longer allowed, and the suggested action is for the Originator PSP to complete the Beneficiary name. The note that data protection law in certain SEPA countries bars the code, with MS03 as the alternative and no countries named, supports the caveat. The document names no end date for unstructured addresses; a text comparison with version 7.0 shows the RR02 and RR03 entries are the only changes."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of version 1.2 (30 September 2026). Section 4.6.1 AT-R004 lists regulatory reason among the reject reasons for the Originator PSP, the CSM and the Beneficiary PSP, and AT-R002 names the CSM and the Beneficiary PSP as senders of Reject messages. Section 4.3.2.1 (CT-01.02R, CT-01.05R, CT-01.06R) supports the Originator PSP duty to tell the Originator and the negative confirmation duty, and sections 4.2.3 B and C the 5 second target and 7 second time-out. AT-E004 supports the Beneficiary address being an optional attribute and the unstructured date being removed with no new one, as do the cover note, section 0.2 and Annex IV. A word level comparison of versions 1.1 and 1.2 found only the address end date and typing changes."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc153-22-v2-2-provision-of-addresses",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of version 2.2, issued and effective 30 September 2026. The change history, section 2 and sections 6.2 and 6.3 support that no end date is set for the unstructured address format and that unstructured addresses stay allowed until one is set, after which only structured and hybrid ones are. Section 6.5 supports the recommendation to move to structured addresses now. Sections 7.1 and 7.2.1 support that the Beneficiary address is optional for SCT Inst. Does not address reason codes, windows or retry."
+      }
+    ]
+  }
+}

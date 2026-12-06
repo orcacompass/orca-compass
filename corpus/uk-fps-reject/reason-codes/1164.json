@@ -1,0 +1,117 @@
+{
+  "uid": "uk-fps-reject:1164",
+  "id": "1164",
+  "rail": "uk-fps-reject",
+  "class": "ReasonCode",
+  "name": "The reference is wrong",
+  "group": "administrative",
+  "summary": "A reference was supplied but it is not right for the account. Both public sources agree. The difference from a missing reference is that something was given and it did not match. [Inference] That the payer usually has the wrong number rather than none, and the triggers below, are Orca's illustrations; neither source states them.",
+  "triggers": [
+    "The payer used an old card number, an old roll number or a customer number that has changed",
+    "The payer put a name, an invoice number or free text where the payee needs a structured reference",
+    "The reference was truncated to fit the field"
+  ],
+  "actions": [
+    "Payer: check the reference against the payee's own statement or invoice and send again",
+    "Payer: watch the length, because the reference field Pay.UK names carries up to 18 characters"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send again with the corrected reference. [Inference] For an immediate payment nothing reached the payee, so there is nothing to return; for a forward dated, standing order or direct corporate access payment the scheme itself sends the funds back, so wait for that before sending again."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-fps-reject:txn.faster-payment"
+    ],
+    "excludes": [],
+    "text": "a Faster Payments credit push to any account type"
+  },
+  "caveat": "Not an ISO 20022 code. Faster Payments runs on ISO 8583 and these numerics are Pay.UK's own, so never carry a meaning here from an ISO ExternalStatusReason value or from another rail's list. A rejection is also not a return: for an immediate payment no money reached the payee [Inference], and for an asynchronous payment the central infrastructure sends a Scheme Return Payment (System Principles v11 section 5.5). A wrong reference is not the same as a missing one, and a separate code covers the missing case.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-fps-reject:exc.rejection",
+      "evidence": [
+        {
+          "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes"
+        },
+        {
+          "source": "uk-fps-reject:src.natwest-faster-payment-reject-and-reason-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-fps-reject:role.receiving-fps-institution",
+      "evidence": [
+        {
+          "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes"
+        }
+      ],
+      "note": "[Inference] LHV's page records that the central infrastructure passes participant rejection codes through to the sending institution, with one stated exception, so a code in this range is read as the receiving institution's rather than the infrastructure's. No public source read says so for this code on its own."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.respond-within-a-few-seconds"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.rejection-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.reject-means-the-payment-never-reaches-the-payee"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps:rule.rejection-and-return-code-lists-are-not-published"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:1163"
+    }
+  ],
+  "basis": {
+    "sources": "Listed as a Faster Payments reject code, with the meaning given here in Orca's own words, by two independent public sources on different hosts, both read 2026-09-20: LHV Connect's Faster Payment Reject Codes table (family B) and NatWest's Understanding Faster Payment Rejection and Reason Codes page (family A). Pay.UK's own list, in the FPS Procedures Appendix B section 8.2, was not consulted and is not published. The rejection mechanics come from Faster Payments System Principles v11 and Pay.UK's Certainty of Fate proposed rule clarification, also read 2026-09-20. Confidence is capped at medium because the governing authority's own text was not read. The 18 character reference field is from System Principles v11, Required Elements, Reference Information (tag 120), and the Scheme Return Payment from section 5.5, both re-read 2026-10-04 and neither covered by the corroboration list below, which supports the code's meaning only. The record states no response window of its own; the few seconds and 15 seconds figures sit in the linked rule uk-fps-reject:rule.respond-within-a-few-seconds.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Faster Payments [Unverified]. Pay.UK does not publish the code list; the two pages this record rests on were last updated within the year before they were read on 2026-09-20.",
+    "source_edition": "The FPS Procedures, Appendix B, FPS Codes, were not consulted: Pay.UK makes the FPS rules and procedures available to participants' legal departments only, as its 2025 PFMI self-assessment states at key consideration 23.1. This record rests on two independent public sources on different hosts, LHV Connect's code reference tables and NatWest's support centre page, both read 2026-09-20, together with Pay.UK's own public documents for the mechanics.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V6-sonnet-2026-10-04",
+        "notes": "Read on 2026-10-04 (page marked as updated a year earlier). Its Faster Payment Reject Codes table lists 1164 as a reference information problem and lists 1163 separately for an account that cannot be identified without reference data, which supports the meaning, the separation from the missing reference code and the absence of any account type limit on 1164. It also says the central infrastructure passes participant rejection codes to the sending institution, with one named exception that is not this code. It says nothing on the reference field length, on scheme return payments or on any retry guidance, and it does not state the code applies only to some accounts."
+      },
+      {
+        "source": "uk-fps-reject:src.natwest-faster-payment-reject-and-reason-codes",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V6-sonnet-2026-10-04",
+        "notes": "Read on 2026-10-04. Customer guidance lists 1164 as a payment rejected by the receiving bank because the reference information field is incorrect, with advice to check the recipient details, amend and try again or contact the payee, which supports the meaning and the send-again guidance. It lists 1163 separately as a payment the receiving account cannot identify without a payee reference, supporting the separate missing reference code. It is silent on field length, scheme returns, account types and any ISO code relationship, and does not state who in the receiving bank raises it beyond the receiving bank."
+      },
+      {
+        "source": "uk-fps-reject:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V6-sonnet-2026-10-04",
+        "notes": "Read in full on 2026-10-04. Covers only the mechanical parts of the record: a payment may carry reference information of up to 18 characters in tag 120 of the ISO 8583 message (Payment Information, page 23), which shows the payment message is an ISO 8583 message, and section 5.5 says scheme return payments are sent only by the central infrastructure to return funds for asynchronous payments (forward dated, standing order, direct corporate access) that a direct participant received but rejected. It does not list or define reject code 1164 or any reject code, and it does not say who raises this code."
+      },
+      {
+        "source": "uk-fps-reject:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V6-sonnet-2026-10-04",
+        "notes": "Read in full on 2026-10-04. Covers only that Pay.UK's own FPS Procedures, Appendix B FPS Codes, section 8.2 FPS Institution Rejection Codes, are where the standard rejection codes sit, and that the document points to them as information for authorised agents of the sending institution, which supports the caveat that these numeric codes are Pay.UK's own. It does not list any code, does not mention 1164, says nothing on the meaning of a wrong reference and does not compare the codes with any ISO list."
+      }
+    ]
+  }
+}

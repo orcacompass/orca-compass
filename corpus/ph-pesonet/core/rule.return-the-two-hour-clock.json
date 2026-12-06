@@ -1,0 +1,55 @@
+{
+  "uid": "ph-pesonet:rule.return-the-two-hour-clock",
+  "id": "rule.return-the-two-hour-clock",
+  "rail": "ph-pesonet",
+  "class": "Rule",
+  "name": "The two hour clock",
+  "statement": "The clock starts when the sending institution receives the switch's settlement report for the cycle, not when the sender gave the instruction: within two hours of that report the debited amount must be back. It covers a sender debited twice for one transfer, a failure the sending institution's own weak controls caused, and a transfer the receiving institution returned or the switch rejected.",
+  "rests_on": "law",
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 2,
+      "unit": "hour",
+      "from": "receipt",
+      "text": "two hours from the sending institution's receipt of the switch's settlement report"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+      "section": "sec. 1104.3.b (from BSP Circular No. 1195)"
+    },
+    {
+      "type": "part_of",
+      "to": "ph-pesonet:exc.return-of-funds-for-a-failed-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "ph-pesonet:role.originating-financial-institution"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of ph-pesonet:return by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to MORPS sec. 1104.3.b (from BSP Circular No. 1195). Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: typed parameters and the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-12-31",
+    "effective_to": null,
+    "effective_note": "Split out of ph-pesonet:return by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "BSP Circular No. 1195 (2024); MORPS updated December 2025",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V30-sonnet-2026-10-12",
+        "notes": "Section 1104.3 item b supports the Rule and its typed window: for batch settlement the two hours run from receipt of the settlement report, not from the sender's instruction, and cover rejected and returned transactions, multiple debits and failures from lapses in the originating institution's controls. The instant payment rule runs from the instruction, which is the contrast the Rule draws."
+      }
+    ]
+  }
+}

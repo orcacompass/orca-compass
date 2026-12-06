@@ -1,0 +1,103 @@
+{
+  "uid": "gcc-afaq:return",
+  "id": "return",
+  "rail": "gcc-afaq",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "How does a receiving bank send an AFAQ payment back, and by when?",
+  "statement": "When a Saudi receiving participant cannot credit the beneficiary, SAMA's rules have it send the payment back to the sender as a return payment, ideally the same business day and in any case within two business days counted only on days both countries work. The return mirrors the original exactly: same reference, same rate, same amounts in both currencies, nothing deducted, one message, and only one successful return per payment. The Central Component checks each return against the original and refuses it with a rejection code if it cannot find the original, if the window has passed, if the figures differ, or if the payment was already returned. A late return draws a SAR 100 penalty under SAMA's charging policy, whose fee table lists it against the participant that returned late.",
+  "rules": [
+    "gcc-afaq:rule.return-when-a-return-is-due",
+    "gcc-afaq:rule.return-counting-the-two-days",
+    "gcc-afaq:rule.return-what-the-return-must-match",
+    "gcc-afaq:rule.return-checks-by-the-central-component",
+    "gcc-afaq:rule.return-reason-codes",
+    "gcc-afaq:rule.return-when-returns-can-be-sent",
+    "gcc-afaq:rule.return-price-of-a-late-return"
+  ],
+  "exceptions": [
+    "Receiving participants in the other GCC countries return under their own central bank's rules, which were not read; their deadlines may differ.",
+    "A payment the Central Component cannot deliver to the receiving country's gateway is returned to the sender automatically at the end of the day (RJ13); a payment its gateway cannot deliver to the receiving country's domestic RTGS goes back only if the gateway's operator decides so (OR 42068309 section 5.1 item 8).",
+    "A payment the system refuses before settlement also reaches the sender as a return, carrying an RJ code; that is a rejection, not a return by the receiving bank (OR 42068309 section 7.3)."
+  ],
+  "applies_to": "Return payments by Saudi receiving direct participants on AFAQ cross-currency payments, and the Central Component's checks on every return",
+  "caveat": "In AFAQ, 'return' covers two different events: a receiving bank sending money back under these rules, and the system sending a refused payment back to the sender with an RJ code. Check the code family before explaining what happened.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ20"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ21"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ22"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ23"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ13"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA rulebook portal, English pages read 2026-09-18: Operating Rules circular 42068309 (2021-05-05), sections 5.1, 7.3 and 7.8 to 7.10 and Appendix 2; Charging Policy circular 43038107 (2021-12-02), section 4.2 (public_primary; the portal denies legal effect). Gulf Payments Company AFAQ FAQs and Working Hours pages, read 2026-09-18. The GPC Operating Rules and Regulations were not used. Nothing is quoted. Medium because the SAMA text is a non-authoritative portal copy and binds Saudi participants only. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail lines When a return is due, Counting the two days, What the return must match and Price of a late return tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "Return rules date from SAMA circular 42068309 (2021-05-05, 1442-09-24 H); the late-return fee from circular 43038107 (2021-12-02, 1443-04-27 H). Both In-Force with no later version on 2026-09-18. The appendix notes that the Central Component's code dictionary may be updated from time to time.",
+    "source_edition": "OR 42068309 (2021-05-05); CP 43038107 (2021-12-02); GPC pages as read 2026-09-18",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Circular 42068309 of 5 May 2021, English portal page, re-read in full against the restated lines. Section 7.8 supports the trigger and timing: a payment that cannot be credited should go back as soon as possible, preferably the same business day, otherwise before the next business day cut-off for that payment type or within two business days at the latest, with no use-of-funds compensation inside that period, SAMA able to advise otherwise, and the same rate and amounts with no deduction. Section 7.9 supports the validation list: one message, the original reference in field 72, one successful return per payment, the two business day limit counted when both countries have a business day, matching currency codes, amounts and rate, and refusal when the original is not found, the period has passed, a return was already accepted or the figures differ, which Appendix 2 codes RJ20 to RJ23. Section 5.1 items 6 and 8 and section 7.3 support the exchange period for returns and the two exceptions. The rules say should for the receiving participant, and the record keeps that wording."
+      },
+      {
+        "source": "gcc-afaq:src.sama-afaq-charging-policy-43038107",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Circular 43038107 of 2 December 2021, English portal page, read in full. Section 4.2 supports the late return line on all three points: a return after the latest time the operating rules set draws a penalty of SAR 100, SAMA may add a charge based on the amount returned, and any participant that receives a return later than the rules allow forwards the details to SAMA. The fee table in Appendix 2 lists the SAR 100 penalty against the participant that returned the payment late, which supports the statement wording; section 4.2 itself names no payer. Line 6 of the record, including its duty to report, matches section 4.2."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-afaq-faqs",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Page read in full on the check date. The Exchange Rates answer on return payments supports the same exchange rate, same amounts and no deductions point in the line on what a return must match. The page states it generally and does not limit it to Saudi participants."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-working-hours-and-official-holidays-page",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Business Day Timetable on the GPC page read on the check date, shown in KSA time: the exchange period from 08:30 to 15:00 is described as including returns initiated by participants, which supports the line placing returns in the exchange period."
+      }
+    ]
+  }
+}

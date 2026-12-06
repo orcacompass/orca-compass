@@ -1,0 +1,49 @@
+{
+  "uid": "eps:role.scheme-operator",
+  "id": "role.scheme-operator",
+  "rail": "eps",
+  "class": "Role",
+  "name": "Scheme Operator",
+  "summary": "PSA Payment Services Austria GmbH acting as eService Scheme Operator (SO): the central routing service every eps message passes through. It validates initiations, stands in for the merchant toward the debtor bank, passes the bank's signed confirmation on to the merchant untouched when the merchant's confirmation URL is https (for a plain http URL the merchant gets a reduced confirmation, an unsigned one, or one the SO signs itself when the merchant asked for a signature), writes status UNKNOWN when a bank's confirmation is late, answers status requests, and turns refund requests into SEPA credit transfer orders. It holds no funds [Inference from its description as a routing service].",
+  "kind": "operator",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "sections 1.2, 3.1, 4.8, 5 (Maintenance), 6.2.2, 6.2.2.11, 7.1.2, 7.1.3, 7.1.12"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-refundierung-1-0-1",
+      "section": "sections 2.3, 8"
+    }
+  ],
+  "basis": {
+    "sources": "eps Standard Implementation Guideline version 2.7, sections 1.2, 3.1, 4.8, 5, 6.2.2, 6.2.2.11, 7.1.2, 7.1.3 and 7.1.12; eps Refundierung version 1.0.1, sections 2.3 and 8; read 2026-09-19. That the SO holds no funds is Orca's reading.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in full 2026-10-22. Sections 1.2 and 3.1 make the SO the central routing service and 3.2 names PSA as SO; section 5 puts upkeep of the standard with PSA. 7.1.2 lists the SO's checks on a merchant initiation; 7.1.3 has the SO act as the merchant toward the debtor bank, swapping in its own URLs and signing. For the confirmation, 7.1.12 and the first rows of the mapping table in 4.10 pass the bank-signed message to an https URL; the table's http rows give an unsigned message, or one signed by the SO when the merchant asked for a signature, and 4.8 describes the reduced form for non-SSL URLs. 6.2.2.11 has the SO send status UNKNOWN to the shop when the bank is late; 6.12 and 6.13 cover status queries answered by the SO. That the SO holds no funds is not stated and stays an inference."
+      },
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in full 2026-10-22. Section 2.3 defines the SO as the intermediary for technical routing; 8.1 lists the checks the SO runs on a refund request (completed transaction, merchant and merchant bank enabled, cumulative cap, 13-month limit, registered debit account); 8.2 has the SO build an SCT pain.001 file from the request and 8.3 has it upload that file to the merchant's bank."
+      }
+    ]
+  }
+}

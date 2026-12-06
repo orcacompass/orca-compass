@@ -1,0 +1,88 @@
+{
+  "uid": "target-tips:messages",
+  "id": "messages",
+  "rail": "target-tips",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages does TIPS use, and how is a rejection reported?",
+  "statement": "Systems talk to TIPS in single ISO 20022 XML messages exchanged in real time through the Eurosystem's gateway (a few functions and queries are also on screen), and its euro payment messages follow the EPC SCT Inst datasets. In the R2026.NOV catalogue a payment is a pacs.008, the beneficiary's answer and every confirmation or rejection of a payment is a pacs.002, a recall is a camt.056 answered by a pacs.004 (yes) or a camt.029 (no), and a status investigation is a pacs.028. A refusal by TIPS of a payment or a positive recall answer always comes back as a pacs.002 carrying a code from the UDFS error list; a refused liquidity transfer comes back as a camt.025. Delivery is not retried, so both ends must be connected when a message goes. The message versions move to the ISO 2025 and 2026 maintenance releases with TIPS release R2026.NOV, due in production on 27 November 2026.",
+  "rules": [
+    "target-tips:rule.messages-iso-20022-following-the-sct-inst-datasets",
+    "target-tips:rule.messages-how-a-rejection-is-reported",
+    "target-tips:rule.messages-real-time-delivery-without-retry",
+    "target-tips:rule.messages-iso-maintenance-releases-in-r2026"
+  ],
+  "exceptions": [
+    "Cross-currency payments use the same pacs messages plus camt.027 for an inquiry to the Leg Exit PSP and pacs.004 for its Return; the Guideline identifies their messages with the suffix XCY, and from 2026-11-14 it adds camt.027 and admi.004 to the list of message types processed on TIPS accounts (TIPS UDFS R2026.NOV section 3.3.1 Table 57; Guideline (EU) 2022/912 Annex I Appendix I section 4(e); Guideline (EU) 2026/1473 Annex III point 4(a) and (b)).",
+    "The schemas, full usage guidelines and examples sit in SWIFT MyStandards, which needs a login and was not read; the UDFS catalogue is the public description.",
+    "The error codes themselves (UDFS section 4.2) are in the planned target-tips-reject directory, not yet drafted."
+  ],
+  "applies_to": "Messages exchanged with TIPS for euro instant payments, recalls, investigations and liquidity transfers on TIPS dedicated cash accounts and TIPS AS technical accounts; not the customer-to-bank messages, which the SCT Inst scheme governs",
+  "caveat": "The message types named are those of the R2026.NOV catalogue, and no version numbers are given, because the UDFS edition read is not consistent about them. The release in production when these records were drafted, R2026.JUN, uses earlier versions that were not read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:finality"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV (04/05/2026) sections 1.1, 1.2, 1.2.1, 2.3.1, 3.3.1 (Tables 55 and 57) and 3.3.2.1.1. Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Part I Articles 10(4) and 17(2); Part V Article 3(6); Appendix I sections 3(a), 4(d) and (e), and 6. Guideline (EU) 2026/1473, Annex III point 4. Content of TIPS Release R2026.NOV, items 1 and 5. Main Milestones TIPS Release R2026.NOV. TIPS URD R2026.NOV executive summary. All read 2026-10-10. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); Guideline (EU) 2022/2250, Article 1, set that date in place of the 21 November 2022 the original act had named. It is the earliest date the sources read support. The message versions behind the types named take effect with release R2026.NOV on 2026-11-27 under the ECB's milestones note, and the Guideline's TIPS message list changes on 2026-11-14 under Guideline (EU) 2026/1473.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; Guideline (EU) 2026/1473; Content of TIPS Release R2026.NOV; Main Milestones TIPS Release R2026.NOV; TIPS URD R2026.NOV (14/09/2026). All read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Sections 1.1 and 1.2.1 support single ISO 20022 XML messages through a real time service with no retry, a small set of on screen functions, and euro messages in line with the SCT Inst scheme; section 1.2 supports the gateway route. Section 3.3.1 (Tables 55 and 57) supports the catalogue named: pacs.008 for the payment, pacs.002 for answers, confirmations and rejections, camt.056 answered by pacs.004 or camt.029 for recalls, pacs.028 for status requests, and camt.027 and the Return in the cross-currency model. Section 3.3.2.1.1 supports the uses of pacs.002 and section 2.3.1 the recall pairing. The versions of the same message differ between parts of the UDFS, so the caveat on omitting version numbers holds."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Appendix I section 6 supports reporting a rejected instant payment order, one-leg out order or positive recall answer in a payment status report with codes from the UDFS error chapter, and a rejected liquidity transfer in a camt.025 receipt. Section 4(d) and (e) support the message type list and the XCY suffix for cross-currency messages, and section 3(a) the duty to follow the UDFS message specifications. Part I Article 10(4) and Part V Article 3(6) support the connection and availability duties. The effective date rests on Article 25(2) and (3)."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2026-1473",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Annex III point 4(a) and (b) replace the message table and the subtype table from 14 November 2026, adding camt.027 and admi.004 to the list and tying the XCY suffix to OCTs Inst instant payment orders, which supports the dated exception. Point 4(c) rewrites the rejection report rule without the one-leg out wording."
+      },
+      {
+        "source": "target-tips:src.tips-content-of-release-r2026-nov",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Items 1 and 5 support that release R2026.NOV moves the TIPS messages to ISO maintenance releases 2025 and 2026, after the 2020 to 2024 upgrade planned for release R2026.JUN."
+      },
+      {
+        "source": "target-tips:src.tips-main-milestones-r2026-nov",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "The milestone table gives 27 November 2026 as the day release R2026.NOV is live in production, the date the fact states for the move of message versions."
+      },
+      {
+        "source": "target-tips:src.tips-urd-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "The executive summary supports that TIPS messages are in line with the SCT Inst scheme and use the same formats where applicable."
+      }
+    ]
+  }
+}

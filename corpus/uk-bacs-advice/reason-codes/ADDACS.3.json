@@ -1,0 +1,165 @@
+{
+  "uid": "uk-bacs-advice:ADDACS.3",
+  "id": "ADDACS.3",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Account transferred to a new PSP",
+  "group": "account",
+  "summary": "The payer has moved their account to a different PSP. Pay.UK's own glossary confirms the meaning and the duty to act on the advice immediately or within three working days. A full account switch is centrally redirected and the advice carries the new details; a payment transfer service move is not redirected.",
+  "triggers": [
+    "The payer switched to another bank or building society",
+    "A Current Account Switch Service or Bulk Payment Redirection Service move generated the advice"
+  ],
+  "actions": [
+    "Service user: act on the advice in its report within three working days of the report becoming available.",
+    "Service user: update the stored details if the advice carries the new account; otherwise a fresh DDI on the new account is needed [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Lodge a new DDI on the new account where the old one cannot be updated from the advice."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a live Direct Debit Instruction that has been changed or cancelled, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. Pay.UK's glossary gives the advice's own wording for this code, which the vendors restate. Access's ADDACS guide separates the case where the advice quotes both old and new details from the case where only the old appear, which is vendor practice. Access's help centre adds that switch updates are processed automatically in its software, also vendor practice.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.ddi-amended-or-cancelled",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "ADDACS reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "ADDACS reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+          "section": "ADDACS reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-addacs",
+          "section": "ADDACS reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "ADDACS reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-faqs",
+          "section": "ADDACS reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ],
+      "note": "[Inference] the Pay.UK glossary entry for ADDACS has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any ADDACS code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.central-redirection-covers-full-switches-only"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:AUDDIS.3"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ARUDD.3"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ADDACS.C"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite, and the Pay.UK glossary and FAQs confirm the meaning and the three working day duty. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article; Pay.UK's bacs.co.uk glossary; Pay.UK's bacs.co.uk FAQs. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article; Pay.UK's bacs.co.uk glossary; Pay.UK's bacs.co.uk FAQs. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Re-read 2026-10-19 (page shows an update of 14 August 2026). Its ADDACS table has a row for code 3 saying the payer's account moved to another bank. The row's handling advice, getting a fresh instruction when no new details came, agrees with the record's retry guidance, which the record flags as its own inference. It says nothing of the switching services, so it supports the meaning and group only."
+      },
+      {
+        "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Re-read 2026-10-19. The URL now redirects (301) to docs.mambupayments.com, where the table still lists code 3 for ADDACS with a short label that the account was transferred; page stamped updated 23 October 2025. Label only, with no handling, so it supports the meaning and group but not the circumstances or retry guidance."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Re-read 2026-10-19 (posted 28 September 2022). Code 3 is described as the payer moving their account to another bank. The page splits handling by whether the advice carries both old and new details (amend the stored record and lodge a fresh instruction) or only the old (pause collections and obtain a new DDI), which fits the record's retry guidance and its inference-marked second action."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Re-read 2026-10-19. The glossary has a separate entry for ADDACS reason code 3 giving the advice's own label for an account moved to a different bank or building society and a duty to act at once or within three working days of receipt. Its ADDACS entry says the service is also used by the Current Account Switch Service to pass on new account details. Its Bulk Payment Redirection Service entry does not mention ADDACS, so the glossary does not support that trigger."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Re-read 2026-10-19. The Current Account Switch Service answers say a full switch is centrally redirected, while the payment transfer service is not and a collection to the old PSP comes back unpaid with code 3. They also say the service user must still act on the ADDACS advice within three working days of the report being available even where the collection is redirected, and that code 3 advices carry changed collection details. Same host as the glossary, so the two count as one Pay.UK source on host counts."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-addacs-page-bacs-co-uk",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read 2026-10-19. The page names account moves through the Current Account Switch Service and the Bulk Payment Redirection Service as cases that produce an ADDACS advice, which supports both triggers listed on the record, and gives three working days from availability of the advice as the time to act. It does not explain code 3 itself, so the meaning rests on the other sources. Same host as the glossary and FAQs."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-help-addacs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read 2026-10-19. The article shows account switches through the Current Account Switch Service appearing under ADDACS code 3 and says Access's software applies such updates itself, which is vendor practice and is not carried into the record's actions. It does not mention bulk payment redirection."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

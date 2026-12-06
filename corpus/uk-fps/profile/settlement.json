@@ -1,0 +1,72 @@
+{
+  "uid": "uk-fps:settlement",
+  "id": "settlement",
+  "rail": "uk-fps",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and when does money actually move between the banks?",
+  "statement": "Faster Payments clears in real time and settles in batches. Vocalink nets what each participant owes and is owed, and the Bank of England settles the single amount over its real time gross settlement infrastructure three times on each working day, at 07:00, 13:00 and 17:00, in central bank money. Every settling participant holds reserve or settlement accounts at the Bank, sets its own net sender cap to limit the exposure it can build up between cycles, and must hold cash equal to that cap in a separate pre-funded account. In normal running the pre-funding is never touched; it exists so Pay.UK can instruct the Bank to draw on it if a participant cannot settle, without reaching any other participant. That is what removes credit risk between participants. A directly connected participant that does not settle for itself uses a sponsor's account and gets its debits and credits authorised in real time.",
+  "rules": [
+    "uk-fps:rule.deferred-net-settlement-three-times-each-working-day",
+    "uk-fps:rule.settlement-in-central-bank-money-at-boe",
+    "uk-fps:rule.net-sender-cap-set-by-each-participant",
+    "uk-fps:rule.pre-funded-account-equal-to-net-sender-cap",
+    "uk-fps:rule.dcnsp-settles-through-its-sponsor"
+  ],
+  "exceptions": [
+    "Banks and building societies hold prefunding accounts; a non-bank provider holds a settlement collateralisation account or a client fund account depending on its model, with a deed of charge or, on the own funds model, a single settlement trust deed.",
+    "Where a cycle cannot complete, Pay.UK's contingency is to seek an extension or delay the cycle in the real time gross settlement system, not to unwind the payments."
+  ],
+  "applies_to": "Faster Payments in the United Kingdom, in sterling: single immediate payments, standing orders, forward dated payments and Direct Corporate Access payments, among Pay.UK's directly connected settling and non-settling participants and the indirect agencies they carry",
+  "caveat": "A payment credited to a customer in the evening, at a weekend or on a bank holiday is not settled between the banks until the next working day. The customer experience is instant; the interbank position is deferred and net.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ca-acss:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:participants"
+    }
+  ],
+  "basis": {
+    "sources": "Pay.UK 2025 PFMI self-assessment, sections 2.2 and 2.2.2 and key considerations 8.1 and 8.2; Faster Payments System Principles v11, sections 4.1, 4.2 and 6. Both read 2026-09-20. The settlement times are read as United Kingdom local time, which neither document states in terms [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Pay.UK does not publish the FPS Rules, so the public documents read do not date these provisions",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form from Pay.UK's public documents. Pay.UK does not publish the FPS Rules or the FPS Procedures, so when each scheme provision first applied is [Unverified]; the dates given are the editions of the public documents that describe them.",
+    "source_edition": "Faster Payments System Principles v11 (2 January 2026); Pay.UK's 2025 PFMI self-assessment (published November 2025); Pay.UK's Certainty of Fate proposed rule clarification v1.0 (January 2026); Pay.UK's Faster Payment System, transaction limits, participant list and Confirmation of Payee FAQ pages; FPS Reimbursement Rules Schedule 4 v3.0 (26 September 2024); PSR Specific Direction 20 (July 2024) and the two PSR notices of value; PSR Specific Direction 17 as consolidated July 2026; the Payment Services Regulations 2017, Part 7. All read 2026-09-20.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-fps:src.payuk-pfmi-self-assessment-2025",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read sections 2.2 and 2.2.2, Table 2 and key considerations 8.1, 8.2 and 9.1. Supports, in the record's order: clearing in the central infrastructure with netting by Vocalink and deferred net settlement at the Bank of England in central bank money; three cycles each working day at 07:00, 13:00 and 17:00; pre-funding that removes credit risk between participants and is used only in difficulty; the account types by participant model for banks, building societies and non-banks, and the deed of charge or trust deed alternative; and the contingency of extensions and delayed cycles. Key consideration 8.1 supports that unwinding is not the route. The caveat that evening, weekend and holiday payments wait for the next cycle follows from settlement running only on working days; the time zone is the record's own marked inference."
+      },
+      {
+        "source": "uk-fps:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read sections 4.1, 4.2 and 6 of version 11. Supports: clearing in real time with deferred net settlement normally three times daily on banking days in central bank funds; the reserve or settlement account every settling participant holds at the Bank of England; the net sender cap each settling participant sets to limit its exposure between cycles; the matching cash in a separate pre-funded account, untouched in normal operation and drawable by Pay.UK through the Bank if a participant cannot settle without affecting others; and a non-settling participant using its sponsor's account with real time authorisation of its debits and credits."
+      }
+    ]
+  }
+}

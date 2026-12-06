@@ -1,0 +1,109 @@
+{
+  "uid": "pix-reject:AM04",
+  "id": "AM04",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Insufficient Funds",
+  "group": "funds",
+  "summary": "The payer's participant has too little money in its settlement account at the BCB. BCB describes it as insufficient balance in the Conta PI of the payer's participant. The SPI raises it. It is not the customer's balance.",
+  "triggers": [
+    "The Conta PI of the payer's participant (or of its settling participant) lacks the balance to settle the order"
+  ],
+  "actions": [
+    "Payer's participant or its settling participant: fund the Conta PI",
+    "Payer's participant: tell the payer the Pix failed for a reason on the institution's side [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed once the Conta PI is funded. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) and returns (devolução, pacs.004) settled in the SPI [Inference: a return also debits the returning participant's Conta PI]"
+  },
+  "caveat": "The customer's own balance is checked by the payer's participant before it starts the Pix (Regulamento art. 36), so a customer's lack of funds is not reported with this code [Inference]. Rejects for a participant's lack of liquidity do not count against its availability index (Manual de Tempos do Pix 7.0, section 4.3, item f).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-spi-during-processing"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DS0G"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AGNT"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry AM04 (ISO name and definition, BCB comment, raising participant); Regulamento annexed to Resolução BCB nº 1/2020 (consolidated, version 41), art. 36; Manual de Tempos do Pix 7.0, section 4.3.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Since the 2020 catalogs",
+    "effective_to": null,
+    "effective_note": "The code is in the pacs.002 domain table from the pre-launch catalogs of 2020; the cumulative release notes record no later addition. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Domain table row AM04 in PACS002.xlsx of the 5.12.1 archive supports the ISO name, the meaning stated in the summary, and the SPI as the raising party. The cumulative release notes list no addition or change for this code from version 1.0 through 5.12.1, which supports the no-later-addition clause of the effective note; presence in the 2020 pre-launch catalogs is an inference from that absence, because the oldest archives are no longer served [Inference]. The Conta PI wording in the summary and trigger follows the table comment. Dates of production and the retry guidance are checked against other documents."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The AM04 row of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, meaning and raising party as in 5.12.1, and the release notes for 5.13.1 and 5.13.2 change the pacs.002 table only for other codes (DS02, DU03, RR06 comment, AG01). The statement that the 5.13 line keeps this code with an unchanged comment therefore holds. The 5.13.1 archive is no longer served, so it is read through the cumulative 5.13.2 notes; the record names 5.13.1 where 5.13.2 is now the current archive."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page data read on 2026-10-21 supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page now lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 15 and 16 (Idempotencia) and page 18 (24-hour window for the payment and return cycles) support the retry guidance: a repeated operation within the window gets the answer already sent, the key is the EndToEndId for pacs.008 and the return id for pacs.004, and no retry limit appears in the pages read. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports reading a pacs.002 reject as final."
+      },
+      {
+        "source": "pix-reject:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 36 supports the caveat that the payer participant checks the customer balance and blocks the amount as part of authorising initiation, before settlement. Text read as consolidated VersaoNormativo 43 on 2026-10-21."
+      },
+      {
+        "source": "pix-reject:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 4.3 item f supports the caveat that rejects caused by a participant lack of liquidity are left out of its availability index."
+      },
+      {
+        "source": "pix-reject:src.resolucao-bcb-n-195-2022-and-annexed-regulamento-do-spi-cons",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 2 items VII to IX supports the trigger and first action wording: only a direct participant holds a Conta PI, an indirect participant has none and settles through a direct participant in that participant Conta PI. Consolidated text VersaoNormativo 6 read on 2026-10-21."
+      }
+    ]
+  }
+}

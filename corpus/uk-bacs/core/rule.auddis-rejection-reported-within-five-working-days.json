@@ -1,0 +1,66 @@
+{
+  "uid": "uk-bacs:rule.auddis-rejection-reported-within-five-working-days",
+  "id": "rule.auddis-rejection-reported-within-five-working-days",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A rejected DDI is reported within five working days",
+  "statement": "A service user is told of any DDI the paying PSP rejects within five working days of sending it, on the bank rejected DDI report.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-faqs",
+      "section": "AUDDIS, how will we know if a DDI has been accepted"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-auddis-page",
+      "section": "the page body"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.ddi-rejected"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "counted_on",
+      "to": "uk-bacs:cal.bacs-processing-days"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs FAQs; Bacs AUDDIS page. Both read 2026-10-16. The 'from' is the day the service user sends the DDI, which the schema has no exact value for.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk FAQs page (live page, undated); the bacs.co.uk AUDDIS page (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [],
+    "primary_not_public": true
+  },
+  "parameters": {
+    "time_window": {
+      "count": 5,
+      "unit": "business_day",
+      "from": "receipt",
+      "actor": "uk-bacs:role.paying-psp",
+      "text": "notice of a rejected DDI within five working days of sending it to the paying PSP"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "uid": "ph-pesonet:return",
+  "id": "return",
+  "rail": "ph-pesonet",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "What happens when a PESONet transfer does not reach the payee, and how fast does the money come back?",
+  "statement": "A PESONet transfer that the switch rejects, or that the receiving institution returns uncredited, must be back in the sender's account within two hours of the sending institution receiving the switch's settlement report for that cycle. The same two hours apply to a double debit and to a failure caused by a lapse in the sending institution's own controls. Unlike InstaPay's one hour rule, the batch rule is timed from the settlement report, not from the customer's instruction, and it does not name timed-out transfers. Unauthorized and mistaken transfers are outside it. [Inference: the reason codes sit in the ACH's own guidelines or rulebooks; Orca found no published list on 2026-10-12.]",
+  "rules": [
+    "ph-pesonet:rule.return-rejected-by-the-switch",
+    "ph-pesonet:rule.return-returned-by-the-receiving-institution",
+    "ph-pesonet:rule.return-the-two-hour-clock",
+    "ph-pesonet:rule.return-fees-come-back-too",
+    "ph-pesonet:rule.return-status-notices",
+    "ph-pesonet:rule.return-reason-codes-are-not-public"
+  ],
+  "exceptions": [
+    "The return rules do not apply to unauthorized or erroneous transactions (MORPS sec. 1104.3.b, final paragraph); see ph-pesonet:recall and ph-pesonet:liability.",
+    "Timed-out transfers are named in the one hour instant payment rule but not in the batch rule; how a timed-out PESONet transfer is refunded is not stated in the public text (MORPS sec. 1104.3.b) [Inference: the batch design, where settlement precedes release, may make timeouts rare].",
+    "Participants had until 2024-12-31 to comply with Circular No. 1195 and to revise the ACH guidelines (BSP Circular No. 1195, sec. 3)."
+  ],
+  "applies_to": "PESONet transfers that are rejected, returned or otherwise not credited, and double debits, between the sender's institution and the sender",
+  "caveat": "A sender's money is not back within two hours of their instruction: the clock runs from the settlement report. [Inference: for a transfer in the last cycle of the day that can mean the next banking day, since cycles run only on banking days.]",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:messages"
+    }
+  ],
+  "basis": {
+    "sources": "BSP Circular No. 1195, 2024 (https://www.bsp.gov.ph/Regulations/Issuances/2024/1195.pdf), glossary and sec. 1104.3, read in full; BSP Manual of Regulations for Payment Systems, updated December 2025 (https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf), secs. 701.2, 1104.3, 1203.4. Read 2026-09-18. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail lines 2 to 4 followed the clause order of MORPS secs. 1104.3.b, 1104.3.c and 1104.3.a item (1); each was read beside the section it cites, fetched from bsp.gov.ph and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. Confidence moves from high to medium with the restatement (D4: the new wording has not been checked). The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited by fixer F56 on 2026-10-12 to meet the V30 finding (the reason codes sentence was a claim about the operator, the next-banking-day reading in the caveat was unmarked, and the June 2024 effective month is not established), from MORPS (updated December 2025) secs. 1104.3 item b and 1203.4, Circular No. 1195 secs. 3 and 4 and glossary, the BSP PESONet 3MBS FAQ and PPMI's PESONet page, fetched again that day by a plain compressed request; the edited sentences are in Orca's own structure. The record was and stays draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-12-31",
+    "effective_to": null,
+    "effective_note": "Circular No. 1195 (Monetary Board Resolution No. 616, 2024-05-30) is dated June 2024 and takes effect on publication; its publication date is not established here. 2024-12-31 is its compliance deadline for participants, switch operators and revised ACH guidelines.",
+    "source_edition": "BSP Circular No. 1195 (2024); MORPS updated December 2025",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Re-read 2026-10-12. Sec. 1104.3 item b supports return within two hours of the settlement report for rejected and returned batch transactions, the same two hours for double debits and failures from lapses in the originating institution's controls, the instant payment one hour rule naming timed-out transactions while the batch rule does not, and unauthorized and erroneous transactions being outside it. Sec. 1104.3 item c supports the fee return. Sec. 1203.4 names no reason codes. The record's marked inferences on codes and timing are not corroborated."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-circular-1195-consumer-redress-for-a2a-efts",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Re-read 2026-10-12. The glossary supports rejected transactions (rejected by the switch for reasons in the ACH guidelines) and returned transactions (returned by the receiving institution, with open-ended examples). Sec. 2 repeats the return of funds rules excluding unauthorized and erroneous transactions. Sec. 3 gives participants and switch operators until 31 December 2024 to comply and revise the ACH operating guidelines."
+      }
+    ]
+  }
+}

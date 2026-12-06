@@ -1,0 +1,73 @@
+{
+  "uid": "ke-mpesa:exc.request-refused-for-setup-account-or-receiver",
+  "id": "exc.request-refused-for-setup-account-or-receiver",
+  "rail": "ke-mpesa",
+  "class": "Exception",
+  "name": "Organisation request refused for its API setup, its account state or the receiver",
+  "summary": "M-Pesa accepts a B2C, Business Pay Bill or Reversal request, then refuses it in the result because of something about the organisation or the receiving party rather than money or limits: the API user's credentials are wrong or its password locked, it lacks the role the API needs, the short code is not permitted to use the product or its account is not active, or the receiving number is not an M-Pesa customer the command can pay (B2C and Reversal Result Codes; Business Pay Bill unsuccessful result). The result code says which; the organisation fixes the cause, through its portal users or with Safaricom, before sending again (B2C FAQs 11 to 16 and 20).",
+  "money_moves": false,
+  "outcome": "Nothing is paid or reversed; the request can be sent again once the cause is fixed, and a B2C payment to a number M-Pesa cannot pay cannot succeed as sent.",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "Result Codes; FAQs 11 to 16 and 20"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-reversal",
+      "section": "Result Codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-business-pay-bill",
+      "section": "Unsuccessful Result Body"
+    },
+    {
+      "type": "initiated_by",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "decided_by",
+      "to": "ke-mpesa:role.safaricom"
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.participants-portal-users-and-api-roles"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Result Codes; FAQs 11 to 16 and 20; Daraja Reversals page, Result Codes; Daraja Business Pay Bill page, Unsuccessful Result Body, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja Business Pay Bill page (undated, unversioned); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Result Codes 11, 21, 2001, 2006, 2028, 2040, 8006 and SFC_IC0003 with FAQs 11 to 16 and 20 support the setup, account state and receiver causes and their fixes."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Result Codes support the same credential, role, product permission and account causes for reversals."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-business-pay-bill",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "The unsuccessful result body supports a refusal for invalid initiator information arriving after acceptance."
+      }
+    ]
+  }
+}

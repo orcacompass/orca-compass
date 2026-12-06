@@ -1,0 +1,92 @@
+{
+  "uid": "gcc-afaq:settlement",
+  "id": "settlement",
+  "rail": "gcc-afaq",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and when do AFAQ payments settle, and between whom?",
+  "statement": "AFAQ settles in central bank money, in two layers. Each payment settles gross and in real time between the sending and receiving participants, through accounts their central banks hold for them, with the sender paying in its own currency and the receiver credited in its own at a rate the central banks fixed that morning. The central banks then settle the day's net positions with each other once, in a window at the end of the business day, through a settlement agent that no public text read names. Saudi participants work from a dedicated AFAQ account at SAMA that they fund each morning from their SARIE RTGS account and that SAMA sweeps back to zero after the day's settlement.",
+  "rules": [
+    "gcc-afaq:rule.settlement-participant-layer-gross-and-immediate",
+    "gcc-afaq:rule.settlement-samas-model-booking-inside-the-central-component",
+    "gcc-afaq:rule.settlement-saudi-funding-and-sweep",
+    "gcc-afaq:rule.settlement-currency-conversion",
+    "gcc-afaq:rule.settlement-central-bank-layer-end-of-day-net",
+    "gcc-afaq:rule.settlement-how-the-operator-summarises-it"
+  ],
+  "exceptions": [
+    "Participants in the other five GCC countries fund and settle through their own central bank's domestic RTGS and gateway; whether any of them also uses a Country Specific Model like SAMA's was not established.",
+    "SAMA may extend hours, switch to contingency arrangements or shut the service in an emergency, and may move the cut-off on request for a fee (OR 42068309 sections 5.4 and 8.3; SAMA Charging Policy circular 43038107 section 4.1).",
+    "Payments in a currency pair whose rate was not confirmed that morning do not settle at all; they are refused."
+  ],
+  "applies_to": "AFAQ cross-currency payments among the six GCC countries; the funding and sweep lines apply to Saudi direct participants only",
+  "caveat": "Two layers, two answers. If asked whether AFAQ is RTGS, the answer is yes for participants; if asked how central banks settle, it is end-of-day net. Do not describe the Saudi AFAQ account as the participant's SARIE RTGS account; it is a separate account funded from it.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ19"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ11"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA rulebook portal, English pages read 2026-09-18: Operating Rules for Cross Currency Payments using AFAQ Service, circular 42068309 (2021-05-05), sections 1, 2.2, 4.1 to 4.3, 4.7, 4.19, 5.1, 6 and 7.3; Charging Policy for Cross Currency Payments Using AFAQ Service, circular 43038107 (2021-12-02), section 4.1. Portal pages carry no legal effect by the portal's own terms (public_primary). Gulf Payments Company pages read 2026-09-18: Working Hours and Official Holidays, AFAQ FAQs, and the 2023 interview reprint. The GPC Operating Rules and Regulations were not used. Nothing is quoted. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail lines Participant layer: gross and immediate, Saudi funding and sweep, Currency conversion, Central bank layer: end-of-day net and How the operator summarises it tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "Dated from SAMA circular 42068309 (2021-05-05, 1442-09-24 H), In-Force with no later version on 2026-09-18. The GPC timetable times are from an undated live page read 2026-09-18.",
+    "source_edition": "OR 42068309 (2021-05-05); CP 43038107 (2021-12-02); GPC pages as read 2026-09-18",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Circular 42068309, English portal page, re-read against the restated lines. Sections 4.1.1, 4.1.5 and 4.1.6 support the standard set-up: the sending domestic RTGS checks funds, debits the sending participant and credits the receiving central bank, the receiving domestic RTGS debits the sending central bank and credits the receiving participant, and the Central Component keeps shadow accounts. Sections 2.2, 4.1.7, 4.2, 4.3 and 7.3 support SAMA's Country Specific Model with booking inside the Central Component and simultaneous posting. Sections 4.7, 4.19 and 5.1 items 5 and 12 support liquidity as the Saudi participant's own business, prefunding by interbank payment with routing code AFAQSD100, and SAMA's reconciliation and sweep of the available balance to the participant's RTGS current account after end-of-day settlement. Section 1, section 5.1 items 2 to 4 and section 6 support one confirmed rate per pair for the day, the morning approval process, and refusal of a message with a wrong rate or amount. Section 5.1 items 9 to 11 support end-of-day settlement through a settlement agent whom the text does not name. Sections 5.4 and 8.3 support exception 1."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-working-hours-and-official-holidays-page",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Business Day Timetable read: reporting, reconciliation and confirmation from 15:00 to 15:30 and the net settlement window from 15:30 to 16:00, in KSA time, which supports the timing in the central bank layer line."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-interview-reprint-2023-06-19",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Interview reprint dated 19 June 2023 read: participant accounts stay in each country's domestic RTGS, payments settle over the central banks' Inter-NCB primary accounts with shadow postings in the Central Component, central banks fix the exchange rates each day and apply them to every cross-border transaction, and payments are sent in the sending currency and received in the receiving currency. This supports the operator summary line."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-afaq-faqs",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Exchange Rates answers read: the central banks provide approved FX rates daily and the official rates are not changed during the day. This supports the currency conversion line and the one rate for the whole day."
+      },
+      {
+        "source": "gcc-afaq:src.sama-afaq-charging-policy-43038107",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Circular 43038107 section 4.1 read for exception 1: SAMA may approve a participant's formal request for a later cut-off, with a penalty of SAR 25,000 for each 30 minutes charged to the participant requesting or causing the extension."
+      }
+    ]
+  }
+}

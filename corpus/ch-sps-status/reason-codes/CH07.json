@@ -1,0 +1,122 @@
+{
+  "uid": "ch-sps-status:CH07",
+  "id": "CH07",
+  "rail": "ch-sps-status",
+  "class": "ReasonCode",
+  "name": "Element given at both B and C level",
+  "group": "technical",
+  "summary": "An element that may sit either at the payment group (B) level or at the transaction (C) level was given at both. The Swiss rules allow one level only.",
+  "triggers": [
+    "Payment type information, ultimate debtor or charge bearer at both levels of a pain.001 (CT IG v2.2 sections 4.2 and 4.3; BR v3.2 section 2.1.4)",
+    "The same duplication in a pain.008 (SDD IG v2.7; CH-DD IG v1.2)"
+  ],
+  "actions": [
+    "Put the element at one level only: B level when it holds for every transaction in the group, C level otherwise",
+    "Fix the mapping in the payment software, then send the rejected part again in a new message"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected order stays rejected: RJCT is a final status (IG-SR v2.1 Annex B, Table 21). Fix the cause and send the payment again in a new message. Give that message a new Message Identification, because most Swiss banks check it for duplicates over at least 90 days (CT IG v2.2 section 3.8). The SPS set no retry limit."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Swiss Payment Standards customer-to-bank status report (pain.002), on credit transfer (pain.001) and direct debit (pain.008) submissions."
+  },
+  "caveat": "Some banks accept payment type information at both levels as long as no sub-element repeats (CT IG v2.2 section 4.2). The SPS are a voluntary market practice. A bank may answer with any ISO status reason, with NARR plus its own text, or with a proprietary code, and handles faulty orders under its own customer terms (BR v3.2 section 1.4.2; IG-SR v2.1 section 3.2.4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sps-status:exc.send-a-status-reason-in-a-pain-002"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sps-status:role.submitters-swiss-financial-institution",
+      "note": "The published deadline row names this Role as the party that sends the status reason. It is the customer's own bank, not an interbank party: these codes never travel in SIC."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sps-status:rule.status-reason-no-deadline-the-banks-own-offer",
+      "evidence": [
+        {
+          "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+          "section": "section 3.2.4, Table 10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH17"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH16"
+    }
+  ],
+  "basis": {
+    "sources": "SPS Implementation Guidelines Status Report (pain.002) v2.1 of 2024-02-20, SPS 2024 (IG-SR v2.1) sections 3.1.1, 3.2.3 and 3.2.4 Table 10 (payment-type shading read from the rendered page), Annex B Table 21; SPS Implementation Guidelines Credit Transfer (pain.001) v2.2 of 2025-02-24, SPS 2025 (CT IG v2.2) chapter 4, error code column of the element tables; SPS Implementation Guidelines SEPA Direct Debit (pain.008) v2.7, SPS 2021 (SDD IG v2.7) section 2.2, error code column; Implementation Guidelines Swiss Direct Debits (pain.008) v1.2 of 2018-04-06 (CH-DD IG v1.2) section 2.2, error code column; SPS Business Rules v3.2, SPS 2025 (BR v3.2) section 2.1.4 and section 1.4.2; IG-SR v2.2 of 2026-02-20, SPS 2026, section 3.2.4 Table 10 (unchanged).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2024-11-18",
+    "effective_to": null,
+    "effective_note": "IG-SR v2.1 (SPS 2024) applies from 2024-11-18 and is still the current pain.002 guide under SPS 2025, because SIX has published no SPS 2025 edition of it [Inference from the SIX download center, read 2026-09-18]. IG-SR v2.2 (SPS 2026, dated 2026-02-20) applies from 2026-11-14 and keeps this code in Table 10 with the same meaning and the same payment-type shading; that edition changes only tracker data and the status sequence annex. The SPS 2021 guide (v1.1.2, from 2021-11-19) also lists it and governs 2009-schema submissions until the November 2026 release. Use of the code before 2024-11-18 is not dated here [Unverified].",
+    "source_edition": "IG-SR v2.1 (SPS 2024); IG-SR v2.2 (SPS 2026); CT IG v2.2 (SPS 2025); SDD IG v2.7 (SPS 2021); CH-DD IG v1.2 (2018); BR v3.2 (SPS 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read section 3.2.4 Table 10 of the Status Report guideline v2.1 (SPS 2024, in force from 2024-11-18), the table page as rendered. Supports: CH07 is listed with a meaning about an element used at both the B and C level, which fits the summary, and it carries no shading, backing the credit transfer and direct debit scope. Section 3.1.1 supports that the report is the bank's direct reply to the submitted file, which backs the link to the no-deadline rule. Section 3.2.4 also supports the caveat that a bank may use other ISO reasons, NARR with its own text, or exceptional proprietary codes. Annex B Table 21 supports the retry line that a rejected status is final; the guideline holds no resubmission limit, which is consistent with the statement that the SPS set none. Does not address which elements are affected."
+      },
+      {
+        "source": "ch-sps-status:src.sps-business-rules-v3-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 1.4.2 of the SPS Business Rules v3.2 (SPS 2025, valid from 2025-11-22) supports the caveat and the link to the no-deadline rule: the standards are a voluntary market practice, and cut-off times, handling of faulty orders and reporting of order statuses sit in each bank's own offer. Section 1.4.1 lists the pain.002 report among the customer-bank messages the document covers. Section 2.1.4 supports the first trigger and the actions: instructions at the B level pass to every C level, and an element allowed at several levels may be given at one level only, never both. Does not list CH07 or give its meaning."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-credit-transfer-v2-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read section 3.8 and the element tables of sections 4.2 and 4.3 of the Credit Transfer guideline v2.2 (SPS 2025, valid from 2025-11-22). The payment type information row, the ultimate debtor rows and the charge bearer row of the transaction level list CH07 and allow B or C level but not both, supporting the first trigger. The payment type information row adds that some banks accept both levels if no sub-element repeats, which is the record's caveat. Section 3.8 supports the retry line that most banks check the message identification over at least 90 days. Version 2.3 (dated 2026-02-20, valid from 2026-11-14) is a newer edition; its element tables list the code on the same number of rows, and it was not read line by line."
+      },
+      {
+        "source": "ch-sps-status:src.sps-implementation-guidelines-sepa-direct-debit-pain-008-sps",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the element tables of the SEPA Direct Debit guideline v2.7 (SPS 2021, in force from 2021-11-19). The charge bearer, creditor scheme identification and ultimate creditor rows allow B or C level but not both and list CH07, supporting the second trigger. Element 1.1 supports the retry line for pain.008 files: the message identification, together with the initiating party, is checked for duplicates over at least 90 days and a repeat is rejected."
+      },
+      {
+        "source": "ch-sps-status:src.sps-implementation-guidelines-swiss-direct-debit-procedure-p",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the element tables of the Swiss Direct Debit guideline v1.2 (SPS 2018, in force from 2018-11). The ultimate creditor rows at the B and C level, which may be used at one level but not both, and the ultimate debtor row list CH07, supporting the second trigger for Swiss direct debits. Element 1.1 supports the same retry line for Swiss direct debit files: the message identification, with the initiating party, is checked over at least 90 days and a repeat is rejected."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read section 3.2.4 Table 10 and the change history of the Status Report guideline v2.2 (SPS 2026, dated 2026-02-20, valid from 2026-11-14), the table page as rendered. Supports the currency note: CH07 stays listed with the same meaning, and it carries no shading, so it serves both credit transfer and direct debit submissions, as in version 2.1; the edition's listed changes cover only tracker data and the status sequence annex."
+      },
+      {
+        "source": "ch-sps-status:src.sps-delta-document-2025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read section 2.1.7 of the SPS 2025 delta document (version 1.0, dated 2025-11-22). Supports the currency note's statement that the SPS 2021 guidelines for pain.002 stay applicable until the November 2026 standards release, as a parallel phase for the older message version. Does not address CH07 itself."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v1-1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the status reason table (section 2.2.5) of the Status Report guideline v1.1.2 (SPS 2021, in force from 2021-11-19), which is built on the 2009 message version. Supports the currency note's statement that this older guide also lists CH07."
+      }
+    ]
+  }
+}

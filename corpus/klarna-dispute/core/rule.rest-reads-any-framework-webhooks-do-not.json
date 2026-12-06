@@ -1,0 +1,49 @@
+{
+  "uid": "klarna-dispute:rule.rest-reads-any-framework-webhooks-do-not",
+  "id": "rule.rest-reads-any-framework-webhooks-do-not",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "After V4 onboarding every API version reads every dispute, but webhooks stay split by framework",
+  "statement": "Once a merchant is onboarded to V4, any REST operation works on any dispute through any API version, so a FRAMEWORK_2020 dispute can be handled through V4 and a FRAMEWORK_2026 dispute through V2; the same dispute then shows a different reason spelling in each version (lower_snake_case in V2, upper case in V3 and V4). Webhooks do not cross: a V1 to V3 subscription receives FRAMEWORK_2020 events only and a V4 subscription FRAMEWORK_2026 events only, so both must run until every FRAMEWORK_2020 dispute has closed. Klarna warns that creation dates may differ between versions for the same dispute and advises using one version as the source of truth for time-based logic.",
+  "rests_on": "guidance",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Two access models; Dual integration model; Field mapping"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna migration guide, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-07-01",
+    "effective_to": null,
+    "effective_note": "Applies from a merchant's V4 onboarding; portal opt-in opened 2026-07-01 and every remaining account is onboarded on 2026-11-01 (Klarna migration guide, read 2026-10-25).",
+    "source_edition": "Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Overview, dual integration model and API reference sections support every REST operation working across API versions and frameworks once onboarded to V4, webhooks being delivered by framework with both subscriptions kept until FRAMEWORK_2020 disputes close, the reason spelling differing by version, and the advice to use one version for time-based logic. The effective_since of 2026-07-01 is the portal opt-in date the page gives."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v3",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason enumeration supports V3 reason values being upper case."
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "uid": "ke-mpesa:rule.return-the-reversal-api-reverses-payments-an-organisation-received",
+  "id": "rule.return-the-reversal-api-reverses-payments-an-organisation-received",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "The Reversal API undoes customer to business payments only; B2C is reversed by hand",
+  "statement": "An organisation that received a customer payment it should not keep, such as a double payment, a payment for a service it did not deliver or one made to its Paybill or Till in error, can reverse it through the Reversal API, naming the M-Pesa receipt number of the original; M-Pesa returns the money to the customer and sends an SMS (Reversal Overview, How It Works, Use Cases and request parameters). M-Pesa Express payments can be reversed this way too (Express FAQ 7). B2C payments cannot: they are reversed by hand on the M-Pesa organisation portal (B2C FAQ 17; Reversal FAQ). The API user needs the Org Reversals Initiator role, and a reversal is refused when the original was already reversed (R000001) or cannot be found (R000002) (Reversal Result Codes). How a customer who sent money to the wrong number gets it back is in Safaricom's customer terms, which were not read.",
+  "rests_on": "guidance",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-reversal",
+      "section": "Overview; How It Works; Use Cases; Request Parameter Definition; Result Codes; FAQs"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-express",
+      "section": "FAQ 7"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "FAQ 17"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.api-initiator"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-paybill"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-till"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.mpesa-express-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja Reversals page, Overview; How It Works; Use Cases; Request Parameter Definition; Result Codes; FAQs; Daraja M-Pesa Express page, FAQ 7; Daraja B2C page, FAQ 17, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Overview, How It Works, Use Cases and request parameters support reversal of a received customer payment by receipt number with the refund and SMS. The FAQs support the role and the manual B2C route, and Result Codes support R000001 and R000002."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "FAQ 7 supports reversing Express payments through the Reversal API."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "FAQ 17 supports that B2C payments are reversed by hand and not through the Reversal API."
+      }
+    ]
+  }
+}

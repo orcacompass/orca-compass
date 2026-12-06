@@ -1,0 +1,102 @@
+{
+  "uid": "blik:mandate.recurring-payment",
+  "id": "mandate.recurring-payment",
+  "rail": "blik",
+  "class": "Mandate",
+  "name": "BLIK recurring payment (Płatność powtarzalna BLIK)",
+  "summary": "The user's standing consent, started at the merchant and confirmed in the banking app, for that merchant to start later BLIK transactions from the user's account: automatically for a fixed amount and frequency (model A), with confirmation each time (model M), or automatically with variable amounts (model O). The user sees and cancels it in the app; it stays with the bank where it was set up.",
+  "form": "electronic: requested at the merchant's checkout, usually with a BLIK code, and confirmed by the user in the issuer's mobile banking app; identified by a PAYID alias of up to 64 characters",
+  "scope": [
+    "recurring",
+    "standing"
+  ],
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "blik:role.user"
+    },
+    {
+      "type": "given_to",
+      "to": "blik:role.merchant"
+    },
+    {
+      "type": "authorises",
+      "to": "blik:txn.recurring"
+    },
+    {
+      "type": "evidenced_by",
+      "to": "blik:rule.recurring-consent-in-banking-app"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.recurring-models"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.recurring-retry-72-hours"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.recurring-flags"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.issuer-decides-authorisation"
+    },
+    {
+      "type": "revoked_via",
+      "to": "blik:rule.recurring-cancel-in-banking-app"
+    },
+    {
+      "type": "disputed_via",
+      "to": "blik:exc.complaint",
+      "note": "[Inference] No public PSP page describes disputing a recurring charge; the FAQ sends users to their bank, whose route to PSP is the complaint."
+    }
+  ],
+  "basis": {
+    "sources": "BLIK Recurring Payments introduction and model A pages, BLIK FAQ recurring questions, and BLIK rulebook §2 (merchant acting under the user's prior authority), all read 2026-09-19. Mandate has no sourced_from relation in Core v0, so the sources sit here and on the linked Rules.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19. PSP's change history dates a new form of BLIK recurring payments to December 2024 at one bank; when the current models first applied is [Unverified].",
+    "source_edition": "BLIK Recurring Payments pages (undated) and BLIK FAQ as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.blik-recurring-payments-introduction",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Introduction page read on 2026-10-19. Supports the mandate being the user's consent to later merchant-started transactions, requested at the merchant and confirmed in the banking app; the three models (A automatic at fixed amount and frequency, M confirmed in the app each time, O automatic with variable amounts); and the user being able to see and cancel every recurring payment in the app."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-model-a",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Model A page read on 2026-10-19. Supports the recurring payment being requested in the merchant service by choosing the recurring method and entering a BLIK code, and the identifying alias value being an alphanumeric string of up to 64 characters that is unique to the recurring payment."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-model-m",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Model M page read on 2026-10-19. Supports, for the confirmed-each-time model, the request being made in the merchant service with a BLIK code and the alias value being an alphanumeric string of up to 64 characters that is unique to the recurring payment."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-model-o",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Model O page read on 2026-10-19. Supports, for the automatic variable-amount model, the request being made in the merchant service with a BLIK code and the alias value being an alphanumeric string of up to 64 characters that is unique to the recurring payment."
+      },
+      {
+        "source": "blik:src.blik-faq",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "FAQ page read on 2026-10-19. Supports the user starting a recurring payment by consenting in the banking app, finding its details in the recurring payments section of the app, deleting it there, and having to create a new recurring payment when changing banks, which fits the record saying it stays with the bank where it was set up."
+      }
+    ]
+  }
+}

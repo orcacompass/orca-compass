@@ -1,0 +1,109 @@
+{
+  "uid": "us-ach:limits",
+  "id": "limits",
+  "rail": "us-ach",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What amount limits apply, and who sets them?",
+  "statement": "The network-wide limit Nacha publishes is on Same Day ACH: an entry may not exceed $1,000,000, and that ceiling becomes $10,000,000 on 2027-09-17. A few entry classes carry a separate dollar limit that continues alongside it; Nacha's page names ARC, BOC, POP, RCK and XCK without values. Public sources that are not the Operating Rules give some: the CBS Bank guide (March 2025, R19 row) says an ACH Operator rejects an ARC, BOC or POP entry above $25,000, Tompkins Bank gives under $2,500 for a consumer RCK entry, and the Federal Reserve's Same Day ACH FAQ gives $2,500 for same day RCK and XCK entries. No source read here states any per entry ceiling for ordinary next day or two day ACH. The limit most likely to stop a payment first is one set lower down, by the originating bank for its customer, since the OCC guidance tells an originating bank to fix a ceiling for each originator [Inference that this bites before the network ceiling; no source measures it]. Any cap a processor sets on its own users is not shown by the sources read; the Stripe page read shows a minimum amount and a cap on retries, not a ceiling.",
+  "rules": [
+    "us-ach:rule.limits-the-same-day-ach-ceiling-today",
+    "us-ach:rule.limits-the-ceiling-that-is-coming",
+    "us-ach:rule.limits-how-the-operator-sees-the-limit",
+    "us-ach:rule.limits-eligibility-limits-not-just-dollar-limits",
+    "us-ach:rule.limits-other-dollar-limits-exist-and-are-not-published",
+    "us-ach:rule.limits-no-published-ceiling-on-non-same-day-entries",
+    "us-ach:rule.limits-the-limit-a-sender-actually-hits",
+    "us-ach:rule.limits-funding-capacity-can-act-as-a-limit"
+  ],
+  "exceptions": [
+    "Structuring a payment to fit the same day ceiling is not allowed: Nacha's guidance on the $1 million limit states a payment may not be broken up to evade it, though several genuinely separate invoices may each be paid same day [Unverified: read in a search summary of Nacha's guidance PDF, which the drafter could not extract, not in the PDF itself].",
+    "What an operator does with a same day entry above the limit is not stated in any source read here; Operating Circular 4 paragraph 3.3(b) only forbids it.",
+    "The Clearing House's EPN may apply its own limits; no EPN rule text was read [Unverified].",
+    "Government ACH payments carry Treasury's own rules and limits, which this record does not state (Green Book, A Guide to Federal Government ACH Payments, edition published 2025-03).",
+    "Amount limits say nothing about risk thresholds. Nacha's return rate thresholds (0.5 percent for unauthorized entries, 3 percent administrative, 15 percent overall) constrain an originator independently of any dollar figure."
+  ],
+  "applies_to": "ACH entries originated in the United States in USD, with the same day figures applying to entries flagged for Same Day ACH settlement",
+  "caveat": "Both published figures are per entry, not per batch or per file, so a large obligation can be split across entries only where the underlying payments are genuinely separate. The number an agent should plan against is the one its own bank or processor has set. [Inference] Such limits are private to the customer relationship; no public source read here gives a figure for them, so an agent cannot assume how they compare with $1,000,000. [Inference] The same private character applies to any processor cap.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "us-ach:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:participants"
+    }
+  ],
+  "basis": {
+    "sources": "Two independent organisations, because the governing text is the paid Nacha Operating Rules. Nacha public pages (nacha.org), read 2026-09-17: the press release dated 2022-03-18 that records the $1 million limit starting that day; the rule page Increasing the Same Day ACH Dollar Limit to $10 Million, effective 2027-09-17, which also states that ARC, BOC, POP, RCK and XCK limits continue and that IAT stays ineligible; The ABCs of ACH. Federal Reserve Banks (frbservices.org), read 2026-09-17: Operating Circular 4, effective 2026-01-05, paragraphs 3.3(b) and 5.3, which bind a same day item to the Nacha dollar limit and to the SEC code exclusions, and the FedACH Processing Schedule effective 2022-09-12. Stripe documentation and the Popular Bank originator guide, both secondary, for the commercial limits that bite first. For the 2026-10-21 restatement of the statement and effective note, re-read 2026-10-21: CBS Bank Quick Reference Guide, March 2025, page 7 (R19 row), Tompkins Bank Originating ACH Entries Quick Reference Guide pages 4, 6, 7 and 8 (ARC, BOC, POP and RCK sections) and Jefferson Bank Obligations of Originators, March 2022 (the R19 line); none is among this record's recorded corroborations. The rulebook itself was not opened.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-03-18",
+    "effective_to": null,
+    "effective_note": "The $1,000,000 per payment limit has applied since 2022-03-18. A change is already dated: on 2027-09-17 the limit becomes $10,000,000, at which point this record should be superseded rather than edited. The Nacha page on the increase says other dollar limits for ARC, BOC, POP, RCK and XCK entries continue and gives no values. CBS Bank (March 2025, page 7, R19 row) states 25,000 dollars as the amount above which an ARC, BOC or POP entry is rejected; Tompkins Bank (pages 4, 6 and 8) lists a check over 25,000 dollars as ineligible for those classes, which is an eligibility exclusion and not stated as the entry limit, and gives under 2,500 dollars for a consumer RCK. The Federal Reserve Same Day ACH FAQ (Value Limit, question 1) gives 2,500 dollars for same day RCK and XCK entries, in text that also carries the older 1,000,000 dollar limit. The bank guides are secondary and were last read 2026-10-22.",
+    "source_edition": "Nacha public rule and news pages read 2026-09-17; Federal Reserve Banks Operating Circular 4, effective 2026-01-05; FedACH Processing Schedule, effective 2022-09-12",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-same-day-ach-limit-10-million",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the per-payment Same Day ACH limit moving from 1 million to 10 million dollars on 2027-09-17, other limits for ARC, BOC, POP, RCK and XCK entries continuing without values, and IAT staying ineligible."
+      },
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Paragraph 3.3(b) supports a same day item being barred from exceeding the dollar limit set in the Nacha rules and from using IAT or ENR, without saying what the operator does with an item over it. Paragraph 5.3 supports prefunding authority."
+      },
+      {
+        "source": "us-ach:src.frb-same-day-ach-faq",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Value Limit question 1 supports the 1 million dollar single item limit and a 2,500 dollar same day limit for RCK and XCK entries; the same page still pairs that figure with the older limit, so currency of 2,500 is unconfirmed. The page records the 1 million dollar limit starting 2022-03-18 and applies the limit per item."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 7 operator reject table, R19 row, supports the 25,000 dollar amount above which an ARC, BOC or POP entry is rejected."
+      },
+      {
+        "source": "us-ach:src.tompkins-originating-ach-quick-reference",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "ARC, BOC and POP originator warranty lists support a check over 25,000 dollars being ineligible, and the RCK warranty list supports a consumer check under 2,500 dollars. Does not give an XCK value."
+      },
+      {
+        "source": "us-ach:src.occ-bulletin-2006-39-ach-risk-management",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Risk selection section supports the guidance that a bank set credit and debit exposure thresholds for originators and monitor against them, which grounds the bank-set limit named in the record. Measures nothing about whether that limit binds first."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the return rate thresholds named in the exceptions: 0.5 percent for unauthorized entries, 3 percent administrative and 15 percent overall."
+      }
+    ]
+  }
+}

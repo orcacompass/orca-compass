@@ -1,0 +1,93 @@
+{
+  "uid": "us-ach:exc.notification-of-change",
+  "id": "exc.notification-of-change",
+  "rail": "us-ach",
+  "class": "Exception",
+  "name": "Notification of change",
+  "summary": "The RDFI, or a Gateway, tells the ODFI and Originator that data on an entry is wrong or out of date and gives the correct value, without sending the money back. The entry itself was handled; the notice is about the next ones.",
+  "money_moves": false,
+  "outcome": "The Originator changes its records for later entries to that account, or the ODFI refuses the NOC because the NOC itself cannot be used.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "decided_by",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-originator-applies-the-change"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-odfi-passes-it-on-within-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-rdfi-warrants-the-corrected-data"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "Notifications of Change"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+      "section": "Notification of Change (NOC), page 15"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.treasury-green-book-2025-03",
+      "section": "Notification of Change chapter"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.messages-correcting-the-data-rather-than-the-payment"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Jefferson Bank Obligations of Originators (March 2022) and the Treasury Green Book (2025-03), read 2026-09-19. decided_by Originator reads that the Originator decides whether to apply or, through its ODFI, refuse. [Inference]",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Chapter 6, Notification of Change, sections A and following (pages 6-2 and 6-3), read. Supports a Notification of Change being a non-return method for a financial institution to tell a payer to correct account information on future payments, in the federal-payment setting. It covers federal agency payments only, so the Gateway origin and the general window rest on the bank guides."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 8, the Notifications of Change section, and the C14 row on page 9, read. Supports the RDFI telling the ODFI and Originator that previously valid data is now wrong, with the correct value given in change fields, the Gateway also being able to send one (C14 is a Gateway-only request to recode as IAT), the two banking day sending window from the settlement date of the original entry, and the ODFI passing it on and the Originator applying the change. The guide shows the Originator deadline as six banking days or before the next entry, whichever is earlier, while the Jefferson Bank guide says whichever is later; the record does not state that deadline."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 15 Notification of Change text and the page 16 NOC reason code list read. Supports the RDFI sending a message asking for corrected information without returning the value of the entry, the RDFI warranting the correction, the two banking day sending window from the settlement date of the original entry, the ODFI passing the information to Originators, and the Gateway-only C14 code. The Originator timing it gives (six banking days or before the next entry, whichever is later) is not stated in the record."
+      }
+    ]
+  }
+}

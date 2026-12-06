@@ -1,0 +1,73 @@
+{
+  "uid": "blik:return",
+  "id": "return",
+  "rail": "blik",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can a BLIK payment be sent back?",
+  "statement": "The rulebook names no return message. Whether one exists in the Technical Specification for Participants (annex 3, listed but not published with the rulebook, and not offered on blik.com/dokumentacja when read on 2026-10-22) is not known, so that BLIK has none is [Inference]. A declined transaction never settles. For a settled one the rulebook describes three routes back: a new refund transaction, a cancellation or correction, or an interbank complaint that PSP decides; it does not say these are the only routes. Stripe's page describes a BLIK claims process that lets a payer dispute a payment for suspected fraud, double payment or an amount mismatch, with merchant evidence due within 12 calendar days; that this is the rulebook's interbank complaint reached through a processor is [Inference]. Adyen's feature table for BLIK marks chargebacks as not supported (page read in full 2026-10-22).",
+  "rules": [
+    "blik:rule.declined-authorisation-never-settles",
+    "blik:rule.complaint-ticket-process",
+    "blik:rule.processor-claims-process"
+  ],
+  "exceptions": [
+    "For BLIK-C, whether Mastercard's chargeback rules also apply is not stated; the rulebook only prices BLIK-C complaints handled with Mastercard [Unverified]."
+  ],
+  "applies_to": "BLIK in Poland, in PLN: code payments, cash, refunds to the user, contactless BLIK-C, phone transfers and transfer requests, and recurring payments, among PSP's participants",
+  "caveat": "A complaint (reklamacja) is not a chargeback: it runs between participants and PSP, with fees and deemed acceptance of fault. No reason code list for it was found in what Orca read on 2026-10-22: the rulebook (single-session edition of 7 July 2026, which mentions an error code only at 14.1 and lists none), the Stripe BLIK page (its disputes section names three grounds and no codes), the Adyen BLIK page (no codes) and the documentation page (no annexes offered). That none exists elsewhere is not shown.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mastercard:return"
+    },
+    {
+      "type": "see_also",
+      "to": "blik:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "blik:liability"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook §9, §11.3 f, §14 and §29.2; Stripe and Adyen pages; read 2026-09-19. The statement and caveat were restated 2026-10-22 against the 7 July 2026 rulebook (annex list, 14.1), blik.com/dokumentacja, the Stripe BLIK page (Disputes section) and the Adyen BLIK page (feature table, Chargebacks column), all read that day.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form from the BLIK rulebook editions approved on 15 April 2026 and PSP's public pages. The rulebook prints no effective date, so when each provision first applied is [Unverified].",
+    "source_edition": "BLIK rulebook single-session and multi-session editions approved 15 April 2026; BLIK FAQ and recurring payments pages; Express Elixir rulebook 1.91; Stripe and Adyen BLIK pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read on 2026-10-22 in the 7 July 2026 single-session text. No return message is defined in the document. The routes back for a settled payment are a refund transaction to the user (definitions), cancellation or correction within 13 months of authorisation (section 12.5), and a complaint through the ticket system that PSP decides (section 9), with fees, deemed acceptance of fault on silence, and cost falling on the participant at fault; BLIK-C complaints settled with a cooperating scheme carry extra charges (section 9.4). Section 29.2 places the settlement order at registration of a positive authorisation, so a decline never settles. The only error code mention is at 14.1 with no list, and the annex list names the Technical Specification as annex 3 without including it. The document does not say the three routes are exhaustive and does not address cooperating-scheme chargeback rules, matching the exception line."
+      },
+      {
+        "source": "blik:src.stripe-blik",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read on 2026-10-22. The Disputes section says BLIK has a claims process under which customers can open disputes for suspected fraud, double payments or a difference between order and transaction amount, that Stripe holds the disputed amount until BLIK resolves it, and that the merchant must submit evidence within 12 calendar days. It names no claim reason codes. Refunds, full and partial, are supported. The page does not say this process is the rulebook complaint, so that link stays an inference."
+      },
+      {
+        "source": "blik:src.adyen-blik",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read in full on 2026-10-22 from the page source, since the rendered fetch gave navigation only. The feature table for BLIK online banking marks refunds, partial refunds and multiple partial refunds as supported and marks recurring, captures and chargebacks as not supported. The page lists no error or reason codes."
+      },
+      {
+        "source": "blik:src.blik-documentation-page-dokumentacja",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The page offers the two rulebook PDFs, two landing pages, a logo and a privacy PDF, and no Technical Specification for Participants or other annex, which supports the statement that a possible return message in the specification could not be checked."
+      }
+    ]
+  }
+}

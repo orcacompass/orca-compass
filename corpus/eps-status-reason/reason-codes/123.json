@@ -1,0 +1,76 @@
+{
+  "uid": "eps-status-reason:123",
+  "id": "123",
+  "rail": "eps-status-reason",
+  "class": "ReasonCode",
+  "name": "Two confirmations with different statuses",
+  "group": "administrative",
+  "summary": "The reason list names a double confirmation: the same payment confirmed twice with two different status codes. The guideline says no more about it.",
+  "triggers": [
+    "The same payment was confirmed twice, with two different status codes"
+  ],
+  "actions": [
+    "[Inference] The guideline prescribes no merchant action. With two conflicting statuses a merchant has no settled outcome to act on; section 6.12 describes a status request only for a failed delivery of the bank's confirmation."
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "[Inference] The guideline says nothing on repeating after this reason. Allowed is set to false as a caution: with conflicting statuses it is not known whether the transfer was executed, and a new payment could then charge the buyer twice."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.not-completed",
+      "evidence": [
+        {
+          "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 6.2.2.8 (eps:StatusReason ReasonCode table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "note": "[Inference] Only the Scheme Operator sees every confirmation for a payment, so it is the likely writer; the guideline does not say."
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.expiration-window"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.debtor-bank-signs-confirmation"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the ReasonCode table in section 6.2.2.8, which ties a StatusReason to a declined payment; the status rules in sections 6.2.2.7, 6.2.2.11 and 7.1. Meaning in Orca's own words. The guideline does not say which party writes each reason or which status each accompanies; those links are Orca's reading and are marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 (version 2.7, PDF of 2,221,917 bytes). Section 6.2.2.8 supports the meaning of 123 as a double confirmation carrying two different status codes for one payment, and its place among the reasons for a declined payment; no other section of the guideline mentions it, so the record saying no more is accurate. Section 6.12 supports the status request being described only for a failed delivery of the bank confirmation. Merchant advice, retry guidance and the likely writer are marked as inference in the record."
+      }
+    ]
+  }
+}

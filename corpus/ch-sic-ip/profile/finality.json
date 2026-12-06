@@ -1,0 +1,121 @@
+{
+  "uid": "ch-sic-ip:finality",
+  "id": "finality",
+  "rail": "ch-sic-ip",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does a SIC instant payment become final, and can it be reversed?",
+  "statement": "A SIC instant payment is final within seconds: the service reserves the amount, the receiving bank confirms it has made the funds available to its customer, and the service then settles in central bank money and confirms the settlement. A payment that is refused or runs out of time is cancelled instead and never settles. After settlement nothing can be undone by the system; the sending bank can only ask for the money back, and the receiving bank decides.",
+  "rules": [
+    "ch-sic-ip:rule.finality-four-steps-in-seconds",
+    "ch-sic-ip:rule.finality-what-the-receiving-banks-yes-means",
+    "ch-sic-ip:rule.finality-the-final-moment",
+    "ch-sic-ip:rule.finality-why-the-moment-is-fixed-in-rules",
+    "ch-sic-ip:rule.finality-refused-or-timed-out",
+    "ch-sic-ip:rule.finality-the-customers-order",
+    "ch-sic-ip:rule.finality-after-settlement"
+  ],
+  "exceptions": [
+    "A payment submitted just before the clearing day changes can settle after the change and then carries the next clearing day; the execution confirmation shows the day that applied (IP Status Report (pacs.002) v2.3, section 3.1.5 case c).",
+    "Settlement can still fail: besides a negative answer and a hard time-out, the service has a third cancellation reason, failed settlement (code ED05) (IP Status Report (pacs.002) v2.3, section 3.1.6 and the reason code list in the technical specifications). [Unverified: whether a payment can fail settlement after the receiving bank has answered positively. The change history of an older edition (version 1.1) described the code that way, and the version 2.2 revision then widened its description because several situations are covered; the current text does not say which. How such a case is unwound and who bears it is not public.]",
+    "The time-out after which the service cancels a payment, and the time a receiving bank has to answer, are not in any public source read; the SNB gives only the ten-second aim. [Unverified: the values are in the participant-only SIC Handbook.]",
+    "Insolvency of a participant: federal law protects orders already unalterable under a payment system's rules from later insolvency measures. [Inference: whether this reaches SIC, which is exempt from FINMA authorisation, is not confirmed by any source read.] (Financial Market Infrastructure Act (SR 958.1), arts. 4 para. 3 and 89, consolidated status 1 February 2024, unofficial English translation)",
+    "A customer who paid by mistake has a civil claim in unjust enrichment against the recipient, outside the rail (Code of Obligations, arts. 62, 63 and 67)."
+  ],
+  "applies_to": "Swiss franc instant customer payments settled in the SIC IP service between SIC participants, to a valid IBAN, under Swiss law",
+  "caveat": "Unlike the RTGS service, there is no wait file and so no window in which the sender can cancel: an instant payment either settles within seconds or is cancelled by the system. The detailed time limits live in the participant-only SIC Handbook and SIC IP Service Handbook, which were not read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "SNB, The Swiss Interbank Clearing (SIC) payment system: Report on the SIC System and Disclosure Report 2025 (May 2026), chapters 2 and 6, footnotes 3 and 15, Disclosure Report principles 7 and 8, read in full. SIX Interbank Clearing Implementation Guidelines SIC IP Service, release 5.2 (in force from 21 November 2025): IP Status Report (pacs.002) v2.3 sections 3.1.3 to 3.1.6; IP Returns (pacs.004) v2.3 change history and reason element; IP Return Request (camt.056) v2.3 and IP Return Request Rejection (camt.029) v2.3 section 3.1. National Bank Ordinance art. 25a, Financial Market Infrastructure Act arts. 4 and 89 and Code of Obligations arts. 62, 63, 67 and 470, in unofficial English consolidations on fedlex.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when release 5.2 of the SIC IP guidelines took effect; [Inference: the reserve, feedback and settle cycle has applied since the service started, which the SNB report places in November 2023.] Release 5.3 on 2026-11-13 brings IP Status Report v2.4, which restricts cancellation messages to customer payments and does not change this cycle.",
+    "source_edition": "SNB Report on the SIC System and Disclosure Report 2025 (May 2026); SIX SIC IP Implementation Guidelines release 5.2 (pacs.002 v2.3; pacs.004 v2.3; camt.056 v2.3; camt.029 v2.3); National Bank Ordinance status 2024-07-01; Financial Market Infrastructure Act status 2024-02-01; Code of Obligations status 2026-01-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the 2025 report on 2026-10-21. Chapter 2 (Settlement finality, footnote 3) and Disclosure Report principle 8 support finality at the debit to the sender's settlement account, with the IP settlement account for instant payments, and settlement in central bank money. Chapter 6 (IP service) and footnote 15 support the reserve, positive answer, settle sequence, the in-principle ten-second target, cancellation of a payment that takes too long, and cancellation on a negative answer; principle 7 supports cancelling rather than queueing when cover is short for IP. The report gives no time-out value or answer time, as the exception says. It describes the SIC Handbook as the participants' technical regulation reached on the SIC Ltd extranet; it does not say which document fixes the moment of finality, so the caveat's pointer to the Handbook for detailed time limits is an inference."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the release 5.2 module documents on 2026-10-21. pacs.002 v2.3 section 3.1.3 says the positive feedback tells the service that the payment is accepted and the funds are provided to the recipient; section 3.1.5 describes the execution confirmation (EXC002, status ACSC) with the settlement time stamp and clearing day, including the three cases where the settled day differs from the requested one, case c being a submission shortly before the clearing day change. Section 3.1.6 and the cancellation code list in section 4.3 give three cancellation causes for customer payments: a negative feedback, the hard time-out (TM01) and failed settlement (ED05). On ED05 the current text only calls it failed settlement; the change history shows the definition revised in version 1.1 to a despite-positive-feedback meaning and generalised in version 2.2 because several situations are covered, so the record is right to leave unverified whether a payment can fail settlement after a positive answer. No document read gives the time-out value or the answer time, and no unwinding or loss rule for ED05 is public in them. pacs.008 v2.2 confirms CHF only and a valid IBAN, with no country restriction on the creditor IBAN. camt.056 v2.3 section 3.1 (return request for an already executed payment), camt.029 v2.3 (rejection) and pacs.004 v2.3 (return, reason FOCR as the positive answer) support the after-settlement route. Release 5.3 (pacs.002 v2.4, read the same day) changes only the transfer-payment cancellation and does not alter the reserve, answer and settle cycle."
+      },
+      {
+        "source": "ch-sic-ip:src.swiss-code-of-obligations-sr-220",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the unofficial English consolidation (last amended 1 January 2026) on 2026-10-21. Article 470 paragraph 2bis makes a cashless payment instruction irrevocable once the amount leaves the principal's account, unless the payment system's regulations provide otherwise, which supports the customer-order line. Articles 62, 63 and 67 give a claim in unjust enrichment, with the proof-of-mistake condition for a voluntary payment and a three-year relative and ten-year absolute limitation, which supports the last exception that a mistaken payer has a civil claim outside the rail. Unofficial translation without legal force, so secondary."
+      },
+      {
+        "source": "ch-sic-ip:src.national-bank-ordinance-sr-951-131",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the unofficial English text (file dated 1 July 2024) on 2026-10-21. Article 25a, in the chapter on systemically important financial market infrastructures, requires the infrastructure's own rules to fix when a participant's payment order becomes unconditional and irrevocable and when a payment is settled, and requires settlement in real time or by the end of the value day. That supports the rule on why the moment is fixed in rules. It does not say which SIC document holds those rules. Unofficial translation, secondary."
+      },
+      {
+        "source": "ch-sic-ip:src.financial-market-infrastructure-act-sr-958-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the unofficial English text (status 1 February 2024) on 2026-10-21. Article 4 paragraph 3 exempts infrastructures run by or for the SNB from FINMA authorisation and supervision. Article 89 paragraph 2 makes orders already unalterable under the infrastructure's rules binding despite an insolvency measure against the participant. Together they support the insolvency exception, whose reach to SIC the record rightly marks as an inference: the article speaks of payment systems generally and does not name SIC."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read pacs.002 version 2.4 (27 February 2026, valid from 13 November 2026) on 2026-10-21. Its change history limits the cancellation information to customer payments and removes the transfer-payment cancellation code ED06; sections 3.1.3, 3.1.5 and the TM01 and ED05 cancellation causes are unchanged. That supports the currency note that release 5.3 does not change the reserve, answer and settle cycle."
+      }
+    ]
+  }
+}

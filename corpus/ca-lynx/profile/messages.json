@@ -1,0 +1,109 @@
+{
+  "uid": "ca-lynx:messages",
+  "id": "messages",
+  "rail": "ca-lynx",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages carry a Lynx payment, and what must they contain?",
+  "statement": "Lynx payments travel over Swift as ISO 20022 messages with a business application header, and only four types are accepted, all for same day value: pacs.008 for customer transfers, pacs.009 core and pacs.009 cov for transfers between institutions, and pacs.004 for returns. The Swift request header routes a message into Lynx and must name the Lynx service and a request subtype; in the payload, LocalInstrument picks the settlement mechanism and any LSM priority, and the sender may set a release time later in the day. Lynx works on a partial copy: Swift passes it the settlement instructions and delivers the full message to the receiver only after settlement, with the PCRN in the header, while the sender gets an authorization notification carrying the PCRN or a refusal notification carrying a Lynx reject code. Remittance data can travel with the payment, with the sender holding the structured part to 9,000 characters. The receiving participant must pass the extended remittance data to the payee, but on whatever terms it sets for doing so, and it need not do so where the payee has asked not to receive it; it may also return a payment whose remittance content it judges harmful. A return is a pacs.004 with one transaction and a mandatory reason code from the ISO external return reason set.",
+  "rules": [
+    "ca-lynx:rule.messages-four-iso-20022-message-types-over-swift-for-same-day-value",
+    "ca-lynx:rule.messages-the-request-header-routes-a-message-into-lynx",
+    "ca-lynx:rule.messages-localinstrument-sets-the-mechanism-and-lsm-priority",
+    "ca-lynx:rule.messages-lynx-sees-a-partial-copy-and-swift-reports-back",
+    "ca-lynx:rule.messages-remittance-information-travels-with-the-payment",
+    "ca-lynx:rule.return-the-reason-is-an-iso-external-return-reason-code"
+  ],
+  "exceptions": [
+    "Messages that duplicate earlier ones, or fail TSP-005's structural or business validation, are rejected, and possible duplicates of earlier rejected messages are held for the sender to release (By-law s.30(2); Rule 8 ss.21 to 23; TSP-005 Lynx Business Validation Rules).",
+    "If Swift cannot take a message or extract its instructions because of technical trouble, the sender may extract them and send them to Lynx itself (By-law s.29).",
+    "When the Swift network or its copy service in Canada is interrupted, time-sensitive payments may be settled through the Lynx Web Client under the Lynx Contingency Playbook (Rule 12 s.3).",
+    "A receiving participant may set its own terms, at any time and by any means, for providing remittance data to the payee, and is excused from providing it where the payee asks not to receive it (Rule 16 ss.4, 5(a)); it may return a payment carrying content it judges harmful to the payee or itself (Rule 16 s.7)."
+  ],
+  "applies_to": "All Lynx payment messages (pacs.008, pacs.009 core, pacs.009 cov and pacs.004) and the Swift notifications and camt.053 statements that go with them",
+  "caveat": "Element-level detail beyond TSP-005 and the return pages of the pacs.004 usage guideline is not in Orca: the pacs.008, pacs.009 core, pacs.009 cov and camt.053 usage guidelines and the Lynx ISO 20022 Message Specification Companion Document were not opened, and the guidelines carry a Swift copyright and confidentiality notice, so they are cited for structure only. The six Lynx reject codes in TSP-005's refusal notification and the validation error codes in the pacs.004 guideline are not drafted as records. Several Rules and TSP-005 each carry an amendment, effective 2025-11-24, made to accommodate the decommission of the Lynx MT format; no text read states the decommission date itself or names particular MT message types, so older material describing an MT format on Lynx may be out of date [Inference].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fedwire:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-lynx:return"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9, Lynx Rule 1, Lynx Rule 6, Lynx Rule 8, Lynx Rule 12, Lynx Rule 16, TSP-003, TSP-005, Lynx pacs.004 usage guideline (UG2025), Payments Canada Lynx system page, read 2026-10-24. Every detail line is a Rule citing its own sections. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 1, Interpretation, implemented 2021-08-29, seven amendments, the last effective 2025-11-24; Lynx Rule 6, Payment Transmission, implemented 2021-08-29, four amendments, the last effective 2025-11-24; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; Lynx Rule 12, Emergencies, implemented 2021-08-29, nine amendments, the last effective 2025-11-24; Lynx Rule 16, Remittance Information, implemented 2022-11-20, one amendment, effective 2025-11-24; TSP-003, Lynx System Parameters, implemented 2021-08-29, three amendments, the last effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24; Lynx_PaymentReturnV09_pacs.004.001.09, Lynx_Final_CoreMessages_UG2025, published 2025-09-24; Payments Canada, High-value payment system - Lynx (web page), read 2026-10-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Justice Laws text read in full on 2026-10-25. Section 28 supports the Association arranging a message service provider that extracts settlement instructions from payment messages, passes them to Lynx and supplies payment messages and PCRNs to participants. Section 29 supports the sender extracting and sending the instructions itself when the provider cannot take the message or extract them, or the sender cannot reach the provider. Section 30(2)(b) supports rejection of a duplicate message or one with a Rules-specified error, and section 30(2)(a)(i) the sender directing a later release time. Section 32(2) supports the PCRN being supplied after settlement to accompany the message to participants."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-6-payment-transmission",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Rule 6 (2025 edition, last amendment effective 2025-11-24) read in full. Sections 2 and 3(a) support Swift as the transport and the closed list of four ISO 20022 types (pacs.008, pacs.009 core, pacs.009 cov, pacs.004), same day value, with the Lynx service name in the request header, and no other type accepted. Section 3(b) supports Window 2 allowing only pacs.009 and pacs.004. Section 7 supports Lynx generating the PCRN on settlement and the message then going to the receiver in the TSP-005 format. Section 5 ties formatting to TSP-005."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "TSP-005 (two amendments, the last effective 2025-11-24) read in full. The format section supports the four message types and the Lynx service name plus request type and request subtype in the request header, and the business application header in the message table. The payload section supports same day value, a later release time through the future-time option, the LocalInstrument first character choosing the mechanism and the next two the LSM priority, and the 9,000 character limit on the structured remittance block. The PCRN section supports the PCRN in the receiver request header and in the sender authorization notification. The refusal notification section supports the sender receiving a Lynx reject code. The validation section supports rejection on structural or business validation, with potential duplicates held in the conditional release mechanism. The six reject codes were not drafted."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Rule 8 (2025 edition) sections 21 to 23 support the duplicate handling in the exceptions: settlement instructions matching earlier rejected ones are placed in the conditional release mechanism and the sender is told; exact repeats of queued, diarized or settled instructions, and certain possible-duplicate tagged ones, are rejected; and a rejected duplicate may be resubmitted unless it carries a possible-duplicate or duplicate-history tag."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-7-settlement-queues-and-conditional-release-mechanism",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Rule 7 (2025 edition) section 6(d) supports the sender being able to release instructions held in the conditional release mechanism as potential duplicates, which completes the held-for-the-sender-to-release line in the exceptions."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-12-emergencies",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Rule 12 (2025 edition) section 3 supports the exception for a Swift outage: when access to Swift in Canada or the SwiftNet Copy service is interrupted, only time-sensitive payments may continue through the Lynx Web Client under the Contingency Playbook procedures."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-16-remittance-information",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Rule 16 (implemented 2022-11-20, one amendment effective 2025-11-24) read in full. Section 2(b) supports the sender keeping the structured remittance block to 9,000 characters. Section 4 supports the receiver setting its own terms, at any time and by any means, for providing extended remittance data to the payee. Section 5(a) supports the receiver passing it on subject to those terms and not having to where the payee has asked not to receive it. Section 7 supports the receiver being able to return a payment whose remittance content it judges harmful to the payee or itself, with no duty to scan content."
+      },
+      {
+        "source": "ca-lynx:src.lynx-pacs004-usage-guideline-ug2025",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "The usage guideline dated 2025-09-24 was read at the group header, business application header, return reason and code set pages only. The group header count is fixed at one transaction, the return reason is mandatory with the proprietary form removed, and the code is typed to the external ISO return reason list, which supports a pacs.004 with one transaction and a mandatory reason code from that set. The 9,000 character structured remittance limit also appears in its remittance pages. Other element tables and the validation error codes were not read."
+      },
+      {
+        "source": "ca-lynx:src.payments-canada-lynx-system-page",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Live page read on 2026-10-25. It supports Lynx building on the ISO 20022 standard so that rich remittance data can travel with a payment, and Lynx receiving only a partial copy of the payment message (parties, date, amount and routing references, without client information or account numbers). It does not give any message type, header or timing detail."
+      }
+    ]
+  }
+}

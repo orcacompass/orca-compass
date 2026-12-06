@@ -1,0 +1,119 @@
+{
+  "uid": "us-ach:R02",
+  "id": "R02",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Account closed",
+  "group": "account",
+  "summary": "The account was open at some point but has since been closed at the receiving institution.",
+  "triggers": [
+    "Receiver moved banks or consolidated accounts",
+    "Bank closed the account for cause: repeated overdrafts, suspected fraud, or dormancy",
+    "Account was folded into another during a bank merger or core conversion",
+    "Joint account closed after a divorce, death, or business dissolution"
+  ],
+  "actions": [
+    "Stop every scheduled entry to this account now, not after the next cycle fails",
+    "Get updated account details directly from the receiver",
+    "Treat the new account as needing fresh authorization. An authorization is tied to the account it named; it does not follow the receiver to a new one",
+    "Purge the account from your files. Continuing to present against a known-closed account is pure return-rate damage with zero chance of collection"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not retry. The account does not exist to be debited. Every further presentment adds to both your administrative and overall return rates for no possible benefit."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.administrative-return-rate-threshold"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R03"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R04"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions and administrative return rate definition.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2015-09-18",
+    "effective_to": null,
+    "effective_note": "The 3 percent administrative return rate level took force 2015-09-18. Code definition is long-standing.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Return reason table (R02 row) and its introduction read. Supports the closed account meaning, the 2 banking day return time frame, and that a returned entry cannot be reinitiated unless it was returned as R01 or R09, which grounds the do-not-retry guidance. Does not address rates."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "RDFI codes table (R02 row) and the 2 banking day footnote read. Supports the meaning (an account that had been active is now closed through action by the customer or the RDFI) and the 2 banking day return deadline for consumer and non-consumer entries. Does not address the rate effects or the authorization advice."
+      },
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Return reason codes table (R02 row, revision dated 2025-04-02) read. Supports stopping initiation of the entry and obtaining new account details and a new payment authorization from the Receiver. Does not address the meaning wording, return rates or dates."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Preliminary inquiry section read. Supports that R02 is among the codes, with R03 and R04, behind the 3.0 percent administrative return rate level, that the 15 percent overall level counts debits returned for any reason except RCK, and the 2015-09-18 effective date the currency note gives. Does not address the code meaning or the return window."
+      }
+    ]
+  }
+}

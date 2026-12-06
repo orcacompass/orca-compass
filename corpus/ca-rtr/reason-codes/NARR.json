@@ -1,0 +1,106 @@
+{
+  "uid": "ca-rtr:NARR",
+  "id": "NARR",
+  "rail": "ca-rtr",
+  "class": "ReasonCode",
+  "name": "Other reason, given in words",
+  "group": "administrative",
+  "summary": "The receiving participant refuses the payment for a reason none of the six specific RTR reject codes covers, and states that reason in words. Some grounds may not be the sole reason unless a law requires it: the competitive service the sender used, its connection service provider, its settlement agent, or the sending participant itself, and, from 30 September 2027, the fact that the payment came from outside Canada.",
+  "triggers": [
+    "The receiving participant refuses for a reason outside the six coded RTR reject reasons and gives the reason in text"
+  ],
+  "actions": [
+    "Sending participant: read the stated reason before deciding anything, since the code alone says nothing",
+    "Sending participant: if the stated reason rests only on its own identity or that of its providers, take it up with the receiving participant, because Rule 6 s.15 bars that unless a law requires it"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected payment does not settle and any funds reserved for it are released to the sender [Inference: from By-law ss.36(2) and 40(2) and Rule 8 s.27], so nothing has to be returned. Whether a new attempt makes sense depends entirely on the stated reason; any new attempt is a new message with a new UETR."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "ca-rtr:txn.rtr-payment"
+    ],
+    "excludes": [],
+    "text": "an RTR payment message (pacs.008) that the receiving participant answers with a pacs.002 rejection"
+  },
+  "caveat": "This record covers only the pacs.002 reject under Rule 6 s.12. The same four characters mark the catch-all ground for refusing a Payment Return Request in Rule 7 s.19; that is a different decision on a different path, held as a Rule, not as this code. Read the meaning from Rule 6 s.12 only, not from the ISO code list or another rail. The rules are in force from 2026-08-24, but Payments Canada announces the launch for Q4 2026 and Orca has not established that any payment has moved on the RTR.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-rtr:exc.receiver-reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.messages-receiver-answers-within-the-service-level-time"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:rule.messages-receiver-must-take-in-and-answer-every-payment-message"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:rule.recall-grounds-for-refusing-a-request"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:messages"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 s.12, which assigns this code its meaning on the RTR, and Rule 6 ss.9 and 15, Rule 7 s.19, Rule 8 s.27 and By-law No. 10 ss.36 and 40, read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). The name is Orca's label, not the rule's. Restated in Orca's own words and order; nothing is quoted. The time within which the receiver must answer is in the RTR Service Level Description, which Orca has not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 12 supports the code meaning as the catch-all reject for a reason outside the six specific reasons, stated in words. Section 15 supports the barred grounds, including the sender identity, its settlement agent, connection service provider and competitive service, and from 30 September 2027 foreign origin, each unless a law requires. Section 9 supports a new attempt needing a new UETR. Only the pacs.002 reject is covered, as the caveat says."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 19 supports the caveat that the same four characters mark the catch-all ground for refusing a Payment Return Request, a separate decision from this reject."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Sections 36 subsection 2 and 40 subsection 2 support the retry guidance that a rejected payment does not settle and its reserved funds are released, marked as inference."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 27 supports the release of reserved funds back to the sending participant when the Association is not required to settle."
+      },
+      {
+        "source": "ca-rtr:src.payments-canada-rtr-testing-and-launch",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "The page supports the caveat that launch is announced for the fourth quarter of 2026 and says nothing showing that the system is live."
+      }
+    ]
+  }
+}

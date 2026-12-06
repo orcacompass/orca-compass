@@ -1,0 +1,97 @@
+{
+  "uid": "visa-decline:46",
+  "id": "46",
+  "rail": "visa-decline",
+  "class": "ReasonCode",
+  "name": "Closed account",
+  "group": "account",
+  "summary": "The account behind the card is closed. Visa places it in category 1, the codes an issuer uses when it will never approve the request, so the merchant may not try this credential again.",
+  "triggers": [
+    "The cardholder or the issuer closed the account",
+    "A stored credential for a recurring or card-on-file payment points to an account that no longer exists [Inference]"
+  ],
+  "actions": [
+    "Merchant: stop billing this credential and ask the cardholder for a new way to pay",
+    "Merchant owing the cardholder a refund on a closed account: the refund may go to a second credential if the cardholder has proof of purchase, or by other means (VR 1.5.4.14, ID# 0003076)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No. This is a category 1 code: the issuer will not approve the request however often it is sent, so the merchant must never again send an authorization request or account verification for the same payment credential, and the issuer must keep answering with the same code (VR 7.3.6.3, Table 7-2 and its note 1, ID# 0030640). Asking the cardholder for a different card starts a new payment rather than a reattempt [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions: an issuer decline of an authorization request or account verification request, under VR 7.3.6.3 and Table 7-2"
+  },
+  "caveat": "A decline moves no money and is not a return. Closure of the card account does not by itself cancel the cardholder's contract with the merchant [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-reattempt-same-credential"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-or-visa-stand-in",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.merchant-through-acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-response-within-the-issuer-time-limit"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-no-reattempt-with-the-same-credential",
+      "evidence": [
+        {
+          "source": "visa-decline:src.visa-rules-2026-04-18",
+          "section": "VR 7.3.6.3, Table 7-2 (ID# 0030640)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:14"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:R1"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:refund"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf and read with python3. Table 7-2 in VR 7.3.6.3 (ID# 0030640, last updated April 2026) gives the code, Visa's short label (used here as the name), its category and the merchant reattempt limit; VR 1.7.2.1 (ID# 0008752) bars manipulating data on a reattempt; VR 7.3.4.1 (ID# 0004385) sets the issuer response time limits. Also read: VR 1.5.4.14 (ID# 0003076). Visa gives each code a label and a category only; triggers and actions marked [Inference] are Orca's reading. Nothing is quoted apart from the label, which is Visa's defined name for the code.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Listed in Table 7-2 of the 18 April 2026 edition; the table rule was last updated in April 2026 and gives no start date for this code. Visa publishes a new edition each April and October; the next is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (Table 7-2, ID# 0030640)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-decline:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read in the 18 April 2026 edition. Table 7-2 in 7.3.6.3 (ID# 0030640) supports the label, the category 1 placement, the merchant bar on resubmitting for the same payment credential, and the footnote requiring an issuer to keep sending the same code; no region is carved out, and 1.1.1.5 (ID# 0007428) applies unlabelled rules to all members. 1.5.4.14 (ID# 0003076) supports the refund action: where the original credential is unavailable because the account is closed, a merchant may refund to a secondary credential when a receipt or other proof of purchase exists, and other refund means are open on stated conditions such as no proof of purchase or a declined credit authorization. Triggers on stored credentials and the caveat on the cardholder contract are marked Inference and were not checked against a source."
+      }
+    ]
+  }
+}

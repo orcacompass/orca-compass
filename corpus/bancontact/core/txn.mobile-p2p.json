@@ -1,0 +1,56 @@
+{
+  "uid": "bancontact:txn.mobile-p2p",
+  "id": "txn.mobile-p2p",
+  "rail": "bancontact",
+  "class": "TransactionType",
+  "name": "Mobile Bancontact Transaction, person to person",
+  "summary": "A Bancontact card transaction in euro, authenticated in the app, paid to another individual acting as a consumer. Receiving such payments is allowed only for private purposes, not for a business. The refund IBAN lookup in the Bancontact Pro API does not work for a person to person payment.",
+  "sec_code": null,
+  "directions": [
+    "debit"
+  ],
+  "account_types": [
+    "consumer"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.app-terms-8-0",
+      "section": "article 2, definition of Mobile Bancontact Transaction; article 6.1.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-refunds-052025",
+      "section": "Get Refund IBAN, error codes"
+    }
+  ],
+  "basis": {
+    "sources": "App T&C articles 2 and 6.1.2; refunds guide; read 2026-09-19. sec_code is null.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Bancontact Pay App T&C version 8.0, applicable from 2026-03-01. The date is that version's start date; the provision may be older [Unverified].",
+    "source_edition": "Bancontact Pay App Terms and Conditions, version 8.0, applicable from 2026-03-01, English PDF of 12 pages, read in full 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.app-terms-8-0",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read article 2 (Mobile Bancontact Transaction definition) and article 6.1.2. The person-to-person variant is a euro Bancontact card transaction authenticated through the app whose payee is an individual acting as a consumer. Users may receive such payments only as private individuals, not for commercial or professional activity."
+      },
+      {
+        "source": "bancontact:src.portal-refunds-052025",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read the Refunds guide, section on getting the refund IBAN, error codes. The lookup returns a 422 error for a payment that is person to person or whose debtor details are unavailable, so it yields no IBAN for such a payment; the guide gives no other reason for a person-to-person failure."
+      }
+    ]
+  }
+}

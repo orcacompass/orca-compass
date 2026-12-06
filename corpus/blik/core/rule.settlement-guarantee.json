@@ -1,0 +1,80 @@
+{
+  "uid": "blik:rule.settlement-guarantee",
+  "id": "rule.settlement-guarantee",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Settlement guarantee among issuers",
+  "statement": "If an issuer lacks funds on its NBP account in the main settlement run, or in a first reserve run held after technical errors, every BLIK order in that run is withdrawn and the run does not settle. PSP blocks the short issuer (and with it the secured acquirers and indirect participants that settle through it) and tells NBP. The other issuers stand behind the shortfall: PSP recomputes settlement with their obligations raised by a formula in a non-public procedure and settles in a reserve run. If that also fails, nothing settles through SORBNET3; issuers instead pay acquirers, Mastercard and each other bilaterally on PSP's instructions, and NBP is told. The issuer that caused it must promptly repay the others with statutory interest.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "parameters": {
+    "liability_holder": {
+      "role": "blik:role.issuer",
+      "condition": "when any issuer cannot fund its net position in the main or first reserve run",
+      "text": "the surviving issuers jointly fund the defaulting issuer's position, and the defaulter repays them with statutory interest"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+      "section": "§3.10; §7.2 e, f; §31.11 to §31.16"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.code-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.cash"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.refund-to-user"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.blik-c"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.recurring"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook, single-session edition approved 15 April 2026, read in Polish 2026-09-19 and stated in Orca's own words and order, §3.10, §7.2 e and f, and §31.11 to §31.16. The formula is in Annex 4a, not published.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "Regulamin Systemu Płatności Mobilnych BLIK, single-session edition approved by the PSP Management Board on 15 April 2026, read 2026-09-19; the multi-session edition of the same date was compared by text and matches for the sections cited unless the record says otherwise",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Single-session rulebook text approved 7 July 2026, read on 2026-10-19. Supports, in the record's order: a shortfall on an issuer's NBP account in the main run or in a first reserve run held after technical errors withdraws every BLIK order in that run (31.11); PSP blocks the short issuer, with its dependent secured acquirers and indirect participants, and tells NBP (31.11); the other issuers guarantee the missing funds (31.12); PSP recomputes the data with their obligations raised under a formula in the guarantee operating procedure (31.13, 31.16); if a reserve run also fails, the orders are not settled in SORBNET3 and issuers pay acquirers, the cooperating scheme and each other bilaterally on PSP's instructions, with NBP informed (31.14); the issuer that failed repays the others with statutory interest (31.15)."
+      },
+      {
+        "source": "blik:src.blik-documentation-page-dokumentacja",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Documentation page read on 2026-10-19. Supports only the record's statement that the procedure holding the formula is non-public, as a dated observation: on that day PSP offered the two rulebook editions and two integration links there and none of the rulebook annexes."
+      }
+    ]
+  }
+}

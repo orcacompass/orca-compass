@@ -1,0 +1,70 @@
+{
+  "uid": "us-ach:rule.request-for-return-indemnity",
+  "id": "rule.request-for-return-indemnity",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "ODFI indemnity for a request for return",
+  "statement": "An ODFI that asks an RDFI to return an entry indemnifies the RDFI for honoring the request.",
+  "rests_on": "rule",
+  "facet": "liability",
+  "parameters": {
+    "liability_holder": {
+      "role": "us-ach:role.odfi",
+      "condition": "the RDFI returns the entry at the ODFI's request",
+      "text": "the ODFI"
+    }
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.request-for-return"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+      "section": "return reason code table for R06, naming Article Two, Subsection 2.12.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.risk-management-topics-october-1-2024",
+      "section": "Technical section, Expanded Use of ODFI Request for Return"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.recall-asking-rather-than-reversing",
+      "note": "The same indemnity, stated there as one sentence inside the request for return rule. That record gives the request for return itself, that the receiving bank may refuse, and what R06 records; this one carries the indemnity as a typed liability holder, which is what the R06 code and the liability fact link to."
+    }
+  ],
+  "basis": {
+    "sources": "Restated 2026-10-21 after reading Nacha's Risk Management Topics October 1, 2024 page (Technical section, Expanded Use of ODFI Request for Return), which says the ODFI continues to indemnify the RDFI for complying, and the Popular Bank guide's R06 row, which names Article Two, Subsection 2.12.3. The detail line of us-ach:liability that restated it was merged into it by the 2026-09 Orca Core migration (slice B), bringing its sources.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The indemnity predates the expanded request for return of 2024-10-01: Nacha's October 1, 2024 page says the ODFI still indemnifies the RDFI after that expansion. Only the any-reason scope and the receiving bank's 10 banking day status duty (from 2025-04-01) are new, and they are carried by us-ach:rule.recall-asking-rather-than-reversing. No start date for the indemnity itself was found in a source read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 (return reason code table, R06 row). If the RDFI agrees to return the entry at the ODFI's request, the ODFI indemnifies the RDFI under the rules article the row names."
+      },
+      {
+        "source": "us-ach:src.risk-management-topics-october-1-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21. States that the ODFI indemnifies an RDFI that complies with a request for return, a duty described as continuing after the 2024-10-01 expansion. The page gives no start date for the indemnity itself."
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "uid": "ke-mpesa:finality",
+  "id": "finality",
+  "rail": "ke-mpesa",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is an M-Pesa payment final, and can it be undone?",
+  "statement": "Under the Regulations a payer loses the right to revoke a retail transfer once the payee's provider has received it, unless that provider reverses it on grounds its own dispute process allows. When both sides hold M-Pesa accounts the payee's provider would be Safaricom itself, so the right would end once Safaricom holds the instruction [Inference: the Regulations do not apply the rule to a transfer inside one provider in terms]. The Act's statutory finality (section 9) is stated for settlement in CBK's own settlement system and in designated payment systems, and no designation of M-Pesa was found in the sources read on 2026-10-25. For an integrating organisation, Safaricom's Transaction Status page describes a transaction as normally ending in one of four final states (completed, cancelled, declined or expired). On the APIs that answer twice (B2C, Business Pay Bill, M-Pesa Express and Reversal) the outcome is the ResultCode in the callback, not the immediate ResponseCode; Ratiba's callback samples report through a responseCode of their own, which its parameter tables do not match, and C2B posts a confirmation to the organisation's URL, so neither can be read through that pattern. A completed customer payment can still be reversed through the Reversal API by the organisation that received it; a B2C payment only by hand on the portal.",
+  "rules": [
+    "ke-mpesa:rule.finality-the-payer-cannot-revoke-once-the-payees-provider-has-it",
+    "ke-mpesa:rule.finality-act-section-9-reaches-cbk-and-designated-systems-only",
+    "ke-mpesa:rule.finality-the-states-a-transaction-passes-through",
+    "ke-mpesa:rule.messages-the-acknowledgement-is-not-the-outcome",
+    "ke-mpesa:rule.return-the-reversal-api-reverses-payments-an-organisation-received"
+  ],
+  "exceptions": [
+    "An organisation can reverse a Paybill, Till or M-Pesa Express payment it received, which returns the money to the customer (Reversal page; Express FAQ 7).",
+    "An organisation with validation switched on can stop a customer payment before it completes (C2B page, How It Works).",
+    "Safaricom's own grounds for reversing a customer's transfer, such as money sent to the wrong number, are set in its customer terms, which this record does not restate."
+  ],
+  "applies_to": "Transfers on M-Pesa in Kenya between customer wallets and organisation short codes",
+  "caveat": "Do not read Regulation 28(1) as finality on credit to the payee: it ends the payer's right to revoke once the payee's provider holds the instruction. The Act and the Regulations are read in CBK's copies, the Act as enacted in 2011 and the Regulations as gazetted in 2014; any amendment made since was not read, because the consolidated texts on Kenya Law were not consulted. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "paypal:finality",
+      "note": "The other stored-value wallet in the corpus, regulated under other law."
+    }
+  ],
+  "basis": {
+    "sources": "NPS Regulations 2014 regulations 28(1), 52 and 53; NPS Act sections 3, 6, 9 and 16; Daraja Transaction Status, B2C, Business Pay Bill, M-Pesa Express, M-Pesa Ratiba, Reversal and C2B pages, read 2026-10-25. Every detail line is a Rule citing its own sections. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2014-08-01",
+    "effective_to": null,
+    "effective_note": "2014-08-01 is the date the Regulations were gazetted; their commencement date is not stated in the copy read. The Act came into force on a date the Minister appointed by Gazette notice, which was not read; it received assent on 2 December 2011. The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25.",
+    "source_edition": "National Payment System Act, 2011 (No. 39 of 2011), CBK copy as enacted (assent 2 December 2011); National Payment System Regulations, 2014 (Legal Notice No. 109, Kenya Gazette Supplement No. 119 of 1 August 2014), CBK copy as gazetted; Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja Customer To Business (C2B) page (undated, unversioned; page text SHA-256 6d4ef7137a573c787d23d0cd1fe85c3545d46160c4336e11ea220d2dd8c669cc, the same text first read on 2026-10-24); Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); Daraja Transaction Status page (undated, unversioned; page text SHA-256 6f06deb84d42ed08fc849d39e44d76bc62c39fd14b7f90c69bcced6d4b649417, the same text first read on 2026-10-24); Daraja Business Pay Bill page (undated, unversioned; served as ten HTML fragments; SHA-256 of Orca's tag-stripped text 31fdd8e7ecf43410429343b2c5307aedc0611bb29b58df1e375f77b1e7f13250); Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.cbk-nps-regulations-2014",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "Regulation 28(1) supports the payer losing the right to revoke once the payee provider has the instruction, subject to that provider reversing on grounds in its own dispute process. Regulations 52 and 53 support designation by application and notice. The Regulations do not apply the rule in terms to a transfer within one provider, which the record marks as inference."
+      },
+      {
+        "source": "ke-mpesa:src.cbk-nps-act-2011",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "Section 9 supports statutory finality being stated for settlement in the Central Bank settlement system and in designated payment systems; sections 3 and 6 support designation by Gazette notice. The Act as enacted was read, and the record states that no designation of M-Pesa was found in the sources read."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-transaction-status",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "FAQ 3 supports transactions normally passing through initiated and authorised or pending states to a final status of cancelled, declined, completed or expired; the overview supports the status query as the fallback when a callback is missing."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "FAQ 4 and the response and result parameters support the immediate acceptance response followed by the outcome at the result URL with ResultCode 0 as success; the Reversal FAQ and B2C FAQ on reversal support that a B2C payment is reversed by hand on the portal."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-business-pay-bill",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The response body and parameter table support ResponseCode 0 as acceptance of the submission, and the result bodies support the later ResultCode with 0 for success."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The response and callback parameter tables support ResponseCode 0 as acceptance only and ResultCode in the callback as the outcome; FAQ 7 supports an Express payment being reversible through the Reversal API."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The callback samples support an outcome reported in a responseCode of their own, with the parameter tables describing a ResultCode pair that the samples do not match, so the two-step pattern cannot be read through to Ratiba as the record says."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The Overview, How It Works and use cases support an organisation reversing a customer to business payment it received, with M-Pesa refunding the customer; the FAQs support the result arriving at the result URL with ResultCode 0 as success and B2C payments being reversed by hand on the portal."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-c2b",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "How It Works and Response Codes support an organisation with external validation switched on accepting or rejecting a customer payment before it completes, and C2B reporting a completed payment to the confirmation URL rather than through a ResultCode callback."
+      }
+    ]
+  }
+}

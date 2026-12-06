@@ -1,0 +1,88 @@
+{
+  "uid": "us-ach:rule.web-debit-account-validation",
+  "id": "rule.web-debit-account-validation",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "WEB debits: account validation is part of the required fraud screening",
+  "statement": "An Originator of WEB debits must screen them with a commercially reasonable fraudulent transaction detection system, and since 2021-03-19 that system must include validating the account to be debited. Validation is due the first time an account number is used for a WEB debit and again whenever the account number changes. In Nacha's reading, fraud screening that leaves out an account validation step falls short of the rule, so debiting a new account by WEB with no validation at all is a breach. Nacha held off enforcement for a further year for parties working toward compliance in good faith, which is why processors date enforcement to 2022-03-19.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "parameters": {
+    "eligibility": {
+      "direction": "debit",
+      "account_type": "consumer",
+      "transaction_types": [
+        "us-ach:txn.web"
+      ],
+      "excludes": [],
+      "text": "WEB debits, at the first use of an account number and at each later change to it"
+    }
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.web"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-supplementing-fraud-detection-web-debits",
+      "section": "Details and FAQs: effective date, scope, enforcement grace period; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.tompkins-originating-ach-quick-reference",
+      "section": "Originating WEB Entries: obligations and Originator warranty 2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.stripe-nacha-validation-rule-faq",
+      "section": "rule summary and enforcement date"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.web-validation-what-it-confirms"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.web-validation-methods"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha's public rule page and FAQs for the WEB debit account validation rule, read 2026-09-19, and the other sources its sourced_from links name; the Nacha Operating Rules text was not consulted, so no rulebook section is cited.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-03-19",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19. Effective 2021-03-19 after two extensions of an original 2020-01-01 date; Nacha did not enforce it for a further year against parties working toward compliance in good faith.",
+    "source_edition": "Nacha public rule pages read 2026-09-19; Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-supplementing-fraud-detection-web-debits",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rule page Details, Technical (Article Two, subsection 2.5.17.4) and FAQs support the claims in the record's order: the existing screening duty for WEB debit Originators, the explicit account validation component effective 2021-03-19, validation tied to the first use of an account number and to a change of it, Nacha treating a screening system without validation as insufficient so that first-use debits without it fall outside the rule, and the one-year non-enforcement period for parties working in good faith. The 2022-03-19 enforcement date is the effective date plus that year."
+      },
+      {
+        "source": "us-ach:src.stripe-nacha-validation-rule-faq",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Introduction and What is the requirement sections, read through a page-fetch tool because the page renders client side: support the processor's dating of enforcement from 2022-03-19 and the requirement to validate bank accounts being debited, scoped to consumer accounts. Does not itself restate the one-year grace period; that rests on the Nacha rule page."
+      },
+      {
+        "source": "us-ach:src.tompkins-originating-ach-quick-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Originating WEB Entries section, page 10 to 11: supports the duty of a debit WEB Originator to screen each entry with a commercially reasonable detection system, validation of the account at the first use of a number and at each later change as the minimum, WEB entries going to consumer Receivers, and the same duty appearing among the Originator warranties."
+      }
+    ]
+  }
+}

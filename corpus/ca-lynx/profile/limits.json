@@ -1,0 +1,115 @@
+{
+  "uid": "ca-lynx:limits",
+  "id": "limits",
+  "rail": "ca-lynx",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What limits apply to a Lynx payment?",
+  "statement": "Lynx puts few limits on a single payment and many on liquidity. A payment is in Canadian dollars, above zero and at most $999,999,999,999.99. What a participant can send at any moment is bounded by its liquidity: its credit limit, set by the Bank of Canada from the collateral it allocates, plus what it has received and less what it has paid, and none of its accounts may go below zero. In the Liquidity Savings Mechanism two further controls apply: a participant must first fund it to its Minimum Liquidity Requirement (1% of its average daily value sent over the past 12 months, recalculated quarterly), and it may set net send limits that hold back payments to a given participant until they fit. Throughput targets ask participants to have 40%, 60% and 80% of each day's payments by count settled by 10:00, 13:00 and 16:30 Eastern Time. At message level, structured remittance data is capped at 9,000 characters, and a return of more than $25,000,000 needs advance notice to the sender's operations contact.",
+  "rules": [
+    "ca-lynx:rule.limits-one-cad-payment-above-zero-and-at-most-999-999-999-999-99",
+    "ca-lynx:rule.settlement-liquidity-comes-from-collateral-and-an-intraday-loan",
+    "ca-lynx:rule.settlement-no-participant-account-may-go-below-zero",
+    "ca-lynx:rule.limits-minimum-liquidity-requirement-for-the-lsm",
+    "ca-lynx:rule.limits-net-send-limits-in-the-liquidity-savings-mechanism",
+    "ca-lynx:rule.limits-throughput-targets",
+    "ca-lynx:rule.messages-remittance-information-travels-with-the-payment",
+    "ca-lynx:rule.return-notice-before-returning-more-than-25-million"
+  ],
+  "exceptions": [
+    "The Bank of Canada is outside the liquidity limits that bind other participants: it has no Minimum Liquidity Requirement, its account in the RTM may go below zero, and the throughput targets do not apply to it (By-law s.31(2); Rule 8 s.9; Rule 4 s.2; TSP-004 s.2).",
+    "A payment held by a net send limit is not rejected at once; it waits in the conditional release mechanism and is rejected only if still held when Settlement Window 1 ends (Rule 8 s.16(b); Rule 7 s.7)."
+  ],
+  "applies_to": "All Lynx payment messages; the Minimum Liquidity Requirement and net send limits only in the Liquidity Savings Mechanism; the throughput targets to every participant except the Bank of Canada",
+  "caveat": "No minimum amount above zero, no daily cap and no per-participant cap on payments appears in By-law No. 9, Lynx Rules 1 to 16 or TSP-003 to TSP-005 [Inference: absence in texts read in full on 2026-10-24]. Each participant's actual Minimum Liquidity Requirement and net send limits are private figures Orca does not hold; this fact gives the method only. The throughput targets are monitored and reported, and TSP-004 names no penalty for missing them [Inference]. Compare ca-rtr:limits, where a value limit applies to each payment.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ca-rtr:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-lynx:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9, Lynx Rule 1, Lynx Rule 4, Lynx Rule 6, Lynx Rule 7, Lynx Rule 8, Lynx Rule 10, Lynx Rule 16, TSP-003, TSP-004, TSP-005, read 2026-10-24. Every detail line is a Rule citing its own sections. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-07-27",
+    "effective_to": null,
+    "effective_note": "2026-07-27 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed. Rule 10 amendment 8, effective 2026-07-27, added email as a way to give the notice required before a return of more than $25,000,000.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 1, Interpretation, implemented 2021-08-29, seven amendments, the last effective 2025-11-24; Lynx Rule 4, Commencement, implemented 2021-08-29, one amendment, effective 2025-11-24; Lynx Rule 6, Payment Transmission, implemented 2021-08-29, four amendments, the last effective 2025-11-24; Lynx Rule 7, Settlement Queues and Conditional Release Mechanism, implemented 2021-08-29, one amendment, effective 2025-11-24; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; Lynx Rule 10, Finality and Return, implemented 2021-08-29, eight amendments, the last (email added as a way to give notice of returns over $25 million) approved by the Board 2026-05-28 and effective 2026-07-27; Lynx Rule 16, Remittance Information, implemented 2022-11-20, one amendment, effective 2025-11-24; TSP-003, Lynx System Parameters, implemented 2021-08-29, three amendments, the last effective 2025-11-24; TSP-004, Lynx Throughput Target, implemented 2021-08-29, two amendments, the last effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 18 to 19 support the credit limit being set by the Bank of Canada at the assessed value of the collateral a participant allocates. Section 31(2) supports no settlement that would leave the relevant account negative, with the Bank as sender excepted. Section 30(2)(a)(iv) supports a payment exceeding a sender-set net send limit going to the conditional release mechanism. Section 20 and 21(2) support the Association's minimum funding amount for a mechanism, excluding the Bank. Text current to 2026-09-30."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-4-commencement",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1(a) and (b) support participants other than the Bank pledging collateral and allocating it before the day starts, and the Bank passing each credit limit to the Association. Section 1(d) and section 2 support funding the LSM to its minimum requirement as a condition for the LSM to become active, with the Bank exempt. Section 3 supports a participant short of the requirement staying inactive in the LSM. Edition 2025, one amendment effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-6-payment-transmission",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 10 supports the ceiling of 999,999,999,999.99 on a single payment message and the refusal of a zero-value instruction. Section 9 supports every participant except the Bank following the throughput targets in TSP-004. Edition 2025, four amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-7-settlement-queues-and-conditional-release-mechanism",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 5 supports instructions meeting a conditional-release condition being held there. Section 7 supports rejection of an instruction still held in the conditional release mechanism at the end of Settlement Window 1 for the liquidity mechanisms (end of Settlement Window 2 for the RTM). Edition 2025, one amendment effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1 supports the allocated collateral value becoming the credit limit. Section 8(b) supports total available liquidity as available credit limit plus intraday liquidity. Section 9 supports the Association preventing a negative balance in any mechanism, except the Bank in its RTM. Section 14(b) supports RTM payments being rejected for lack of liquidity. Section 16 supports net send limits in the LSM being set before the day starts and an excess payment waiting in the conditional release mechanism until capacity returns. Edition 2025, three amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-10-finality-and-return",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 14(d) supports a return above 25,000,000 dollars needing the receiver to tell the sending participant's payment operations contact, by telephone or email, as soon as it decides and before it returns. Edition 2025, eight amendments, latest effective 2026-07-27."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-16-remittance-information",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2(b) supports a sender keeping the structured remittance element to 9,000 characters excluding tags. Edition 2025, one amendment effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-003-system-parameters",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2.3 supports the requirement being set per mechanism, currently only on the LSM and zero elsewhere. Section 2.3.1 supports the basis of 1 percent of average daily value sent over the prior 12 months, quarterly updating, and forecast use for a new participant. Section 2.2 supports net send limits being available only on the LSM, and the lowest priority default of 99. Section 2.1 supports RTM payments being rejected without enough liquidity. Edition 2025, three amendments, latest effective 2025-11-24. The record gives the method only, not any participant amount."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-004-throughput-target",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2 supports targets for every participant except the Bank, with volume shares of 40, 60 and 80 percent before 10:00, 13:00 and 16:30 Eastern (the record names the volume shares only; the document also sets value shares). Section 3 supports monitoring and monthly reporting, and the document names no penalty. Edition 2025, two amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "The LocalInstrument and request payload part supports the 9,000 character cap on structured remittance data. The business validation table supports Canadian dollars only and a positive amount for every instruction. Edition 2025, two amendments, latest effective 2025-11-24."
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "uid": "uk-open-banking:rule.a-vrp-payment-needs-an-authorised-consent",
+  "id": "rule.a-vrp-payment-needs-an-authorised-consent",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "A VRP payment order can only be made on an AUTH consent, must match it, and starts with one of four statuses",
+  "statement": "The bank accepts a VRP payment order only while its consent is AUTH. The order must name the consent, the VRP type and the authentication method used, and repeat the consent's Initiation and Risk sections unchanged; if the consent named no payee account, the order must name one. The PISP must call with the same scope it used for the consent, and the bank must refuse an order whose supplementary data it cannot process. A newly created VRP carries one of four statuses: RCVD, PDNG, ACTC or RJCT. The order instructs the bank to begin its single immediate domestic payment, which should run at once, though the bank may be delayed in busy periods. Before submitting, the PISP may ask the bank to confirm funds for a given amount on the consent's account; the bank answers only for an AUTH consent and otherwise returns a 400 with error code U009. Later reads return one of twelve statuses from ExternalPaymentTransactionStatus5Code, a list with no CANC.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+      "section": "POST /domestic-vrps and its Status table; GET /domestic-vrps/{DomesticVRPId}; OBDomesticVRPRequest"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "POST /domestic-vrp-consents/{ConsentId}/funds-confirmation"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "schemas OBDomesticVRPRequest and ExternalPaymentTransactionStatus5Code"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.pisp"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-open-banking:txn.domestic-vrp-sweeping"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-open-banking:txn.domestic-vrp-other"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic VRPs resource page v4.0.1 (POST, its status table, GET, OBDomesticVRPRequest); Domestic VRP Consents resource page v4.0.1 (funds confirmation); VRP OpenAPI v4.0.1 (OBDomesticVRPRequest, ExternalPaymentTransactionStatus5Code). All read 2026-10-25. The VRP profile's sequence diagram still shows CANC as a VRP payment status; the resource page, the OpenAPI enumeration and the code set do not.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: domestic-vrps and domestic-vrp-consents pages, VRP OpenAPI 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST, its Status table, GET lists and OBDomesticVRPRequest fields support AUTH being required, matching Initiation and Risk, a payee account when the consent has none, same scope, refusing unprocessable supplementary data, four initial statuses, the immediate-journey instruction with possible delay, and twelve readable statuses without CANC."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Funds confirmation section supports the check being answered only for AUTH, otherwise a 400 with U009."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Schemas OBDomesticVRPRequest and ExternalPaymentTransactionStatus5Code support the required fields and the twelve values. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

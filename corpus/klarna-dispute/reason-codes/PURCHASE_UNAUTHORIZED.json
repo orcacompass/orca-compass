@@ -1,0 +1,145 @@
+{
+  "uid": "klarna-dispute:PURCHASE_UNAUTHORIZED",
+  "id": "PURCHASE_UNAUTHORIZED",
+  "rail": "klarna-dispute",
+  "class": "ReasonCode",
+  "name": "Purchase unauthorized",
+  "group": "authorization",
+  "summary": "The merchant must act fast and show the order was genuine or cancel it: the customer says they never made the purchase, a sign that someone else used their details or Klarna account. Klarna treats these as urgent: under the V3 process the settling period is 3 days instead of 21, the first request gives 7 days instead of 14, and the cap of three disputes per capture does not apply to them. Earlier names: unauthorized_purchase in V2 (Klarna's mapping) and PURCHASE_UNAUTHORIZED in V3.",
+  "triggers": [
+    "The customer does not recognise the order and says they did not place it",
+    "Someone used the customer's details or Klarna account without permission"
+  ],
+  "actions": [
+    "Investigate at once; if the goods can be recalled or the order cancelled, do so and refund",
+    "Otherwise answer with the transaction details, the customer verification steps taken, proof of delivery that meets Klarna's rules for the delivery method, and any fraud reports",
+    "For intangible goods, Klarna's protection needs proof of both delivery and consumption; a service whose date has not yet come should be cancelled and refunded",
+    "Under FRAMEWORK_2020, answer the first request within 7 days and each follow-up within 7 days"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No appeal is open until Klarna's appeal stage starts: a FRAMEWORK_2026 dispute then goes from REPRESENTMENT straight to CLOSED, and Klarna's migration guide gives two different start dates for the stage (conflict register: klarna-appeal-workflow-start-date). Once it runs, Klarna offers an appeal only on a lost preliminary decision where the merchant's first evidence answered everything asked, the merchant has 10 days to appeal, and a lost appeal costs a fee (Klarna, Disputes lifecycle V4). Separately, the customer may dispute the same capture again, within Klarna's limit of three disputes per capture."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Klarna disputes read through Disputes API V4 (FRAMEWORK_2026, and FRAMEWORK_2020 disputes read through V4); Klarna does not say the list differs by market [Inference: one list for every Klarna market]"
+  },
+  "caveat": "Klarna's own dispute policy, not a scheme rule: Klarna writes the reason list, runs the process and decides each case itself, and the merchant is bound through its own agreement with Klarna, which Orca has not read.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.customer",
+      "note": "The customer raises this reason when opening the dispute with Klarna; returned_by is the link that names who acts on the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.merchant",
+      "note": "The merchant is the party that must answer the evidence request for this reason."
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.framework-fixed-by-opening-date-against-v4-onboarding"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-evidence-request-up-to-21-days-from-opening"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-missed-deadline-or-accepted-loss-closes-lost"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2020-evidence-request-deadlines"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2020-resolution-time-before-klarna-steps-in"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.three-disputes-per-capture"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.klarna-decides-the-case"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.dispute-fee-for-merchants-with-a-direct-agreement"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.merchant-protection-program-conditions"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.4",
+      "note": "Another system's reason for a similar complaint; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:UNAUTHORISED",
+      "note": "Another system's reason for a similar complaint; Orca does not assert that the two are equivalent or handled alike."
+    }
+  ],
+  "basis": {
+    "sources": "Value and meaning from Klarna's Disputes API v4; process, clocks and evidence from the V3 guide (Purchase Unauthorized; steps 2 and 3) and the V4 overview; the cap exception from the V4 overview; intangible goods rule from the Merchant Protection Program section 3.2. All read 2026-10-25. Nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25; Klarna, Dispute Management V4 overview; undated; read 2026-10-25; Klarna, Merchant Protection Program, Version July, 2026 (day not given); PDF read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason meaning supports the customer saying they never made the purchase; value spelled as Klarna writes it."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Purchase Unauthorized section and lifecycle steps 2 and 3 support the prioritised handling, the 3 day settling period against 21, the 7 day first request against 14, 7 day follow-ups, the evidence by order type and the cap exception."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v4-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Purchase Unauthorized section supports the recall and cancel path and the evidence list; dispute limitations supports the cap not applying to these disputes."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-merchant-protection-program-2026-07",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Section 3.2 supports intangible goods needing proof of both delivery and consumption, and a not yet used service being cancelled and refunded."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason mapping supports the V2 name unauthorized_purchase mapping to this value; appeal endpoint section supports the retry guidance."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "PRE_ARBITRATION section supports the appeal conditions, the 10 day window and the appeal fee in the retry guidance."
+      }
+    ]
+  }
+}

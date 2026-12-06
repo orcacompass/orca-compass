@@ -1,0 +1,108 @@
+{
+  "uid": "ch-sps-status:AM01",
+  "id": "AM01",
+  "rail": "ch-sps-status",
+  "class": "ReasonCode",
+  "name": "Zero-value transaction",
+  "group": "technical",
+  "summary": "A transaction carries an amount of zero. For the domestic (D) and SEPA (S) payment types the credit transfer guide puts the lowest allowed amount at 0.01, so a zero amount is outside the range and the transaction is rejected. The guide gives no amount range for the foreign (X) and cheque (C) types; how a bank treats zero there is not stated [Inference].",
+  "triggers": [
+    "An instructed or equivalent amount of 0.00 in a pain.001 of payment type D or S (CT IG v2.2 section 4.3)",
+    "A payment run that nets a credit note against an invoice to nothing but still writes a line [Inference]"
+  ],
+  "actions": [
+    "Find why the source system produced a zero line and remove it",
+    "If something is still owed, pay it as a new transaction with the right amount"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Only with a real, non-zero amount. A rejected order stays rejected: RJCT is a final status (IG-SR v2.1 Annex B, Table 21). Fix the cause and send the payment again in a new message. Give that message a new Message Identification, because most Swiss banks check it for duplicates over at least 90 days (CT IG v2.2 section 3.8). The SPS set no retry limit."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Swiss Payment Standards customer-to-bank status report (pain.002), on credit transfer (pain.001) and direct debit (pain.008) submissions; C level."
+  },
+  "caveat": "The SPS are a voluntary market practice. A bank may answer with any ISO status reason, with NARR plus its own text, or with a proprietary code, and handles faulty orders under its own customer terms (BR v3.2 section 1.4.2; IG-SR v2.1 section 3.2.4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sps-status:exc.send-a-status-reason-in-a-pain-002"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sps-status:role.submitters-swiss-financial-institution",
+      "note": "The published deadline row names this Role as the party that sends the status reason. It is the customer's own bank answering the customer on the pain.002 report, not an interbank party."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sps-status:rule.status-reason-no-deadline-the-banks-own-offer",
+      "evidence": [
+        {
+          "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+          "section": "section 3.2.4, Table 10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:AM02"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:AM03"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH20"
+    }
+  ],
+  "basis": {
+    "sources": "SPS Implementation Guidelines Status Report (pain.002) v2.1 of 2024-02-20, SPS 2024 (IG-SR v2.1) sections 3.1.1, 3.2.3 and 3.2.4 Table 10 (payment-type shading read from the rendered page), Annex B Table 21; SPS Implementation Guidelines Credit Transfer (pain.001) v2.2 of 2025-02-24, SPS 2025 (CT IG v2.2) chapter 4, error code column of the element tables; SPS Business Rules v3.2, SPS 2025 (BR v3.2) section 1.4.2; IG-SR v2.2 of 2026-02-20, SPS 2026, section 3.2.4 Table 10 (unchanged).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-11-18",
+    "effective_to": null,
+    "effective_note": "IG-SR v2.1 (SPS 2024) applies from 2024-11-18 and is still the current pain.002 guide under SPS 2025, because SIX has published no SPS 2025 edition of it [Inference from the SIX download center, read 2026-09-18]. IG-SR v2.2 (SPS 2026, dated 2026-02-20) applies from 2026-11-14 and keeps this code in Table 10 with the same meaning and the same payment-type shading; that edition changes only tracker data and the status sequence annex. The SPS 2021 guide (v1.1.2, from 2021-11-19) also lists it. BR v3.2 section 2.2 says the 2009 maintenance release (pain.008.001.02 with pain.002.001.03) stays supported for direct debits with no plan to move to a newer one, so when that older guide stops applying is not stated in any source read [Unverified]. Use of the code before 2024-11-18 is not dated here [Unverified].",
+    "source_edition": "IG-SR v2.1 (SPS 2024); IG-SR v2.2 (SPS 2026); CT IG v2.2 (SPS 2025); BR v3.2 (SPS 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Table 10 in section 3.2.4 lists AM01 with the zero-amount meaning in the summary and leaves it unshaded, so it is valid for credit transfer and direct debit, which supports applies_to. Section 3.2.3 supports a C level error stopping that transaction. Annex B Table 21 gives RJCT as a final status, supporting the retry text. Title page gives 2024-11-18 as the start of the edition. The table does not say which payment types carry a minimum amount; the credit transfer guide does."
+      },
+      {
+        "source": "ch-sps-status:src.sps-business-rules-v3-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 1.4.2 supports the caveat and the retry text: the SPS are a voluntary market practice, and handling of faulty orders and the reporting of order statuses sit in each institution own customer offering, so no SPS-wide deadline or retry limit is set. Section 2.2 supports the effective note on the 2009 maintenance release (pain.008.001.02 with pain.002.001.03): it stays supported for direct debits with no current plan to move to a newer version, so no end date is given for the older guide on that use. Credit transfer use has a parallel phase to November 2026 in section 6.1.2, which the effective note does not state; the note is marked Unverified."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-credit-transfer-v2-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 4.3 (C level), instructed amount and equivalent amount rows, supports the summary and trigger: payment types D and S have a lowest allowed amount of 0.01 and AM01 is listed on the row; the foreign and cheque types carry no amount range there. Section 3.8 supports the retry text on a new message identification and the 90-day duplicate check. The netting-to-zero trigger and the zero-line action are marked as inference or advice by the record."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the effective note: this edition is dated 2026-02-20 and applies from 2026-11-14 (title page), its Table 10 in section 3.2.4 lists AM01 with the same meaning as the 2024 edition, and its change history records only tracker data and the status sequence annex as changed."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v1-1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the effective note: this older edition applies from 2021-11-19 (title page) and its status reason code list already carries AM01."
+      }
+    ]
+  }
+}

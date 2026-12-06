@@ -1,0 +1,51 @@
+{
+  "uid": "google-pay:rule.two-authentication-methods",
+  "id": "rule.two-authentication-methods",
+  "rail": "google-pay",
+  "class": "Rule",
+  "name": "The two authentication methods a merchant may accept",
+  "statement": "In its card parameters a merchant declares, as a required field, which authentication methods it supports for a card transaction. PAN_ONLY is associated with payment cards stored on file with the user's Google Account, and the returned payment data includes the personal account number with the expiration month and the expiration year. CRYPTOGRAM_3DS is associated with cards stored as Android device tokens, and the returned payment data includes a 3-D Secure cryptogram generated on the device. The JCB and Discover card networks do not support CRYPTOGRAM_3DS because they do not support device account numbers.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.web-request-objects",
+      "section": "CardParameters, allowedAuthMethods"
+    },
+    {
+      "type": "binds",
+      "to": "google-pay:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "google-pay:txn.device-token-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "google-pay:txn.card-on-file-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Request objects reference, CardParameters, read 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-09-17",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the rule; the field or behaviour may be older [Unverified].",
+    "source_edition": "Google Pay API for web, request objects reference, last updated 2026-09-17 UTC as the page states, read 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.web-request-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page now shows last updated 2026-10-20), CardParameters, allowedAuthMethods row. Supports in the record's order: the field is marked required and declares which authentication methods the merchant supports for a card transaction; PAN_ONLY ties to cards kept on file in the user's Google Account and the returned data holds the account number with expiry month and year; CRYPTOGRAM_3DS ties to cards held as Android device tokens and the returned data holds a 3-D Secure cryptogram made on the device; the page's note says JCB and Discover cannot do CRYPTOGRAM_3DS because they lack device account numbers. The record's edition label (last updated 2026-09-17) is out of date; the content is unchanged."
+      }
+    ]
+  }
+}

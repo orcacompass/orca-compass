@@ -1,0 +1,69 @@
+{
+  "uid": "uk-bacs:rule.unpaid-direct-debit-returns-through-arudd",
+  "id": "rule.unpaid-direct-debit-returns-through-arudd",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "An unpaid Direct Debit is returned through ARUDD",
+  "statement": "A paying PSP that will not pay a Direct Debit collection returns it unpaid through ARUDD. The debit goes back to the service user's account, and Bacs sends the service user a report naming the item and the reason for the return. Pay.UK lists insufficient funds, fraud and a wrongly dated or unsigned instruction among the reasons.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Automated Return of Unpaid Direct Debits; Returned unpaid; Unpaid Direct Debit"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-iso20022-translation-guide",
+      "section": "section 8.3.2"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs glossary; ISO 20022/Bacs Translation Guide section 8.3.2 (2017). Both read 2026-10-16. The list of reasons is Pay.UK's short list and is not the code list, which is behind the login.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk glossary (live page, undated); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The Automated Return of Unpaid Direct Debits entry supports the first two sentences: PSPs return collections they could not apply through ARUDD, the debit goes back to the service user's account, and Bacs sends the service user a report naming the payment and the reason. The Returned unpaid entry supports the third sentence: insufficient funds, fraud and a wrongly dated or unsigned instruction are among the reasons. The glossary does not give the code list."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-help-centre-automated-return-of-unpaid-direc",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The article supports the first two sentences independently of Pay.UK: an ARUDD report lists collections returned unpaid and gives a reason code for each, with insufficient funds among the reasons. It does not mention fraud or an unsigned instruction."
+      },
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 8.3.2 of version 1.1 (29 November 2017) supports the return mechanics: when a debit cannot be applied, for example no funds, the PSP books it to a suspense account and sends a debit return file that re-debits the originator's account. It does not mention the report or the list of reasons."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "return"
+}

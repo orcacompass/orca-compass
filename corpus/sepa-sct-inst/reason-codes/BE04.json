@@ -1,0 +1,102 @@
+{
+  "uid": "sepa-sct-inst:BE04",
+  "id": "BE04",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Beneficiary address missing or invalid",
+  "group": "administrative",
+  "summary": "The transaction lacks the Beneficiary's address where it is needed for further processing.",
+  "triggers": [
+    "The Beneficiary's address is missing or invalid where later processing needs it"
+  ],
+  "actions": [
+    "Originator PSP: ask the Originator for the Beneficiary's address and send a new transaction"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send a new SCT Inst Transaction with the address supplied. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The rulebook lists 'account address invalid' as a Beneficiary PSP reject reason only (EPC004-16 2025 v1.2 section 4.6.1 AT-R004). The guidance does not say when an address is needed. The rulebook v1.1 cover note set 15 November 2026 as the end of unstructured addresses, the EPC postponed that date on 9 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline), and rulebook v1.2 takes the date out without setting another; how that interacts with BE04 as against RR02 and RR03 is not stated.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-the-beneficiary-psp-inside-the-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR03"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.1 section 3, entry for BE04; EPC004-16 2025 v1.2 sections 4.3.2.1 (CT-01.05R, CT-01.06R), 4.2.3 B and C (5-second target, 7-second time-out) and 4.6.1 AT-R002 and AT-R004 (who may reject, reject reasons); EPC004-16 2025 v1.2 cover note, section 0.2, AT-E004 in section 4.6.1 and Annex IV (the 15 November 2026 date of v1.1, postponed by the EPC on 9 September 2026, is removed in v1.2 with no new date); EPC153-22 v2.2 sections 2 and 6 (unstructured addresses stay allowed until a new end date is set).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.2 was issued and took effect on 2026-09-30 and replaces v1.1, which was issued and took effect on 2025-10-05. v1.1 had set 15 November 2026 as the end of unstructured addresses (v1.0 had said 22 November 2026). The EPC decided on 9 September 2026 to delay that end date for all five of its rulebooks and had set no new one in its notice of 10 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). v1.2 takes the date (and the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV and sets no new one; a word by word comparison with v1.1 on 2026-10-02 found no other change beyond typing corrections. EPC153-22 v2.2, the EPC address guidance effective 2026-09-30, gives the same position for all its payment schemes: unstructured addresses stay allowed until a new end date is set. EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified].",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2; EPC153-22 v2.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-10-01",
+        "checked_by": "validator-sonnet-2026-10-01",
+        "notes": "Read from locally saved copies of the 2025 v1.1 rulebook and the v7.0 guidance. Confirms the guidance entry for BE04 (a reject for a missing or invalid Beneficiary address, with the Originator PSP asking the Originator for it), that an invalid account address is a reject reason for the Beneficiary PSP only in the rulebook's AT-R004 value range, the 5 second target and 7 second time-out in section 4.2.3 B and C, and the negative confirmation duty of CT-01.05R and CT-01.06R. Confirms the cover note, the 0.2 change history and AT-E004: v1.1 moved the unstructured address end date from 22 November 2026 to 15 November 2026 at 03:30 CET. Does not state how BE04 interacts with the address format change, and does not address the retry rule."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc-news-address-format-migration-2026-09-10",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the page text of the EPC news item of 10 September 2026, as saved on 2026-10-01. Supports that the EPC board decided on 9 September 2026 to delay the November 2026 end date for unstructured addresses under all five EPC rulebooks, that unstructured addresses stay supported beyond 15 November 2026, and that the board would meet again in October 2026 to set a new date. On 2026-10-21 a web search found no announced new date, an observation about Orca's search and not a statement about the EPC. Does not mention reason codes."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of version 1.2 (30 September 2026). Section 4.6.1 AT-R004 lists the invalid account address reason under rejects by the Beneficiary PSP only, and not under the Originator PSP or CSM lists, which supports the caveat and the Beneficiary PSP sender. Sections 4.2.3 B and C and 4.3.2.1 (CT-01.05R, CT-01.06R) support the 5 second target, 7 second time-out and the negative confirmation duty. The cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004, and Annex IV all record that the 15 November 2026 unstructured address date of version 1.1 was removed with no new date, and the Beneficiary address is optional in DS-02 under AT-E004. A word level comparison of versions 1.1 and 1.2 found only the address end date and typing changes."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc153-22-v2-2-provision-of-addresses",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of version 2.2, issued and effective 30 September 2026. The change history, section 2 and sections 6.2 and 6.3 support that the EPC has set no end date for the unstructured address format and that unstructured addresses stay allowed until one is set, after which only structured and hybrid ones are. Section 6.5 supports the recommendation to move to structured addresses now. Sections 7.1 and 7.2.1 support that the Beneficiary address is optional for SCT Inst and that the Originator address must be provided only where a PSP is in a non-EEA SEPA country. Does not address reason codes, windows or retry."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of version 7.1 (30 September 2026), section 3, entry for BE04. Supports the record in its order: the code is a Reject, the use case is a Beneficiary address that is missing or invalid where later processing needs it, and the suggested action is for the Originator PSP to ask the Originator for the Beneficiary address. The entry does not say when an address is needed, which the caveat states, and names no end date for unstructured addresses. Does not address the retry remark the record marks unverified."
+      }
+    ]
+  }
+}

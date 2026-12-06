@@ -1,0 +1,73 @@
+{
+  "uid": "uk-bacs:rule.returns-are-new-items-with-accounts-switched",
+  "id": "rule.returns-are-new-items-with-accounts-switched",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A Direct Credit the receiving PSP cannot apply is sent back through ARUCS",
+  "statement": "When a receiving PSP cannot apply a Direct Credit, for example because the account has closed or moved, the credit is returned to the originator's PSP through the Bacs service rather than left with the receiver. Bacs then sends the originator one consolidated report giving a reason for each return. The return completes within about five days of the processing cycle: Access PaySuite's help article gives five days from the cycle, and Mambu's documentation of its ClearBank retail connector says the funds go back no later than day 5 of the Bacs cycle. The Mambu page also describes one PSP's own mechanics, not a Bacs rule: ClearBank re-routes an automatic return to a Bacs suspense account, and the ARUCS process returns the funds from there. Item layout, the use of separate files for credit and debit returns and who may originate a return are not claimed here, and the unpaid Direct Debit return (ARUDD) is covered by its own records.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-arucs-page",
+      "section": "the page body"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.access-paysuite-help-centre-automated-return-of-unapplied-cr",
+      "section": "the page body"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.receiving-psp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.unapplied-credit-returned"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-credit"
+    }
+  ],
+  "basis": {
+    "sources": "bacs.co.uk ARUCS page (captured 2026-10-16, re-read 2026-10-19); Access PaySuite help centre ARUCS article (read live 2026-10-19); Mambu ClearBank Retail Banking Connector, Bacs Inbound Payments page (ecosystem.mambu.com, read live 2026-10-19, footer 2023). Dropped after the 2026-10-19 re-check: the four changes to a return item, separate ARUCS and ARUDD files, bank grade origination and contra accounting, which only the 2017 ISO 20022/Bacs Translation Guide section 8.3.2 gives.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk ARUCS page (live page, undated); Access PaySuite ARUCS help article (live page); Mambu ClearBank connector Bacs Inbound Payments page (live page, 2023)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-arucs-page",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page body supports the first two sentences of the statement: a credit that cannot be applied, with a transferred account as an example, goes back to the originator's bank through the Bacs service, and Bacs then sends the originator one consolidated report with the reason for each return. Does not give the five day limit or the suspense account, which other sources supply. Read live 2026-10-22."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-help-centre-automated-return-of-unapplied-cr",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Article supports the return of an unapplied credit within five days of the Bacs processing cycle and the closed-account and transferred-account examples through its reason code table. Read live 2026-10-22. Does not describe the suspense account mechanics or the originator's consolidated report."
+      },
+      {
+        "source": "uk-bacs:src.mambu-clearbank-retail-banking-connector-bacs-inbound-paymen",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Inbound Direct Credit returns section supports the latest-day-5 return in the Bacs processing cycle, and the automatic returns section supports ClearBank re-routing an automatic return to a Bacs suspense account from which the ARUCS process returns the funds. This is one PSP connector's documentation (page footer 2023), so the statement rightly presents the suspense account as that PSP's mechanics. Read live 2026-10-22."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "return"
+}

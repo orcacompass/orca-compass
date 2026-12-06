@@ -1,0 +1,70 @@
+{
+  "uid": "mastercard:hours",
+  "id": "hours",
+  "rail": "mastercard",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When can a Mastercard payment be authorized, and when does settlement run?",
+  "statement": "Authorization is meant to run around the clock. Each customer must keep a 24-hour connection to the Interchange System, directly or through a service provider (Mastercard Rules 3.3 item 3); the duty to provide authorization services falls on each Principal and Affiliate Sponsoring Customer, for the cards its sponsored affiliates and it have issued and for its merchants and theirs (3.4). Digital Activity Customers are outside both rules, and a Payment Transfer Activity customer has a 24-hour duty toward the applicable Mastercard system, not the Interchange System. When an issuer does not answer in time Mastercard's Stand-In Processing Service, or another provider the issuer has named, answers for it. Settlement follows a calendar: Mastercard's booklet lists holidays on which settlement cut-offs or money movements do not happen.",
+  "rules": [
+    "mastercard:rule.hours-always-connected",
+    "mastercard:rule.hours-time-outs-go-to-stand-in",
+    "mastercard:rule.hours-stand-in-is-required",
+    "mastercard:rule.settlement-holidays"
+  ],
+  "exceptions": [
+    "Europe Region: issuers follow the routing timer values in the Authorization Manual, which is not public to Orca (Transaction Processing Rules, Europe Region rule 2.3, p. 89).",
+    "EEA, UK and Gibraltar: an issuer need use Mastercard's Stand-In only if its chosen registered switch requires it, but that switch must offer a back-up service that can approve on the issuer's behalf, set at or above Mastercard's default limits (Transaction Processing Rules, Europe Region rule 2.2.2, pp. 88 to 89).",
+    "Maestro POS preauthorization: void if the completion does not reach the issuer within 20 minutes, with stated exceptions (Transaction Processing Rules rule 2.5.2 item 3, p. 51)."
+  ],
+  "applies_to": "Customers in card Activity (not Digital Activity), in all Mastercard regions subject to the regional modifications noted at rules 3.3 and the Transaction Processing Rules; the settlement calendar shown is for US dollar settlement",
+  "caveat": "A 24-hour authorization duty is not a guarantee of an answer from the issuer itself: a Stand-In answer is still binding on the issuer. Exact timers and settlement cut-off times are in documents Orca does not hold.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mastercard:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Mastercard Rules (2 June 2026) rules 3.3, 3.4; Transaction Processing Rules (9 June 2026) rules 2.2.2, 2.3, 2.5.2, Europe Region 2.2.2 and 2.3; Quick Reference Booklet (2 June 2026) pp. 13 to 15. Read from copies downloaded from Mastercard's public rules page on 2026-09-19. Nothing is quoted. Medium: the timer values and cut-off times are not public to Orca.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Before the current editions; start not stated in them",
+    "effective_to": null,
+    "effective_note": "Rules as stated in the Mastercard Rules of 2 June 2026, the Transaction Processing Rules of 9 June 2026, the Security Rules and Procedures Merchant Edition of 4 August 2026, the Quick Reference Booklet of 2 June 2026 and the Chargebacks Made Simple Guide of July 2025, as downloaded from Mastercard's public rules page on 2026-09-19. New editions drop past effective dates, so when a rule began is often not shown. Mastercard reissues its manuals on no fixed calendar and announces changes on Mastercard Connect first [Inference].",
+    "source_edition": "Mastercard Rules, 2 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/mastercard-rules.pdf); Transaction Processing Rules, 9 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/transaction-processing-rules.pdf); Quick Reference Booklet, merchant download, 2 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/mastercard-quick-reference-booklet-merchant.pdf)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mastercard:src.mastercard-rules-2026-06-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rule 3.3 item 3 supports the 24 hour connection to the Interchange System, and its Payment Transfer Activity variation the 24 hour duty toward the applicable Mastercard system; rule 3.4 supports the Principal and Affiliate Sponsoring Customer duty to provide authorization services for issued cards and merchants; the Digital Activity applicability list supports excluding both rules for Digital Activity."
+      },
+      {
+        "source": "mastercard:src.transaction-processing-rules-2026-06-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rule 2.3 supports Stand-In Processing or the issuer-named alternate provider answering on a time-out; rule 2.2.2 supports mandatory Stand-In use and the issuer's liability for Stand-In approvals; Europe Region rules 2.3 and 2.2.2 support the Authorization Manual timer pointer and the registered switch back-up service exception; rule 2.5.2 item 3 supports the Maestro 20 minute preauthorization exception."
+      },
+      {
+        "source": "mastercard:src.quick-reference-booklet-merchant-2026-06-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Pages 13 to 15 support the settlement calendar claim: no settlement cutoffs on 1 January and 25 December, no money movement in a Regional Settlement Service on days the US Federal Reserve is closed, and the US dollar basis of the listed 2026 and 2027 holiday dates."
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "uid": "target-tips:settlement",
+  "id": "settlement",
+  "rail": "target-tips",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How, and in what money, does TIPS settle a payment?",
+  "statement": "TIPS settles each payment on its own, in real time, in central bank money: it moves euro between dedicated cash accounts that the participants' own central banks open in T2 and reserve for TIPS. Orders are processed strictly in order of arrival, with no netting and no queue jumping. A TIPS account can never go below zero, so a participant pays only from funds it has put on the account in advance, and the account holder can cap what each reachable party using its account may spend. Funds reach the account by liquidity transfers from T2 through the ECB's euro transit account, or by payments received, and can be sent back to T2 the same way; since 15 June 2026 a floor or ceiling can trigger such transfers automatically. In the Single Instructing Party model the same settlement happens without the reservation step.",
+  "rules": [
+    "target-tips:rule.settlement-one-payment-at-a-time-in-central-bank-money",
+    "target-tips:rule.settlement-no-overdraft-on-a-tips-account",
+    "target-tips:rule.settlement-tips-dca-opened-by-the-central-bank",
+    "target-tips:rule.settlement-liquidity-comes-from-t2",
+    "target-tips:rule.settlement-sip-settles-without-reservation",
+    "target-tips:rule.finality-settles-only-on-the-beneficiary-sides-yes",
+    "target-tips:rule.limits-credit-memorandum-balance-caps-a-reachable-party"
+  ],
+  "exceptions": [
+    "The Guideline has the central bank open a TIPS DCA for a holder of a main cash account and requires an applicant to hold or open one, while the UDFS says a TIPS participant need not own a main cash account and may be funded by another T2 participant (Guideline (EU) 2022/912 Annex I Part I Article 5(1)(c), Part V Article 1(1); TIPS UDFS R2026.NOV section 1.3.1.2).",
+    "Ancillary systems settle on TIPS AS technical accounts instead, funded from TIPS DCAs, and settle their members' payments in their own books (Guideline (EU) 2022/912 Annex I Part VII Article 1).",
+    "Swedish krona and Danish krone payments also settle on the TIPS platform, on accounts opened in the RTGS system for each currency and under the Riksbank's and Danmarks Nationalbank's own terms; they are outside these records (TIPS UDFS R2026.NOV section 1.1; see nct-inst:settlement).",
+    "If T2 rejects an outbound liquidity transfer TIPS reverses its own debit automatically; if T2 does not answer, TIPS raises an alert after 15 minutes by default for an operational procedure (TIPS UDFS R2026.NOV section 1.6.1.1 and Table 19)."
+  ],
+  "applies_to": "Euro instant payments and liquidity transfers settled on TIPS dedicated cash accounts and TIPS AS technical accounts under the harmonised conditions of Guideline (EU) 2022/912, Annex I, among TARGET participants, the reachable parties they designate and ancillary systems; not Swedish krona or Danish krone settlement on the TIPS platform",
+  "caveat": "TIPS settles under the EPC SCT Inst scheme; it is not the scheme. Ancillary systems that clear SCT Inst payments in their own books also use TIPS, through AS technical accounts. Whether a given bank's SCT Inst payments settle in TIPS directly, through such a system, or by another route is not something these sources say.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:hours"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Part I Articles 3, 5(1)(c), 6 and 15(2); Part V Articles 1, 4 to 7a; Part VII Article 1; Appendix V. Guideline (EU) 2026/1473, Annex I points 1(b) and 3. TIPS UDFS R2026.NOV (04/05/2026) sections 1.1, 1.3.1.2, 1.3.2.1 to 1.3.2.4, 1.4.4, 1.4.5, 1.5.1, 1.5.2.2, 1.5.3, 1.6.1.1 and 1.7.1. TIPS URD R2026.NOV executive summary. All read 2026-10-10. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); Guideline (EU) 2022/2250, Article 1, set that date in place of the 21 November 2022 the original act had named. It is the earliest date the sources read support. The automatic floor and ceiling transfer with a main cash account applies from 2026-06-15. The UDFS edition cited describes release R2026.NOV, due in production in late November 2026 [Inference: none of the provisions cited here is among the changes its release note lists].",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; Guideline (EU) 2026/1473 (OJ L, 1.7.2026); TIPS UDFS R2026.NOV (04/05/2026); TIPS URD R2026.NOV (14/09/2026). All read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Part I Article 3(2) and (3)(d) support central bank money and TIPS DCAs for instant payments. Part V Article 6(1) and (2) support order-of-arrival processing without prioritisation, Article 1(1) and (2) the opening on request of a main cash account holder and the zero floor, Articles 4 to 5 and 7a the liquidity transfers and the floor and ceiling facility. Part I Article 5(1)(c) supports the main cash account condition and Part VII Article 1 the AS technical account exception. Article 25(2) and (3) support the effective date."
+      },
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Section 1.1 supports real-time gross settlement in central bank money on accounts opened in the central liquidity management component, which is the basis for the fact saying there is no netting. Sections 1.3.2.1 to 1.3.2.3 and 1.4.4 support the zero floor, the transit account and the available and reserved balances. Section 1.4.5 supports credit memorandum balance caps. Section 1.5.1 supports order-of-arrival processing with no reordering. Section 1.5.2.2 supports the model without reservation. Sections 1.5.3 and 1.6.1.1 and Table 19 in 1.7.1 support the liquidity transfers, automatic reversal on a negative RTGS answer and the 15 minute default alert. Section 1.3.1.2 supports the point that a participant need not own a main cash account."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2026-1473",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Recital 2 and Annex I points 1(b) and 3 support the floor and ceiling facility that triggers automatic transfers between a TIPS DCA and a main cash account from 15 June 2026."
+      },
+      {
+        "source": "target-tips:src.tips-urd-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "The executive summary supports euro TIPS DCAs opened by the responsible central bank, the inter-service and intra-service liquidity transfers with their directions, and the balance snapshot at T2 closing for the minimum reserve."
+      }
+    ]
+  }
+}

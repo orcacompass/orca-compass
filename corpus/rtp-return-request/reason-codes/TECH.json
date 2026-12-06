@@ -1,0 +1,119 @@
+{
+  "uid": "rtp-return-request:TECH",
+  "id": "TECH",
+  "rail": "rtp-return-request",
+  "class": "ReasonCode",
+  "name": "Technical problem",
+  "group": "technical",
+  "summary": "The sending participant asks for money back on the ground that a technical problem produced an erroneous payment. That meaning is ISO's: the ISO external code set names TECH Technical Problem and gives it as the reason for a cancellation request after a technical fault caused a wrong transaction. TCH's texts read do not define TECH; its 2021 guidelines name it as a return request reason and pair it, loosely, with bank error [Inference: RTP uses TECH in the ISO sense]. The receiving participant has ten banking days to respond.",
+  "triggers": [
+    "A system fault at the sending participant or its service provider sent a wrong payment [Inference]",
+    "A payment went out with a wrong amount or to an unintended receiver because of a processing error [Inference: Operating Rules II.J.1 lists these errors but does not map them to codes]"
+  ],
+  "actions": [
+    "Sending participant: consider the standard optional indemnity, which the guidelines expect to accompany TECH often",
+    "Sending participant: describe the fault in the request's additional information field, so the receiving participant has something to investigate with (2021 guidelines, lessons learned)",
+    "Receiving participant: respond within ten banking days",
+    "Receiving participant: do not send funds back on your own initiative because of your own system trouble after accepting and acknowledging a payment; a 2024 TCH rules interpretation treats that as a violation [Unverified: interpretation summarized in Orca's RTP rail brief (the rail's unpublished planning brief), not reread for this record]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Not after a negative response with reason CUST (Operating Rules VII.D.4), unless TCH requires it. The 2021 guidelines (item 8) allow one more request for the balance after a partial return, after a NOAS answer or no answer within ten banking days, or where the parties agree."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a settled RTP credit transfer made in error because of a technical problem"
+  },
+  "caveat": "An RTP payment is final and irrevocable once accepted, and the sender cannot cancel it (Operating Rules I.E, III.E). A Request for Return of Funds is a non-financial message, not a cancellation, not a debit, and not an ACH-style return (VII.D). The receiving participant must answer it but need not return funds (VII.D.1). If funds come back, they travel as a new payment, never a reversal: a wire, an ACH credit, another RTP credit transfer or, discouraged by the guidance, a check (2021 guidelines item 4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.request-for-return-of-funds"
+    },
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.response-to-a-request-for-return-of-funds"
+    },
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.return-of-funds-as-a-new-payment"
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.sending-participant-debtor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.receiving-participant-creditor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.request-within-60-calendar-days-as-a-guideline"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.answer-within-10-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.return-within-2-business-days-of-a-yes-as-a-guideline"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:DUPL"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:CUST"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:NOAS"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule II.J.1, VII.D, VII.D.1, VII.D.2, VII.D.4. TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), items 5, 6 (names TECH and pairs it, loosely, with bank error), 8. ISO 20022 External Code Sets 2Q2026 (files 2Q2026_externalcodesets_v3.json and .xlsx, downloaded from iso20022.org and read 2026-10-10), ExternalCancellationReason1Code: TECH is named TechnicalProblem and defined as a cancellation requested after technical problems resulting in an erroneous transaction; generic meaning only. The Operating Rules do not name TECH, and no public TCH source read defines it; its RTP meaning is inferred from the guidelines and the ISO definition. Group technical chosen because the code names a technical fault. Restated 2026-10-10 under the cite-do-not-reproduce rule: action 1, which tracked the 2021 guidelines' lessons learned, the retry rule's list of the item 8 conditions in the guidelines' order, and the caveat's list of payment methods in the item 4 order; they were compared with the 2021 guidelines, fetched and read again on 2026-10-10, and rewritten in Orca's own structure with the same meaning. The record stays draft until a validator that did not write the new wording checks it. Fixed 2026-10-10 by fixer F35 after validator V10, who found the meaning rested on the ISO code name with no TCH text behind it and could not read the ISO set: the ISO code set files download directly and were read that day, so the summary now attributes the meaning to ISO's own definition and marks RTP's use of it as Orca's inference; confidence moves from low to medium because the generic meaning is now cited to the ISO set (authoritative for that) and the RTP use is marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2019-11-18",
+    "effective_to": null,
+    "effective_note": "The ten banking day response deadline took effect 2019-11-18 (then Rule VII.C.2, now VII.D.2). The date TECH became a permitted RTP code is not stated in any public source read [Unverified].",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VII.D.2; TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), items 5, 6, 8; ISO 20022 External Code Sets 2Q2026",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp-return-request:src.tch-rtp-operating-rules-2026-10-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Rule VII.D, VII.D.1, VII.D.2 and VII.D.4 support the ten banking day answer for TECH (only FRAD and UPAY are exempt), no duty to return funds and the bar on repeating a request after a CUST refusal; II.H.1 supports the listed error kinds named in trigger 1; I.E and III.E support the finality caveat. The Rules do not name TECH, as the record says."
+      },
+      {
+        "source": "rtp-return-request:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "The 2Q2026 external code set files (JSON and XLSX, downloaded and opened 2026-10-10) support the meaning in the summary: TECH is named TechnicalProblem in the cancellation reason list, meaning a cancellation requested after technical problems produced an erroneous transaction. The record marks RTP use of that meaning as an inference, which stands."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Guideline 6 (page 5) supports naming TECH as a request reason and pairing it, loosely, with bank error and with the standard optional indemnity; guideline 8 (page 6) supports the retry allowances; guideline 4 supports the payment methods in the caveat; the lessons learned page supports describing the fault in the additional information field. The guidance is non binding."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-compendium-of-rule-change-summaries",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "The summary of changes effective 2019-11-18 (numbered 23 as served 2026-10-10) supports the effective date of the ten banking day response period."
+      }
+    ]
+  }
+}

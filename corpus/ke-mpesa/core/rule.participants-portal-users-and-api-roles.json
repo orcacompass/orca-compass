@@ -1,0 +1,77 @@
+{
+  "uid": "ke-mpesa:rule.participants-portal-users-and-api-roles",
+  "id": "rule.participants-portal-users-and-api-roles",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "An organisation acts through portal users and API roles Safaricom sets up",
+  "statement": "An organisation reaches M-Pesa through users on its M-Pesa organisation portal. Safaricom creates the first one, the Business Administrator, who creates the rest (web operators who start transactions, business managers who approve them, auditors who only view, and API users) and assigns their roles (B2C How To). Each API needs a matching role on the API user: for queries, Transaction Status query ORG API; for undoing payments, Org Reversals Initiator; for paying out, ORG B2C API Initiator (B2C), Business Paybill Org API initiator and Business Buy Goods Org API initiator (payments to other businesses) and Tax Remittance to KRA API (tax) (B2C How To, API roles). Going live on Daraja needs a live short code, the organisation's name and the username of a Business Administrator or Business Manager (B2C and Express Go Live). An API user with the wrong role, wrong credentials or a locked password gets result codes 21, 2001 or 8006 (B2C and Reversal Result Codes).",
+  "rests_on": "guidance",
+  "facet": "participants",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "How To, roles and API user creation; Go Live; Result Codes, rows 21, 2001 and 8006"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-express",
+      "section": "Go Live requirements"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-reversal",
+      "section": "Result Codes, rows 21, 2001 and 8006"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.business-administrator"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.business-manager"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.api-initiator"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, How To, roles and API user creation; Go Live; Result Codes, rows 21, 2001 and 8006; Daraja M-Pesa Express page, Go Live requirements; Daraja Reversals page, Result Codes, rows 21, 2001 and 8006, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "How To (roles, API user creation and the API roles table) supports the Business Administrator created by Safaricom, the users it creates and the role per API. Go Live supports the live short code, name and administrator or manager username, and Result Codes 21, 2001 and 8006 support the effect of a wrong role, wrong credentials or a locked password."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "The Go Live requirements support the same needs for going live."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Result Codes rows 21, 2001 and 8006 support the same effects for reversals."
+      }
+    ]
+  }
+}

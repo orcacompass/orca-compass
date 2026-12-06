@@ -1,0 +1,73 @@
+{
+  "uid": "us-ach:rule.format-cie-mte-name-and-identification",
+  "id": "rule.format-cie-mte-name-and-identification",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "CIE and MTE entries swap the name and identification fields",
+  "statement": "In PPD, CCD and WEB entries the identification number comes before the Receiver's name. In CIE and MTE entries the two change places: the individual's name comes first and the identification number second. In a CIE bill payment the identification number is the number the paying consumer is known by at the biller, such as the account number on the bill, which the biller needs to apply the payment. Software that reads every entry with the PPD layout puts each value in the other's field: the open source moov-io/ach library did so for CIE and MTE as late as version 1.56.3, reported on 2026-04-01 and fixed on 2026-04-03.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cie"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.mte"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-file-structure",
+      "section": "CIE Entry Detail Record and MTE Entry Detail Record; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-issue-1766",
+      "section": "issue body and maintainer reply of 2026-04-02; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-details",
+      "section": "PPD and CCD Entry and WEB and TEL Entry, for the usual order; read 2026-09-19"
+    }
+  ],
+  "basis": {
+    "sources": "Two documents from one open source project and Nacha's public developer guide for the PPD order, read 2026-09-19. No independent source for the CIE and MTE order was read. [Unverified]",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Nacha's public ACH Guide for Developers read 2026-09-19; moov-io/ach documentation and issue 1766 read 2026-09-19; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.moov-ach-file-structure",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Supports the CIE and MTE record layouts with name ahead of identification number, the PPD, CCD and WEB layouts with the reverse order, and the meaning of the CIE identification number as the payor's reference at the payee for applying the payment. Same project as the issue source, so the CIE and MTE order has no independent host."
+      },
+      {
+        "source": "us-ach:src.moov-ach-issue-1766",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Supports the library defect for CIE and MTE entries in version 1.56.3, the report date of 2026-04-01 and the closing date of 2026-04-03."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-details",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Supports only the PPD and CCD order, identification number ahead of the name; it gives no CIE or MTE layout."
+      }
+    ]
+  }
+}

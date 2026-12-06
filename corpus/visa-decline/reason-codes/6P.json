@@ -1,0 +1,92 @@
+{
+  "uid": "visa-decline:6P",
+  "id": "6P",
+  "rail": "visa-decline",
+  "class": "ReasonCode",
+  "name": "Verification failed (cardholder identification does not match issuer records)",
+  "group": "authorization",
+  "summary": "The cardholder identification in the request does not match the issuer's records. Visa places it in category 3, the data-quality codes that tell the merchant to check the payment details again, so the merchant may correct and reattempt within the cap.",
+  "triggers": [
+    "A name or other identity data sent for verification did not match the issuer's records [Inference from the label]"
+  ],
+  "actions": [
+    "Merchant: ask the cardholder to confirm the details exactly as the issuer holds them [Inference]",
+    "Acquirer and merchant: when a verification request runs an Account Name Inquiry or an Address Verification Service check, the name or address details sent must be real ones the cardholder gave the merchant directly. The acquirer carries that duty from 2026-07-25; it covers whichever of name and address is sent, and it does not apply in the LAC Region (Chile) (VR 7.3.10.2, ID# 0031048)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Yes, within a cap: after a category 3 decline the merchant may reattempt, up to 20 attempts in 30 days (VR 7.3.6.3, Table 7-2, ID# 0030640). A reattempt must not deliberately change data from the original request, for example the MCC, the POS entry mode, the e-commerce indicator or the merchant or acquirer country (VR 1.7.2.1, ID# 0008752). Correcting card data the cardholder gave (an expiry date, a PIN, a security code) is what a data-quality decline invites, and does not count as the manipulation VR 1.7.2.1 forbids, which concerns merchant and acquirer data [Inference]. Urban mobility merchants follow their own resubmission rule instead (VR 7.3.6.2, ID# 0030046)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions: an issuer decline of an authorization request or account verification request, under VR 7.3.6.3 and Table 7-2"
+  },
+  "caveat": "The verification services behind this code, such as Account Name Inquiry, are set out in sections not read [Unverified]. A decline moves no money and is not a return.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-reattempt"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-or-visa-stand-in",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.merchant-through-acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-response-within-the-issuer-time-limit"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-reattempt-cap",
+      "evidence": [
+        {
+          "source": "visa-decline:src.visa-rules-2026-04-18",
+          "section": "VR 7.3.6.3, Table 7-2 (ID# 0030640)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:N7"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:1A"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf and read with python3. Table 7-2 in VR 7.3.6.3 (ID# 0030640, last updated April 2026) gives the code, Visa's short label (used here as the name), its category and the merchant reattempt limit; VR 1.7.2.1 (ID# 0008752) bars manipulating data on a reattempt; VR 7.3.4.1 (ID# 0004385) sets the issuer response time limits. Also read: VR 7.3.10.2 (ID# 0031048). Visa gives each code a label and a category only; triggers and actions marked [Inference] are Orca's reading. Nothing is quoted apart from the label, which is Visa's defined name for the code.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Listed in Table 7-2 of the 18 April 2026 edition; the table rule was last updated in April 2026 and gives no start date for this code. Visa publishes a new edition each April and October; the next is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (Table 7-2, ID# 0030640)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-decline:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 from the 923-page PDF dated 18 April 2026. Table 7-2 in VR 7.3.6.3 (ID# 0030640) lists 6P with Visa's label, under category 3, with the merchant reattempt limit of 20 attempts in 30 days; VR 1.7.2.1 (ID# 0008752) supplies the list of data a reattempt must not change, and VR 7.3.6.2 (ID# 0030046) supplies the urban mobility exception. VR 7.3.10.2 (ID# 0031048) supports the acquirer duty about cardholder name and address data in ANI and AVS checks: the 2026-07-25 start, that either name or address suffices to trigger it, and the LAC (Chile) footnote. The triggers and the correction-is-not-manipulation reading are marked as Orca inference and are not claimed as sourced."
+      }
+    ]
+  }
+}

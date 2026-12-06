@@ -1,0 +1,65 @@
+{
+  "uid": "uk-bacs:rule.ddi-dormancy-13-months-default",
+  "id": "rule.ddi-dormancy-13-months-default",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A dormancy default of 13 months (glossary)",
+  "statement": "Dormancy is the idle stretch after which a PSP looks to clear a DDI that has seen no collection. Pay.UK's glossary gives the usual length as 13 months, noted against each service user number in the Direct Debit Originators database, with a footnote that it was lifted temporarily to 24 months to absorb pandemic payment holidays.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Dormancy period"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs glossary (Dormancy period), read 2026-10-16. The FAQ now states a 24 month minimum; the two Pay.UK pages conflict and no public text says which is current.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk glossary (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The dormancy period entry supports every point in the record: it is the time after which a PSP looks to remove a payer's DDI details when no collection has been made; the default is normally 13 months and is recorded against the service user number in the Direct Debit Originator database; and a footnote says it was temporarily raised to 24 months for the pandemic. The entry is undated. The Bacs FAQs give a different figure, which the companion 24 month record covers."
+      },
+      {
+        "source": "uk-bacs:src.gocardless-direct-debit-timings-gocardless-com",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "A payments provider's guide, last edited December 2025 and read live, supports from an independent host the meaning and the usual 13 month length: a Direct Debit with no collections for a prolonged period, typically 13 months, falls under the dormancy rule and its instruction is removed from the bank's system. It does not mention the pandemic increase or the originator database."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "parameters": {
+    "time_window": {
+      "count": 13,
+      "unit": "month",
+      "from": "receipt",
+      "text": "default dormancy normally 13 months, temporarily raised to 24 months during the pandemic"
+    }
+  }
+}

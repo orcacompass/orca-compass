@@ -1,0 +1,141 @@
+{
+  "uid": "uk-open-banking:mandate.domestic-vrp-consent",
+  "id": "mandate.domestic-vrp-consent",
+  "rail": "uk-open-banking",
+  "class": "Mandate",
+  "name": "Domestic VRP consent",
+  "summary": "The standing authority behind every variable recurring payment. The payer agrees it with the PISP, the PISP registers a copy at the payer's bank, and the payer confirms it to the bank; from then on the PISP can make as many payments as it needs without asking again, and the bank holds it to the limits in the consent on each one. One consent can cover sweeping, other VRPs or both, according to the VRP types it lists. It is a record at the payer's bank, not a document either party keeps, and it lasts until it is withdrawn, cut off or reaches its end date. It is the API's counterpart of a PayTo agreement or a Pix Automatico authorisation, with the difference that the record sits with the payer's own bank rather than in a central database [Inference: compared with the Orca records for those products].",
+  "form": "A domestic-vrp-consents resource held by the payer's bank (the ASPSP) under a ConsentId the bank assigns. The PISP creates it by sending the bank its copy of the consent agreed with the payer, then the payer authenticates at the bank and accepts it whole; OBL's sweeping guideline says this setup is subject to strong customer authentication. The bank issues the PISP an access token meant to last as long as the consent. The bank must let one payer hold several such consents on the same account, several with the same PISP included.",
+  "scope": [
+    "the VRP types the consent covers: sweeping, other, or both (at least one, from UK.OBIE.VRPType.Sweeping and UK.OBIE.VRPType.Other)",
+    "a cap on any one payment and one or more caps on the total in a period (a day, week, fortnight, month, half-year or year, counted from the consent date or following the calendar); the figures are the consent's own, and the bank refuses a payment that would breach them with error code U014",
+    "optionally a start and an end date, after which the consent expires",
+    "the authentication methods acceptable for its payments, and whether the payer is expected to be present (off session unless stated)",
+    "the payee's account and the Initiation details that every payment must repeat, except that for VRPs other than sweeping a bank under contract with the PISP may let the PISP supply the payee's account, or the limits themselves, with each payment",
+    "not available on accounts that need more than one person to authorise a payment"
+  ],
+  "constraints": {
+    "recurrence": {
+      "max_occurrences": null,
+      "text": "The standard fixes no number or frequency of payments; the periodic limits cap the value in each period instead. OBL's sweeping guideline treats a payer's consent as valid for each payment where the number or frequency is fixed or capped, but that is OBL's reading of the Payment Services Regulations, not a field the API enforces."
+    },
+    "counterparties": {
+      "text": "The consent normally names the payee's account and every payment must match the consent's Initiation section. For sweeping both accounts belong to the payer. For VRPs other than sweeping, a bank with a suitable contract may let the PISP name the payee's account with each payment instead."
+    }
+  },
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "uk-open-banking:role.payer"
+    },
+    {
+      "type": "given_to",
+      "to": "uk-open-banking:role.pisp",
+      "note": "The consent runs from the payer to the PISP, but the payer's bank holds the record, authenticates the payer, enforces the limits and may cut off access; that custody is in form and in the Rules it is governed by."
+    },
+    {
+      "type": "authorises",
+      "to": "uk-open-banking:txn.domestic-vrp-sweeping"
+    },
+    {
+      "type": "authorises",
+      "to": "uk-open-banking:txn.domestic-vrp-other"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.decision-points-the-payer-authorises-a-consent-whole-at-the-bank"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.limits-every-vrp-is-checked-against-its-consent"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.a-vrp-consent-moves-through-five-statuses"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.a-vrp-payment-needs-an-authorised-consent"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.decision-points-deferred-parameters-and-pisp-authentication-need-a-contract"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.decision-points-the-bank-may-cut-off-access-and-ask-for-re-authentication"
+    },
+    {
+      "type": "revoked_via",
+      "to": "uk-open-banking:rule.recall-withdrawing-a-vrp-consent-stops-only-future-payments"
+    },
+    {
+      "type": "see_also",
+      "to": "au-npp:mandate.authorised-payment-mandate"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:mandate.pix-automatico-authorisation"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Basics, Overview and Steps; Consent Authorisation; PSU Authentication Methods; Consent Revocation; Multiple Authorisation; Consent Re-authentication"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "Overview; POST /domestic-vrp-consents; OBDomesticVRPControlParameters"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "schemas OBDomesticVRPConsentRequest, OBDomesticVRPConsentResponse and OBDomesticVRPControlParameters"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-sweeping-guidelines-4-0-1",
+      "section": "Need to obtain customer consent; Strong Customer Authentication"
+    }
+  ],
+  "basis": {
+    "sources": "OBL VRP API Profile v4.0.1; Domestic VRP Consents resource page v4.0.1; VRP OpenAPI v4.0.1 consent and control parameter schemas; VRPs for sweeping guideline 4.0.1 for the SCA at setup and OBL's reading of valid consent. All read 2026-10-25. No amount is typed as a constraint because the standard gives none: every figure is the consent's own. The rail brief proposed two Mandates, one per VRP type; the specification makes VRPType a list on a single consent resource, so one Mandate authorising both transaction types follows the specification.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). Consents created on v3.1.x remain usable for VRP payments on v4 endpoints, so a live consent may carry older values.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: VRP profile, domestic-vrp-consents page and VRP OpenAPI 4.0.1; VRPs for sweeping guideline 4.0.1; as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Overview, Steps, Consent Authorisation, PSU Authentication Methods, Consent Revocation, Multiple Authorisation, Consent Re-authentication and the access token lifetime text support the setup flow, whole-consent acceptance, authentication method choices, withdrawal routes, exclusion of multi-authorisation accounts and a token lasting as long as the consent."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Overview, POST and the control parameter dictionary support the bank-held consent resource, several consents per account including with one PISP, the mandatory per-payment cap, one or more periodic limits, the type and authentication method lists, and optional dates and interaction types."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Schemas for the consent request and response and OBDomesticVRPControlParameters support which fields are required and that VRPType is a list on one consent."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-sweeping-guidelines-4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Need to obtain customer consent and Strong Customer Authentication support SCA at setup and OBL's reading, reported as OBL's own, of when consent covers each payment. Nothing here rests on the regulations themselves. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

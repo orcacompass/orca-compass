@@ -1,0 +1,146 @@
+{
+  "uid": "sepa-sct-inst:MS03",
+  "id": "MS03",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Reason not specified",
+  "group": "administrative",
+  "summary": "A reject with no stated reason. Only for cases where national law, such as data protection law, bars the precise code.",
+  "triggers": [
+    "National law bars the Beneficiary PSP from using AC04, RR01, RR02, RR03 or RR04",
+    "The guidance also names MS03 as the alternative to MD07"
+  ],
+  "actions": [
+    "Sender: limit MS03 and pick the precise code where allowed",
+    "Originator: contact the Beneficiary directly to agree how to settle what is owed"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The guidance's suggested action is for the Originator to contact the Beneficiary directly about settling any obligation (EPC059-18 v7.1 section 3). The underlying reason is unknown, and EPC004-16 2025 v1.2 sets no retry rule; the full text was searched [Inference from absence]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The rulebook lists 'reason not specified' for the Originator PSP, a CSM and the Beneficiary PSP (EPC004-16 2025 v1.1 section 4.6.1 AT-R004), but the guidance frames MS03 as a Beneficiary PSP fallback where national law bars a precise code. The guidance's MS03 entry names AC04 and RR01 to RR04 as the codes it replaces. The MD07 entry also names MS03 as its alternative, while the RR01 entry carries no data protection note, so the lists do not match.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-of-the-sct-inst-instruction"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.originator-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-of-the-instruction-by-the-originator-psp",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.1 and process step CT-01.02R"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-a-csm-inside-the-maximum-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-the-beneficiary-psp-inside-the-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AC04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:MD07"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR01"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR03"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:MS02"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for MS03, AC04, MD07, RR02, RR03, RR04; EPC004-16 2025 v1.1 sections 4.3.2.1 (CT-01.05R, CT-01.06R), 4.2.3 B and C (5-second target, 7-second time-out) and 4.6.1 AT-R002 and AT-R004 (who may reject, reject reasons).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the three return windows against AT-R004's 'Reason not specified' entries for Originator PSP, CSM and Beneficiary PSP, and the 5/7/9-second timing; confirms the guidance's own MS03 entry names AC04, RR01, RR02, RR03 and RR04 as the codes it can replace. Notes, as the record itself does, that RR01's individual guidance entry carries no matching data-protection footnote, an inconsistency in the source itself."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Section 3 entry supports reject only, use only where national law bars AC04 and RR01 to RR04, limiting its use, and the originator contacting the beneficiary. The MD07, RR01 and other entries support the comparison in the caveat that the lists of stand-in cases do not match."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "AT-R004 lists reason not specified among reject reasons for the originator PSP, the CSM and the beneficiary PSP, and section 4.3.2.1 puts rejects within the maximum execution time. A whole-text search found no retry rule, so the absence inference is adequately based."
+      }
+    ]
+  }
+}

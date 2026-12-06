@@ -1,0 +1,72 @@
+{
+  "uid": "boleto:finality",
+  "id": "finality",
+  "rail": "boleto",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is a boleto payment final, and can it be undone?",
+  "statement": "The payer cannot undo a boleto: once paid, nothing in the regulation lets the payer pull the money back [Inference from the absence of any such provision]. Between institutions, a common, proposal or deposit boleto of R$250,000.00 or more settles gross over STR the same day, sent within 60 minutes of payment; smaller ones net in SILOC or go over STR at the receiving institution's choice, every dynamic boleto nets, and SILOC settlement is final when Núclea's STR account pays out the net credits. Between institutions, a settled payment can be sent back as a devolução, through the system that settled it; whether and how money returns to the payer is a separate question (see the refund fact). Res. 443 lets a boleto be presented so that it can be paid through another BCB arrangement and defers to that arrangement's rules; that a boleto paid by Pix therefore has Pix's finality is an application Orca makes [Inference].",
+  "rules": [
+    "boleto:rule.str-route-large-boletos",
+    "boleto:rule.str-60-minute-send",
+    "boleto:rule.netting-route-below-threshold",
+    "boleto:rule.siloc-finality-at-transfer",
+    "boleto:rule.interbank-receipt-data-informative",
+    "boleto:rule.devolucao-same-system",
+    "boleto:rule.boleto-paid-through-other-arrangement"
+  ],
+  "exceptions": [
+    "A boleto paid through another BCB arrangement, such as Pix, is subject to that arrangement's rules; that this gives it that arrangement's finality (for Pix, pix:finality) is an application Orca makes [Inference].",
+    "The receiving institution may hold an STR transfer past 60 minutes while it checks signs of irregularity."
+  ],
+  "applies_to": "The boleto de pagamento in Brazil, in reais: common and dynamic cobrança boletos, proposal boletos and deposit boletos, among institutions authorised by the BCB",
+  "caveat": "Do not treat a beneficiary's early notice of payment as final: under the 2021 convention that data is informative, and the beneficiary's own credit depends on its contract with its bank.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "boleto:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "boleto:return"
+    }
+  ],
+  "basis": {
+    "sources": "Res. BCB 443 arts. 6, 16, 17, 18 and 19; 2021 convention art. 27; Núclea PFMI report v4 principle 8; CNAB240 v11.0 C010 and C047; read 2026-09-19. That the payer has no reversal right is [Inference] from its absence.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-02-03",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the day Res. BCB 443 entered into force (art. 26); lines from the 2021 convention, CNAB240 and Núclea carry their own dates in their Rules.",
+    "source_edition": "Res. BCB 443 consolidated version 3.0 and IN BCB 611; the 2021 Convenção da Cobrança; CNAB240 version 11.0 (preliminary); Febraban's Nova Plataforma de Boletos page; Núclea's SILOC page and PFMI report version 4; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.bcb-resolucao-443",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Consolidated text reread 2026-10-21. Art. 16 item I and par. 1 support STR settlement the same day for a common, proposal or deposit boleto at or above the VR-Boleto, sent within 60 minutes of payment, with par. 2 supporting the hold exception for irregularity checks. Art. 16 item II supports netting or STR at the receiving institution choice below that value. Art. 17 supports every dynamic boleto netting. Art. 19 supports the R,000.00 figure. Art. 18 supports sending a settled payment back through the system that settled it. Art. 6 par. 2 supports presentment for payment through another arrangement with that arrangement rules applying; the Pix application is the record own marked inference. Art. 22 item I supports the beneficiary credit depending on its contract with its bank. Nothing in the text gives the payer a way to pull money back, which is the record marked inference from absence."
+      },
+      {
+        "source": "boleto:src.convencao-cobranca-2021",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Reread 2026-10-21 (file matches the recorded SHA-256). Art. 27 par. 7 supports the caveat that interbank receipt data given early to a beneficiary is informative and not an irrevocable payment. Art. 27 items I and II and par. 1 support the STR and SILOC routes, with SILOC named as the multilateral system for amounts below the reference value. Art. 31 and annexes VI and VII support devolucao through the system that settled the original."
+      },
+      {
+        "source": "boleto:src.nuclea-siloc-regulamento",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Art. 9, boleto cycle item 4 letter b, supports the finality sentence: once Nuclea has requested the STR transfer of net credits to the creditor participants and that stage is finished, the operation can no longer be reversed. Read 2026-10-21 in the live edition, which is version 5.0 of 2026-10-14 (a wording change to art. 31 letter g only) as well as the recorded version 4.0; art. 9 is unchanged between them. The record own reference to the net credits leaving the account of Nuclea at the BCB matches art. 9 and art. 14 item III."
+      }
+    ]
+  }
+}

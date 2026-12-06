@@ -1,0 +1,73 @@
+{
+  "uid": "blik:messages",
+  "id": "messages",
+  "rail": "blik",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which messages carry a BLIK payment and its outcome?",
+  "statement": "Every BLIK transaction is authorised by the issuer on a BLIK code: a PSP-generated one-time code, a code the issuer registers from the acceptance device, a standing alias, or for contactless a Mastercard token. PSP routes the request and returns the accept or reject to the device. Phone transfers resolve the payee through PSP's alias base; one issuer holding both accounts settles the transfer internally, and otherwise it goes to Express Elixir (flagged MP2P) or to the BLIK system. Recurring payments add the refuseNoPayId and NODELAY flags. The recurring payments introduction page read on 2026-10-19 names one error code, ER_PAYID_UNHANDLED, and no page read that day lists others. The rulebook ties message formats to the Technical Specification for Participants, which it lists as annex 3 without publishing it and which blik.com/dokumentacja did not offer when read on 2026-10-22; the rulebook also has PSP reject with an error code (14.1) without saying where the codes are listed, and that they are in the Technical Specification is [Inference].",
+  "rules": [
+    "blik:rule.authorisation-flows",
+    "blik:rule.message-standards-technical-specification",
+    "blik:rule.p2p-alias-lookup",
+    "blik:rule.recurring-models",
+    "blik:rule.recurring-flags"
+  ],
+  "exceptions": [
+    "Processors expose BLIK through their own APIs. The Stripe and Adyen BLIK pages, both read in full on 2026-10-22, describe the shopper flow and timing windows and list no BLIK error codes; whether the processors' own error sets match BLIK's codes is therefore not shown on those pages [Inference]."
+  ],
+  "applies_to": "BLIK in Poland, in PLN: code payments, cash, refunds to the user, contactless BLIK-C, phone transfers and transfer requests, and recurring payments, among PSP's participants",
+  "caveat": "Orca found no BLIK code list on the pages it read (the rulebook, the FAQ, the recurring payments pages and the documentation page, 2026-10-19) and holds no BLIK reason code records.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mastercard:messages"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook §2, §3.13, §5.1, §6, §11, §22 and §23; recurring payments pages; Express Elixir rulebook 1.91 definition 15; Adyen page; read 2026-09-19. The Technical Specification wording and the processor-page exception were restated 2026-10-22 against the 7 July 2026 rulebook (annex list), blik.com/dokumentacja and the Stripe and Adyen BLIK pages, all read that day.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form from the BLIK rulebook editions approved on 15 April 2026 and PSP's public pages. The rulebook prints no effective date, so when each provision first applied is [Unverified].",
+    "source_edition": "BLIK rulebook single-session and multi-session editions approved 15 April 2026; BLIK FAQ and recurring payments pages; Express Elixir rulebook 1.91; Stripe and Adyen BLIK pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read on 2026-10-22 in the 7 July 2026 single-session text. Section 11 lays out the authorisation models: a code PSP generates, a one-time code the issuer registers after the app picks it up from the acceptance device, a standing alias, and for BLIK-C a token; in each the issuer decides and PSP relays accept or reject to the device through the acquirer network. Section 23.1 has the phone transfer resolve the payee by alias lookup, route to internal settlement when one issuer holds both accounts and otherwise to the instant payments system or the BLIK system, with Express Elixir transfers marked MP2P. Messages are tied to the Technical Specification for Participants, listed as annex 3 and not included in the document; the only error code reference is at 14.1 and no list is given, so locating the codes in the specification stays an inference."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-introduction",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The page describes the refuseNoPayId flag, which makes BLIK reject a transaction when the identified bank lacks recurring support, and the NODELAY flag for models A and O that skips the 72 hour retry window. It names exactly one error code, ER_PAYID_UNHANDLED, returned for a zero-amount set-up on a bank without recurring support when the first flag is absent, and lists no others."
+      },
+      {
+        "source": "blik:src.stripe-blik",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in full on 2026-10-22. The page covers the shopper flow, the six-digit code, timing windows, refunds, disputes and Connect, and lists no BLIK error codes or message formats, which supports the exception line that processors show no BLIK error set on these pages."
+      },
+      {
+        "source": "blik:src.adyen-blik",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in full on 2026-10-22 from the page source, since the rendered fetch gave navigation only. It covers the code and OneClick shopper flows, timing windows and a feature table, offers an API-only integration route, and lists no BLIK error codes, which supports the exception line."
+      },
+      {
+        "source": "blik:src.blik-documentation-page-dokumentacja",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The page offers no Technical Specification for Participants, no annex and no error code list, only the two rulebook PDFs, two landing pages, a logo and a privacy PDF, which supports the statement that the specification was not offered and that Orca holds no BLIK code list."
+      }
+    ]
+  }
+}

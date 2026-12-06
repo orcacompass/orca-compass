@@ -1,0 +1,64 @@
+{
+  "uid": "uk-bacs:rule.execution-time-end-of-next-business-day",
+  "id": "rule.execution-time-end-of-next-business-day",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A payment must reach the payee's provider by the end of the next business day",
+  "statement": "The payer's provider has until the end of the business day after it receives the order to get the amount into the payee's provider's account, and a paper order gets a further business day. For an order the payee initiates, as every Direct Debit is, the payee's provider must send it on in time for settlement on the agreed due date. Whether Bacs's three day cycle meets these figures is not examined here.",
+  "rests_on": "law",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.psrs-2017-part-7",
+      "section": "regulation 86(1), (2) and (5); regulation 81(5)"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.receiving-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "Payment Services Regulations 2017 regulations 86(1), (2), (5) and 81(5), read 2026-10-16. How the regulation maps to a Bacs submission made several days ahead is a legal reading Orca does not give [Unverified].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the Payment Services Regulations 2017 Part 7 (current consolidated text, incorporating amendments to 30 October 2024)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.psrs-2017-part-7",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs validator (Sonnet 5.5)",
+        "notes": "Regulation 86(1), (2) and (5) supports the end of the next business day deadline for crediting the payee's provider, the extra business day for a paper order, and the payee's provider duty to transmit a payee-initiated order in time for settlement on the direct debit due date. Regulation 83(5) names direct debit as a payee-initiated case, and regulation 81(5) treats an agreed execution day as the day of receipt. The record's closing sentence says what it does not examine, and that is not tested here."
+      }
+    ]
+  },
+  "facet": "consumer-law",
+  "parameters": {
+    "time_window": {
+      "count": 1,
+      "unit": "business_day",
+      "from": "receipt",
+      "actor": "uk-bacs:role.paying-psp",
+      "text": "credited to the payee's provider by the end of the business day after receipt of the payment order"
+    }
+  }
+}

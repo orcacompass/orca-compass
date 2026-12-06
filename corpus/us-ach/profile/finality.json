@@ -1,0 +1,134 @@
+{
+  "uid": "us-ach:finality",
+  "id": "finality",
+  "rail": "us-ach",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does an ACH payment become final, and can it be reversed?",
+  "statement": "ACH finality differs by direction. For a credit entry cleared through a Reserve Bank, the receiving bank's credit is final at the settlement time the Reserve Banks publish for the settlement date. For a debit entry it is not: the sending bank's credit can be used on the settlement date, but the Reserve Banks may refuse to settle beforehand, and if collection of funds for the prior day's debit items is incomplete at noon ET on the next banking day they may reverse the debits and credits for every debit item of that settlement window (Operating Circular 4, paragraphs 10.4, 11.1 and 11.2). Beyond settlement, money can still move: a receiving bank may return the entry within the ACH rules' return windows (2 banking days for most reasons, 60 calendar days for others, as bank guides state them), a consumer's bank must handle an error notice made within 60 days of the statement that shows the transfer (Regulation E, 12 CFR 1005.11(b)(1)), an originator may send a reversal for an error, and a return can itself be dishonored. Read ACH finality as an answer about interbank settlement, not about the end of the payment.",
+  "rules": [
+    "us-ach:rule.finality-the-moment-settlement-is-final-for-a-credit",
+    "us-ach:rule.settlement-credit-given-for-a-debit-is-not-the-same-as",
+    "us-ach:rule.finality-settlement-can-be-unwound-the-next-morning",
+    "us-ach:rule.finality-settlement-can-also-be-refused-before-it-happens",
+    "us-ach:rule.finality-no-recall-by-the-sender-once-the-file-has-gone",
+    "us-ach:rule.finality-second-layer-article-4a-and-only-for-some",
+    "us-ach:rule.finality-ach-is-not-a-fedwire-funds-transfer-and",
+    "us-ach:rule.finality-third-layer-the-consumers-claim-runs-on-its-own",
+    "us-ach:rule.finality-the-practical-window-returns-run-in-days-not",
+    "us-ach:rule.finality-reversals-exist-and-they-are-new-entries"
+  ],
+  "exceptions": [
+    "The finality in Operating Circular 4 is finality between banks that settle through a Reserve Bank. The Clearing House operates the other ACH operator, EPN, and this record does not state EPN settlement finality [Unverified: no EPN rule text was read].",
+    "A same day entry received after the last same day deadline settles on the next banking day, so the finality moment moves with the window the file actually made (Operating Circular 4, Appendix B, paragraph 3.1).",
+    "An entry the Reserve Bank refuses to settle for never reaches finality at all (Operating Circular 4, paragraph 10.4).",
+    "Government entries carry their own overlay: Treasury's reclamation process can pull back federal benefit payments after settlement, and a badly formatted return of a federal payment can be dishonored (Green Book, A Guide to Federal Government ACH Payments, Returns chapter, edition published 2025-03).",
+    "Finality between banks decides nothing about who bears a loss. That is a question of liability, and for a consumer account Regulation E answers it, not the settlement rule."
+  ],
+  "applies_to": "ACH credit and debit entries cleared through the Federal Reserve Banks as ACH operator (FedACH), between US depository institutions, in USD",
+  "caveat": "Do not translate ACH finality into instant payment finality. An instant rail is final and irrevocable per payment; ACH is final per settlement window while the entry itself stays reversible, returnable and disputable for days or weeks. [Inference] Anyone releasing goods or funds against an ACH debit faces the 2 banking day return window as the shortest exposure and the 60 calendar day return window and the Regulation E error-notice period as longer ones; the Nacha warranty claim windows run longer still.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "us-ach:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:return"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "Federal Reserve Banks Operating Circular 4 (ACH Items), effective 2026-01-05, read in full for this record at frbservices.org: paragraphs 2.1(e), 2.1(h), 2.1(j), 10.4, 11.1, 11.2, 13.1, and Appendix B paragraph 3.1. Regulation J, 12 CFR 210.26 and the appendix commentary to 210.25, read on eCFR 2026-09-17, for the exclusion of ACH from the Fedwire subpart and for the Article 4A and EFTA boundary. Regulation E, 12 CFR 1005.11, read on eCFR 2026-09-17. Nacha public rule page Reversals and Enforcement (nacha.org), read 2026-09-17, for the return time frames attached to improper reversals. Popular Bank ACH Rules Awareness Guide for Businesses (secondary), revised 2025-04-02, for the 2 banking day and 60 calendar day windows as a bank states them to its own originators. Re-read 2026-10-21 for the restatement of this record: Operating Circular 4 paragraphs 10.4, 11.1, 11.2 and 14.2 (credit versus debit finality), Regulation E 1005.11(b)(1) (the 60 day error notice period), the CBS Bank Quick Reference Guide, March 2025, page 2 (R10 row, the 60 calendar day return window) and the Nacha Limitation on Warranty Claims rule page (warranty windows longer than 60 days); none of those readings is yet a recorded corroboration. The Nacha Operating Rules themselves are paid and were not opened.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The Operating Circular 4 provisions cited are those of the edition effective 2026-01-05; the drafter did not read earlier editions, so the date each paragraph first took this form is [Unverified]. The 60 day and 2 banking day return windows are long-standing in practice but their governing text is the paid Nacha Operating Rules, which no session may open.",
+    "source_edition": "Federal Reserve Banks Operating Circular 4, effective 2026-01-05; 12 CFR 210 and 12 CFR 1005 as on eCFR 2026-09-17; Nacha public rule pages read 2026-09-17",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Paragraphs 10.4, 11.1, 11.2, 14.1 to 14.2 and Appendix B paragraph 3.1 read. Support credit finality at the published settlement time, the debit credit being usable on the settlement date but subject to refusal to settle and to the noon ET check on the prior day debit collection that can unwind the whole settlement window, the Reserve Bank refusal to settle at all, returns going through the ACH rules, and a same day item received after the last cutoff settling on the next banking day. The paragraphs do not state the 2 banking day and 60 calendar day return windows, which rest on the bank guide and Nacha pages."
+      },
+      {
+        "source": "us-ach:src.reg-j-12-cfr-210",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms 210.26 excludes automated clearing house transfers from the definitions of payment order and Fedwire Funds Service, so Regulation J subpart B does not reach ACH. Confirms 210.25(b)(1) and 210.26 both place Article 4A in Appendix A of Part 210, not Appendix B, which conflicts with Operating Circular 4 paragraph 2.1(e) naming Appendix B of Regulation J; that conflict is a genuine unresolved discrepancy between the two primary texts, not a drafting error in this record."
+      },
+      {
+        "source": "us-ach:src.reg-e-12-cfr-1005",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 1005.11(b)(1) read. Supports the consumer bank duty to handle an error notice received within 60 days after it sends the periodic statement on which the error first appears. Section 1005.11(c) read for the later investigation periods, which the record does not state."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Pages 1 to 2 read, the code table with the time frame column. Supports return windows of 2 banking days for most reasons and 60 calendar days for others, the R10 row being a 60 calendar day case. Also lists the dishonored return codes, supporting that a return can itself be dishonored."
+      },
+      {
+        "source": "us-ach:src.nacha-limitation-on-warranty-claims",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Details and FAQs read. Support the caveat that warranty claim windows run longer than the 2 banking day and 60 calendar day return windows: a covered period beyond 60 days for consumer account entries and a one year period for non-consumer account entries. The record sentence is marked as inference and rests on these periods."
+      },
+      {
+        "source": "us-ach:src.nacha-reversals-and-enforcement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "FAQ section read. Supports an originator or ODFI being able to send a reversal for an error, for the permitted reasons, within 5 banking days of the erroneous entry settlement date, and a reversal being a reversing entry that an RDFI can return if it is improper. Does not address the other claims of the record."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Chapter 4 section D and Chapter 5 section 1 read. Support the government overlay exception: Treasury dishonors a return that disagrees with the original payment data, and the federal reclamation process recovers benefit payments made after the recipient died or lost legal capacity, with RDFIs bound by it. The record states the reclamation without that death or incapacity condition."
+      },
+      {
+        "source": "us-ach:src.nacha-how-ach-payments-work",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the existence of two ACH Operators, the Federal Reserve and The Clearing House, which the first exception relies on to say Operating Circular 4 finality covers only the Reserve Bank operator. It does not name EPN."
+      },
+      {
+        "source": "us-ach:src.the-clearing-house-ach-services-epn-network-ach-processing",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page read. Supports The Clearing House operating the EPN network as a private sector ACH service, which is the other ACH operator named in the first exception. It is the operator describing its own service, not a rulebook, and says nothing on settlement finality."
+      }
+    ]
+  }
+}

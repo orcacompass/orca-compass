@@ -1,0 +1,87 @@
+{
+  "uid": "eps-error:009",
+  "id": "009",
+  "rail": "eps-error",
+  "class": "ReasonCode",
+  "name": "Internal error",
+  "group": "technical",
+  "summary": "A general system error at the Scheme Operator or the debtor bank, not caused by the content of the request.",
+  "triggers": [
+    "System fault at the SO or the debtor bank"
+  ],
+  "actions": [
+    "Merchant: offer the buyer a new eps payment a little later, or another method"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Later, unchanged; the fault is on the receiving side and nothing was debited."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.error-response",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (general error table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (error table for messages from the SO)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "sections 6.5 and 7.1.4 (error codes a debtor bank may send in epsp:BankResponseDetails)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the general error table in section 4.10, the Scheme Operator's table in section 4.10; the debtor bank lists in sections 6.5 and 7.1.4 (which say who may send it). Meaning in Orca's own words; triggers, actions and retry guidance are Orca's reading of the workflow in section 7.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 from the downloaded PDF: sections 4.10, 6.5, 7.1.4. Supports, in the record's order: 009 is an internal error in the general list and, in the Scheme Operator's own list, a general system error; it also sits in the debtor bank lists of 6.5 and 7.1.4, so the SO or the debtor bank may return it; an error in those lists ends the transaction. That the cause lies on the receiving side and not in the request, and the retry and action guidance, are Orca's reading of a general system error."
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "uid": "target-tips-reject:DNOR",
+  "id": "DNOR",
+  "rail": "target-tips-reject",
+  "class": "ReasonCode",
+  "name": "Payer's BIC or its sender cannot use TIPS for this",
+  "group": "network",
+  "summary": "TIPS's code for a problem on the sending side's set-up, returned to the sender. The debtor BIC has no TIPS account or CMB it may use in the payment's currency, the technical sender is not registered to send for that BIC, or the BIC is set to handle only recalls and investigations. For cross-currency business it also covers a payer not enabled for the corridor, an unknown sending system, and a missing entry that TIPS needs to route the payment on. For investigations and queries it means the requester may not ask about that BIC or account. Nothing is reserved or settled.",
+  "triggers": [
+    "No TIPS account or CMB linked to the debtor BIC, open on the business date and in the payment's currency (UDFS section 4.1, check 000003)",
+    "The technical sender is not registered to send payments or recalls for that debtor BIC (UDFS section 4.1, check 000004)",
+    "The debtor BIC is flagged R-only by its account holder (UDFS section 4.1, check 0000012; section 1.3.2.1)",
+    "Cross-currency: the payer is not enabled for the corridor and currency, the sending system's technical address is unknown, or no Entry Leg PSP can be found for the Exit Leg PSP and currency (UDFS section 4.1, checks 090002, 090004 and 090005)",
+    "An investigation or query from a sender not authorised for the BIC or account concerned, or a query on an account or CMB that does not exist (UDFS section 4.1, checks 000010 and 070001)"
+  ],
+  "actions": [
+    "Originator side: check with its central bank that the debtor BIC is linked to a TIPS account or CMB in euro and that its technical sender is registered for that BIC [Inference]",
+    "Account holder: if it set the BIC to R-only, for example during a merger, lift the flag before new payments are sent from it [Inference: the merger use is from the TIPS release note, change request TIPS-0080-SYS]",
+    "Originator side: tell the payer the payment did not go through"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resending fails until the reference data change; most reference data reach TIPS from the common reference data component once a day (UDFS section 1.5.1). A payment refused before reservation can be sent again as a new order once the cause is fixed [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "payments, recalls, recall answers, cross-currency returns, investigations and queries on TIPS for euro"
+  },
+  "caveat": "Orca's sepa-sct-inst:DNOR records the scheme use, a CSM that has the Originator PSP not registered under the BIC used; on TIPS the code also covers a missing account or CMB in the currency, an unregistered technical sender, an R-only BIC and several cross-currency set-up checks. The code alone does not say which.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.reject-by-tips",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 000003, 000004, 0000012, 090002, 090004 and 090005; section 2.2.1, Table 22 steps 2 and 2e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.recall-request",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 000003 and 000004; section 2.3.1, Table 34 steps 2 and 2e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.investigation",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 000010; section 2.4.1, Table 37 step 3"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "target-tips:role.responsible-central-bank",
+      "note": "TIPS applies the check and sends the code automatically; the Guideline makes the participant's central bank the party that rejects (Annex I Part I Article 17(2))."
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.refused-on-arrival-and-reported-at-once"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.one-code-can-stand-for-several-checks",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 000003, 000004, 000010, 0000012, 070001, 090002, 090004 and 090005"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.first-failed-check-decides-the-code"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:CNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:TBL1"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:src.tips-content-of-release-r2026-nov",
+      "note": "Item 2, change request TIPS-0080-SYS, the intermediate BIC status the UDFS calls R-only."
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:DNOR",
+      "note": "Same ISO code in the SCT Inst scheme, raised there by a CSM for an unregistered Originator PSP; on TIPS it covers several debtor-side set-up checks. Compare, do not carry the meaning over."
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 4.1, checks 000003, 000004, 000010, 0000012, 070001, 090002, 090004 and 090005, each naming DNOR; section 4.2.1, row DNOR; section 1.3.2.1 (R-only BIC); section 1.5.1 (daily reference data propagation); section 2.2.1, Table 22; section 2.3.1, Table 34; section 2.4.1, Table 37. Content of TIPS Release R2026.NOV, item 2 (change request TIPS-0080-SYS: an intermediate BIC status for cases such as mergers), read 2026-10-10. All UDFS sections read 2026-10-10. The name is Orca's label; restated in Orca's own words; no table text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the code; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10 from the UDFS edition describing release R2026.NOV. The R2026.JUN edition, in production on that date, was not read, so whether this code or its checks differ there is [Unverified]. The R-only checks are read in the R2026.NOV edition, whose release note lists the R-only BIC functionality (TIPS-0080-SYS) among its changes [Inference: that the R-only checks arrive with that change].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), sections 1.3.2.1, 1.5.1, 2.2.1, 2.3.1, 2.4.1, 4.1 and 4.2.1; Content of TIPS Release R2026.NOV. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 4.1 checks 000003, 000004, 000010, 0000012, 070001, 090002, 090004 and 090005 are the checks naming DNOR, matching the five triggers (no account or CMB in the currency, an unregistered technical sender, the recalls-only flag, the cross-currency set-up checks, and unauthorised investigation or query senders); section 1.3.2.1 supports the recalls-and-investigations-only BIC; section 1.5.1 supports the daily reference data propagation; Table 22, Table 34 and Table 37 support the flows; section 4.2.1 lists the code. The SEPA comparison matches Orca own SCT Inst DNOR record."
+      },
+      {
+        "source": "target-tips-reject:src.tips-content-of-release-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Item 2 (change request TIPS-0080-SYS) supports an intermediate BIC status for exceptional cases such as mergers, which the action text cites; that the recalls-only checks arrive in this release is the record own marked inference."
+      }
+    ]
+  }
+}

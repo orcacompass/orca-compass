@@ -1,0 +1,70 @@
+{
+  "uid": "uk-open-banking:exc.vrp-consent-withdrawn",
+  "id": "exc.vrp-consent-withdrawn",
+  "rail": "uk-open-banking",
+  "class": "Exception",
+  "name": "Payer withdraws a VRP consent",
+  "summary": "The payer stops a VRP consent, either by telling the PISP or by using the bank's own online channel. What happens next depends on where. Told through the PISP, the PISP must stop paying under the consent and delete it at the bank, after which the consent cannot be read or changed. Done at the bank, the bank refuses later payments on the consent, cuts off the PISP's access, publishes a consent-access-revoked event for the PISP and marks the consent CANC with reasons.",
+  "money_moves": false,
+  "outcome": "Only future payments stop. A payment already made under the consent is not reversed by the withdrawal; any money back comes through the scheme or the payer's rights against its bank, which this API does not handle. A consent withdrawn at the bank can be brought back by the payer re-authenticating it, so long as it has not reached its end date; a deleted one cannot.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-open-banking:role.payer"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-open-banking:role.payer"
+    },
+    {
+      "type": "enters",
+      "to": "uk-open-banking:state.vrp-consent-cancelled"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.recall-withdrawing-a-vrp-consent-stops-only-future-payments"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Consent Revocation; Consent Re-authentication; Event notifications for cancellation of a VRP Consent"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Changes to an Intent's Authorized State"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:recall"
+    }
+  ],
+  "basis": {
+    "sources": "OBL VRP API Profile v4.0.1 (Consent Revocation, Consent Re-authentication, event notification for cancellation); Read/Write Data API Profile v4.0.1 (Changes to an Intent's Authorized State). Both read 2026-10-25. That a payment already made is unaffected is [Inference] from the profile's wording about future payment orders; that a deleted consent cannot be revived is [Inference] from the R/W profile's terminal state for a deleted consent.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). The statutory right to withdraw consent that OBL's sweeping guideline cites (Payment Services Regulations 2017, regulation 67(4)) was not read.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: VRP and R/W Data API profiles, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Revocation, Consent Re-authentication and the cancellation event section support both withdrawal routes, the PISP's duties, the bank's duties (refuse later payments, cut off access, publish a revocation event, set CANC with reasons), looking forward only, and re-authentication before the end date."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Changes to an Intent's Authorized State supports deletion at the bank leaving later reads with a 400 and no further change. Payments already made being unaffected is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

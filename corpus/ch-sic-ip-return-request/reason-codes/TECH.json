@@ -1,0 +1,122 @@
+{
+  "uid": "ch-sic-ip-return-request:TECH",
+  "id": "TECH",
+  "rail": "ch-sic-ip-return-request",
+  "class": "ReasonCode",
+  "name": "Technical problem: bank asks for the money back",
+  "group": "technical",
+  "summary": "The participant that sent an IP customer payment asks for it back because a technical problem on its side caused the payment. It is a bank-initiated request.",
+  "triggers": [
+    "A system fault at the sending participant released a payment that should not have gone, or went out wrong [Inference from the code name Technical Problem]"
+  ],
+  "actions": [
+    "Sending participant: identify itself as originator of the request by its SIC IID (the Identification element, not Name); SIX asks for this on bank-initiated requests but does not check it (IP-camt.056 v2.3 element CxlRsnInf/Orgtr)",
+    "Sending participant: tell the payer, if the payer's account was debited, what it is doing to fix the error [Inference]",
+    "Receiving participant: either return the funds with a pacs.004 coded FOCR that quotes the request's CxlId, or refuse with a camt.029 whose first additional information line starts ATR053/ followed by the request reference (IP-pacs.004 v2.4 chapter 4.3; IP-camt.029 v2.3 chapter 4.4)",
+    "Sending participant: if no answer comes, send a status request for the IP return request (pacs.028, IPSRRQ); the receiving participant then has to return or refuse (IP-pacs.028 v2.3 section 3.1.2)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A return request is not sent again to chase an answer: the sender uses a status request for the IP return request (pacs.028, type IPSRRQ), which the service passes to the receiving participant (IP-pacs.028 v2.3 section 3.1.2). Whether a second camt.056 for the same payment is allowed is not stated publicly [Unverified]. Each request needs its own reference, unique within the current and the previous clearing day (IP-camt.056 v2.3 element CxlId)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SIC IP service: the IP return request (camt.056), sent by the participant that made an IP customer payment and passed on by the service to the participant that received it, asking for the settled funds back. The service checks the reason against a closed list of six."
+  },
+  "caveat": "The SIC RTGS guidelines recommend TECH for requests made for the originator as well (RTGS-camt.056 v2.4, element Rsn/Cd); SIC IP lists it only for bank-initiated requests. Do not carry the RTGS habit over. SIX meant DUPL, TECH and FRAD for requests a bank starts itself, and CUST, AC03 and AM09 for requests made on behalf of the payer; the service does not enforce that split (IP-camt.056 v2.3 element Rsn/Cd). The service checks format and acknowledges with camt.025, but does not check that the payment referred to ever went through SIC IP (IP-camt.056 v2.3 section 3.1). A return request is a request, not a claim on the funds [Inference]; settlement in SIC is final (SNB-R 2025 ch. 2).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.send-an-ip-return-request"
+    },
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.answer-an-ip-return-request"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.participant-that-sent-the-original-payment",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.participant-that-received-the-original-payment",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.ip-return-request-no-public-time-limit",
+      "evidence": [
+        {
+          "source": "ch-sic-ip-return-request:src.six-ig-sic-ip-release-5-3",
+          "section": "IP Return Request (camt.056) v2.3, section 3.1 and element Cancellation Reason Information / Code"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.answer-to-an-ip-return-request-no-public-deadline",
+      "evidence": [
+        {
+          "source": "ch-sic-ip-return-request:src.six-ig-sic-ip-release-5-3",
+          "section": "IP Return Request (camt.056) v2.3, section 3.1 and element Cancellation Reason Information / Code"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-return-request:DUPL"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-return-request-rejection:ARDT"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-return-request-rejection:NOOR"
+    }
+  ],
+  "basis": {
+    "sources": "IP-camt.056 v2.3 (SIX Interbank Clearing, Instant Payments Implementation Guidelines, IP Return Request, 2025-02-28, valid from 2025-11-21; the same edition sits in the release 5.3 archive) sections 2 and 3.1 and chapter 4.4 elements CxlId, CxlRsnInf/Orgtr and Rsn/Cd; IP-camt.029 v2.3 (2025-02-28) chapter 4.4 element AddtlInf; IP-pacs.004 v2.4 (2026-02-27, valid from 2026-11-13) chapter 4.3 elements Rsn/Cd and AddtlInf; IP-pacs.028 v2.3 (2025-02-28) section 3.1.2. The code meaning rests on the short name SIX gives next to the code; the ISO External Code Set itself was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Since IP-camt.056 v2.0 (first production edition)",
+    "effective_to": null,
+    "effective_note": "The six codes are in IP-camt.056 v2.3, in force since 2025-11-21 with SIC platform release 5.2 and carried unchanged into the release 5.3 archive for 2026-11-13. No entry in the change history from v1.0 (2022-02-28) onward touches the code list [Inference: the list dates from the first edition]. v2.0 (2022-10-20) was the first edition for production, valid from the November 2023 release. SIX plans to move all SIC IP messages to ISO 20022 2024/2025 versions in November 2027 (SIC Platform Release Notes 2026, CR2026-SIC-0002) [Speculation whether this code changes].",
+    "source_edition": "IP-camt.056 v2.3 (2025-02-28, valid from 2025-11-21, unchanged for release 5.3)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip-return-request:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read in the release 5.3 archive: camt.056 v2.3 (sections 2, 3.1, element notes for CxlId, Orgtr and Rsn/Cd), camt.029 v2.3 (additional information note), pacs.004 v2.4 (4.3), pacs.028 v2.3 (3.1.2, 3.2, 3.3). Supports, in the record's order: the sending participant asks for the payment back, the code carries the SIX short name Technical Problem and is one of six reasons the service checks, and in the IP guide it is listed only among the codes for interbank requests; for a bank-initiated request the bank is identified by the Identification element with the SIC IID recommended, unchecked; the receiving side either returns by pacs.004 coded FOCR with the request CxlId in additional information, or refuses by camt.029 whose first additional line starts ATR053/ plus the request reference; with no answer, only the sender of the original payment may send a pacs.028 status request of type IPSRRQ and the receiving side must then return or reject; a second camt.056 for the same payment is not addressed; each request reference is unique across today and one earlier clearing day; the service checks format, acknowledges with camt.025 and does not check that the payment was processed; the bank versus originator split is a should and unchecked. The contrast with the RTGS guide in the caveat is checked in a separate source entry. The effective-from statement matches the camt.056 version, its change history and the 21 November 2025 validity date."
+      },
+      {
+        "source": "ch-sic-ip-return-request:src.six-interbank-clearing-implementation-guidelines-sic-rtgs",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the RTGS return request guide camt.056 v2.4 (valid from 21 November 2025), element note for the cancellation reason code. Supports the caveat contrast: in the RTGS service the unchecked recommendation for requests made by the originator names CUST, TECH and FRAD, whereas the IP guide names CUST, AC03 and AM09 for those requests and keeps TECH for interbank ones. The RTGS note also says codes are not verified there. The advice not to carry the RTGS habit over is the record's own."
+      },
+      {
+        "source": "ch-sic-ip-return-request:src.snb-report-on-the-sic-system-and-disclosure-report-2025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read chapter 2, Principal features, settlement finality. Supports the caveat statement that settlement in SIC is final: each payment is settled individually and counts as executed for good once the debit is made on the settlement account, and the IP service is described as giving immediate and final transfer of value. It says nothing about return requests, so the caveat point that a request is not a claim on the funds rests on the SIX guides plus the record's own inference."
+      },
+      {
+        "source": "ch-sic-ip-return-request:src.six-sic-platform-release-notes-2026-release-5-3-version-1-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read section 1.2, advance notice of the release in November 2027 (version 1.3 of 21 September 2026). Supports the currency note that SIX plans to move all SIC IP messages to the ISO 20022 2024/2025 cycle versions from November 2027 under change request CR2026-SIC-0002. The notes do not say whether the return request reason codes change, so that part stays speculation as the record marks it."
+      }
+    ]
+  }
+}

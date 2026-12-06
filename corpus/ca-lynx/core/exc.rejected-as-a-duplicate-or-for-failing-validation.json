@@ -1,0 +1,87 @@
+{
+  "uid": "ca-lynx:exc.rejected-as-a-duplicate-or-for-failing-validation",
+  "id": "exc.rejected-as-a-duplicate-or-for-failing-validation",
+  "rail": "ca-lynx",
+  "class": "Exception",
+  "name": "Rejected as a duplicate or for failing validation",
+  "summary": "Lynx rejects settlement instructions outright when they repeat instructions it already has, or when they contain an error the rules specify. The duplicate test compares the instructing agent's BIC, the instruction identification, the creation date and the content of the document section with instructions already queued, held or settled; Swift's possible-duplicate markers in the request header also lead to rejection once Lynx has the original or an earlier marked copy. TSP-005's business validation covers the parties (both registered in Lynx and neither suspended, and, for the RCM, the Bank on one side), the money (Canadian dollars and more than zero), the timing (the current business day as settlement date, and a message type the current window allows) and the format (a valid LocalInstrument value). A message from a BIC not registered in Lynx is rejected too.",
+  "money_moves": false,
+  "outcome": "Nothing settles. A rejected duplicate may be sent again unless it, or the message before it, carried Swift's possible-duplicate or duplicate-history markers. The sender learns of the rejection through Swift's refusal notification and the Lynx Web Client.",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+      "section": "s.30(2)(b)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+      "section": "ss.22, 23"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-3-access",
+      "section": "s.17(b)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-6-payment-transmission",
+      "section": "s.10"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+      "section": "Lynx Business Validation Rules; Y-Copy Authorization (Refusal) Notification"
+    },
+    {
+      "type": "decided_by",
+      "to": "ca-lynx:role.association"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9 s.30(2)(b); Lynx Rule 8 ss.22, 23; Lynx Rule 3 s.17(b); Lynx Rule 6 s.10; TSP-005 Lynx Business Validation Rules; Y-Copy Authorization (Refusal) Notification, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted. TSP-005's checks are grouped by Orca (parties, money, timing, format), not in the table's order.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; Lynx Rule 3, Access, implemented 2021-08-29, seven amendments, the last effective 2025-11-24; Lynx Rule 6, Payment Transmission, implemented 2021-08-29, four amendments, the last effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Justice Laws text current to 2026-09-30. Section 30(2)(b) supports instructions being rejected when the payment message is a duplicate or the instructions contain an error specified in the Rules."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 8 (2025 edition) section 22 supports the duplicate test on instructing agent BIC, instruction ID, creation date and document content against queued, held or settled instructions, and rejection tied to the possible-duplicate and duplicate-history markers. Section 23 supports a rejected duplicate being resubmittable unless it or the preceding message carried those markers."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-3-access",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 3 (2025 edition) section 17(b) supports a payment message originated by a Swift BIC not registered in Lynx being rejected."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-6-payment-transmission",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 6 (2025 edition) section 10 supports zero-value settlement instructions not being accepted, and section 5 points to TSP-005 for the business validation rules that lead to rejection."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "TSP-005 (last amendment effective 2025-11-24) business validation table supports the grouped checks: both parties registered in Lynx and not suspended, the Bank on one side for the RCM, Canadian dollars and a positive amount, the current business day as settlement date, a message type allowed by the current window, and a valid LocalInstrument value. The refusal notification part supports the sender being told of the rejection through Swift, with more detail in the Lynx Web Client."
+      }
+    ]
+  }
+}

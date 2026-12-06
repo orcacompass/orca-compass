@@ -1,0 +1,111 @@
+{
+  "uid": "us-ach:R08",
+  "id": "R08",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Payment stopped",
+  "group": "administrative",
+  "summary": "The receiver placed a stop payment order against this entry, or against entries from you, with their own institution.",
+  "triggers": [
+    "Receiver disputes this specific charge: amount, timing, or a service issue",
+    "Receiver believed a payment was duplicated",
+    "Precautionary stop after a suspected account compromise",
+    "Receiver wanted a debit halted faster than your own cancellation process could manage"
+  ],
+  "actions": [
+    "Do not read this as a revoked authorization. A stop payment blocks an entry; it is not the same legal act as revocation",
+    "Contact the receiver and find out what they were stopping and why. R08 usually has a specific, resolvable cause behind it",
+    "If the underlying issue resolves, a new entry may be appropriate, but confirm the stop order is lifted first",
+    "Repeated R08 from the same receiver is effectively a revocation in practice, even if not in form. Treat it that way"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not retry this entry. Re-presenting against a live stop order produces another return and, if the receiver escalates, an unauthorized code instead."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any debit"
+  },
+  "caveat": "R08 does not count toward the 0.5 percent unauthorized entry return rate threshold, which is the main reason to classify it carefully rather than lumping it with R07 and R10 in your reporting.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R07"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions. Some institutions apply an extended window to consumer stop payments; treat two banking days as the floor.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this entry.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the 2 banking day return window taken by the RDFI and the stop payment definition."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "RDFI codes table (R08 row) and the 2 banking day footnote read. Supports the meaning (the Receiver placed a stop payment order on one or more debit entries before posting), that a stop on a recurring payment does not cancel the authorization, and the 2 banking day window for consumer and non-consumer entries. Does not address reinitiation or rate treatment."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Reinitiation section and the R08 entry read. Supports that the Receiver stopped one specific debit, that for consumer accounts the RDFI checks whether one payment or all future payments are stopped, and that an entry returned for a stop payment may be reinitiated only when the Receiver separately authorizes it after the return. Does not address rate treatment."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Unauthorized return threshold and preliminary inquiry sections read. Supports that the 0.5 percent unauthorized threshold covers R05, R07, R10, R29 and R51, which leaves out R08, and that the 15 percent overall level counts debits returned for any reason except RCK. Does not address the code meaning."
+      }
+    ]
+  }
+}

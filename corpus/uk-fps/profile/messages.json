@@ -1,0 +1,62 @@
+{
+  "uid": "uk-fps:messages",
+  "id": "messages",
+  "rail": "uk-fps",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What does a Faster Payment look like on the wire, and what codes come back?",
+  "statement": "Faster Payments runs on ISO 8583, not ISO 20022. Pay.UK has scoped moving the single immediate payment standard to ISO 20022 under the National Payments Vision and no document read gives a date. There is no pacs.008, no pacs.002 and no camt message on this rail; fields are numbered tags, with 35 the payee account number, 42 the originating credit institution, 62 an end to end reference of up to 31 characters, 120 reference information of up to 18 characters and 121 remittance information of up to 140 characters. Every payment gets one of three answers within a few seconds: unqualified acceptance, qualified acceptance with a qualifier code, or rejection with a rejection code. Where an unqualified acceptance is possible the infrastructure indicates code 0000, accepted without qualification. The code lists themselves are not published: they live in the FPS Procedures, Appendix B, FPS Codes, with qualifier codes at section 7 and institution rejection codes at section 8.2, and Pay.UK makes the Procedures available to participants' legal departments only.",
+  "rules": [
+    "uk-fps:rule.iso-8583-not-iso-20022",
+    "uk-fps:rule.three-response-outcomes",
+    "uk-fps:rule.qualifier-codes-signal-five-timescales",
+    "uk-fps:rule.rejection-and-return-code-lists-are-not-published",
+    "uk-fps:rule.reference-and-remittance-fields",
+    "uk-fps:rule.payment-originating-overseas-carries-a-bic-in-tag-42",
+    "uk-fps:rule.sort-code-directory-must-be-refreshed-weekly"
+  ],
+  "exceptions": [
+    "A qualified acceptance is neither an acceptance nor a rejection in the ordinary sense: the payment succeeded and the money may arrive later, within one of five timescales the qualifier code signals. Orca has no class for a status that is neither, so it is carried here in words.",
+    "A payment drawn on an account outside the United Kingdom is identified only by a bank identifier code in tag 42 instead of a sort code.",
+    "Orca holds 16 of the roughly 64 code values a participant's developer documentation lists, in uk-fps-reject and uk-fps-return, because those are the ones two independent public source families agree on."
+  ],
+  "applies_to": "Faster Payments in the United Kingdom, in sterling: single immediate payments, standing orders, forward dated payments and Direct Corporate Access payments, among Pay.UK's directly connected settling and non-settling participants and the indirect agencies they carry",
+  "caveat": "Not one Faster Payments rejection or return code is an ISO 20022 ExternalStatusReason value. Never carry an AC04, AM04 or MD07 meaning onto this rail, and never link a Faster Payments code to an ISO code on another rail. The numerics here are Pay.UK's own.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:return"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:rail.uk-fps-reject"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-return:rail.uk-fps-return"
+    }
+  ],
+  "basis": {
+    "sources": "Pay.UK 2025 PFMI self-assessment, key considerations 22.1 and 23.1; Faster Payments System Principles v11, the Availability of Funds to the Beneficiary, Account Statement, Payment Information, Error Checking, Payments Originating Overseas and Beneficiary Account Details rows of the Required Elements table and section 8; Pay.UK's Certainty of Fate proposed rule clarification, annex rules 6.2, 9.3.1 and 10.1. All read 2026-09-20. The FPS Procedures, Functional Specification and External Interface Specification and the standards library were not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Pay.UK does not publish the FPS Rules, so the public documents read do not date these provisions",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form from Pay.UK's public documents. Pay.UK does not publish the FPS Rules or the FPS Procedures, so when each scheme provision first applied is [Unverified]; the dates given are the editions of the public documents that describe them.",
+    "source_edition": "Faster Payments System Principles v11 (2 January 2026); Pay.UK's 2025 PFMI self-assessment (published November 2025); Pay.UK's Certainty of Fate proposed rule clarification v1.0 (January 2026); Pay.UK's Faster Payment System, transaction limits, participant list and Confirmation of Payee FAQ pages; FPS Reimbursement Rules Schedule 4 v3.0 (26 September 2024); PSR Specific Direction 20 (July 2024) and the two PSR notices of value; PSR Specific Direction 17 as consolidated July 2026; the Payment Services Regulations 2017, Part 7. All read 2026-09-20.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

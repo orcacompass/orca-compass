@@ -1,0 +1,74 @@
+{
+  "uid": "pix-reject:AG03",
+  "id": "AG03",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Transaction Not Supported",
+  "group": "account",
+  "summary": "The receiving user's account will not take this kind of transaction. The BCB's comment on the code gives one example, a payment into a salary account (conta salário). The receiving participant raises it.",
+  "triggers": [
+    "A Pix is sent to a salary account (conta salário), as the catalog's example",
+    "Another account type that cannot take this kind of credit [Inference]"
+  ],
+  "actions": [
+    "Payer: ask the receiver for an account that can take Pix credits",
+    "Receiving participant: tell its user which account types can receive Pix [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same reason. The same account will refuse the same kind of transaction. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "Which account types refuse which transactions is not listed in the catalog [Unverified]. Catalog 5.13.1 only moves the example onto its own line; the meaning is unchanged.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-receiving-participant-inside-the-time-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AC14"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AM02"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry AG03 (ISO name and definition, BCB comment, raising participant); SPI message catalog 5.13.1 (spi.5.13.1.zip), PACS002.xlsx, Tabela de Domínios, entry AG03 (formatting only); Manual de Tempos do Pix 7.0, sections 1.1, 1.2 and 4.1.1.2. Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary's account of the BCB comment tracked the comment's two sentences in their order and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Since the 2020 catalogs",
+    "effective_to": null,
+    "effective_note": "The code is in the pacs.002 domain table from the pre-launch catalogs of 2020; the cumulative release notes record no later addition. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms code AG03, ISO name TransactionNotSupported, and the BCB comment naming the salary account (conta salario) as the example, raised by the receiving participant. Confirms the reject deadline. Does not list other account types, matching the caveat."
+      }
+    ]
+  }
+}

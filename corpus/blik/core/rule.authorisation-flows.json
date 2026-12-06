@@ -1,0 +1,90 @@
+{
+  "uid": "blik:rule.authorisation-flows",
+  "id": "rule.authorisation-flows",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Four ways a BLIK authorisation travels",
+  "statement": "Issuers authorise every BLIK transaction with a BLIK code, and the four flows differ in where the code comes from, how it reaches the acceptance device and which path it takes to PSP. Origin: in one flow PSP itself generates a one-time code when the issuer asks for it and the issuer shows it to the user; in another the acceptance device supplies the code and the issuer registers it with PSP once the user's app has read it; in a third a standing alias that the issuer registered earlier takes the place of the one-time code; for BLIK-C the alias is paired with a token that PSP obtains from Mastercard's tokenisation system and passes to the issuer for the app. Entry at the device: the user keys in the first code, the second is read from the device into the app, the alias is obtained by the device as the Technical Specification sets, and the BLIK-C token is taken from the phone at a contactless terminal. Path: the first three travel from the device through the acquirer to PSP; BLIK-C travels through the cooperating Mastercard scheme and its tokenisation system. What does not vary: PSP matches the code, alias or token to a registered mobile account, which tells it which issuer to ask, the issuer makes the authorisation decision, and its accept or reject returns through PSP and back along the same path to the device. Adyen's BLIK OneClick, paying without a code at a shop the user saved as trusted in the bank app, appears to use the alias flow [Inference].",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+      "section": "§7.2 j, l, m; §11.2 to §11.6"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.adyen-blik",
+      "section": "BLIK OneClick"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.acquirer"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.psp"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.mastercard-cooperating-scheme"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.code-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.cash"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.refund-to-user"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.blik-c"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.recurring"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook, single-session edition approved 15 April 2026, read in Polish 2026-09-19 and stated in Orca's own words and order, §7.2 j, l and m, and §11.2 to §11.6; Adyen BLIK page for OneClick.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "Regulamin Systemu Płatności Mobilnych BLIK, single-session edition approved by the PSP Management Board on 15 April 2026, read 2026-09-19; the multi-session edition of the same date was compared by text and matches for the sections cited unless the record says otherwise",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Single-session rulebook text approved 7 July 2026, read on 2026-10-19 apart from the personal-data chapter. Supports the record's grouping by what differs: issuers authorise with a BLIK code (11.2); origin, with PSP generating the code at the issuer's request, the issuer registering a code taken from the acceptance device, an alias registered earlier, and for BLIK-C an alias paired with a token PSP gets from Mastercard's tokenisation system (11.3 a, 11.4 a, 11.5 a, 11.6 a; issuer duties 7.2 j, l, m); entry at the device (11.3 b, 11.4 a, 11.5 b, 11.6 b); path through the acquirer, or through the cooperating scheme and tokenisation system for BLIK-C (11.3 c, 11.4 b, 11.5 c, 11.6 c); the constant part, PSP matching the code, alias or token to a mobile account and issuer, the issuer deciding, and the answer returning along the same path (11.3 d to f, 11.4 c to e, 11.5 d to f, 11.6 d to f). The record regroups the flows by dimension rather than following the rulebook's step order."
+      },
+      {
+        "source": "blik:src.adyen-blik",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Adyen page read on 2026-10-19. Supports the final sentence only: BLIK OneClick lets a shopper pay without the six digit code once the merchant has been saved as a trusted shop in the issuer's app. That OneClick uses the alias flow is the record's own marked inference and the page does not say it."
+      }
+    ]
+  }
+}

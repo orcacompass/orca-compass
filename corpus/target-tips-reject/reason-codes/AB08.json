@@ -1,0 +1,127 @@
+{
+  "uid": "target-tips-reject:AB08",
+  "id": "AB08",
+  "rail": "target-tips-reject",
+  "class": "ReasonCode",
+  "name": "No answer from the payee side; TIPS closed the payment (code to the payer's side)",
+  "group": "technical",
+  "summary": "The code the originator side receives for an orphan payment: TIPS reserved the funds and forwarded the payment, but no valid answer from the beneficiary side arrived before the deadline, so TIPS closed it. Usually the background sweep finds it; an investigation the originator side sends on the still-waiting payment closes it too. The payment becomes Expired, the reservation is lifted, and the beneficiary side is told with TM01. An answer that turns up afterwards is refused, since nothing is reserved any more.",
+  "triggers": [
+    "A reserved payment is still waiting for the beneficiary side's answer when the deadline (SCT Inst timestamp plus time-out plus beneficiary-side offset) has passed, and the sweep, running every 2 seconds by default, picks it up (UDFS section 4.1, check 010003; section 2.2.1.1)",
+    "The originator side sends an investigation on a payment still reserved and unanswered, which makes TIPS expire it rather than answer (UDFS section 2.2.1.1 and Table 23)"
+  ],
+  "actions": [
+    "Originator side: treat the payment as not executed; the reserved amount is free again",
+    "Originator side: if the payer still wants to pay, send a new payment [Inference]",
+    "Beneficiary side: any answer it sends now is refused with AG09; it has TM01 for this payment"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The expired payment cannot be revived and a late answer does not settle it. A fresh payment can be sent as a new order with its own identification, so that the duplicate check (AM05) does not catch it [Inference: the UDFS does not say whether an expired order stays in the list the duplicate check reads]. Repeated AB08 for one beneficiary may point to that side being unreachable; TIPS makes no second delivery attempt (UDFS section 1.2.1)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [
+      "target-tips:txn.sip-instant-payment"
+    ],
+    "text": "euro instant payments settled with reservation of funds, including the TIPS leg of a cross-currency payment; not the SIP model, which waits for no answer"
+  },
+  "caveat": "Same letters, different meaning. Orca's sepa-sct-inst:AB08 records the scheme use, a Beneficiary PSP that is offline; TIPS's own code list notes that it uses AB08 for orphan payments, and the 4.1 check behind it is about a missing answer, not about whether the beneficiary is connected. That the silence was caused by the beneficiary being offline is one possible reason, not what the code says [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.timeout-expiry",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 010003; section 4.2.1, row AB08; section 2.2.1.1, Table 23"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "target-tips:role.responsible-central-bank",
+      "note": "TIPS applies the check and sends the code automatically; the Guideline makes the participant's central bank the party that rejects (Annex I Part I Article 17(2))."
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.a-time-out-gives-each-side-its-own-code",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 010003; section 1.7.1, Table 19"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.hours-the-time-out-clock"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.messages-how-a-rejection-is-reported"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.messages-real-time-delivery-without-retry"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:TM01"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:AB05"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:exc.investigation"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AB08",
+      "note": "Same ISO code in the SCT Inst scheme, used there for an offline Beneficiary PSP; on TIPS it marks a payment closed for want of an answer. Compare, do not carry the meaning over."
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 4.1, check 010003 (missing answer: AB08 to the originator side, TM01 to the beneficiary side); section 4.2.1, row AB08 (comment: used for orphan payments); section 2.2.1.1 with Table 23 (the sweep; an investigation on a waiting payment expires it; a later answer finds nothing reserved); section 2.2.1.2.7 (worked example); section 1.7.1, Table 19 (Sweeping Timeout 2 seconds); section 1.2.1 (no retry of delivery). Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part V Article 6(3)(b) (no timely response: order rejected, reservation lifted) and Appendix I section 6. All read 2026-10-10. The name is Orca's label; restated in Orca's own words; no table text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the code; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10 from the UDFS edition describing release R2026.NOV. The R2026.JUN edition, in production on that date, was not read, so whether this code or its check differs there is [Unverified].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), sections 4.1 and 4.2.1; Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 4.1 check 010003 is the only check naming AB08, with TM01 to the beneficiary side; section 4.2.1 notes its use for orphan payments; section 2.2.1.1 and Table 23 support the background sweep, an investigation on a waiting payment expiring it, both sides being told and a later answer finding nothing reserved; section 2.2.1.2.7 gives the worked example; section 1.7.1 Table 19 supports the 2 second sweep default; section 1.2.1 supports no second delivery attempt. The beneficiary being offline as one possible cause is marked inference. The SEPA comparison matches Orca own SCT Inst AB08 record."
+      },
+      {
+        "source": "target-tips-reject:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Part V Article 6(3)(b) supports the order being rejected and the reservation lifted when the payee does not respond in time; Part I Article 17(2) and Appendix I section 6 support the central bank rejecting and the payment status report."
+      }
+    ]
+  }
+}

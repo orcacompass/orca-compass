@@ -1,0 +1,61 @@
+{
+  "uid": "klarna-dispute:rule.framework-fixed-by-opening-date-against-v4-onboarding",
+  "id": "rule.framework-fixed-by-opening-date-against-v4-onboarding",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "A dispute's framework is fixed by when it opened against the merchant's V4 onboarding",
+  "statement": "Every Klarna dispute belongs to one of two frameworks, and the framework decides which states, clocks and settlement entries apply. The dividing line is the moment the merchant (or its partner account) is onboarded to Disputes API V4: a dispute opened before it is FRAMEWORK_2020 and follows the legacy V3 process; one opened on or after it is FRAMEWORK_2026. The assignment is automatic and cannot be reversed, and the dispute's configuration.base_framework field says which applies. API self-onboarding was already open when read on 2026-10-25; merchants who manage disputes only in the Merchant Portal can opt in through their Klarna contact from 2026-07-01; and every account not yet onboarded is moved automatically on 2026-11-01. From 2026-11-01, then, every new dispute is FRAMEWORK_2026, and FRAMEWORK_2020 continues only for disputes opened earlier until they close [Inference: follows from the automatic onboarding].",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.payment-service-provider-or-acquiring-partner"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Key onboarding dates; Getting onto the new flow; Dispute frameworks; Step 1"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeConfiguration.base_framework"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna migration guide and V4 API, read 2026-10-25. Restated in Orca's order; dates as Klarna gives them.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-07-01",
+    "effective_to": null,
+    "effective_note": "Portal opt-in from 2026-07-01; automatic onboarding of every remaining account on 2026-11-01 (Klarna migration guide, read 2026-10-25). API self-onboarding was already open when read; its start date is not given.",
+    "source_edition": "Klarna, Disputes migration to V4; undated; read 2026-10-25; Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Overview, concepts and getting onto the new flow sections support the two frameworks, the onboarding timestamp as the dividing line, the assignment being automatic and permanent, the configuration.base_framework field, API self-onboarding being open, portal opt-in from 2026-07-01, and automatic onboarding of remaining accounts on 2026-11-01. The closing sentence on new disputes after 2026-11-01 is marked as an inference and follows."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Configuration schema supports the two framework values and base_framework identifying the framework of each dispute."
+      }
+    ]
+  }
+}

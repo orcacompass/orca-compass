@@ -1,0 +1,55 @@
+{
+  "uid": "au-becs:rule.messages-fixed-width-120-character-ebcdic-files",
+  "id": "rule.messages-fixed-width-120-character-ebcdic-files",
+  "rail": "au-becs",
+  "class": "Rule",
+  "name": "BECS files are fixed-width EBCDIC records in a format of BECS's own, 120 positions wide in the public layouts",
+  "statement": "BECS uses a flat file format the Procedures define themselves, not a message standard such as ISO 20022 [Inference: nothing in the public Procedures points BECS items to another standard]. Each record is a line in which every field is fixed by position and length, filled from the left or right and padded with blanks or zeros as the layout says, and amounts carry no sign. The public layouts for record types 0, 1 and 7 (Annexure C1) each run to position 120; that every record is 120 positions wide is a reading from those three [Inference], because the layouts for return records (type 2, Annexure C2), refusal records (type 3, Annexure C3), and the summary file (Annexure C6) are withheld from the public edition and their length is not in the public text. Files exchanged between participants are in EBCDIC, and any translation into or out of EBCDIC must keep every character the same and within the BECS character set: upper and lower case letters, digits and a short list of punctuation marks. The same layout applies whether a file goes over the normal link or under contingency arrangements, and a sending institution may take data in some other form from a user, bureau or Lodgement FI and convert it before exchange.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "au-becs:src.becs-procedures-v072",
+      "section": "clauses 12.1, 12.3 and 12.5, Part 14 (clause 14.3), Annexure C1 (the type 0, 1 and 7 layouts, positions 1 to 120) and Annexure C7"
+    },
+    {
+      "type": "binds",
+      "to": "au-becs:role.tier-1-framework-participant"
+    },
+    {
+      "type": "binds",
+      "to": "au-becs:role.lodgement-fi"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "The public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026, Part 12 and Annexures C1 and C7. Read 2026-10-25. The 120-position length is read from the type 0, 1 and 7 layouts in Annexure C1, whose last field ends at position 120; the type 2, type 3 and summary file layouts (Annexures C2, C3, C6) are marked Confidential and were not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2010-07-26",
+    "effective_to": null,
+    "effective_note": "effective_since is the date the Procedures' footnote gives for the last amendment to clause 12.3 on the EBCDIC character structure (version 043, effective 26 July 2010). Drafted 2026-10-25 from the public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026.",
+    "source_edition": "BECS Procedures Version 072 (public edition), effective 1 October 2026, read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-becs:src.becs-procedures-v072",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, au-becs batch 1 round 2",
+        "notes": "Clauses 12.1, 12.3, 12.5 and 14.3 and Annexures C1 and C7 support the rule. Records are fixed position with left or right justification, blank or zero filling and unsigned amounts. The Annexure C1 layouts for record types 0, 1 and 7 each end at position 120, and the layouts for types 2 and 3 and the summary file (Annexures C2, C3, C6) are withheld, so the 120 position width for other types is correctly marked as a reading. Files between participants are EBCDIC and any translation must keep the same characters within the BECS Character Set of Annexure C7. The same format applies under contingency exchange, and a sending institution may convert non-standard data before exchange (12.1). The not-ISO-20022 statement is marked as an inference and nothing in the public text contradicts it."
+      }
+    ]
+  }
+}

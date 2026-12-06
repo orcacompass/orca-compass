@@ -1,0 +1,77 @@
+{
+  "uid": "target-tips:rule.messages-iso-20022-following-the-sct-inst-datasets",
+  "id": "rule.messages-iso-20022-following-the-sct-inst-datasets",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "TIPS speaks ISO 20022, shaped to the SCT Inst scheme's datasets",
+  "statement": "Software talks to TIPS application to application in single ISO 20022 XML messages, routed through the Eurosystem's gateway (ESMIG) over a network service provider, and euro payment messages follow the EPC SCT Inst datasets. Two qualifications: a small set of functions and queries is also offered on screen (U2A) rather than by message, and the UDFS leaves room for flat files where no ISO message fits or XML is impractical, though it says no current case needs them. In the R2026.NOV catalogue a payment travels as a pacs.008, and pacs.002 does several jobs: the beneficiary side's yes or no, TIPS's confirmation or rejection to each side, and the answer to an investigation. A recall goes as a camt.056 and is answered yes with a pacs.004 or no with a camt.029; a pacs.028 asks for a status. Message versions are not stated here, because they move with each release and the UDFS edition read is not consistent about them. Liquidity transfers, account queries, reports, reference data changes and broadcasts use camt, acmt, reda and admi messages, and cross-currency payments add camt.027 for an inquiry and acmt.023 and acmt.024 for what the UDFS calls a validation flow. A participant must follow the message structure and field rules of Part 3 of the UDFS.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.1, 1.2, 1.2.1, 1.2.5, 2.3.1, 3.3.1 (Tables 55 and 57) and 3.3.2.1.1"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Appendix I sections 3(a) and 4(d) and (e)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-urd-r2026-nov",
+      "section": "executive summary, Scope of the Service"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.tips-dca-holder"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:messages"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV sections 1.1 (ISO 20022, SCT Inst for euro), 1.2 and 1.2.1 (access through NSPs and ESMIG; A2A single messages in ISO 20022 XML where applicable, flat files allowed in principle; U2A for a subset of functions, listed in 1.2.5), 2.3.1 (recall messages), 3.3.1 (Table 55 for SCT Inst, Table 57 for the cross-currency model) and 3.3.2.1.1 (the uses of pacs.002; compliant with EPC DS-03). Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Appendix I section 3 (comply with Part 3 of the UDFS) and section 4(d) and (e). TIPS URD R2026.NOV executive summary. All read 2026-10-10. No version numbers are given: the UDFS dated 04/05/2026 still lists pacs.008.001.08 although the Content of TIPS Release R2026.NOV moves TIPS to the ISO maintenance releases 2020 to 2024 in R2026.JUN and 2025 and 2026 in R2026.NOV, and its Table 55 and the message sections of 3.3.2 disagree on several camt versions.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date message versions; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The message types named are those of the R2026.NOV catalogue, which the ECB's milestones note puts into production on 2026-11-27; the version of each message changes with the yearly ISO maintenance releases (see target-tips:rule.messages-iso-maintenance-releases-in-r2026) [Unverified: the R2026.JUN catalogue was not read].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; TIPS URD R2026.NOV (14/09/2026). All read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Sections 1.1, 1.2 and 1.2.1 support single ISO 20022 XML messages where applicable, access through network providers and the Eurosystem gateway, flat files allowed in principle with no current case, euro messages following the SCT Inst scheme, and the on-screen channel for a subset of functions listed in 1.2.5. Section 3.3.1 supports the message catalogue the record names: pacs.008 for the payment, pacs.004 and camt.029 as recall answers, camt.056 for the recall, pacs.028 for status requests, camt.027 plus acmt.023 and acmt.024 for the cross-currency model, and camt, acmt, reda and admi messages for the rest. Section 3.3.2.1.1 supports the several uses of pacs.002. Section 2.3.1 supports the recall message pairing. The record states no message versions, which is right because the UDFS lists different versions for the same message in different tables."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Appendix I point 3(a) supports the duty to follow the message structure and field specifications in Part 3 of the UDFS, and point 4(d) and (e) support the list of message types processed on TIPS accounts and the cross-currency subtypes."
+      },
+      {
+        "source": "target-tips:src.tips-urd-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "The executive summary supports that TIPS payment messages are in line with the SCT Inst scheme and use the same format where applicable."
+      }
+    ]
+  }
+}

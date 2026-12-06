@@ -1,0 +1,70 @@
+{
+  "uid": "sepa-sct-inst:exc.vop-caller-bic-and-certificate-disagree",
+  "id": "exc.vop-caller-bic-and-certificate-disagree",
+  "rail": "sepa-sct-inst",
+  "class": "Exception",
+  "name": "Payee check refused: BIC and certificate do not match the directory (HTTP 401, CLIENT_INCONSISTENT)",
+  "summary": "The payee's PSP refuses the request because the authorisation number in the caller's PSD2 QWAC and the BIC named in the request do not appear together in the EPC Directory Service.",
+  "money_moves": false,
+  "outcome": "No money moves and no outcome is given. The answer is HTTP 401, with CLIENT_INCONSISTENT in the problem body where details are given; a retry needs correct authentication. The payer's PSP must give the payer an accurate reason for the failure (rulebook section 3.3.2 B).",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+      "section": "sections 2.4.2, 4.4.1.3, 4.4.2 and 4.5"
+    },
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc218-23-vop-scheme-rulebook-2026-v1-1",
+      "section": "section 3.3.2 B"
+    },
+    {
+      "type": "initiated_by",
+      "to": "sepa-sct-inst:role.vop-responding-psp"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.participants-vop-each-side-checks-the-other-is-a-member"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.messages-vop-how-an-error-answer-is-built"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.messages-vop-the-four-http-statuses"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:codeset.vop-api-error-message-codes"
+    }
+  ],
+  "basis": {
+    "sources": "EPC103-24 VOP API Specifications 2026 v1.1.1, sections 2.4.2, 4.4.1.3, 4.4.2 and 4.5, and EPC218-23 VOP Scheme Rulebook 2026 v1.1, section 3.3.2 B, read 2026-10-25.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-09-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 by the epc-vop batch 1 drafting session from the documents named in basis, each opened and read that day. effective_since is the date rulebook 2026 v1.1 and API 2026 v1.1.1 took effect.",
+    "source_edition": "EPC218-23 VOP Scheme Rulebook 2026 v1.1 (issued 2026-03-16, effective 2026-09-20); EPC103-24 VOP Inter-PSP API Specifications 2026 v1.1.1 (issued 2026-05-04, effective 2026-09-20)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Sections 2.4.2, 4.4.1.3, 4.4.2 and 4.5 support every part: the payee's PSP must find the authorisation number from the caller's PSD2 QWAC paired with the BIC named in the request in the directory; the printed table row for a certificate number and request BIC that do not match carries CLIENT_INCONSISTENT and HTTP 401; the problem body with a message code applies where details are given; a 401 calls for a retry with correct authentication."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc218-23-vop-scheme-rulebook-2026-v1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Section 3.3.2 B supports that the payer's PSP must give the payer an accurate reason when a failure is not a matching result. Section 1.3 closing paragraph supports that no money moves in the check. Both are documents of one author, the European Payments Council, so they are two documents and not two independent witnesses."
+      }
+    ]
+  }
+}

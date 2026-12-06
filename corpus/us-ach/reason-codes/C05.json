@@ -1,0 +1,99 @@
+{
+  "uid": "us-ach:C05",
+  "id": "C05",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Incorrect transaction code",
+  "group": "account",
+  "summary": "The entry was coded for the wrong kind of account, for example checking instead of savings; the NOC carries the right transaction code.",
+  "triggers": [
+    "A savings account was entered as checking, or the reverse",
+    "The entry reached the wrong posting system at the RDFI because of its transaction code"
+  ],
+  "actions": [
+    "Replace the transaction code with the 2 digit value at the start of the corrected data",
+    "Update the stored data before the next entry, within the time the linked Rule gives",
+    "Refuse the NOC through the ODFI only if the NOC itself is wrong, using a code from C61 to C69"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing to retry: the entry was handled and no money came back. Do not resend it. Send later entries to this account with the corrected data."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "CCD, CTX, MTE, PPD, POS, SHR and IAT, per CBS Bank"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-originator-applies-the-change"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-rdfi-warrants-the-corrected-data"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-corrected-data-layout"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cor",
+      "note": "The code travels in a COR entry."
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:C06"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), BMO NOC table (May 2025), Commerce Bank code table (2022), Jefferson Bank Obligations of Originators (March 2022) and First Hawaiian Bank NOC codes, read 2026-09-19. Nacha Operating Rules, NOC provisions and change code definitions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Notifications of Change table (C05 row) and the refused NOC list read. Supports the meaning (the transaction code is wrong so the entry is routed to the wrong kind of account application), the entry types CCD, CTX, MTE, PPD, POS, SHR and IAT, that the corrected code goes in the first change field, and that C61 to C69 are the refusal codes. Does not address the checking versus savings example or the position of the corrected value."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "NOC codes table (C05 row) read. Supports that the corrected transaction code occupies the first two positions of the corrected data field, which is the two digit value the record names. Does not address the meaning or the entry types."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "NOC reason codes section (C05 entry) and the NOC overview read. Supports that C05 is for an item the RDFI decides belongs in a different account type, that the corrected transaction code goes in the first change field, and that an NOC corrects data without returning the value of the entry."
+      }
+    ]
+  }
+}

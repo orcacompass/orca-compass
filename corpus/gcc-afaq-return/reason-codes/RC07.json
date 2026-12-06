@@ -1,0 +1,102 @@
+{
+  "uid": "gcc-afaq-return:RC07",
+  "id": "RC07",
+  "rail": "gcc-afaq-return",
+  "class": "ReasonCode",
+  "name": "Wrong beneficiary bank BIC",
+  "group": "network",
+  "summary": "The BIC given for the beneficiary's bank is wrong. SAMA's explanation matches ISO's wording for this code apart from spelling and ends with the abbreviation SCTR, which neither SAMA's page nor ISO's code list defines [Unverified: what SCTR stands for]; on AFAQ read it as a wrong beneficiary bank BIC on an AFAQ payment [Inference].",
+  "triggers": [
+    "The BIC is well formed but is not the beneficiary's bank [Inference]"
+  ],
+  "actions": [
+    "Sending participant: confirm the beneficiary bank's BIC before a new payment",
+    "Receiving participant: send back the original amounts at the original exchange rate, in both currencies and with nothing taken off, as one message whose field 72 carries the original payment's reference (OR 7.8, 7.9)",
+    "Receiving participant: expect the Central Component to refuse the return if it differs from the original in amount, currency or rate, repeats a return already accepted, comes too late, or points at an original it cannot find (OR 7.9)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Yes, as a new payment. A returned payment may not be sent again under its original Unique Message Reference; once the cause is fixed the sending participant may send it as a new payment with a new Unique Message Reference, and may keep the same UETR (OR 7.3). That sentence sits in the paragraph on rejections and is read here as covering returns too [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFAQ cross-currency service, under SAMA's rules for Saudi direct participants: a return payment sent by the receiving direct participant for a payment it received through AFAQ and could not credit (OR 7.8), in the exchange period that accepts returns (OR 5.1 item 6)."
+  },
+  "caveat": "SAMA's explanation names SCTR, an abbreviation that neither the Appendix 2 page nor ISO's code list defines; whether it points to a SEPA scheme message was not established [Unverified]. It reads as a leftover of ISO's shared code set rather than an AFAQ term [Inference]. SAMA's explanation matches ISO's definition of this code apart from spelling (ISO 20022 ExternalReturnReason1Code, 2Q2026). This record reports SAMA's AFAQ rules for Saudi direct participants (OR 2.2, 4.2); a participant in another GCC country follows its own central bank's rules, which were not read [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.return-by-the-receiving-participant"
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.receiving-direct-participant",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.return-within-two-business-days",
+      "evidence": [
+        {
+          "source": "gcc-afaq-return:src.sama-afaq-operating-rules-42068309",
+          "section": "sections 5.3, 7.8 and 7.9"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:IBIC"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:RC01"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:AC14"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA circular 42068309, Operating Rules for Cross Currency Payments using AFAQ Service (2021-05-05, 24/9/1442 H, In-Force), read in full on rulebook.sama.gov.sa on 2026-09-18: Appendix 2, table of returned payments, entry for RC07; sections 5.1 item 6, 5.3, 7.3, 7.8, 7.9. SAMA circular 43038107, Charging Policy for Cross Currency Payments Using AFAQ Service (2021-12-02), section 4.2 and Appendix 2. ISO 20022 External Code Sets 2Q2026 (2Q2026_externalcodesets_v3.json, downloaded 2026-09-18), compared by script. SAMA gives one line per code and no usage guidance, so triggers and actions beyond that line are inference. A search on 2026-10-04 of the EPC SCT and SCT Inst rulebooks, implementation guidelines and reason code guides held locally found no definition of SCTR.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "Date of SAMA circular 42068309 (24/9/1442 H), In-Force when read on 2026-09-18. The portal's Versions block shows date ranges that end before they begin, so no later edition can be read from it. The appendix says returned codes are registered in the AFAQ Central Component dictionary, which may be updated from time to time, so the live list may differ from the published one [Inference].",
+    "source_edition": "SAMA circular 42068309 (2021-05-05), Appendix 2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-appendix-2-return-and-rejection-codes",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Read for this code. The returned payments table lists RC07 with a meaning of an incorrect BIC for the beneficiary bank followed by the abbreviation SCTR, which the page does not explain. The page states that return codes are registered in the central dictionary of the AFAQ Central Component, which may be updated, and shows the circular number 42068309, date 5 May 2021 and status In-Force. It gives no return window, no retry rule and no fee, which come from the Operating Rules sections and the Charging Policy cited by other sources of this record."
+      },
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Read in full for this code. Section 7.8: the receiving direct participant returns a payment it cannot credit, preferably the same business day, otherwise before that payment type cut-off the next business day, or within 2 business days at the latest, with no compensation for use of funds, at the original rate and amounts with nothing deducted, unless SAMA advises otherwise. Section 7.9: a return is a single message carrying the original reference in field 72, only one successful return per payment, maximum 2 business days when both countries are working, same currency codes, amounts and rate, and the Central Component rejects a return whose original is not found, that is late, that duplicates an accepted return, or that mismatches the original. Section 5.3: payments are processed only when both countries have a working day. Section 5.1 item 6: the exchange period covers returns. Section 7.3: a returned payment message must not be resent under its original unique message reference but may be sent as a new payment with a new reference and the same UETR, in a paragraph about rejections. Sections 2.2 and 4.2: SAMA runs the Country Specific Model for its own direct participants. Does not define SCTR and does not list RC07, which sits in Appendix 2."
+      },
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-charging-policy-43038107",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Read for this code. Section 4.2: a return made after the time set in the Operating Rules draws a penalty fee of 100 Saudi riyals, and SAMA may add a charge based on the amount returned. Appendix 2 of the policy lists the late return penalty as 100 riyals per payment message. Covers only the late return fee; it does not set the return deadline itself, which is in the Operating Rules."
+      },
+      {
+        "source": "gcc-afaq-return:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Confirms RC07 is a member of the external return reason code list in the 2Q2026 release with an ISO line that matches the SAMA wording except for a spelling slip in the first word, and that the ISO list also ends the line with SCTR without defining it anywhere in the file. Supports the statement that SAMA matches ISO apart from spelling and that neither defines SCTR. Says nothing about AFAQ use, windows or fees."
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "uid": "rtp-reject:TK04",
+  "id": "TK04",
+  "rail": "rtp-reject",
+  "class": "ReasonCode",
+  "name": "Token expired",
+  "group": "technical",
+  "summary": "The token has expired. Not an ISO 20022 code: ISO's status reason list (2Q2026) has TK01 to TK03, TK09 and lettered token codes but no TK04 to TK08, so [Inference] TK04 to TK08 are TCH's own codes for RTP. No public source read says whether the receiving participant or the RTP System sends it, so both are linked [Inference].",
+  "triggers": [
+    "The token's validity period has ended [Inference]"
+  ],
+  "actions": [
+    "Sender: get a fresh token or account details from the receiver"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send a new payment message once the fault is fixed; the rejected payment never settled, so there is nothing to reverse or return."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "rtp-reject:txn.credit-transfer",
+      "rtp-reject:txn.request-for-payment"
+    ],
+    "excludes": [],
+    "text": "an RTP credit transfer or request for payment"
+  },
+  "caveat": "No public TCH document read describes RTP's token service; the token codes rest on the Cross River Bank and Trice pages only [Unverified]. Same code, different rail: FedNow, SEPA and other ISO 20022 rails use their own lists and meanings, so never carry a meaning over from them.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp-reject:exc.reject",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.crossriver-instant-request-response-codes"
+        },
+        {
+          "source": "rtp-reject:src.trice-rtp-system-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.receiving-participant",
+      "note": "[Inference] No public source read says which side sends this code; both possible senders are linked."
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.rtp-system",
+      "note": "[Inference] No public source read says which side sends this code; both possible senders are linked."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reason-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.receiver-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-response-timeout"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.system-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.system-reject-on-receipt"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:TK01"
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an RTP reject code by the Cross River Bank request and response codes page (family A); the Trice RTP system codes page (family B), all read 2026-09-19; the families agree on the meaning. ISO 20022 External Code Sets 2Q2026: not in ExternalStatusReason1Code. Reject mechanics from the TCH RTP Operating Rules effective 2026-06-01, Rules IV.A, V.C and V.E.3. No TCH code list was consulted: the permitted list sits in the RTP Technical Specifications, under terms Orca has not accepted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source dates it",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on RTP [Unverified]. The pages it rests on were published or updated between 2023 and 2026.",
+    "source_edition": "RTP Message Specifications not consulted (terms not accepted); the record rests on public bank and processor pages read 2026-09-19, and on the RTP Operating Rules effective 2026-06-01 for how a reject works",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "rtp-reject:src.crossriver-instant-request-response-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Reject and reason code table of the result code field, read 2026-10-21. Lists TK04 as an expired token, which matches the record's meaning. The table is not tied to a named network, so the RTP placement rests on the Trice RTP list. It gives no sender, timing or action."
+      },
+      {
+        "source": "rtp-reject:src.trice-rtp-system-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "RTP list on the system codes page, a list headed as the codes that can come back when an RTP transfer or request for payment is sent, read 2026-10-21. Lists TK04 as an expired token, which matches the record's meaning. The heading of that list is also the page's support for the record's scope of an RTP credit transfer or request for payment, and it places the code on RTP. It gives no sender, timing or action."
+      },
+      {
+        "source": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "ExternalStatusReason1Code in the 2Q2026 external code sets file, read 2026-10-21. The token members are TK01 to TK03, TK09 and the four-letter token codes; TK04 is not a member, which supports the record's statement that it is not an ISO code. The inference that TCH defines it for RTP is not testable from this file. It says nothing about RTP use or about who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rules IV.A.2, III.E, V.A, V.C, V.E.3 and VI.E.3 to VI.E.6 in the June 1, 2026 edition, read 2026-10-21. Covers how a reject operates on RTP, not this code. IV.A.2: TCH may review an incoming payment message and reject one that fails the rules or the Technical Specifications. V.C: the grounds on which a receiving participant may decline. V.E.3: a receiving participant's reject needs a valid, fitting reason code, and a rejected payment is not settled. VI.E.3: the System rejects a message whose release conditions fail. VI.E.5 and VI.E.6: a rejected message leaves the receiving side's positions unchanged and settlement is final, which backs the statements that the rejected payment never settled and that a new payment message is needed. The rules do not mention tokens, list this code or any reject code, or say who sends it."
+      },
+      {
+        "source": "rtp-reject:src.rtp-operating-rules-effective-october-4-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rules IV.A.2, III.E, V.A, V.C, V.E.3 and VI.E.3 to VI.E.6 in the October 4, 2026 edition, read 2026-10-21, and found to say the same as the June 1, 2026 edition on every point used here. Covers how a reject operates on RTP, not this code. TCH may reject on receipt (IV.A.2); a receiving participant may decline on the V.C grounds, and its reject carries a valid, fitting reason code and is not settled (V.E.3); the System rejects a message whose release conditions fail (VI.E.3); a rejected message changes no receiving side position and a sent message cannot be amended, which back the statements that the rejected payment never settled and that a new payment message is needed (VI.E.5, VI.E.6, III.E). The rules do not mention tokens, list this code or any reject code, or say who sends it."
+      }
+    ]
+  }
+}

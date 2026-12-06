@@ -1,0 +1,109 @@
+{
+  "uid": "ch-sps-status:AM03",
+  "id": "AM03",
+  "rail": "ch-sps-status",
+  "class": "ReasonCode",
+  "name": "Currency not allowed",
+  "group": "technical",
+  "summary": "The currency of the amount is not a valid code or not allowed for the payment type chosen. The transaction is rejected.",
+  "triggers": [
+    "A currency the payment type excludes, such as a non-EUR SEPA payment or a non-CHF instant payment (CT IG v2.2 section 4.3; BR v3.2 section 2.1.3)",
+    "A currency value the bank refuses at the C level; the SIX example of a C-level reject where the instructed amount's currency is given as XXX is reported with AM03 (IG-SR v2.1 Annex C, example 3). The example calls the field incorrectly supplied and gives no reason why XXX is refused; the likely reason is that the payment types in the credit transfer guide allow only named currencies [Inference]",
+    "A currency the bank does not offer for that payment type [Inference]"
+  ],
+  "actions": [
+    "Check the currency against the payment type rules and the bank's currency offer",
+    "Correct the currency or choose a payment type that allows it, then send the payment again in a new message"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected order stays rejected: RJCT is a final status (IG-SR v2.1 Annex B, Table 21). Fix the cause and send the payment again in a new message. Give that message a new Message Identification, because most Swiss banks check it for duplicates over at least 90 days (CT IG v2.2 section 3.8). The SPS set no retry limit."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Swiss Payment Standards customer-to-bank status report (pain.002), on credit transfer (pain.001) and direct debit (pain.008) submissions; C level."
+  },
+  "caveat": "The credit transfer guide maps both AM03 and CURR to the amount's currency, so banks may differ in which one they send [Inference]. The SPS are a voluntary market practice. A bank may answer with any ISO status reason, with NARR plus its own text, or with a proprietary code, and handles faulty orders under its own customer terms (BR v3.2 section 1.4.2; IG-SR v2.1 section 3.2.4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sps-status:exc.send-a-status-reason-in-a-pain-002"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sps-status:role.submitters-swiss-financial-institution",
+      "note": "The published deadline row names this Role as the party that sends the status reason. It is the customer's own bank answering the customer on the pain.002 report, not an interbank party."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sps-status:rule.status-reason-no-deadline-the-banks-own-offer",
+      "evidence": [
+        {
+          "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+          "section": "section 3.2.4, Table 10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CURR"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:AM02"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH20"
+    }
+  ],
+  "basis": {
+    "sources": "SPS Implementation Guidelines Status Report (pain.002) v2.1 of 2024-02-20, SPS 2024 (IG-SR v2.1) sections 3.1.1, 3.2.3 and 3.2.4 Table 10 (payment-type shading read from the rendered page), Annex B Table 21; SPS Implementation Guidelines Credit Transfer (pain.001) v2.2 of 2025-02-24, SPS 2025 (CT IG v2.2) chapter 4, error code column of the element tables; IG-SR v2.1 Annex C example 3; SPS Business Rules v3.2, SPS 2025 (BR v3.2) section 2.1.3 and section 1.4.2; IG-SR v2.2 of 2026-02-20, SPS 2026, section 3.2.4 Table 10 (unchanged).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-11-18",
+    "effective_to": null,
+    "effective_note": "IG-SR v2.1 (SPS 2024) applies from 2024-11-18 and is still the current pain.002 guide under SPS 2025, because SIX has published no SPS 2025 edition of it [Inference from the SIX download center, read 2026-09-18]. IG-SR v2.2 (SPS 2026, dated 2026-02-20) applies from 2026-11-14 and keeps this code in Table 10 with the same meaning and the same payment-type shading; that edition changes only tracker data and the status sequence annex. The SPS 2021 guide (v1.1.2, from 2021-11-19) also lists it. BR v3.2 section 2.2 says the 2009 maintenance release (pain.008.001.02 with pain.002.001.03) stays supported for direct debits with no plan to move to a newer one, so when that older guide stops applying is not stated in any source read [Unverified]. Use of the code before 2024-11-18 is not dated here [Unverified].",
+    "source_edition": "IG-SR v2.1 (SPS 2024); IG-SR v2.2 (SPS 2026); CT IG v2.2 (SPS 2025); BR v3.2 (SPS 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Table 10 in section 3.2.4 lists AM03 with the invalid-currency meaning and leaves it unshaded, so it is valid for credit transfer and direct debit, which supports applies_to. Annex C example 3 shows a C level reject with AM03 where the instructed amount currency is the test value XXX; the example calls the field incorrectly supplied and gives no reason, so the record marks the reason as an inference, which is right. Section 3.2.3 supports a C level error stopping that transaction. Annex B Table 21 gives RJCT as a final status. Title page gives 2024-11-18 as the start of the edition."
+      },
+      {
+        "source": "ch-sps-status:src.sps-business-rules-v3-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 2.1.3 supports the non-CHF instant payment trigger: instant payment is payment type D version 2 and can only be made in CHF. Section 1.4.2 supports the voluntary-practice caveat and the retry text: handling of faulty orders and status reporting sit in each institution own customer offering. Section 2.2 supports the effective note: the 2009 maintenance release (pain.008.001.02 with pain.002.001.03) stays supported for direct debits with no current plan to move, so no end date is given for the older guide on that use; the credit transfer parallel phase to November 2026 in section 6.1.2 is not stated in the note, which is marked Unverified."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-credit-transfer-v2-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 4.3 (C level), instructed amount, equivalent amount and currency-of-transfer rows, supports the first trigger and the caveat: the payment types limit the currency (SEPA euro only, domestic instant CHF only), and AM03 and CURR are both listed on the same rows without a rule for which to send, as the caveat marks. Section 3.8 supports the retry text on a new message identification and the 90-day duplicate check."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the effective note: this edition is dated 2026-02-20 and applies from 2026-11-14 (title page), its Table 10 in section 3.2.4 lists AM03 with the same meaning as the 2024 edition, and its change history records only tracker data and the status sequence annex as changed."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v1-1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the effective note: this older edition applies from 2021-11-19 (title page) and its status reason code list already carries AM03."
+      }
+    ]
+  }
+}

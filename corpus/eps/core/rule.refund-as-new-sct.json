@@ -1,0 +1,70 @@
+{
+  "uid": "eps:rule.refund-as-new-sct",
+  "id": "rule.refund-as-new-sct",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "A refund is a new SEPA credit transfer order",
+  "statement": "For each accepted refund the Scheme Operator builds a SEPA credit transfer file (pain.001) from the merchant's account to the buyer's account, taking the buyer's name and IBAN from the original bank confirmation and the payment references from the original initiation, marked with category purpose EPAY, and uploads it to the merchant's bank by SFTP. The bank processes it from there and may require a manual release.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-refundierung-1-0-1",
+      "section": "sections 8.2, 8.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "sections 6.2.2.9 to 6.2.2.11"
+    },
+    {
+      "type": "part_of",
+      "to": "eps:exc.refund"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.creditor-bank"
+    },
+    {
+      "type": "applies_to",
+      "to": "eps:txn.eps-refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:refund"
+    }
+  ],
+  "basis": {
+    "sources": "eps Refundierung version 1.0.1 (22 October 2018), sections 8.2 and 8.3; eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), sections 6.2.2.9 to 6.2.2.11; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Section 8.2 supports the SO creating a pain.001 SEPA credit transfer file from the merchant account to the buyer account, the buyer name and IBAN coming from the bank confirmation of the original payment, the references coming from the original initiation, and the EPAY category purpose; section 8.3 supports the SFTP upload to the merchant bank and the bank doing its own processing, possibly with manual release."
+      },
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 for one part only. Sections 6.2.2.9 to 6.2.2.11 support the buyer bank identifier, IBAN and name being carried in the bank confirmation and passed on to the merchant for refund purposes, which is where the refund file takes the buyer details. The rest of the statement rests on the Refundierung specification."
+      }
+    ]
+  }
+}

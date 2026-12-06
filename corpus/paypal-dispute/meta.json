@@ -1,0 +1,50 @@
+{
+  "uid": "paypal-dispute:rail.paypal-dispute",
+  "id": "rail.paypal-dispute",
+  "class": "Rail",
+  "rail": "paypal-dispute",
+  "name": "PayPal Dispute Reasons",
+  "governing_authority": "PayPal (regional entities; US: PayPal, Inc.)",
+  "record_label": "Dispute Reasons",
+  "brief": "docs/rails/paypal.md",
+  "snapshot": "2026-09-19",
+  "known_gaps": [
+    "the roughly 120 to 146 adjudication reasons PayPal publishes are outcomes of a decided case, not reasons a merchant acts on, and are not held",
+    "the sub-reasons PayPal attaches to a not-as-described dispute (damaged, different, missing parts, incomplete, other) have no records of their own",
+    "the card network condition that an EXTERNAL dispute carries in external_reason_code is not linked yet; the card network rails are still being briefed",
+    "PayPal gives PROBLEM_WITH_REMITTANCE a one-line meaning only and its developer guide omits it, so what triggers it is inferred",
+    "only the US, UK and Ireland agreements were read; windows and rights for buyers in other regions are not covered"
+  ],
+  "watch": {
+    "running": true,
+    "cadence": "monthly",
+    "inputs": [
+      "paypal/paypal-rest-api-specifications repository, customer_disputes_v1.json",
+      "developer.paypal.com Disputes v1 served schema",
+      "developer guide page on dispute reasons and evidence"
+    ],
+    "inputs_seen": {
+      "repository": "last pushed 2026-04-07; licence Apache-2.0",
+      "repository_spec": "Disputes 1.11; dispute_reason holds the same ten values; adjudication_reason 118 values",
+      "served_schema": "Disputes 1.12; dispute_reason holds the same ten values; adjudication_reason 146 values",
+      "reasons_guide": "nine of the ten reasons have a section; PROBLEM_WITH_REMITTANCE still absent (2026-10-08)"
+    },
+    "last_run": "2026-10-08",
+    "result": "no change"
+  },
+  "scheme": "paypal:rail.paypal",
+  "operators": [
+    "PayPal"
+  ],
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+      "section": "schema dispute_reason"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "uid": "pix:state.recurrence-expired",
+  "id": "state.recurrence-expired",
+  "rail": "pix",
+  "class": "LifecycleState",
+  "name": "Pix Automatico recurrence: expired",
+  "summary": "The recurrence's end date has passed, so no further collections may be scheduled under it. A recurrence with no end date never reaches this state.",
+  "terminal": true,
+  "money_moved": "no",
+  "visible_as": "API Pix recurrence status EXPIRADA",
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-what-an-authorisation-must-state"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "Annex I section 5.1 item VII, and Annex IV sections 2.1.4 and 2.1.6"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 Annex I section 5.1 item VII and Annex IV section 2.1, read 2026-09-22. The message statuses that match (PDNG, CFDB, CCLD) are in the pain.012 domain table of spi.5.12.1.zip, read the same day. terminal is [Inference]: the manual defines no transition out of it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The states are the API Pix states the Manual de Padroes para Iniciacao do Pix defines for the recurrence object.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19; SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 2.10.0 read on 2026-10-19. Annex I section 5.1 item VII supports that the expired status marks a recurrence whose end date has passed, and Annex IV section 3.1 supports that the recurrence PSP moves a created or approved recurrence to it when it finds the end date (the calendar final date attribute) has passed. The end date is optional in the API definition (Annex I, field of cardinality zero or one) and the Requisitos Minimos show authorisations with an indefinite term, which supports that a recurrence without an end date never expires. Annex IV section 2.3 supports that the payer's PSP schedules only collections that fit the recurrence parameters, from which the record's consequence on further collections follows. The terminal reading is marked as an inference by the record and is not claimed as checked."
+      }
+    ]
+  }
+}

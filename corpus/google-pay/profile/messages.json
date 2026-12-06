@@ -1,0 +1,75 @@
+{
+  "uid": "google-pay:messages",
+  "id": "messages",
+  "rail": "google-pay",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What does a Google Pay payment message carry?",
+  "statement": "A signed, encrypted payment method token. Decrypted, its outer level carries messageExpiration, a messageId that uniquely identifies the message if it has to be revoked or found later, a payment method that today can only be CARD, and the credential itself. For a card the credential carries the account number as digits only, the expiration month as a number where 1 is January, the four-digit expiration year, and the authentication method. That method is where the two forms part: PAN_ONLY returns the card saved on file with the user's Google Account and nothing more, while CRYPTOGRAM_3DS returns a card stored as an Android device token and adds a 3-D Secure cryptogram generated on the device and, sometimes, an eciIndicator that must be passed on unaltered or the transaction fails. A merchantTokenId appears only where the merchant sent a merchant-initiated transaction object and a token update URL and the buyer chose a tokenised instrument. The merchant's own card parameters decide which networks, card classes and issuer countries a buyer may choose from. There is no Google Pay reason code list: the four API status codes report integration and account problems with the call, not the fate of a payment.",
+  "rules": [
+    "google-pay:rule.two-authentication-methods",
+    "google-pay:rule.payload-structure-and-fields",
+    "google-pay:rule.eci-indicator-unaltered",
+    "google-pay:rule.card-filtering-parameters",
+    "google-pay:rule.api-status-codes",
+    "google-pay:rule.payload-verification-steps"
+  ],
+  "exceptions": [
+    "The eciIndicator is not always present and never appears for a card-on-file payment.",
+    "JCB and Discover do not support the device-token method, because they do not support device account numbers.",
+    "The four status codes, BUYER_ACCOUNT_ERROR, DEVELOPER_ERROR, MERCHANT_ACCOUNT_ERROR and INTERNAL_ERROR, are integration errors and are held here rather than as a code directory."
+  ],
+  "applies_to": "Google Pay used to pay a merchant with a credit, debit or prepaid card, on the web, in the two forms the API returns: a card stored as an Android device token (CRYPTOGRAM_3DS) and a card stored on file with the user's Google Account (PAN_ONLY). Not Google's stored balance or bank transfer features, not Google Pay in India, not Google Wallet passes, and not a purchase from Google itself.",
+  "caveat": "These are the wallet's fields, not the network's. Nothing here says what an issuer sends back or what a decline means; that is visa:messages and mastercard:messages. Field and value names are Google's defined terms and stay as Google writes them.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:messages",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:messages",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Payment data cryptography, read in full; request objects reference, CardParameters and the merchant-initiated objects; error objects reference, read in full; read 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-02-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Google pages saved that day. The date is the effective date the Google Pay API Terms of Service state for themselves; the developer pages carry their own last-updated dates and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Payment data cryptography for merchants, last updated 2026-02-20 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page now shows last updated 2026-10-16), encrypted message and card tables, PAN_ONLY and CRYPTOGRAM_3DS sections. Supports, in the record's order: the outer message carries messageExpiration, messageId (unique, for revoking or locating the message later), paymentMethod (only CARD today) and the credential; a card credential has digits-only pan, expirationMonth with 1 as January, a four-digit expirationYear and authMethod; CRYPTOGRAM_3DS adds a cryptogram and an eciIndicator that is not always present and must be passed on unaltered or the transaction fails; merchantTokenId is returned only when the merchant sent a merchant-initiated transaction object and a tokenUpdateUrl and the user picked a tokenised instrument; the eciIndicator comes back only under CRYPTOGRAM_3DS, so never for a card-on-file payment."
+      },
+      {
+        "source": "google-pay:src.web-request-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page last updated 2026-10-20), Card Parameters. Supports: PAN_ONLY is tied to cards stored on file with the user's Google Account and returns the account number with expiry month and year; CRYPTOGRAM_3DS is tied to cards stored as Android device tokens and returns a 3-D Secure cryptogram generated on the device; JCB and Discover do not support the device-token method because they lack device account numbers; the merchant's own card parameters set the networks, prepaid and credit classes and issuer countries a buyer may choose from."
+      },
+      {
+        "source": "google-pay:src.web-error-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page last updated 2025-02-10), whole page. Supports: exactly four status codes are listed (buyer account error, developer error, merchant account error, internal error), each describing a problem with the API call or account rather than a payment outcome, and the page carries no reason code list for payments."
+      }
+    ]
+  }
+}

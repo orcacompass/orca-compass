@@ -1,0 +1,73 @@
+{
+  "uid": "target-tips:rule.recall-no-deadline-in-tips-and-the-status-update-request",
+  "id": "rule.recall-no-deadline-in-tips-and-the-status-update-request",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "TIPS puts no clock on a recall answer; the recalling side can only chase",
+  "statement": "Once TIPS has passed a recall on, nothing at the platform level forces an answer: TIPS runs no time check on the recall assignee, and the UDFS leaves it to the participants and instructing parties to keep to the time rules that apply to recalls (section 1.5.2.3) [Inference: that those rules are the scheme's; the UDFS does not name their source]. What the recalling side can do while it waits is send a request for a status update, on one recall or on several addressed to the same assignee. TIPS validates it and hands it to the assignee, who replies with the same two messages as to a recall, a positive answer that moves money back or a negative one.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "recalls of settled euro instant payments, including one leg of a cross-currency payment"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 1.5.2.3; section 1.5.2, Table 14 (Request for Status Update on a Recall row); section 2.3.1 (opening paragraphs and Table 34 steps 1 to 4); section 2.3.2 (opening paragraphs)"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.originator-side"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.beneficiary-side"
+    },
+    {
+      "type": "part_of",
+      "to": "target-tips:exc.recall-request"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:rule.recall-the-two-windows"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 1.5.2.3 (no time limit enforced in TIPS for the assignee's answer; no timeout check; the participants follow the time rules for recalls); section 1.5.2, Table 14 (the request for status update is sent to TIPS and forwarded to the assignee); section 2.3.1, opening paragraphs (status update on one recall or a set referring to the same assignee; the reply is a positive or negative answer for each recall) and Table 34 steps 1 to 4 (validated, then forwarded); section 2.3.2 (the same for cross-currency recalls). All read 2026-10-10. The scheme's own recall deadlines are not read here and sit in sepa-sct-inst. Restated in Orca's order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the recall flow; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Section 1.5.2.3 supports that TIPS enforces no time limit and runs no timeout check on the recall assignee, leaving time rules to participants and instructing parties, and does not name the source of those rules, as the rule marks. Section 2.3.1 opening paragraphs and Table 34 steps 1 to 4 support a request for status update on one recall or a set for the same assignee being validated and forwarded, and the assignee replying with a positive or negative answer for each recall; section 2.3.2 supports the same for cross-currency recalls; section 1.5.2 Table 14 lists the request."
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "uid": "pix-reject:DT02",
+  "id": "DT02",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Invalid Creation Date",
+  "group": "technical",
+  "summary": "The message's send date and time are invalid. BCB describes it as an invalid date and time of message sending. The SPI raises it.",
+  "triggers": [
+    "The creation date and time of the message is malformed, not in UTC, or implausible, such as a past date [Inference from the ISO definition]"
+  ],
+  "actions": [
+    "Sending participant: fill creation times in UTC in the catalog's format (YYYY-MM-DDThh:mm:ss.sssZ)",
+    "Sending participant: keep server clocks synchronised (Manual de Tempos do Pix 7.0, section 4.1) [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed once the cause is fixed. The rejected order itself is final. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) and returns (devolução, pacs.004) settled in the SPI"
+  },
+  "caveat": "All message times are in UTC, while Pix rules use Brasília time (SPI catalog 5.12, p.12 [Unverified: not re-read for this record]).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-spi-during-processing"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:CH16"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:FF08"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry DT02 (ISO name and definition, BCB comment, raising participant); PACS002.xlsx layout, CreationDateTime rule; Manual de Tempos do Pix 7.0, section 4.1.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Since the 2020 catalogs",
+    "effective_to": null,
+    "effective_note": "The code is in the pacs.002 domain table from the pre-launch catalogs of 2020; the cumulative release notes record no later addition. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Domain table row DT02 in PACS002.xlsx of the 5.12.1 archive supports the ISO name, the meaning stated in the summary, and the SPI as the raising party. The cumulative release notes list no addition or change for this code from version 1.0 through 5.12.1, which supports the no-later-addition clause of the effective note; presence in the 2020 pre-launch catalogs is an inference from that absence, because the oldest archives are no longer served [Inference]. The pacs.002 layout sheet supports the action on filling the creation time in UTC with millisecond precision. Dates of production and the retry guidance are checked against other documents."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The DT02 row of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, meaning and raising party as in 5.12.1, and the release notes for 5.13.1 and 5.13.2 change the pacs.002 table only for other codes (DS02, DU03, RR06 comment, AG01). The statement that the 5.13 line keeps this code with an unchanged comment therefore holds. The 5.13.1 archive is no longer served, so it is read through the cumulative 5.13.2 notes; the record names 5.13.1 where 5.13.2 is now the current archive."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page data read on 2026-10-21 supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page now lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 15 and 16 (Idempotencia) and page 18 (24-hour window for the payment and return cycles) support the retry guidance: a repeated operation within the window gets the answer already sent, the key is the EndToEndId for pacs.008 and the return id for pacs.004, and no retry limit appears in the pages read. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports reading a pacs.002 reject as final. Page 12 supports the caveat that message times are in UTC with a three-hour gap to Brasilia standard time."
+      },
+      {
+        "source": "pix-reject:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 4.1 supports the marked action that each participant keeps its own server clocks synchronised, and section 2 supports Pix rules using Brasilia time."
+      }
+    ]
+  }
+}

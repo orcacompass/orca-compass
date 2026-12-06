@@ -1,0 +1,92 @@
+{
+  "uid": "uk-bacs:rule.file-extraction-before-2230-on-input-day",
+  "id": "rule.file-extraction-before-2230-on-input-day",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A file can be extracted before 22:30 on input day",
+  "statement": "Pay.UK's FAQs say a service user whose file holds many wrong payments can ask its PSP to withdraw the whole file from the run, and that the request has to come before 22:30 on input day. The PSP needs the service user number, the processing date and the file's count and total value, and a withdrawal report confirms the outcome. The FAQ answer sits among the Direct Credit questions and does not name Direct Debit; that a debit file follows the same cut-off is [Inference] from the System Principles' general wording.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-faqs",
+      "section": "Bacs Direct Credit, how do I extract a payment file"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.payuk-bacs-system-principles-v18",
+      "section": "section 6, Processing Instructions"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.sponsoring-psp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.file-extraction"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "counted_on",
+      "to": "uk-bacs:cal.bacs-processing-days"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs FAQs; Bacs System Principles v18 section 6. Both read 2026-10-16. The FAQ answer is written for a Direct Credit file; that the same cut-off holds for a debit file is read from the System Principles' general wording [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk FAQs page (live page, undated); Bacs System Principles v18 (2 January 2026)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The Direct Credit answer on extracting a payment file supports the first three points in the record's order: where many payments are wrong the service user can ask its PSP to withdraw the whole file from the run; the request must come before 22:30 on input day; the PSP needs the service user number, processing date and the count and total value of payments; and a withdrawal report confirms the outcome. The answer sits among the Direct Credit questions and never names Direct Debit, as the record says."
+      },
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 6, Processing Instructions (version 18, January 2026), supports from a second Pay.UK host that a direct participant can extract a submission component from processing, either after a referral or independently, and must handle such instructions from service users. It gives no 22:30 time, no data requirements and no withdrawal report. Its general wording is the basis the record cites for the debit file inference."
+      },
+      {
+        "source": "uk-bacs:src.stripe-bacs-recall-requests-stripe-com",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "A payments provider's guide, read live and undated, supports from an independent host the timing and the first-day scope: a bank may withdraw an entire Bacs file on the first day of the cycle by the end of the operating window, typically 22:30, after which the error is corrected and resubmitted. It speaks of Bacs files generally, not Direct Credit only, but does not list the data the PSP needs or a withdrawal report."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "recall",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "22:30"
+      ],
+      "timezone": "Europe/London",
+      "on": "business_day",
+      "actor": "uk-bacs:role.sponsoring-psp",
+      "text": "request before 22:30 on input day"
+    }
+  }
+}

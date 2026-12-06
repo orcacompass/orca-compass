@@ -1,0 +1,73 @@
+{
+  "uid": "sepa-sct-inst:rule.limits-vop-one-account-per-request-between-psps",
+  "id": "rule.limits-vop-one-account-per-request-between-psps",
+  "rail": "sepa-sct-inst",
+  "class": "Rule",
+  "name": "One account per request between PSPs, and the field lengths (VOP rulebook and API)",
+  "statement": "From the EPC VOP rulebook v1.1 and API specification v1.1.1. Between PSPs a request checks one IBAN against one payee, by name or by identification code but never both; sending both is refused as a format error. A customer may give its PSP many accounts at once as a bulk request if the two agreed it, and the PSP then sends a separate request for each IBAN, each with its own answer. That customer-side bulk request is a scheme arrangement and is not the law's opt-out for a business sending a package of payment orders, which the linked IPR rule covers. Text fields have fixed maximum lengths: 140 characters for the payee name and for the name returned with a close match, 256 for an identification code, and a single entry of up to 140 for the extra account detail (AT-C007, used for example for a sub-account).",
+  "rests_on": "rule",
+  "facet": "limits",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc218-23-vop-scheme-rulebook-2026-v1-1",
+      "section": "sections 1.4, 3.2, 3.5.1 (DS-01), 3.5.2 (DS-02) and attribute AT-C007"
+    },
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+      "section": "sections 2.1, 3.1, 4.1.2.2, 4.1.3.3, 4.2.1, 4.2.4 and 4.4.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.regulation-260-2012-consolidated-2024-04-08",
+      "section": "as amended by Regulation (EU) 2024/886, Article 5c(6)"
+    },
+    {
+      "type": "about",
+      "to": "sepa-sct-inst:msg.vop-request"
+    },
+    {
+      "type": "binds",
+      "to": "sepa-sct-inst:role.vop-requesting-psp"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:rule.consumer-law-the-right-to-be-warned-before-paying-ipr"
+    }
+  ],
+  "basis": {
+    "sources": "EPC218-23 VOP Scheme Rulebook 2026 v1.1, sections 1.4, 3.2, 3.5.1, 3.5.2 and AT-C007, and EPC103-24 VOP Inter-PSP API Specifications 2026 v1.1.1, sections 2.1, 3.1, 4.1.2.2, 4.1.3.3, 4.2.1, 4.2.4 and 4.4.2, read 2026-10-25. The contrast with the law's package opt-out is drawn from Article 5c(6) of Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886, consolidated text of 2024-04-08, read the same day.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-09-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 by the epc-vop batch 1 drafting session from the documents named in basis, each opened and read that day. effective_since is the date rulebook 2026 v1.1 and API 2026 v1.1.1 took effect; the text types with their lengths arrived in API v1.1 (Annex B).",
+    "source_edition": "EPC218-23 VOP Scheme Rulebook 2026 v1.1 (issued 2026-03-16, effective 2026-09-20); EPC103-24 VOP Inter-PSP API Specifications 2026 v1.1.1 (issued 2026-05-04, effective 2026-09-20); Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886 (consolidated text of 2024-04-08)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc218-23-vop-scheme-rulebook-2026-v1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Sections 1.4, 3.2, 3.5.1 (DS-01), 3.5.2 (DS-02) and attribute AT-C007 support: one account number and one payee per inter-PSP request, name and identification code mutually exclusive, a customer able to give many accounts as an agreed bulk request with the PSP then sending one request for each IBAN and the same for answers, and the extra account detail for sub-accounts."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Sections 2.1, 3.1, 4.1.2.2, 4.1.3.3, 4.2.1, 4.2.4 and 4.4.2 support: the text lengths of 140 for the name and the returned name, 256 for the identification code and one entry of up to 140 for the extra detail, and refusal as a format error when name and identification code are sent together. Annex B supports the currency note that the VOP text types arrived in v1.1. Both are documents of one author, the European Payments Council, so they are two documents and not two independent witnesses."
+      },
+      {
+        "source": "sepa-sct-inst:src.regulation-260-2012-consolidated-2024-04-08",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Article 5c(6) supports the contrast the record draws: the law's opt-out is a right of users who are not consumers to switch the check off when submitting multiple orders as a package, which is not the scheme's customer bulk request. Read from the Publications Office copy saved on 2026-09-24, SHA-256 matched to the saved record."
+      }
+    ]
+  }
+}

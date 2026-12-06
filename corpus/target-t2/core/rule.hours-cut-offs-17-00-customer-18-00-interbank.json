@@ -1,0 +1,122 @@
+{
+  "uid": "target-t2:rule.hours-cut-offs-17-00-customer-18-00-interbank",
+  "id": "rule.hours-cut-offs-17-00-customer-18-00-interbank",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Euro cut-offs: customer payments at 17:00; interbank payments, liquidity transfers and ancillary system orders at 18:00",
+  "statement": "Each kind of order has its own closing time on the business day. Customer payments (pacs.008) stop at 17:00. At 18:00 RTGS stops interbank payments (pacs.009 and pacs.010, and payment returns sent as pacs.004, which the UDFS classes as interbank payments [Inference: so they follow the 18:00 cut-off]), liquidity transfers, ancillary system orders, and changes to limits and reservations. Every cut-off works the same way: new orders of that kind are refused from then on, RTGS makes one last attempt to settle the ones still queued, and rejects whatever remains, with a mandatory notice to the sender; a queued order is not kept for the next business day. On the MCA side the Guideline's schedule closes bilaterally agreed treasury management operations and central bank operations at 17:40, liquidity transfers to T2S accounts at 17:45, other liquidity transfers, most central bank operations and credit line changes at 18:00, the use of standing facilities at 18:15 and marginal lending requests by central banks at 18:40. These are planned euro times in CET or CEST; Danish krone settlement on the same platform has an earlier pattern and is outside these records.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "17:00",
+        "18:00"
+      ],
+      "timezone": "Europe/Berlin",
+      "on": "business_day",
+      "text": "Planned euro cut-offs, local time at the ECB's seat (CET or CEST): 17:00 for customer payments, 18:00 for interbank payments, liquidity transfers and ancillary system orders"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Article 10(5); Appendix V paragraph 6, rows 17:00 to 18:40"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2024-2616",
+      "section": "Annex point 1, replacement of Appendix V point 6, and Article 2(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.4.4.4.3 to 3.4.4.4.5 (Tables 17 to 20), 3.5.2 (Table 24) and 3.5.3.6 (printed pages 63 to 65, 72 and 90)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-clm-udfs-r2026-nov",
+      "section": "sections 3.4.4.2.3 and 3.4.4.4 (printed pages 67 and 71 to 73)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirements RTGS.UR.HVP.PAYT.030.030 and 030.040 in section 1.2.3.3 (printed pages 12 to 13)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-direct-debit"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.liquidity-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:exc.unsettled-at-cut-off"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 10(5) (queued orders rejected if not settled by the cut-off for their message type) and Appendix V paragraph 6, the 17:00, 17:40, 17:45, 18:00, 18:15 and 18:40 rows. Guideline (EU) 2024/2616, Annex point 1 and Article 2(2) (the table in force from 1 December 2024). T2 RTGS UDFS R2026.NOV sections 3.4.4.4.3 to 3.4.4.4.5 with Tables 17 to 20 (windows; closure to new orders; last settlement attempt; rejection; limit and reservation changes closed at 18:00), section 3.5.2 Table 24 (pacs.004 classed as an interbank payment) and section 3.5.3.6 (rejection at the end of a settlement window; mandatory notification). T2 CLM UDFS R2026.NOV section 3.4.4.2.3 (Cut-off for CLM RTS at 18:00) and section 3.4.4.4 (18:15 and 18:40 cut-offs). T2 RTGS URD R2026.NOV requirements RTGS.UR.HVP.PAYT.030.030 and 030.040. All read 2026-10-24.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2024-12-01",
+    "effective_to": null,
+    "effective_note": "2024-12-01 is the date from which the euro area central banks apply Guideline (EU) 2024/2616 (its Article 2(2)), which put in place the Appendix V table cited. The table in force from 2023-03-20 was not read, so whether these times also held before 2024-12-01 is not checked here. On the last business day of a minimum reserve maintenance period the 18:15 and 18:40 cut-offs are 15 minutes later (Appendix V notes).",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; Guideline (EU) 2024/2616 (OJ L, 4.10.2024); T2 RTGS UDFS R2026.NOV (11 September 2026); T2 CLM UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read at the Publications Office copy of the same CELEX text because EUR-Lex gave an empty reply to a plain request. Annex I Part III Article 10(5) supports queued orders being rejected when they cannot settle by the cut-off for their message type. Appendix V point 6 rows support the 17:00 cut-off for customer payment orders on RTGS DCAs, the 18:00 cut-off for interbank payment orders, liquidity transfer orders and AS transfer orders, and on the MCA side 17:40 for bilaterally agreed treasury operations and central bank operations, 17:45 for liquidity transfers to T2S accounts, 18:00 for other liquidity transfers, central bank operations other than standing facilities and credit line changes, 18:15 for standing facilities and 18:40 for marginal lending by central banks. Appendix V point 5 and the CLM and RTGS UDFS give CET or CEST local time at the ECB seat. The paragraph 6 table is marked as inserted by the 2024 amendment. Guideline and UDFS are two documents of one authority."
+      },
+      {
+        "source": "target-t2:src.ecb-guideline-2024-2616",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read at the Publications Office copy of CELEX 32024O2616. Annex point 1(c) replaces Appendix V point 6 with the table whose 17:00, 17:40, 17:45, 18:00, 18:15 and 18:40 rows match the record, and Article 2(2) has the central banks apply it from 1 December 2024, which supports the record effective date. The table in force before that date was not read, so earlier validity is not checked, as the record says."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.4.4.4.3 to 3.4.4.4.5 with the process tables (printed pages 63 to 65) support a 17:00 CET planned cut-off for customer payment orders, an 18:00 CET planned cut-off for interbank payments, liquidity transfers, AS transfer orders and limit and reservation changes, new orders refused after a cut-off, one last settlement attempt, and rejection of what remains. Page 63 also supports the earlier euro-versus-krone pattern the record leaves out of scope. Section 3.5.2 table of order types (page 72) supports the pacs.004 return and the pacs.010 debit being classed as interbank payments, so the 18:00 placement of a return is the record own marked inference. Section 3.5.3.6 (page 90) supports the mandatory rejection notice to the sender. Section 3.4.2 and 3.4.4 notes (pages 51 to 52) support times as planned, indicative CET or CEST."
+      },
+      {
+        "source": "target-t2:src.t2-clm-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 3.4.4.2.3 (printed page 67) supports the planned 18:00 CET CLM cut-off for liquidity transfers by account holders and central bank operations other than standing facilities, credit line changes and connected payments. Section 3.4.4.4 (pages 71 to 73) supports the planned 18:15 CET general cut-off for standing facilities and the 18:40 CET cut-off for central bank marginal lending requests, both 15 minutes later on the last day of the minimum reserve maintenance period."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Requirements RTGS.UR.HVP.PAYT.030.030 and 030.040 in section 1.2.3.3 (printed pages 12 to 13) support separate customer and interbank end-of-day cut-offs, new orders being accepted only before the relevant cut-off, and queued orders being rejected if unsettled when it arrives. The URD sets no clock times, which come from the Guideline and the UDFS. The URD is a further ECB document, not an independent witness."
+      }
+    ]
+  }
+}

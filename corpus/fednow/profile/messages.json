@@ -1,0 +1,77 @@
+{
+  "uid": "fednow:messages",
+  "id": "messages",
+  "rail": "fednow",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages does this rail use, and which are payments?",
+  "statement": "FedNow runs on ISO 20022 with Federal Reserve usage guidelines, and every message except two ping messages must be cryptographically signed. Only three messages move money: pacs.008, pacs.004 and pacs.009. Everything else, including the return request and the request for payment, is a nonvalue message that creates no accounting entry. Which messages a bank must handle depends on its participation type, and a message its profile prohibits will not reach it.",
+  "rules": [
+    "fednow:rule.messages-standard",
+    "fednow:rule.messages-value-messages",
+    "fednow:rule.messages-nonvalue-messages",
+    "fednow:rule.messages-status-which-is-not-a-message-type",
+    "fednow:rule.messages-exception-and-enquiry-messages",
+    "fednow:rule.messages-request-for-payment-messages",
+    "fednow:rule.messages-system-and-reporting-messages",
+    "fednow:rule.messages-what-a-profile-makes-mandatory",
+    "fednow:rule.messages-signing-and-uniqueness-are-conditions-of",
+    "fednow:rule.messages-apis-alongside-the-messages",
+    "fednow:rule.messages-the-message-specifications-themselves-are-not"
+  ],
+  "exceptions": [
+    "camt.029 does duty for three different conversations: the return request response, the RFP cancellation response and the information request response. Its code set differs by use.",
+    "A liquidity management transfer has no request for confirmation and no response message, so the receiving bank never answers a pacs.009; it is returned by a new pacs.009, never by a pacs.004.",
+    "To the receiving bank, the Advice of Credit for an instant payment is the Reserve Bank's own payment order: Operating Circular 8 gives it that status, and it repeats the contents of the request for confirmation that came before it.",
+    "The service does not process an admi.002 sent to it by a participant; a participant needing to reject a FedNow message must telephone the Support Center.",
+    "Zero dollar RFP is a market practice built on pain.013 and pain.014 with only ACTC and RJCT used in response; its guide sits on MyStandards and was not read."
+  ],
+  "applies_to": "All messaging on the FedNow Service, by any participation type, over MQ or API.",
+  "caveat": "This lists the messages and what they are for. It does not list the reason codes any of them may carry. Those live in the ISO 20022 Message Specifications on MyStandards and in Appendix D of the Operating Procedures, which is redacted as confidential in the public version. Nine FedNow codes are public and are named in Orca's FedNow rail brief (the rail's unpublished planning brief); the rest are not, and an ISO code valid elsewhere is not valid on FedNow unless the FedNow specifications permit it.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:limits"
+    }
+  ],
+  "basis": {
+    "sources": "FedNow Service Operating Procedures April 2026 version 3.6, public version, sections 7, 13, 15, 16 and Appendices A and F, read. Operating Circular 8 effective 2026-04-01 sections 2, 9.1, 9.5, 9.7, 9.8 and Appendix E, read. Restated 2026-10-10 under the cite-do-not-reproduce rule: detail lines 2 and 8 and exception 2 tracked the clause order, or listed items in the order, of Operating Circular 8 effective 2026-04-01 (sections 2.29, 9.1.13, 9.5 and 9.8.2) or the Operating Procedures April 2026 version 3.6 section 7.a, fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. The other lines, which list message names, statuses and participation types as facts, were read beside their sections and judged Orca's own structure. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Operating Circular 8 effective 2026-04-01 with Operating Procedures April 2026 version 3.6. New features have brought new messages and codes between versions, so the message set is checked against the current Operating Procedures rather than assumed stable.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read sections 7, 13, 15, 16 and Appendices A and F after the 2026-10-10 restatement. Supports the signing exception for two pings, the three value messages, camt.029 serving three conversations, admi.002 from a participant not being processed by the service, the zero dollar RFP practice using ACTC and RJCT, and the pacs.009 return by a new pacs.009."
+      },
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read sections 2.29, 9.5, 9.7.3, 9.8.1 and 9.8.2. Supports nonvalue messages creating no accounting entry, the Advice of Credit being the Reserve Bank's payment order repeating the request for confirmation, and no request for confirmation or response for liquidity management transfers."
+      },
+      {
+        "source": "fednow:src.frbservices-fednow-and-iso-20022",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read the page on 2026-10-10. Supports ISO 20022 as the FedNow message standard and the specifications being reached through a MyStandards account."
+      },
+      {
+        "source": "fednow:src.frbservices-fednow-devrel",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read the page on 2026-10-10. Supports technical and service information being held in a credentialed participant resource, which is why reason code lists are not public."
+      }
+    ]
+  }
+}

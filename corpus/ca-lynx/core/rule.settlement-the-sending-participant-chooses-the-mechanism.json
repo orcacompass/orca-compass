@@ -1,0 +1,81 @@
+{
+  "uid": "ca-lynx:rule.settlement-the-sending-participant-chooses-the-mechanism",
+  "id": "rule.settlement-the-sending-participant-chooses-the-mechanism",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "The sending participant chooses the settlement mechanism for each payment",
+  "statement": "Lynx has several settlement mechanisms, each funded on its own and run independently, and the sending participant decides which one settles each payment, taking account of how each is configured. It names the mechanism in the payment message's LocalInstrument element: 1 for the Urgent Payment Mechanism, 2 for the Liquidity Savings Mechanism (optionally followed by a priority), R for the Reserved Collateral Mechanism, and in Settlement Window 2 only 1, which then means the Real-Time Settlement Mechanism; any other value is rejected. The receiving participant is paid into its own account for the same mechanism. A participant may move liquidity between its mechanisms, except into or out of the Reserved Collateral Mechanism, but settlement instructions cannot be moved from one mechanism to another.",
+  "rests_on": "law",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+      "section": "s.27(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+      "section": "ss.10, 11"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+      "section": "Lynx Message Requirements, Request PayLoad"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.reserved-collateral-payment"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9 s.27(2); Lynx Rule 8 ss.10, 11; TSP-005 Lynx Message Requirements, Request PayLoad, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 27(2) supports that the sending participant must designate in the payment message the settlement mechanism to be used. Section 23(1) supports the exclusion of the reserved collateral account from participant-instructed transfers between mechanisms."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 10 supports several mechanisms funded and run independently, liquidity (not instructions) being transferable between them, subject to the RCM limit in section 18(b); section 11 supports that the sending participant chooses the mechanism for each obligation having regard to its configuration, and the receiver is credited in its account for the mechanism chosen."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "The Request PayLoad section and the LocalInstrument validation row support the values 1, 2 and R for the UPM, LSM and RCM in Settlement Window 1 with an optional priority after the 2, only the value 1 (to the RTM) in Settlement Window 2, and rejection of any other or missing value."
+      }
+    ]
+  }
+}

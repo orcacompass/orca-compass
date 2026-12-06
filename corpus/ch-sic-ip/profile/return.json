@@ -1,0 +1,84 @@
+{
+  "uid": "ch-sic-ip:return",
+  "id": "return",
+  "rail": "ch-sic-ip",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can a receiving bank send a settled SIC instant payment back, and how?",
+  "statement": "Yes. The receiving bank sends an IP return (pacs.004), which the SIC IP service settles as a new transaction from its IP settlement account to the original sender's bank, with no accept-or-reject step on the other side. A return may answer a return request or be sent unasked, and it may carry any ISO return reason. No public source read sets a deadline.",
+  "rules": [
+    "ch-sic-ip:rule.return-the-message",
+    "ch-sic-ip:rule.return-how-it-settles",
+    "ch-sic-ip:rule.return-with-or-without-a-request",
+    "ch-sic-ip:rule.return-reasons-it-may-carry",
+    "ch-sic-ip:rule.return-deadline"
+  ],
+  "exceptions": [
+    "A payment the receiving bank does not want is normally refused inside the seconds before settlement with a negative feedback (NEG002), so it never needs returning; the return is for money already settled (IP Status Report (pacs.002) v2.3, section 3.1.4).",
+    "An IP return is a new settled payment and final like any other SIC payment; a mistaken return is undone only by another payment (SNB Report and Disclosure Report 2025, chapter 2 'Settlement finality').",
+    "Whether the CHF 20,000 per payment limit the SNB reports also caps IP returns is not stated in public sources. [Unverified]",
+    "From 2026-11-13 IP Returns v2.4 applies; its reason code rules are the same (IP Returns (pacs.004) v2.4, 27 February 2026, reason code element)."
+  ],
+  "applies_to": "returns of settled Swiss franc instant customer payments between participants in the SIC IP service",
+  "caveat": "A return moves money back but carries no rights of its own; whether the original payer gets the money depends on its bank, and on the receiving bank having chosen to return it.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:messages"
+    }
+  ],
+  "basis": {
+    "sources": "SIX Interbank Clearing Implementation Guidelines SIC IP Service release 5.2 (in force from 21 November 2025): IP Returns (pacs.004) v2.3, change history, chapter 2, sections 3.1, 3.2 and 3.10 and reason elements; IP Status Report (pacs.002) v2.3 sections 3.1.1 to 3.1.5. Release 5.3 IP Returns (pacs.004) v2.4 compared. SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapter 2. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail line Reasons it may carry tracked the source's wording or clause order and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when IP Returns v2.3 took effect. Returns without a prior request and the open reason list came with guideline version 2.2 for release 5.1, published 2024-02-28; the go-live date of release 5.1 was not read. IP Returns v2.4 applies from 2026-11-13 with unchanged reason rules.",
+    "source_edition": "SIX SIC IP Implementation Guidelines release 5.2 (pacs.004 v2.3; pacs.002 v2.3); release 5.3 pacs.004 v2.4; SNB Report on the SIC System and Disclosure Report 2025 (May 2026)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "IP Returns (pacs.004) v2.3 supports the restated Reasons it may carry line: any ISO external code is allowed, a return at the original creditor's request must use CUST without service validation, and FOCR and NARR both require additional information, FOCR carrying the return request's identification. Its change history entry for v2.2 (release 5.1) supports returns without a prior request, and section 3.2 the return type IPCRTN. IP Status Report (pacs.002) v2.3 sections 3.1.1, 3.1.3 and 3.1.5 support the settlement line: an IP return is acknowledged by the receiving participant with a plain OK acknowledgement, positive and negative feedback applying only to customer payments, and the sender gets an execution confirmation after settlement; section 3.1.4 supports the first exception on negative feedback before settlement. That the receiving bank therefore cannot refuse a return is marked as an inference in the record. No deadline for a return was found."
+      },
+      {
+        "source": "ch-sic-ip:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Chapter 2 (settlement finality) supports the second exception: an instant payment, a return included, is settled individually, irrevocably and with finality once the debit is made, so a mistaken return can only be undone by another payment. The report states no deadline for a return."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "IP Returns (pacs.004) v2.4 of 27 February 2026, valid from 13 November 2026, supports the third exception: its return reason code element keeps the rules of v2.3 (any ISO code, FOCR and NARR with additional information, CUST for a return at the original creditor's request, not validated)."
+      }
+    ]
+  }
+}

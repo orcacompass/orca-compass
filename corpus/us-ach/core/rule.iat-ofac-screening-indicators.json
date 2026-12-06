@@ -1,0 +1,77 @@
+{
+  "uid": "us-ach:rule.iat-ofac-screening-indicators",
+  "id": "rule.iat-ofac-screening-indicators",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Where the OFAC screening indicators sit in an IAT",
+  "statement": "The IAT entry detail record has two OFAC screening indicator fields: field 10, the Gateway Operator indicator, and field 11, the secondary indicator, which Nacha assigns to a third-party service provider and the 2008 summary to a correspondent bank. When used, each reads 1 for a possible sanctions match and 0 for none. Nacha calls both optional for inbound IAT, though the Federal Reserve fills field 10 on the inbound items it handles as FedGlobal gateway [Unverified: the Federal Reserve FAQ says gateway operators are required to screen incoming IAT, which reads stricter than Nacha's optional]. Nacha's FAQ advises that an RDFI should not change or write over an indicator already filled (advice, not a stated mandate), and a 0 does not relieve it of its own screening.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-iat-faqs",
+      "section": "Format Questions and OFAC Questions: where the OFAC screening indicator is located, and the role of a gateway operator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-faqs-2021-03-09",
+      "section": "questions 65, 99 and 106"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-executive-summary-2008-07-31",
+      "section": "page 3"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-ofac-screening-duties"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from the public sources its sourced_from links name, each opened and read that day; the Nacha Operating Rules themselves were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2009-09-18",
+    "effective_to": null,
+    "effective_note": "IAT rules in force since 2009-09-18, per Nacha's 2008 executive summary; no later change to this point identified in the sources read.",
+    "source_edition": "Nacha IAT FAQs (web page dated 2021-05-19; PDF revised 2021-03-09), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Question 65 puts the Gateway Operator indicator in field 10 and the secondary indicator in field 11, run by a third-party service provider, calls both optional for inbound IAT, gives 0 for clean and 1 for suspect, and says the Federal Reserve fills field 10 for inbound IAT through its FedACH International service. The same answer says a filled indicator should not be changed or written over by the RDFI (advice, not a mandate), and that a cleared suspect item is documented and retained. Question 99 says the indicator is an alert and the RDFI should still screen; question 106 leaves further review of a 0 to the institution's own judgment while strongly recommending that all incoming IAT be examined."
+      },
+      {
+        "source": "us-ach:src.frb-iat-faqs",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The Format Questions and OFAC Questions name field 10 of the entry detail record as the Gateway Operator indicator and field 11 as the secondary indicator. The OFAC answer on the gateway operator role states that gateway operators are required to screen all incoming IAT and flag each with 1 or 0, which reads stricter than Nacha's optional, as the statement's bracketed note says; the FedACH answers say the Federal Reserve screens only IAT through its FedGlobal service as gateway operator and fills field 10 without holding or rejecting any item. The RDFI keeps its own OFAC due diligence."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-executive-summary-2008-07-31",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Page 3 describes two optional OFAC screening indicators, one conveying a Gateway Operator's screening result and the other a correspondent bank's, and tells institutions to be ready by 2009-09-18, matching the effective date recorded. The Nacha IAT FAQ assigns field 11 to a third-party service provider; the two descriptions of the secondary indicator differ in wording, as the statement says."
+      }
+    ]
+  }
+}

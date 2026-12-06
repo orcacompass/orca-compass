@@ -1,0 +1,118 @@
+{
+  "uid": "paypal:messages",
+  "id": "messages",
+  "rail": "paypal",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What interface carries PayPal dispute information, and what does it hold?",
+  "statement": "Dispute information reaches a merchant through PayPal's own Disputes REST API (paths under /v1/customer/disputes) or through the Resolution Center web pages. PayPal publishes the API as an OpenAPI file in its own GitHub repository under the Apache License 2.0; the repository holds version 1.11 and the developer site serves 1.12. Each dispute object carries one of ten reason values, a channel saying where the buyer went, a lifecycle stage, an overall status, response deadlines, and, for card cases, the issuer's own reason code.",
+  "rules": [
+    "paypal:rule.messages-reason-values",
+    "paypal:rule.messages-channel",
+    "paypal:rule.messages-lifecycle-stage",
+    "paypal:rule.messages-status-state-and-outcome",
+    "paypal:rule.messages-deadlines-and-card-codes",
+    "paypal:rule.messages-seller-actions-and-evidence"
+  ],
+  "exceptions": [
+    "Creating, settling and changing the status of a dispute through the API is possible only in the sandbox; in live use merchants respond to disputes buyers create (Disputes 1.11, info description; PayPal developer guide, Disputes lifecycle stages reference).",
+    "The card network messages that carry a chargeback, and the ACH messages behind a bank reversal (the guide's term is an ACH return), belong to those rails; PayPal relays their outcome in its own format. Whether a reversal on any other bank rail, SEPA Direct Debit for one, reaches the Disputes API in the same way is not shown by the sources read [Unverified].",
+    "The developer site's Terms of Service and Developer Agreement were not read; the Apache License 2.0 covers the specification files in the repository, not PayPal's agreements or guide pages."
+  ],
+  "applies_to": "PayPal's Disputes API and Resolution Center, as the developer guide frames them for direct merchants and for connected integrations in which the merchant is the party handling disputes. The sources read name no country or region list, so how far they reach by country is not stated [Unverified].",
+  "caveat": "The same reason value labels both a PayPal claim and a card chargeback or bank reversal; read dispute_channel before acting on a reason.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_RECEIVED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:UNAUTHORISED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:CREDIT_NOT_PROCESSED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:DUPLICATE_TRANSACTION"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:INCORRECT_AMOUNT"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:PAYMENT_BY_OTHER_MEANS"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:CANCELED_RECURRING_BILLING"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:PROBLEM_WITH_REMITTANCE"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:OTHER"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json; repository https://github.com/paypal/paypal-rest-api-specifications, last pushed 2026-04-07, LICENSE file Apache License 2.0), schemas compared by script; Disputes v1 schema served at https://developer.paypal.com/api/customer-disputes/v1/schema.json, Disputes 1.12, compared by script; PayPal developer guide pages Disputes lifecycle stages reference and Dispute reasons and evidence (https://developer.paypal.com/disputes/disputes-lifecycle.md and /disputes/reasons-evidence.md, undated); the Resolution Center and Disputes API options are from the developer guide Disputes Overview (https://developer.paypal.com/disputes/overview.md, read 2026-10-21 by the batch RC-paypal-1 fixer). Enum values are given as PayPal writes them; nothing else is quoted. Restated 2026-10-21 (batch RC-paypal-1): the earlier first sentence, that PayPal uses no ISO 20022 or ISO 8583 messages toward its users, was dropped because none of these sources says it (an absence from an interface file does not prove it). Restated 2026-10-22 (batch DR2-paypal): the words all regions were removed from applies_to, since the Overview, the lifecycle and reasons-evidence pages and both specification files give no country scope; the SEPA mention in the second exception was narrowed to the ACH return the Overview names (a SEPA Direct Debit link would need a source such as the Ireland User Agreement's SEPA Direct Debit paragraphs, not cited here). Not yet re-checked by a validator. Medium because the web-page option rests on a public_primary guide page and the licence on the repository's LICENSE file; the enumerated values come from PayPal's own interface definition.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-07",
+    "effective_to": null,
+    "effective_note": "Dated from the last push to PayPal's specification repository (2026-04-07), which holds Disputes 1.11; the developer site served Disputes 1.12 on 2026-09-19 with the same ten reason values and the same channel and stage values. The date each value first appeared is unknown.",
+    "source_edition": "Disputes 1.11 (repository); Disputes 1.12 (served); developer guide as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Reread 2026-10-22. Info version is 1.11; the paths all sit under /v1/customer/disputes. The reason enum holds ten values (including PROBLEM_WITH_REMITTANCE and OTHER); channel holds INTERNAL, EXTERNAL and ALERT; lifecycle stage holds four values; the status enum is separate from the dispute_state enum. The dispute object carries buyer and seller response due dates and an external reason code that the spec ties to card chargebacks and limits to unbranded transactions, so the statement's card-case wording is a loose fit on that limit. The info text says live merchants only respond to buyer-created disputes while creation and settlement are sandbox cases. The repository LICENSE file is Apache 2.0 and the GitHub API shows a last push of 2026-04-07. The spec says nothing on country or region scope and nothing on SEPA."
+      },
+      {
+        "source": "paypal:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Reread 2026-10-22. Confirms the two management options, a web dashboard called Resolution Center and a Disputes API. Its note scopes the guide to direct merchants and to connected integrations where merchants handle disputes and carry liability, and it names no country list, so dropping the all regions wording is right. It describes external disputes as bank or issuer matters where PayPal only passes information and evidence along, lists a chargeback and a bank reversal (called an ACH return) as the external types, and names no SEPA reversal, which supports the narrowed exception and its unverified flag."
+      },
+      {
+        "source": "paypal:src.paypal-developer-guide-disputes-lifecycle",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Reread 2026-10-22. Confirms the lifecycle stage field takes the four values the record lists and that the guide's chargeback stage is a PayPal claim stage, not a card chargeback, which is why the record tells readers to read the channel. A note on the page limits settling, creating and status-changing a dispute to the sandbox. The page gives no country scope."
+      },
+      {
+        "source": "paypal:src.paypal-disputes-schema-served-1-12",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Reread 2026-10-22. Info version is 1.12 and the paths are the same /v1/customer/disputes set. The reason, channel, lifecycle stage, status and dispute_state enums are identical to the repository file, which supports the record's statement that the served version adds no new values in those enums."
+      }
+    ]
+  }
+}

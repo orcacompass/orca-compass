@@ -1,0 +1,93 @@
+{
+  "uid": "us-ach:rule.noc-originator-applies-the-change",
+  "id": "rule.noc-originator-applies-the-change",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "The Originator applies an NOC within 6 banking days or before the next entry",
+  "statement": "An Originator must make the change an NOC asks for within 6 banking days of receiving the change information, or before it sends the next entry to that account, whichever comes later. Jefferson Bank adds that an Originator of a single entry payment need not make the change. The sources disagree on the edges: CBS Bank says whichever is earlier, and Bank of North Dakota gives 3 banking days.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "parameters": {
+    "time_window": {
+      "count": 6,
+      "unit": "banking_day",
+      "from": "receipt",
+      "text": "6 banking days after receiving the NOC, or before the next entry if that is later"
+    }
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.fhb-ach-noc-reason-codes",
+      "section": "introductory paragraph, citing Nacha rules subsection 2.11.1"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+      "section": "Notification of Change (NOC), page 15"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+      "section": "originator responsibilities"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "Notifications of Change introduction, which says whichever is earlier"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+      "section": "notification of change, which says three banking days"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.messages-correcting-the-data-rather-than-the-payment"
+    }
+  ],
+  "basis": {
+    "sources": "First Hawaiian Bank and Jefferson Bank state 6 banking days or the next entry, whichever is later; Popular Bank states 6 banking days or before another entry without saying which governs; CBS Bank says whichever is earlier; Bank of North Dakota says 3 banking days. Read 2026-09-19. The majority reading is taken and the disagreement is kept in the statement.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notification of Change section on page 15 read. Supports the main rule of six banking days from receipt or before the next entry, whichever is later, and the point that an Originator of a single-entry payment is not required to make the change."
+      },
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Originator responsibilities and Notification of Change paragraph read. Supports the six banking day period and the alternative of acting before another entry is sent; the guide does not say whether the earlier or later of the two governs."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notifications of Change introduction read. Supports the stated disagreement in the record: this guide gives six banking days or before the next entry but takes whichever is earlier, where the Jefferson Bank guide takes whichever is later."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notification of change section read. Supports the stated disagreement in the record: this overview gives three banking days, taken with whichever is later, against the six banking days in the other guides."
+      }
+    ]
+  }
+}

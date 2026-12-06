@@ -1,0 +1,67 @@
+{
+  "uid": "uk-bacs:exc.reversal",
+  "id": "exc.reversal",
+  "rail": "uk-bacs",
+  "class": "Exception",
+  "name": "Reversal of a processed item",
+  "summary": "A participant intervention that takes back an item already processed. The service user's PSP enters the reversal in the Process and Exceptions Management tool, usually on day two of the cycle, and Bacs outputs an offsetting item to the destination PSP: a credit reversed as a debit or the reverse, with an error code that separates an ordinary reversal from a same day one. A same day reversal is held to the last file so it can still be withdrawn.",
+  "money_moves": true,
+  "outcome": "The destination PSP receives an offsetting item. For a same day reversal it is expected to match the reversal to the original and apply neither to its customer's account.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-bacs:role.direct-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-bacs:role.direct-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-bacs:role.sponsoring-psp"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.reversal-is-a-participant-intervention"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.payuk-bacs-system-principles-v18",
+      "section": "section 6, Processing Instructions"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-iso20022-translation-guide",
+      "section": "section 7.3.2"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs System Principles v18 section 6; ISO 20022/Bacs Translation Guide section 7.3.2 (2017). Both read 2026-10-16. Whether the 2017 error codes Q and R are still current is not shown by any later public document.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "Bacs System Principles v18 (2 January 2026); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 6, Processing Instructions, supports that a reversal is one of four participant interventions and takes back a submission component already processed, and that participants enter such instructions in the Process and Exceptions Management tool through the Payment Services Website. Version 18, January 2026. It gives no day or error codes."
+      },
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 7.3.2 of the version 1.1 guide (29 November 2017) supports the rest: the service user's PSP triggers a reversal from the exceptions tool, typically on day two; Bacs outputs an offsetting item with the transaction code changed (credits become debit code 17, debits become credit code 99); two types exist, signalled by an error code in field 12, ordinary and same day; and same day reversals are held to the last file so they can still be withdrawn. Whether the 2017 error codes are current is not shown by any later text."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

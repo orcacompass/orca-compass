@@ -1,0 +1,62 @@
+{
+  "uid": "us-ach:rule.noc-odfi-passes-it-on-within-2-banking-days",
+  "id": "rule.noc-odfi-passes-it-on-within-2-banking-days",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "The ODFI passes an NOC to the Originator within 2 banking days",
+  "statement": "An ODFI that receives an NOC must give the Originator the change information within 2 banking days of the NOC's settlement date.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "parameters": {
+    "time_window": {
+      "count": 2,
+      "unit": "banking_day",
+      "from": "settlement_date",
+      "text": "2 banking days after the settlement date of the NOC"
+    }
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+      "section": "Notification of Change (NOC), page 15"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "Notifications of Change introduction"
+    }
+  ],
+  "basis": {
+    "sources": "Jefferson Bank Obligations of Originators (March 2022) states the 2 banking days from the NOC's settlement date; CBS Bank (March 2025) states two days without saying from when. Read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notification of Change section on page 15 read. Supports the record in full: the ODFI reports NOC information to the Originator within two banking days counted from the settlement date of the NOC."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notifications of Change introduction read. Supports the two-day period for the ODFI to pass the information to the Originator; the guide does not say what the period runs from, so the settlement-date anchor rests on the Jefferson Bank guide."
+      }
+    ]
+  }
+}

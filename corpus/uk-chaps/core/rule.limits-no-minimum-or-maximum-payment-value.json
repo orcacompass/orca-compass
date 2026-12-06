@@ -1,0 +1,70 @@
+{
+  "uid": "uk-chaps:rule.limits-no-minimum-or-maximum-payment-value",
+  "id": "rule.limits-no-minimum-or-maximum-payment-value",
+  "rail": "uk-chaps",
+  "class": "Rule",
+  "name": "CHAPS sets no minimum or maximum value for one payment",
+  "statement": "The Bank's CHAPS page states that a CHAPS payment has neither a floor nor a ceiling on its value, and the Reference Manual's tests for whether a payment can enter CHAPS (the payment specification, no attached condition, both ends registered as Direct Participants in the Swift closed user group, and a sender that is not suspended or excluded) say nothing about size. The Bank describes CHAPS as a sterling system for large wholesale payments and for time-critical smaller ones such as the money for a property purchase. [Inference: a payment may still be held back by a sender's own limits, checks or liquidity, which the Reference Manual mentions only in passing in section 36.7; no source read says so as a rule about value.] The Operational Reference Manual, which Orca did not read, may hold operating limits that Orca cannot see.",
+  "rests_on": "guidance",
+  "facet": "limits",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-chaps-web-page",
+      "section": "How does CHAPS work?; What are the benefits of CHAPS payments?"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+      "section": "9.1"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-chaps:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-chaps:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-chaps:txn.cover-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:rule.system-value-ceiling-one-million"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:limits"
+    }
+  ],
+  "basis": {
+    "sources": "Bank of England CHAPS page (last updated 17 August 2026), How does CHAPS work?; What are the benefits of CHAPS payments?; CHAPS Reference Manual (30 June 2026), 9.1, read 2026-10-31. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-30",
+    "effective_to": null,
+    "effective_note": "2026-06-30 is the date of the Reference Manual version read. Its change control register says that version changed only sections 33 to 35 and three glossary terms, so the wording of the provisions cited here is older; the register does not date each section, so when each first applied is [Unverified]. The Bank's CHAPS page is a live page; the text read says it was last updated 17 August 2026. The statement that the Reference Manual holds no value limit rests on reading its eligibility test in section 9.1 and its participant duties; the User Documents were not available.",
+    "source_edition": "Bank of England CHAPS web page, last updated 17 August 2026; CHAPS Reference Manual, version 30 June 2026 (DocID E#00094); all read 2026-10-31",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-chaps:src.boe-chaps-web-page",
+        "checked_on": "2026-11-01",
+        "checked_by": "Sonnet 5.5 validator 2026-11-01",
+        "notes": "The Bank CHAPS page (last updated 17 August 2026) supports the statement that CHAPS has no minimum or maximum payment limit and the description of CHAPS as a sterling same-day system for high-value wholesale payments and time-critical lower-value ones such as a property deposit. The sender-holds-back sentence is marked as Orca inference and is not claimed from this source."
+      },
+      {
+        "source": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+        "checked_on": "2026-11-01",
+        "checked_by": "Sonnet 5.5 validator 2026-11-01",
+        "notes": "Section 9.1 supports the four eligibility tests listed (payment specification, not a conditional payment, both ends registered as Direct Participants in the Swift closed user group, sender not suspended or excluded) and that none of them concerns size. Section 36.7 mentions internal verification checks only; the sentence about a sender holding a payment back is marked as Orca inference."
+      }
+    ]
+  }
+}

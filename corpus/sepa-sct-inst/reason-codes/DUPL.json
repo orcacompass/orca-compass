@@ -1,0 +1,118 @@
+{
+  "uid": "sepa-sct-inst:DUPL",
+  "id": "DUPL",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Duplicate sending (recall reason)",
+  "group": "administrative",
+  "summary": "The Originator or Originator PSP found that a settled SCT Inst Transaction was sent twice and recalls the duplicate.",
+  "triggers": [
+    "A technical or human error at the Originator or Originator PSP produced a duplicate transaction that settled"
+  ],
+  "actions": [
+    "Originator PSP: send the recall within 10 Banking Business Days of the execution date",
+    "Originator and Originator PSP: put controls in place so duplicates are not created or exchanged again"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A second recall for the same initial SCT Inst Transaction is barred: the rulebook allows one recall per transaction and, once the Beneficiary PSP has responded, bars the Originator PSP from sending another recall on it. Where the Beneficiary PSP has not responded when the 15 Banking Business Days have run, the Originator PSP may send a Request for Status Update instead, which is not a new recall (EPC004-16 2025 v1.2 section 4.3.2.2, CT-02.07)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "A recall is a request: the Beneficiary PSP may answer no, and may charge a fee on a positive answer (EPC004-16 2025 v1.1 section 4.3.2.2). The Originator PSP may refuse the Originator's recall request if the reason does not fit or the period has passed (CT-02.01R). A duplicate caught before settlement is rejected with AM05.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.response-to-a-recall"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.originator-psp-on-its-own-initiative-or-at-the-originators-request",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.recall-within-10-banking-business-days-of-execution",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.response-to-a-recall-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.2"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AM05"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:TECH"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:FRAD"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:FOCR"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for DUPL; EPC004-16 2025 v1.1 section 4.3.2.2 and CT-02.01 to CT-02.07 (recall reasons, 10 Banking Business Days or 13 months, one recall, 15 Banking Business Day answer), 4.6.1 AT-R051 and AT-R057; chapter 7 (Banking Business Day is a T2 day).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms DUPL as one of the three recall reasons (AT-R051, 'Duplicate sending') and the 10 Banking Business Day window, one-recall rule and 15 Banking Business Day response deadline in section 4.3.2.2. Does not address a duplicate caught before settlement, which the record correctly routes to AM05 instead."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read section 4.3.2.1 opening, section 4.3.2.2 with steps CT-02.00 to CT-02.07, section 4.6.1 AT-R051 and the chapter 7 Banking Business Day entry. Supports, in the record's order: duplicate sending as one of the three recall grounds; the originator PSP sending within 10 Banking Business Days of the execution date; the originator PSP's right to turn down the originator's request outside the ground or window (CT-02.01R); a recall being a request the beneficiary PSP may refuse, with a fee allowed only on a positive answer; one recall per transaction, none after an answer, and a Request for Status Update as the separate step after 15 Banking Business Days without an answer; and a reject as the outcome when a transaction is not accepted for execution."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read the section 3 entries for DUPL and AM05. DUPL supports the meaning, the recall classification, the trigger (the originator or its PSP finds a duplicate it caused) and the action (put prevention measures in place). AM05 supports the caveat's pairing of a duplicate caught as a reject with that code. Windows and retry rest on the rulebook."
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "uid": "nct-inst:recall",
+  "id": "recall",
+  "rail": "nct-inst",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can the sender get an NCT Inst payment back, and who decides?",
+  "statement": "The sender can ask, but the receiving side decides. There are two routes. A Recall is the Originator PSP's tool for three grounds only: a duplicate or a technical fault, within 10 Banking Business Days, or a fraudulently originated payment, within 13 months. A Request for Recall by the Originator (RFRO) covers everything else the customer wants undone, such as a wrong account or a wrong amount, within 13 months. In both, the Beneficiary PSP has 15 Banking Business Days to answer, the answer may be no, and each payment gets one attempt of each kind; local law or community practice may shorten the day counts. The NPC's country table shows how far that happens: Denmark keeps the rulebook's periods for TIPS DKK instant payments, and separately accepts recalls for duplicates and technical errors automatically under a community rule; Norway points to a three working day statutory correction right for a PSP's own errors; Sweden names no law, and its three day practice covers only corrections in its Dataclearing system, with no Swedish best practice for recalls by an Originator PSP.",
+  "rules": [
+    "nct-inst:rule.recall-recall-the-originator-psps-tool",
+    "nct-inst:rule.recall-recall-windows",
+    "nct-inst:rule.recall-how-the-beneficiary-psp-handles-a-recall",
+    "nct-inst:rule.recall-rfro-the-customers-request",
+    "nct-inst:rule.recall-rfro-answer-and-its-finality",
+    "nct-inst:rule.recall-amounts-fees-currency-and-count",
+    "nct-inst:rule.recall-the-messages",
+    "nct-inst:rule.recall-sek-rix-inst-only-passes-it-on"
+  ],
+  "exceptions": [
+    "DKK: a Recall that a sending PSP raises for DUPL or TECH is honoured automatically and in full, under a Danish Additional Optional Service that every TIPS DKK account holder and reachable party must adhere to. The Beneficiary PSP keeps three grounds to refuse: amounts that do not match, money already returned (ARDT) and a payment that never arrived (NOOR). Requests started by customers are untouched and follow the scheme rules (Danmarks Nationalbank Terms and Conditions for Accounts in TARGET DKK, effective 2026-06-15, Part I Article 5(2)(e) and Part V Articles 2(4) and 3; Finans Danmark AOS note, 2025-03-10, effective 2025-04-22).",
+    "DKK: the same Finans Danmark note of 2025-03-10 records an NPC waiver for TIPS DKK on the negative answer codes ARDT and NOOR, under which a DKK recall answered with either was rejected by TIPS DKK until Danmarks Nationalbank brings the system into line. [Unverified: whether the waiver still applies in September 2026.]",
+    "DKK: for TIPS DKK instant payments the NPC's country table applies the rulebook's own 10 and 15 day periods; the five day practice it lists for Denmark, under Finans Danmark's general transfer agreement or a bilateral agreement between the two PSPs, belongs to batch clearing (NPC017-01 Clarification Paper v3.3, section 2.14 table, page 15).",
+    "NOK: the NPC's country table cites the Norwegian Financial Contracts Act section 4-25, with three days, for PSP recalls of duplicates and technical errors (NPC017-01 v3.3, section 2.14 table, page 15). That section lets a PSP undo its own crediting error, a wrong account or a wrong amount, by debiting the account it credited until the third working day ends; it reaches an account at another PSP only where the erring PSP has access there, and it does not cover a credit made on a third person's payment order; where the wrong credit is tied to a criminal act by the payee or someone entitled to debit the payee's account, the PSP may correct without that time limit (Finansavtaleloven, LOV-2020-12-18-146, section 4-25(2) to (4), read on Lovdata 2026-10-11 and 2026-10-18). [Inference: how the third-person carve-out bears on an NCT Inst credit, which is made on the payer's order, is not stated in any NPC text.] NOK has no live NCT Inst settlement yet.",
+    "SEK: the NPC's country table gives no Swedish law, a three day best practice (or a bilateral or multilateral agreement between the PSPs) only for corrections in Dataclearing, and a note that Sweden has no best practice for recalls by the Originator PSP; NCT Inst in SEK therefore runs on the rulebook's 10 and 15 day periods [Inference from NPC017-01 v3.3, section 2.14 table, page 15].",
+    "On a payment the Beneficiary PSP converted, conversion losses can be folded into the recall fee or, in exceptional cases, settled bilaterally after the Recall is refused (NPC017-01 v3.3, section 2.7)."
+  ],
+  "applies_to": "requests by the Originator PSP or the Originator to get back a settled NCT Inst payment in SEK, DKK or NOK, and the Beneficiary side's answer",
+  "caveat": "A Recall or RFRO is a request, never a right to the money. The Beneficiary side can say no, and silence for 15 Banking Business Days ends in a no. The one exception is the Danish rule for DUPL and TECH recalls, which are honoured automatically; even there the Beneficiary PSP keeps three grounds for refusal (amounts that do not match, ARDT and NOOR).",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "nct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:refund"
+    }
+  ],
+  "basis": {
+    "sources": "NPC010-01 NCT Inst Rulebook 2025 v1.2 (issued and effective 2026-10-09), sections 2.4, 4.3.2.2, 4.3.2.3, 4.6 (AT-R051, AT-R071). NPC012-01 Inter-PSP Implementation Guidelines 2025 v1.2, section 1 and table of contents 2.3 to 2.11. NPC017-01 Clarification Paper v3.3 (2026-10-09), sections 2.7, 2.13, 2.14 (the country table, an image on page 15, rendered and read on 2026-10-11) and 2.15. Sveriges Riksbank RIX-INST Instructions (June 2026), section 15. Danmarks Nationalbank Terms and Conditions for Accounts in TARGET DKK (2026-06-15), Part I Article 5 and Part V Articles 2, 3 and 7. Finans Danmark AOS note (2025-03-10), linked from the NPC Additional Optional Services page. Finansavtaleloven section 4-25 on Lovdata, read 2026-10-11. Wording history: restated 2026-10-10 under the cite-do-not-reproduce rule; revised 2026-10-11 (F40) after the V14 validator found the statement said Sweden has neither a law nor a practice, while the 2.14 table gives Sweden a three day practice for Dataclearing corrections, and called fraud one of the Originator PSP's own problems: the statement now lists the three Recall grounds as the Originator PSP's tool and gives each country's entry in the table; exceptions 2 to 4 were re-read against the rendered table in version 3.3 and exception 3 against section 4-25. Revised 2026-10-18 (fixer) after V17 found the caveat said the Beneficiary side can say no except under the Danish rule, where the Danish note keeps three refusal grounds (re-read in exception 1); exception 4 now adds the criminal-conduct carve-out of 4-25(4) (Lovdata full text re-read). The record stays draft until a validator that did not write the wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "Rulebook 2025 v1.1 took effect 2025-11-21 and v1.2 on 2026-10-09, changing only the address end date. The 2025 edition added the words allowing fewer days where local law or community practice applies, and the one-Recall and one-RFRO rules (Annex IV, entries for sections 4.3.2.2 and 4.3.2.3). The Danish AOS took effect 2025-04-22. The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC010-01 NCT Inst Rulebook 2025 v1.2 (2026-10-09); NPC012-01 Inter-PSP IG 2025 v1.2; NPC017-01 v3.3; Danmarks Nationalbank Terms and Conditions for Accounts in TARGET DKK (2026-06-15); Finans Danmark AOS note (2025-03-10); Finansavtaleloven LOV-2020-12-18-146 (Lovdata, read 2026-10-11)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Rulebook 1.2 sections 2.4, 4.3.2.2, 4.3.2.3 and AT-R051, AT-R071 read; clarification paper 3.3 sections 2.7, 2.14 and 2.15 read, page 15 rendered to an image to read the 2.14 country table. Supports: the three Recall grounds with 10 Banking Business Days for duplicate and technical and 13 months for fraud; RFRO for other reasons within 13 months; 15 Banking Business Days to answer with shorter periods under local law or practice; one attempt of each kind; the table rows (Norway 4-25 three days for PSP duplicate and technical recalls; Denmark batch five days and TIPS DKK instant following the rulebook 10 and 15 days; Sweden Dataclearing corrections three days, no law, and the note of no Swedish best practice for Originator PSP recalls); and conversion loss handling in 2.7. Wording point: the caveat says the Beneficiary side can say no except under the Danish rule, but the Danish arrangement keeps three refusal grounds."
+      },
+      {
+        "source": "nct-inst:src.nationalbanken-target-dkk-terms-2026-06-15",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Part I Article 5 and Part V Articles 2 to 3 read. Supports: TIPS DCA applicants and holders, and reachable parties, must adhere to the NPC Instant Credit Transfer Scheme and to the NPC AOS on automatic acceptance of PSP-initiated recall requests with the codes DUPL and TECH."
+      },
+      {
+        "source": "nct-inst:src.finans-danmark-aos-dupl-tech-2025-03-10",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Both pages read. Supports exceptions 1 and 2: automatic full return of PSP-initiated DUPL and TECH recalls in DKK, refusal grounds of ARDT, NOOR and amount mismatch, customer-initiated requests following scheme rules, effective 2025-04-22, and the TIPS DKK waiver on ARDT and NOOR (still-in-force status is marked Unverified in the record)."
+      },
+      {
+        "source": "nct-inst:src.norway-finansavtaleloven-2020-12-18-146",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Section 4-25 read on Lovdata in Norwegian. Supports exception 3: a PSP that credited the wrong account or amount may correct by debiting until the end of the third working day, also at another PSP where it may do so there; no such correction where the credit followed a third person's payment order; correction always allowed where tied to a criminal act by the payee. The reading on an NCT Inst credit is marked Inference in the record."
+      }
+    ]
+  }
+}

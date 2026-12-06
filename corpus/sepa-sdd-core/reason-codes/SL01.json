@@ -1,0 +1,93 @@
+{
+  "uid": "sepa-sdd-core:SL01",
+  "id": "SL01",
+  "rail": "sepa-sdd-core",
+  "class": "ReasonCode",
+  "name": "Specific service offered by the Debtor PSP",
+  "group": "authorization",
+  "summary": "The debtor PSP stopped the collection because of a service it offers the debtor, most often a control the debtor set: a creditor block, an amount limit or a frequency limit.",
+  "triggers": [
+    "The debtor blocked this creditor",
+    "The collection exceeds an amount limit the debtor set",
+    "The collection exceeds a frequency limit the debtor set",
+    "Another debtor PSP service, such as an authorisation or stop payment feature"
+  ],
+  "actions": [
+    "Contact the debtor; only the debtor can lift a block or change a limit",
+    "Check whether the amount or frequency changed from what the debtor expects"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not present again until the debtor confirms the block or limit has changed [Inference]."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD Core"
+  },
+  "caveat": "Debtor PSPs must let debtors block all direct debits and set limits on them, under Article 5 of the SEPA Regulation (EU) No 260/2012 as the rulebook cites (section 4.2). The guidance lists creditor blocking, amount limits and frequency limits as SL01 cases (EPC173-14 v8.1 section 3), which matches the controls the Regulation requires; whether a debtor PSP codes every such control, or a block on all direct debits, as SL01 rather than AC06 is not stated [Inference]. The rulebook lists the debtor PSP's specific service among the reasons a CSM or the debtor PSP may give for a reject (EPC016-06 2025 v1.2 section 4.8.39, AT-R004), so the reject is not shown as debtor PSP only; the service being the debtor PSP's own, it is the likelier sender [Inference]. The guidance also notes debtor PSPs may use this code for services built as consumer protection (EPC173-14 v8.0 section 2).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.reject-by-the-debtor-psp-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.return-settled-within-5-inter-psp-business-days"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MS02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:AC06"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MD01"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for SL01 (R-transaction types, use cases, root causes, suggested creditor action); EPC016-06 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC016-06 2025 v1.1 sections 4.2, 4.3.4, 4.6.4 PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+5 Inter-PSP Business Days); EPC016-06 2025 v1.1 section 4.2 (debtor blocking and limit rights). EPC173-14 v8.0 section 2.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC016-06 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD Core rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC016-06 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD Core rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC016-06 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-0-sdd-reason-codes",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the code name and meaning and the R-transaction types reject and return for SDD Core per EPC173-14 v8.0 section 3. Confirms each return_windows entry against EPC016-06 2025 v1.1: reject before settlement, return by D+5, both as above. Also confirms the debtor's blocking and limitation rights under Article 5 of the SEPA Regulation as stated in EPC016-06 2025 v1.1 section 4.2. No further open questions."
+      }
+    ]
+  }
+}

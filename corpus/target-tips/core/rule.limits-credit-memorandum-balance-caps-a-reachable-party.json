@@ -1,0 +1,77 @@
+{
+  "uid": "target-tips:rule.limits-credit-memorandum-balance-caps-a-reachable-party",
+  "id": "rule.limits-credit-memorandum-balance-caps-a-reachable-party",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "A credit memorandum balance caps what a reachable party can pay out of the holder's account",
+  "statement": "A TIPS DCA holder (or an ancillary system) may give each BIC that settles on its account a credit memorandum balance: a limit on how much of the account's liquidity that user may spend, tracked as a headroom that falls with each payment it sends and rises with each it receives. TIPS rejects any instant payment, and any positive recall answer, whose amount exceeds the applicable headroom, even when the account itself holds enough. The limits on one account may add up to more than its balance, a limit may be set to zero or to unlimited, and it can be changed at any time with immediate effect; cutting it below what is used leaves the headroom negative, and the user can then only receive until it recovers.",
+  "rests_on": "rule",
+  "facet": "limits",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part V Article 6(5) and (8); Part VII Article 4(5) and (8); Annex III, definition of credit memorandum balance"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.3.2.4, 1.4.5, 1.5.1 and 1.5.2.1"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-2250",
+      "section": "Article 1"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.tips-dca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.reachable-party"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part V Article 6(5) and (8), Part VII Article 4(5) and (8), and the Annex III definition of credit memorandum balance. TIPS UDFS R2026.NOV sections 1.3.2.4 (sum may exceed the balance; zero or unlimited limit), 1.4.5 (headroom; rejection above it), 1.5.1 (limit update at any time, immediate effect) and 1.5.2.1 (negative headroom after a limit cut; credits only until it recovers). All read 2026-10-10.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); Guideline (EU) 2022/2250, Article 1, set that date in place of the 21 November 2022 the original act had named. The limits facet needs an ISO date, and this is the earliest the sources read support. Credit memorandum balances existed in TIPS before [Unverified: no TARGET2-era document was read].",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; TIPS UDFS R2026.NOV (04/05/2026). Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Part V Article 6(5) and (8), and Part VII Article 4(5) and (8), support rejection of an instant payment order or positive recall answer whose amount exceeds an applicable credit memorandum balance. The Annex III definition supports that the holder sets the limit for a specific reachable party. Article 25(2) and (3) support the effective date."
+      },
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Section 1.3.2.4 supports that the sum of limits on an account may exceed its balance and that a limit may start at zero or be unlimited. Section 1.4.5 supports the headroom moving with each debit and credit and rejection above it. Section 1.5.1 supports that a limit update can be made at any time with immediate effect. Sections 1.5.2.1 and 1.5.4.3 support that cutting the limit can make the headroom negative, after which only credits are accepted until it recovers."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-2250",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Article 1 amends Article 24(1) and Article 25(2) and (3) of Guideline 2022/912 so that the Eurosystem central banks apply it from 20 March 2023 instead of 21 November 2022. This supports the record's effective date and nothing else in the record."
+      }
+    ]
+  }
+}

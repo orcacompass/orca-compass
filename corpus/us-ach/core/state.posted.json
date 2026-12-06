@@ -1,0 +1,74 @@
+{
+  "uid": "us-ach:state.posted",
+  "id": "state.posted",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Posted to the Receiver's account",
+  "summary": "The receiving bank has put the entry on the Receiver's account. It may rely on the account number alone to decide where the entry posts, even where the receiver name in the entry does not match the name on that account (Nacha Operating Rule 3.1.2, as quoted in Operations Bulletin 2-2024). The same bulletin bars returning an entry solely because the name is not in the recommended format; whether a name mismatch can ground a return under another reason, such as an account number that does not correspond to the individual named in the entry (R03 in bank return-code guides), is not settled by anything read [Unverified]. A preauthorised credit to a consumer's account, where such transfers recur at least once every 60 days, is credited as of the day the funds for it are received (12 CFR 1005.10(a)(1) and (a)(3)). The regulation text does not say that day is the settlement date, so reading it to mean the bank cannot keep the value between settlement and posting is an [Inference]; 12 CFR 229.10(b)(2) and Operating Circular 4 paragraph 11.2 are the places a source for that equation might be found, and neither was read for this record [Unverified]. Orca has not read how any of this applies to other credits [Unverified]. Posting is not the same as the money being usable, and it is not the end of the entry: a return can still follow, and on a consumer debit the account holder's own statutory clock starts from the statement this entry appears on. An IAT the receiving bank suspects on a sanctions screen stays out of this condition until it has been reviewed and cleared.",
+  "terminal": false,
+  "money_moved": "yes",
+  "visible_as": "the entry is on the Receiver's account and on the statement; for a recurring preauthorised credit to a consumer, dated as of the day the funds for it arrived (12 CFR 1005.10(a)(3))",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "us-ach:state.funds-available"
+    },
+    {
+      "type": "precedes",
+      "to": "us-ach:state.returned"
+    },
+    {
+      "type": "precedes",
+      "to": "us-ach:state.recredited-under-regulation-e",
+      "note": "a consumer who sees the entry on a statement can start the statutory claim"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.participants-posting-rests-on-the-account-number"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.consumer-law-credit-as-of-the-day-funds-arrive",
+      "note": "the date the entry takes"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.iat-ofac-hold-before-posting",
+      "note": "an entry that must be kept out of this state until cleared"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened for this record. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] Three Rules say what posting rests on, what date it takes and when it must wait. None of them calls posting a state. The FedACH Processing Schedule gives target distribution times to receiving banks (stated in us-ach:settlement as targets, not guarantees), but no Rule in the corpus ties posting to those times or says when the operator delivers an entry to the receiving bank, so how long a payment waits between processing and posting is not something Orca can answer.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known.",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-ops-bulletin-2-2024-individual-name",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the receiving bank relying on the account number alone to post whether or not the name matches (Operating Rule 3.1.2 as given in footnote 1) and the bulletin not allowing a return solely for a name outside the recommended format. Does not settle whether a name mismatch can ground another return reason."
+      },
+      {
+        "source": "us-ach:src.reg-e-12-cfr-1005",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 1005.10(a)(1) and (a)(3) support the crediting rule for recurring preauthorized credits to a consumer account as of the date the funds are received. Section 1005.11(b)(1) supports the consumer error notice clock running from the statement that first shows the transfer. The text does not equate the date funds are received with the settlement date; the record marks that as its own inference."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-web",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports screening of IAT entries before posting, with a suspect item reviewed and cleared before it posts."
+      }
+    ]
+  }
+}

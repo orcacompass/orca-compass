@@ -1,0 +1,216 @@
+{
+  "uid": "visa-dispute:13.7",
+  "id": "13.7",
+  "rail": "visa-dispute",
+  "class": "ReasonCode",
+  "name": "Cancelled Merchandise/Services",
+  "group": "consumer-dispute",
+  "summary": "Consumer dispute where the cardholder cancelled or returned goods, or cancelled services, a timeshare or a Guaranteed Reservation, and got no credit because the merchant did not disclose, or did not apply, a limited return or cancellation policy; in Europe it also covers the 14-day right to cancel off-premises and distance contracts.",
+  "triggers": [
+    "The cardholder cancelled or returned goods or cancelled services, a timeshare or a Guaranteed Reservation, and the merchant processed no credit or voided receipt",
+    "The merchant had not properly disclosed a limited return or cancellation policy at the time of the Transaction, or disclosed it and then did not apply it",
+    "Timeshare: cancelled within 14 calendar days of the contract date or of receiving the contract or related documents (later cancellations must follow a properly disclosed policy), or processed under the wrong MCC",
+    "Guaranteed Reservation: billed as a No-Show after a cancellation that followed the policy, after a cancellation attempt within 24 hours of the confirmation, or for more than one day's stay or rental plus taxes",
+    "Europe: cancellation within 14 days of an off-premises or distance contract under the EU directive, except for goods not in physical form such as downloads, sealed goods under health and safety rules, goods that spoil or expire quickly, made-to-measure goods, goods priced by financial markets, T&E Transactions, and Merchant Outlets in Israel, Switzerland or Türkiye (VR 11.10.8.2, Table 11-129, ID# 0030350)"
+  ],
+  "actions": [
+    "Cardholder: try to resolve it with the merchant or its liquidator (a cancellation counts as the attempt); return goods already shipped and received. The dispute still applies if the merchant refuses the returned goods. It is limited to the unused service or the value of goods returned",
+    "Issuer: certify the facts for the case at hand. For ordinary goods and services: a description of the goods beyond the clearing data (unless Enhanced Data describes them), the expected or received date, the cancellation or return date, shipping details, or how the merchant refused or blocked a return and where the goods are. For a No-Show: the expected service date and the cancellation or overbilling. For a timeshare: cancellation and contract dates. In Europe for distance contracts, the contract start date and a cancellation inside 14 days (VR 11.10.8.5, Table 11-132, ID# 0030353)",
+    "Merchant: goods held by customs in the merchant's own country remain the merchant's responsibility"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry here means the Acquirer's right to contest. The Acquirer answers with a dispute response; the Issuer may reply with a pre-arbitration attempt, the Acquirer accepts it or declines it, and a case still open goes to arbitration filed by the Issuer (VR 11.2.3, Table 11-2, ID# 0030213). For 13.7 the dispute response may show that the dispute fails this condition's rules, that the cardholder has withdrawn it, or that the Issuer left out a credit or reversal the merchant had already made, or prove with a receipt or record that the merchant properly disclosed a limited return or cancellation policy at the time (VR 5.4.2.5), or that the cardholder received the policy and did not cancel by it (VR 11.10.8.6, Table 11-133, ID# 0030354). The Issuer's pre-arbitration attempt may show the cardholder did not receive services the merchant says it rendered, for example a stay at another hotel on the same nights (VR 11.10.8.7, Table 11-134, ID# 0031087). An Acquirer may answer a dispute only once, and a merchant must not put a disputed and returned transaction through again; it may still seek payment from the customer outside the Visa system (VR 11.2.1, ID# 0030211; VR 5.10.1.2, ID# 0003022)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions; Europe adds the 14-day off-premises and distance-selling right"
+  },
+  "caveat": "Invalid under 13.7, grouped by Orca: (a) quality or Value-Added Tax complaints, unless a Credit Transaction Receipt is provided; (b) returned goods held by a customs agency other than the one in the merchant's country (not a bar for Europe distance-selling transactions); (c) a claim that the transaction was fraud; (d) types: ATM Cash Disbursement, Straight Through Processing Transaction, Automated Fuel Dispenser Transaction, the Cash-Back portion of a Visa Cash-Back Transaction (VR 11.10.8.3, Table 11-130, ID# 0030351). A T&E Transaction may be disputed under this condition only if the Transaction amount or the partial Dispute amount is at least USD 25 or the local equivalent; the minimum does not apply to Brazil domestic Installment Transactions (VR 11.4.3, Table 11-5, ID# 0030219). Day counts are calendar days unless stated, and the processing date of the event that starts a count is not itself counted (VR 11.2.1, ID# 0030211).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-attempt"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.arbitration"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-nigeria-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-13-7-wait-and-limit",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.10.8.4, Table 11-131"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-nigeria",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.arbitration-filing-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.6"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.1"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.2"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.3"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:refund"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition: VR 11.10.8.1 to 11.10.8.7 (ID# 0030349 to 0030354, 0031087), Tables 11-128 to 11-134; VR 11.4.3, Table 11-5 (ID# 0030219); VR 11.2.1 (ID# 0030211); VR 11.2.3, Table 11-2 (ID# 0030213, stage deadlines and country notes); VR 5.10.1.2 (ID# 0003022); VR 11.6.1, Table 11-7 (ID# 0030222, region labels).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Rules as in the 18 April 2026 edition of the Visa rules. Each rule cited carries its own last-updated month in its ID# footer, which the watch compares edition to edition. The next edition is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition (Visa Public), https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-dispute:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 against the 18 April 2026 edition: 11.10.8.1 to 11.10.8.7 (Tables 11-128 to 11-134), 5.4.2.5 (the disclosure rule that Table 11-133 points to), 11.4.3 (Table 11-5), 11.2.1, 11.2.3 (Table 11-2), 5.10.1.2 and 11.6.1. Supports, in the record's order: the cancelled or returned goods, services, timeshare and Guaranteed Reservation ground with the undisclosed or unapplied policy limb and the Europe 14 day distance selling limb (Table 11-128); the rights, covering the return duty, the amount limits, refused returns, the timeshare 14 day rule and wrong MCC case, the Guaranteed Reservation no-show cases, the cardholder's prior attempt to resolve, merchant responsibility for goods in its own country's customs, and the Europe distance selling cancellation with its exclusions, T&E and the Israel, Switzerland and Turkiye outlets (Table 11-129); issuer certifications by transaction type, including the Europe distance selling evidence (Table 11-132); dispute response evidence of a disclosed policy under the disclosure rule in 5.4.2.5, or of a cardholder who ignored it (Table 11-133); issuer pre-arbitration evidence of services not received, such as a stay elsewhere (Table 11-134); the invalid cases, covering quality and VAT complaints unless a credit receipt is provided, customs outside the merchant's country with the Europe distance selling exception, fraud claims and excluded types (Table 11-130); the 15 day wait and the 120 day window with the 540 day bound (Table 11-131); the category 12 and 13 stage sequence with country variants (Table 11-2); the USD 25 T&E minimum with the Brazil Installment carve-out (Table 11-5); region labels (11.6.1); calendar day counting and no resubmission of a returned transaction (11.2.1 and 5.10.1.2)."
+      }
+    ]
+  }
+}

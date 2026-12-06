@@ -1,0 +1,57 @@
+{
+  "uid": "mx-spei:settlement",
+  "id": "settlement",
+  "rail": "mx-spei",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does a SPEI payment settle, and in whose money?",
+  "statement": "The Administrador validates each order automatically, then settles it out of the balance in the sending participant's Cuenta del SPEI for the instance the order was sent to, weighing that balance against the orders still pending and the priority marked on the order, through a process set out in section 4 of the Manual that Orca does not hold. Settlement is in central bank money and there are no overdrafts. Participants fund a Cuenta del SPEI from their SIAC-BANXICO or DALÍ account or from incoming SPEI credits, and balances are swept out at the close. SPEI is not one queue: it has several instances, a Cuenta del SPEI balance is kept per instance, and which order types go to which instance is in section 9 of the Manual. An order that cannot settle is eliminated rather than held indefinitely. Besides the Reglas (6a, 17a, 18a), which describe the mechanics in outline, Banco de México's PFMI disclosure describes the system; it is dated 2016-03-28 and does not name the instances.",
+  "rules": [
+    "mx-spei:rule.liquidacion-contra-el-saldo-de-la-instancia",
+    "mx-spei:rule.sin-sobregiros-en-la-cuenta-del-spei",
+    "mx-spei:rule.fondeo-de-las-cuentas-del-spei",
+    "mx-spei:rule.eliminacion-de-ordenes-no-liquidadas",
+    "mx-spei:rule.conexion-a-las-instancias-del-spei",
+    "mx-spei:rule.liquidacion-casi-en-tiempo-real"
+  ],
+  "exceptions": [
+    "The PFMI disclosure describes SPEI as settling very close to real time and does not mention clearing cycles, while Regla 17a refers to compensation cycles in deciding when an unsettled order is eliminated. Orca does not reconcile the two, and the PFMI is a 2016 description.",
+    "How many clearing cycles an order survives on the insufficient balance ground is set in section 5.7 of the Manual and is not public."
+  ],
+  "applies_to": "SPEI in Mexico, in Mexican pesos: ordinary customer to customer transfer orders, low value orders, CoDi orders, Pagos Programados and the four return types, among the 94 direct participants Banco de México lists and the indirect participants they serve",
+  "caveat": "The PFMI disclosure is dated 2016-03-28 and cites Circular 17/2010 as the Reglas, so it predates Circular 14/2017 and all eleven amending circulares. It does not name the SPEI instances, which Regla 2a fracción XXVIII Bis (added by Circular 1/2022) defines; that it was written before the instances existed is Orca's inference from that [Inference]. Every figure taken from it, including the 1.9 second average, is a 2016 figure and not a current one.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "Reglas del SPEI 5a Bis, 6a, 17a and 18a; SPEI PFMI disclosure of 2016-03-28, executive summary and general system design; read 2026-09-20; Reglas 5a Bis, 6a, 17a and 18a re-read 2026-10-21; the PFMI disclosure cover (disclosure date, Circular 17/2010) and Regla 2a fracción XXVIII Bis read 2026-10-22.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2017-07-04",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form. The date is the day the Diario Oficial de la Federación published Circular 14/2017, the original text of the Reglas del SPEI; each Rule this fact lists carries its own date, which for a provision a later circular changed is that circular's publication date.",
+    "source_edition": "Circular 14/2017, Reglas del Sistema de Pagos Electrónicos Interbancarios, texto compilado, published in the Diario Oficial de la Federación on 2017-07-04 and including the amendments made by Circulares 5/2018, 11/2018, 18/2018, 3/2019, 8/2019, 1/2022, 15/2022, 16/2022, 12/2023, 2/2025 and 9/2026, the last of them published in the DOF on 2026-06-17; PDF of 296 pages read in Spanish on 2026-09-20; Sistema de Pagos Electrónicos Interbancarios (SPEI), divulgación del cumplimiento y adopción de los Principios para las Infraestructuras del Mercado Financiero, disclosure date 2016-03-28; PDF of 41 pages read in Spanish on 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mx-spei:src.reglas-spei",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Regla 18a supports automated validation then settlement against the instance balances, pending orders and priority via Manual section 4. Regla 6a supports no overdrafts, funding from SIAC-BANXICO, DALI or incoming credits, a Cuenta del SPEI balance kept per instance, and sweeping at the close. Reglas 5a Bis and 2a XXVIII Bis (added by Circular 1/2022) support the several instances assigned in Manual section 9. Regla 17a supports elimination of unsettled orders at the close, after the Manual section 5.7 cycles, or on an Administrador impediment."
+      },
+      {
+        "source": "mx-spei:src.spei-pfmi",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "The disclosure dated 2016-03-28 supports settlement in central bank money on participant accounts without credit or overdrafts, the near real time settlement with the 1.9 second average, cancellation of unsettled orders at the change of operating day, the absence of any instance term, the absence of the word cycle, and the citation of Circular 17/2010 as the Reglas on its cover pages. It describes unsettled orders as queued until processable, which sits with the record elimination statement only through the day-end cancellation."
+      }
+    ]
+  }
+}

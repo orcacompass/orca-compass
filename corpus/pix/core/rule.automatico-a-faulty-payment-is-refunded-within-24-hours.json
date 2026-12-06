@@ -1,0 +1,74 @@
+{
+  "uid": "pix:rule.automatico-a-faulty-payment-is-refunded-within-24-hours",
+  "id": "rule.automatico-a-faulty-payment-is-refunded-within-24-hours",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: the payer's bank refunds a faulty payment within 24 hours",
+  "statement": "When a Pix Automatico payment should not have gone through, the MED ground that covers the payer's bank's own error, a missing authorisation or a departure from its terms, the payer's bank must return the whole amount to the payer from its own funds within 24 hours of the payer asking.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "parameters": {
+    "time_window": {
+      "count": 24,
+      "unit": "hour",
+      "from": "receipt",
+      "actor": "pix:role.payer-psp",
+      "text": "full refund to the payer, from the bank's own funds, within 24 hours of the payer's request"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "art. 15"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "part_of",
+      "to": "pix:exc.med"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:rule.liability-pix-automatico-the-payers-bank-pays-first"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:rule.recall-what-the-special-mechanism-is-for"
+    }
+  ],
+  "basis": {
+    "sources": "IN BCB n. 513/2024 art. 15, read 2026-09-22, which applies Regulamento art. 41-B inciso III. The duty to pay first from own funds is already held, from the Regulamento, by pix:rule.liability-pix-automatico-the-payers-bank-pays-first; this Rule adds the 24 hour clock from a different document.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024, and IN BCB n. 513/2024 art. 17 II puts the Pix Automatico procedures in force on 2025-06-16, which is used here as the date the product's rules began to bind.",
+    "source_edition": "Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read art. 15 of Instrucao Normativa BCB 513 in the text served on 2026-10-19. Supports, in the record's order: in the Pix Automatico cases that the Regulamento Pix lists for the special return mechanism, the payer's bank returns the whole amount to the payer, out of its own funds, within 24 hours of the payer's request; art. 17 II puts art. 15 in force on 2025-06-16."
+      },
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read art. 41-B item III and art. 41-A par. 2 of the Regulamento Pix in the text served on 2026-10-19 (VersaoNormativo 43). Supports the record's description of the ground: the special return mechanism covers a Pix Automatico payment the payer's bank let through where the instruction departs from the authorisation's terms, where no authorisation was in force, or through the payer's bank's own operational failure, and in those cases the payer's bank returns the full amount to the payer from its own funds, leaving the period to the BCB's separate document, which is the 24 hours of IN BCB 513 art. 15."
+      }
+    ]
+  }
+}

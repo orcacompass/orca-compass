@@ -1,0 +1,101 @@
+{
+  "uid": "uk-bacs:exc.ddi-rejected",
+  "id": "exc.ddi-rejected",
+  "rail": "uk-bacs",
+  "class": "Exception",
+  "name": "DDI rejected by the paying PSP (AUDDIS)",
+  "summary": "An electronic DDI lodged under AUDDIS that the paying PSP cannot lodge comes back to the service user as a bank returned AUDDIS advice with a reason code. No money moves, because an AUDDIS item carries a zero amount. The service user sees the rejection on the AUDDIS report, within five working days of the DDI being sent to the paying PSP, according to Pay.UK's FAQs.",
+  "money_moves": false,
+  "outcome": "The DDI is not lodged and no collection can follow under it; the advice names the reason so the service user can correct or replace the instruction.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.paying-psp-accepts-or-rejects-a-ddi"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.auddis-rejection-reported-within-five-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.modulus-check-failure-returns-the-ddi"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.auddis-service-user-keeps-the-signed-ddi"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.payuk-bacs-system-principles-v18",
+      "section": "section 6, Bacs Messaging Service"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-faqs",
+      "section": "AUDDIS answers"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-auddis-page",
+      "section": "the page body"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-iso20022-translation-guide",
+      "section": "section 9.2.1"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs System Principles v18 section 6; Bacs FAQs (AUDDIS); Bacs AUDDIS page; ISO 20022/Bacs Translation Guide section 9.2.1. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "Bacs System Principles v18 (2 January 2026); the bacs.co.uk FAQs page (live page, undated); the bacs.co.uk AUDDIS page (live page, undated); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 6, Bacs Messaging Service, supports the first two claims: when a bank receives an electronic DDI it cannot lodge, it tells the service user through a bank returned AUDDIS advice, and every advice carries a reason code. Version 18, January 2026. It does not give the five working day timing or the zero amount."
+      },
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The AUDDIS answer on how a service user learns whether a DDI was accepted supports the timing: rejected DDIs are notified within five working days of sending the DDI to the paying PSP, with the reason for return. The page is undated and attributes the timing to Pay.UK without a document edition."
+      },
+      {
+        "source": "uk-bacs:src.bacs-auddis-page",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The live AUDDIS page supports that invalid DDIs rejected by the paying PSP come back to the service user through the Bacs messaging service and are shown on a report of bank rejected Direct Debit Instructions. The page is undated."
+      },
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 9.2.1 of the version 1.1 guide (29 November 2017) supports that an AUDDIS item always carries a zero amount, so no money moves, and that an AUDDIS item may be rejected on input but is never returned or amended as a payment would be. The guide predates later Pay.UK edits."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

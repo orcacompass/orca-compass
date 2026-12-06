@@ -1,0 +1,116 @@
+{
+  "uid": "ca-acss:920",
+  "id": "920",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Business PAD sent after the payor cancelled",
+  "group": "authorization",
+  "summary": "A business payor had cancelled its agreement for a Business PAD before the debit's due date, the debit came anyway, and the payor claimed its money back within the Business PAD window. [Inference] The code carries the Rule H1 s.24 claim on that ground for Business PADs.",
+  "triggers": [
+    "The payor revoked the agreement and the payee kept debiting after its cancellation period had run (Rule H1 s.30) [Inference that this claim ground is the one used]"
+  ],
+  "actions": [
+    "A claim made within 10 Business Days of the debit date must be refunded at once by the payor's institution, to a best efforts standard (Rule H1 s.24(a)(ii))",
+    "It must take a completed Reimbursement Claim from the payor, signed or otherwise authenticated, and keep it at least 12 months from the return (Rule H1 s.24(c); Rule F1, 'Reimbursement Claim')",
+    "As payee you must take the return: your institution is bound to honour it (Rule H1 s.24(e)). If you think the claim is wrong, the only route is with the payor directly, outside the rules (Rule H1 s.27)",
+    "The payor's institution owes your side either a copy of the payor's Reimbursement Claim or, if it cannot produce one, the amount itself, within 30 calendar days of a request; your institution has to ask before the 12 month retention period ends (Rule F1, 'Reimbursement Claim')",
+    "Interest on the returned amount is not dealt with under the rules (Rule H1 s.24(d))",
+    "A revocation gives the payee at most 30 calendar days from the notice to stop issuing new PADs, or the agreed cancellation period where the agreement sets one of 30 days or less; it must also use best efforts to stop the debit due in the very next cycle (Rule H1 s.30)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not debit this payor again without a new PAD agreement (Rule H1 s.30(a)(iii)). Re-presentment is allowed only after 901 or 908 (Rule F1 s.22)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Business PADs (transaction codes 700 to 749), except Cash Management PADs coded 717, which carry no claim on this ground (Rule H1 s.26; Standard 007 Appendix I note 4)"
+  },
+  "caveat": "[Inference] Rule H1 never names a return reason code, and Standard 007 names the codes without citing H1; this record pairs them by name. The window is 10 Business Days, and a Business Day is any day that is not an ACSS Holiday (Introduction to the ACSS Rules, definitions). Later claims go outside the rules and the PAD may not be returned through the clearing (Rule H1 s.24(g)). A PAD coded Business that is really Personal takes the Personal window and, by the same pairing, a Personal code. [Inference] A debit inside an agreed cancellation period of up to 30 days may still be proper (Rule H1 s.30(b)).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.reimbursement-claim"
+    },
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.payor-to-their-own-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.payors-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.business-pad-claim-within-10-business-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-of-a-claimed-pad-within-the-h1-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:917"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:919"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:921"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:903"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 para 6 and Appendix I (category 915 to 921, debits only); Rule H1 ss.1, 5, 15, 16, 17, 20, 23 to 27, 28 to 30 and Appendix III; Rule F1 s.18 and 'Reimbursement Claim'; Rule F4 Part III exceptions for debtor-initiated returns. Payments Canada PDFs read 2026-09-18. Neither Rule H1 nor Standard 007 names the code that carries each H1 claim; the pairing in this record is an inference from the code names. Standard 007 Appendix I note 4. Restated 2026-10-11 under the cite-do-not-reproduce rule: action 0 followed Rule H1 s.24(a) clause by clause, action 3 walked Rule F1 'Reimbursement Claim' (a) and (c) in order and action 5 walked Rule H1 s.30(a) and (b) in order; each was read beside the section it cites in Payments Canada Rule H1 (amendment 13, in force 2026-07-27) and Rule F1 (latest amendment in force 2026-07-27), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. The record stays draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code. The heading of the 915 to 921 range was corrected by an administrative amendment in force 2022-11-14 (Standard 007 amendment list, item 5). The Rule H1 claim windows were last reworked in the holistic review in force 2022-10-03 and the recourse clarifications in force 2025-04-28 (H1 amendment list, items 10 and 12); the date each window first applied is [Unverified].",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Appendix I lists 920 in the customer initiated returns category for debits only, labelled as the Business version of a revoked agreement, which supports the meaning and the Business scope. Note 4 supports the 700 series 10 Business Day recourse period with 717 as the Cash Management exception named in applies-to. The standard does not tie 920 to a Rule H1 claim, so the pairing stays the marked inference."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Section 24(a)(ii) supports the 10 Business Days from the debit date for a Business PAD and the immediate best efforts refund, and 24(b) the revoked-agreement ground. Section 20(a) supports Business PADs as 700 to 749 and Cash Management PADs as 420 or 717, with section 26 removing the claim for Cash Management. Section 24(c), (d), (e), (g) and 27 support the claim handling actions and the claim leaving the rules after the window. Section 30 supports the revocation timing: best efforts for the next cycle, no new PADs after at most 30 calendar days or an agreed cancellation period of 30 days or less, and a new agreement before any later PAD. Section 24(a)(i) supports a Business-coded PAD that is really Personal taking the Personal window."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Part III Exceptions to Time Limitation sends payor reimbursement returns to the Rule H1 time limit. The Reimbursement Claim section supports the 12 month retention from the return date, the request form sent before that period ends, and the payor side answering within 30 calendar days with a copy or the amount. Section 22 supports that re-presentment follows 901 and 908 only."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-introduction-to-the-acss-rules",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "The definitions section supports the caveat: a Business Day is any day that is not an ACSS Holiday, so the 10 Business Day window skips weekends and the ten named national holidays."
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "uid": "uk-open-banking:rule.settlement-the-payment-runs-on-the-banks-own-scheme",
+  "id": "rule.settlement-the-payment-runs-on-the-banks-own-scheme",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "No settlement of its own: the payment is executed on the scheme the bank uses",
+  "statement": "The API layer clears and settles nothing. It is designed to work whatever scheme carries the payment: its fields follow ISO 20022 lengths rather than any one scheme's, and OBL publishes mappings from the payment payload to the Faster Payments ISO 8583 message, the Bacs Standard 18 record and the CHAPS message, saying in each case that the scheme processes the payment as it would any other. A VRP payment order tells the bank to start its single immediate domestic payment journey. From the moment the bank sends the payment, settlement, finality, rejection and return are the scheme's rules (Faster Payments, Bacs or CHAPS), and the API only reports what happened through the payment's status and, where the bank offers it, a payment details resource that can carry the scheme's own statuses. Where a payload field is longer than the scheme's field, the bank decides whether to refuse the consent or cut the value short.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "Scheme Agnostic"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Design Principles, Agnostic to Payment Schemes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+      "section": "ISO 8583, BACS STD18, MT103 and ISO 20022 (Execution notes and the field size notes)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+      "section": "POST /domestic-vrps; GET /domestic-vrps/{DomesticVRPId}/payment-details"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs:rail.uk-bacs"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Payment Initiation API Profile v4.0.1, Scheme Agnostic; Read/Write Data API Profile v4.0.1, Agnostic to Payment Schemes; Domestic Payment Message Formats v4.0.1, all three scheme sections; Domestic VRPs resource page v4.0.1, POST and payment-details. All read 2026-10-25. That settlement, finality, rejection and return then follow the scheme's rules is [Inference] from those statements; no page read says so in terms. Which scheme a given bank uses for a given payment is not stated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: PIS and R/W Data API profiles, Domestic Payment Message Formats and domestic-vrps pages, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Scheme Agnostic supports a design independent of the underlying scheme with ISO 20022 field lengths."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Design Principles on payment schemes supports the same."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "ISO 8583, Bacs STD18 and MT103 sections support the three mappings, scheme processing as usual in each, and the bank's choice to refuse or truncate oversized values."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST and payment-details sections support the instruction to begin the immediate domestic payment journey and status reporting through status and payment details. Scheme rules governing settlement and finality is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

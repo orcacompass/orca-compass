@@ -1,0 +1,65 @@
+{
+  "uid": "target-t2:exc.reject-time-reached",
+  "id": "exc.reject-time-reached",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Payment order rejected at its own reject time",
+  "summary": "A payer (for a direct debit, the payee that sends it) can give a payment order a latest debit time of its own choosing, in one of two forms. As a reject time it is a hard deadline: if the order has not settled by then, RTGS rejects it and sends the payer a rejection notice. As a till time it is only a warning: the order stays in the queue and can still settle later, until the normal cut-off for its type. Either way RTGS warns the account holder to be debited 15 minutes before the time is reached, on the GUI and, if subscribed, by a system event notification (admi.004). An order may carry one form or the other, never both, and the payer may move the time while the order is unsettled and the time has not passed. This rejection is the payer's own instruction taking effect, not a judgement on its liquidity, although lack of liquidity is usually why the order was still waiting [Inference].",
+  "money_moves": false,
+  "outcome": "The order leaves the queue unsettled and the payee never sees it. The payer gets a rejection notice and decides whether to pay again by a new order.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "target-t2:role.payer"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Article 16; Appendix I paragraph 7"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.3 (Table 33), 3.5.3.6 and 3.5.3.7 (printed pages 85 to 86 and 90 to 92)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirement RTGS.UR.HVP.PAYT.030.020 in section 1.2.3.3 (printed page 12)"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 16 (earliest and latest debit time indicators; latest as a warning only; notice 15 minutes before) and Appendix I paragraph 7 (RejectTime rejects, TillTime keeps the order queued). T2 RTGS UDFS R2026.NOV section 3.5.3.3 with Table 33 (options A and B, broadcast 15 minutes before, both options at once rejected, change of execution time), 3.5.3.6 (rejection at the specified reject time; notices mandatory) and 3.5.3.7 (changing the execution time). T2 RTGS URD R2026.NOV requirement RTGS.UR.HVP.PAYT.030.020 (settlement failure notification at reject time; warning to the holder to be debited). All read 2026-10-24.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part III Article 16 and Appendix I paragraph 7 support the latest debit time in its two forms (reject time rejecting the order, till time only a warning with the order kept queued), and the notification 15 minutes before the time if the order is unsettled. Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.3.3 with Table 33 (printed pages 85 to 86), 3.5.3.6 (page 90) and 3.5.3.7 (pages 91 to 92) support, in the record's order: option A rejecting an unsettled order at its time and option B only warning, the order staying queued until the normal cut-off for its type; the GUI broadcast and optional admi.004 15 minutes before; both options on one order being refused; the time being changeable by the sending account holder while the order is unsettled and the time not yet reached; and the rejection notice being mandatory. That lack of liquidity is usually why the order was still waiting is the record's marked inference."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Requirement RTGS.UR.HVP.PAYT.030.020 (printed page 12) supports rejection with a settlement failure notice when the reject time is reached, no rejection for a till time, and the warning to the account holder to be debited 15 minutes before an unsettled order's time."
+      }
+    ]
+  }
+}

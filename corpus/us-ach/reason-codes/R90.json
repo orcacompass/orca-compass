@@ -1,0 +1,104 @@
+{
+  "uid": "us-ach:R90",
+  "id": "R90",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Entry returned due to RDFI's sanctions compliance obligations",
+  "group": "account",
+  "summary": "The receiving institution, or a Gateway, decided it had to return the entry to meet its own sanctions compliance obligations. Not yet in force: this code takes effect 2028-03-17, and until then sanctions-driven returns use R16.",
+  "triggers": [
+    "A sanctions screening match on the receiver, the originator, or another party to the entry that the RDFI resolves by returning it",
+    "An international entry that a Gateway determines it cannot pass on under its sanctions program",
+    "A sanctions review that concludes after the entry arrived, since the return clock starts at the RDFI's determination rather than at settlement [Inference]"
+  ],
+  "actions": [
+    "Do not retry. The return reflects the RDFI's compliance decision, and resending the same entry will meet the same screening",
+    "Route the return to compliance, not collections or customer support, and do not speculate to the receiver about why it came back",
+    "Expect your ODFI to review the relationship with the receiver and possibly the originator; the ODFI has to work out what the return means for the entry and the parties behind it",
+    "Before 2028-03-17, update return handling so R90 is recognized, and stop reading R16 as a possible sanctions signal once the change is in force",
+    "If the entry was a payroll or benefit credit, work out with compliance whether and how the receiver can be paid another way"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not reinitiate. A sanctions compliance return is not a condition the originator can cure by resending, and a new entry to the same party should wait for compliance review [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any"
+  },
+  "caveat": "Pending rule. Approved by Nacha voting members 2025-10-14 with an effective date of 2028-03-17. Before that date sanctions-driven returns still use R16, which then narrows to account freezes only. The return window runs from the RDFI's determination, not from settlement, so an R90 can arrive well after the entry settled [Inference]. Nacha's public pages are silent on return rate treatment; counts_toward is left empty pending a source.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.nacha-sanctions-compliance-return-code"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.gateway",
+      "evidence": [
+        {
+          "source": "us-ach:src.nacha-sanctions-compliance-return-code"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-sanctions-determination",
+      "evidence": [
+        {
+          "source": "us-ach:src.nacha-sanctions-compliance-return-code"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R16"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha public rule page, New Return Reason Code for Sanctions Compliance Obligations (Appendix Four, Part 4.2; Article Three, Section 3.8, new Subsection 3.8.3.6); Nacha news release of 2025-10-14 on member approval of the IAT rule changes. Rulebook text not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2028-03-17",
+    "effective_to": null,
+    "effective_note": "Approved 2025-10-14; in force 2028-03-17; pending at snapshot 2026-09-17",
+    "source_edition": "Nacha rule change announcement (public page), consulted 2026-09-17; Nacha Operating Rules edition carrying the change not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-sanctions-compliance-return-code",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rule page read in full (effective date, Details, Technical and Impact sections). Supports, in the record's order: R90 as a new code for an RDFI or Gateway return made to meet its own sanctions compliance obligations, the effective date of 2028-03-17, R16 carrying sanctions-driven returns until then and narrowing to restricted accounts once R90 takes effect, the RDFI or Gateway as the party, the clock starting at the RDFI sanctions compliance determination with a two banking day limit, the point that the ODFI must work out further steps with its client when a return is for sanctions, and the code not being limited to IAT entries. The approval date is not on this page and rests on the Nacha press release. The page says nothing about return rate treatment, so the empty counts-toward field is consistent with it; the Nacha pages read for this check (this rule page, the approval release and the June 2026 IAT changes post) do not mention return rates. Advice in the actions is not a sourced claim."
+      },
+      {
+        "source": "us-ach:src.nacha-nacha-members-approve-rules-to-enhance-international-a",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Press release dated 2025-10-14 read in full. Supports the caveat statement that Nacha voting members approved the sanctions return code on 2025-10-14, as one of five IAT rule changes, with the new return reason described as separating a sanctions-screening problem from other return reasons. It names neither R90 nor the 2028-03-17 effective date, which rest on the rule page. It does not address return rate treatment."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-rules-changes-2026-06-12",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Blog post dated 2026-06-12 read in full. Supports R90 becoming the code for returns made to meet sanctions obligations from 2028-03-17, R16 currently covering both frozen accounts and sanctions issues, and R16 being used only for frozen accounts once R90 takes effect. It does not address the return window, the parties or return rate treatment."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "uid": "chips:txn.customer-credit-transfer",
+  "id": "txn.customer-credit-transfer",
+  "rail": "chips",
+  "class": "TransactionType",
+  "name": "Customer credit transfer (pacs.008)",
+  "summary": "A CHIPS payment message that carries a payment for a bank's customer, notified to the receiver as a pacs.008 [Inference: the public CHIPS texts name pacs.008, pacs.009 and pacs.004 only as the Receive Notifications CHIPS sends a receiver (Administrative Procedure 10, footnote 5; Legal Notes page 1); that pacs.008 carries a payment for a customer and pacs.009 a bank's own payment is the ISO 20022 purpose of the two messages, not stated in any CHIPS text read]. It waits in the queue until CHIPS releases it, settles at that moment by ledger entries, alone or in a netted batch, and binds the receiver only from release (Rule 1(a)(12)). CHIPS's ISO 20022 format follows the HVPS+ guidelines in all material respects, and the element-level rules are in CHIPS message usage guidelines, which Rule 8(a) says are furnished to each participant; no text read says who else, if anyone, can obtain them. The operator says about 95% of CHIPS payments begin or end outside the United States (Q4 2023 data).",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "chips:src.chips-rules-2026-06-04",
+      "section": "Rules 1(a)(12), 8(a) and 13(b); Administrative Procedure 10, footnote 5"
+    },
+    {
+      "type": "sourced_from",
+      "to": "chips:src.chips-legal-notes-iso20022-2024-06-28",
+      "section": "page 1, Interbank Settlement Date row"
+    },
+    {
+      "type": "sourced_from",
+      "to": "chips:src.chips-public-disclosure-2024-10",
+      "section": "printed pages 13 and 116 (The CHIPS Service; Standard XXII)"
+    }
+  ],
+  "basis": {
+    "sources": "CHIPS Rules and Administrative Procedures (effective 2026-06-04) Rules 1(a)(12), 8(a) and 13(b); Administrative Procedure 10, footnote 5; Legal Notes to CHIPS ISO 20022 Message Usage Guidelines (footer dated 2024-06-28) page 1, Interbank Settlement Date row; CHIPS Public Disclosure of Legal, Governance, Risk Management, and Operating Framework (dated October 2024) printed pages 13 and 116 (The CHIPS Service; Standard XXII). All read 2026-10-25. account_types is any because a customer may be a consumer or not; the CHIPS Name and Address File may list no consumer account (Rule 9(a)), but a consumer can still be a beneficiary [Inference]. sec_code is null because it is a Nacha field.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-04",
+    "effective_to": null,
+    "effective_note": "2026-06-04 is the effective date of the CHIPS Rules edition read; the Rules give no start date for this provision, which may be older. The operator's disclosure cited is dated October 2024 and describes the Rules of 2024-03-01.",
+    "source_edition": "CHIPS Rules and Administrative Procedures effective 2026-06-04, as amended through that date, every page marked PUBLIC; Legal Notes to CHIPS ISO 20022 Message Usage Guidelines, footer dated 2024-06-28, marked TCH Public; CHIPS Public Disclosure dated October 2024 (file name dated 2025-01-17), which cites the CHIPS Rules of 2024-03-01, not the edition of 2026-06-04. Read 2026-10-25.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "chips:src.chips-rules-2026-06-04",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator, chips batch 1 validation round 2, 2026-10-25",
+        "notes": "Rule 1(a)(12) supports the payment message instructing payment to a beneficiary and binding the receiver only on release, with Rule 2(d) the same point on the obligation. Rule 13(b) supports settlement at release by ledger entries, individually or in bilateral or multilateral netted batches. Administrative Procedure 10 footnote 5 supports pacs.008 being one of the three Receive Notification messages. Rule 8(a) supports message format specifications being furnished to each participant; the record reads the usage guidelines as those specifications, and Rule 8(c)(4) treats the usage guidelines as CHIPS technical documentation. Rule 9(a) supports the exclusion of consumer accounts from the Name and Address File. The pacs.008 purpose and the any account type are marked as inference in the record and are not contradicted."
+      },
+      {
+        "source": "chips:src.chips-legal-notes-iso20022-2024-06-28",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator, chips batch 1 validation round 2, 2026-10-25",
+        "notes": "Page 1 supports pacs.008 being among the messages CHIPS releases to a receiving participant, and the Interbank Settlement Date row the CHIPS operating date and the settlement-date point. The page does not say what pacs.008 carries, which the record marks as inference."
+      },
+      {
+        "source": "chips:src.chips-public-disclosure-2024-10",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator, chips batch 1 validation round 2, 2026-10-25",
+        "notes": "Printed page 13 supports about 95 percent of CHIPS payments beginning or ending outside the United States, from fourth quarter 2023 data. Printed page 116 (Standard XXII) supports the format being documented and communicated to participants, the 2024-04-08 migration and the format following the HVPS+ usage guidelines in all material respects. Printed pages 17 and 18 support the queue and release by the algorithm, and settlement at release. No text read says who besides participants can obtain the guidelines, as the record states. Disclosure dated October 2024."
+      }
+    ]
+  }
+}

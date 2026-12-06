@@ -1,0 +1,43 @@
+{
+  "uid": "apple-pay:rule.decrypted-payment-data-fields",
+  "id": "rule.decrypted-payment-data-fields",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "What the decrypted payment data carries",
+  "statement": "Once decrypted, the data value holds the device-specific account number of the card funding the payment, the card expiration date written as YYMMDD, the ISO 4217 numeric currency code kept as a string so leading zeros survive, the transaction amount, an optional cardholder name, a hex-encoded device manufacturer identifier, and a payment data type of either 3DSecure or EMV with a matching detailed payment data dictionary. Where the request was a multitoken request it also holds a list of authentication responses, each naming a submerchant identifier given by the coordinator merchant, a payment network cryptogram for that submerchant and the amount authorised for it. Where it was a merchant token request it holds the merchant token identifier the payment network provisioned, and merchant token metadata carrying the card art and the token's last four digits and expiry.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "payment data keys; authentication response"
+    },
+    {
+      "type": "applies_to",
+      "to": "apple-pay:txn.in-app-and-web"
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, read in full 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The reference carries no date or version, so when this text took effect cannot be given [Unverified].",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the payment data keys table and the authentication response table, saved page data of 2026-09-20. Supports, in the record's order: device-specific account number, expiry in YYMMDD, ISO 4217 numeric currency code kept as a string, amount, optional cardholder name, hex-encoded device manufacturer identifier, payment data type of 3DSecure or EMV with a detailed dictionary; for a multitoken request a list of submerchant responses each with a submerchant identifier from the coordinator merchant, a network cryptogram and an authorised amount; for a merchant token request the provisioned token identifier and metadata with card art, last four digits and expiry."
+      }
+    ]
+  }
+}

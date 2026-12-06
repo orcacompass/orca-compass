@@ -1,0 +1,93 @@
+{
+  "uid": "us-ach:R80",
+  "id": "R80",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "IAT entry coding error",
+  "group": "technical",
+  "summary": "The Gateway is returning an outbound IAT because one of its IAT specific coding fields holds an invalid value, such as a country code, currency code, bank identifier qualifier, foreign exchange indicator or transaction type code.",
+  "triggers": [
+    "An invalid ISO destination country code, originating or destination currency code, or bank branch country code on an outbound IAT",
+    "An invalid DFI identification number qualifier or foreign exchange indicator",
+    "An invalid transaction type code (the reason for payment) in the first addendum"
+  ],
+  "actions": [
+    "Find the field at fault with the Gateway and correct the IAT formatting in the originating system",
+    "Check the ISO codes against the ISO 3166 and ISO 4217 lists; the ACH Operators do not validate them, so the error surfaces only at the Gateway [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A corrected entry may be sent once the coding error is fixed; the return reflects a format defect, not a refusal by the receiver [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.iat"
+    ],
+    "excludes": [],
+    "text": "outbound IAT, returned by the Gateway"
+  },
+  "caveat": "For Gateway use on outbound IAT only. The list of fields comes from one bank guide; the Nacha rulebook's own list was not read.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "note": "[Unverified] CBS Bank's guide gives the 2 banking day window; BMO's lists no time frame for the Gateway codes."
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-foreign-exchange-fields"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-gateway-only-return-codes"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from Nacha's public IAT FAQs (web page dated 2021-05-19, and the PDF revised 2021-03-09, questions 40 and 87), which reserve R80 to R85 for Gateways, and from two bank guides read that day: CBS Bank, Quick Reference Guide (March 2025), section on codes used by Gateways for IAT, and BMO, ACH Return Reason Codes (May 2025), section on codes used by Gateway Operators. Code names follow CBS; BMO uses older cross-border wording. The Nacha Operating Rules were not consulted.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2009-09-18",
+    "effective_to": null,
+    "effective_note": "Gateway return codes of the IAT rule in force since 2009-09-18 [Inference: BMO's older wording suggests some codes existed for the earlier cross-border codes]; no later change identified in the sources read.",
+    "source_edition": "CBS Bank guide, March 2025; BMO guide, May 2025; Nacha IAT FAQs; all read 2026-09-19. Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 4, the Gateway section of the code table, R80 row, read. Supports the Gateway returning an outbound IAT for an invalid value in one of the IAT coding fields, the fields it lists (bank branch country code, bank identification qualifier, foreign exchange indicator, originating and destination currency codes, destination country code, transaction type code), Gateway use with outbound IAT only, and the two banking day figure in the time frame column, which the record already marks as unverified. That the transaction type code is the reason for payment carried in the first addenda record is not in this guide; it rests on the Nacha IAT FAQ. The practice advice in the actions is not a sourced claim."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Questions 40, 59, 73, 77, 79 and 87 read. Supports R80 being one of the return codes reserved for Gateways, the reason for payment being the transaction type code carried in the first addenda record, country codes in IAT records being the two letter ISO set, and that the ACH Operators do not check ISO codes for validity, which fits the record inference that errors show up at the Gateway. Question 46 says the return timeframe for outgoing IAT entries is set by the receiving country, so this FAQ does not confirm the two banking day figure; the record marks that window unverified."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 5, the table of codes used by Gateway Operators, R80 row, read. Supports the Gateway returning an outbound IAT for a code or indicator error, and the record statements about this guide: it names the error only in general terms, so the list of invalid fields comes from the CBS Bank guide alone, and its time frame column shows not applicable for the Gateway codes, which fits the unverified window note."
+      }
+    ]
+  }
+}

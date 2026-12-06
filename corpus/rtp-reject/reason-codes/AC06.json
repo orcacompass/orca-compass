@@ -1,0 +1,135 @@
+{
+  "uid": "rtp-reject:AC06",
+  "id": "AC06",
+  "rail": "rtp-reject",
+  "class": "ReasonCode",
+  "name": "Account blocked",
+  "group": "account",
+  "summary": "An account in the payment is blocked, so postings to it are barred. An ISO 20022 status reason code (ExternalStatusReason1Code). The bank and processor pages read for RTP give only the short meaning, account blocked; that a block bars postings is ISO's generic meaning, which Oracle's US RTP guide repeats. None of the pages says whose account is meant. It is read here as the receiver's, because the receiving participant is the likelier sender [Inference: the Oracle page marks the code as used by the FI only, and Rule V.C lets the receiving participant reject for reasons tied to the receiver's account; Rule V.C.1 names closed, invalid and monitored accounts, not blocked ones].",
+  "triggers": [
+    "The account is frozen by a legal order or restraint [Inference]",
+    "The receiving participant is watching the account for suspected fraud or other illegal activity [Inference: Rule V.C.1 lets a receiving participant decline a payment for that reason, but no source read says AC06 is the code it uses]"
+  ],
+  "actions": [
+    "Sender: contact the receiver. Where the receiving participant rejected on a Rule V.C ground, Rule II.F.1.a leaves it no duty to give the receiver status information [Inference: no source read says a blocked-account reject is one of those grounds]",
+    "Do not keep resending while the block stands"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not to the same account while the block stands. The rejected payment never settled."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "rtp-reject:txn.credit-transfer"
+    ],
+    "excludes": [],
+    "text": "an RTP credit transfer"
+  },
+  "caveat": "Same code, different rail: FedNow, SEPA and other ISO 20022 rails use their own lists and meanings, so never carry a meaning over from them.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp-reject:exc.reject",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.crossriver-instant-request-response-codes"
+        },
+        {
+          "source": "rtp-reject:src.trice-rtp-system-codes"
+        },
+        {
+          "source": "rtp-reject:src.cuanswers-rtp-return-codes"
+        },
+        {
+          "source": "rtp-reject:src.oracle-us-rtp-reason-code-mapping"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.receiving-participant",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.oracle-us-rtp-reason-code-mapping"
+        }
+      ],
+      "note": "[Inference] The Oracle page marks this code as used by the FI and not the CI, read here as the receiving bank and not the RTP System."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reason-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.receiver-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-response-timeout"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+      "note": "The ISO code set that lists this code, for its generic meaning only; v0 has no typed link from a code to the code set it comes from."
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an RTP reject code by the Cross River Bank request and response codes page (family A); the Trice RTP system codes page (family B); the CU*Answers RTP Return Codes PDF, Appendix B (family C); the Oracle US RTP reason code mapping page (family D), all read 2026-09-19; the families agree on the meaning. ISO 20022 External Code Sets 2Q2026 (file 2Q2026_externalcodesets_v3.json, read again 2026-10-04): in ExternalStatusReason1Code. Reject mechanics from the TCH RTP Operating Rules effective 2026-06-01, Rules IV.A.4.a (TCH cancels a payment message the receiving participant leaves unanswered and notifies both participants), V.A (the receiving participant's response time is the one in the RTP Technical Specifications; the Operating Rules give no figure), V.C and V.E.3, read again 2026-10-04 with the same text in the edition effective 2026-10-04. The Cross River, Trice, CU*Answers and Oracle pages were also read again 2026-10-04. No TCH code list was consulted: the permitted list sits in the RTP Technical Specifications, under terms Orca has not accepted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source dates it",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on RTP [Unverified]. The pages it rests on were published or updated between 2023 and 2026.",
+    "source_edition": "RTP Message Specifications not consulted (terms not accepted); the record rests on public bank and processor pages read 2026-09-19, and on the RTP Operating Rules effective 2026-06-01 for how a reject works",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "rtp-reject:src.trice-rtp-system-codes",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Confirms AC06 is listed under the heading for sending an RTP transfer or request for payment, with the short meaning bank account blocked. It does not say whose account is meant, who sends the code, or any response window."
+      },
+      {
+        "source": "rtp-reject:src.cuanswers-rtp-return-codes",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Confirms AC06 is listed in Appendix B of this RTP-titled PDF as an account blocked or prohibited code among the credit transfer reject codes. It does not say whose account is meant, who sends the code, or any response window."
+      },
+      {
+        "source": "rtp-reject:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Covers how an AC06 reject operates on RTP, not the code itself. Rule IV.A.4.a: TCH cancels a payment message the receiving participant leaves unanswered within the time in the Technical Specifications and tells both participants; Rule V.A: the response time is whatever the Technical Specifications set, and the Operating Rules give no figure. Rule V.C.1 lets a receiving participant decline for a closed, invalid or monitored receiver account and does not name a blocked account. Rule II.F.1.a: a receiving participant that rejects on a V.C ground has no duty to give the receiver status information. Rule V.E.3.b requires a valid and most appropriate reason code and V.E.3.c says a rejected payment is not settled. Also read in the edition effective 2026-10-04 with the same text. Does not list AC06 or any reject code, and does not say who sends it."
+      },
+      {
+        "source": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Confirms AC06 is a member of the external status reason code list in the 2Q2026 release and that ISO defines it as a blocked account that bars posting of transactions against it. This is the generic ISO meaning only; it says nothing about RTP use, about whose account is meant, or about who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.oracle-us-rtp-reason-code-mapping",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Confirms AC06 sits in the US RTP reason code mapping table with the ISO meaning that the account is blocked and posting against it is barred, flagged as used by the financial institution and not by the central infrastructure column. The page does not say whose account is blocked, does not name the receiving participant, and sets no response window."
+      },
+      {
+        "source": "rtp-reject:src.crossriver-instant-request-response-codes",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V1-sonnet-2026-10-04",
+        "notes": "Confirms AC06 appears in the reject result code list of this instant payments page, which covers the RTP central switch, with the short meaning account is blocked. It does not say whose account is meant, who sends the code, or any response window."
+      }
+    ]
+  }
+}

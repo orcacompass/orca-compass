@@ -1,0 +1,51 @@
+{
+  "uid": "pix:rule.finality-how-fast-that-has-to-happen",
+  "id": "rule.finality-how-fast-that-has-to-happen",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "How fast that has to happen",
+  "statement": "The clock is a settlement deadline, not a service target. On the primary channel the payment has 40 seconds to settle. In the ordinary case the count starts when the payer's PSP receives the order; where fraud is suspected it starts when the SPI receives the order, and for a Pix started through a payment initiation service it starts when the account provider receives the initiator's confirmation of the sharing. On the secondary channel, which carries only scheduled payments (Pix Agendado and Pix Cobranca with a due date), the limit is 45 minutes counted from the SPI's receipt of the order. Run out of clock and the payment does not arrive late, it is killed, and once the order is inside the SPI it is the SPI that kills it.",
+  "rests_on": "rule",
+  "facet": "finality",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+      "section": "sections 1.1 and 1.2"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.bcb"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-agendado"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of pix:finality by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-04-01",
+    "effective_to": null,
+    "effective_note": "Split out of pix:finality by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Regulamento do SPI (Resolucao BCB n. 195/2022), consolidated text as published on the BCB normativos page, latest amendment listed Resolucao BCB n. 554 de 24/3/2026; Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41; Manual de Tempos do Pix 7.0; Catalogo de Servicos do SFN Vol. VI 5.12 dated 2026-03-27",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 1.1 supports the 40 second limit on the primary channel, the clock start in the ordinary case, the later start for suspected fraud and the different start for a Pix started through a payment initiation service, and rejection by the SPI once it holds the order. Section 1.2 supports the 45 minute limit on the secondary channel, its use only for scheduled Pix Agendado and scheduled due date Pix Cobranca, and the start at the SPI receiving the order. The rejection rather than late arrival follows from both sections. Read in version 7.0."
+      }
+    ]
+  }
+}

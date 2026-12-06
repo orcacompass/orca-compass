@@ -1,0 +1,78 @@
+{
+  "uid": "us-ach:R43",
+  "id": "R43",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Invalid DFI account number",
+  "group": "enrollment",
+  "summary": "The customer's account number inside the ENR addenda is missing, longer than 17 positions, or contains invalid characters.",
+  "triggers": [
+    "Account number left blank or truncated",
+    "Account number over 17 positions, or with spaces, dashes, or other invalid characters",
+    "A card number or member number entered instead of the deposit account number [Inference]"
+  ],
+  "actions": [
+    "Confirm the account number with the customer and your core system, then send a corrected ENR or enroll another way",
+    "Strip formatting characters at capture",
+    "Tell the customer the enrollment did not take effect"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend unchanged. Correct the account number, then send a new ENR, or enroll another way."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.enr"
+    ],
+    "excludes": [],
+    "text": "ENR (automated enrollment) entries only"
+  },
+  "caveat": "R43 is a format check. It does not confirm the account exists; a well-formed but wrong account number would surface later as a return of the benefit payment. [Inference] An ENR is a zero-dollar enrollment entry that a financial institution sends to a federal benefit agency for its customer, so the reader of this return is that institution, not a business originator. No money moved and no return rate is affected. An ENR that fails the ACH Operator's own edits is rejected with an operator code and never reaches the agency. No public source consulted gives the agency a deadline for this return. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.federal-government-agency"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-enr-agency"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.enr"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R04"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R03"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R40"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions for ENR entries (not consulted). Bureau of the Fiscal Service, Green Book: A Guide to Federal Government ACH Payments, chapter 1, section F, Return Reason Codes and ENR Addenda Record (https://tfx.treasury.gov/system/files/2025-03/greenbook-chapter1.pdf, public_primary for federal ENR practice, not the Nacha rulebook). CBS Bank, Quick Reference Guide: ACH Return Reason Codes and Time Frames (https://www.cbsbank.com/wp-content/uploads/2025/03/ACH-Return-Reason-Codes.pdf, secondary), section on codes used by federal government agencies returning ENR entries. BMO ACH Return Reason Codes guide, May 2025 (secondary), which lists the ENR codes with no timeframe. Group is enrollment per Orca's US ACH rail brief (the rail's unpublished planning brief). counts_toward is empty by inference: an ENR carries no dollar amount and is not a debit, and the return rates measure debit returns.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

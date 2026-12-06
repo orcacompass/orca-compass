@@ -1,0 +1,81 @@
+{
+  "uid": "uk-bacs:rule.paying-psp-accepts-or-rejects-a-ddi",
+  "id": "rule.paying-psp-accepts-or-rejects-a-ddi",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A paying PSP decides whether to accept a DDI, and acceptance does not guarantee payment",
+  "statement": "For a DDI sent electronically through AUDDIS, the paying PSP validates it and either sets it up or rejects it. A rejection reaches the service user through the Bacs messaging service as a report carrying a reason code, not as a separate notice from the PSP. Acceptance does not mean a collection will be paid: the payer or the PSP can still cancel the instruction (ADDACS), and a debit can still come back unpaid, for example for lack of funds (ARUDD). How a rejected paper DDI is communicated to the service user is not stated in the public sources read, so this record makes no claim about it.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-faqs",
+      "section": "AUDDIS, is acceptance of a DDI a guarantee of payment"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Lodgement"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs FAQs (AUDDIS answers); Bacs glossary (Lodgement); bacs.co.uk AUDDIS page; Access PaySuite AUDDIS and ADDACS reason code pages and ARUDD help article; Acquired Bacs reason codes page (ARUDD code 0). All captured 2026-10-16 and re-read from those captures on 2026-10-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk FAQs page (live page, undated); the bacs.co.uk glossary (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-auddis-page",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The page supports the AUDDIS mechanism in the first two sentences: the paying PSP checks the electronically sent instruction and sets it up if acceptable, and an instruction it rejects comes back through the Bacs messaging service and is reported on the AUDDIS bank rejected DDI report. It names no reason code and does not discuss paper instructions, which the record also declines to claim."
+      },
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The AUDDIS answers support three claims: the service user is told of a rejected instruction and given the reason for the return, acceptance of an instruction is not a guarantee of payment, and the reasons include cancellation by the customer or the PSP before the first collection and insufficient funds when payment falls due. The Bacstel-IP reports answer lists ARUDD under payment advice reports and ADDACS under message advice reports."
+      },
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The Lodgement entry supports the idea that the paying PSP accepting an instruction is the set-up step. The ADDACS entry supports cancellations of instructions being advised to the service user by PSPs through that service, and the ARUDD entry supports a debit that cannot be applied coming back to the service user with a report naming the reason. It does not mention AUDDIS rejection reports."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-auddis-reason-codes-complete-list-and-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The guide supports the claim that a rejected instruction carries a reason code and returns on the bank rejected DDI report, and shows that a payer cancellation and a bank cancellation can be reported with an AUDDIS code. It also separates AUDDIS setup messages from ADDACS amendment and cancellation messages and from ARUDD unpaid collections. It says nothing about paper instructions."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-help-centre-automated-return-of-unpaid-direc",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The article supports the last claim: a debit can still come back unpaid after the instruction is accepted, with insufficient funds in the payer's account among the reasons carried by the ARUDD reason code. It does not address AUDDIS rejection or ADDACS."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "decision-points"
+}

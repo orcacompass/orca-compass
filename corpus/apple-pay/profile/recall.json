@@ -1,0 +1,70 @@
+{
+  "uid": "apple-pay:recall",
+  "id": "recall",
+  "rail": "apple-pay",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can an Apple Pay payment be recalled or cancelled?",
+  "statement": "Not through the wallet. Nothing in the pages read gives Apple, the cardholder or the merchant a way to recall, cancel or reverse an Apple Pay card payment once it is made, and Apple's terms put the payment outside Apple entirely. What Apple publishes after a purchase is a refund by the merchant, which is a new payment back to the card rather than the undoing of the first. Before the payment is presented there is one stopping point, and it belongs to the merchant, not to the wallet: a token that fails its checks is ignored and never reaches the network. Whether a presented payment can be recalled at all is the card network's question.",
+  "rules": [
+    "apple-pay:rule.no-wallet-recall",
+    "apple-pay:rule.apple-is-not-a-party",
+    "apple-pay:rule.merchant-verifies-then-processes"
+  ],
+  "exceptions": [
+    "A merchant can ignore a transaction whose token fails verification, which is the only stop in the wallet's own reach and works only before presentment."
+  ],
+  "applies_to": "Apple Pay used to pay a merchant with a credit, debit or prepaid card held in Wallet, in an app, on the web, or in a store. Not Apple Cash, not Apple Card, not Wallet passes, and not a purchase from Apple itself.",
+  "caveat": "This is a statement that something does not exist, drawn from reading the saved pages and finding no such route. Orca has no way to record that a document was read in full and nothing was found, so the claim sits in prose and is marked [Inference].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:recall",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:recall",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "google-pay:recall",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Support article 118270; Developer Program License Agreement 3.3.9(C)(i); payment token format reference step 7; read 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-05-29",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Apple pages saved that day. The date is the last-updated date the Developer Program License Agreement gives for itself and Schedule 1; the other pages carry no date, and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Apple Support article 118270, Get a refund for purchases made with credit or debit cards using Apple Pay, published date 2025-05-29 as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.support-118270-refunds",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the whole article, published 2025-05-29, saved copy of 2026-09-20. Supports: the only post-purchase route the article describes is a refund the merchant processes, which goes back to the payment card. The article describes no recall, cancellation or reversal of a completed payment; that absence is a reading of this one page and the record marks it an inference."
+      },
+      {
+        "source": "apple-pay:src.developer-program-license-agreement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read section 3.3.9(C)(i), first bullet, saved copy of 2026-09-20. Supports: Apple is not a party to payments made through the Apple Pay APIs, which run between the developer and its bank, acquirer and card networks. The agreement says nothing on recall or reversal itself."
+      },
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read steps 1 and 7, saved page data of 2026-09-20. Supports: a token whose signature or hashes fail, or whose transaction validation fails, is ignored by the merchant instead of being processed, which is the one stop before presentment the record names."
+      }
+    ]
+  }
+}

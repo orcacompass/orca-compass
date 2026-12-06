@@ -1,0 +1,71 @@
+{
+  "uid": "target-tips:rule.return-only-after-a-failed-cross-currency-far-leg",
+  "id": "rule.return-only-after-a-failed-cross-currency-far-leg",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "TIPS has a Return only for a cross-currency payment that failed beyond TIPS",
+  "statement": "On TIPS a Return exists for one situation only: an outgoing cross-currency payment settled in the TIPS leg but did not make it through the destination leg, because it was never sent on or because the PSPs there could not execute it. The Leg Exit PSP, which received the money in TIPS, then sends a Return to refund the originator side. An ordinary euro instant payment between two TIPS accounts has no Return at the TIPS layer; once it has settled, getting money back depends on a recall that the beneficiary side accepts [Inference: no source read says so in terms; the UDFS lists the Return for the OCT Inst flow alone].",
+  "rests_on": "rule",
+  "facet": "return",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment"
+    ],
+    "text": "outgoing cross-currency (OCT Inst) payments settled in the TIPS leg"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 1.5.2, Table 14 (Return row, OCTInst only); section 1.5.2.3 (closing paragraphs); section 2.3.3 (opening paragraphs)"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.leg-exit-psp"
+    },
+    {
+      "type": "part_of",
+      "to": "target-tips:exc.cross-currency-return"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.recall-forwarded-and-answered-by-the-beneficiary-side"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:rule.finality-there-is-no-return-in-this-scheme"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 1.5.2, Table 14 (the Return is sent by the Leg Exit PSP to re-fund the originator side after an outgoing cross-currency transaction settled in the source leg failed in the destination leg; model column OCTInst only); section 1.5.2.3, closing paragraphs (why a destination leg may fail: not sent on, or not executable by the Leg Entry PSP or Beneficiary PSP); section 2.3.3, opening paragraph (Returns relate only to outgoing cross-currency payments, as the OCT Inst scheme sets out). All read 2026-10-10. The OCT Inst rulebook itself was not read. The closing sentence on ordinary payments is Orca's inference and is marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the Return; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 1.5.2 Table 14 supports the Return being sent by the Leg Exit PSP to refund the originator side after an outgoing cross-currency payment settled in the source leg and failed in the destination leg, and being marked for the cross-currency scheme only; section 1.5.2.3 closing paragraphs support the two failure reasons; section 2.3.3 opening supports Returns relating only to outgoing cross-currency payments. The closing sentence on ordinary payments is a marked inference and is consistent with the Table 14 model column."
+      }
+    ]
+  }
+}

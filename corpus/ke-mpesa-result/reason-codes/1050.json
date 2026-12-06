@@ -1,0 +1,113 @@
+{
+  "uid": "ke-mpesa-result:1050",
+  "id": "1050",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Standing order name already used by this customer",
+  "group": "administrative",
+  "summary": "M-Pesa refused to create an M-Pesa Ratiba standing order because the customer already has one with the same name; each customer's orders must be named differently. Safaricom sends it in the callback.",
+  "triggers": [
+    "The StandingOrderName in the request matches one already on the customer's profile (Ratiba Error Codes, row 1050; request parameters, StandingOrderName)"
+  ],
+  "actions": [
+    "Ask the customer for a name not used on any of the customer's other orders, and resend (Ratiba Error Codes, row 1050)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resend with a different order name."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.ratiba-standing-order-payment"
+    ],
+    "excludes": [],
+    "text": "Creation of M-Pesa Ratiba standing orders"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. ",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.pin-prompt-ends-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1050; Request Parameter Definition, StandingOrderName"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1050; Request Parameter Definition, StandingOrderName"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-what-ends-a-pin-prompt-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1050; Request Parameter Definition, StandingOrderName"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.ratiba-a-standing-order-is-consented-by-pin-and-runs-on-a-schedule",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1050; Request Parameter Definition, StandingOrderName"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.ratiba-standing-order-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1050; Request Parameter Definition, StandingOrderName"
+        }
+      ]
+    },
+    {
+      "type": "concerns",
+      "to": "ke-mpesa:mandate.ratiba-standing-order",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1050; Request Parameter Definition, StandingOrderName"
+        }
+      ]
+    }
+  ],
+  "basis": {
+    "sources": "Daraja M-Pesa Ratiba page, Error Codes, row 1050; Request Parameter Definition, StandingOrderName, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Error Codes table, row 1050, supports the code value, the Ratiba standing order creation as the API, the meaning that the customer already has an order of the same name, and the advice to ask for a unique name. The request parameter table for the standing order name supports that names must be unique per customer. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "uid": "co-bre-b:exc.rechazo-por-el-mol",
+  "id": "exc.rechazo-por-el-mol",
+  "rail": "co-bre-b",
+  "class": "Exception",
+  "name": "Rejection by the MOL (no funds or a failed control)",
+  "summary": "Once the payer's system has cleared an order and sent it for settlement, the MOL runs its own controls before it reserves any money. It confirms that each participant named has an active MOL-linked deposit account with no block affecting that participant's part in the order, that the amount does not exceed the maximum DSP-465 sets, and that the payer's institution holds enough in its MOL-linked account. An order without enough funds is rejected, and the rejection reaches the system in the ISO 20022 messages used for Bre-B orders; DSP-471 section 10 adds that the circular defines the other grounds for rejection, which Orca reads as failing the section 12 controls [Inference]. Separately, a participant whose MOL-linked balance falls below the minimum set in the confidential technical document is classed as inactive for originating: it cannot send orders until the balance is restored, though it can still receive. Each system's reglamento must set criteria and sanctions for participants that lack MOL funds.",
+  "money_moves": false,
+  "outcome": "Nothing settles and the order is never accepted. The system learns of the rejection through ISO 20022 error codes whose list and format the public text of DSP-471 does not give [Inference: they sit in its confidential technical document], and the payer is told at once, at minimum that the operation could not be processed.",
+  "relations": [
+    {
+      "type": "decided_by",
+      "to": "co-bre-b:role.banco-de-la-republica",
+      "note": "The Bank runs the MOL (DSP-471 sections 1 and 12)."
+    },
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-471",
+      "section": "sections 10, 12, 13 and 16.1 literal c"
+    },
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-465",
+      "section": "numeral 3.2; Anexo 5 numerals 2.1.1 and 2.2.1 to 2.2.2 (Hojas 18-A5-14 and 18-A5-15)"
+    }
+  ],
+  "basis": {
+    "sources": "DSP-471 sections 10, 12, 13 and 16.1; DSP-465 section 3.2 (the circular calls it a numeral), Anexo 5 numerals 2.1.1, 2.2.1 and 2.2.2; read 2026-10-25.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-08-06",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form. The date is that of sheets 18-A5-15 and 18-A5-16 of DSP-465, which the circular of 2026-08-06 replaced and put in force on publication, and on which part of this record rests; the other circular sheets cited are dated 2026-03-31, and the in-force clause of the 2026-03-31 issues is not reproduced in the compendia [Unverified].",
+    "source_edition": "Circular Externa Operativa y de Servicios DSP-471 of 2026-03-31 (Document OT/PF/MAR/2026/128184); PDF of 48 pages read in Spanish on 2026-10-25; Compendium of Circular Reglamentaria Externa DSP-465, text of 2026-03-31 (Document OT/PF/MAR/2026/128045) with sheets 18-A5-15 and 18-A5-16 of 2026-08-06 (Document OT/PF/AUG/2026/148649); PDF of 102 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "co-bre-b:src.dsp-471",
+        "checked_on": "2026-10-25",
+        "checked_by": "co-bre-b validator, Claude Sonnet 5.5",
+        "notes": "Sections 10, 12, 13 and 16.1 literal c (Hojas 20-12 to 20-17) support the MOL's participant, value and funds checks, rejection for insufficient funds reported in ISO 20022 messages, other grounds defined by the circular, inactivation for originating below the minimum set in the MOL technical document while receiving continues, and the sanctions duty on systems."
+      },
+      {
+        "source": "co-bre-b:src.dsp-465",
+        "checked_on": "2026-10-25",
+        "checked_by": "co-bre-b validator, Claude Sonnet 5.5",
+        "notes": "Numeral 3.2 (Hoja 18-2) supports the maximum value check; Anexo 5 numerals 2.1.1 and 2.2.1 to 2.2.2 (Hojas 18-A5-14 and 18-A5-15) support the MOL's list being in DSP-471, errors reported in ISO 20022 messages and the immediate payer notice at minimum saying the operation could not be processed."
+      }
+    ]
+  }
+}

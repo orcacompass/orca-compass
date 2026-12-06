@@ -1,0 +1,69 @@
+{
+  "uid": "klarna-dispute:rule.fw2020-resolution-time-before-klarna-steps-in",
+  "id": "rule.fw2020-resolution-time-before-klarna-steps-in",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "FRAMEWORK_2020: merchant and customer get 21 days (3 for unauthorized purchases) before Klarna steps in",
+  "statement": "Under the V3 process, now FRAMEWORK_2020, Klarna first leaves the customer and the merchant to settle the dispute between themselves for a set number of calendar days from the customer's report: 3 days where the purchase is said to be unauthorized, 21 days for every other reason Klarna lists (returns, products not received, capture amount incorrect, products faulty). If they settle, Klarna closes the dispute and corrects the customer's invoice; if not, Klarna starts its investigation. The waiting period is skipped, and escalation is immediate, where the customer has already raised a chargeback through their bank or is re-disputing after a decision they say was wrong.",
+  "rests_on": "guidance",
+  "parameters": {
+    "time_window": {
+      "count": 21,
+      "unit": "calendar_day",
+      "from": "receipt",
+      "text": "21 calendar days from the customer's report (3 for unauthorized purchases) before Klarna escalates; immediate where the customer went to their bank or re-disputes"
+    }
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "FRAMEWORK_2020 disputes (opened before the merchant's V4 onboarding), all reasons; 3 days for unauthorized purchases"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.customer"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "part_of",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+      "section": "Step 2: Resolution time"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V3 guide, step 2, read 2026-10-25. Restated in Orca's order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Dispute lifecycle step 2 supports the resolution time of 3 calendar days for unauthorized purchases and 21 for the other four reasons, closing and invoice correction on settlement, investigation otherwise, and immediate escalation after a bank chargeback or a re-dispute over an incorrect earlier decision."
+      }
+    ]
+  }
+}

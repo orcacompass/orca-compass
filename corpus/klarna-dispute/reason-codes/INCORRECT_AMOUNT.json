@@ -1,0 +1,140 @@
+{
+  "uid": "klarna-dispute:INCORRECT_AMOUNT",
+  "id": "INCORRECT_AMOUNT",
+  "rail": "klarna-dispute",
+  "class": "ReasonCode",
+  "name": "Incorrect amount",
+  "group": "administrative",
+  "summary": "The merchant must prove the amount charged was right or correct it: the customer says the charge on the Klarna purchase is wrong. That covers a customer who already paid the merchant directly outside Klarna, an invoice listing things not bought, and a total missing a discount or carrying a shipping charge never shown at checkout; Klarna's V4 overview's own example is a customer charged twice. Earlier names: already_paid and incorrect_invoice in V2, both mapped to this value by Klarna, and CAPTURE_AMOUNT_INCORRECT in V3 [Inference: matched by meaning].",
+  "triggers": [
+    "The customer already paid the merchant directly, outside Klarna",
+    "The invoice lists items the customer did not buy, or charges the same item twice",
+    "A fee or shipping charge appears that was not shown when the customer bought",
+    "A discount the customer expected was left off"
+  ],
+  "actions": [
+    "Answer within the framework's evidence deadline with the order records and invoice showing the amount was right, and why any discount the customer claims did not apply",
+    "If the customer is right, refund or adjust the amount through Klarna and give the transaction details"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No appeal is open until Klarna's appeal stage starts: a FRAMEWORK_2026 dispute then goes from REPRESENTMENT straight to CLOSED, and Klarna's migration guide gives two different start dates for the stage (conflict register: klarna-appeal-workflow-start-date). Once it runs, Klarna offers an appeal only on a lost preliminary decision where the merchant's first evidence answered everything asked, the merchant has 10 days to appeal, and a lost appeal costs a fee (Klarna, Disputes lifecycle V4). Separately, the customer may dispute the same capture again, within Klarna's limit of three disputes per capture."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Klarna disputes read through Disputes API V4 (FRAMEWORK_2026, and FRAMEWORK_2020 disputes read through V4); Klarna does not say the list differs by market [Inference: one list for every Klarna market]"
+  },
+  "caveat": "Klarna's own dispute policy, not a scheme rule: Klarna writes the reason list, runs the process and decides each case itself, and the merchant is bound through its own agreement with Klarna, which Orca has not read.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.customer",
+      "note": "The customer raises this reason when opening the dispute with Klarna; returned_by is the link that names who acts on the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.merchant",
+      "note": "The merchant is the party that must answer the evidence request for this reason."
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.framework-fixed-by-opening-date-against-v4-onboarding"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-evidence-request-up-to-21-days-from-opening"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-missed-deadline-or-accepted-loss-closes-lost"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2020-evidence-request-deadlines"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2020-resolution-time-before-klarna-steps-in"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.three-disputes-per-capture"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.klarna-decides-the-case"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.dispute-fee-for-merchants-with-a-direct-agreement"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:12.5",
+      "note": "Another system's reason for a similar complaint; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:12.6",
+      "note": "Another system's reason for a similar complaint; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:INCORRECT_AMOUNT",
+      "note": "Another system's reason for a similar complaint; Orca does not assert that the two are equivalent or handled alike."
+    }
+  ],
+  "basis": {
+    "sources": "Value and meaning from Klarna's Disputes API v4; example and evidence from the V4 overview (Incorrect Amount) and the V3 guide (Capture Amount Incorrect); V2 names from the migration guide's mapping. All read 2026-10-25. Group administrative follows the brief's grouping rule [Inference]. Nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Dispute Management V4 overview; undated; read 2026-10-25; Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason meaning supports the customer complaint covering payment made to the merchant outside Klarna, wrong items on the invoice, missing discounts and shipping fees not shown at purchase; value spelled as Klarna writes it, with the market-list point marked as an inference."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v4-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Incorrect Amount section supports the double charge example, the invoice and financial record evidence, and the refund or defend paths; the dispute limitations section supports the three per capture cap used in the retry guidance."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Capture Amount Incorrect section supports the V3 name matching this reason by meaning (the match is marked as an inference), the proof that a missing discount did not apply, and the 14 day request deadline of the earlier framework."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason mapping supports the V2 names already_paid and incorrect_invoice both mapping to this value; appeal endpoint section supports no appeal before the stage starts and the two start dates the page gives."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "PRE_ARBITRATION section supports the appeal conditions, the 10 day window and the non-refundable fee on a lost appeal described in the retry guidance."
+      }
+    ]
+  }
+}

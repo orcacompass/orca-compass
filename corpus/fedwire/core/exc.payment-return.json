@@ -1,0 +1,108 @@
+{
+  "uid": "fedwire:exc.payment-return",
+  "id": "exc.payment-return",
+  "rail": "fedwire",
+  "class": "Exception",
+  "name": "Payment return (pacs.004)",
+  "summary": "The receiving participant sends the money back as a payment of its own: a pacs.004 value message that carries the local instrument code of the payment it returns and points to the original by its identifiers. It follows the cutoff of the payment it returns (5:00, 6:45 or 7:00 p.m. ET). Nothing read says when a return is due, whether it must be sent, or what reason it should state; an optional Originator element can say who assigned a reason. That it settles and becomes final like any other Fedwire payment follows from its being a value message [Inference].",
+  "money_moves": true,
+  "outcome": "The Reserve Bank debits the returning participant's master account and credits the master account of the participant that sent the original payment, and payment to that participant is final at the credit or the sending of the return [Inference: from the classification of pacs.004 as a value message and Regulation J section 210.31(a)].",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "pages 3, 9, 19 and 30 to 31"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.pfmi-disclosure-2025-12-05",
+      "section": "printed pages 15 to 16 (Table 2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "processing times table, return rows"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.reg-j-subpart-b",
+      "section": "section 210.31(a)"
+    },
+    {
+      "type": "initiated_by",
+      "to": "fedwire:role.receiving-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "fedwire:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "fedwire:rule.return-a-payment-return-is-a-value-message"
+    },
+    {
+      "type": "governed_by",
+      "to": "fedwire:rule.return-no-deadline-duty-or-reason-list-in-the-documents-read"
+    },
+    {
+      "type": "governed_by",
+      "to": "fedwire:rule.return-reason-travels-in-iso-elements-with-an-optional-originator"
+    },
+    {
+      "type": "governed_by",
+      "to": "fedwire:rule.return-identifies-the-original-payment-by-its-identifiers"
+    },
+    {
+      "type": "governed_by",
+      "to": "fedwire:rule.hours-a-return-takes-the-cutoff-of-the-payment-it-returns"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:return"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:return"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) pages 3, 9, 19 and 30 to 31; 2025 Fedwire Funds PFMI Disclosure (dated 2025-12-05) printed pages 15 to 16 (Table 2); Fedwire Funds Service operating hours page (live page) processing times table, return rows; Regulation J subpart B (eCFR text as of 2026-10-01) section 210.31(a). All read 2026-10-16.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2026-01-05",
+    "effective_to": null,
+    "effective_note": "2026-01-05 is the effective date of the Operating Circular 6 edition read; the other sources cited are dated earlier or give no start date, so the later date is the one every source read supports.",
+    "source_edition": "Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05; Operating hours page as live on 2026-10-16 (no effective date printed); 12 CFR part 210 subpart B, eCFR text as of 2026-10-01, amendments effective 2022-10-01 (published 2022-06-06; eCFR latest amendment date 2022-10-12, subpart text re-checked 2026-10-17). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Pages 3, 9, 19 and 30 to 31 read. Support: the pacs.004 as a value message separate from the nonvalue return request, its local instrument code being that of the payment returned, the optional Originator element naming who assigned a reason, and elements pointing back to the original. No source read gives a return deadline, duty or reason list. The guide is the 2025-02-27 revision read from a participant bank's host, so it is used for structure only."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Printed pages 15 to 16 (Table 2) read. Shows pacs.004 returns following the cutoff of the payment returned."
+      },
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table, return rows. Support: returns at 5:00, 6:45 or 7:00 p.m. ET by the code of the payment returned."
+      },
+      {
+        "source": "fedwire:src.reg-j-subpart-b",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Section 210.31(a) read. Supports the Reserve Bank's payment to a receiving bank occurring at the credit or the sending of the order. The record applies this to returns only as a marked inference, which is not confirmed here."
+      }
+    ]
+  }
+}

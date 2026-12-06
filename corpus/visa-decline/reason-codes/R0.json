@@ -1,0 +1,100 @@
+{
+  "uid": "visa-decline:R0",
+  "id": "R0",
+  "rail": "visa-decline",
+  "class": "ReasonCode",
+  "name": "Stop payment order",
+  "group": "authorization",
+  "summary": "The cardholder has asked the issuer to stop a payment, and the issuer refuses the request on that instruction. Visa places it in category 1, the codes an issuer uses when it will never approve the request, so the merchant may not try this credential again for the payment.",
+  "triggers": [
+    "The cardholder told the issuer to stop a card-absent payment to this merchant; an issuer in the Stop Payment Service records such instructions (VR 7.8.2.1, ID# 0030698) [Inference that R0 is how the instruction surfaces]"
+  ],
+  "actions": [
+    "Merchant: stop charging this credential and contact the customer about the payment",
+    "Merchant: settle any disagreement about the contract with the customer directly; the stop is the cardholder's instruction to its issuer"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No. This is a category 1 code: the issuer will not approve the request however often it is sent, so the merchant must never again send an authorization request or account verification for the same payment credential, and the issuer must keep answering with the same code (VR 7.3.6.3, Table 7-2 and its note 1, ID# 0030640). Asking the cardholder for a different card starts a new payment rather than a reattempt [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions: an issuer decline of an authorization request or account verification request, under VR 7.3.6.3 and Table 7-2"
+  },
+  "caveat": "The Stop Payment Service is an issuer service placed on card-absent transactions at the cardholder's request (Glossary, ID# 0030697). From 2026-10-24 the service rule does not apply in the LAC Region (Brazil) (VR 7.8.2.1 note 1). A decline moves no money and is not a return.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-reattempt-same-credential"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-or-visa-stand-in",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.merchant-through-acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-response-within-the-issuer-time-limit"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-no-reattempt-with-the-same-credential",
+      "evidence": [
+        {
+          "source": "visa-decline:src.visa-rules-2026-04-18",
+          "section": "VR 7.3.6.3, Table 7-2 (ID# 0030640)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:R1"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:R3"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.2"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf and read with python3. Table 7-2 in VR 7.3.6.3 (ID# 0030640, last updated April 2026) gives the code, Visa's short label (used here as the name), its category and the merchant reattempt limit; VR 1.7.2.1 (ID# 0008752) bars manipulating data on a reattempt; VR 7.3.4.1 (ID# 0004385) sets the issuer response time limits. Also read: VR 7.8.2.1 (ID# 0030698); Glossary, Stop Payment Service (ID# 0030697); VR 4.1.19.3 (ID# 0031078); Summary of Changes p. 52. Visa gives each code a label and a category only; triggers and actions marked [Inference] are Orca's reading. Nothing is quoted apart from the label, which is Visa's defined name for the code.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Listed in Table 7-2 of the 18 April 2026 edition; the table rule was last updated in April 2026 and gives no start date for this code. Visa publishes a new edition each April and October; the next is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (Table 7-2, ID# 0030640)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-decline:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 from the 18 April 2026 edition. VR 7.3.6.3 Table 7-2 (ID# 0030640) lists this code under its label in category 1, the group an issuer uses only when approval will never come; its note 1 and the category row support the merchant ban on resubmitting for the same payment credential and the issuer duty to keep sending the same code. The Glossary entry for Stop Payment Service (ID# 0030697) supports the cardholder-requested stop against a card-absent transaction, and VR 7.8.2.1 (ID# 0030698) supports the issuer recording the instruction in that service and the Brazil carve-out from 24 October 2026. VR 1.1.1.5 supports the all-regions scope. The link between this code and that service, and the point on a different card being a new payment, are marked Inference and were not checked."
+      }
+    ]
+  }
+}

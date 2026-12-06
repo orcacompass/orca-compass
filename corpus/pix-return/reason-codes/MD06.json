@@ -1,0 +1,107 @@
+{
+  "uid": "pix-return:MD06",
+  "id": "MD06",
+  "rail": "pix-return",
+  "class": "ReasonCode",
+  "name": "RefundRequestByEndCustomer",
+  "group": "administrative",
+  "summary": "An ordinary Pix return (devolucao) that the payee asked its own participant to send. The BCB comment on the code says, in Portuguese, that the return was requested by the receiving user. The payee starts it, on its own or because the payer asked; the payer and the payer's participant cannot force it. It travels as a pacs.004, a new value message back to the payer, not a debit pulled by the payer's side.",
+  "triggers": [
+    "The payee received a Pix it does not want to keep, for example a payment sent by mistake or a purchase that is being refunded",
+    "The payer asked the payee for the money back and the payee agreed (Reg. art. 40 section 1)",
+    "The purchase part of a Pix Troco is being returned, sent as a separate return from the cash part [Inference: the regulation requires separate returns (art. 41 section 3) and reserves SL02 for Saque and Troco returns; the texts read do not name the code for the purchase part]"
+  ],
+  "actions": [
+    "Receiving participant: learn from the payee how much to return; with the payee's authorisation, take that sum from the payee's account and send it to the payer's participant in a pacs.004 carrying MD06 (Reg. art. 41 and section 1)",
+    "Receiving participant: send the return only if the payee's account holds enough funds (Reg. art. 41-A, I)",
+    "Receiving participant: reference the original pacs.008's end-to-end id in the pacs.004 and set its settlement priority: NORM where the participant has a justified fraud-prevention reason to hold the return back or the payee wants it to wait, HIGH where the payee wants it to go at once (Cat. 5.12.1 PACS004 layout and domain table)",
+    "Payer's participant: credit the payer, or reject a return whose amount would take the returns above the original Pix (pacs.002 AM09, raised by the payer's participant); the SPI itself rejects a return of a return (pacs.002 AG13) (Cat. 5.12.1 PACS002 domain table)",
+    "Payer: if the case is fraud or an operational failure of a participant, ask your participant to use the Special Return Mechanism (MED) instead; MD06 depends on the payee's goodwill"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Several partial returns of the same Pix are allowed until the original amount is reached (Reg. art. 40 section 2). A return of a return is not allowed (Cat. 5.12.1 PACS002, AG13). Resending the same operation within 24 hours returns the earlier answer under the SPI idempotency rule (Cat. 5.12 p. 18)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a Pix credited to the payee's transactional account, other than the withdrawal of a Pix Saque or the cash part of a Pix Troco"
+  },
+  "caveat": "Devolucao is not an ACH-style return: nothing obliges the payee to return funds, and the payer's participant has no MD06 claim. Fraud and participant operational failures go through the MED (Reg. arts. 41-B to 41-I) with codes FR01 and BE08. The pacs.004 must use the SPI primary channel (Cat. 5.12 p. 14); whether the 40 second settlement limit for a Pix on that channel (Manual de Tempos 7.0 section 1.1) also applies to a pacs.004 is not stated in the texts read [Inference: likely]. SPI messages carry UTC; rules use Brasilia time. Days in the regulation are taken as calendar days [Inference]. The payer's participant may also reject a return that would exceed the limit for the credited account type (pacs.002 AM02).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.request-for-a-return"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.md06-return"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.payer-asking-the-payee",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-on-the-payees-instruction",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.md06-request-for-a-return-no-deadline-of-its-own",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-resolucao-1-2020-regulamento-pix",
+          "section": "art. 40 section 1 and art. 41-A, II"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.md06-return-within-90-days",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-resolucao-1-2020-regulamento-pix",
+          "section": "art. 41-A, II"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "pix-return:SL02"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-return:BE08"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-return:FR01"
+    }
+  ],
+  "basis": {
+    "sources": "BCB SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS004.xlsx layout and Tabela de Dominios entry for MD06 (ISO name and BCB comment), PACS002.xlsx Tabela de Dominios entries AG13, AM02, AM09, DT05; catalog 5.13.1 PACS004.xlsx checked, unchanged. Catalogo de Servicos do SFN Volume VI version 5.12, pp. 14 and 18. Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text version 41, arts. 40 (sections 1 and 2, wording of Res. BCB 103/2021), 41 (section 1, Res. BCB 135/2021) and 41-A (I and II, wording of Res. BCB 167/2021). Manual de Tempos do Pix version 7.0, section 1.1 (for the caveat only). Restated 2026-10-10 under the cite-do-not-reproduce rule: the first and third actions tracked Regulamento art. 41 section 1 and the PACS004 settlement priority comments clause by clause and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-11-16",
+    "effective_to": null,
+    "effective_note": "The current wording of Reg. arts. 40 section 1 and 41-A took effect on 2021-11-16 (Res. BCB 103/2021); the 90 day limit was already in the original art. 42, since revoked. Code list per SPI catalog 5.12.1, in SPI production since 2026-06-28; 5.13.1 (production 2026-10-25) leaves the pacs.004 codes unchanged. Regulamento read as consolidated version 41 (latest listed amendment Res. BCB 559/2026).",
+    "source_edition": "SPI catalog 5.12.1 (2026-03-27); Regulamento Pix consolidated version 41; Catalogo de Servicos do SFN Vol. VI 5.12",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-return:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms return is initiated by the receiving user, on its own or at the payer's request, with the 90 day window for return initiation (Reg. arts. 40 section 1, 41-A section II). Confirms the AG13 (return of a return, raised by SPI), AM02, AM09 and DT05 pacs.002 codes and which participant raises each. Confirms multiple partial returns are allowed until the original amount is reached (Reg. art. 40 section 2). Confirms the 24 hour idempotency window (catalog 5.12 idempotency chapter). Confirms the pacs.004 catalog comment for MD06 matches the record's paraphrase and that catalog 5.13.1 leaves the pacs.004 codes unchanged. Does not confirm the 40 second settlement limit applying to a pacs.004, or which code the purchase part of a Pix Troco return uses; both stay open checks."
+      }
+    ]
+  }
+}

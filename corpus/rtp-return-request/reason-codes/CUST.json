@@ -1,0 +1,120 @@
+{
+  "uid": "rtp-return-request:CUST",
+  "id": "CUST",
+  "rail": "rtp-return-request",
+  "class": "ReasonCode",
+  "name": "Customer decision (receiver refused to return funds)",
+  "group": "authorization",
+  "summary": "A reason on the receiving participant's negative response: the receiver refused to return the funds. The Operating Rules name this code and bar the sending participant from asking again for the same payment once it has been received. The same four letters can also appear on a request: TCH's 2026-09-14 fraud reporting interpretation (note 3) lets a sending participant use a code such as CUST on its Request for Return of Funds when it wants the money back without having determined fraud, a different use that ISO's external code set names Requested By Customer.",
+  "triggers": [
+    "The receiver says the payment was owed to them and declines to give debit authority",
+    "The receiver disputes the sender's account of what happened and keeps the funds"
+  ],
+  "actions": [
+    "Receiving participant: send a negative (RJCR status) response with CUST only when the receiver has actually refused; if the receiver could not be reached, NOAS is the reason the guidelines describe",
+    "Sending participant: do not send another request for this payment unless TCH requires one (Operating Rules VII.D.4); any further recovery would have to be pursued outside the return request process [Inference: VII.D.4 bars only the repeat request, and the rules read give no further step after a CUST refusal]",
+    "Sending participant: for a consumer account, the Regulation E error resolution duties stay with you whatever the response (2021 guidelines item 1) [Inference: whether the sender must recredit depends on the facts and on Regulation E, not on this code]",
+    "Sending participant: tell the customer that RTP gives no chargeback right and that any further recovery is between the parties (2021 guidelines item 9)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Once a request for this payment has come back negative with CUST, the sending participant cannot ask again for the same payment unless TCH itself demands the new request, through the RTP Technical Specifications or a published rules interpretation (Operating Rules VII.D.4)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a response to any RTP request for return of funds"
+  },
+  "caveat": "An RTP payment is final and irrevocable once accepted, and the sender cannot cancel it (Operating Rules I.E, III.E). A Request for Return of Funds is a non-financial message, not a cancellation, not a debit, and not an ACH-style return (VII.D). The receiving participant must answer it but need not return funds (VII.D.1). If funds come back, they travel as a new payment, never a reversal: a wire, an ACH credit, another RTP credit transfer or, discouraged by the guidance, a check (2021 guidelines item 4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.refusal-because-the-receiver-will-not-return-the-funds"
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.receiving-participant-creditor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.cust-refusal-within-10-banking-days",
+      "evidence": [
+        {
+          "source": "rtp-return-request:src.tch-rtp-operating-rules-2026-06-01",
+          "section": "Rules VII.D.2 and VII.D.4"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:FRAD"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:UPAY"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:DUPL"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:TECH"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VII.D.1 (no obligation to return), VII.D.2 (response deadline), VII.D.4 (names CUST as the receiver's refusal and bars resubmission). TCH Compendium of RTP Rule Change Summaries, November 2019 to 2026 (marked PUBLIC), summary of changes effective 2019-11-18 (new rule, then VII.C.4). TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), items 1, 2, 9. ISO 20022 External Code Sets 2Q2026 (files 2Q2026_externalcodesets_v3.json and .xlsx, downloaded from iso20022.org and read 2026-10-10), for the generic ISO names only: CUST is CustomerDecision in ExternalPaymentCancellationRejection1Code (the answer to a cancellation request) and RequestedByCustomer in ExternalCancellationReason1Code (the request). TCH RTP Rules Interpretation, Fraud Reporting and Acting on Alerts, dated 2026-09-14 (marked Public), note 3, read 2026-10-10, for CUST on a request. Group authorization chosen because the reason is that the receiver withheld the debit authority a return needs [Inference: the schema has no response or decline group]. Restated 2026-10-10 under the cite-do-not-reproduce rule: the retry rule, which followed Operating Rules VII.D.4 nearly word for word, and the caveat's list of payment methods, which repeated the 2021 guidelines item 4 list in its order; they were compared with the Operating Rules edition effective 2026-06-01 and the 2021 guidelines, fetched and read again on 2026-10-10, and rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Fixed 2026-10-10 by fixer F35 after validator V10, who found action 1 cited VII.D.4 for the dispute leaving the network, which VII.D.4 does not say: action 1 now cites VII.D.4 for the bar only and marks the rest as Orca's inference. The [Unverified] on CUST in a request is replaced by the interpretation's note 3, and the ISO names now rest on the ISO code set files rather than the BNY webcast. Rule VII.D reads the same in the edition effective 2026-10-04.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2019-11-18",
+    "effective_to": null,
+    "effective_note": "The bar on resubmission after CUST took effect 2019-11-18 as new Rule VII.C.4, now VII.D.4. The code may have been in use earlier [Unverified].",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VII.D.4; TCH Compendium of RTP Rule Change Summaries, November 2019 to 2026 (marked PUBLIC), summary of changes effective 2019-11-18",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp-return-request:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms CUST is the named reason code in Rule VII.D.4 for a negative RJCR response due to the receiver refusing to return funds, confirms the sending participant may not resubmit a request for the same payment after a CUST response unless TCH requires it, and confirms the general ten banking day response window and the FRAD or UPAY exemption in VII.D.2. Does not address the distinction between CUST and NOAS or the Regulation E point, both of which come from the 2021 guidelines and are cited that way in the record."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-operating-rules-2026-10-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Rule VII.D.1, VII.D.2 and VII.D.4 support the record: the receiver refusal is reported with the negative response status and the CUST reason, the sending participant may not resubmit for the same payment unless TCH requires it through the specifications or a published interpretation, and the answer is owed within ten banking days. Rules I.E and III.E support the finality caveat. The record reads Rule VII.D.4 as barring only the repeat request and marks that reading as an inference, which fits the text."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-rules-interpretation-fraud-reporting-2026-09-14",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Note 3 supports the second use of the code in the summary: a sending participant may put a code such as CUST on its request when it wants the funds returned without having determined reportable fraud."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Page 4 (guideline 1 on Regulation E duties staying with the sending participant, guideline 4 on the ways money comes back), page 6 (guideline 8 naming NOAS for a beneficiary who cannot be reached, guideline 9 on reminding customers that RTP gives no chargeback right) support actions 0, 2 and 3 and the caveat. The guidance is non binding."
+      },
+      {
+        "source": "rtp-return-request:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "The 2Q2026 external code set files (JSON and XLSX, downloaded and opened 2026-10-10) support the generic names only: CUST is named CustomerDecision in the cancellation rejection code list, meaning a refusal because of a creditor customer decision, and RequestedByCustomer in the cancellation reason list, meaning a cancellation requested by the debtor. How RTP uses the code comes from TCH texts, not ISO."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-compendium-of-rule-change-summaries",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "The summary of changes effective 2019-11-18 (numbered 23 as served 2026-10-10) supports the effective date: the new rule barring a repeat request after a CUST refusal, with the exception for resubmission TCH requires, took effect on that date."
+      }
+    ]
+  }
+}

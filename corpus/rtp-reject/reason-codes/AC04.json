@@ -1,0 +1,129 @@
+{
+  "uid": "rtp-reject:AC04",
+  "id": "AC04",
+  "rail": "rtp-reject",
+  "class": "ReasonCode",
+  "name": "Receiver's account closed",
+  "group": "account",
+  "summary": "The receiver's account at the receiving participant is closed. An ISO 20022 status reason code (ExternalStatusReason1Code). The meaning given is the one the public bank and processor pages agree on for RTP; ISO's generic definition is a fallback only where they say nothing more. The receiving participant sends it in its reject response [Inference: Rule V.C.1 lets the receiving participant reject when the receiver's account is closed].",
+  "triggers": [
+    "The sender used account details for an account that is no longer open, for example because the receiver closed it [Inference: no source read describes this scenario]",
+    "The receiving participant closed the account itself, for example after unauthorized activity [Inference]"
+  ],
+  "actions": [
+    "Sender: get current account details from the receiver",
+    "Receiving participant: a new payment (as opposed to funds being returned) to a closed account should be answered with a reject, not an accept without posting (Rule V.E.2.a.ii, edition effective 2026-10-04)",
+    "Receiving participant: accept without posting is not a general answer for closed accounts. Rule V.E.2.a keeps it for payments that need extra legal or compliance review, where the participant has reasonable cause to believe it needs the time (V.E.2.a.i), and for a participant-requested return of funds into a closed account under the conditions of V.E.2.a.ii; read both items in the rule before relying on either"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not send again to the same account. Get new account details from the receiver and send a new payment."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "rtp-reject:txn.credit-transfer"
+    ],
+    "excludes": [],
+    "text": "an RTP credit transfer"
+  },
+  "caveat": "The sources list both AC04 and AC07 for a closed account on RTP; none says when a participant should pick one over the other [Unverified]. Same code, different rail: FedNow, SEPA and other ISO 20022 rails use their own lists and meanings, so never carry a meaning over from them.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp-reject:exc.reject",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.crossriver-instant-request-response-codes"
+        },
+        {
+          "source": "rtp-reject:src.trice-rtp-system-codes"
+        },
+        {
+          "source": "rtp-reject:src.cuanswers-rtp-return-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reason-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.receiver-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-response-timeout"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AC07"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AC03"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+      "note": "The ISO code set that lists this code, for its generic meaning only; v0 has no typed link from a code to the code set it comes from."
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an RTP reject code by the Cross River Bank request and response codes page (family A); the Trice RTP system codes page (family B); the CU*Answers RTP Return Codes PDF, Appendix B (family C), all read 2026-09-19; the families agree on the meaning. ISO 20022 External Code Sets 2Q2026: in ExternalStatusReason1Code. Reject mechanics from the TCH RTP Operating Rules effective 2026-10-04 (PDF read 2026-10-22), Rules V.C.1, V.E.2.a and V.E.3; Rule IV.A was read only in the 2026-06-01 edition. No TCH code list was consulted: the permitted list sits in the RTP Technical Specifications, under terms Orca has not accepted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source dates it",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on RTP [Unverified]. The pages it rests on were published or updated between 2023 and 2026.",
+    "source_edition": "RTP Message Specifications not consulted (terms not accepted); the record rests on public bank and processor pages read 2026-09-19, and on the RTP Operating Rules effective 2026-10-04 for how a reject works",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "rtp-reject:src.trice-rtp-system-codes",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "RTP list on the system codes page (page data modified 2026-02-13), headed as the error codes that may be reported when an RTP transfer or request for payment is sent, read 2026-10-22. Lists AC04 with the short meaning of a closed bank account. Supports the record's meaning and that the code is on an RTP list. It names no sender, party, timing or action, and does not say whose account is closed; the receiver side rests on the other sources and the inference marked in the record. The FedNow list on the same page is separate and was not used."
+      },
+      {
+        "source": "rtp-reject:src.cuanswers-rtp-return-codes",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Appendix B, the common message codes under the rejected credit transfer heading, read 2026-10-22. Lists AC04 as a closed account. Supports the record's meaning and that the code is one a credit union may see on a rejected RTP credit transfer. It names no sender, timing or action. Appendix A lists other codes for a request for return, a different message, and was not used."
+      },
+      {
+        "source": "rtp-reject:src.crossriver-instant-request-response-codes",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Reject and reason code table of the result code field, read 2026-10-22. Lists AC04 as a closed account and, as a separate row, AC07 as a closed creditor account, which supports the record's caveat that both are listed for a closed account with no rule on choosing between them. Supports the meaning and that the code appears among the RTP result codes; the page does not say who sends it. Its return response reject table also lists AC04, a different message the record does not claim."
+      },
+      {
+        "source": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "ExternalStatusReason1Code in the 2Q2026 external code sets file, read 2026-10-22. AC04 is a member, with the generic ISO meaning of an account number closed on the bank's books. Supports the record's statement that it is an ISO 20022 status reason code and its generic fallback meaning. It says nothing about RTP use or who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.rtp-operating-rules-effective-october-4-2026",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Rules V.C.1, V.E.2.a (items i and ii) and V.E.3 in the October 4, 2026 edition, read 2026-10-22 from the PDF (pages 29 to 31). Covers how a reject works on RTP, not this code, which no part of the rules lists. Supports: a closed receiver account is a ground on which a receiving participant need not accept a payment message (V.C.1), the basis for the record's inference that the receiving participant sends the reject; a new payment to a closed account should get a reject and not an accept without posting, while returning funds to a closed account is the separate case V.E.2.a.ii keeps for accept without posting (second action); accept without posting needing reasonable cause that extra time is required for legal or compliance review (V.E.2.a.i, third action); a reject needs a valid, best fitting reason code and a rejected payment is not settled (V.E.3, which backs the retry guidance that nothing needs undoing). The record states the V.E.2.a conditions without listing them. It does not support the triggers, both marked Inference, or say who sends this code. The sender advice to get new details and the retry guidance follow from the closed account meaning and are the record's own advice."
+      }
+    ]
+  }
+}

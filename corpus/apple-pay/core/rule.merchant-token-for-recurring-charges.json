@@ -1,0 +1,58 @@
+{
+  "uid": "apple-pay:rule.merchant-token-for-recurring-charges",
+  "id": "rule.merchant-token-for-recurring-charges",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "A merchant-specific account number stands behind recurring and merchant-initiated charges",
+  "statement": "Apple's privacy notice says that when a cardholder offers an eligible Apple Pay payment method to a participating merchant for recurring or other merchant-initiated charges such as subscriptions, the issuer and/or payment network approves and generates a merchant-specific account number for those charges. Only that number lets the participating merchant authorise a charge without a specific action by the cardholder. Apple knows which merchants are tied to the cardholder's merchant-specific account numbers, but not what was bought or for how much. The cardholder can manage the numbers in Wallet under the card's details. Separately, the payment token reference has a merchantTokenIdentifier key, described as the provisioned merchant token identifier from the payment network for a merchant token request, and a merchantTokenMetadata key carrying card art, the token's last four digits and its expiry date. Neither source says the notice's merchant-specific account number and that token identifier are the same thing; reading them as the same is an inference [Inference].",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.apple-pay-privacy-notice",
+      "section": "recurring and merchant-initiated charges"
+    },
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "payment data keys, merchantTokenIdentifier and merchantTokenMetadata"
+    },
+    {
+      "type": "binds",
+      "to": "apple-pay:role.card-issuer"
+    },
+    {
+      "type": "binds",
+      "to": "apple-pay:role.card-network"
+    }
+  ],
+  "basis": {
+    "sources": "Apple Pay and privacy notice, Paying with Apple Pay, recurring paragraph; payment token format reference, payment data keys, merchantTokenIdentifier and merchantTokenMetadata rows; read 2026-09-20 and again 2026-10-21 from the copies saved 2026-09-20. How a merchant token is revoked, disputed or expires was not read, so no Mandate is drafted and the known gaps say so.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the notice states no effective date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The notice states no effective date or version, so when this text took effect cannot be given [Unverified]. The saved copy ends with the line 2026-09-14 before the page footer, which reads as a last-updated date [Inference].",
+    "source_edition": "Apple Pay and privacy notice, page with no stated version, whose saved copy ends with 2026-09-14 before the footer; read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.apple-pay-privacy-notice",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21; the page ends with the date 2026-09-14. The Paying with Apple Pay recurring paragraph supports the record: the issuer or network approves and generates a merchant-specific account number for recurring and merchant-initiated charges such as subscriptions, only that number lets a participating merchant authorise without a specific action by the cardholder, Apple learns the merchants but not the purchase or amount, and the cardholder manages the numbers in Wallet card details. It does not say the number is the token identifier of the token reference, which the record marks as inference."
+      },
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21. The payment data keys table supports the record's separate token points: a merchant token identifier key described as the identifier provisioned by the payment network for a merchant token request, and a metadata key carrying card art, last four digits and expiry. The table does not link that identifier to the privacy notice account number, as the record says."
+      }
+    ]
+  }
+}

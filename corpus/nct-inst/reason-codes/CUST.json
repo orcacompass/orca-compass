@@ -1,0 +1,113 @@
+{
+  "uid": "nct-inst:CUST",
+  "id": "CUST",
+  "rail": "nct-inst",
+  "class": "ReasonCode",
+  "name": "Requested by customer (RFRO reason, or Beneficiary refusal)",
+  "group": "authorization",
+  "summary": "Two uses. As an RFRO reason, the Originator wants a settled payment back without giving a reason. As a negative response to a recall or RFRO, the Beneficiary refuses.",
+  "triggers": [
+    "RFRO: the Originator asks for the funds of a settled payment and gives no specific reason",
+    "Response: the Beneficiary maintains that it is entitled to keep the funds"
+  ],
+  "actions": [
+    "RFRO: no action is suggested; the Originator PSP sends the request and warns that return is not guaranteed",
+    "Refusal: recovery leaves the scheme; the Originator deals with the Beneficiary directly, and so does the Originator PSP if its Recall was correcting its own mistake"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No. After the Beneficiary PSP responds, the Originator PSP may not send another recall or RFRO for the same transaction (NPC010-01 2025 v1.1 sections 4.3.2.2 and 4.3.2.3). Any further recovery is between Originator and Beneficiary, outside the scheme. One RFRO per transaction."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "NCT Inst, in any NPC Scheme Currency"
+  },
+  "caveat": "In countries where AM04 is barred, CUST is the named substitute, so a CUST refusal may hide insufficient funds (NPC020-01 v3.1, AM04). The guidance's suggested action for a refusal refers to the procedures of 'the NCT scheme', which reads as a slip for NCT Inst [Inference]. A negative response ends the recall or RFRO; the Originator PSP may not send another for the same transaction.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.request-for-recall-by-the-originator"
+    },
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.response-to-a-recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.response-to-an-rfro"
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.originator-psp-at-the-originators-request",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.request-for-recall-by-the-originator-13-months"
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.response-to-a-recall-within-15-banking-business-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.response-to-an-rfro-within-15-banking-business-days"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:MS02"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:NOAS"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:LEGL"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AM09"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AC03"
+    }
+  ],
+  "basis": {
+    "sources": "NPC020-01 v3.1 section 3, CUST and AM04; NPC012-01 2025 v1.1 sections 2.8.1 (camt.056 RFRO codes) and 2.9.2 (camt.029 negative response codes); NPC012-01 2025 v1.1 sections 2.4.2 and 2.9.2 (camt.029 negative response codes for a recall and for an RFRO); NPC010-01 2025 v1.1 section 4.3.2.2 and CT-02.01 to CT-02.07 (three recall reasons, 10 Banking Business Days or 13 months, one recall, 15 Banking Business Day response), 4.6.1 AT-R051 and AT-R057; chapter 7 (Banking Business Day); NPC010-01 2025 v1.1 section 4.3.2.3 and its steps 1 to 5 (13 months, one RFRO, 15 Banking Business Day response), 4.6.1 AT-R071 and AT-R077; chapter 7 (Banking Business Day). Restated 2026-10-10 under the cite-do-not-reproduce rule: action 1, which followed the clause order of the guidance's suggested action for a refusal with CUST; compared with NPC020-01 v3.1 section 3, fetched and read again on 2026-10-10, and rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "NPC010-01 2025 v1.1 and NPC012-01 2025 v1.1 were issued and took effect on 2025-11-21; the 2025 rulebook first took effect on 2025-10-05 as v1.0. NPC020-01 v3.1 was published and took effect on 2026-07-03 as a clarification and correction release. Version 1.2 of the rulebook and the Inter-PSP IG, and version 3.2 of NPC020-01, took effect on 2026-10-09 and change only the unstructured address end date and, in the guidance, the sentence tying it to the rulebook effective 5 October 2025 (version histories; the two guidance texts compared 2026-10-18); this record's wording, written from the earlier editions, is unaffected. The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC020-01 v3.1; NPC010-01 2025 v1.1; NPC012-01 2025 v1.1",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc020-01-nct-inst-reason-codes-v3-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms both uses, an RFRO with no stated reason and a negative response for a Beneficiary refusal, against NPC020-01 v3.1 section 3, CUST. Confirms the RFRO window and the 15 Banking Business Day recall and RFRO response windows against NPC010-01 2025 v1.1 sections 4.3.2.2 and 4.3.2.3. Does not confirm which countries bar AM04 in favour of CUST; the record is right to leave that unverified."
+      },
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "V14 (Sonnet 5.5)",
+        "notes": "Read in reason code guidance version 3.2 (same archive, compared with 3.1: the CUST row is unchanged): supports both uses, an RFRO reason with no specific reason and a negative response for Beneficiary refusal, the no-action suggestion for the first and recovery outside the procedures for the second, and CUST as the substitute where AM04 is barred. Rulebook version 1.2 sections 4.3.2.2 and 4.3.2.3 support one RFRO per transaction, no second request after a response, and the 15 Banking Business Day answer windows."
+      }
+    ]
+  }
+}

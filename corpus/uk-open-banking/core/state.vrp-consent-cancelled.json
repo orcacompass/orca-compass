@@ -1,0 +1,78 @@
+{
+  "uid": "uk-open-banking:state.vrp-consent-cancelled",
+  "id": "state.vrp-consent-cancelled",
+  "rail": "uk-open-banking",
+  "class": "LifecycleState",
+  "name": "VRP consent: cancelled at the bank (CANC)",
+  "summary": "Access under the consent has been stopped at the bank, either because the payer withdrew it in the bank's own channel or because the bank cut it off, on suspicion of misuse or fraud or because strong customer authentication is due again. The bank refuses any payment order on it and gives its reasons in the status reason (for a cut-off by the bank, TKSP, with U028 where re-authentication would help). Unlike a rejected consent it is not the end: if the consent's end date has not passed, the payer may re-authenticate it and it returns to AUTH. A deletion by the PISP is a different route and leaves no status to read.",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": "Status CANC in the domestic-vrp-consents resource",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "uk-open-banking:state.vrp-consent-authorised"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.a-vrp-consent-moves-through-five-statuses"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.recall-withdrawing-a-vrp-consent-stops-only-future-payments"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.decision-points-the-bank-may-cut-off-access-and-ask-for-re-authentication"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Consent Revocation; Consent Re-authentication"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "403 (Forbidden); 401 (Unauthorized)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+      "section": "code set OBInternalConsentStatus1Code (CANC)"
+    }
+  ],
+  "basis": {
+    "sources": "OBL VRP API Profile v4.0.1 (Consent Revocation, Consent Re-authentication); Read/Write Data API Profile v4.0.1 (403 and 401 sections); OBL internal code set, OBInternalConsentStatus1Code. All read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: VRP and R/W Data API profiles and the internal code set, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Revocation and Consent Re-authentication support CANC after withdrawal in the bank's channel, refusal of later payment orders, reasons being given, and return to AUTH on re-authentication before the end date."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "403 and 401 sections support a bank-initiated cut-off setting CANC with TKSP, with U028 where re-authentication would cure it; Changes to an Intent's Authorized State supports the PISP's deletion being a separate route that leaves no status to read."
+      },
+      {
+        "source": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Status code set rows support CANC meaning access cancelled at the bank by the payer or the bank, and the TKSP and U028 codes existing. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

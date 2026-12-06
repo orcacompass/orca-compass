@@ -1,0 +1,112 @@
+{
+  "uid": "pix-return:SL02",
+  "id": "SL02",
+  "rail": "pix-return",
+  "class": "ReasonCode",
+  "name": "SpecificServiceOfferedByCreditorAgent",
+  "group": "administrative",
+  "summary": "A return of a Pix Saque (cash withdrawal) or of the cash part of a Pix Troco (purchase with cash back). In the BCB's comment on the code, the receiving user asks for this return when a Pix Saque or Pix Troco went wrong or the parties fell out over it. The withdrawal facilitator or the withdrawal agent starts it, and the payer must speak up at once.",
+  "triggers": [
+    "The payer and the facilitator or agent disagree before any cash is handed over (Reg. art. 40-A, II)",
+    "The withdrawal facilitator or the withdrawal agent made an error in the transaction (Reg. art. 40-A, I)"
+  ],
+  "actions": [
+    "Payer: speak up at once and ask for the return, addressing the withdrawal agent, or the withdrawal facilitator where the facilitator itself provided the service; where the service runs on electronic channels, the facilitator or agent has to give the payer a way to ask there (Reg. art. 40-A sections 1 and 2)",
+    "Withdrawal facilitator or agent: once you find the return is due, start it within 1 hour (Reg. art. 41 sections 2 and 4)",
+    "For Pix Troco: the cash handed over and the purchase amount never travel in one return; the cash part goes back in a transaction of its own (Reg. art. 41 section 3)",
+    "Receiving participant: send the pacs.004 with SL02 only for a Pix Saque or Pix Troco; the payer's participant rejects an SL02 return that does not refer to one with pacs.002 SL02 (Cat. 5.12.1 PACS002 domain table)",
+    "Do not use the MED for these amounts; it does not cover the withdrawal or the cash part of Troco (Reg. art. 41-B section 2)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Partial returns of the same Pix may be repeated until the original amount is reached (Reg. art. 40 section 2, which art. 40-A builds on) [Inference: the texts read do not restate this for Saque and Troco]. A return of a return is not allowed (Cat. 5.12.1 PACS002, AG13)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a Pix with the purpose of Saque, or the cash part of a Pix with the purpose of Troco"
+  },
+  "caveat": "Regulamento art. 40-A admits no ground beyond two: the parties disagreeing before any cash is handed over, and a mistake in the transaction made by the facilitator or the agent. The purchase part of a Troco is returned separately and stays subject to the 90 day limit [Inference: which code it takes is not stated in the texts read]. The same letters SL02 on a pacs.002 mean something else: a reject of an SL02 return that does not refer to a Saque or Troco. The 1 hour clock runs from when the facilitator or agent finds the return due, not from the original Pix. The 90 day exception covers the withdrawal and the cash part only.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.request-for-a-return"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.sl02-return-of-a-pix-saque"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.sl02-return-of-troco-cash"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.payer-asking-the-withdrawal-provider",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.withdrawal-facilitator-or-agent-through-the-receiving-participant",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.sl02-request-for-a-return-at-once",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-resolucao-1-2020-regulamento-pix",
+          "section": "art. 40-A section 1"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.sl02-pix-saque-return-within-1-hour",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-resolucao-1-2020-regulamento-pix",
+          "section": "art. 41 section 2 and art. 41-A, II"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.sl02-troco-cash-return-within-1-hour",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-resolucao-1-2020-regulamento-pix",
+          "section": "art. 41 sections 3 and 4 and art. 41-A, II"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "pix-return:MD06"
+    }
+  ],
+  "basis": {
+    "sources": "BCB SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS004.xlsx Tabela de Dominios entry for SL02 (ISO name and BCB comment), PACS002.xlsx Tabela de Dominios entries SL02 and AG13; catalog 5.13.1 PACS004.xlsx checked, unchanged; 5.13.1 release notes, version 5.02.1 entry (SL02 added as a return reason). Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text version 41, arts. 40 section 2, 40-A (I, II, sections 1 and 2, wording of Res. BCB 172/2021), 41 sections 2 to 4 (wording of Res. BCB 135/2021, 167/2021 and 172/2021), 41-A, II (wording of Res. BCB 167/2021) and 41-B section 2 (Res. BCB 167/2021). Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary's account of the BCB comment, the order of the triggers, the payer's action, the Pix Troco action and the caveat's first sentence tracked the comment's clauses and Regulamento arts. 40-A (items I and II, sections 1 and 2) and 41 section 3 in their order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-12-09",
+    "effective_to": null,
+    "effective_note": "Date of Res. BCB 172/2021, which gave arts. 40-A and 41 sections 2 and 4 their current wording; the consolidated text tags no later effective date for it [Inference: effective on that date]. SL02 was added to the pacs.004 code list in catalog 5.02.1 (2021-03-19). Code list per SPI catalog 5.12.1; 5.13.1 leaves the pacs.004 codes unchanged. Regulamento read as consolidated version 41.",
+    "source_edition": "SPI catalog 5.12.1 (2026-03-27); Regulamento Pix consolidated version 41",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-return:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms art. 40-A grounds (facilitator or agent error, or disagreement before cash delivery), the immediate request duty and electronic channel mechanism (art. 40-A sections 1 and 2), the 1 hour window to initiate a Saque or Troco cash return once due (Reg. art. 41 sections 2 to 4), the separate transaction requirement for the Troco cash part (art. 41 section 3), the MED exclusion for Saque and Troco cash (art. 41-B section 2), and the 90 day exception for Saque and Troco cash (art. 41-A section II). Confirms the pacs.002 SL02 reject meaning, a return not tied to Saque or Troco, and AG13. Does not confirm the code used for the purchase part of a Troco return, or anything about the effective date of Res. BCB 172/2021 beyond the resolution carrying no later deferred date in the consolidated text; both stay open checks."
+      }
+    ]
+  }
+}

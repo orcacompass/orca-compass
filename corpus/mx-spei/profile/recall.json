@@ -1,0 +1,59 @@
+{
+  "uid": "mx-spei:recall",
+  "id": "recall",
+  "rail": "mx-spei",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a sender pull a SPEI payment back?",
+  "statement": "Only before it settles. The sending participant may instruct the Administrador to cancel an order it has already sent, through the instance it sent it on, and cancellation is possible only while SPEI has not settled the order. Once settlement has happened and the settlement advice is out, the order is an Orden de Transferencia Aceptada por SPEI and irrevocable in law, so no instruction from the sending side reaches it. After that, money returns only as a new transfer order of a return type sent by the receiving side: because the receiving participant must return it on one of the Regla 23a grounds, because the beneficiary agrees to send it back, or through the Convenio de Colaboración where the payer never instructed the payment at all. The Reglas give a customer no right to recall a settled payment. Before settlement the participant's cancellation instruction is not the only lever: a participant may let a customer schedule a send request and cancel it before processing (Regla 11a, last paragraph; Regla 14a, fraction III, on the notice), and the window for cancelling an order is not limited to seconds, because an order that cannot settle for lack of balance in the sender's SPEI account can wait through compensation cycles until the Administrador eliminates it (Regla 17a, fractions I, II and IV, and the paragraph on insufficient balance).",
+  "rules": [
+    "mx-spei:rule.cancelacion-solo-antes-de-la-liquidacion",
+    "mx-spei:rule.firmeza-e-irrevocabilidad-legal",
+    "mx-spei:rule.causas-de-devolucion-no-acreditada",
+    "mx-spei:rule.devolucion-de-transferencia-acreditada",
+    "mx-spei:rule.convenio-de-colaboracion-obligatorio"
+  ],
+  "exceptions": [
+    "An order the Administrador eliminates unsettled, at close of operation, after the number of compensation cycles the Manual sets, or because of an Administrador impediment, needs no recall: it never settled, and the sending participant must tell its customer within ten seconds of the Administrador's message (Regla 17a; mx-spei:settlement). A CoDi order eliminated after the next cycle is handled under a different paragraph of the same Regla."
+  ],
+  "applies_to": "SPEI in Mexico, in Mexican pesos: ordinary customer to customer transfer orders, low value orders, CoDi orders, Pagos Programados and the four return types, among the 94 direct participants Banco de México lists and the indirect participants they serve",
+  "caveat": "Cancellation is not a recall. It reaches an order that has not yet settled. An order that settles at once leaves a window of moments, but an order held for lack of balance can stay unsettled across cycles. [Unverified] An earlier draft said the system averaged 1.9 seconds to settle in 2016; no cited source for that figure was re-read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mx-spei:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:recall"
+    }
+  ],
+  "basis": {
+    "sources": "Reglas del SPEI 11a (last paragraph), 14a (fraction III), 17a, 18a, 23a, 28a and 43a; Ley de Sistemas de Pagos article 11; read 2026-09-20, and Reglas 11a, 14a, 17a, 23a, 28a, 43a re-read 2026-10-04 from the Banco de México PDF.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-03-23",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form. The date is the day the Diario Oficial de la Federación published Circular 1/2022, which last set the cancellation paragraph of Regla 17a. Each Rule listed here carries its own date.",
+    "source_edition": "Circular 14/2017, Reglas del Sistema de Pagos Electrónicos Interbancarios, texto compilado, published in the Diario Oficial de la Federación on 2017-07-04 and including the amendments made by Circulares 5/2018, 11/2018, 18/2018, 3/2019, 8/2019, 1/2022, 15/2022, 16/2022, 12/2023, 2/2025 and 9/2026, the last of them published in the DOF on 2026-06-17; PDF of 296 pages read in Spanish on 2026-09-20; Ley de Sistemas de Pagos, new law published in the Diario Oficial de la Federación on 2002-12-12, last reform published on 2025-11-14; PDF of 14 pages from the Cámara de Diputados read in Spanish on 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mx-spei:src.reglas-spei",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V8-sonnet-2026-10-04",
+        "notes": "Compiled text including Circular 9/2026 read in Spanish 2026-10-04. Covers cancellation instructions only while an order is unsettled (Regla 17a third paragraph), the eliminations and the ten second customer message (Regla 17a fractions I to IV and the balance paragraph, CoDi in fraction III), settlement, accepted-order status and firmness (Regla 18a), scheduled-request cancellation by the customer (Regla 11a last paragraph, with the related notice in Regla 14a fraction III), the receiving participant's return grounds (Regla 23a), the beneficiary-instructed credited return and the agreement route (Regla 28a and Regla 43a). A search of the whole text for recall, cancellation and revocation language found no customer recall right over a settled payment. Does not cover the 2016 settlement-time average the record marks unverified."
+      },
+      {
+        "source": "mx-spei:src.ley-sistemas-de-pagos",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V8-sonnet-2026-10-04",
+        "notes": "Text read in Spanish 2026-10-04. Article 11 makes accepted transfer orders, their compensation and settlement firm, irrevocable, enforceable and effective against third parties, supporting the record's statement that a settled order is irrevocable in law. Covers irrevocability only, not cancellation timing or returns."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "uid": "bancontact:rule.individual-payout-invoice",
+  "id": "rule.individual-payout-invoice",
+  "rail": "bancontact",
+  "class": "Rule",
+  "name": "Individual payouts, and the invoice product",
+  "statement": "A merchant may instead be paid one SEPA credit transfer per SUCCEEDED payment, sent straight away. Bulking is the default for all merchants except the invoice product, which supports only individual payouts and usually carries structured remittance information passed in the payment's reference.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-payouts-052025",
+      "section": "Payouts; Individual Payout Remittance Information"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.bancontact-company"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.mobile-p2m"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.pro-wero"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "Payouts guide, read 2026-09-19. That an individual payout goes out at once is the guide's word; the transfer's own speed follows the payout bank [Inference].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the guide gives no effective date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Bancontact Pro developer portal guide versioned 052025. The guide gives no effective date; the version suffix suggests May 2025 [Inference].",
+    "source_edition": "Bancontact Pro Developer Portal, Payouts, Bulking and Remittance Information, guide version 052025, read from the page data on 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.portal-payouts-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Payouts section and the individual payout remittance parts of the Payouts, Bulking and Remittance Information guide, re-read on 2026-10-21. Supports, in the record's order: a merchant can choose one SEPA credit transfer per SUCCEEDED payment, credited at once in the guide's words; bulking is the default for every merchant except the invoice product, which supports individual payouts only; the invoice product typically carries structured remittance information taken from the payment's reference field. How fast the transfer itself lands is not stated, and the record marks that as an inference."
+      }
+    ]
+  }
+}

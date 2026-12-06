@@ -1,0 +1,56 @@
+{
+  "uid": "ke-mpesa:txn.customer-to-paybill",
+  "id": "txn.customer-to-paybill",
+  "rail": "ke-mpesa",
+  "class": "TransactionType",
+  "name": "Customer pays a Paybill (CustomerPayBillOnline)",
+  "summary": "Money moves from a customer's M-Pesa wallet to an organisation's Paybill short code, landing in its utility account, with an account reference of up to 20 characters that tells the organisation what the payment is for (C2B Overview and callback parameters, BillRefNumber; B2C How To, account types). The customer starts it from the SIM toolkit, the M-Pesa or Safaricom app or USSD, or through a push prompt or QR code the organisation generates (C2B Overview). If the organisation has external validation switched on, M-Pesa first asks it to accept or reject the payment; otherwise M-Pesa completes it and posts a confirmation to the organisation's confirmation URL; both sides receive an SMS (C2B How It Works). Daraja names it CustomerPayBillOnline (C2B request parameters, CommandID). M-Pesa Express can also start one (ke-mpesa:txn.mpesa-express-payment).",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-c2b",
+      "section": "Overview; How It Works; Request Parameter Definition, CommandID; Callback Parameter Definition, BillRefNumber"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "How To, account types"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja C2B page, Overview; How It Works; Request Parameter Definition, CommandID; Callback Parameter Definition, BillRefNumber; Daraja B2C page, How To, account types, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Customer To Business (C2B) page (undated, unversioned; page text SHA-256 6d4ef7137a573c787d23d0cd1fe85c3545d46160c4336e11ea220d2dd8c669cc, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-c2b",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Overview supports the wallet to short code flow and the ways a customer starts a payment. How It Works supports validation, confirmation and the SMS to both sides, and the CommandID and BillRefNumber entries support the Paybill command name and the 20 character account reference."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "How To (account types) supports that customer payments land in the utility account."
+      }
+    ]
+  }
+}

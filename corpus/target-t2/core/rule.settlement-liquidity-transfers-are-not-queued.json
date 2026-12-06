@@ -1,0 +1,81 @@
+{
+  "uid": "target-t2:rule.settlement-liquidity-transfers-are-not-queued",
+  "id": "rule.settlement-liquidity-transfers-are-not-queued",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Liquidity transfers settle at once, in part or not at all; apart from one kind they never queue",
+  "statement": "A participant moves funds between TARGET accounts (MCAs, RTGS DCAs, TIPS and T2S accounts, and overnight deposits) with liquidity transfer orders, and neither RTGS nor CLM keeps these waiting. The accounts are not always all the sender's own: a liquidity transfer group can hold accounts of several parties, and a rule-based transfer between an MCA and an RTGS DCA, or between two MCAs of one group, can run between accounts of different parties. How a transfer that meets too little money ends depends on who started it. One a bank sends itself, or a central bank sends on its behalf, is all or nothing: it settles in full straight away or is rejected. One sent by an ancillary system, or pulled into CLM by an MCA holder from its RTGS DCA, may settle in part, with no second attempt. Transfers the system makes for the holder, from standing orders at a chosen business day event or from floor, ceiling or queued-payment rules, settle as far as funds allow and are not retried; standing orders falling due at the same event share the funds pro rata. On an MCA, while a central bank operation is queued there or a reduction of the credit line is pending, CLM lets no liquidity transfer out of it: an immediate or rule-based one is rejected and a standing one settles at zero. The single exception to the no-queue principle is the automated transfer CLM sends RTGS to cover queued central bank operations, which waits at the head of the urgent queue until it is covered.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part II Articles 3(2), 4, 5 and 7(2); Part III Articles 4(2), 5(3) and (4), 6, 7(1) and 9(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.3.3 (Liquidity Transfer Group), 3.5.3.9.1 and 3.5.5.2.1 to 3.5.5.2.2 (Tables 68 to 70) (printed pages 42, 100 to 101 and 154 to 159)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-clm-udfs-r2026-nov",
+      "section": "section 3.5.3, entry disposition and liquidity transfer orders in case of insufficient available liquidity (Table 30) (printed pages 93 to 95); rule-based transfers in section 3.3.2 and the Liquidity Transfer Group in section 3.3.3 (printed pages 34 and 46)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.liquidity-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.mca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.ancillary-system"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.settlement-liquidity-comes-from-t2"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part II Articles 4 and 5 (transactions on an MCA; immediate and standing transfers) and 7(2)(b) to (e) (rejection or partial settlement by type); Part III Article 5(3) and (4) (transfers from an RTGS DCA), Article 6 (immediate and standing transfers) and Article 9(2) (automated, immediate, standing and rule-based transfers when funds fall short); Part II Article 3(2) and Part III Articles 4(2) and 7(1) (liquidity transfer groups; a credited or debited MCA may belong to another participant). T2 RTGS UDFS R2026.NOV section 3.5.3.9.1 (only the remainder of an automated transfer is queued, at the top of the urgent queue) and sections 3.5.5.2.1 to 3.5.5.2.2 with Tables 68 to 70 (types, directions, settlement in full or in part by initiator, pro rata standing orders, never queued except the automated transfer). T2 CLM UDFS R2026.NOV section 3.5.3 with Table 30 (immediate transfers rejected, standing and rule-based transfers partial, behaviour while central bank operations are queued or a credit line decrease is pending). All read 2026-10-24. Grouped by who starts the transfer, not in the order of any source.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. Operational detail is cited from the R2026.NOV UDFS (11 September 2026); earlier releases were not read.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 CLM UDFS R2026.NOV (11 September 2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read Annex I Part II Articles 3, 4, 5, 6 and 7(2) and Part III Articles 4, 5, 6, 7 and 9(2) of consolidated text 02022O0912-20260615 (read from the Publications Office resolver for the same CELEX number; the EUR-Lex address itself answers with a bot challenge). Supports: liquidity transfer groups of MCAs and of RTGS DCAs whose members include other holders (the requesting holder must tell the others in the group); rule-based transfers on a ceiling or floor breach that credit or debit an MCA which may belong to another participant; immediate transfers rejected without partial settlement unless an ancillary system started them; standing and rule-based transfers settled in part with no further attempt; transfers to an overnight deposit account rejected on a shortfall; an automated transfer executed in part and continued as funds arrive; pro rata handling of procedure C and D standing orders and rejection of optional procedure C ones, which the record does not go into."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV section 3.3.3 (printed page 42), section 3.5.3.9.1 (pages 99 to 102) and sections 3.5.5.2.1 and 3.5.5.2.2 with Tables 68 to 70 (pages 154 to 159). Supports: a liquidity transfer group of RTGS DCAs can hold accounts of several parties; liquidity transfers are not queued in RTGS, they settle at once in full or in part, or are rejected, and the lone exception is the remainder of an automated transfer from CLM, held at the top of the urgent queue ahead of all other payments; an immediate transfer by an account holder or by a central bank on its behalf settles only in full, while one from an ancillary system, or one pulled by a CLM account holder, may settle in part with no second attempt; rule-based and standing transfers settle in part with no second attempt; several standing orders at one event are executed pro rata."
+      },
+      {
+        "source": "target-t2:src.t2-clm-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read CLM UDFS R2026.NOV section 3.3.2 (printed pages 33 to 34), section 3.3.3 Liquidity Transfer Group (page 46), section 3.5.3.8.2 with Table 30 (pages 93 to 95) and section 3.5.4.2 (pages 104 to 108). Supports: a rule-based transfer between an MCA and an RTGS DCA may run between accounts of different parties, and between two MCAs of different parties only inside one liquidity transfer group; the group can include MCAs owned by several parties; liquidity transfers are never queued in CLM, they settle at once in full or in part, or are rejected, and only the automated transfer, held in RTGS, can queue; with a central bank operation queued or a credit line decrease pending, an immediate transfer and a rule-based one are rejected and a standing order settles at zero; standing orders at one event share liquidity pro rata; rule-based transfers settle in part, or are rejected when nothing is available."
+      }
+    ]
+  }
+}

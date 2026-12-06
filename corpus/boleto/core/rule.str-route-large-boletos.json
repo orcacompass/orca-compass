@@ -1,0 +1,61 @@
+{
+  "uid": "boleto:rule.str-route-large-boletos",
+  "id": "rule.str-route-large-boletos",
+  "rail": "boleto",
+  "class": "Rule",
+  "name": "Boletos at or above the VR-Boleto settle gross over STR the same day",
+  "statement": "For a common cobrança, proposal or deposit boleto of R$250,000.00 or more, the receiving institution passes the amount and the payment data straight to the destination institution through the BCB's STR on the day it takes the payment, one by one or aggregated, in a dedicated message of the SFN service catalog. Which catalog message that is was not identified [Unverified].",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.bcb-resolucao-443",
+      "section": "art. 16, I; art. 19"
+    },
+    {
+      "type": "binds",
+      "to": "boleto:role.receiving-institution"
+    },
+    {
+      "type": "applies_to",
+      "to": "boleto:txn.cobranca-comum"
+    },
+    {
+      "type": "applies_to",
+      "to": "boleto:txn.proposta"
+    },
+    {
+      "type": "applies_to",
+      "to": "boleto:txn.deposito-e-aporte"
+    }
+  ],
+  "basis": {
+    "sources": "Res. BCB 443 art. 16, I and art. 19, read in Portuguese 2026-09-19 and stated in Orca's own words. The message code is not in the resolution.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-02-03",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from Res. BCB 443, consolidated version 3.0. The date is the day the resolution entered into force (art. 26).",
+    "source_edition": "Resolução BCB nº 443 of 2024-12-12, consolidated text version 3.0 (amended by Res. BCB 467/2025 and 515/2025), read in Portuguese from the BCB normativos data endpoint on 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.bcb-resolucao-443",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 in the consolidated text of Res. BCB 443 (version 4.0, amended through Res. BCB 596/2026). Art. 16 caput and item I support that for common cobrança, proposal and deposit boletos at or above the reference value, the receiving institution must pass the amount and payment data on the day of receipt, one by one or aggregated, directly to the destination institution through the STR with a specific message of the national financial system service catalog. Art. 19 supports R,000.00. The resolution does not name the catalog message, as the record says. Dynamic boletos are excluded here because art. 17 sends them to multilateral netting."
+      },
+      {
+        "source": "boleto:src.str-sistema-de-transfere-ncia-de-reservas-relato-rio-anual-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 in the 17-page annual report for 2024, introductory section on the STR. It supports describing the STR route in the record and its title as gross settlement: the BCB calls the STR the central axis of the national payment system, a funds transfer system with real-time gross settlement whose settlement is final, unconditional and irrevocable. It says nothing about boletos, the reference value or the catalog message, which the resolution covers."
+      }
+    ]
+  }
+}

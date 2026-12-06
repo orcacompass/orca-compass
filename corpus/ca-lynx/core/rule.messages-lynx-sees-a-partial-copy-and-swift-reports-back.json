@@ -1,0 +1,96 @@
+{
+  "uid": "ca-lynx:rule.messages-lynx-sees-a-partial-copy-and-swift-reports-back",
+  "id": "rule.messages-lynx-sees-a-partial-copy-and-swift-reports-back",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "Lynx sees a partial copy; Swift delivers the payment only after settlement and tells the sender the outcome",
+  "statement": "Lynx does not handle the full payment message. Swift, the financial message service provider the Association arranges, extracts the settlement instructions and passes them to Lynx; according to Payments Canada, this partial copy holds the amount, the date, the two institutions and the references needed for routing, and leaves out account and transit numbers and anything about the clients. Only once the payment settles does Swift deliver the full message to the receiving participant, with the 16-character PCRN in its header, and send the sender an authorization notification (xsys.002) carrying the same PCRN. If Lynx rejects the instructions, Swift sends the sender a refusal notification (xsys.003) carrying one of the six Lynx reject codes TSP-005 lists, and the Lynx Web Client shows more detail. If technical trouble stops Swift receiving the message or extracting its instructions, or stops the sender reaching Swift, the sender may extract the instructions and send them to Lynx itself. At the end of the day Lynx can send each participant camt.053 statements for its RTM, loan and other mechanism accounts, singly or consolidated, from the Association's BIC; a participant does not have to take them.",
+  "rests_on": "law",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+      "section": "ss.28, 29, 32(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-6-payment-transmission",
+      "section": "s.7"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+      "section": "PCRN Information; Y-Copy Authorization Notification xsys.002; Y-Copy Authorization (Refusal) Notification xsys.003; camt.053"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.payments-canada-lynx-system-page",
+      "section": "Wire payments"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.swift"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.association"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.reserved-collateral-payment"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9 ss.28, 29, 32(2); Lynx Rule 6 s.7; TSP-005 PCRN Information; Y-Copy Authorization Notification xsys.002; Y-Copy Authorization (Refusal) Notification xsys.003; camt.053; Payments Canada Lynx system page Wire payments, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 6, Payment Transmission, implemented 2021-08-29, four amendments, the last effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24; Payments Canada, High-value payment system - Lynx (web page), read 2026-10-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read By-law No. 9 ss.28, 29 and 32(2), Justice Laws text current to 2026-09-30. Supports: the Association arranges a message service provider to extract settlement instructions, send them to Lynx and give participants the payment messages with PCRNs; a sender may extract and send the instructions itself when the provider cannot receive or extract them or the sender cannot reach the provider; after settlement the PCRN goes to the provider to accompany the message."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-6-payment-transmission",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read Lynx Rule 6 s.7, 2025 edition. Supports: on settlement Lynx generates the PCRN and shows it to both participants in the Web Client, and the payment message that created the obligation goes to the receiving participant in the TSP-005 format."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read TSP-005 PCRN information (p.6), xsys.002 and xsys.003 sections and the reject code table (pp.8 to 9), and the camt.053 section (p.9). Supports: the receiving participant gets a 16-character PCRN in the request header; the sender gets an authorization notification carrying the PCRN once the payment settles; a refusal notification carries one of six numbered Lynx reject codes (61, 62, 63, 65, 66, 67) and the Web Client holds more detail; end-of-day camt.053 statements can be produced for the RTM, loan and mechanism accounts or consolidated, sent from the Association's BIC, and a participant need not receive them."
+      },
+      {
+        "source": "ca-lynx:src.payments-canada-lynx-system-page",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read the Wire payments section of the live Payments Canada Lynx page on 2026-10-25. Supports: Payments Canada describes the copy Lynx receives as partial, holding the two institutions, the date, the amount and some routing references, and as leaving out client information, account numbers and transit numbers."
+      }
+    ]
+  }
+}

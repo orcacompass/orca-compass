@@ -1,0 +1,85 @@
+{
+  "uid": "uk-open-banking:exc.scheme-rejection-reported",
+  "id": "exc.scheme-rejection-reported",
+  "rail": "uk-open-banking",
+  "class": "Exception",
+  "name": "Payment refused downstream and reported back through the API",
+  "summary": "The bank accepted the payment order, but the payment then fails further on, in the bank's own processing or in the scheme that carries it. The API reports this only through status: the payment's Status moves to RJCT, and where the bank offers the payment details endpoint it can show the underlying transfer's own status and a reason code, which for a Faster Payments rejection may be one of the four-character Faster Payments codes OBL added to its status reason list. Those codes keep their Faster Payments meaning [Inference: this exception is assembled from the status and payment details provisions; no page read describes a downstream rejection as such].",
+  "money_moves": false,
+  "outcome": "The payee is not paid. Whether and when the payer's account is put right is governed by the scheme and the bank, not by this API; for Faster Payments see the uk-fps-reject records. The PISP learns the outcome by reading the payment's status, and only learns the scheme's reason if the bank passes it on.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.messages-the-schemes-own-status-can-surface-in-payment-details"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.settlement-the-payment-runs-on-the-banks-own-scheme"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+      "section": "GET /domestic-vrps/{DomesticVRPId}; GET /domestic-vrps/{DomesticVRPId}/payment-details; OBDomesticVRPDetails"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payments-v4-0-1",
+      "section": "GET /domestic-payments/{DomesticPaymentId}/payment-details"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+      "section": "ISO 8583 (FPS status codes note)"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:exc.rejection"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:rule.reject-means-the-payment-never-reaches-the-payee"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic VRPs resource page v4.0.1 (GET, payment-details, OBDomesticVRPDetails); Domestic Payments resource page v4.0.1 (payment-details); Domestic Payment Message Formats v4.0.1 (FPS status codes in the status reason list). All read 2026-10-25. That the payee is not paid is [Inference] from RJCT; what happens to the payer's account is not stated in any page read.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: domestic-vrps, domestic-payments and Domestic Payment Message Formats pages, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "GET and payment-details sections support RJCT as a status, the optional payment details endpoint, and a richer status list with scheme statuses where available."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payments-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Payment-details section supports the same for single payments, using the longer status list."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "ISO 8583 section supports the four-character Faster Payments status codes being included in the status reason list and returnable in a payment status. The record marks as inference that no page describes a downstream rejection as such, and that the payee is not paid. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

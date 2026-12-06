@@ -1,0 +1,97 @@
+{
+  "uid": "visa-decline:82",
+  "id": "82",
+  "rail": "visa-decline",
+  "class": "ReasonCode",
+  "name": "Negative online CAM, dCVV, iCVV, or CVV results",
+  "group": "authorization",
+  "summary": "A card authentication check failed: the chip cryptogram, a dynamic card verification value or the magnetic stripe CVV did not validate. Visa places it in category 3, the data-quality codes that tell the merchant to check the payment details again, so the merchant may correct and reattempt within the cap.",
+  "triggers": [
+    "The card data read from the chip or stripe did not match what the issuer expected [Inference]",
+    "The card may be counterfeit or damaged [Inference]"
+  ],
+  "actions": [
+    "Merchant: read the card again, by chip where possible [Inference]",
+    "Merchant: if the check keeps failing, ask for another card and do not key the number in to get around it [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Yes, within a cap: after a category 3 decline the merchant may reattempt, up to 20 attempts in 30 days (VR 7.3.6.3, Table 7-2, ID# 0030640). A reattempt must not deliberately change data from the original request, for example the MCC, the POS entry mode, the e-commerce indicator or the merchant or acquirer country (VR 1.7.2.1, ID# 0008752). Correcting card data the cardholder gave (an expiry date, a PIN, a security code) is what a data-quality decline invites, and does not count as the manipulation VR 1.7.2.1 forbids, which concerns merchant and acquirer data [Inference]. Urban mobility merchants follow their own resubmission rule instead (VR 7.3.6.2, ID# 0030046)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions: an issuer decline of an authorization request or account verification request, under VR 7.3.6.3 and Table 7-2"
+  },
+  "caveat": "A repeat failure on a card read may point to counterfeit, and counterfeit fraud losses follow the chip liability shift (see visa:liability) [Inference]. A decline moves no money and is not a return.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-reattempt"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-or-visa-stand-in",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.merchant-through-acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-response-within-the-issuer-time-limit"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-reattempt-cap",
+      "evidence": [
+        {
+          "source": "visa-decline:src.visa-rules-2026-04-18",
+          "section": "VR 7.3.6.3, Table 7-2 (ID# 0030640)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:N7"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:07"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:liability"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf and read with python3. Table 7-2 in VR 7.3.6.3 (ID# 0030640, last updated April 2026) gives the code, Visa's short label (used here as the name), its category and the merchant reattempt limit; VR 1.7.2.1 (ID# 0008752) bars manipulating data on a reattempt; VR 7.3.4.1 (ID# 0004385) sets the issuer response time limits. Visa gives each code a label and a category only; triggers and actions marked [Inference] are Orca's reading. Nothing is quoted apart from the label, which is Visa's defined name for the code.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Listed in Table 7-2 of the 18 April 2026 edition; the table rule was last updated in April 2026 and gives no start date for this code. Visa publishes a new edition each April and October; the next is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (Table 7-2, ID# 0030640)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-decline:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 from the 18 April 2026 edition. VR 7.3.6.3 Table 7-2 (ID# 0030640) lists this code under its label in category 3, with the merchant reattempt allowance of 20 attempts in 30 days. The summary's reading of the label rests on the Glossary entries for dynamic and integrated card verification values (ID# 0025503 and ID# 0024710) and on VR 4.1.17.18 (ID# 0007163) for online chip cryptogram validation; the rules never spell out the abbreviation CAM, so that part is a reading. VR 1.7.2.1 (ID# 0008752) supports the bar on intentionally altering request data on a reattempt, and VR 7.3.6.2 (ID# 0030046) the separate urban mobility route. VR 1.1.1.5 supports the all-regions scope. Triggers, actions, the data-correction remark and the liability remark are marked Inference and were not checked."
+      }
+    ]
+  }
+}

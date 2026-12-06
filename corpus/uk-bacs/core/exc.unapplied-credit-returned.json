@@ -1,0 +1,91 @@
+{
+  "uid": "uk-bacs:exc.unapplied-credit-returned",
+  "id": "exc.unapplied-credit-returned",
+  "rail": "uk-bacs",
+  "class": "Exception",
+  "name": "Direct Credit returned unapplied (ARUCS)",
+  "summary": "A Direct Credit the receiving PSP cannot apply to the account it names is booked to a suspense account and sent back through Bacs. The return credits the originator's account again and the originator receives a consolidated ARUCS report that gives a reason code for each returned credit. It is the mirror of an unpaid Direct Debit on the credit side.",
+  "money_moves": true,
+  "outcome": "The credit goes back to the originating account as a return item, and the service user's ARUCS report says why, so that the payee details can be fixed before the next run.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-bacs:role.receiving-psp"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-bacs:role.receiving-psp"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unapplied-credit-returns-through-arucs"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.returns-are-new-items-with-accounts-switched"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.arudd-and-arucs-reports-one-to-two-working-days-after-payment-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.reports-should-be-actioned-immediately"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-arucs-page",
+      "section": "the page body"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-iso20022-translation-guide",
+      "section": "section 8.3.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-little-guide-direct-credit",
+      "section": "page 9"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Automated Return of Unapplied Credit Service"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs ARUCS page; ISO 20022/Bacs Translation Guide section 8.3.2; Little Bacs guide to Bacs Direct Credit page 9; Bacs glossary. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk ARUCS page (live page, undated); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017); The Little Bacs guide to Bacs Direct Credit (document code LBDC/GH/0321/K, March 2021 by its code); the bacs.co.uk glossary (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-arucs-page",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The live ARUCS page supports that a Direct Credit that cannot be applied (for example a deceased beneficiary or a transferred account) is returned through Bacs to the sending organisation's bank, that the receiving PSP triggers the return, that reason codes explain why, and that Bacs sends the organisation a consolidated report with the reason for each returned credit. The page is undated."
+      },
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 8.3.2 of the version 1.1 guide (29 November 2017) supports the mechanism: a credit that cannot be applied is typically held by the receiving PSP in a suspense account and then returned in a credit return file that re-credits the originator's account, with the return item built from the original with the accounts swapped. The guide says typically; the record omits the word. The guide's treatment of the debit side supports the closing comparison with an unpaid Direct Debit."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-help-centre-automated-return-of-unapplied-cr",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "This vendor help article, read live, supports from an independent host that an ARUCS report flags Direct Credits that could not be applied, that the funds are returned, and that the report confirms the return and gives a reason code for it. It does not describe the suspense account step. It shows only a relative update stamp."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

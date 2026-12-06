@@ -1,0 +1,82 @@
+{
+  "uid": "eps-error:002",
+  "id": "002",
+  "rail": "eps-error",
+  "class": "ReasonCode",
+  "name": "Confirmation URL not usable",
+  "group": "administrative",
+  "summary": "The Scheme Operator refused the initiation because the ConfirmationUrl the merchant gave cannot be used, for example a local network address or a relative server address. The SO sends the vitality check and the payment confirmation to that URL, so it must be a full, reachable address.",
+  "triggers": [
+    "ConfirmationUrl holds a local network address or a relative path",
+    "ConfirmationUrl is incomplete or longer than 512 characters [Inference]"
+  ],
+  "actions": [
+    "Merchant: send the full public URL of the confirmation endpoint and initiate again"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "After the URL is corrected; the refused initiation ended and nothing was debited."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.error-response",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (general error table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (error table for messages from the SO)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.field-length-caps"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the general error table in section 4.10, the Scheme Operator's table in section 4.10 (which say who may send it). Only the SO table lists it; the bank lists in sections 6.5 and 7.1.4 do not. Meaning in Orca's own words; triggers, actions and retry guidance are Orca's reading of the workflow in section 7.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 from the downloaded PDF (90 pages, identical bytes to the 2026-09-19 copy): sections 4.6, 4.10, 6.4 (ConfirmationUrl element), 6.5, 7.1.2 to 7.1.4. Supports, in the record's order: 002 is a confirmation-URL fault that the Scheme Operator's own error list ties to a local network address or a relative server address; the URL is the place the SO sends the vitality check and the payment confirmation; URLs must reach the SO complete and are capped at 512 characters (tying that cap to code 002 is the record's own marked inference); the code sits in the general list and the SO list only, absent from the debtor bank lists in 6.5 and 7.1.4; a failed SO validation is answered to the merchant with an error and the buyer is sent on to the bank only when none occurs, so the refused initiation ends before any authorisation. Triggers, actions and retry guidance are Orca's reading of that flow, not text of the guideline."
+      }
+    ]
+  }
+}

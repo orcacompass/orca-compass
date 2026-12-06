@@ -1,0 +1,89 @@
+{
+  "uid": "ch-sic-ip:messages",
+  "id": "messages",
+  "rail": "ch-sic-ip",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which messages does the SIC IP service use, and on which standard?",
+  "statement": "SIC IP uses the same ISO 20022 message versions and Swiss schemas as the RTGS service, under separate, binding guidelines for the IP service. An instant payment is a pacs.008; the receiving bank answers with a pacs.002 carrying a positive or negative feedback, and the service answers with a pacs.002 that either confirms execution or reports cancellation. Returns, return requests and their rejections, status requests, limits and debit stops each have their own message.",
+  "rules": [
+    "ch-sic-ip:rule.messages-binding-guidelines-and-versions",
+    "ch-sic-ip:rule.messages-one-status-message-six-uses",
+    "ch-sic-ip:rule.messages-reason-codes-by-message",
+    "ch-sic-ip:rule.messages-payment-content",
+    "ch-sic-ip:rule.messages-service-management-messages",
+    "ch-sic-ip:rule.messages-access"
+  ],
+  "exceptions": [
+    "From 2026-11-13 (release 5.3) the service no longer sends cancellation information for transfer payments out of the IP service, so its service code for that case (ED06) falls away (SIX Interbank Clearing, Implementation Guidelines SIC IP Service, IP Status Report (pacs.002) v2.4, 27 February 2026, change history).",
+    "Release 5.3 deactivates deprecated IP service addresses under change request CR2026-SIC-0004 (SIX Interbank Clearing, SIC Platform Release Notes 2026 v1.3, dated 21 September 2026, section 4.2.2).",
+    "All SIC IP messages are to move to the ISO 20022 2024/2025 message versions in November 2027 under CR2026-SIC-0002 (Release Notes 2026 v1.3, section 1.2).",
+    "The IP message flow diagrams are in the SIC IP Service Handbook, which is participant-only and was not read (Base Document v2.5, section 3.1)."
+  ],
+  "applies_to": "ISO 20022 interbank messages exchanged between participants and the SIC IP service for Swiss franc instant payments",
+  "caveat": "The individual IP codes belong in reason-code records of their own, not in this fact, which only says which message carries which kind of code. SIX reserves copyright in the guidelines; nothing here reproduces their tables.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:messages"
+    }
+  ],
+  "basis": {
+    "sources": "SIX Interbank Clearing Implementation Guidelines release 5.2 (in force from 21 November 2025): Base Document v2.5 sections 2.1, 2.5.2, 2.5.3, 2.6 and 3.1; SIC IP Service IP Status Report (pacs.002) v2.3 sections 3.1 to 3.5; IP Customer Payments (pacs.008) v2.2; IP Returns (pacs.004) v2.3; IP Return Request (camt.056) v2.3; IP Return Request Rejection (camt.029) v2.3. Release 5.3: IP Status Report v2.4 change history; SIC Platform Release Notes 2026 v1.3 sections 1.2 and 4.2.2. SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapter 6.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when release 5.2 of the SIC IP guidelines took effect. Release 5.3 applies from 2026-11-13 with the same ISO versions and new guideline editions for pacs.002 (v2.4), pacs.004 (v2.4) and pacs.008 (v2.3). The move to 2024/2025 ISO versions is announced for November 2027 without a day.",
+    "source_edition": "SIX SIC IP Implementation Guidelines release 5.2 (Base Document v2.5; pacs.002 v2.3; pacs.008 v2.2; pacs.004 v2.3; camt.056 v2.3; camt.029 v2.3); pacs.002 v2.4 (release 5.3); SIC Platform Release Notes 2026 v1.3; SNB Report on the SIC System and Disclosure Report 2025 (May 2026)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read version 2.5 of 28 February 2025. Section 2.1 makes the message definitions in the guidelines binding on all participants, RTGS and IP alike. Section 2.5.2 lists the separate IP module documents (status report, returns, customer payment, status request, limit management, debit stop, return request and its rejection among them). Section 2.6 table 8 shows one ISO version and one Swiss schema per message shared by the RTGS services and the IP service. Section 3.1 places the IP message flow diagrams in the IP Service Handbook; that this handbook is closed to non-participants is not stated here and comes from the SNB report. Edition valid from 21 November 2025."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the release 5.2 module documents (valid from 21 November 2025). pacs.008 v2.2 chapter 2 and section 3.1: the instant payment is the pacs.008 sent from the debtor's bank via the service to the creditor's bank. pacs.002 v2.3 section 3.1 and its subsections: six status report types; a pacs.008 is answered by the receiving bank with positive or negative feedback, never a plain acknowledgement, and the service then issues an execution confirmation or a cancellation notice. pacs.004 v2.3, camt.056 v2.3, camt.029 v2.3, pacs.028 v2.3, camt.011 v2.1 and acmt.015 v1.1 each cover one purpose: returns, return requests, rejections of requests, status requests, limits and debit stops. The record's claims on shared ISO versions rest on Base Document table 8, not on these documents."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the release 5.3 module documents. pacs.002 v2.4 (27 February 2026, valid from 13 November 2026) change history: the cancellation notice is limited to customer payments and the transfer-payment cancellation reason ED06 is removed, matching the record's first exception. pacs.004 v2.4 and pacs.008 v2.3 are new editions valid from the same day with address changes; camt.056 v2.3 stays at the 5.2 edition. This supports the record's currency note on new guideline editions at release 5.3."
+      },
+      {
+        "source": "ch-sic-ip:src.six-sic-platform-release-notes-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read version 1.3 of 21 September 2026. Section 4.2.2: the older IP service network addresses stop operating on 13 November 2026 under CR2026-SIC-0004, matching the record's second exception. Section 1.2: all ISO 20022 messages in the RTGS and IP services are to move to the 2024/2025 message versions from November 2027 under CR2026-SIC-0002, no day given, matching the third exception."
+      },
+      {
+        "source": "ch-sic-ip:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read chapter 2 (standard for SIC payment messages is ISO 20022) and the disclosure section on participant documentation: full SIC documents, including the SIC Handbook, are reachable by participants on the operator's extranet, which supports the record's statement that the IP handbook with the flow diagrams was out of reach."
+      }
+    ]
+  }
+}

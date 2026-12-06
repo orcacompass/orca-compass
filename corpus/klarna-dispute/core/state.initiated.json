@@ -1,0 +1,78 @@
+{
+  "uid": "klarna-dispute:state.initiated",
+  "id": "state.initiated",
+  "rail": "klarna-dispute",
+  "class": "LifecycleState",
+  "name": "INITIATED (open, evidence requested)",
+  "summary": "The first V4 state: the dispute is open and, under FRAMEWORK_2026, the merchant's evidence request starts at once, with up to 21 days to answer (migration guide, key differences; Disputes lifecycle, timelines). A nested substate shows where the request stands: answered and under review, still open for an answer, rejected automatically because the amount is under the merchant's configured threshold, waived by accepting the loss, or expired (V4 API, PaymentDisputeRepresentmentState). Submitting evidence moves the case to REPRESENTMENT; accepting the loss, missing the deadline or an automatic close moves it to CLOSED (Disputes lifecycle). A FRAMEWORK_2020 dispute read through V4 shows only INITIATED and CLOSED (migration guide, framework comparison). Whether the merchant's money is held in this state is disputed between two Klarna pages (conflict register: klarna-v4-when-merchant-is-debited).",
+  "terminal": false,
+  "money_moved": "unknown",
+  "visible_as": "state INITIATED in the V4 API; the payment.dispute.state-change.initiated webhook",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "klarna-dispute:state.representment"
+    },
+    {
+      "type": "precedes",
+      "to": "klarna-dispute:state.closed"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-evidence-request-up-to-21-days-from-opening"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-missed-deadline-or-accepted-loss-closes-lost"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeState; PaymentDisputeRepresentmentState"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "INITIATED; timelines"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Framework comparison; FRAMEWORK_2026 lifecycle, key differences"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V4 API, Disputes lifecycle and migration guide, read 2026-10-25. Restated; the substate values are given as Klarna writes them.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Disputes lifecycle (V4); undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "State definitions and the representment substate definitions support the five substates, accepting a loss, expiry at the deadline, and automatic loss under the merchant's configured threshold."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "INITIATED section supports the merchant actions, the substates, the moves to REPRESENTMENT and CLOSED, and the evidence window of up to 21 days."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Key differences and framework comparison support the dispute opening with an immediate evidence request of up to 21 days, and FRAMEWORK_2020 disputes showing only INITIATED and CLOSED when read through V4. Whether money is held in this state is disputed between Klarna's pages and the record leaves it unknown."
+      }
+    ]
+  }
+}

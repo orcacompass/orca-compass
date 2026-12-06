@@ -1,0 +1,78 @@
+{
+  "uid": "ph-pesonet:finality",
+  "id": "finality",
+  "rail": "ph-pesonet",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does a PESONet transfer become final, and can it be reversed?",
+  "statement": "PESONet settles before it clears. Each batch's net positions must settle in the participants' accounts at the BSP before the switch releases the incoming files, so a receiving institution only ever credits money that has already moved in central bank funds, and settlement in the Peso RTGS is final and irrevocable by regulation. The payee is then credited within two hours of the clearing advice or by the next cycle. PPMI tells customers a processed transfer is generally final and cannot be reversed. Money can still come back by other routes, a return before credit, a hold under the anti-scam rules, or a mistaken credit both institutions try to recover [Inference: in practice only with the receiver's agreement], but none unwinds the settled payment.",
+  "rules": [
+    "ph-pesonet:rule.finality-settle-before-clear",
+    "ph-pesonet:rule.finality-a-participant-that-cannot-fund-drops-out-of-the",
+    "ph-pesonet:rule.finality-settlement-in-the-peso-rtgs-is-final",
+    "ph-pesonet:rule.finality-then-the-payee-is-credited",
+    "ph-pesonet:rule.finality-what-ppmi-tells-customers",
+    "ph-pesonet:rule.finality-the-achs-own-finality-rule-is-not-public"
+  ],
+  "exceptions": [
+    "A transfer rejected by the switch or returned by the receiving institution comes back to the sender within two hours of the settlement report, as a new credit to the sender (MORPS sec. 1104.3.b).",
+    "Credited funds can be held for up to 30 calendar days in total under the anti-scam rules, longer only by court order, and are then sent back if the payee waives them in writing or the institutions reasonably conclude they are tainted; otherwise they are released to the payee (MORPS secs. 1105.5 and 1105.19).",
+    "Whether a sender's bank will stop a transfer that it has taken but not yet submitted to a batch is a matter for that bank; no public rule addresses it [Inference]."
+  ],
+  "applies_to": "a peso account-to-account credit transfer through the PESONet batch ACH between accounts at BSP-supervised banks and e-money issuers in the Philippines",
+  "caveat": "On PESONet the order is the opposite of InstaPay: interbank settlement comes first and the customer credit follows, so a PESONet payee is never credited with money that has not settled. Do not carry InstaPay's seconds-level timing over to PESONet.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ph-instapay:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:liability"
+    }
+  ],
+  "basis": {
+    "sources": "BSP PESONet FAQ, 2018 (https://www.bsp.gov.ph/PaymentAndSettlement/FAQ_PESONet.pdf); BSP PESONet 3MBS FAQ as of 2024-08-27 (https://www.bsp.gov.ph/PaymentAndSettlement/FAQs_3MBS_of_the_PESONet.pdf); BSP Manual of Regulations for Payment Systems, updated December 2025 (https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf), secs. 101.5, 701.2, 1104.3, 1105, 1203.4, 1401.9; BSP Circular No. 980 (2017); Circular No. 1135 (2022); Memorandum M-2018-012; PPMI PESONet page (https://www.philpayments.org.ph/pesonet). Read 2026-09-18. The PESONet ACH operating guidelines were not available. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail lines 0, 1, 2 and 5 followed the order of the BSP PESONet FAQ (2018) key feature 1, of MORPS sec. 701.2 item f(2)(c) and (d), of MORPS sec. 1401.9 item g with Circular No. 980 Appendix part D item f, and of MORPS secs. 101.5 item c and 1203.4; each was read beside the section it cites, fetched from bsp.gov.ph and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. Line 5's statement that the rulebook is not published is now given as what Orca found. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited by fixer F56 on 2026-10-12 to meet the V30 finding (the recipient agreeing to send money back was unsourced, EXC1 gave a dispute-upheld test in place of the MORPS sec. 1105.19 test and omitted the court extension, and the return-not-reversal phrase was a gloss), from MORPS (updated December 2025) secs. 1104.3 item b, 1105.5 and 1105.19, Circular No. 1160 MORB sec. 1003 (erroneous transactions), Circular No. 1196 (page images) and the BSP PESONet FAQ (2018), fetched again that day by a plain compressed request; the edited sentences are in Orca's own structure. The record was and stays draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-01-21",
+    "effective_to": null,
+    "effective_note": "Batch settlement rules are Circular No. 1135 (signed 2022-01-21), consolidated in MORPS sec. 701 as of December 2025. Circular No. 1196 (2024), read from its page images on 2026-10-12, amends only sec. 701.2 items b and e (separate or single settlement accounts) and changes nothing in this record.",
+    "source_edition": "MORPS updated December 2025; BSP PESONet FAQ 2018; BSP PESONet 3MBS FAQ as of 2024-08-27; PPMI PESONet page as read 2026-09-18",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the participant funding drop-out rule at sec 701.2 item f(2)(c) and (d), RTGS settlement finality word for word at sec 1401.9 item g, the two hour or next-cycle credit deadline at sec 1104.3.a, and that the PESONet rulebook's own finality rule is not public per sec 1203.4."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-pesonet-faq-2018",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the settle-before-clear description, that net settlement across BSP accounts happens before the switch releases the inward file to receiving institutions."
+      }
+    ]
+  }
+}

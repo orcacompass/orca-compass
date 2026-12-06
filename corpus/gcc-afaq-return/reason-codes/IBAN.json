@@ -1,0 +1,112 @@
+{
+  "uid": "gcc-afaq-return:IBAN",
+  "id": "IBAN",
+  "rail": "gcc-afaq-return",
+  "class": "ReasonCode",
+  "name": "Beneficiary account number invalid",
+  "group": "account",
+  "summary": "An AFAQ code of its own, named IBAN but meaning a reason: the beneficiary account number is invalid. Customer payments to countries that use IBAN must quote the beneficiary's IBAN in that country's format, and a missing or invalid IBAN can be a reason to reject or return (OR 7.12).",
+  "triggers": [
+    "A customer payment to an IBAN country carries no IBAN, or one that fails the receiving country's rules (OR 7.12)",
+    "The account number is otherwise invalid for the receiving participant [Inference]"
+  ],
+  "actions": [
+    "Sending participant: tell the payer why the money came back and get beneficiary details that work before sending anything new",
+    "Sending participant: put the beneficiary's IBAN in the account field in the receiving country's published format (OR 7.12)",
+    "Receiving participant: send back the original amounts at the original exchange rate, in both currencies and with nothing taken off, as one message whose field 72 carries the original payment's reference (OR 7.8, 7.9)",
+    "Receiving participant: expect the Central Component to refuse the return if it differs from the original in amount, currency or rate, repeats a return already accepted, comes too late, or points at an original it cannot find (OR 7.9)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Yes, as a new payment. A returned payment may not be sent again under its original Unique Message Reference; once the cause is fixed the sending participant may send it as a new payment with a new Unique Message Reference, and may keep the same UETR (OR 7.3). That sentence sits in the paragraph on rejections and is read here as covering returns too [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFAQ cross-currency service, under SAMA's rules for Saudi direct participants: a return payment sent by the receiving direct participant for a payment it received through AFAQ and could not credit (OR 7.8), in the exchange period that accepts returns (OR 5.1 item 6)."
+  },
+  "caveat": "Do not confuse the code IBAN with an IBAN value; it is a four-letter reason code. AC01 is ISO's code for a badly formed account number. The code is in no ISO 20022 external code set (2Q2026); it is AFAQ's own. This record reports SAMA's AFAQ rules for Saudi direct participants (OR 2.2, 4.2); a participant in another GCC country follows its own central bank's rules, which were not read [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.return-by-the-receiving-participant"
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.receiving-direct-participant",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.return-within-two-business-days",
+      "evidence": [
+        {
+          "source": "gcc-afaq-return:src.sama-afaq-operating-rules-42068309",
+          "section": "sections 5.3, 7.8 and 7.9"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:AC01"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:AC03"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:BADE"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:ULBA"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-return:IBIC"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA circular 42068309, Operating Rules for Cross Currency Payments using AFAQ Service (2021-05-05, 24/9/1442 H, In-Force), read in full on rulebook.sama.gov.sa on 2026-09-18: Appendix 2, table of returned payments, entry for IBAN; sections 5.1 item 6, 5.3, 7.3, 7.8, 7.9, 7.12. SAMA circular 43038107, Charging Policy for Cross Currency Payments Using AFAQ Service (2021-12-02), section 4.2 and Appendix 2. ISO 20022 External Code Sets 2Q2026 (2Q2026_externalcodesets_v3.json, downloaded 2026-09-18), compared by script. SAMA gives one line per code and no usage guidance, so triggers and actions beyond that line are inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "Date of SAMA circular 42068309 (24/9/1442 H), In-Force when read on 2026-09-18. The portal's Versions block shows date ranges that end before they begin, so no later edition can be read from it. The appendix says returned codes are registered in the AFAQ Central Component dictionary, which may be updated from time to time, so the live list may differ from the published one [Inference].",
+    "source_edition": "SAMA circular 42068309 (2021-05-05), Appendix 2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-appendix-2-return-and-rejection-codes",
+        "checked_on": "2026-09-19",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Appendix 2 of SAMA circular 42068309, Operating Rules for Cross Currency Payments using AFAQ Service, lists IBAN with the meaning this record states. SAMA's Operating Rules, sections 7.8 and 7.9, confirm the return limits the record gives: an outer limit of 2 business days, counted only on days that both countries work, with an earlier expected deadline; no compensation for holding the funds inside that limit; and refusal by the Central Component of a return that is late, a duplicate, or inconsistent with the original payment. Section 5.1 item 6 confirms the exchange period accepts returns. SAMA's Charging Policy for Cross Currency Payments Using AFAQ Service, circular 43038107, section 4.2, confirms the SAR 100 penalty for a late return. Section 7.12 confirms the IBAN requirement for customer payments to countries that use it."
+      },
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-04",
+        "checked_by": "audit-fix-batch-A-sonnet-5.5",
+        "notes": "SAMA circular 42068309 of 2021-05-05, English page read in full on rulebook.sama.gov.sa. These are SAMA's own rules for its direct participants under its country specific model, and they support the return window and return mechanics this record states. Timing: section 7.9 caps a return at 2 business days from receipt of the original payment, counted only on days that are business days in both the sending and receiving countries, and section 5.3 says cross-currency payments run only on days that are working days in both countries. Section 7.8 adds the softer expectation of returning on the day of receipt, failing that by the cut-off for that payment type on the next business day, and says no compensation for use of the funds is owed inside the 2 days. Content: section 7.8 requires the original exchange rate and amounts with nothing deducted, and section 7.9 requires a single message carrying the original payment reference in field 72 and allows one successful return per received payment. Refusal: section 7.9 has the Central Component reject a return whose currency, amount or rate differs from the original, that duplicates an accepted return, that arrives after 2 business days, or that matches no original. Section 5.1 item 6 confirms the exchange period that accepts returns. Section 7.3 allows a resend as a new payment with a new unique message reference and the same UETR, which the record reads as covering returns and marks as its own inference. Section 7.12 requires customer payments to the countries that SAMA advises as IBAN users to quote the beneficiary IBAN in the format published for the receiving country, and makes a missing or invalid IBAN a possible valid ground to reject or return, which supports the record's summary, first trigger and second action. The Operating Rules set no fee and do not explain the code IBAN; the code meaning rests on Appendix 2 and the penalty on the Charging Policy. Other GCC central banks' participant rules were not read."
+      },
+      {
+        "source": "gcc-afaq-return:src.sama-afaq-charging-policy-43038107",
+        "checked_on": "2026-10-04",
+        "checked_by": "audit-fix-batch-A-sonnet-5.5",
+        "notes": "SAMA circular 43038107 of 2021-12-02, English page read in full on rulebook.sama.gov.sa. Section 4.2 and Appendix 2 set a penalty of SAR 100 per payment message for a return sent after the time the Operating Rules allow, and section 4.2 adds that SAMA may charge a further amount based on the size of the payment returned. This supports only the fee part of the record's return window. The Charging Policy does not set the return deadline, which comes from SAMA circular 42068309, and does not explain any reason code."
+      },
+      {
+        "source": "gcc-afaq-return:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-04",
+        "checked_by": "audit-fix-batch-A-sonnet-5.5",
+        "notes": "The ISO 20022 External Code Sets release of 2Q2026 (file 2Q2026_externalcodesets_v3.json) was searched across every code list in the file and holds no code IBAN, so the record's statement that IBAN is in no ISO 20022 external code set holds. ExternalReturnReason1Code lists AC01 with a meaning about an account number whose format is not correct, which supports the record's remark that AC01 is ISO's code for a badly formed account number. This supports only those two ISO comparisons. It says nothing about any AFAQ rule, return window or fee."
+      }
+    ]
+  }
+}

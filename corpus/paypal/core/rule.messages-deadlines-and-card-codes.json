@@ -1,0 +1,32 @@
+{
+  "uid": "paypal:rule.messages-deadlines-and-card-codes",
+  "id": "rule.messages-deadlines-and-card-codes",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "Deadlines and card codes",
+  "statement": "Each dispute carries seller_response_due_date and buyer_response_due_date; a party that misses its date loses the dispute to the other. The external_reason_code field holds the card issuer's own chargeback reason code, in the issuer's format, and only for unbranded (card) transactions.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-disputes-openapi-1-11",
+      "section": "schema dispute, properties seller_response_due_date, buyer_response_due_date, external_reason_code"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of paypal:messages by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to Disputes 1.11, schema dispute, properties seller_response_due_date, buyer_response_due_date, external_reason_code. Its sources are those its sourced_from links name. Confidence is medium, not the fact's high: no check the fact carries names this line.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-07",
+    "effective_to": null,
+    "effective_note": "Split out of paypal:messages by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Disputes 1.11 (repository); Disputes 1.12 (served); developer guide as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

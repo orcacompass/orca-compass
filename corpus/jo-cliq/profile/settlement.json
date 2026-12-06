@@ -1,0 +1,84 @@
+{
+  "uid": "jo-cliq:settlement",
+  "id": "settlement",
+  "rail": "jo-cliq",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and when do CliQ participants settle with each other?",
+  "statement": "CliQ clears payments as they are made but settles between participants later and net. Through each session the system nets every participant's position; JoPACC then sends settlement participants' net positions to RTGS-JO, and the CBJ settles them there with finality. Sending is bounded throughout by two caps: a Debit Cap on each participant's Position Account, and a Settlement Limit Account per settlement participant whose cap the CBJ supplies. A non-settlement participant settles through the one participant that sponsors it. Each account carries one currency, and customers pay in Jordanian dinars.",
+  "rules": [
+    "jo-cliq:rule.settlement-deferred-net-per-session",
+    "jo-cliq:rule.settlement-position-account-and-debit-cap",
+    "jo-cliq:rule.settlement-settlement-limit-account",
+    "jo-cliq:rule.settlement-one-currency-per-account",
+    "jo-cliq:rule.settlement-operator-sends-net-files-on-time",
+    "jo-cliq:rule.finality-settled-net-files-cannot-be-reversed"
+  ],
+  "exceptions": [
+    "The number and times of sessions are in a document OR 4.2a reaches through a broken cross-reference; it was not found.",
+    "A payment over the sender's available position, or over its Settlement Limit Account, is rejected at once (OR 3.11); the rules describe no queue.",
+    "An operator that sends a net file late pays fixed penalties unless the CBJ exempts it for a delay that was not the operator's fault, and one that misses RTGS-JO's main hours must send it by the next working day (CBJ Instructions 2/2020 Article 7)."
+  ],
+  "applies_to": "Net settlement between CliQ participants in RTGS-JO, and the caps that bound what each may send",
+  "caveat": "CBJ Instructions 2/2020 bind licensed operators of electronic payment systems, exchange companies excepted (Article 3), without naming CliQ; that they govern JoPACC's CliQ files is Orca's reading. No cap amount appears in the texts read on 2026-10-25, and the CBJ rules that set Settlement Limit Account caps were not identified in them [Unverified whether either is published elsewhere]. The Operating Rules cited are JoPACC's published text, edition undated; PDF metadata 2021-09-19; JoPACC's CliQ Features page linked the same file on 2026-10-25. CBJ texts are cited in the CBJ's English translations, and the Arabic governs.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sa-sarie:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "my-duitnow:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "jo-cliq:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "jo-cliq:limits"
+    }
+  ],
+  "basis": {
+    "sources": "JoPACC Operating Rules (edition undated; PDF metadata 2021-09-19) Definitions; 1.6, 3.2 to 3.5, 3.11 to 3.13, 4.1, 4.2, 4.4, 7.1a; CBJ Instructions 2/2020 Articles 3 to 8, 10; CBJ RTGS-JO Instructions 1/2016 Article 14; JoPACC CliQ User Handbook (December 2021) p.19, read 2026-10-25. The Operating Rules PDF has no text layer and was read from rendered page images; page numbers are PDF pages. CBJ texts are cited in the CBJ's English translations; the Arabic governs and was not read. Every detail line is a Rule citing its own sections.  Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated; see the effective note",
+    "effective_to": null,
+    "effective_note": "The Operating Rules print no version, date or effective date; the PDF metadata gives created 2020-04-18 and modified 2021-09-19, and JoPACC's CliQ Features page linked this same file, with no date beside it, when read on 2026-10-25, so the record is capped at medium (decision 2(c) of the rail's unpublished planning brief, the maintainer, 2026-10-25). JoPACC's page gives June 2020 as CliQ's launch.",
+    "source_edition": "JoPACC, Jordan Instant Payment System Operating Rules, edition undated; PDF metadata 2021-09-19 (created 2020-04-18; file cliq__operating_rules18april.pdf, upload folder 2023-11, the file JoPACC's CliQ Features page linked on 2026-10-25); CBJ Instructions No. 2/2020 on settling NCP files through RTGS-JO, the CBJ's English translation, which says the Arabic text governs; CBJ Instructions and Rules Governing RTGS-JO No. 1/2016 of 2016-04-10 (Arabic and English in parallel); JoPACC, CliQ User Handbook, dated December 2021 (p.24; PDF metadata 2021-12-28); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "jo-cliq:src.jopacc-ips-operating-rules",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 fixer-validator, jo-cliq round 2 (same session fixed and validated)",
+        "notes": "Definitions, 3.2 to 3.5, 3.11 to 3.13, 4.1, 4.2 and 4.4 support the net position per session, the net positions sent to RTGS-JO and settled by the CBJ, the two caps, the CBJ supplying Settlement Limit Account values, one sponsor per non-settlement participant, one currency per account, and immediate rejection over either cap. Section 4.2a prints a broken reference, so sessions are rightly left unheld; page 17 shows the supporting document list. All 17 pages carry no cap amount. The file is undated (metadata 2021-09-19), so this confirms its published text, not that it is the current edition."
+      },
+      {
+        "source": "jo-cliq:src.cbj-instructions-2-2020-ncp-settlement",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 fixer-validator, jo-cliq round 2 (same session fixed and validated)",
+        "notes": "Articles 3, 4, 6, 7 and 10 support the scope that excepts exchange companies, the settling of net files in RTGS-JO, the penalty and next-working-day consequences with the CBJ's power to exempt a delay that was not the operator's fault, and the finality of a settled net file. That the Instructions govern JoPACC's CliQ files is the record's own marked reading, since they name no system. CBJ English translation, which says the Arabic is adopted."
+      },
+      {
+        "source": "jo-cliq:src.jopacc-cliq-user-handbook-2021-12",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 fixer-validator, jo-cliq round 2 (same session fixed and validated)",
+        "notes": "Page 19 supports customers paying in Jordanian dinars within Jordan. The handbook is dated December 2021."
+      }
+    ]
+  }
+}

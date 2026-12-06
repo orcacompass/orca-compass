@@ -1,0 +1,53 @@
+{
+  "uid": "klarna-dispute:rule.fw2020-customer-invoice-paused-while-open",
+  "id": "rule.fw2020-customer-invoice-paused-while-open",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "FRAMEWORK_2020: the customer's invoice is paused while the dispute is open",
+  "statement": "When a customer raises a V3 dispute, Klarna puts the invoice on hold, so the customer does not have to pay while the dispute is active. This is a pause on the customer's side, not a refund to the customer and not a debit to the merchant. If Klarna rejects the dispute the invoice is reactivated and the customer's payments resume; if it closes the dispute for the merchant, the invoice is either adjusted by the merchant or reactivated; if the merchant loses, Klarna performs a chargeback on the order to the merchant.",
+  "rests_on": "guidance",
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "FRAMEWORK_2020 disputes"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.customer"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+      "section": "Step 1: Dispute opening; Step 4: Dispute resolution and closure"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V3 guide, steps 1 and 4, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Dispute lifecycle steps 1 and 4 support Klarna putting the invoice on hold so the customer need not pay, reactivation of the invoice and resumed payments on rejection, adjustment or reactivation on a merchant win, and a chargeback to the merchant on a loss."
+      }
+    ]
+  }
+}

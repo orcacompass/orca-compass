@@ -1,0 +1,97 @@
+{
+  "uid": "us-ach:mandate.web-debit-authorization",
+  "id": "mandate.web-debit-authorization",
+  "rail": "us-ach",
+  "class": "Mandate",
+  "name": "Consumer authorization for an internet or mobile debit (WEB)",
+  "summary": "The Receiver, a consumer, authorizes the Originator over the internet or a wireless network to debit their account, once or on a schedule. The authorization is written and similarly authenticated; the Originator must authenticate the consumer, validate the account at its first use, and be able to show the process that tied the authorization to the consumer.",
+  "form": "written, given over the internet or a wireless network and similarly authenticated",
+  "scope": [
+    "single",
+    "recurring"
+  ],
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "us-ach:role.receiver"
+    },
+    {
+      "type": "given_to",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "authorises",
+      "to": "us-ach:txn.web"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.authorization-general-requirements"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.authorization-web"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.web-debit-account-validation"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.consumer-law-authorisation-for-a-recurring-debit-must-be"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.consumer-law-warning-when-the-amount-changes"
+    },
+    {
+      "type": "revoked_via",
+      "to": "us-ach:rule.consumer-law-the-stop-payment-right"
+    },
+    {
+      "type": "disputed_via",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "disputed_via",
+      "to": "us-ach:exc.reg-e-error-claim"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:mandate.consumer-debit-authorization"
+    }
+  ],
+  "basis": {
+    "sources": "Rests on the Rules it is governed_by: Nacha's WEB proof of authorization paper and WEB validation page, and the Tompkins Bank & Trust Originator guide, read 2026-09-19. The Regulation E links repeat the existing consumer-law Rules. The Nacha Operating Rules were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19; no rule change identified.",
+    "source_edition": "Nacha public documents read 2026-09-19; bank guides undated, read 2026-09-19; Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-web-proof-of-authorization-2022",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 1 to 4 read. Supports a WEB authorization being an agreement taken over the internet or a wireless network, similarly authenticated rather than physically signed, the Originator having to authenticate the consumer (a warranty that an entry is not properly authorized without adequate authentication), and the Originator having to keep the authorization together with a record of the process that tied it to the consumer, such as a login timestamp and IP address. The word written rests on the Tompkins Bank guide, and account validation rests on the Nacha WEB debit rule page."
+      },
+      {
+        "source": "us-ach:src.nacha-supplementing-fraud-detection-web-debits",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rule page read in full, including its FAQ answers. Supports the Originator having to validate the account to be debited at the first use of an account number and on each change to it as part of its fraud detection for WEB debits, effective 2021-03-19. It does not address the written and similarly authenticated form of the authorization, which rests on the Nacha WEB proof paper and the Tompkins Bank guide."
+      },
+      {
+        "source": "us-ach:src.tompkins-originating-ach-quick-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 10 and 11, the WEB section, read. Supports the written authorization taken over the internet or a wireless network, the Originator verifying the identity of the consumer by a commercially reasonable method, a fraud detection screen that validates the account at its first use and on each later change, and the WEB entry being usable for single or recurring debits."
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "uid": "fednow:rule.messages-status-which-is-not-a-message-type",
+  "id": "rule.messages-status-which-is-not-a-message-type",
+  "rail": "fednow",
+  "class": "Rule",
+  "name": "Status, which is not a message type",
+  "statement": "pacs.002 carries the status. A FedNow payment status comes from the service itself and is final as to settlement: ACSC settled, ACWP accepted without posting, RJCT rejected. A participant payment status comes from the receiving bank and does not affect settlement: ACTC intent to accept, RJCT, ACWP, then ACCC posted, PDNG pending or BLCK blocked. The two are told apart by the Instructing Agent field.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.fednow-service-operating-procedures-2026-04",
+      "section": "section 15.e Payment Status (pacs.002), p.80"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of fednow:messages by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to Operating Procedures v3.6 section 15.e Payment Status (pacs.002), p.80. Its sources are those its sourced_from links name.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out of fednow:messages by the 2026-09 Orca Core migration; no rule change identified. The line's own claim is not new on the fact's date, so effective_since is recorded as long-standing; the fact carries its own date.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read section 15.e. Supports the two kinds of pacs.002 told apart by the Instructing Agent, the FedNow status values ACSC, ACWP and RJCT being final as to settlement, and the participant status values ACTC, RJCT, ACWP, ACCC, PDNG and BLCK having no effect on settlement."
+      }
+    ]
+  }
+}

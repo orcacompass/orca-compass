@@ -1,0 +1,81 @@
+{
+  "uid": "bancontact:return",
+  "id": "return",
+  "rail": "bancontact",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can a Bancontact payment be charged back or sent back?",
+  "statement": "It depends on the leg. The Merchant T&C say a Bancontact payment cannot be charged back, and Stripe and Adyen list no chargebacks for Bancontact card and app payments online. A Wero payment through Bancontact Pro can be: the payer's bank raises it under EPI's rules, the merchant owes the amount at once plus a fee, and Bancontact Company decides whether to contest it with a representment, with the merchant's evidence due within 15 days. A payer's claim that a Wero payment was not authorised is outside that route.",
+  "rules": [
+    "bancontact:rule.bancontact-leg-no-chargeback",
+    "bancontact:rule.card-payments-no-chargeback-per-processors",
+    "bancontact:rule.wero-chargeback",
+    "bancontact:rule.representment",
+    "bancontact:rule.unauthorised-claims-outside-chargeback",
+    "bancontact:rule.co-badged-cards"
+  ],
+  "exceptions": [
+    "A co-badged Bancontact card processed as Visa or Mastercard follows that network's dispute rules [Inference].",
+    "Chargebacks on Wero payments can still arrive after the merchant agreement ends, within EPI's window."
+  ],
+  "applies_to": "Bancontact in Belgium, in euro: Bancontact card payments at terminals and online, Mobile Bancontact Transactions in the Bancontact Pay app (person to merchant and person to person), and Bancontact Pro payments settled by Bancontact or by Wero",
+  "caveat": "EPI's chargeback windows and grounds were not read; whether the card scheme gives any dispute right for payments at a terminal is not public.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:return"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:finality"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C articles 1, 7.5 and 8; Stripe and Adyen Bancontact pages; Adyen co-badged cards page; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the version date of the Merchant T&C and the start date of App T&C version 8.0; lines from the 2014 scheme answer, the developer guides and processors carry their own dates in their Rules.",
+    "source_edition": "Merchant T&C version date 2026-03-01; Bancontact Pay App T&C version 8.0; the scheme's May 2014 SEPA compliance answer; bancontact.com pages; Bancontact Pro developer guides versioned 052025; Stripe and Adyen Bancontact pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-09-19",
+        "checked_by": "bancontact-boleto-validator",
+        "notes": "Confirms the Bancontact leg cannot be charged back, the Wero chargeback and representment process, and the unauthorised-claim carve-out, articles 1, 7.5 and 8."
+      },
+      {
+        "source": "bancontact:src.stripe-bancontact",
+        "checked_on": "2026-10-04",
+        "checked_by": "audit-fix-sonnet-2026-10-04",
+        "notes": "Covers the statement that Stripe lists dispute support as no for Bancontact (payment method properties table) and says in its Disputes section that the payer authenticates with the bank, so chargebacks that withdraw funds do not arise. The page describes Bancontact card and mobile app payments made online. Does not cover payments at a terminal, the scheme's own rules, or the Wero leg of Bancontact Pro."
+      },
+      {
+        "source": "bancontact:src.adyen-bancontact-card",
+        "checked_on": "2026-10-04",
+        "checked_by": "audit-fix-sonnet-2026-10-04",
+        "notes": "Covers the statement for Adyen on the Bancontact card product: the feature table shows the Chargebacks column as not supported for online Bancontact card payments (Belgium, euro, redirect flow). Does not cover the Bancontact app, payments at a terminal, the scheme's own rules, or the Wero leg of Bancontact Pro."
+      },
+      {
+        "source": "bancontact:src.adyen-docs-bancontact-mobile",
+        "checked_on": "2026-10-04",
+        "checked_by": "audit-fix-sonnet-2026-10-04",
+        "notes": "Covers the statement for Adyen on the Bancontact mobile product: the feature table shows the Chargebacks column as not supported for Bancontact mobile payments (Belgium, euro, wallet redirect or additional action). Does not cover payments at a terminal, the scheme's own rules, or the Wero leg of Bancontact Pro."
+      }
+    ]
+  }
+}

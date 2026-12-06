@@ -1,0 +1,51 @@
+{
+  "uid": "pix:rule.cobranca-a-charge-takes-one-payment-and-an-identifier-is-never-reused",
+  "id": "rule.cobranca-a-charge-takes-one-payment-and-an-identifier-is-never-reused",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Cobranca: one payment per charge, and a transaction identifier used once",
+  "statement": "A charge is active until paid or removed. When a Pix carrying its transaction identifier arrives it becomes concluded, which is final: it takes no further payment and can be neither changed nor removed. Concluded speaks of the charge, not of the debt behind it. While active, the business may change a charge, and a new read of the QR code shows the change, or remove it, and a payer who then reads it must be told it was deleted. A dynamic QR code may mark itself as single use in BR Code field 01. The transaction identifier of a charge must be unique for that receiver at that bank and is never reused, not even after the charge was removed; it is 26 to 35 letters and digits. So an attempt that did not complete may be retried on the same still active charge, while a new charge always needs a new identifier.",
+  "rests_on": "rule",
+  "facet": "finality",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "sections 2.7.1.1 and 2.7.2, and Annex I sections 5.1, 5.3.1, 6.5.2 and 6.5.3"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.receiver-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-cobranca"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:rule.cobranca-a-static-code-leaves-reconciliation-to-the-receiver"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 sections 2.7.1.1, 2.7.2, Annex I sections 5.1, 5.3.1, 6.5.2 and 6.5.3, read 2026-09-22. That an incomplete attempt may be retried on the same active charge is [Inference]: the charge stays active until a Pix with its identifier is received.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the provisions predate version 2.10.0 and their dates were not traced",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. Pix Cobranca entered the Regulamento on 2020-11-03 (Resolucao BCB n. 30/2020); the manual details read are those of version 2.10.0.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read in version 2.10.0 on 2026-10-19. Annex I section 5.1 and its footnote support the charge states, the concluded state being final for the charge and not a statement about the debt. Annex I sections 6.5.2 and 6.5.3 support change or removal while active, the refreshed read after a change, the payer app showing a removed charge as deleted, and no change or removal once concluded, which a Pix carrying the charge identifier triggers. Section 2.7.2 and its footnote support the optional BR Code field 01 marking a dynamic code as single use. Annex I section 5.3.1 supports uniqueness per receiver and bank, no reuse even after cancellation or removal, and the 26 to 35 character letters and digits format. The retry on the same active charge and the need for a new identifier on a new charge are the record's own marked inference from these states."
+      }
+    ]
+  }
+}

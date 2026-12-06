@@ -1,0 +1,55 @@
+{
+  "uid": "my-duitnow:rule.liability-provisional-credit",
+  "id": "rule.liability-provisional-credit",
+  "rail": "my-duitnow",
+  "class": "Rule",
+  "name": "Provisional credit",
+  "statement": "This covers fraud losses from an unauthorised transaction only: a payment the customer did not consent to, initiate or authorise. A payment the customer willingly made and approved at the time, such as a love, investment or parcel scam or an inaccurate payment, is outside it (paragraph 5.2). It also covers individuals and micro and small enterprises only (paragraph 5.2, definition of customer). Where the bank's investigation of such a dispute runs past 14 working days from the day the bank received the dispute, the bank must at once offer provisional credit, capped at the lower of the disputed sum and RM5,000 a case, with no interest, fee or charge on it. The customer gets the money after accepting the credit's terms and supplying a police report. If the investigation is still open 30 working days after the bank received the dispute, the bank must credit the rest of the disputed sum as well. A customer later found fully or partly liable can be asked to repay the provisional credit, on a reasonable timeline.",
+  "rests_on": "law",
+  "facet": "liability",
+  "parameters": {
+    "time_window": {
+      "count": 14,
+      "unit": "business_day",
+      "from": "receipt",
+      "text": "14 working days from the bank's receipt of the dispute; if the investigation runs past it, provisional credit must be offered"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "my-duitnow:src.bnm-pd-unauthorised-e-banking-transactions",
+      "section": "paragraphs 5.2, 11.1 and 11.2"
+    },
+    {
+      "type": "part_of",
+      "to": "my-duitnow:exc.unauthorised-transaction-dispute"
+    },
+    {
+      "type": "binds",
+      "to": "my-duitnow:role.payers-institution"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of my-duitnow:liability by the 2026-09 Orca Core migration; the claim was cited to BNM/RH/PD 028-139 (2024-06-28), paragraphs 11.1 and 11.2, and restated 2026-10-21 after a re-check to state the unauthorised-transaction scope of paragraph 5.2 and to anchor the 30 working days to receipt of the dispute (11.1(d)). Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: typed parameters and the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-10-01",
+    "effective_to": null,
+    "effective_note": "Split out of my-duitnow:liability by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "BNM/RH/PD 028-139 issued 2024-06-28; E-Money BNM/RH/PD 029-57 2025-01-31; RMiT BNM/RH/PD 028-98 2026-09-25; IFTF 2026-06-30; PSO PD 2022-12-22; participant terms May 2026 and October 2022",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "my-duitnow:src.bnm-pd-unauthorised-e-banking-transactions",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 from the BNM PDF (11 pages). Scope: the 5.2 definition of unauthorised transaction leaves out payments the victim willingly approved (scams, inaccurate payments), and the same paragraph confines paragraph 11 to individuals and micro and small enterprises; both are stated in the Rule. Timing: paragraph 11.1 starts the 14 working day trigger and the 30 working day top-up (11.1(d)) at the day the FI receives the dispute, as the Rule and its time_window say. Amount cap (lower of disputed sum and RM5,000 per case), the bar on interest, fees and charges, release only on agreed terms plus a police report, and repayment on a reasonable timeline for a customer found liable (11.2) all hold. Effective 1 October 2024 per paragraph 4.1. Not checked: the Rule's part_of and binds links, which are the Core migration's reading."
+      }
+    ]
+  }
+}

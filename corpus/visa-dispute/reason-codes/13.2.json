@@ -1,0 +1,216 @@
+{
+  "uid": "visa-dispute:13.2",
+  "id": "13.2",
+  "rail": "visa-dispute",
+  "class": "ReasonCode",
+  "name": "Cancelled Recurring Transaction",
+  "group": "consumer-dispute",
+  "summary": "Consumer dispute for a Recurring Transaction (in Europe also an Installment Transaction) charged after the cardholder withdrew permission, or after the merchant or Acquirer was told the account was closed (in Europe also that facilities were withdrawn or the cardholder died).",
+  "triggers": [
+    "The cardholder withdrew permission to charge the credential for a Recurring Transaction (in the Europe Region, also an Installment Transaction)",
+    "Before the Transaction was processed, the Acquirer or merchant had been told the account was closed; in the Europe Region, also that facilities were withdrawn or the cardholder had died"
+  ],
+  "actions": [
+    "Issuer: dispute only the unused portion of the service or goods (in Europe, not a limit for Installment Transactions) (VR 11.10.3.2, Table 11-97, ID# 0030320)",
+    "Issuer: certify the date permission was withdrawn, the contact details used to reach the merchant and any other payment method given to it, or the date the Issuer told the merchant the credential was closed; in Europe, certify the cancellation or notice date, the closure with facilities withdrawn, or the death (VR 11.10.3.5, Table 11-100, ID# 0030323)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry here means the Acquirer's right to contest. The Acquirer answers with a dispute response; the Issuer may reply with a pre-arbitration attempt, the Acquirer accepts it or declines it, and a case still open goes to arbitration filed by the Issuer (VR 11.2.3, Table 11-2, ID# 0030213). For 13.2 the dispute response may show that the cardholder used the service after withdrawing permission and before the dispute (the cancellation date being the last day the cardholder may use the service); that the Issuer's claim of a closure notice is wrong; that the merchant bills in arrears and served the cardholder up to cancellation; that the cardholder chose a later cancellation date and was served until then; or that the dispute fails this condition's rules, that the cardholder has withdrawn it, or that the Issuer left out a credit or reversal the merchant had already made. In Europe the closure-claim, arrears and later-date answers do not answer an Issuer that reported closure, withdrawn facilities or death (VR 11.10.3.6, Table 11-101, ID# 0030324). The Issuer's pre-arbitration attempt may produce the cardholder's withdrawal notice, or show that later use related to an earlier paid period (VR 11.10.3.7, Table 11-102, ID# 0031085). An Acquirer may answer a dispute only once, and a merchant must not put a disputed and returned transaction through again; it may still seek payment from the customer outside the Visa system (VR 11.2.1, ID# 0030211; VR 5.10.1.2, ID# 0003022)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions; Europe adds Installment Transactions and closure, withdrawn-facility and death grounds"
+  },
+  "caveat": "Invalid under 13.2, grouped by Orca: (a) not a recurring charge: an Unscheduled Credential-on-File Transaction, a Cardholder-initiated Transaction, or an Installment Transaction outside Europe; (b) cancelled too late: the cancellation came after the Transaction date (disputes processed on or after 18 April 2026); (c) a claim that the transaction was fraud; (d) types: Mobile Push Payment Transaction, Straight Through Processing Transaction (VR 11.10.3.3, Table 11-98, ID# 0030321). A T&E Transaction may be disputed under this condition only if the Transaction amount or the partial Dispute amount is at least USD 25 or the local equivalent; the minimum does not apply to Brazil domestic Installment Transactions (VR 11.4.3, Table 11-5, ID# 0030219). Day counts are calendar days unless stated, and the processing date of the event that starts a count is not itself counted (VR 11.2.1, ID# 0030211).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-attempt"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.arbitration"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-nigeria-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-120-days-from-processing",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.7.2.4, 11.7.3.4, 11.7.4.4, 11.7.5.4, 11.9.2.4, 11.10.3.4 and 11.10.10.4 (Tables 11-11, 11-17, 11-23, 11-29, 11-61, 11-99 and 11-143)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-nigeria",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.arbitration-filing-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.7"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.5"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:R0"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:R1"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:R3"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:CANCELED_RECURRING_BILLING"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition: VR 11.10.3.1 to 11.10.3.7 (ID# 0030319 to 0030324, 0031085), Tables 11-96 to 11-102; VR 11.4.3, Table 11-5 (ID# 0030219); VR 11.2.1 (ID# 0030211); VR 11.2.3, Table 11-2 (ID# 0030213, stage deadlines and country notes); VR 5.10.1.2 (ID# 0003022); VR 11.6.1, Table 11-7 (ID# 0030222, region labels).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Rules as in the 18 April 2026 edition of the Visa rules. Each rule cited carries its own last-updated month in its ID# footer, which the watch compares edition to edition. The next edition is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition (Visa Public), https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-dispute:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 against the 18 April 2026 edition: 11.10.3.1 to 11.10.3.7 (Tables 11-96 to 11-102), 11.4.3 (Table 11-5), 11.2.1, 11.2.3 (Table 11-2), 5.10.1.2 and 11.6.1. Supports, in the record's order: withdrawn permission on a Recurring Transaction, with the Europe Installment extension, and notice of account closure with the Europe additions of withdrawn facilities or death (Table 11-96); the unused-portion limit and the Europe Installment exception (Table 11-97); issuer certifications of the withdrawal date, merchant contact details, other payment method, the closure notice date, and the Europe variants (Table 11-100); the dispute response routes, including use after withdrawal, the cancellation date meaning, arrears billing, a later chosen date, a wrong closure claim, and the Europe limit on three of those routes (Table 11-101); issuer pre-arbitration evidence of the withdrawal notice or of use relating to a prior period (Table 11-102); the invalid cases, covering unscheduled credential-on-file, cardholder-initiated, installment outside Europe, fraud claims, mobile push, straight through processing, and cancellation after the transaction date for disputes processed on or after 18 April 2026 (Table 11-98); the 120 calendar day issuer window from the Transaction Processing Date with no waiting period (Table 11-99); the category 12 and 13 stage sequence with country variants (Table 11-2); the USD 25 T&E minimum with the Brazil Installment carve-out (Table 11-5); region labels (11.6.1); calendar day counting and no resubmission of a returned transaction (11.2.1 and 5.10.1.2)."
+      }
+    ]
+  }
+}

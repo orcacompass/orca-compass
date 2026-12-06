@@ -1,0 +1,72 @@
+{
+  "uid": "blik:rule.p2p-alias-lookup",
+  "id": "rule.p2p-alias-lookup",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "How a phone transfer finds the payee",
+  "statement": "For a phone transfer the payer names an alias already linked to the payee's mobile account, plus an amount. The payer's bank asks PSP's mobile account base for the account number behind that alias; if there is none, PSP returns an error and the bank tells the payer the transfer cannot be made. With the number the bank completes the transfer and books it internally, or sends it through an instant payment system (with MP2P as service type in Express Elixir) or through the BLIK system, as the Technical Specification sets. For a transfer request the requester's bank sends the request, the requester's name and phone number, amount and optional title to PSP, which finds the payer's bank by alias and passes it on; an unknown alias again returns an error. Only issuers that can use MP2P in Express Elixir, or that settle through one that can, may offer these services.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+      "section": "§3.13; §23.1 to §23.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.kir-express-elixir-rulebook-1-91",
+      "section": "definition 15"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.p2p"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.p2p-request"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook, single-session edition approved 15 April 2026, read in Polish 2026-09-19 and stated in Orca's own words and order, §3.13 and §23; Express Elixir rulebook 1.91, definition 15.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "Regulamin Systemu Płatności Mobilnych BLIK, single-session edition approved by the PSP Management Board on 15 April 2026, read 2026-09-19; the multi-session edition of the same date was compared by text and matches for the sections cited unless the record says otherwise",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Single-session rulebook text approved 7 July 2026, read on 2026-10-19. Supports, in the record's order: a phone transfer names an alias already tied to the payee's mobile account plus an amount (23.1 a); the payer's bank asks PSP's mobile account base for the account number, and a missing alias brings an error that the bank relays to the payer (23.1 b); the bank books the transfer internally when it holds both accounts, otherwise sends it through an instant payment system, with MP2P as the service type in Express Elixir, or through the BLIK system, as the Technical Specification sets (23.1 c); a transfer request carries the requester's name and phone number, amount and optional title to PSP, which finds the payer's bank by alias, and an unknown alias again returns an error (23.2 a, b); only issuers able to use MP2P codes in Express Elixir, or indirect participants working with one that can, get these services (3.13)."
+      },
+      {
+        "source": "blik:src.kir-express-elixir-rulebook-1-91",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Express Elixir rulebook version 1.91 (in force from 1 February 2026), read on 2026-10-19. Definition 15 describes the MP2P payment order code as the one for a mobile instant transfer whose payee account number is found through the alias database, which fits the record's description of MP2P."
+      },
+      {
+        "source": "blik:src.regulamin-systemu-express-elixir-wersja-1-92",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Express Elixir rulebook version 1.92 (applies from 1 October 2026 per its history table), read on 2026-10-19. Definition 15 is the same as in 1.91: the MP2P order code identifies a mobile instant transfer whose payee account number is found through the alias database."
+      }
+    ]
+  }
+}

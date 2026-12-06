@@ -1,0 +1,92 @@
+{
+  "uid": "nct-inst:return",
+  "id": "return",
+  "rail": "nct-inst",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can the receiving side send an NCT Inst payment back on its own?",
+  "statement": "No. NCT Inst has no Return. A Beneficiary PSP that cannot or will not apply a payment rejects it within the seconds of the payment itself; once the funds are with the Beneficiary, the scheme gives the receiving side no message for sending them back on its own initiative. Money travels back in only two ways: as the answer to a Recall or Request for Recall by the Originator, or as a brand-new payment that the Beneficiary chooses to make. The message used for a positive recall answer is called a Payment Return in ISO 20022, which is a naming trap, not a Return right.",
+  "rules": [
+    "nct-inst:rule.return-three-exception-types-none-of-them-a-return",
+    "nct-inst:rule.return-refusal-happens-before-not-after",
+    "nct-inst:rule.return-the-return-message-is-only-an-answer",
+    "nct-inst:rule.return-sek-the-settlement-service-says-the-same",
+    "nct-inst:rule.return-giving-money-back-as-a-new-payment"
+  ],
+  "exceptions": [
+    "DKK: a duplicate (DUPL) or technical error (TECH) Recall from the sending PSP is answered automatically with the full amount under the Danish community's Additional Optional Service. In practice that resembles a return, but it remains a Recall answer that the Originator PSP started (Finans Danmark, NPC AOS Automatic acceptance of PSP-initiated Request for Recall with reason code DUPL and TECH, 2025-03-10, effective 2025-04-22; Danmarks Nationalbank Terms and Conditions for Accounts in TARGET DKK, 2026-06-15, Part V Article 2(4)).",
+    "NOK: Norwegian law lets a PSP undo its own crediting error, a wrong account or a wrong amount, by debiting the account it credited. The right lasts until the third working day ends, reaches an account at another PSP only where the erring PSP has access there, and does not cover a credit made on a third person's payment order; where the wrong credit is tied to a criminal act by the payee or someone entitled to debit the payee's account, the PSP may correct without that time limit (4-25(4)). It is the PSP's statutory right, not a scheme Return, and the NPC's country table lists the section for Norway against PSP recalls for duplicates and technical errors. [Inference: whether the third-person carve-out leaves the right any room on an NCT Inst credit, which is made on the payer's order, and how it would sit beside the Recall window once NOK goes live, are not stated in any NPC text.] (Finansavtaleloven, LOV-2020-12-18-146, section 4-25(2) to (4), read on Lovdata 2026-10-11 and 2026-10-18; NPC017-01 v3.3, section 2.14 table).",
+    "SEK: no Swedish legal correction right appears in the NPC texts; the clarification paper's country table lists no Swedish law for PSP corrections and gives only a three day best practice for corrections in Dataclearing (NPC017-01 v3.3, section 2.14 table). [Inference: Dataclearing is not an NCT Inst route.] [Inference: a keyword search of the consolidated Swedish Payment Services Act (Lag 2010:751, to SFS 2026:1068, riksdagen.se, 2026-10-18) for a provider's right to correct its own mistaken credit found none; the Act was searched, not read provision by provision.]",
+    "A payment rejected on the Originator PSP's side before it is sent never enters the inter-PSP space; the Originator PSP only has to tell its customer why (NPC010-01 2025 v1.2, section 4.3.2.1)."
+  ],
+  "applies_to": "a settled NCT Inst payment in SEK, DKK or NOK and whether the Beneficiary PSP or the Beneficiary can send it back without a request from the Originator side",
+  "caveat": "In SEPA Credit Transfer a Return exists; in NCT Inst, as in SEPA Instant, it does not. Code lists and message names that mention a return here always describe a positive answer to a Recall or RFRO.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "nct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:messages"
+    }
+  ],
+  "basis": {
+    "sources": "NPC010-01 NCT Inst Rulebook 2025 v1.2 (issued and effective 2026-10-09), sections 4.3.1, 4.3.2 to 4.3.2.4, 5.8. NPC012-01 Inter-PSP Implementation Guidelines 2025 v1.2, section 1 and the tables of contents for 2.5 and 2.10. NPC017-01 Clarification Paper v3.3 (2026-10-09), sections 2.14 (the country table, an image on page 15, rendered and read on 2026-10-11) and 2.16. Sveriges Riksbank RIX-INST Instructions (June 2026), section 15. Finans Danmark AOS note of 2025-03-10, linked from the NPC's Additional Optional Services page. Danmarks Nationalbank Terms and Conditions for Accounts in TARGET DKK (2026-06-15), Part V Article 2. Norwegian Financial Contracts Act (Finansavtaleloven) section 4-25, read on Lovdata 2026-10-11. Wording history: restated 2026-10-10 under the cite-do-not-reproduce rule; revised 2026-10-11 (F40) after the V14 validator noted the Norwegian exception rested on section 4-25(2) and (3) unread in its pass: section 4-25 was read in full and the exception restated as a right with three limits, with the carve-out's effect on an NCT Inst credit marked as inference; the SEK exception's batch-system remark is now marked as inference and its unsearched-act note dated; the NPC sources are cited to the 2026-10-09 editions. The statement and the caveat were left as written. Revised 2026-10-18 (fixer): the NOK exception now adds the criminal-conduct carve-out of 4-25(4), and the SEK exception records a keyword search of the Swedish Act (the unsearched note is gone). The record stays draft until a validator that did not write the wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "Rulebook 2025 v1.1 took effect 2025-11-21 and v1.2 on 2026-10-09, changing only the address end date; the no-Return design is the same in 2025 v1.0. The Danish AOS took effect on 2025-04-22. The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC010-01 NCT Inst Rulebook 2025 v1.2 (2026-10-09); NPC012-01 Inter-PSP IG 2025 v1.2 (2026-10-09); NPC017-01 v3.3; Finans Danmark AOS note (2025-03-10); Finansavtaleloven LOV-2020-12-18-146 (Lovdata, read 2026-10-11)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Rulebook 1.2 sections 4.3.1, 4.3.2.1 to 4.3.2.4 and 5.8, Inter-PSP IG 1.2 message map, clarification paper 3.3 sections 2.14 (page 15 rendered) and 2.16 read. Supports: reject within the execution time; no exception process for a Beneficiary wishing to send funds back, who instead makes a new payment (4.3.2.4, 2.16); money returning as a recall answer (Payment Return message for the positive answer) or a new payment; a rejection on the Originator PSP side only needing the customer informed; the table rows for Norway and Sweden. The statement that the scheme has no Return follows from the absence of one among the exception types. The EPC point in the caveat is covered by a separate source."
+      },
+      {
+        "source": "nct-inst:src.norway-finansavtaleloven-2020-12-18-146",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Section 4-25 read on Lovdata. Supports exception 2: the PSP right to correct its own wrong crediting by debiting until the end of the third working day, reaching another PSP only where it has access, not applying to a credit made on a third person's payment order; its fit with an NCT Inst credit is marked Inference in the record."
+      },
+      {
+        "source": "nct-inst:src.finans-danmark-aos-dupl-tech-2025-03-10",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Both pages read. Supports exception 1: PSP-initiated DUPL and TECH recall requests in DKK are processed and returned in full automatically under the Danish AOS, effective 2025-04-22, while customer-initiated requests follow scheme rules."
+      },
+      {
+        "source": "nct-inst:src.nationalbanken-target-dkk-terms-2026-06-15",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Part V Article 2(4) read. Supports exception 1: TIPS DCA holders and reachable parties must meet the NPC scheme and the NPC AOS on automatic acceptance of PSP-initiated DUPL and TECH recall requests."
+      },
+      {
+        "source": "nct-inst:src.epc-sepa-credit-transfer-rulebook-2025-version-1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Searched for the word return and the exception process text, not read in full, in this rulebook and in the EPC SEPA Instant Credit Transfer Rulebook 2025 version 1.2. Supports the caveat: the SEPA Credit Transfer rulebook describes a Return process with its own dataset, and the SEPA Instant rulebook has no Return process in the text found."
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "uid": "us-ach:R39",
+  "id": "R39",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Improper source document or source document presented for payment",
+  "group": "check-conversion",
+  "summary": "The receiving institution itself found a problem with the check behind a converted entry (ARC, BOC, or POP): the check was not eligible for conversion, or the check was also paid. This is the institution's own finding, returned fast, rather than a customer claim.",
+  "triggers": [
+    "An ineligible item was converted, such as a check type the conversion rules exclude [Unverified]",
+    "The paper check was deposited or presented after being converted, and the receiving institution paid the check",
+    "Duplicate processing at a lockbox or point of sale sent both the image or item and the ACH entry"
+  ],
+  "actions": [
+    "Find out which failure it was. An ineligible item is a capture rule problem; a double presentment is a process control problem",
+    "For double presentment, confirm the check was paid and close the receivable. Do not collect twice",
+    "Audit your conversion capture: item eligibility checks at scan time, and controls that stop a converted check from also being deposited",
+    "If R39 recurs at one location or lockbox, fix that site before converting more items there"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the converted entry. If the check was already paid there is nothing to collect; if the item was ineligible, collect it through check channels or another method."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.arc",
+      "us-ach:txn.boc",
+      "us-ach:txn.pop"
+    ],
+    "excludes": [],
+    "text": "ARC, BOC, POP debit"
+  },
+  "caveat": "R39 and R37 can describe the same underlying event, a check paid alongside its ACH conversion. The difference is who raises it: R39 is the receiving institution's own determination on the short window, while R37 rests on the receiver's claim on the extended window. Since the 2020 R10 and R11 changes, Nacha has pointed to R37 and R39, not R11, for source documents already paid. One current bank guide (BMO, May 2025) omits R39. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.arc",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.boc",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.pop",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R11"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R10"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted mostly from general knowledge. Nacha Operating Rules, ARC, BOC, and POP rules and return reason code definitions (not consulted). Nacha, Differentiating Unauthorized Return Reasons (https://www.nacha.org/rules/differentiating-unauthorized-return-reasons), for R37 and R39 applying where source documents were already paid. Modern Treasury return code reference (secondary) for the timeframe.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Code definition is long-standing. Its boundary with R11 was clarified by the 2020 R10 and R11 rule change, effective 2020-04-01.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R39 row on page 4. Supports the meaning (the receiving institution itself finds the source check improper, or finds the check and the entry both presented and posted), the ARC, BOC and POP scope, consumer or non-consumer accounts, and the 2 banking day window."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R39 row. Supports the meaning, the ARC, BOC and POP scope, consumer or non-consumer accounts, and the 2 banking day window."
+      },
+      {
+        "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the FAQ on ARC, BOC and POP entries whose source document was also paid. Supports the caveat and summary points that R39 is the 2 banking day return used when the RDFI rather than the consumer finds the problem, that R37 is the 60 day return resting on the receiver's written statement, that Nacha steers the already-paid case to R37 or R39 rather than R11, and that the R10 and R11 change took effect 2020-04-01."
+      },
+      {
+        "source": "us-ach:src.nacha-how-to-calculate-administrative-or-overall-return-rate",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the one-page sheet. Supports the relation that R39 counts toward the overall rate, which covers returns under every reason code."
+      }
+    ]
+  }
+}

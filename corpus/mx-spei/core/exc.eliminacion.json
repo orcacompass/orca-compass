@@ -1,0 +1,43 @@
+{
+  "uid": "mx-spei:exc.eliminacion",
+  "id": "exc.eliminacion",
+  "rail": "mx-spei",
+  "class": "Exception",
+  "name": "Elimination of an unsettled transfer order by the Administrador",
+  "summary": "An order the Administrador cannot settle is not queued indefinitely; Regla 17a has the Administrador remove it automatically in four situations, which fall into three kinds. The first is time: the order is still unsettled when SPEI closes for the operating day. The second is that settlement stays out of reach. For an order other than CoDi, this means the clearing cycles that section 5.7 of the Manual sets have run out because the sender's Cuenta del SPEI is short or the receiving participant is disconnected; for a CoDi order, it means the order is still unsettled after the cycle that follows its receipt, with no cause stated. The third is a fault on the Administrador's side that stops it processing the order. Apart from these, the Administrador may also eliminate orders for as long as the sender has insufficient balance in the relevant instance account.",
+  "money_moves": false,
+  "outcome": "No money moves and the payment does not happen. Where the elimination is for the close of the operating day, for running out the clearing cycles, or for an Administrador impediment (Regla 17a fracciones I, II and IV), the sending participant must tell its customer within ten seconds of receiving the Administrador's message, through the channel the request came in on and the additional channel they agreed. A CoDi order eliminated under fracción III is different: the sending participant owes the Administrador a processing advice within two seconds of the elimination notice, and Regla 17a states no customer notice for that case. Regla 9a Bis fracción V inciso g does require a customer notice in one CoDi situation: where the customer accepted a collection message more than once and the Administrador eliminated the resulting CoDi order for disconnection or insufficient funds, the participant sends a new CoDi order under a new Clave de Rastreo and informs the customer. Whether that situation is the fracción III elimination is not stated [Inference]. Where the elimination is for running out the clearing cycles or an Administrador impediment (fracciones II and IV), the participant may let the customer submit the request again, under a new Clave de Rastreo and a fresh identity check, provided the first order was never successfully sent. Regla 88a bars any fee for the eliminated order itself. It lets a participant charge for a retry only when the retry succeeds, and that allowance does not extend to return-type orders. The same sentence also names CoDi orders, and its wording does not settle whether that adds CoDi retries to the allowance or leaves them out with the return type, so Orca states neither [Unverified].",
+  "relations": [
+    {
+      "type": "decided_by",
+      "to": "mx-spei:role.banco-de-mexico"
+    },
+    {
+      "type": "sourced_from",
+      "to": "mx-spei:src.reglas-spei",
+      "section": "Regla 17a, fracciones I to IV and the paragraphs that follow, and Regla 88a"
+    }
+  ],
+  "basis": {
+    "sources": "Reglas del SPEI 17a and 88a, read 2026-09-20, and 9a Bis fracción V inciso g, re-read 2026-10-22.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2022-05-04",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form from the compiled text of Circular 14/2017 and restated 2026-10-22. Circular 1/2022 (Diario Oficial de la Federación 2022-03-23) last set the wording of Regla 17a, 88a's last paragraph and 9a Bis fracción V inciso g. Its second transitorio puts the changes to the first and third paragraphs and fracción II of Regla 17a, the addition to 17a's sixth paragraph and the first paragraph of 9a Bis V g in force on 2022-05-04, the date given here; the rest came into force on 2022-03-24 under its first transitorio.",
+    "source_edition": "Circular 14/2017, Reglas del Sistema de Pagos Electrónicos Interbancarios, texto compilado, published in the Diario Oficial de la Federación on 2017-07-04 and including the amendments made by Circulares 5/2018, 11/2018, 18/2018, 3/2019, 8/2019, 1/2022, 15/2022, 16/2022, 12/2023, 2/2025 and 9/2026, the last of them published in the DOF on 2026-06-17; PDF of 296 pages read in Spanish on 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mx-spei:src.reglas-spei",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Regla 17a supports the four automatic elimination situations and their grouping by time, unreachable settlement (non-CoDi cycles under Manual section 5.7, CoDi after the next cycle) and an Administrador impediment, the balance-based discretionary elimination, the ten second customer notice for fracciones I, II and IV, the resubmission with a new Clave de Rastreo for II and IV, and the two second CoDi processing advice with no customer notice stated. Regla 9a Bis V g supports the repeated-acceptance CoDi case. Regla 88a supports the fee ban on the eliminated order, the retry-fee allowance limited to successful retries and not covering return orders, and the unsettled CoDi wording. Dates checked against the second and first transitorios of Circular 1/2022."
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "uid": "ch-sic:decision-points",
+  "id": "decision-points",
+  "rail": "ch-sic",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Where in a SIC RTGS payment does a bank or a person decide the outcome, rather than the system?",
+  "statement": "Most of the judgement in SIC sits with the sending bank before settlement: when to deliver a customer's payment, at what priority, and whether to cancel it while it waits. After settlement the judgement moves to the receiving bank, which decides whether to send money back. The SNB decides who takes part at all.",
+  "rules": [
+    "ch-sic:rule.decision-points-when-a-retail-payment-enters-sic",
+    "ch-sic:rule.decision-points-order-in-the-queue",
+    "ch-sic:rule.decision-points-cancel-or-wait",
+    "ch-sic:rule.decision-points-answering-a-return-request",
+    "ch-sic:rule.decision-points-returning-on-its-own-initiative",
+    "ch-sic:rule.decision-points-who-may-take-part"
+  ],
+  "exceptions": [
+    "Settlement itself involves no judgement: a covered payment settles automatically in submission order within its priority, and the gridlock routine runs by itself (SNB Report and Disclosure Report 2025, chapter 6 'Settlement algorithm' and footnotes 12 and 13).",
+    "Splitting a large money market payment is a duty the service does not police, so in practice whether it happens is the participant's call (SIX Interbank Clearing, Implementation Guidelines Base Document v2.5, section 4.6).",
+    "In a system-wide failure the SNB, as system manager, runs crisis management and can act in SIC on a participant's behalf (SNB Report and Disclosure Report 2025, Disclosure Report principle 17).",
+    "This list is Orca's reading of where the public texts leave the outcome to a bank or the SNB; it is not a list published by SIX or the SNB."
+  ],
+  "applies_to": "points before and after a Swiss franc payment in the SIC RTGS service where a participant, its customer or the SNB decides the outcome rather than the system",
+  "caveat": "The pattern to design around is that the sender holds the decisions until settlement and loses them at settlement. A customer wanting to stop a payment has to reach its own bank before the bank delivers it to SIC, or at the latest before settlement; afterwards everything depends on the receiving bank.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapters 2 and 6, footnotes 12 to 14 and Disclosure Report principle 17. SNB Instruction sheet on admission (2023, updated 2025), sections 1 and 6. SIX Interbank Clearing Implementation Guidelines release 4.12 (in force from 21 November 2025): Base Document v2.5 sections 3.8 and 4.6; SIC RTGS pacs.008 v2.6, pacs.004 v2.4, camt.008 v2.1, camt.056 v2.4 and camt.029 v2.3. The reading of these provisions as decision points is Orca's. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail line When a retail payment enters SIC tracked the source's wording or clause order and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when the release 4.12 guidelines cited took effect. Release 5.3 on 2026-11-13 migrates the RTGS service to SIC5 with minor process changes described only in an extranet document. The facet caps at medium confidence because the reading of provisions as decision points is Orca's.",
+    "source_edition": "SNB Report on the SIC System and Disclosure Report 2025 (May 2026); SNB instruction sheet on admission (2023-11-17, updated 2025-02-27); SIX Implementation Guidelines release 4.12",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Chapter 2 supports the restated first line: the customer's bank picks when a retail order is delivered to the RTGS service, often a bank working day later, and the customer may choose instant payment only if the bank offers it. Chapter 6 (settlement algorithm, footnotes 12 to 14) supports settlement in submission order within a priority and by itself, cancellation by the sender without the recipient's consent up to clearing stop 1 at 17.00, deletion of uncovered payments at day end, and the recipient's penalty fee. Disclosure Report principle 7 supports reserving liquidity for certain payments and the split expectation, and principle 17 the SNB's crisis management role and its direct access on a participant's behalf; the report places that access under disruptions of individual participants, so the exception's pairing of it with a system-wide failure is loose but not wrong in substance."
+      },
+      {
+        "source": "ch-sic:src.snb-instruction-sheet-sic-admission-2025-02-27",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Sections 1 and 6 support the Who may take part line: decisions on admission, suspension and exclusion lie with the SNB, the SNB is not bound by the sheet and may widen or narrow admission, and exclusion or suspension is available on the grounds the sheet lists, including a case the SNB itself assesses as a particular risk to the system or the SNB's reputation."
+      },
+      {
+        "source": "ch-sic:src.six-ig-sic-rtgs-release-4-12",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Read from the module archive: Customer Payments (pacs.008) v2.6 supports the settlement priority levels and the optional earliest settlement time that give the sending bank control over queue order. Settlement Order Modification (camt.007) v2.1 supports changing the priority of an unsettled payment. Liquidity Reservation (camt.048) v2.1 supports a participant setting a reservation amount. Cancellation (camt.008) v2.1 chapter 2 supports the sender cancelling a payment still in the wait file. Return Request (camt.056) v2.4 section 3.1 and Return Request Rejection (camt.029) v2.3 section 3.1 support the creditor agent being obliged to answer with a return or a rejection, the rejection carrying a mandatory reason. Payment Returns (pacs.004) v2.4 supports a return carrying any ISO reason and being usable without a request. No public rule on customer consent to the debit was found, which the record marks as an inference."
+      },
+      {
+        "source": "ch-sic:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Version 2.5 of 28 February 2025. Section 3.8 supports the modification messages a sender can use on queued payments (settlement order modification, cancellation, liquidity reservation), each answered by a receipt. Section 3.3 supports the return request flow in which the creditor agent decides between a rejection and a return. Section 4.6 supports the split rule for money market payments above CHF 100 million not being validated by the services, with correct application the participants' responsibility."
+      }
+    ]
+  }
+}

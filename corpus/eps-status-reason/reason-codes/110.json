@@ -1,0 +1,75 @@
+{
+  "uid": "eps-status-reason:110",
+  "id": "110",
+  "rail": "eps-status-reason",
+  "class": "ReasonCode",
+  "name": "Cancelled by the bank",
+  "group": "administrative",
+  "summary": "The debtor bank cancelled the payment. The guideline gives no grounds [Inference: for example an account, limit or risk check].",
+  "triggers": [
+    "Debtor bank declined to execute the payment"
+  ],
+  "actions": [
+    "[Inference] The guideline prescribes no merchant action. Asking the buyer to contact their bank or to pay another way is Orca's suggestion."
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "With a NOK the payment was not executed (7.1.12 overview), so nothing was debited. [Inference] The guideline does not address a new payment, and with no grounds given, whether a second attempt would succeed is unknown."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.not-completed",
+      "evidence": [
+        {
+          "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 6.2.2.8 (eps:StatusReason ReasonCode table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.expiration-window"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.debtor-bank-decides-execution"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the ReasonCode table in section 6.2.2.8, which ties a StatusReason to a declined payment; the status rules in sections 6.2.2.7, 6.2.2.11 and 7.1. Every NOK confirmation is created by the debtor bank (section 6.2.2), and this reason names the bank as the one cancelling. Meaning in Orca's own words. The guideline does not say which party writes each reason or which status each accompanies; those links are Orca's reading and are marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 (version 2.7, PDF of 2,221,917 bytes). Section 6.2.2.8 supports the meaning of 110 as a payment cancelled by the bank and its place among the reasons for a declined payment, and that no grounds are given. Section 6.2.2 supports that the debtor bank creates the payment confirmation, which carries the NOK. The overview in 7.1.12 supports that a NOK means the payment was not executed. Merchant advice and the effect on a new payment are marked as inference in the record."
+      }
+    ]
+  }
+}

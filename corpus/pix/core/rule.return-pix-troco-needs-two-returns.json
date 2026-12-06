@@ -1,0 +1,58 @@
+{
+  "uid": "pix:rule.return-pix-troco-needs-two-returns",
+  "id": "rule.return-pix-troco-needs-two-returns",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Troco needs two returns",
+  "statement": "For a Pix Troco, a separate transaction must be used to return the cash made available, kept apart from the return of the purchase amount. Only the cash leg carries the one hour clock, which starts once the facilitator or withdrawal agent has found the return due, and only the cash leg sits outside the 90 day rule. On the message codes, the pacs.004 domain table ties SL02 to a return the receiving user asks for over an error or disagreement connected to Pix Saque or Pix Troco, and MD06 to a return the receiving user asks for in general. That the cash leg is SL02 and the purchase leg MD06 is [Inference] from those two definitions; no source read says so.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+      "section": "arts. 41 par. 3 and 41-A caput inciso II"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+      "section": "PACS004.xlsx SL02 comment"
+    },
+    {
+      "type": "part_of",
+      "to": "pix:exc.devolucao"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-troco"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of pix:return by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-11-16",
+    "effective_to": null,
+    "effective_note": "Split out of pix:return by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41, amendments listed through Resolucao BCB n. 559 de 23/4/2026; SPI catalog 5.12.1 dated 2026-03-27, in SPI production since 2026-06-28; Manual Operacional do DICT 8.5",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read again on the BCB normativos data, consolidated version 43. Art. 41 par. 3 requires a Pix Troco return to be a specific transaction for the cash made available, kept apart from the purchase amount. Art. 41 par. 4 sets one hour for the facilitator or withdrawal agent to start the cash portion once it verifies the return is due; the one hour rule is stated only for the cash portion of a Troco. Art. 41-A inciso II, wording by Resolucao BCB n. 167/2021, takes only the cash portion out of the 90 day limit."
+      },
+      {
+        "source": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Opened PACS004.xlsx in the 5.12.1 archive and read the reason code domain table. SL02 is described as a return the receiving user asks for because of an error or disagreement tied to Pix Saque or Pix Troco. MD06 is described as a return the receiving user asks for, with no restriction. The table does not say which leg of a Troco uses which code, so the record is right to mark that mapping as an inference."
+      }
+    ]
+  }
+}

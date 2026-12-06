@@ -1,0 +1,56 @@
+{
+  "uid": "fedwire:txn.cover-payment",
+  "id": "txn.cover-payment",
+  "rail": "fedwire",
+  "class": "TransactionType",
+  "name": "Cover payment (pacs.009: COVC and COVS)",
+  "summary": "The interbank payment that carries, on a pacs.009, the details of an underlying customer credit transfer (ordering customer, beneficiary customer, remittance) alongside the bank-to-bank amount; the guide maps these underlying-customer elements to the pacs.009 only. The local instrument code is COVC (core, 7:00 p.m. ET cutoff) or COVS (special account, 5:00 p.m. ET), replacing the old CTP business function code. In FedPayments Manager a cover payment can be imported but not created by hand [Inference: that this is what a cover payment means is the standard ISO and SWIFT reading; nothing read defines the term].",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "non_consumer"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "pages 3, 7 (footnote 6), 8 and 26"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "Fedwire Funds Service schedule, processing times table"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) pages 3, 7 (footnote 6), 8 and 26; Fedwire Funds Service operating hours page (live page) Fedwire Funds Service schedule, processing times table. All read 2026-10-16. account_types follows who the parties are: bank-to-bank types are non_consumer, the others any. sec_code is null because it is a Nacha field; the local instrument codes are named in the summary.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2025-07-14",
+    "effective_to": null,
+    "effective_note": "2025-07-14 is the go-live date of the ISO 20022 message set that carries these local instrument codes (disclosure printed page 5); the codes were set out in the guide before that date. The kinds of payment are older: the guide says the codes replace the proprietary format's business function codes.",
+    "source_edition": "Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com); Operating hours page as live on 2026-10-16 (no effective date printed). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Pages 3, 7 (footnote 6), 8 and 26 read. Support: the cover payment as a pacs.009 variant, local instrument codes COVC and COVS replacing the old CTP function, underlying-customer elements mapping to pacs.009 only, and a cover payment being importable but not creatable by hand in FedPayments Manager. The meaning of the term is marked in the record as inference and no source read defines it. The guide is the 2025-02-27 revision read from a participant bank's host, so it is used for structure only."
+      },
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table. Support: the core cover payment COVC cutoff of 7:00 p.m. ET and the special account COVS cutoff of 5:00 p.m. ET."
+      }
+    ]
+  }
+}

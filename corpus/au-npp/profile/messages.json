@@ -1,0 +1,76 @@
+{
+  "uid": "au-npp:messages",
+  "id": "messages",
+  "rail": "au-npp",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages does the NPP use, and what codes do they carry?",
+  "statement": "The Regulations define an NPP Message as an ISO 20022 message, drawn from a published collection whose list is expressly not exhaustive. A clearing request is a pacs.008, the clearing notification that answers it and the settlement notification are both pacs.002, a settlement request is a pacs.009, a return is a pacs.004 and a request for one is a camt.056. On the leg between a corporate customer and its own institution a payment instruction is a pain.001 and the status report back is a pain.002. The PayTo creditor payment initiation request, a pain.013, sits elsewhere: the Regulations make it available only to participants acting on behalf of creditors. Codes are where this rail divides in two. The interbank leg has an obligation and, in the documents read, no values: a rejected clearing request and a rejected mandate payment initiation request each must carry a valid and applicable reason code, and the readable Regulations list none and point at the procedures. The customer to institution leg has 33 published reason code values and 4 status values, published by the authority itself, on a leg the authority says is proprietary and at each institution's discretion, with a note under each list saying an institution may offer alternative values.",
+  "rules": [
+    "au-npp:rule.messages-iso-20022-from-launch",
+    "au-npp:rule.messages-a-rejected-clearing-request-carries-a-reason-code",
+    "au-npp:rule.messages-a-rejected-mandate-payment-request-carries-a-reason-code",
+    "au-npp:rule.messages-the-interbank-reason-code-values-are-not-public",
+    "au-npp:rule.messages-the-payment-initiation-leg-is-proprietary",
+    "au-npp:rule.messages-an-institution-may-offer-alternative-codes",
+    "au-npp:rule.messages-four-status-code-values-on-the-initiation-leg",
+    "au-npp:rule.messages-no-published-deadline-for-a-payment-initiation-status-report",
+    "au-npp:rule.messages-a-retry-and-a-replay-are-not-the-same-thing"
+  ],
+  "exceptions": [
+    "A bank's own published list of NPP return and reversal codes was compared with the authority's list and the differences are in the conflict register, where the source is named; that bank document is not cited by this fact and its figures are not restated here.",
+    "No values for mandate status reason codes or Confirmation of Payee reason codes were found in the documents read; the Regulations place the second in NPP Procedures Volume 12, which was not read."
+  ],
+  "applies_to": "payments on the New Payments Platform in Australia, in Australian dollars between Australian domiciled accounts: ordinary credit transfers, overlay service payments including Osko, the domestic leg of international transfers, and PayTo payments",
+  "caveat": "The authority's descriptions for several of the 33 values are specific to Australia or PayTo; AG01 and MD01, for example, speak of PayTo. Whether they differ from the ISO external code list's definitions was not checked, because that list was not read. Take each meaning from the authority's own list, not from the ISO list or from another rail's list of the same string.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "rtp:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "au-npp-reject:rail.au-npp-reject"
+    }
+  ],
+  "basis": {
+    "sources": "NPP Regulations v21.0, the definitions of each message and Regulations 6.3(a)(ii), 6.6 and 17.8(b)(i); the NPP Payment Initiation Messages technical guidance v4.0, Background and Appendices E and F. Both read 2026-09-21.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook dates individual amendments rather than provisions, and the current edition cannot be read",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-21 in Orca Core form. Where this fact rests on the rulebook it rests on NPP Regulations v21.0 of 24 September 2024, because the current edition is published only as scanned page images. What moved between the two editions is not held [Unverified]. Where it rests on the ePayments Code or on the Scams Prevention Framework instruments it rests on current text that an agent can read.",
+    "source_edition": "NPP Regulations v21.0 of 24 September 2024, the public redacted version and the newest readable edition of the rulebook; the NPP Payment Initiation Messages technical guidance v4.0 of 20 November 2025; ASIC's ePayments Code as published 2 June 2022; the Scams Prevention Framework Act 2025 as made and the Competition and Consumer (Scams Prevention Framework, Regulated Sectors) Designation 2026; the Reserve Bank of Australia's About RITS page; and Australian Payments Plus's PayTo FAQs. All read 2026-09-21. The current edition of the rulebook, NPP Product Rules v.31 of September 2026, was downloaded the same day and could not be read: 102 pages, no font resource on any page and no extractable character.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.npp-regulations-v21",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read on 2026-10-22; the same definitions and Regulation 17.1(c) read identically in v22.0 of 20 November 2024. The definitions of NPP Message and NPP Message Collection support the ISO 20022 basis and the non-exhaustive collection. The definitions of Clearing Request, Clearing Notification, Settlement Notification, Settlement Request, NPP Payment Return and Request for Payment Return support each message type named. Regulation 17.1(c)(i) supports the pain.013 being usable only by participants acting for creditors. Regulations 6.3(a)(ii) and 17.8(b)(i) and the Reason Code definition support the reason code duty on a rejected clearing request and a rejected mandate payment initiation request, with the values left to NPP Procedures 3.17, which the Regulations do not list."
+      },
+      {
+        "source": "au-npp:src.npp-payment-initiation-messages-v4",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read on 2026-10-22. The Background section supports the pain.001 payment instruction answered by pain.002 on the customer to institution leg, and the acceptance of pain.001 and provision of pain.002 being proprietary and at each institution's discretion. The guidance covers pain.001 and pain.002 only, which supports pain.013 sitting elsewhere. Appendix E supports the 4 status values and Appendix F the 33 reason code values (counted), each followed by a note that an institution may offer alternatives, published by the same authority."
+      }
+    ]
+  }
+}

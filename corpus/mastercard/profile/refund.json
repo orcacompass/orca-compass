@@ -1,0 +1,84 @@
+{
+  "uid": "mastercard:refund",
+  "id": "refund",
+  "rail": "mastercard",
+  "kind": "rail-fact",
+  "facet": "refund",
+  "name": "How does a merchant refund a Mastercard payment, and what must the issuer do with it?",
+  "statement": "A merchant must take back goods or cancel services unless it disclosed otherwise at the sale. For a Mastercard card the refund goes only to the account used for the purchase (or a card the same issuer reissued to the same holder); in the purchase currency and for no more than the purchase amount, with the exceptions listed. In Europe the account-credit rule is relaxed for intra-European and inter-European transactions: the merchant may refund by any means, and in the countries listed in the Europe Region rule an acquirer must first try to send the refund to the original card as a Fast Refund to Original Card (card-not-present from 2025-11-04, card-present from 2026-11-04). Dual message refunds must now be authorized online in every region, with the exceptions listed. On a Mastercard POS transaction the merchant must send the refund record to its acquirer within 15 days of the refund receipt date to avoid a Credit Not Processed chargeback (India domestic transactions follow the merchant agreement and local law instead), and the acquirer presents the refund within 5 calendar days of the refund's date (India domestic transactions: 4 calendar days from the final authorization approval; Costa Rica: 30 calendar days). For Mastercard Cards other than non-reloadable prepaid cards, the issuer must be able to answer a refund authorization, may not decline it on some grounds, and posts the funds within one day of receiving the clearing record.",
+  "rules": [
+    "mastercard:rule.refund-returns-are-accepted-by-default",
+    "mastercard:rule.refund-what-a-refund-may-be",
+    "mastercard:rule.refund-deadlines-on-the-merchant-side",
+    "mastercard:rule.refund-online-refund-authorization",
+    "mastercard:rule.refund-what-the-issuer-may-answer",
+    "mastercard:rule.refund-posting-and-display",
+    "mastercard:rule.refund-fast-refund"
+  ],
+  "exceptions": [
+    "India domestic transactions are outside the online refund authorization mandate (Transaction Processing Rules rule 2.13.1, p. 66).",
+    "Contactless transit aggregated refunds are outside the acquirer's online refund authorization duty (Transaction Processing Rules rule 2.13.1, p. 65).",
+    "Europe Region (intra-European and inter-European transactions): the merchant may refund or adjust by any means; an acquirer in the countries in Table 21 must attempt a Fast Refund to Original Card first (from 2025-11-04 for card-not-present, 2026-11-04 for card-present) unless the card is not eligible for MoneySend Payment Transactions, the issuer is identified as not supporting them, or the amount is above the MoneySend limit; the issuer pays the acquirer a service fee for each refund, separate from interchange; a Maestro refund may be processed as a key-entered mail order or telephone order transaction (Transaction Processing Rules, Europe Region rules 3.14 and 3.14.1, pp. 148 to 149).",
+    "Surcharge: the refund of a purchase that carried a surcharge must include the full or prorated surcharge in Australia (Asia/Pacific Region rule 3.14.1, p. 143) and, for a brand-level or product-level surcharge, in the US Region and US Territories (rule 3.14.1, p. 154).",
+    "Middle East/Africa Region: in the countries the rule lists, a Maestro POS refund may return unspent gambling value up to the original purchase amount, with winnings paid only by the Gaming Payment Transaction (rule 3.14.1, p. 150). Europe Region rule 3.14.1 says the same for Maestro (p. 149).",
+    "In the EEA, UK and Gibraltar refund messages are those of the chosen registered switch (Europe Region rules 2.13.1 and 2.13.2, p. 95).",
+    "A Maestro card-present refund may not be key-entered (Transaction Processing Rules rule 3.14.1, p. 140).",
+    "Non-reloadable prepaid card programs: the issuer's duty to be able to answer a refund authorization does not apply, and only such a program may answer with response value 57 (Transaction Processing Rules rules 2.13.2, pp. 66 to 67, and 2.2, p. 45).",
+    "India domestic transactions (from 2024-04-03): the refund record goes to the acquirer as the merchant agreement and applicable law require, not on the 15-day limit (Transaction Processing Rules, Asia/Pacific Region rule 3.15, p. 143). The acquirer's presentment frame for India domestic transactions other than payment transactions is four calendar days from the final authorization approval, which takes in refunds as they are not payment transactions (rule 3.15.1, p. 143).",
+    "Costa Rica: the acquirer presents a transaction within thirty calendar days to avoid an Expired Chargeback Protection Period chargeback, in place of the base time frames (Latin America and the Caribbean Region rule 3.15.1, p. 150); Orca takes this to cover refunds because the rule names no transaction type [Inference]."
+  ],
+  "applies_to": "Refunds on Mastercard and Debit Mastercard in all regions, with the variations listed. The 15-day merchant deadline is a Mastercard POS rule (rule 3.15 item 2), and the issuer duties in rule 2.13.2 name Mastercard Cards, not Maestro. Maestro is named in the acquirer's online authorization duty (2.13.1) and the key-entry limit.",
+  "caveat": "A refund is a new credit transaction, not the reversal of the purchase, and the issuer may hold refunded funds temporarily where law allows and it judges the circumstances or account history to warrant the delay. The 15-day and 5-day limits bind the merchant and acquirer; they are not a promise of when the cardholder sees the money.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mastercard:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:return"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:12"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:51"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:57"
+    }
+  ],
+  "basis": {
+    "sources": "Transaction Processing Rules (9 June 2026) rules 2.2, 2.13, 2.13.1, 2.13.2, 3.14, 3.14.1, 3.15, 3.15.1 and Europe Region 2.13.1, 2.13.2, 3.14, 3.14.1, Asia/Pacific Region 3.14.1, 3.15, 3.15.1, Latin America and the Caribbean Region 3.15.1, Middle East/Africa Region 3.14.1 and US Region 3.14.1. Read from a copy downloaded from Mastercard's public rules page on 2026-09-19. Nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Before the current editions; start not stated in them",
+    "effective_to": null,
+    "effective_note": "Rules as stated in the Mastercard Rules of 2 June 2026, the Transaction Processing Rules of 9 June 2026, the Security Rules and Procedures Merchant Edition of 4 August 2026, the Quick Reference Booklet of 2 June 2026 and the Chargebacks Made Simple Guide of July 2025, as downloaded from Mastercard's public rules page on 2026-09-19. New editions drop past effective dates, so when a rule began is often not shown. Mastercard reissues its manuals on no fixed calendar and announces changes on Mastercard Connect first [Inference]. The last regional online refund authorization dates (Canada and US) were 2025-10-01.",
+    "source_edition": "Transaction Processing Rules, 9 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/transaction-processing-rules.pdf)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mastercard:src.transaction-processing-rules-2026-06-09",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Rules 3.14 and 3.14.1 (pp. 139 to 141) support the merchant duty to accept returns absent disclosure, the same-account credit for a Mastercard card, the currency and amount limits, and the Maestro key-entry limit. Rule 3.15 item 2 (p. 141) supports the 15 day merchant deadline for Mastercard POS transactions, and rule 3.15.1 (pp. 141 to 142) supports presentment within five calendar days of the refund date. Rules 2.2 (p. 45), 2.13.1 (pp. 65 to 66) and 2.13.2 (pp. 66 to 67) support online authorization of dual message refunds in every region with the dated list and the India domestic and transit aggregated exceptions, the issuer duties, response values 10, 12, 51 and 57, and posting within one day. Europe Region rules 3.14 and 3.14.1 (pp. 148 to 149) support any-means refunds for intra-European and inter-European transactions, the Fast Refund to Original Card duty with the 2025-11-04 and 2026-11-04 dates, its three carve-outs, the issuer service fee and Maestro refunds as key-entered MO/TO. Europe Region rules 2.13.1 and 2.13.2 (p. 95) support registered-switch messages. Asia/Pacific Region rule 3.14.1 (p. 143) supports the Australian surcharge line, and rules 3.15 and 3.15.1 (p. 143) the India domestic lines; that the four day frame takes in refunds rests on the rules listing refunds as a type apart from payment transactions (rule 2.1 Asia/Pacific list, p. 76). Latin America and the Caribbean Region rule 3.15.1 (p. 150) supports the Costa Rica 30 calendar days, which the record marks as an inference for refunds. Middle East/Africa Region rule 3.14.1 (p. 150) supports the listed-country Maestro gambling line. US Region rule 3.14.1 (p. 154) supports the brand-level and product-level surcharge line. The record does not state the currency fluctuation and return shipping exceptions to the amount limit, which rule 3.14.1 contains."
+      }
+    ]
+  }
+}

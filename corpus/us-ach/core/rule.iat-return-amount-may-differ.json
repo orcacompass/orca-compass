@@ -1,0 +1,91 @@
+{
+  "uid": "us-ach:rule.iat-return-amount-may-differ",
+  "id": "rule.iat-return-amount-may-differ",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "A returned IAT can come back for a different amount",
+  "statement": "When an outbound IAT was converted into a foreign currency and is then returned, it is converted back to US dollars, possibly at a different rate, so the amount that comes back can differ from the amount sent. Through FedGlobal the sending bank bears the exchange rate movement and any fees on a returned item, and the foreign exchange spread is applied to both the original and the return.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "liability_holder": {
+      "role": "us-ach:role.odfi",
+      "condition": "a returned outbound cross-border item sent through FedGlobal, as to exchange rate movement and fees",
+      "text": "The sending bank (the ODFI) bears exchange rate movement and fees on a returned FedGlobal item."
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-faqs-web",
+      "section": "Receipt/Exception Processing and Returns: conversion amount on a return"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-faqs-2021-03-09",
+      "section": "question 43"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-operating-circular-4-2026-01-05",
+      "section": "Appendix G, paragraphs 5(a) and 5(c)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-fedglobal-faqs",
+      "section": "risks associated with FedGlobal transactions"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.iat"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from the public sources its sourced_from links name, each opened and read that day; the Nacha Operating Rules themselves were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "IAT rules in force since 2009-09-18, per Nacha's 2008 executive summary; no later change to this point identified in the sources read.",
+    "source_edition": "Nacha IAT FAQs (web page dated 2021-05-19; PDF revised 2021-03-09), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Question 43 supports the first sentence: a converted outbound item that is returned is converted back to dollars, possibly at another rate, so the returned amount may differ."
+      },
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Appendix G paragraphs 5(a) and 5(c), pages 57 to 58, support the sending bank carrying exchange rate risk on a returned cross-border item and all risk of the return including processing and return fees, while the Reserve Bank answers only for correct calculation at the published rate."
+      },
+      {
+        "source": "us-ach:src.frb-fedglobal-faqs",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Question 11 supports the foreign exchange spread being applied to both the original item and its return, and extended exchange exposure arising from longer foreign return periods."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-web",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The conversion-amount answer in Receipt, Exception Processing and Returns supports a returned outbound item possibly differing in amount from the original."
+      }
+    ]
+  }
+}

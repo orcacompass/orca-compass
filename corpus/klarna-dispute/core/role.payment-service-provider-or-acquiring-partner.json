@@ -1,0 +1,60 @@
+{
+  "uid": "klarna-dispute:role.payment-service-provider-or-acquiring-partner",
+  "id": "role.payment-service-provider-or-acquiring-partner",
+  "rail": "klarna-dispute",
+  "class": "Role",
+  "name": "Payment service provider or acquiring partner",
+  "summary": "A company through which a merchant reaches Klarna rather than contracting with Klarna directly. A merchant integrated through a payment service provider is not charged Klarna's dispute fee directly, though the provider may pass fees on under its own agreement (V3 guide, dispute fees). In the V4 API a refund is expected through the acquiring partner's integration or Klarna's portal, and under the Debit Risk payment program Klarna reverses an unpaid claim to the acquiring partner (V4 API, PaymentDisputeReason values REFUND_NOT_PROCESSED and NON_GUARANTEED_PAYMENT_PROGRAM). A partner can onboard its whole account to V4 through the partner endpoint (migration guide, step 1). Whether payment service provider and acquiring partner name the same party in Klarna's agreements is not stated [Unverified].",
+  "kind": "service_provider",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+      "section": "Dispute fees"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeReason"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Step 1: Onboard your MID to V4"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V3 guide dispute fees, V4 API reason meanings and migration guide step 1, read 2026-10-25. Orca's reading joins the two names in one Role; Klarna's agreements, which would define them, were not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25; Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Dispute fees section supports a merchant integrated through a payment service provider not being charged by Klarna directly, with the provider free to pass fees on under its own agreement."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason meanings support a refund being expected through the acquiring partner's integration or Klarna's portal, and an unpaid claim under the Debit Risk payment program being reversed to the acquiring partner. Whether the payment service provider and the acquiring partner are one party is not stated, and the record says so."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Getting onto the new flow and step 1 support a partner enrolling its whole account through the partner endpoint."
+      }
+    ]
+  }
+}

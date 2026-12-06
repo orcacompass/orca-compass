@@ -1,0 +1,78 @@
+{
+  "uid": "uk-bacs:rule.modulus-check-failure-returns-the-ddi",
+  "id": "rule.modulus-check-failure-returns-the-ddi",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "An AUDDIS instruction that fails the modulus check comes back to the service user",
+  "statement": "Service users are advised to run modulus checking in their own systems before sending an AUDDIS instruction. An instruction whose sort code and account number fail the check comes back to the service user, with AUDDIS code L (incorrect payer account details) as the vendor code lists give it. Who returns it is described two ways: Pay.UK's FAQ says the Bacs service performs the check and does not pass a failing instruction to the paying PSP, while Access describes AUDDIS reason codes as returned by the payer's bank. The check shows only that the sort code and account number could exist together, not that the account belongs to the payer.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-faqs",
+      "section": "AUDDIS, how can the account numbers that customers write on their DDIs be validated"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Modulus checking"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.vocalink"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.ddi-rejected"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs FAQs (AUDDIS, how can the account numbers be validated); Bacs glossary (Modulus checking); Acquired's Bacs reason codes page and Access Pay Suite's AUDDIS reason codes guide (code L, advice to run the check before sending). All read 2026-10-16. The FAQ alone says the Bacs service stops a failing instruction before the paying PSP; the Access guide says the payer's bank returns AUDDIS codes; the statement reports both and does not choose.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk FAQs page (live page, undated); the bacs.co.uk glossary (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The AUDDIS account number validation answer supports the advice to run the check in the service user's own systems, a failing instruction coming back to the service user and not going on to the paying PSP, the Bacs service as the party said to perform the check, and the check not proving the account belongs to the payer. Live page re-read 2026-10-19. Does not give code L."
+      },
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The Modulus checking entry supports the meaning of the check as a test of whether an account number could exist at a sort code. Live page re-read 2026-10-19. Does not address returns or code L."
+      },
+      {
+        "source": "uk-bacs:src.acquired-documentation-bacs-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The AUDDIS message table supports code L as incorrect payer account details arising from a sort code and account number failing the modulus check, the message reaching the service user, and the advice to run the check before sending instructions to Bacs. Live page re-read 2026-10-19. Does not say which party performs the check."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-auddis-reason-codes-complete-list-and-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The code table supports code L as incorrect payer account details and modulus checking as the way to avoid it, and the page frames AUDDIS reason codes as coming from the payer's bank, which is the second of the two accounts of who returns the instruction. Page posted 28/09/2022 and updated 22/07/2026. Does not mention the Bacs service performing the check."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

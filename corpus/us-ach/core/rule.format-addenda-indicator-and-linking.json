@@ -1,0 +1,103 @@
+{
+  "uid": "us-ach:rule.format-addenda-indicator-and-linking",
+  "id": "rule.format-addenda-indicator-and-linking",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "How an addenda record is tied to its entry",
+  "statement": "An addenda record always follows the entry it belongs to. The entry's addenda record indicator says whether any follow (1) or none (0). Each addenda carries the last seven digits of its entry's trace number, and the addenda of one entry are numbered upward from 1. How many an entry may carry depends on the SEC code: a TEL entry takes none; PPD, CCD and WEB take at most one, of addenda type 05, for free text payment information; a CCD zero dollar entry must carry that one; CTX allows up to 9,999; and an ENR carries at least one and at most 9,999. A malformed addenda is returned with R25, and an addenda whose trace link does not match its entry with R27.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.tel"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.ppd"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.ccd"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.web"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.ctx"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.enr"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-details",
+      "section": "PPD, CCD, WEB, TEL Entry records and PPD, CCD, and WEB Addenda records; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-file-structure",
+      "section": "Entry Detail and Addenda Records descriptions; CTX Addenda Record; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.treasury-green-book-2025-03",
+      "section": "Chapter 1, ENR: at least one and up to 9,999 addenda; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R25"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R27"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha's public developer guide, the moov-io/ach documentation and the Green Book, read 2026-09-19; the Nacha Operating Rules were not consulted. The R25 and R27 links rest on those code records.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Nacha's public ACH Guide for Developers read 2026-09-19; moov-io/ach documentation read 2026-09-19; Green Book edition published 2025-03; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-details",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The PPD, CCD, WEB, TEL entry record and PPD, CCD and WEB addenda record tables support: the addenda indicator is zero for TEL, which allows no addenda, and zero or one for WEB; PPD, CCD and WEB allow at most one addenda of type 05 with free-form payment information; its sequence number is always one; it carries the last seven digits of the entry trace number. The CTX and ENR limits, the CCD zero-dollar rule, and R25 and R27 rest on the other sources."
+      },
+      {
+        "source": "us-ach:src.moov-ach-file-structure",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The Entry Detail Records and Addenda Records descriptions and the CTX Addenda Record layout support: addenda follow the entry they belong to; indicator value one means addenda are included; one addenda must accompany a CCD zero-dollar entry; CTX allows up to 9,999 addenda numbered consecutively with the first always one, each carrying the last seven digits of the entry trace number."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Chapter 1, automated enrollment section, supports the ENR limit in the record: an ENR is a non-monetary entry that must carry at least one addenda record and may carry up to 9,999."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 6, rows R25 and R27, support the last sentence of the record: R25 covers a wrong addenda indicator, an invalid, missing or out-of-sequence type code, too many addenda and an invalid sequence number; R27 covers an addenda whose trace number differs from its preceding entry."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "uid": "target-t2:role.payee",
+  "id": "role.payee",
+  "rail": "target-t2",
+  "class": "Role",
+  "name": "Payee (the participant whose account a T2 payment credits)",
+  "summary": "In a credit transfer the payee mostly receives: RTGS books the money onto its RTGS DCA and always forwards it the settled payment message (for a return too), so it learns of the payment from T2 itself. Its real decisions come after settlement. When the payer later wants the money back, the recall request comes to the payee, and the decision is the payee's alone: it can refuse with a resolution of investigation (camt.029), or send the funds back as a payment return (pacs.004), which RTGS settles like any new payment and without checking that a recall came first. A positive answer by itself moves no money. In a direct debit the payee is the one that acts: once the payer has authorised it through the payer's central bank, it sends the debit order (pacs.010) to pull funds onto its own account, can revoke that order while it is unsettled, and cannot recall it after settlement.",
+  "kind": "institution",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Articles 12(2) and 18(1) and (3); Annex III, definition of payee"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.1.1, 3.5.3.1.3 and 3.5.3.8 (printed pages 75 to 76, 79 to 81 and 93 to 96)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirement RTGS.UR.HVP.PAYC.020.010 in section 1.4.3.2 (printed page 28)"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:role.receiving-participant"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 12(2) (recall forwarded to the payee, who may answer either way; a positive answer does not itself return funds), 18(1) and (3) (the authorised payee submits direct debit instructions); the Annex III definition of payee. T2 RTGS UDFS R2026.NOV sections 3.5.3.1.1 and 3.5.3.1.3 (mandatory forwarding of the settled pacs.008 or pacs.009 to the credited holder; for a pacs.010 the forwarded message goes to the debited holder), 3.5.3.8 (answers by camt.029 or pacs.004, no check for a preceding recall, no recall of a pacs.010). T2 RTGS URD R2026.NOV requirement RTGS.UR.HVP.PAYC.020.010 (the creditor may initiate revocation of a direct debit). All read 2026-10-24. Grouped by the credit, the recall decision and the direct debit case, not in the order of any source.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The operational detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read at the Publications Office copy of the same CELEX text because EUR-Lex gave an empty reply to a plain request. Annex III definition of payee supports the role as the participant whose account is credited. Annex I Part III Article 12(2) supports the recall request reaching the payee, the payee answering positively or negatively, and a positive answer not starting a return of funds. Part III Article 18(1) to (3) supports the payer authorising the payee and the payee then submitting direct debit instructions. Guideline and UDFS are two documents of one authority."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.3.1.1 and 3.5.3.1.3 (printed pages 75 to 76 and 79 to 81) support the mandatory forwarding of the settled payment to the credited holder, the settled pacs.010 going to the debited holder, and the payee sending the direct debit order after the payer set up a mandate through its central bank. Section 3.5.3.8 (pages 93 to 98) supports the forwarded recall request, the counterparty answering with a resolution of investigation or a pacs.004 return, RTGS settling that return like any other payment order without checking for an earlier recall, revocation being allowed for an unsettled pacs.010, and a settled pacs.010 not being open to recall."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Requirement RTGS.UR.HVP.PAYC.020.010 in section 1.4.3.2 (printed page 28) supports that for a direct debit the creditor, as sender, can start the revocation. The URD is a further ECB document, not an independent witness."
+      }
+    ]
+  }
+}

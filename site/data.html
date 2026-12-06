@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orca Data Files</title>
+<style>
+__TOKENS__*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:40px 22px 56px}
+.brand{display:inline-flex;align-items:baseline;gap:7px;font-weight:700;font-size:14px;margin-bottom:26px;color:var(--ink);text-decoration:none}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--signal);display:block;transform:translateY(-1px)}
+h1{font-size:clamp(1.7rem,5vw,2.2rem);font-weight:600;letter-spacing:-0.025em;line-height:1.1;margin-bottom:12px}
+h2{font-size:15px;font-weight:600;letter-spacing:-0.01em;margin:30px 0 10px}
+p{max-width:66ch;margin-bottom:10px}
+.lede{font-size:16px;color:var(--soft);max-width:60ch;margin-bottom:18px}
+.snap{font-family:var(--font-mono);font-size:12.5px;color:var(--faint);margin-bottom:22px}
+.snap b{font-weight:600;color:var(--ink)}
+a{color:var(--ink)}
+ul.files{list-style:none;margin:0 0 10px}
+li.df{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:12px 14px;margin-bottom:6px}
+li.df .fn{font-family:var(--font-mono);font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+li.df .fs{font-family:var(--font-mono);font-size:11.5px;color:var(--faint);margin-left:8px;white-space:nowrap}
+li.df .fd{display:block;font-size:13.5px;color:var(--soft);line-height:1.55;margin-top:4px}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:12px 14px;margin:0 0 10px;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.6}
+code{font-family:var(--font-mono);font-size:12.5px}
+.note{font-size:13px;color:var(--faint);line-height:1.55;max-width:66ch}
+ul.chg{list-style:none;margin:0 0 10px}
+li.ch{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:10px 14px;margin-bottom:6px}
+li.ch .ch-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+li.ch .ch-d{font-family:var(--font-mono);font-size:11.5px;color:var(--faint);white-space:nowrap}
+li.ch .ch-s{font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+li.ch .ch-c{font-family:var(--font-mono);font-size:11px;color:var(--faint)}
+li.ch .ch-k{display:flex;flex-wrap:wrap;gap:1px 12px;margin-top:4px;font-size:12.5px;color:var(--soft)}
+li.ch .ch-k span{white-space:nowrap}
+li.ch details{margin-top:6px}
+li.ch summary{font-size:12.5px;color:var(--faint);cursor:pointer}
+ul.ch-i{list-style:none;margin:6px 0 0;font-size:12.5px;line-height:1.55}
+ul.ch-i li{padding:3px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+ul.ch-i b{font-weight:600}
+ul.ch-i code{font-size:11.5px;color:var(--faint)}
+@media (max-width:600px){.wrap{padding:30px 16px 48px}p,.note,li.df .fd{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="index.html"><i></i>Orca</a>
+<h1>Data files</h1>
+<p class="lede">Everything the build publishes, what each file is for, and how to fetch one record instead of the whole corpus.</p>
+<p class="snap" id="dt-snap">Snapshot <b>__SNAPSHOT__</b>, built <b>__BUILT__</b>, format version <b>__FORMATVER__</b>, commit <b>__COMMIT__</b>. Every JSON file below repeats these four fields and the licence, so a file that travels on its own still says what it is and when it was true.</p>
+
+<h2>Licence and attribution</h2>
+__LICENSE__
+
+<h2>What is published</h2>
+<p id="dt-counts">__COUNTS__</p>
+__FILES__
+
+<h2>Fetching one record instead of the dump</h2>
+<p>Paths are predictable and stable. A record's uid is <code>&lt;rail&gt;:&lt;id&gt;</code>; its file is the rail and the id, in that order, under <code>data/records/</code>.</p>
+<pre>__EXAMPLES__</pre>
+<p>Start at <code>data/rails.json</code> if you do not know the rail ids: it lists every rail, its counts, and the path to its file. A rail file holds that rail's whole record set. A record file holds one record, unchanged, under a <code>record</code> key, with the licence and snapshot around it. Nothing under <code>data/</code> is maintained by hand; one run of <code>scripts/build.mjs</code> writes all of it from <code>corpus/</code>, and the build refuses to publish if any of it disagrees with <code>corpus.json</code>.</p>
+
+__PRERULES__
+__AUDIT__
+<h2>What changed</h2>
+__HISTORY__
+
+<h2>What is not published, and why</h2>
+<p id="dt-nochanges">No history older than the last few changes, and no "changed since &lt;date&gt;" query. The full history is in the repository's git log, which is where <code>changes.json</code> is read from; this file publishes the recent end of it. Per-record dates are in <code>currency.effective_since</code>, <code>currency.last_verified</code> and each corroboration's <code>checked_on</code>; <code>effective_since</code> is free text, and on many records it says the edition read gives no date, so it is not a timeline. Read each record's currency block.</p>
+<p class="note">No query endpoint and no keys. These are static files; fetch what you need. A hosted agent endpoint is a separate open decision.</p>
+</div>
+</body>
+</html>

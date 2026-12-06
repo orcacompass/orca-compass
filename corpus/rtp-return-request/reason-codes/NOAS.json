@@ -1,0 +1,107 @@
+{
+  "uid": "rtp-return-request:NOAS",
+  "id": "NOAS",
+  "rail": "rtp-return-request",
+  "class": "ReasonCode",
+  "name": "No answer from customer",
+  "group": "authorization",
+  "summary": "A reason on the receiving participant's negative response: it got no answer from, or could not contact, the receiver. The public TCH guidelines name this code and allow the sending participant to ask one more time after it.",
+  "triggers": [
+    "The receiver ignored every attempt to get its debit authority, whether by online banking alert, email, text, letter or phone call",
+    "The receiving participant could not reach the receiver at all"
+  ],
+  "actions": [
+    "Receiving participant: try more than one channel before responding; the guidelines note that retail receivers rarely answer phone calls (2021 guidelines, lessons learned)",
+    "Receiving participant: respond within ten banking days of the request, or when the investigation ends for FRAD and UPAY",
+    "Sending participant: one more request for the same payment is allowed; give it a fresh Assignment ID and point it at the original payment's Instruction ID (2021 guidelines item 8)",
+    "Sending participant: if the second request also fails, pursue recovery outside the network [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "After NOAS the 2021 guidelines (item 8) allow the sending participant one further request, carrying a new Assignment ID and the original payment's reference. That allowance is guidance; the only bar in the Operating Rules is the one after CUST (VII.D.4)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a response to any RTP request for return of funds"
+  },
+  "caveat": "An RTP payment is final and irrevocable once accepted, and the sender cannot cancel it (Operating Rules I.E, III.E). A Request for Return of Funds is a non-financial message, not a cancellation, not a debit, and not an ACH-style return (VII.D). The receiving participant must answer it but need not return funds (VII.D.1). If funds come back, they travel as a new payment, never a reversal: a wire, an ACH credit, another RTP credit transfer or, discouraged by the guidance, a check (2021 guidelines item 4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.refusal-because-the-receiver-could-not-be-reached"
+    },
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.resubmitted-request-for-return-of-funds"
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.receiving-participant-creditor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.sending-participant-debtor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.noas-refusal-within-10-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.resubmission-after-noas-no-deadline"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:CUST"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:FRAD"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:UPAY"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:DUPL"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:TECH"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), item 8 (names NOAS as non-response or inability to contact the receiver and allows one resubmission) and lessons learned. TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VII.D.1, VII.D.2, VII.D.4. BNY ISO 20022 webcast Module 7, camt.056 and camt.029 (September 2020, secondary, cross-border CBPR+ context) for the generic ISO code name only: NOAS is the ISO code No Answer From Customer. The Operating Rules do not name NOAS. Group authorization chosen because the reason is that no debit authority could be obtained from the receiver [Inference: the schema has no response or decline group]. Restated 2026-10-10 under the cite-do-not-reproduce rule: trigger 0, which listed the contact channels of the 2021 guidelines' lessons learned in their order, action 2 and the retry rule, which tracked the item 8 footnote, and the caveat's list of payment methods in the item 4 order; they were compared with the the 2021 guidelines, fetched and read again on 2026-10-10, and rewritten in Orca's own structure with the same meaning. The record stays draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-01-21",
+    "effective_to": null,
+    "effective_note": "Date of the public guidelines that name NOAS and allow one resubmission. The code may have been permitted earlier [Unverified].",
+    "source_edition": "TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), item 8; TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VII.D.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp-return-request:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Rule VII.D.2 supports the ten banking day response and the FRAD and UPAY alternative in action 1; Rule VII.D.4 supports the retry text that the only resubmission bar in the Operating Rules is the one after CUST; Rules VII.D.1, VII.D, I.E and III.E support the caveat. The Operating Rules do not name NOAS, as the record says; its meaning comes from the guidelines. Read in the edition effective 2026-06-01; unchanged in the edition effective 2026-10-04."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Operating guideline 8 supports NOAS as a non-response or inability to contact the beneficiary and one further request after it with a new Assignment ID referring to the original instruction ID; the lessons learned page supports trying several channels and retail receivers rarely answering phone calls (trigger 0 and action 0); guideline 4 supports the payment methods in the caveat. The final action is marked as inference by the record. Guidance, not a rule."
+      }
+    ]
+  }
+}

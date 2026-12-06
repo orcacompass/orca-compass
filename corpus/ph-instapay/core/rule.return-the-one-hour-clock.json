@@ -1,0 +1,55 @@
+{
+  "uid": "ph-instapay:rule.return-the-one-hour-clock",
+  "id": "rule.return-the-one-hour-clock",
+  "rail": "ph-instapay",
+  "class": "Rule",
+  "name": "The one hour clock",
+  "statement": "For an InstaPay transfer, five kinds of failure put the debited amount back in the sender's account within one hour, counted from the sender's instruction rather than from when the failure came to light. Three are transfers that never reached the payee: rejected by the switch, returned by the receiving institution, or timed out. The other two are a sender debited more than once for one transfer, and a transfer that did not succeed because the sending institution's own controls lapsed. Other unsuccessful transfers, and unauthorized or erroneous ones, are outside this clock.",
+  "rests_on": "law",
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 1,
+      "unit": "hour",
+      "from": "receipt",
+      "text": "one hour from receipt of the sender's instruction"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ph-instapay:src.bsp-manual-of-regulations-for-payment-systems",
+      "section": "sec. 1104.3.b (from BSP Circular No. 1195)"
+    },
+    {
+      "type": "part_of",
+      "to": "ph-instapay:exc.return-of-funds-for-a-failed-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "ph-instapay:role.originating-financial-institution"
+    }
+  ],
+  "basis": {
+    "sources": "First split out of ph-instapay:return by the 2026-09 Orca Core migration. Restated by fixer F56 on 2026-10-12 to meet the V29 finding (it said the hour covers every way a transfer can fail before credit, where MORPS sec. 1104.3 item b names rejected, returned and timed-out transfers, multiple debits and failures from the sending institution's control lapses), from MORPS (updated December 2025) sec. 1104.3 item b (from BSP Circular No. 1195), each fetched by a plain compressed request and read that day beside the new wording; the sentences are in Orca's own structure and its sources are those its sourced_from links name. Typed parameters and the links other than sourced_from were added by the migration and are unchecked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-12-31",
+    "effective_to": null,
+    "effective_note": "Split out of ph-instapay:return by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "BSP Circular No. 1195 (2024); MORPS updated December 2025",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-instapay:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Sec. 1104.3 item b (MORPS updated December 2025, read 2026-10-12) supports the record's claims: the one hour period for instant retail payments counted from receipt of the sender's instruction, the five covered failure kinds (rejected, returned, timed-out, multiple debit, sending institution control lapse), and the carve-out for unauthorized and erroneous transactions. That no other unsuccessful transfer is on this clock is read from the item listing only the five and is not stated by it."
+      }
+    ]
+  }
+}

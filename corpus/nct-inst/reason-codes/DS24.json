@@ -1,0 +1,90 @@
+{
+  "uid": "nct-inst:DS24",
+  "id": "DS24",
+  "rail": "nct-inst",
+  "class": "ReasonCode",
+  "name": "Waiting time expired (incomplete order)",
+  "group": "technical",
+  "summary": "An ISO code the Inter-PSP IG lists among its example reject reasons, meaning the waiting time ran out because the order was incomplete. No NPC text says when NCT Inst uses it.",
+  "triggers": [
+    "The IG gives only the ISO meaning: time to complete the order ran out [Unverified: no NCT Inst use case is published]"
+  ],
+  "actions": [
+    "Originator PSP: ask the rejecting party what was missing [Inference: the texts give no action]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Nothing settled. Nothing settled, so nothing is re-presented. The Originator may start a new NCT Inst instruction once the cause is dealt with. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "NCT Inst, in any NPC Scheme Currency"
+  },
+  "caveat": "Orca holds DS24 because the Inter-PSP IG lists it among its pacs.002 reject reasons (NPC012-01 2025 v1.1 section 2.2.2, the same in v1.2), a list the IG calls examples while pointing readers to the full ISO set. The reason code guidance covers 44 codes, DS24 not among them, under a use-case column it heads as exhaustive (NPC020-01 v3.1 and v3.2, section 3). Orca keeps every code either NPC text names, 46 in all (Orca decision, 2026-10-24); neither text says which list governs. In the ISO 20022 external code sets (2Q2026) DS24 is a registered ExternalStatusReason1Code named WaitingTimeExpired. The rulebook's list of reject reasons (section 4.6.1 AT-R004) has no reason that plainly matches this code [Inference from reading the list].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.sender-not-stated-in-the-ig-list",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.reject-with-a-code-whose-sender-is-not-stated"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AB05"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AB06"
+    }
+  ],
+  "basis": {
+    "sources": "NPC012-01 2025 v1.1 section 2.2.2 (pacs.002 reject reason codes); NPC010-01 2025 v1.1 sections 4.2.3 B to D (5-second target, 7-second time-out, 9th-second relay, no unilateral reject by the Originator side) and 4.3.2.1 (CT-01.05R, CT-01.06R, CT-01.08R); NPC010-01 2025 v1.1 section 4.6.1 AT-R002 and AT-R004 (who may reject, and the reasons open to each). Caveat restated 2026-10-24 under the maintainer's decision of that day (Decisions 2026-10-24, item 1): NPC012-01 2025 v1.2 section 2.2.2 and NPC020-01 v3.2 section 3 (44 codes, no DS24 row) re-read in the NPC 2025 NCT Inst documents archive, and the ISO 20022 External Code Sets 2Q2026 read in both the JSON file (zip digest matching corpus/iso20022-crosswalk.json) and the XLSX workbook (AllCodeSets sheet), from https://www.iso20022.org/sites/default/files/media/file/ExternalCodeSets_XLSX.zip.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "NPC012-01 2025 v1.1 was issued and took effect on 2025-11-21, together with NPC010-01 2025 v1.1. NPC020-01 v3.1 (effective 2026-07-03) and v3.2 (2026-10-09) do not describe this code. Version 1.2 of the rulebook and the Inter-PSP IG took effect on 2026-10-09 and change only the unstructured address end date (version histories; IG section 2.2.2 re-read 2026-10-18). The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC012-01 2025 v1.1; NPC010-01 2025 v1.1; ISO 20022 External Code Sets 2Q2026",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc012-01-nct-inst-inter-psp-ig-2025-v1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read in the 2025 documents archive at this address: Inter-PSP IG v1.1 section 2.2.2 (pacs.002 reason table), the rulebook v1.1 and the reason code guidance v3.1 from the same archive. Supports, in the record's order: the table carries DS24 with the ISO name WaitingTimeExpired and a meaning of waiting time expired from an incomplete order; the table is introduced as examples with a pointer to the full ISO status reason list; it gives no NCT Inst use case and no sender for any code; the rulebook v1.1 reject text (4.3.2.1 and 4.2.3 B to D, the 5, 7 and 9 second points, no unilateral reject by the Originator side) is the general window and covers a reject by any party without naming DS24; AT-R004 in the attribute section lists no reason matching an expired waiting time for an incomplete order; guidance v3.1 section 3 lists 44 codes under an exhaustive use-case column and has no DS24 row. Dates: rulebook and IG v1.1 issued and effective 2025-11-21; guidance v3.1 effective 2026-07-03. The retry wording is Orca reading of a reject that leaves nothing settled; the sources set no retry limit and none was found. Summary check: all stated parts hold."
+      },
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read in the version 1.2 documents archive at this address, four documents. Inter-PSP IG v1.2 section 2.2.2: the same example table as v1.1 holds DS24 with no use case and no sender, and the front-page notice and version history limit the change to the unstructured address end date, issued and effective 2026-10-09. Reason code guidance v3.2 section 3: 44 codes under an exhaustive use-case column, no DS24 row, version 3.2 effective 2026-10-09. Rulebook v1.2: 4.2.3 B to D (the 5 second target, 7 second time-out, relay by the 9th second, no unilateral reject by the Originator side), 4.3.2.1 steps CT-01.05R, CT-01.06R and CT-01.08R, and the attribute section AT-R002 and AT-R004, whose reason lists contain nothing plainly matching an expired wait for an incomplete order. Orca keeps 46 codes, the 44 of the guidance plus DS24 and RR09; the corpus holds 46 reason code files. Neither the IG table nor the guidance heading says which list governs, while rulebook 4.3.2.1 says the guidance prescribes the ISO codes for a reject; the record does not claim otherwise."
+      },
+      {
+        "source": "nct-inst:src.iso-20022-external-code-sets-2q2026-xlsx-workbook",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Downloaded the XLSX zip and read the AllCodeSets sheet of the 2Q2026 workbook (v3). The ExternalStatusReason1Code set holds DS24 as a Registered code named WaitingTimeExpired, created 2011-02-14, with the ISO meaning of a wait that ran out because the order was incomplete. This supports the record's statement that DS24 is a registered ISO status reason code and its name. DS24 also appears in ExternalCancellationReason1Code under a different name; the record does not use that. Cross-checked the JSON edition of the same release (zip digest equal to the one in corpus/iso20022-crosswalk.json): DS24 is in the status reason enumeration."
+      },
+      {
+        "source": "nct-inst:src.npc-news-launch-of-public-consultations-on-the-2027-rulebook",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read the NPC news item dated March 2026 on the 2027 consultations. It says the 2027 versions of the scheme rulebooks take effect in November 2027 and names no publication date for them. This supports the last sentence of the record's effective note; it says nothing about DS24 itself."
+      }
+    ]
+  }
+}

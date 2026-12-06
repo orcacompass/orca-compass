@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orca Verification Workbench</title>
+<style>
+__TOKENS__*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:40px 22px 56px}
+.brand{display:inline-flex;align-items:baseline;gap:7px;font-weight:700;font-size:14px;margin-bottom:26px;color:var(--ink);text-decoration:none}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--signal);display:block;transform:translateY(-1px)}
+h1{font-size:clamp(1.7rem,5vw,2.2rem);font-weight:600;letter-spacing:-0.025em;line-height:1.1;margin-bottom:12px}
+h2{font-size:15px;font-weight:600;letter-spacing:-0.01em;margin:30px 0 10px}
+p{max-width:66ch;margin-bottom:10px}
+.lede{font-size:16px;color:var(--soft);max-width:62ch;margin-bottom:18px}
+.snap{font-family:var(--font-mono);font-size:12.5px;color:var(--faint);margin-bottom:22px}
+.snap b{font-weight:600;color:var(--ink)}
+a{color:var(--ink)}
+code{font-family:var(--font-mono);font-size:12.5px}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:12px 14px;margin:0 0 10px;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.6}
+.vstate{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:12px 14px;font-size:14px;max-width:none;margin-bottom:10px}
+.note{font-size:13px;color:var(--faint);line-height:1.55;max-width:66ch}
+ol.queue,ul.facs,ul.gone{list-style:none;margin:0 0 10px}
+li.vq{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:10px 14px;margin-bottom:6px}
+li.vq .vh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+li.vq .vr{font-family:var(--font-mono);font-size:11.5px;color:var(--faint);min-width:2.2em}
+li.vq .vu{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+li.vq .vk{font-size:11.5px;color:var(--faint);text-transform:lowercase}
+li.vq .vs{font-family:var(--font-mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+li.vq .vn{font-size:13.5px;margin-top:3px;overflow-wrap:anywhere}
+li.vq .vw{font-size:13px;color:var(--soft);line-height:1.55;margin-top:3px}
+li.vq .vfs{display:flex;flex-wrap:wrap;gap:1px 12px;margin-top:4px;font-size:11.5px;color:var(--faint)}
+li.vq .vfs span{white-space:nowrap}
+li.vfac{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:10px 14px;margin-bottom:6px}
+li.vfac b{font-size:13.5px}
+li.vfac .vmax{font-family:var(--font-mono);font-size:11.5px;color:var(--faint);margin-left:8px;white-space:nowrap}
+li.vfac .vhow{display:block;font-size:13px;color:var(--soft);line-height:1.55;margin-top:4px}
+ul.gone li{font-size:13.5px;color:var(--soft);line-height:1.55;padding:6px 0;border-top:1px solid var(--rule);max-width:70ch}
+.vrow{display:flex;flex-wrap:wrap;gap:2px 10px;padding:4px 0;border-top:1px solid var(--rule);font-size:12.5px}
+.vrow .vrn{font-family:var(--font-mono);font-weight:600;min-width:13em}
+.vrow .vrc{color:var(--soft)}
+details.more{margin-bottom:10px}
+details.more summary{font-size:13px;color:var(--faint);cursor:pointer;padding:4px 0}
+@media (max-width:600px){.wrap{padding:30px 16px 48px}p,.note,li.vq .vn,li.vfac .vhow{overflow-wrap:anywhere}.vrow .vrn{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="index.html"><i></i>Orca</a>
+<h1>Verification workbench</h1>
+<p class="lede">The records most worth a person verifying next, ranked by what turns on them and by what is thin about the evidence behind them.</p>
+<p class="snap">Snapshot <b>__SNAPSHOT__</b>, built <b>__BUILT__</b>, commit <b>__COMMIT__</b>. Recomputed from the corpus on every build and stored nowhere between builds.</p>
+
+<h2>Where verification stands</h2>
+<p class="vstate" id="vq-state">__STATE__</p>
+__PRERULES__
+<p>The queue holds __KINDS__. A record leaves it the moment its tier improves to verified, and superseded records and earlier meanings are not in it at all. Corroborated records stay: a corroboration is an agent's check against a public source, and it is not a verification.</p>
+
+<h2>What a person must do to verify one</h2>
+<p>Verification is a human act, and it is the one thing in Orca no agent and no build may do. A build can rank; only a person can verify.</p>
+<ol>
+<li>Open the governing authority's own current text for that rail. Not a bank guide, not a processor's documentation, not a summary, and not the source the record was already corroborated against unless that source is the authority's own text.</li>
+<li>Find the claim the record makes: its meaning, its return window, its retry rule and what it counts toward. Confirm each one, not the first one.</li>
+<li>Note the edition you consulted, exactly as the authority names it, and the section.</li>
+<li>Record it with <code>scripts/verify.mjs</code>, which is the only write path for the verified tier. It writes the edition, today's date and your name onto the record. Editing a file by hand to say <code>verified</code> is not a verification and the build treats it as one only because it cannot tell; the rule against it is the whole of the guard.</li>
+</ol>
+<pre>node scripts/verify.mjs &lt;rail&gt; &lt;CODE|facet|prefix.slug&gt; "&lt;edition consulted&gt;" "&lt;your name&gt;"</pre>
+<p class="note">If the authority's text is paywalled, participant-only or behind a login, stop and record that instead: a record that cannot be verified today is a note for the rail brief, not a lower bar. A corroboration against another public source goes through <code>scripts/corroborate.mjs</code> and never through this page.</p>
+
+<h2>The queue</h2>
+<p>The first __SHOWN__ of __QUEUED__, best first. Each row shows its rank, its uid, what it is, its score out of 100, and the few words that put it there. Every row of the queue, with every factor's score, is in <a href="verify.json">verify.json</a>.</p>
+<ol class="queue">
+__QUEUE__
+</ol>
+
+<h2>How each factor is computed</h2>
+<p>Eight factors, summing to 100. Every one is read from fields the corpus holds, and the same code that ranked the queue writes this list, so the weights below are the weights used.</p>
+<ul class="facs">
+__FACTORS__
+</ul>
+<p class="note">Consequence and compliance overlap on purpose: a record that decides a consumer's rights is weighted twice, once for what turns on it and once for whose money it is. Ties are broken by rail then uid, so two builds of one corpus publish the same order.</p>
+
+<h2>What this ranking cannot use</h2>
+<p>These would improve the queue and the corpus cannot support them. None of them is approximated by something else here.</p>
+<ul class="gone">
+__ABSENT__
+</ul>
+
+<h2>Rail by rail</h2>
+<details class="more"><summary>How much of each rail is waiting, and where its best candidate sits</summary>
+__RAILS__
+</details>
+<p class="note">__CONFLICTED__ records in the queue are named by the source-conflict register, and __QUESTIONED__ are named by a graded competency question. Staleness is measured against snapshot __SNAPSHOT__ with the same __STALEMONTHS__ month rule the corpus applies everywhere else.</p>
+<p class="note">Reference material, not legal or compliance advice. <a href="data.html">The data files</a> and their licence.</p>
+</div>
+</body>
+</html>

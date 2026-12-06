@@ -1,0 +1,51 @@
+{
+  "uid": "us-ach:txn.trx",
+  "id": "txn.trx",
+  "rail": "us-ach",
+  "class": "TransactionType",
+  "name": "Check Truncation Entries Exchange (TRX)",
+  "summary": "A batch of truncated checks exchanged as entries under a check truncation program.",
+  "sec_code": "TRX",
+  "directions": [
+    "debit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [],
+  "basis": {
+    "sources": "Written for the 2026-09 Orca Core migration from general knowledge of the US ACH network and the us-ach reason code records that name it; no source consulted for this record. [Unverified]",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.moov-ach-file-structure",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Read the TRX section. It supports that TRX marks a debit entry covering several truncated checks together, and that one entry can carry up to 9,999 addenda records."
+      },
+      {
+        "source": "us-ach:src.modern-treasury-sec-code-trx",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Read the SEC code reference page for TRX. It supports the debit form, the batch handling of many truncated checks in one electronic file, and the consumer or non-consumer account scope, which is the basis for any account type."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Read the operator reject table on page 7 and the R11 row on page 2. They support that TRX is one of the check truncation entry codes and that participation in a check truncation program is a condition on the receiving institution, since a reject code exists for an RDFI outside such a program."
+      }
+    ]
+  }
+}

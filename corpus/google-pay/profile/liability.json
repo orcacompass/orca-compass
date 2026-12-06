@@ -1,0 +1,67 @@
+{
+  "uid": "google-pay:liability",
+  "id": "liability",
+  "rail": "google-pay",
+  "kind": "rail-fact",
+  "facet": "liability",
+  "name": "Who bears the loss when a Google Pay payment goes wrong?",
+  "statement": "Not Google, by its own terms, and the rest depends on which credential was used. Google is not a party to the sale, promises neither authorisation nor freedom from chargeback, and tells merchants that its own validation and fraud checks are not meant to replace their risk management. What Google supplies is information about the credential rather than a liability rule. For a device-token payment the payload carries a 3-D Secure cryptogram and, sometimes, an eciIndicator the merchant must pass on unaltered or the transaction fails; Google also prints a table pairing ECI values with a liable party for Visa and Mastercard, which is Google restating the networks' rules and not the governing text. For a card-on-file payment there is no cryptogram, no ECI value and no entry in that table: it is an ordinary card-absent card payment, and the merchant steps it up with 3-D Secure where the transaction needs it. Either way, assuranceDetails is what tells the merchant whether possession was validated and whether the cardholder was identified and verified, and who finally pays is the card network's rule.",
+  "rules": [
+    "google-pay:rule.google-is-not-a-party",
+    "google-pay:rule.pan-only-is-not-a-token",
+    "google-pay:rule.merchant-keeps-its-own-risk-checks",
+    "google-pay:rule.assurance-details",
+    "google-pay:rule.eci-indicator-unaltered",
+    "google-pay:rule.google-eci-table-is-not-the-network-rule",
+    "google-pay:rule.eea-strong-customer-authentication"
+  ],
+  "exceptions": [
+    "A merchant that receives an eciIndicator and does not pass it on unaltered fails the transaction outright, so no liability question arises.",
+    "Where assuranceDetails reports both possession validation and cardholder authentication, Google says no step-up of the returned credential is needed; where neither, it recommends the merchant's usual risk checks and a 3-D Secure flow where applicable.",
+    "A payment made with a Google merchant token for a merchant-initiated charge was not read for liability and is not answered here."
+  ],
+  "applies_to": "Google Pay used to pay a merchant with a credit, debit or prepaid card, on the web, in the two forms the API returns: a card stored as an Android device token (CRYPTOGRAM_3DS) and a card stored on file with the user's Google Account (PAN_ONLY). Not Google's stored balance or bank transfer features, not Google Pay in India, not Google Wallet passes, and not a purchase from Google itself.",
+  "caveat": "Two traps. Google's ECI table is not a network rule: it covers device tokens only, states a bare ECI value where a network rule may turn on more, and the governing text is the network's own, so Orca carries no liability line resting on it. And the card-on-file credential is not a token: every device-token rule here, the cryptogram, the ECI value and the table, stops at CRYPTOGRAM_3DS.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:liability",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:liability",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.4",
+      "note": "Visa other fraud, card-absent environment."
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.1",
+      "note": "Visa counterfeit fraud, a condition where a token matters."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:liability",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Google Pay API Terms of Service section 1; request objects reference; response objects reference; payment data cryptography; SCA and Google Pay API; read 2026-09-20. No Visa or Mastercard document was read for this rail, so no network liability line is stated here; the linked records hold them.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-02-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Google pages saved that day. The date is the effective date the Google Pay API Terms of Service state for themselves; the developer pages carry their own last-updated dates and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Payment data cryptography for merchants, last updated 2026-02-20 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

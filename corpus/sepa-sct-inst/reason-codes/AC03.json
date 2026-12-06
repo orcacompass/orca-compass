@@ -1,0 +1,131 @@
+{
+  "uid": "sepa-sct-inst:AC03",
+  "id": "AC03",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Wrong beneficiary IBAN (RFRO reason)",
+  "group": "account",
+  "summary": "The Originator asks for its money back because it sent the payment to the wrong IBAN. The Beneficiary must consent before anything comes back.",
+  "triggers": [
+    "The Originator picked or typed a wrong IBAN for the Beneficiary when it issued the instruction, and the payment settled"
+  ],
+  "actions": [
+    "Originator: ask the Originator PSP to send an RFRO with this reason, within 13 months of the debit",
+    "Originator PSP: tell the Originator that an RFRO does not guarantee the money comes back (section 4.3.2.3)",
+    "Originator: fix the processes that let a wrong IBAN be selected, and take more care when entering IBANs"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A second RFRO for the same SCT Inst Transaction is barred: the rulebook allows one RFRO per transaction and, once the Beneficiary PSP has responded, bars the Originator PSP from sending another RFRO on the same initial transaction. Where the Beneficiary PSP has not responded when the 15 Banking Business Days have run, the Originator PSP may send a Request for Status Update instead, which is a chase and not a new RFRO (EPC004-16 2025 v1.2 section 4.3.2.3, PR-03 step 4C)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "An RFRO is a request, not a right: the Beneficiary decides whether the funds come back (EPC004-16 2025 v1.1 section 4.3.2.3). A wrong IBAN is not one of the three recall reasons, so it goes as an RFRO, not a recall. Where Verification of Payee applies, it may flag the mismatch before sending; VOP is a separate EPC scheme.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.request-for-recall-by-the-originator"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.response-to-an-rfro"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.originator-psp-at-the-originators-request",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.request-for-recall-by-the-originator-13-months",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.response-to-an-rfro-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AM09"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:CUST"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:FOCR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:NOAS"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for AC03; EPC004-16 2025 v1.1 section 4.3.2.3 and PR-03 steps 1 to 5 (13 months, one RFRO, 15 Banking Business Day answer), 4.6.1 AT-R071 and AT-R077; chapter 7 (Banking Business Day is a T2 day).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms AC03 as one of the three RFRO reasons (attribute AT-R071) and the 13-month window and one-RFRO rule in section 4.3.2.3; confirms the 15 Banking Business Day response deadline. Does not address whether an RFRO can request only part of the amount."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read section 4.3.2.3 (opening, characteristics list, PR-03 steps 1, 3, 4A and 4C), section 4.3.2.2 opening, section 4.6.1 AT-R071, section 5.7 point 4 and the chapter 7 Banking Business Day entry. Supports, in the record's order: the RFRO route for a reason outside the three recall grounds; the beneficiary's consent deciding whether funds return, with the originator told there is no guarantee; the 13 month limit counted back from the debit date to the date the originator PSP receives the request; one RFRO per transaction, none after the beneficiary PSP has answered, and a Request for Status Update as the separate step when no answer comes within 15 Banking Business Days; wrong beneficiary identifier as an AT-R071 reason; and VOP as a separate EPC scheme."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read the section 3 entry for AC03. Supports the code's meaning as a wrong beneficiary identifier, its classification as an RFRO reason, the trigger (the originator itself chose or typed the wrong IBAN) and the actions (fix the instruction-issuance process, take more care with the IBAN). Does not address windows, consent or retry; those rest on the rulebook."
+      },
+      {
+        "source": "sepa-sct-inst:src.regulation-260-2012-consolidated-2024-04-08",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read Article 5c(1)(a) in the saved consolidated text of 2024-04-08. Supports the caveat's sentence that where payee verification applies, a mismatch between the account identifier and the payee name is flagged to the payer before the transfer is authorised."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc218-23-vop-scheme-rulebook-2026-v1-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read sections 0.3 and 1.10. Supports the caveat's sentence that VOP is a separate EPC scheme, one that matches account numbers with payee names before a payment is initiated and is meant to help prevent misdirected payments."
+      }
+    ]
+  }
+}

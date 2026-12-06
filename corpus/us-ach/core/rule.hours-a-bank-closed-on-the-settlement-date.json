@@ -1,0 +1,55 @@
+{
+  "uid": "us-ach:rule.hours-a-bank-closed-on-the-settlement-date",
+  "id": "rule.hours-a-bank-closed-on-the-settlement-date",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "A bank closed on the settlement date",
+  "statement": "Where the settlement date is not a banking day for one of the two banks, settlement still happens on that date for three of the four cases: a closed sending bank is credited on the date for debit items and debited on the date for credit items, and a closed receiving bank is credited on the date for credit items. The one variation is a debit item to a closed receiving bank, which is debited on the settlement date or, if that bank prefers, the next day with an explicit charge for the float. The return clock is treated differently: a receiving bank is not counted as having received an item made available to it on a day it was closed until its next banking day, so the deadline for returning it starts from there. Where an item names a settlement date that is not a banking day at all, settlement moves to the next banking day.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-operating-circular-4-2026-01-05",
+      "section": "Appendix B sections 3.2 and 3.3, on a settlement date that is not a banking day, on settlement where the sending or receiving bank is closed, and on when a closed receiving bank is treated as having received an item for the return deadline, read 2026-09-20"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.return-window-2-banking-days"
+    }
+  ],
+  "basis": {
+    "sources": "Federal Reserve Banks Operating Circular 4, effective 2026-01-05, Appendix B sections 3.2 and 3.3, read 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-01-05",
+    "effective_to": null,
+    "effective_note": "The date is the effective date of the Operating Circular 4 edition read; the provision is older than this edition. Pending and not adopted: Nacha's request for comment on the definition of the term Banking Day (a Proposed Rule whose comment period closed 23 October 2026) would, from a proposed 2027-06-18, provide in the Nacha rules that settlement goes ahead on a Banking Day even when the ODFI or RDFI is closed, which would end a closed RDFI's option to defer settling a debit (Nacha says no RDFI uses it today), while the next-day option this record describes comes from Operating Circular 4, a Reserve Bank text the proposal does not amend [Inference], so whether the Reserve Banks follow is open [Unverified until adopted].",
+    "source_edition": "Federal Reserve Banks Operating Circular 4, effective 2026-01-05, read 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Appendix B sections 3.2 and 3.3 of the 2026-01-05 edition. Supports: a closed sending bank is credited on the settlement date for debit items and debited on it for credit items; a closed receiving bank is credited on the settlement date for credit items; for debit items a closed receiving bank is debited on the settlement date or may elect a next-day debit with an explicit charge for float; a receiving bank is not treated as receiving an item made available on a day it is closed until its next banking day when the return deadline is worked out; a settlement date that is not a banking day at all moves to the next banking day."
+      }
+    ]
+  }
+}

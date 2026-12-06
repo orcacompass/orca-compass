@@ -1,0 +1,168 @@
+{
+  "uid": "paypal-dispute:CREDIT_NOT_PROCESSED",
+  "id": "CREDIT_NOT_PROCESSED",
+  "rail": "paypal-dispute",
+  "class": "ReasonCode",
+  "name": "Credit not processed",
+  "group": "consumer-dispute",
+  "summary": "The buyer says a refund or credit they were due never reached them, typically after returning goods or cancelling. It is not one of the two claim types PayPal's Purchase Protection program names (Item Not Received and Significantly Not as Described), and neither the US agreement nor the program page sets a window or process for it when filed with PayPal (channel INTERNAL). The value also labels a card chargeback or bank reversal for a missing credit (channel EXTERNAL), which the card issuer or bank decides. Either way the seller's answer is the same: show the refund, or show why none is owed.",
+  "triggers": [
+    "Buyer sent goods back or cancelled an order or service and saw no refund",
+    "Seller promised a credit or partial refund that was not issued",
+    "Buyer asked the card issuer to charge back a card-funded PayPal payment for a missing credit (arrives as EXTERNAL)"
+  ],
+  "actions": [
+    "Check dispute_channel first: INTERNAL is decided by PayPal, EXTERNAL by the card issuer or bank",
+    "If the refund was made, give its refund identifier as PROOF_OF_REFUND evidence",
+    "If no credit is owed, explain why as OTHER evidence with documents, for example the return policy or proof the item never came back",
+    "Refund through PayPal where the credit is owed; for a lost Purchase Protection claim, the US agreement counts a refund made outside PayPal only if PayPal accepts proof the buyer agreed to it [Inference: whether that rule reaches this reason is not stated]",
+    "Answer by the seller_response_due_date; a seller that misses it loses the case to the buyer"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "INTERNAL: a seller that loses PayPal's decision may appeal through PRE_ARBITRATION and then ARBITRATION within the appeal period PayPal sets. EXTERNAL: PayPal forwards the seller's response to a chargeback through the card network to the card issuer for its decision (PayPal developer guide, Disputes Overview, External disputes); whether the seller gets a further round, and how a bank reversal is answered, are [Unverified: no source read states them]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "PayPal accounts under the US User Agreement; channel INTERNAL and EXTERNAL"
+  },
+  "caveat": "Which of PayPal's processes handles this reason when the buyer files with PayPal is not stated in the agreements read; PayPal's developer guide says billing errors and duplicate charges go straight to the claim stage but does not say where a missing credit goes. Seller Protection does not list this reason.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.buyer-opens-a-dispute-with-paypal-internal"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.seller-responds"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.buyer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.seller",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.card-issuer-or-buyers-bank",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.open-a-dispute-no-window-stated-for-this-reason",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+          "section": "Internal disputes (undated, read 2026-09-19)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.seller-responds-by-the-response-due-date",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+          "section": "schema dispute, property seller_response_due_date"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.external-window-set-by-the-card-or-bank-rail"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:CANCELED_RECURRING_BILLING"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.6"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0), schemas dispute_reason, dispute_channel, dispute (seller_response_due_date); PayPal developer guide, Dispute reasons and evidence and Disputes Overview (https://developer.paypal.com/disputes/reasons-evidence.md and /overview.md, undated); PayPal's Purchase Protection Program (US), last updated 2026-01-26; PayPal User Agreement (US), last updated 2026-09-14, Impact of various purchase protection processes on sellers; PayPal's Seller Protection Program (US), 2026-01-26. Nothing is quoted. Medium because PayPal's agreements do not say how this reason is handled when filed with PayPal; the process lines rest on the developer guide.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-07",
+    "effective_to": null,
+    "effective_note": "Dated from the last push to PayPal's specification repository (2026-04-07), which holds Disputes 1.11; the served 1.12 has the same value. The US User Agreement read was last updated 2026-09-14 and the protection pages 2026-01-26. The date the value first took effect is unknown.",
+    "source_edition": "Disputes 1.11 (1.12 served); developer guide as read 2026-09-19; PayPal User Agreement (US) 2026-09-14",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Read on 2026-10-08, version 1.11. The reason enumeration lists the value with the meaning that a refund or credit was not processed for the customer, which supports the meaning. The channel enumeration supports INTERNAL (customer files with PayPal) and EXTERNAL (customer goes to the card issuer or bank). The seller response due date field supports the last action: if the merchant does not respond by that time the dispute is closed in the customer's favour."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Read on 2026-10-08. Types of disputes and How disputes work support the channel statements and the EXTERNAL retry sentence: PayPal decides an internal case, the bank or card issuer decides an external one, and PayPal passes the merchant's response through the card network to the issuer. The stages section supports the caveat that billing errors and duplicate charges are handled directly as claims while it never says where a missing credit goes. The guide says nothing on a further round after an external decision or on answering a bank reversal, so those parts stay marked unverified."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-dispute-reasons-and-evidence-2026-06-05",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Read on 2026-10-08. The section for this value supports the evidence actions: a refund identifier passed as proof of refund, and notes or documents as other evidence, with a credit due reason as the guide's own example. The record's examples of the return policy and proof that the item never came back are the record's own illustrations, not the guide's examples for this value. The actions are advice on what to submit, and the guide gives these two evidence types for the value."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-lifecycle",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Read on 2026-10-08. The claim stage supports the INTERNAL retry guidance: a merchant that does not get the decision it wants can appeal first in PRE_ARBITRATION and then in ARBITRATION, each within an appeal period. It also notes that the CHARGEBACK lifecycle stage is a PayPal claim stage, not a card chargeback, which supports the record's wording for INTERNAL cases."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Read on 2026-10-08; the page is dated 14 September 2026. Impact of various purchase protection processes on sellers supports the marked inference in the fourth action: on a lost Purchase Protection claim, the claim counts as fully resolved only if the refund is processed through PayPal or the seller gives evidence acceptable to PayPal that the buyer agreed to another resolution; whether that rule reaches a credit not processed dispute is not stated, as the record marks. A search of the agreement found no window or process for this reason when filed with PayPal."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-purchase-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Page dated 26 January 2026, read on 2026-10-08. The program applies to two claim types, Item Not Received and Significantly Not as Described, and sends unauthorised transaction claims to the agreement's liability section; a missing credit is neither, which supports the summary. Opening Disputes: Timeframes sets windows for those two types only, so the page sets no window for this reason."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-seller-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Page dated 26 January 2026, read on 2026-10-08. What's Eligible lists Unauthorized Transaction and Item Not Received claims, card chargebacks for unauthorised payments and bank reversals of bank-funded payments, and Ineligible Items and Transactions excludes Significantly Not as Described claims; no credit not processed claim appears, which supports the caveat's last sentence."
+      }
+    ]
+  }
+}

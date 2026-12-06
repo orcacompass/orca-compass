@@ -1,0 +1,74 @@
+{
+  "uid": "ca-rtr:rule.messages-receiver-answers-within-the-service-level-time",
+  "id": "rule.messages-receiver-answers-within-the-service-level-time",
+  "rail": "ca-rtr",
+  "class": "Rule",
+  "name": "The receiver's accept or reject answer is due within a time Orca does not hold",
+  "statement": "The receiving participant's accept or reject answer must reach the RTR Exchange within the response time the RTR Service Level Description sets for the pacs.002 message; Orca has not read that document, so no figure is held. An acceptance that misses that time cannot lead to a positive Payment Outcome Report, so the payment does not settle [Inference: By-law s.36(2) states only when the report must be positive].",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+      "section": "ss.8, 12, 13(a)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+      "section": "s.36(2)(a)"
+    },
+    {
+      "type": "binds",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "part_of",
+      "to": "ca-rtr:exc.receiver-reject"
+    },
+    {
+      "type": "part_of",
+      "to": "ca-rtr:exc.no-acceptance-in-time"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:rule.messages-receiver-must-take-in-and-answer-every-payment-message"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:rule.limits-response-ratio-99-5-percent"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 ss.8, 12, 13(a); By-law No. 10 s.36(2)(a), read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). Restated in Orca's own words and order; nothing is quoted. The response time itself is in the RTR Service Level Description, which Orca has not read. Written as the timing Rule each pacs.002 reject reason code points at.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Sections 8 and 12 tie the receivers answer to the response time in the Service Level Description, and section 13(a) makes a positive outcome report depend on acceptance within that time. The figure is in a document that was not read, as the record says."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Section 36(2)(a) makes a positive payment outcome report depend on an acceptance notice within the time limit; it does not itself say what follows a late acceptance, matching the marked inference."
+      }
+    ]
+  }
+}

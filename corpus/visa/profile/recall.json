@@ -1,0 +1,71 @@
+{
+  "uid": "visa:recall",
+  "id": "recall",
+  "rail": "visa",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a Visa card payment be recalled or reversed by the sending side?",
+  "statement": "The sections read give the paying side no general way to call back a Visa card payment once it has cleared [Inference: drawn from the absence of such a rule, not from a section that says so]; the cardholder's route is a dispute through the issuer, which is a claim for a ruling, not a recall. What the rules do provide are narrower correction paths: an approval can be reversed before clearing, a merchant must reverse or adjust a transaction it processed in error, a Member must reverse duplicate or wrong data, and a Member may undo its own step in a dispute within a few days.",
+  "rules": [
+    "visa:rule.recall-before-clearing",
+    "visa:rule.recall-merchant-error",
+    "visa:rule.recall-duplicate-or-wrong-data",
+    "visa:rule.recall-credit-reversals",
+    "visa:rule.recall-undoing-a-dispute-step"
+  ],
+  "exceptions": [
+    "US Region: the merchant correction and credit reversal windows are 45 calendar days for PIN-authenticated Visa Debit transactions (VR 1.7.7.3 note 1; 1.7.7.6 note 2).",
+    "Stop Payment Service: an issuer that takes part may, at the cardholder's request, place a stop instruction on card-absent transactions; this stops future authorizations rather than recalling a paid one [Inference] (VR 7.8.2.1, ID# 0030698; Glossary, Stop Payment Service, ID# 0030697). From 2026-10-24 the service rule does not apply in the LAC Region (Brazil).",
+    "Europe Region: Members processing through Visa also follow the Visa Europe Operating Regulations - Processing, which were not read (VR 1.1.1.2)."
+  ],
+  "applies_to": "Visa transactions in all Visa Regions",
+  "caveat": "A merchant refund is not a recall; it is a new credit transaction (see visa:refund). The route the rules give a cardholder who wants a cleared card payment back is through the issuer, whose tool is the dispute (see visa:return).",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:R0"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:R1"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf (7,591,762 bytes, 923 pages, PDF created 2026-04-21) and read with python3. Sections read for this record: 1.1.1.2, 1.7.7.1 to 1.7.7.6, 7.3.7.1, 7.8.2.1, 11.3.3, and the glossary entry named. The first sentence of the statement is Orca's reading from the absence of a recall rule in the sections read; the correction paths that follow are each cited to a section. Rules are cited by section and ID#; nothing is quoted, and the wording and order here are Orca's own.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Stated as the rules read in the 18 April 2026 edition; the rules cited carry their own last-updated months in their ID# footers. Visa publishes a new edition each April and October, and the next is expected in October 2026 [Inference from the edition pattern].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 in the 18 April 2026 edition, part by part. Supports the correction paths: reversal of an approval before clearing and the acquirer duty to forward it (1.7.7.1, 1.7.7.2, 7.3.7.1), the merchant duty to reverse or adjust a processed-in-error transaction within 30 days with the US 45 day PIN debit variant (1.7.7.3), member reversal of duplicate or wrong data within one business day (1.7.7.4, 1.7.7.5), the 30 day credit reversal window and its US variant (1.7.7.6), and a member undoing its own dispute step within 3 days, 1 day for an Original Credit Transaction (11.3.3). Supports the cardholder route through the issuer dispute process (11.1.2, 11.2.2, 11.2.3), the Stop Payment Service exception and its Brazil carve-out from 24 October 2026 (7.8.2.1 and the glossary entry), and the Europe processing regulations point (1.1.1.2). The opening claim that no general recall exists is an absence and is marked as the record own inference; no section read states a recall right for the paying side."
+      }
+    ]
+  }
+}

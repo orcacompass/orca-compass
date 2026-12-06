@@ -1,0 +1,77 @@
+{
+  "uid": "us-ach:mandate.corporate-debit-agreement",
+  "id": "mandate.corporate-debit-agreement",
+  "rail": "us-ach",
+  "class": "Mandate",
+  "name": "Business authorization of entries under an agreement (CCD, CTX)",
+  "summary": "A business Receiver authorizes the Originator, by agreement, to send entries to its account and agrees to be bound by the Nacha rules. The rules set no form for the agreement. A business that did not authorize a debit returns it as R29 within the ordinary window.",
+  "form": "agreement between the Originator and the business Receiver; form not set by the rules",
+  "scope": [
+    "single",
+    "recurring"
+  ],
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "us-ach:role.receiver"
+    },
+    {
+      "type": "given_to",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "authorises",
+      "to": "us-ach:txn.ccd"
+    },
+    {
+      "type": "authorises",
+      "to": "us-ach:txn.ctx"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.authorization-ccd-ctx"
+    },
+    {
+      "type": "disputed_via",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R29"
+    }
+  ],
+  "basis": {
+    "sources": "Rests on rule.authorization-ccd-ctx, whose sources are the Tompkins Bank & Trust and Nicolet National Bank Originator guides, read 2026-09-19, and on the existing us-ach:R29 record for the return. scope single and recurring is Orca's reading. [Inference]",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19; no rule change identified.",
+    "source_edition": "Nacha public documents read 2026-09-19; bank guides undated, read 2026-09-19; Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.tompkins-originating-ach-quick-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 3, the CCD section, read. Supports a CCD entry resting on an agreement between the corporate Originator and Receiver, the Originator obtaining the corporate Receiver authorization to originate entries and its agreement to be bound by the Nacha rules. The single and recurring scope is the record own reading, marked as inference."
+      },
+      {
+        "source": "us-ach:src.nicolet-ach-quick-reference-guide",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 3 and 5, the corporate authorizations text and the SEC code table, read. Supports CCD and CTX entries needing an agreement between the Originator and the company, debits and credits both being usable, and the guide stating that the rules do not define the agreement, which is the basis for the record line that no form is set. It also lists R29 with a two banking day return time frame."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 3, the RDFI code table row for R29, read. Supports a non-consumer Receiver telling its bank that an entry was not authorized, the return being R29, and the return period being the ordinary two banking days, with a later return needing ODFI agreement under R31."
+      }
+    ]
+  }
+}

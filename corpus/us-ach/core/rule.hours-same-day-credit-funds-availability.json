@@ -1,0 +1,80 @@
+{
+  "uid": "us-ach:rule.hours-same-day-credit-funds-availability",
+  "id": "rule.hours-same-day-credit-funds-availability",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "When the receiver can use a same day credit",
+  "statement": "A receiving bank has a withdrawal deadline for a Same Day ACH credit that depends on the window it came in: 13:30 local time for the first window, 17:00 local time for the second, and the end of its own processing day for the third. A bank on Atlantic time may measure against Eastern time. A bank east of the Atlantic time zone and west of the International Date Line instead has until 09:00 local time on the banking day after settlement, whichever window was used. Nothing stops a bank from releasing the money sooner.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "13:30",
+        "17:00"
+      ],
+      "timezone": "RDFI local time",
+      "on": "banking_day",
+      "text": "13:30 local (first window), 17:00 local (second window), end of processing day (third window)"
+    }
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "credit Same Day Entries"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-providing-faster-funds-availability",
+      "section": "Details and FAQs: same day credit availability and other time zones; technical note naming Article Three, Subsection 3.3.1.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-expanding-same-day-ach",
+      "section": "FAQs: funds availability for credits received in the third window"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.hours-when-the-receiver-can-use-the-money"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.settlement-same-day-settlement-clock-times"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from the public sources its sourced_from links name, each opened and read that day; the Nacha Operating Rules themselves were not consulted. Whether the rule effective 2026-09-18, which rewrote Subsection 3.3.1.1 for non same day credits, touched the same day deadlines was checked only against Nacha's page for that rule, which names no change to them [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2019-09-20",
+    "effective_to": null,
+    "effective_note": "The 13:30 first window deadline and the second window deadline date from 2019-09-20; the third window deadline from 2021-03-19.",
+    "source_edition": "Nacha public rule pages for the rules effective 2019-09-20 and 2021-03-19, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-providing-faster-funds-availability",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Details, Technical and the FAQ answers on same day credits and time zones. Supports: same day credits in the first window must be available by 1:30 p.m. RDFI local time and those in the second window by 5:00 p.m. local time; an RDFI on Atlantic Time may use Eastern Time; an RDFI east of the Atlantic Time Zone and west of the International Date Line must make a same day credit from any window available by 9:00 a.m. local time on the banking day after settlement; the rule took effect 2019-09-20 and sits in Article Three Subsection 3.3.1.2."
+      },
+      {
+        "source": "us-ach:src.nacha-expanding-same-day-ach",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the FAQ answer on funds availability for credits received in the third window. Supports: an RDFI must make third window same day credits available no later than the end of its processing day, the same end of day standard as the earlier phases, and may release funds sooner; the rule took effect 2021-03-19 and the third window settles at 6:00 p.m. ET."
+      }
+    ]
+  }
+}

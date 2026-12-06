@@ -1,0 +1,75 @@
+{
+  "uid": "blik:rule.sorbnet3-settlement-run",
+  "id": "rule.sorbnet3-settlement-run",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Settlement in SORBNET3 through PSP's auxiliary account",
+  "statement": "BLIK settles in central bank money in NBP's SORBNET3 system, with BLIK attached as an external system under SORBNET3's settlement procedure A. From PSP's clearing data PSP enters one net debit order per issuer (covering the indirect participants it settles for, and for a securing issuer its secured acquirers), then, in the same session, credits each acquirer and Mastercard with single orders from PSP's auxiliary account at NBP. Settlement is one run, completes within one business day except when the guarantee forces bilateral settlement, happens Monday to Friday except Polish public holidays, and leaves the auxiliary account at zero before and after. Issuers must manage liquidity on their NBP accounts so the run can settle.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+      "section": "§2 (definition of Rachunek Pomocniczy PSP, Rozrachunek); §7.2 a, g; §31.1; §31.4 to §31.10"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.psp"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.settlement-entity"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.code-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.cash"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.refund-to-user"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.blik-c"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.recurring"
+    },
+    {
+      "type": "see_also",
+      "to": "blik:role.nbp"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook, single-session edition approved 15 April 2026, read in Polish 2026-09-19 and stated in Orca's own words and order, §2, §7.2 a and g, and §31.1 and §31.4 to §31.10. The single-session §31.9 also mentions a technical account the definitions never define; the multi-session edition drops that sentence, and nothing here rests on it.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "Regulamin Systemu Płatności Mobilnych BLIK, single-session edition approved by the PSP Management Board on 15 April 2026, read 2026-09-19; the multi-session edition of the same date was compared by text and matches for the sections cited unless the record says otherwise",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Single-session rulebook text approved 7 July 2026, read on 2026-10-19. Supports, in the record's order: settlement runs in NBP's SORBNET3 with BLIK linked as an external system under settlement procedure A, using PSP's auxiliary account at NBP (31.1, 31.6, section 2 definitions of the auxiliary account and settlement); PSP enters one net payment order per issuer, covering indirect participants and, for a securing issuer, its secured acquirers, and in the same session credits acquirers and the cooperating scheme with single orders from the auxiliary account (31.8); settlement is one run and completes within one business day, except when the guarantee forces bilateral settlement (31.4, 31.9); it takes place Monday to Friday except Polish public holidays (31.5); the auxiliary account is at zero before and after (31.10); issuers must manage liquidity on their NBP accounts for the run (7.2 a, g)."
+      }
+    ]
+  }
+}

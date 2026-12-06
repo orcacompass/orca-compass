@@ -1,0 +1,43 @@
+{
+  "uid": "fednow:rule.return-the-return-itself-is-a-payment",
+  "id": "rule.return-the-return-itself-is-a-payment",
+  "rail": "fednow",
+  "class": "Rule",
+  "name": "The return itself is a payment",
+  "statement": "Once a pacs.004 is on its way it runs through the same processing stages as a pacs.008: the 20 second timeout clock, the receiving bank's reserved response time, the business validations, and a settlement of its own with finality. Two of those validations treat it differently. Its amount is tested against the network limit only, never against the returning participant's own lower limit, and a negative list can catch it only when the Debtor Agent element is filled in. The amount can be all of what was received or only part of it.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.fednow-service-operating-procedures-2026-04",
+      "section": "section 15.2.a, p.91, section 15.2.b Payment Return Value Limit Validation, p.92, section 15.2.d, p.96, and section 10.3 footnote 78, p.44"
+    },
+    {
+      "type": "part_of",
+      "to": "fednow:exc.payment-return"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of fednow:return by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to Operating Procedures v3.6 section 15.2.a, p.91 and section 15.2.d, p.96. Fixed 2026-10-11 by fixer F37 after reading Operating Procedures version 3.6 sections 10.3, 15.2.a, 15.2.b and 15.2.d: the claim of identical treatment is narrowed to the same processing stages, and the two validations that differ for a pacs.004 (network limit only, 15.2.b; negative list only with the Debtor Agent element, 10.3 footnote 82) are stated, matching fednow:rule.return-value-limit-on-a-return. Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out of fednow:return by the 2026-09 Orca Core migration; no rule change identified. The line's own claim is not new on the fact's date, so effective_since is recorded as long-standing; the fact carries its own date.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read sections 15.2.a, 15.2.b and 15.2.d, section 8.1 on the reserved response time, the payment timeout clock text and its 20 second figure in Appendix C, and section 10.3 with its footnote on the Debtor Agent element. Supports a payment return following the same processing stages as a customer credit transfer, network-limit-only value validation, the negative list reaching it only when the Debtor Agent element is filled in, and a return of all or part of the amount."
+      }
+    ]
+  }
+}

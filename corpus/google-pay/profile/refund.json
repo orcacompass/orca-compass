@@ -1,0 +1,77 @@
+{
+  "uid": "google-pay:refund",
+  "id": "refund",
+  "rail": "google-pay",
+  "kind": "rail-fact",
+  "facet": "refund",
+  "name": "How is money returned to a buyer after a Google Pay purchase?",
+  "statement": "The merchant is the contact. Google's help article sends a buyer who paid an outside website or app with Google Pay to that merchant's customer support, and says a refund appears on the statement of the linked payment method. Google publishes no refund route of its own for a payment to a third-party merchant, and none was found on the pages read. The terms make the sale solely between merchant and buyer, with Google not a party. [Inference: that makes a refund the merchant's act, and the merchant's own refund policy and the card network's rules govern how it reaches the card; no page read says either.] The only thing the terms say about the aftermath is a data rule: a merchant may keep using personal information the API gave it for post-transaction activities for that transaction, and a chargeback is the example the terms give. Nothing on the pages read tells a buyer that the number the merchant holds differs from the card's. In the PAN_ONLY form the API returns the card number itself.",
+  "rules": [
+    "google-pay:rule.no-wallet-refund-route",
+    "google-pay:rule.google-is-not-a-party",
+    "google-pay:rule.pan-only-is-not-a-token",
+    "google-pay:rule.personal-information-duties"
+  ],
+  "exceptions": [
+    "A device-token payment gives the merchant a device account number rather than the card number, so a refund look-up by card number can fail there in the way it does for any tokenised payment [Inference: the pages read do not discuss refunds]."
+  ],
+  "applies_to": "Google Pay used to pay a merchant with a credit, debit or prepaid card, on the web, in the two forms the API returns: a card stored as an Android device token (CRYPTOGRAM_3DS) and a card whose number itself is returned (PAN_ONLY). Not Google's stored balance or bank transfer features, not Google Pay in India, not Google Wallet passes, and not a purchase from Google itself.",
+  "caveat": "This is what the pages read say and no more; the bracketed inference in the statement and the tokenised-refund point in the exceptions rest on no page.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:refund",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:refund",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:refund",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Google Pay API Terms of Service sections 1 and 5(a); Google Pay Help 7644016 and 7643922 (Return a purchase); payment data cryptography; first read 2026-09-20, restated 2026-10-24.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Google pages saved that day. The date is the effective date the Google Pay API Terms of Service state for themselves; the developer pages carry their own last-updated dates and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Google Pay API Terms of Service, effective 2021-03-01 as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.google-pay-api-tos",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck2-sonnet-2026-10-24",
+        "notes": "Read live 2026-10-24, sections 1 and 5(a); page headed Google Pay Acceptance Terms of Service, effective 2026-10-15, a later edition than the 2021-03-01 text the record cites, and these points hold in it. Supports: sales are between merchant and buyer alone and Google is not a party; the terms name chargebacks and reversals but contain no refund mechanism; the merchant may use API personal information for the current transaction and post-transaction activity for it, chargeback being the example, unless the buyer expressly consents to more. That a refund is therefore the merchant's act, governed by the merchant's own policy and the card network's rules, is the record's bracketed inference and no page says it."
+      },
+      {
+        "source": "google-pay:src.google-pay-help-article-7643922-return-a-purchase",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck2-sonnet-2026-10-24",
+        "notes": "Read live 2026-10-24, whole article. Supports: for something bought through a non-Google website or app with Google Pay, the buyer is told to take a refund request to that merchant's customer support, and a refund then shows on the linked payment method's statement; Google products go to that product's own support; a missing or unsatisfactory order is also taken to the merchant; incomplete payments to merchants are referred to the bank. It sets out no Google-run refund route for a third-party merchant, which fits the record. It says nothing on device account numbers or on the merchant's policy or card network rules, so those stay the record's inferences."
+      },
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck2-sonnet-2026-10-24",
+        "notes": "Re-read live 2026-10-24 (page shows last updated 2026-10-16), introduction and the PAN_ONLY and CRYPTOGRAM_3DS sections. Supports: the API returns either cards consisting of a PAN or tokenised cards consisting of a device PAN with cryptograms; the PAN_ONLY example carries a full card number and expiry and no cryptogram; the CRYPTOGRAM_3DS form adds a cryptogram and an ECI indicator for Android device-token transactions. The page does not discuss refunds, so the tokenised-refund-lookup point in exceptions stays an inference."
+      },
+      {
+        "source": "google-pay:src.help-dispute-7644016",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck2-sonnet-2026-10-24",
+        "notes": "Re-read live 2026-10-24, whole article. Supports: the cancel and refund routes it lists (Google Play, YouTube, Google subscriptions, other Google products) concern Google's own sales; for payments to other stores it sends the user to the store first and, for suspected fraud on a charge, to the bank or card provider; it describes no Google-run refund route for a card payment to a third-party merchant and nothing that tells a buyer the merchant-held number differs from the card number."
+      }
+    ]
+  }
+}

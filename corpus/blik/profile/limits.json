@@ -1,0 +1,73 @@
+{
+  "uid": "blik:limits",
+  "id": "limits",
+  "rail": "blik",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What amount limits apply to a BLIK payment?",
+  "statement": "The scheme has a per-transaction limit, and PSP rejects anything above it, but the figure is in the non-public Technical Specification. In practice each bank sets its users' amount and count limits, and PSP's FAQ says payments and withdrawals above 50 PLN also need the user's PIN unless the bank lets users manage that. PSP also stops payments flagged by its fraud monitoring and payments to listed illegal gambling domains. A phone transfer over Express Elixir may not exceed 100,000 PLN.",
+  "rules": [
+    "blik:rule.per-transaction-limit-unpublished",
+    "blik:rule.issuer-set-limits",
+    "blik:rule.pin-above-50-pln",
+    "blik:rule.psp-fraud-and-gambling-rejection",
+    "blik:rule.express-elixir-p2p-limit"
+  ],
+  "exceptions": [
+    "The 50 PLN PIN threshold is from PSP's consumer FAQ and may be a bank practice rather than a scheme rule [Unverified]."
+  ],
+  "applies_to": "BLIK in Poland, in PLN: code payments, cash, refunds to the user, contactless BLIK-C, phone transfers and transfer requests, and recurring payments, among PSP's participants",
+  "caveat": "No public source gives the scheme limit; a figure quoted by a processor or bank is that party's statement.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "blik:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook §5.1 q, §13 and §14; BLIK FAQ; Express Elixir rulebook 1.91 definitions 14, 15 and 36; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-15",
+    "effective_to": null,
+    "effective_note": "The date is the approval date of the rulebook edition read; the provisions are older and when they first applied is [Unverified].",
+    "source_edition": "BLIK rulebook single-session and multi-session editions approved 15 April 2026; BLIK FAQ and recurring payments pages; Express Elixir rulebook 1.91; Stripe and Adyen BLIK pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Rulebook text approved 7 July 2026, read in full on 2026-10-19 apart from the personal-data chapter (the URL no longer serves the 15 April 2026 text; the sections cited here are numbered the same). Supports, in the record's order: a per-transaction limit that the Technical Specification sets (13) with PSP rejecting anything above it (14.1); PSP also stopping transactions flagged by its fraud monitoring (14.2) and payments to domains on the illegal gambling register (14.3). The rulebook gives no figure for the scheme limit."
+      },
+      {
+        "source": "blik:src.kir-express-elixir-rulebook-1-91",
+        "checked_on": "2026-09-19",
+        "checked_by": "blik-validator-2026-09-19",
+        "notes": "Confirms the 100,000 PLN Express Elixir system transaction limit applying to phone transfers routed with the MP2P order code."
+      },
+      {
+        "source": "blik:src.blik-faq",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "FAQ page read on 2026-10-19. Supports banks setting users amount and count limits individually, and the PIN requirement above 50 PLN for cash withdrawals, online payments and in-store payments unless the bank lets customers manage that limit. The record already flags the 50 PLN threshold as possibly a bank practice, and the FAQ does not say which it is."
+      },
+      {
+        "source": "blik:src.regulamin-systemu-express-elixir-wersja-1-92",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Express Elixir rulebook version 1.92 (in force from 1 October 2026 according to its own history table; read on 2026-10-19; it follows version 1.91 which the record's edition fields still name). Definition 36 sets the system limit for payment orders with the phone transfer code at 100,000 PLN, and section 15 has the system reject orders above it. Definition 15 ties that code to the alias database, which fits the record's use for phone transfers."
+      },
+      {
+        "source": "blik:src.blik-documentation-page-dokumentacja",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Documentation page of PSP read on 2026-10-19. It offers no rulebook annex, so it agrees with the record saying the Technical Specification holding the limit figure is not published; an observation about this page on this date."
+      }
+    ]
+  }
+}

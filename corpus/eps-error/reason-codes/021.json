@@ -1,0 +1,95 @@
+{
+  "uid": "eps-error:021",
+  "id": "021",
+  "rail": "eps-error",
+  "class": "ReasonCode",
+  "name": "Transaction not completed yet",
+  "group": "administrative",
+  "summary": "At the time of a confirmation status request the payment was still in progress, so the Scheme Operator has no final status to report yet.",
+  "triggers": [
+    "Confirmation status request sent while the buyer is still in online banking or the bank has not yet confirmed"
+  ],
+  "actions": [
+    "Merchant: ask again later, within 42 days of processing, and do not treat the payment as failed or start a second one meanwhile"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Later: ask again once the payment has had time to finish."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in. 021 is also a status reason (payment still ongoing) and a refund error (original payment not completed).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.error-response",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (general error table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (error table for messages from the SO)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.status-request-42-days"
+    },
+    {
+      "type": "see_also",
+      "to": "eps-status-reason:021"
+    },
+    {
+      "type": "see_also",
+      "to": "eps-refund-error:021"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the general error table in section 4.10, the Scheme Operator's table in section 4.10 (which say who may send it). Meaning in Orca's own words; triggers, actions and retry guidance are Orca's reading of the workflow in section 7.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 from the downloaded PDF: sections 4.10, 6.12, 6.13. Supports, in the record's order: 021 is a not-completed code that only the Scheme Operator list carries (absent from the debtor bank lists); the SO list ties it to a confirmation status request that arrived while the transaction was still running; 6.12 says a merchant uses the status request later when delivery of the confirmation to it failed. The guideline gives no day limit; the 42 day window in the action rests on the separate technical sheet (version 1.8), cited on this record as a second source. That the buyer may still be in online banking and the advice not to treat the payment as failed or start another are Orca's reading."
+      },
+      {
+        "source": "eps-error:src.eps-ems-eid-technisches-beiblatt-version-1-8",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22 from the downloaded PDF (7 pages, version 1.8, November 2025, matching eps version 2.7): section 6.2.1. Supports the time part of the record's action: from eps version 2.6 a merchant can ask for the status of a payment up to 42 days after it was processed, and up to version 2.5 no such request exists. Does not speak to what code 021 means; the meaning is supported by the implementation guideline."
+      }
+    ]
+  }
+}

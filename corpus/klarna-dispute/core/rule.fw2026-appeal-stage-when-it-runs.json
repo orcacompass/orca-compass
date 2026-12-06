@@ -1,0 +1,84 @@
+{
+  "uid": "klarna-dispute:rule.fw2026-appeal-stage-when-it-runs",
+  "id": "rule.fw2026-appeal-stage-when-it-runs",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "FRAMEWORK_2026: once Klarna's appeal stage runs, a lost preliminary decision may be appealed within 10 days",
+  "statement": "Klarna is adding an appeal stage to FRAMEWORK_2026. When it runs, a preliminary decision against the merchant moves the dispute to PRE_ARBITRATION instead of closing it; the merchant may accept or appeal within 10 days, and doing nothing makes the preliminary decision final. Klarna decides which losses can be appealed and offers an appeal only where the merchant's evidence in INITIATED included everything requested. An appeal sends the case to ARBITRATION, a final review of the evidence already on file by Klarna's own team, indicated at about 14 days. A lost appeal costs the merchant a non-refundable appeal fee when the dispute closes; a successful appeal costs nothing. The stage applies only to disputes opened on or after its start; before that, a dispute goes from REPRESENTMENT straight to CLOSED with no appeal. Klarna's migration guide gives two different start dates for the stage, so this record states none (conflict register: klarna-appeal-workflow-start-date).",
+  "rests_on": "guidance",
+  "parameters": {
+    "time_window": {
+      "count": 10,
+      "unit": "calendar_day",
+      "from": "determination",
+      "actor": "klarna-dispute:role.merchant",
+      "text": "10 days from Klarna's preliminary decision to accept or appeal [Inference: calendar days; Klarna says days]"
+    }
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "FRAMEWORK_2026 disputes opened on or after the appeal stage's start"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "PRE_ARBITRATION; ARBITRATION; Timelines"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Appeal endpoint (V4 only); Key onboarding dates; Phased feature rollout"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "operation appeal; PaymentDisputeAppealResponse"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna Disputes lifecycle, migration guide and V4 API, read 2026-10-25. Restated. The start date is deliberately not stated while the conflict is open.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not stated: Klarna's migration guide gives two start dates (conflict register: klarna-appeal-workflow-start-date)",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25. The appeal stage had not started for any dispute on that date under either of the two start dates Klarna's migration guide gives; the record states neither until the conflict is settled.",
+    "source_edition": "Klarna, Disputes lifecycle (V4); undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25; Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "PRE_ARBITRATION and ARBITRATION sections and timelines support PRE_ARBITRATION after a lost preliminary decision, the 10 day window to accept or appeal, finality if nothing is done, the appeal offered only where the first evidence answered everything requested, the non-refundable appeal fee on a lost appeal and none on a win, and about 14 days of review by Klarna's own team on the evidence on file."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Appeal endpoint section supports the stage applying only to disputes opened on or after its start and a direct move from REPRESENTMENT to CLOSED before then. The page gives two start dates and the record states neither."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "State definitions and the appeal operation support PRE_ARBITRATION offering accept or challenge and ARBITRATION being a final review by Klarna."
+      }
+    ]
+  }
+}

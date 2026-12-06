@@ -1,0 +1,90 @@
+{
+  "uid": "sepa-sct-inst:hours",
+  "id": "hours",
+  "rail": "sepa-sct-inst",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When is the rail open, and what clock do its deadlines run on?",
+  "statement": "SCT Inst has no cut-off and is built to run around the clock on every calendar day, with room only for short, foreseeable, announced maintenance downtime and for the limits of the channel a customer uses (EPC004-16 2025 v1.2, section 4.2.2 with footnote 14). The payment is measured in seconds from a stamp the originator PSP puts on the transaction: 5 seconds to a confirmation, 7 to the hard cut, 9 for the answer to be back with the sending PSP, 10 before that PSP has to release the money it was holding. Banking Business Days still exist here, but only in the two request procedures that come after a completed payment, the Recall and the Request for Recall by the Originator.",
+  "rules": [
+    "sepa-sct-inst:rule.hours-open-all-the-time",
+    "sepa-sct-inst:rule.hours-what-may-close",
+    "sepa-sct-inst:rule.hours-where-the-always-open-duty-comes-from",
+    "sepa-sct-inst:rule.hours-the-clock-that-matters",
+    "sepa-sct-inst:rule.hours-the-four-second-marks",
+    "sepa-sct-inst:rule.hours-where-the-ten-seconds-come-from",
+    "sepa-sct-inst:rule.hours-where-banking-business-days-survive",
+    "sepa-sct-inst:rule.hours-a-future-dated-instant-payment",
+    "sepa-sct-inst:rule.hours-the-investigation-procedure-has-no-clock"
+  ],
+  "exceptions": [
+    "Pairs or groups of Participants may agree to beat the 5 second target and the 7 second cut. Whatever they agree binds only them (EPC004-16 2025 v1.1, section 4.2.3 B and C).",
+    "The round-the-clock promise carries a maintenance carve-out: planned downtime is tolerated where it is both foreseeable and short and customers have been told in advance (EPC004-16 2025 v1.2, section 4.2.2 footnote 14).",
+    "The initiation channel qualifies the round-the-clock promise. A channel that is not itself always open, a branch counter for instance, does not make the scheme closed (EPC004-16 2025 v1.1, sections 2.2 and 4.2.2, with the chapter 7 definition of Payment Initiation Channel).",
+    "Law moves the time of receipt in three cases: a paper order counts from when the payer's PSP keyed it into its systems, an order inside a package counts from when the PSP split the package, and an order off a non-euro account counts from when the amount was converted (Regulation (EU) No 260/2012 as amended, Article 5a(3)(a), (b) and (c)).",
+    "T2 days are named but not listed. Which calendar days are closed has to come from the Eurosystem. [Unverified: no Eurosystem calendar was read for this record.]",
+    "Central banks acting commercially may limit their instant sending hours to the hours in which they send ordinary transfers. A PSP in a non-euro Member State may, with its supervisor's prior permission granted on its euro liquidity, decline to send above a per transaction limit outside its own hours, and that limit cannot be set below EUR 25 000 (Regulation (EU) No 260/2012 as amended, Article 5a(2))."
+  ],
+  "applies_to": "the timing of SEPA Instant Credit Transfers, of the Rejects that stop them, and of the Recalls and Requests for Recall that follow them",
+  "caveat": "Do not carry SEPA Credit Transfer (SCT) habits across. There is no cut-off, no value date to argue about and no business day in the payment flow, so an SCT Inst sent at 02:00 on 25 December is a normal payment. But the moment the payment is over and someone wants the money back, the scheme switches clocks, though not wholly to business days. Banking Business Days, which the rulebook equates with T2 days (chapter 7), set the 10-day window for a Recall on the Duplicate-sending or Technical-problems grounds and the 15-day period the Beneficiary PSP has to answer a Recall or a Request for Recall. The window for a Recall on the fraud ground, and the whole window for a Request for Recall by the Originator, run in months instead: 13, counted from the execution date for the Recall and from the debit date for the Request for Recall (EPC004-16 2025 v1.2, sections 4.3.2.2 and 4.3.2.3, PR-03 step 1). [Unverified: which calendar days T2 is closed was not read from a Eurosystem source, so whether a given 25 December stops that clock is not established here.]",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "EPC004-16 SEPA Instant Credit Transfer Scheme Rulebook 2025 version 1.1 (effective 2025-10-05, marked Public), read for this record: sections 2.2 with footnote 10, 4.2.1, 4.2.2 with footnote 14, 4.2.3 A to D, 4.3.2.2, 4.3.2.3, 4.4, 4.6.1 (AT-T056), 5.3, chapter 7 (Banking Business Day, Calendar Day, Payment Initiation Channel, Time of Receipt, Instant(ly), Immediate(ly)), Annex IV entries for sections 2.2 and 4.2.3. Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886, Articles 5a(1) to 5a(5) and 11(1c), read on EUR-Lex for this record.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT Inst rulebook was issued and took effect on 2025-10-05. The second marks changed in this edition: the target execution time went from 10 seconds to 5, the hard time-out from 20 seconds to 7, and the originator PSP's deadline for receiving the confirmation from the 25th second to the 9th, all to fit the 10 seconds the amended SEPA Regulation allows (Annex IV, entries for section 4.2.3 B and C). Any account of SCT Inst timing that still says 10 seconds target or 20 seconds time-out is describing the 2023 rulebook. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC004-16 SCT Inst Scheme Rulebook 2025 version 1.2 (2026-09-30); Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms 24 hours a day, all calendar days of the year availability with footnote 10's planned-and-announced-outage qualifier (2.2), no cut-off (4.2.2), the AT-T056 time-of-receipt stamp at millisecond-or-finer precision (4.2.1, 4.2.3 A, 4.6.1), the 5/7/9/10 second marks (4.2.3 B, C, D), Banking Business Day as a T2 day governing only Recall and RFRO with the same 10 day/13 month/15 day figures already confirmed for the recall fact (chapter 7, 4.3.2.2, 4.3.2.3), and the uncapped, undeadlined status investigation procedure from the ninth second (4.2.3 D, 4.4). Does not independently confirm Regulation 260/2012 Article 5a(1), 5a(3), 5a(4)(c), 5a(5) or 11(1c) as amended by 2024/886; EUR-Lex remains unreachable."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read sections 2.2 with footnote 10, 4.2.2 with footnote 14, 4.2.3 A to D, 4.3.2.2, 4.3.2.3 with PR-03 step 1, 4.4, and the chapter 7 entries for Banking Business Day and Payment Initiation Channel. Supports the statement and exceptions that rest on the rulebook: round-the-clock availability with no cut-off, subject to announced short maintenance and the initiation channel; the 5, 7, 9 and 10 second marks and the bilateral freedom to beat the first two; Banking Business Days confined to Recall and RFRO, equal to T2 days, with no list of T2 days in the rulebook; and the caveat's split of clocks, where the 10 day Recall window and the 15 day answer period count in Banking Business Days while the fraud Recall and the whole RFRO window run 13 months, from the execution date for a Recall and the debit date for an RFRO. The record's Unverified marker on which days T2 is closed matches the text."
+      },
+      {
+        "source": "sepa-sct-inst:src.regulation-260-2012-consolidated-2024-04-08",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read Articles 5a(2), 5a(3)(a) to (c) and 5a(4)(d) in the saved consolidated text of 2024-04-08. Supports the exceptions on three legal shifts of the time of receipt (non-electronic order, package order, non-euro account), the central bank hours limit, and the non-euro Member State per-transaction limit that cannot be set below EUR 25 000 with prior permission; and the same-day credit value date behind the caveat's remark about value dates."
+      }
+    ]
+  }
+}

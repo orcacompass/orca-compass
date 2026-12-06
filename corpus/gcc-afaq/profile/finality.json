@@ -1,0 +1,86 @@
+{
+  "uid": "gcc-afaq:finality",
+  "id": "finality",
+  "rail": "gcc-afaq",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does an AFAQ payment become final, and can it be reversed?",
+  "statement": "For a Saudi direct participant, SAMA's AFAQ rules fix the moment of finality at the debit of the sending participant's account: from then on the payment is final and irrevocable, and the sender can neither cancel nor recall it. Under the model SAMA uses, the debit to the sender and the credit on the receiving side are booked together in the AFAQ Central Component, so there is no gap between them. Two layers must be kept apart. Between banks, each payment settles gross and final as it is booked; between the six central banks, the day's positions are netted and settled once, at the end of the day. Money can still come back after finality, but only as a separate return payment, never by unwinding the original.",
+  "rules": [
+    "gcc-afaq:rule.finality-final-at-debit-with-no-cancellation-or-recall",
+    "gcc-afaq:rule.finality-debit-and-credit-post-together",
+    "gcc-afaq:rule.finality-the-operators-description",
+    "gcc-afaq:rule.finality-completion-on-the-receiving-side",
+    "gcc-afaq:rule.finality-central-bank-layer"
+  ],
+  "exceptions": [
+    "A payment the Central Component cannot deliver to the receiving country's gateway by the end of the day is sent back to the sender automatically as a return payment; the original debit is not undone (OR 42068309 section 5.1 item 8).",
+    "A receiving participant that cannot credit the beneficiary returns the funds as a new return payment, normally within two joint business days (OR 42068309 sections 7.8 and 7.9).",
+    "Participants in the other five GCC countries book through their own central bank's domestic RTGS, whose rules on finality were not read; the moment may be described differently there.",
+    "Whether any GCC law designates AFAQ as a system whose finality is protected in insolvency was not found."
+  ],
+  "applies_to": "AFAQ cross-currency payments sent or received by Saudi direct participants under SAMA's Country Specific Model; the operator statement covers the system as a whole",
+  "caveat": "Do not call AFAQ a net or deferred settlement system: participant payments settle gross and final one by one, and only the central banks net at day end. And do not read 'final' as 'the money cannot come back'; returns are a separate payment.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:return"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ13"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA rulebook portal, English page read 2026-09-18: Operating Rules for Cross Currency Payments using AFAQ Service, circular 42068309 (2021-05-05), sections 4.1.7, 4.2, 5.1, 7.3 to 7.5, 7.8, 7.9, 7.13 and 7.14. The portal says its pages carry no legal effect, so the class is public_primary. Gulf Payments Company pages read 2026-09-18: Our Services, Working Hours and Official Holidays, and the 2023 interview reprint. The GPC Operating Rules and Regulations were not used. Nothing is quoted. Medium because the SAMA text is a non-authoritative portal copy and GCC-wide statements rest on operator pages. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail lines The moment of finality, Debit and credit post together, The operator's description, Completion on the receiving side and Central bank layer tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The lines on finality at debit in the finality, recall and refund facts, which cite the same two sections for the same claim, now carry one wording. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "Dated from SAMA circular 42068309 (2021-05-05, 1442-09-24 H), In-Force with no later version shown on 2026-09-18. SAMA's pilot phase for AFAQ began on 2021-04-19 under its charging policy.",
+    "source_edition": "OR 42068309 (2021-05-05); GPC pages as read 2026-09-18",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Circular 42068309, English portal page, re-read against the restated lines. Sections 7.13 and 7.14 support the shared rule and the statement: final and irrevocable once the sending participant account is debited, with no cancellation or recall afterwards. Sections 4.1.7, 4.2 and 7.3 support the Country Specific Model booking: the Central Component performs the domestic RTGS functions for SAMA, and the entries of both payment messages post at the same time, with the sending participant settlement account debited against the receiving country central bank shadow account on a payment out of Saudi Arabia and the receiving participant account credited on a payment in. On a payment out, the beneficiary side credit happens in the receiving country domestic RTGS (sections 7.4 and 7.5), so the receiving side credit booked together with the debit is the central bank leg inside the Central Component. Section 5.1 items 8 to 11 support the end-of-day return of undeliverable payments and the net settlement among central banks after reporting, reconciliation and confirmation. Section 7.3 supports a refused payment coming back as a return payment, and sections 7.8 and 7.9 the return after finality."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-interview-reprint-2023-06-19",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Interview reprint dated 19 June 2023 read. It supports the operator description line: a payment or transfer is final upon the debit and the corresponding credit entry in the accounts the central banks provide, and settlement runs over the Inter-NCB primary accounts with shadow postings in the Central Component."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-our-services-page",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "GPC Our Services page read in full. The AFAQ System Business Model paragraph presents same day settlement finality and irrevocability as an advantage of the system, supporting the first half of the operator description line."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-working-hours-and-official-holidays-page",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Business Day Timetable read: a reporting, reconciliation and confirmation block from 15:00 to 15:30, in which central banks reconcile statements and net position reports and confirm net positions, followed by a net settlement window from 15:30 to 16:00. This supports the central bank layer line."
+      }
+    ]
+  }
+}

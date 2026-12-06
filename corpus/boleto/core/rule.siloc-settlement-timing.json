@@ -1,0 +1,75 @@
+{
+  "uid": "boleto:rule.siloc-settlement-timing",
+  "id": "rule.siloc-settlement-timing",
+  "rail": "boleto",
+  "class": "Rule",
+  "name": "SILOC settles boletos in two cycles: 16:10 the same business day, 08:20 the next",
+  "statement": "Núclea's SILOC rulebook gives boleto settlement two cycles on a business day. Money reaches the institutions in net credit at 08:20 in the first cycle and at 16:10 in the second, transferred over the STR out of Núclea's own settlement account at the BCB. Each transfer is preceded by Núclea asking the institutions in net debit to fund their positions, at 07:00 for the first cycle and 15:20 for the second, and by a deposit window that closes at 08:00 and 15:50. Núclea's SILOC manual of operations says which day's payments each cycle carries. The afternoon cycle settles on the same date its payments were processed: its last partial clearing result goes out at 15:00 and the final one by 15:05, and the money moves at 16:10. The morning cycle settles on the business day after processing: its partial clearing result goes out by 01:00 (02:00 after a national holiday) and its final one by 05:10, ahead of the 08:20 transfer. So a boleto on the netting route settles the same day when its payment is processed in time for the afternoon cycle, and the next business day morning otherwise. The exact clock time at which a payment stops counting for the afternoon cycle is left by the manual to a separate SILOC processing manual, which Orca has not read; that the afternoon partials close at about 15:00 is [Inference] from the clearing timetable.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "08:20",
+        "16:10"
+      ],
+      "timezone": "America/Sao_Paulo",
+      "on": "business_day",
+      "text": "net credits reach participants at 08:20 in the first cycle and 16:10 in the second; the rulebook states no time zone, and the STR runs on Brasília time [Inference]"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.nuclea-siloc-regulamento",
+      "section": "art. 14, the boleto funds transfer stage table; arts. 8, 9, 13 and 38 on the stages and where their routines and deadlines sit"
+    },
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.nuclea-siloc-manual-operacoes",
+      "section": "section 11.1, the boleto (Cobrança) settlement cycle and its stages, and 11.1.1, the timetable split between the settlement stages that fall on the next business day and those on the date of processing (pp. 20 to 25)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.nuclea-siloc",
+      "section": "Formas de Liquidação"
+    },
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.nuclea-pfmi-report-v4",
+      "section": "principle 8, KC 2 (p. 17)"
+    },
+    {
+      "type": "binds",
+      "to": "boleto:role.nuclea"
+    }
+  ],
+  "basis": {
+    "sources": "Núclea SILOC operating rulebook, edition 02.01.2026, arts. 8, 9, 13, 14 and 38, read 2026-09-20; Núclea SILOC manual of operations MAPX-OP002-2004, version 31.0, sections 11.1 and 11.1.1, read 2026-09-22; Núclea SILOC page and PFMI report v4, read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-01-02",
+    "effective_to": null,
+    "effective_note": "Redrafted 2026-09-20 from Núclea's SILOC operating rulebook, which art. 45 puts in force on publication and whose version control table dates version 4.0 to 2026-01-02. That version records the removal of Tecban and adjustments to the clearing process, so the cycle times may have moved with it and earlier times were not compared [Unverified]. Redrafted again 2026-09-22 from the SILOC manual of operations, version 31.0, in force from 2026-01-12, which settles the day each cycle falls on (conflict boleto-siloc-settlement-day).",
+    "source_edition": "Regulamento Operacional do SILOC, version 4.0, dated 02.01.2026, read 2026-09-20; Núclea SILOC product page, live page with a footer dated 2025, read 2026-09-19; Núclea, Relatório Divulgação PFMI CPSS-IOSCO, version 4 (2026 self-assessment, valid to 2028-07-10), read 2026-09-19; Manual de Operações do SILOC MAPX-OP002-2004, version 31.0, in force 2026-01-12 to 2028-01-12, read 2026-09-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.nuclea-siloc-regulamento",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 in the live 22-page PDF, which is version 5.0 of 2026-10-14; per its version table the change since version 4.0 is limited to wording in art. 31 item g, so the cycle provisions are as in the edition the record names. Art. 14 supports the two boleto cycles on a business day, the request to net debtors to fund at 07:00 and 15:20, the deposit windows ending 08:00 and 15:50, and the transfer to net creditors at 08:20 and 16:10. Art. 9 supports the transfer running through the STR from the clearing house settlement account at the BCB reserved for SILOC. Arts. 8, 13 and 38 support leaving the routines and deadlines of the processing and clearing stages to the manuals."
+      },
+      {
+        "source": "boleto:src.nuclea-siloc-manual-operacoes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 in the live 53-page PDF, version 31.0, in force 2026-01-12 to 2028-01-12 by its header. Section 11.1 supports the first cycle clearing results (partial result by 01:00, or 02:00 after a national holiday, and final result by 05:10) and the second cycle results (partial at 15:00 and final by 15:05), and leaves the detail of the processing and clearing stage to a separate SILOC processing manual. Section 11.1 and the timetable in 11.1.1 support the 07:00 to 08:00 deposit window and 08:20 transfer on the business day after processing, and the 15:20 to 15:50 window and 16:10 transfer on the date of processing. The 15:00 closing of afternoon partials remains the record marked inference."
+      }
+    ]
+  }
+}

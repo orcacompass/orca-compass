@@ -1,0 +1,173 @@
+{
+  "uid": "us-ach:R05",
+  "id": "R05",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Unauthorized debit to consumer account using corporate SEC code",
+  "group": "authorization",
+  "summary": "You sent a corporate debit, CCD or CTX, against an account the RDFI holds as a consumer account, and the consumer has stated it was not authorized.",
+  "triggers": [
+    "Sole proprietor or contractor gave you a personal checking account for a business relationship",
+    "System defaults every debit to CCD without classifying the receiver",
+    "Business account was converted to a consumer account and your records never caught up",
+    "Deliberate use of a corporate SEC code to avoid consumer authorization requirements"
+  ],
+  "actions": [
+    "[Inference] Read the code as a signal that the receiver's account was held as a consumer account when a corporate SEC code was used; the sources read define the code this way but do not say how consumer protections attach",
+    "Audit how your system assigns SEC codes. If classification is a default rather than a decision, you will keep generating these",
+    "Use PPD for prearranged consumer debits, WEB for internet-authorized, TEL for telephone-authorized",
+    "Handle this as a compliance event with a written record, not as a failed collection"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not retry. Re-presenting a debit the consumer has declared unauthorized compounds the problem. Reclassify the receiver, obtain authorization appropriate to a consumer account, and originate fresh."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "consumer",
+    "transaction_types": [
+      "us-ach:txn.ccd",
+      "us-ach:txn.ctx"
+    ],
+    "excludes": [],
+    "text": "CCD, CTX to a consumer account"
+  },
+  "caveat": "CBS Bank's return table gives R05 a 60 calendar day window and a Written Statement of Unauthorized Debit requirement, where most codes there carry a two banking day window and no statement. First Hawaiian Bank's table also gives 60 calendar days, and Jefferson Bank's guide says a written statement is required. Nacha's page on telling unauthorized return reasons apart covers R10, R11 and R29 and does not mention R05. None of these sources says why R05 is treated this way.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.written-statement-of-unauthorized-debit",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.no-reinitiation-without-new-authorization"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.unauthorized-return-rate-threshold"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.ccd",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.ctx",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "concerns",
+      "to": "us-ach:mandate.consumer-debit-authorization"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R07"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R10"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R29"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank ACH return reason codes (March 2025), First Hawaiian Bank return reason codes and Jefferson Bank Obligations of Originators (March 2022) for the definition, window and written statement. Nacha Operating Rules not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2015-09-18",
+    "effective_to": null,
+    "effective_note": "Unauthorized return rate reduced to 0.5% effective 2015-09-18. Code definition is long-standing.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return table (R05 row) and its lead paragraph read. Supports the meaning (a CCD or CTX entry reached a consumer account without the receiver authorizing it), the 60 calendar day return time frame the caveat attributes to this bank, and that a returned entry other than R01 or R09 may not be sent again. Does not address the written statement or the rate thresholds."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return table (R05 row), the two banking day footnote and the sixty calendar day footnote read. Supports the meaning (CCD or CTX debit sent to a consumer account and not authorized by the consumer), consumer account only, the 60 calendar day deadline with a written statement required, and the contrast that most codes in the table carry a two banking day deadline and no statement. Does not address the rate thresholds."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return reason code list (R05 entry), the reinitiation section and the standard entry class table (PPD, TEL, WEB rows) read. Supports the meaning (CCD or CTX debit to a consumer account not authorized by the receiver), that a written statement is required, the bar on reinitiating anything other than funds-related returns, and the consumer debit uses of PPD, TEL and WEB named in the actions. Does not address the 60 day window or the rate thresholds."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Unauthorized return threshold section, the inquiry process section and the reinitiation section read. Supports that R05 is among the codes counted toward the unauthorized return rate (0.5 percent from 2015-09-18, the record effective date), that the 15 percent overall level covers returns for any reason except RCK, and that an unauthorized entry must never be reinitiated, which backs the do-not-retry stance. Does not address the return window."
+      },
+      {
+        "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Page read in full. Supports the caveat statement about this page: it sets out the R10, R11 and R29 definitions and uses, names CCD and CTX debits to consumer accounts nowhere, and gives no reason for R05 treatment. Does not address the R05 return window or the written statement."
+      }
+    ]
+  }
+}

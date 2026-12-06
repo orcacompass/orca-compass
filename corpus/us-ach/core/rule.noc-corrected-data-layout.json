@@ -1,0 +1,65 @@
+{
+  "uid": "us-ach:rule.noc-corrected-data-layout",
+  "id": "rule.noc-corrected-data-layout",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Where the corrected data sits in an NOC",
+  "statement": "Each value in the corrected data field of an NOC is left justified at a fixed start position, and the gaps between values are spaces. The routing number is always 9 digits including the check digit. Where both are sent, C03 puts the account number from position 13 after three spaces, C06 puts the transaction code at positions 21 and 22 after an account number of up to 17 positions, and C07 packs routing number, account number and transaction code into positions 1 to 9, 10 to 26 and 27 to 28. C01 uses the first 17 positions, C05 the first 2. C13 carries no corrected data.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cor"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+      "section": "NOC codes, description column"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+      "section": "NOC reason codes, pages 15 and 16"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "Notifications of Change, change field entry procedures"
+    }
+  ],
+  "basis": {
+    "sources": "Commerce Bank code table (2022) gives every position; Jefferson Bank (March 2022) and CBS Bank (March 2025) agree for C01, C06 and C07 and describe C02, C03 and C05 as change fields. Read 2026-09-19. For C08 and C09 the sources give different field lengths, so they are left out. The record format itself is in the paid rulebook and was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notification of Change code table read. Supports the field positions for C01 (first 17), C03 (routing in the first 9, account from position 13, spaces between), C05 (first 2), C06 (account in first 17, transaction code at 21 and 22, spaces between) and C07 (routing 1 to 9, account 10 to 26, transaction code 27 and 28), and the nine-digit routing number with check digit."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "NOC reason code list on pages 15 and 16 read. Supports the left-justified placement of the corrected value for C01 within the first 17 positions, the nine-position routing number with check digit for C02, and the C06 and C07 positions for the account number and transaction code."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notifications of Change table read. Supports the C01 position in the first 17, the C06 transaction code at positions 21 and 22 with spaces between, and that C13 leaves the change fields blank, so the closing point that C13 carries no corrected data holds."
+      }
+    ]
+  }
+}

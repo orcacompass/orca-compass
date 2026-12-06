@@ -1,0 +1,86 @@
+{
+  "uid": "sepa-sdd-core:settlement",
+  "id": "settlement",
+  "rail": "sepa-sdd-core",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "Who settles a Core collection, in what money, and when is settlement complete?",
+  "statement": "The scheme settles nothing and says almost nothing about how settlement works, on purpose. The EPC writes one rulebook; each participant buys clearing and settlement from whichever CSM it prefers. So the settlement model, the settlement asset, the cycle and the intraday cut-offs on any given Core collection come from that CSM, not from the EPC. What the rulebook does pin down is which day settlement is expected, that the inter-PSP leg is always in euro, that money going back defaults to the CSM that handled the original collection unless the participants agree another route, and that a Refund carries interest compensation with it.",
+  "rules": [
+    "sepa-sdd-core:rule.settlement-the-scheme-is-deliberately-separate-from-the",
+    "sepa-sdd-core:rule.settlement-what-the-csm-is-responsible-for",
+    "sepa-sdd-core:rule.settlement-a-csm-is-not-necessarily-one-entity-and-need-not",
+    "sepa-sdd-core:rule.settlement-the-expected-settlement-date",
+    "sepa-sdd-core:rule.settlement-settlement-currency",
+    "sepa-sdd-core:rule.settlement-money-coming-back-goes-the-same-way-it-came",
+    "sepa-sdd-core:rule.settlement-how-a-return-settles",
+    "sepa-sdd-core:rule.settlement-how-a-refund-settles-and-what-rides-with-it",
+    "sepa-sdd-core:rule.settlement-how-refund-compensation-is-calculated",
+    "sepa-sdd-core:rule.settlement-cut-off-times-are-not-scheme-rules",
+    "sepa-sdd-core:rule.settlement-interchange-fees-on-this-rail"
+  ],
+  "exceptions": [
+    "The rulebook is silent on when settlement becomes final in the sense of Directive 98/26/EC, because that turns on whether the CSM in use is a designated system; no CSM document was read for this record [Unverified].",
+    "Where both accounts sit at the same institution or inside one group, the CSM can be an internal arrangement and nothing settles externally at all (section 3.1).",
+    "When the creditor is credited for a collection is outside the scheme (section 4.3.4), and so is when the Creditor PSP debits the creditor for a Refund (section 4.6.4 PT-04.18).",
+    "If the creditor's account cannot be debited for a Reject or Return, the Creditor PSP carries it as credit risk or eats it; it is barred from debiting the Debtor PSP (section 4.6.4 PT-04.12).",
+    "Getting refund compensation back from the creditor is the Creditor PSP's own commercial problem, not a scheme process (section 4.6.4 PT-04.18).",
+    "The euro short-term rate can go negative and the rulebook gives the formula without addressing that case [Unverified]."
+  ],
+  "applies_to": "inter-PSP settlement of SEPA Direct Debit Core collections and of the rejects, returns, refunds and reversals that follow them",
+  "caveat": "Two questions get confused here. \"When does a Core collection settle?\" has a scheme answer: the Due Date, as a rule. \"How does it settle, and when is that irrevocable between the banks?\" has no scheme answer at all. Anyone modelling settlement risk on this rail has to read their CSM's rules, not the rulebook.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:participants"
+    }
+  ],
+  "basis": {
+    "sources": "SEPA Direct Debit Core Scheme Rulebook EPC016-06, 2025 version 1.1, date issued 05 October 2025 (marked Public), read for this record: sections 1.4 (separation of scheme from infrastructure), 2.5 (currency), 3.1 (actors and CSMs), 3.3 (CSM responsibilities), 4.3.1 to 4.3.4 (key dates, cut-off times, time cycle), 4.4 (exception handling and the CSM routing rule), 4.6.4 PT-04.11, PT-04.12, PT-04.16, PT-04.17, PT-04.18 and PT-04.25 (settlement of returns and refunds, refund compensation), 4.8.41 AT-R006 and 4.8.42 AT-R007, 5.13 (interchange fees). Regulation (EU) No 260/2012, consolidated text of 08 April 2024 on EUR-Lex, Article 8. No CSM document was read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The provisions cited are in the 2025 version 1.1 rulebook, effective 05 October 2025. The separation of scheme from infrastructure and the refund compensation formula predate this edition [Inference]. The euro short-term rate replaced EONIA as the reference rate for refund compensation in an earlier edition that was not read, so the date of that change is [Unverified]. Version 1.2 of EPC016-06 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD Core rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "SDD Core Scheme Rulebook EPC016-06, 2025 version 1.2, date issued 30 September 2026; Regulation (EU) No 260/2012 consolidated to 08 April 2024",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the scheme/infrastructure separation (1.4), CSM responsibilities and that a CSM need not be one external entity (3.1, 3.3), the Due Date as expected settlement day with 4.3.2 moving rather than excusing mismatched dates (4.3.1, 4.3.2), euro-only inter-PSP settlement (2.5), the CSM routing rule for Rejects/Returns/Refunds (4.4), the return and refund settlement directions and compensation calculation on the euro short-term rate already confirmed for the return and refund facts (4.6.4), cut-off times counted only in whole days (4.3.3), and the interchange fee section's existence (5.13, 4.8.42). Does not independently confirm Regulation 260/2012 Article 8(1)-(2); EUR-Lex remains unreachable."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 1.4 and 3.3 support the scheme being separate from infrastructure, with participants choosing their own CSM, and the CSM duties. Section 3.1 supports a CSM being possibly several actors or an intra-PSP or intra-group arrangement. Section 4.3.1 to 4.3.3 support the Due Date as the expected settlement day, the date shifts in 4.3.2, and cut-offs being left to CSM and participant agreement, and 4.3.4 supports creditor crediting time being outside the scheme. Section 2.5 supports euro at inter-PSP level. Section 4.4 final paragraph supports the default CSM route for Rejects, Returns and Refunds unless participants agree otherwise; it does not state that default for Reversals, which the fact does not claim in terms. Process steps PT-04.11, PT-04.12, PT-04.16 to PT-04.18 and PT-04.25 support settlement direction, creditor-side credit risk, refund compensation and its recovery being a creditor-side arrangement. The rulebook text has no reference to Directive 98/26/EC. The euro short-term rate behaviour below zero and any CSM rules are not covered, and the record already marks them unverified."
+      }
+    ]
+  }
+}

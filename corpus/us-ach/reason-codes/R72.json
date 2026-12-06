@@ -1,0 +1,89 @@
+{
+  "uid": "us-ach:R72",
+  "id": "R72",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Untimely dishonored return",
+  "group": "administrative",
+  "summary": "The RDFI contests a dishonored return that the ODFI sent after its 5 banking day window.",
+  "triggers": [
+    "The dishonor arrived more than 5 banking days after the settlement date of the return it answers"
+  ],
+  "actions": [
+    "As the ODFI receiving R72, check the settlement date of the return against the date you sent the dishonor"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A contest is the last step on the network. If the ODFI still disagrees after a proper contest, the banks resolve it outside the ACH Network; there is nothing further to send."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [
+      "us-ach:txn.iat"
+    ],
+    "text": "every SEC code except IAT"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.contested-dishonored-return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contest-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contested-dishonor-ends-the-network-dispute"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-codes-exclude-iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.dishonor-window-5-banking-days"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Jefferson Bank Obligations of Originators (March 2022) and Bank of North Dakota ACH overview (2024), read 2026-09-19. Nacha Operating Rules, contested dishonored return provisions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 5, the dishonored return lead-in sentence on the ODFI limit and the contested dishonored return section with the R72 row, read. Supports the contest code for a dishonor sent outside its window, the five banking day limit counted from the settlement date of the returned entry, the RDFI as the contesting party, the two banking day contest window from the settlement date of the dishonored return, and the exclusion of IAT entries. Does not say what a proper contest does to the dispute."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 11 dishonored returns and contested dishonored returns text and the R72 line on page 15 read. Supports the meaning (a dishonor not sent within five banking days of the settlement date of the return entry), the ODFI five banking day limit, the two banking day response window, and that a proper contest obliges the ODFI to accept it and take any further dispute outside the ACH Network. Does not state the IAT exclusion."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 11, the lists of dishonored return codes and of contested and corrected dishonored return codes with their lead-in sentences, read. Supports that R72 is listed under this name as a contest code, that a dishonor runs within five banking days and that a contest runs within two banking days. It does not say which dates the periods count from, the IAT exclusion or the effect of a contest; those rest on the CBS Bank and Jefferson Bank guides."
+      }
+    ]
+  }
+}

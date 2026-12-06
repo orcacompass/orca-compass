@@ -1,0 +1,57 @@
+{
+  "uid": "eps:txn.eps-payment",
+  "id": "txn.eps-payment",
+  "rail": "eps",
+  "class": "TransactionType",
+  "name": "eps payment (eps-Überweisung)",
+  "summary": "A credit transfer in euro from the buyer's account to the merchant's IBAN, initiated by the merchant through the Scheme Operator and authorised by the buyer in their online banking or banking app. The debtor bank executes it as a SEPA credit transfer; the IG maps its fields to the interbank pacs.008 message.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "sections 1.1, 6.2.1, 7.1.7, 9.1"
+    }
+  ],
+  "basis": {
+    "sources": "eps Standard Implementation Guideline version 2.7, sections 1.1, 6.2.1, 7.1.7 and 9.1, read 2026-09-19. sec_code is null: eps has no entry class codes.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read 1.1, 6.2.1, 6.2.1.1.3, 7.1.2, 7.1.7, 7.1.10 and 9.1 of the PDF. Supports, in the record's order: the payment is a credit transfer to the beneficiary account identified by an IBAN; the merchant creates the initiation and sends it to the Scheme Operator; the buyer authorises it in online banking or, in eps4mobile (section 8), the banking app; the remittance data is processed in a SEPA credit transfer, and annex 9.1 maps the initiation fields to the interbank pacs.008. The guideline does not itself name euro as the only currency: the amount carries a currency code, examples use EUR and an error code exists for a wrong currency. The euro scope rests on the two secondary sources checked beside this one."
+      },
+      {
+        "source": "eps:src.stripe-eps-payments",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Read the live page on 2026-10-22, the payment support table. Names EUR as the presentment currency and Austria as the customer location, and describes the customer authenticating the payment directly with their own bank. Supports only the euro scope of the payment type and the buyer-authorises-at-own-bank part."
+      },
+      {
+        "source": "eps:src.adyen-eps",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Read the live page on 2026-10-22, the payment type table. Lists EUR as the currency, a redirect flow through the shopper's online banking, and the shopper confirming the payment at their bank before returning to the merchant. Supports only the euro scope and the buyer-authorises-at-own-bank part."
+      }
+    ]
+  }
+}

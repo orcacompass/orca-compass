@@ -1,0 +1,79 @@
+{
+  "uid": "uk-open-banking:settlement",
+  "id": "settlement",
+  "rail": "uk-open-banking",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does an open banking payment settle?",
+  "statement": "Not on this layer. The API is built to be independent of the scheme underneath, and OBL maps the payment payload onto the Faster Payments, Bacs and CHAPS messages, saying each scheme processes the payment as usual. A VRP starts the bank's single immediate domestic payment journey. The payer's bank turns the accepted payment order into a scheme payment, and settlement then happens however that scheme settles; the API only reports progress through the payment's status (from received through accepted to settled on the payee's account, or rejected) and, where the bank offers it, the scheme's own status in a payment details resource.",
+  "rules": [
+    "uk-open-banking:rule.settlement-the-payment-runs-on-the-banks-own-scheme"
+  ],
+  "exceptions": [
+    "A status in the API is the bank's report, not a settlement record. ACSC speaks of settlement completed on the payer's side and ACCC on the payee's, and the state model marks some statuses mandatory and others optional but recommended, so how much a PISP sees varies by bank [Inference]."
+  ],
+  "applies_to": "Domestic payment initiation and domestic VRPs under the Open Banking Read/Write API Standard v4.0.1",
+  "caveat": "Which scheme carries a given payment is not stated in the pages read; for VRP, Faster Payments is the likely scheme [Inference: OBL's mapping gives Faster Payments a VRP sub-type and a VRP starts an immediate payment journey]. See uk-fps settlement for how Faster Payments settles.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:finality"
+    }
+  ],
+  "basis": {
+    "sources": "The Rule listed, read against OBL's Payment Initiation and Read/Write Data API Profiles v4.0.1, the Domestic Payment Message Formats page v4.0.1 and the domestic-vrps resource page v4.0.1; the VRP payment status list in the VRP OpenAPI v4.0.1 and OBL's code set. All read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1 pages, OpenAPI files and code set, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Scheme Agnostic supports a scheme-independent design."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Design Principles supports the same."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "The three scheme mappings support each scheme processing as usual, and the Faster Payments VRP sub-type."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST and the state model note support the immediate-journey instruction, status reporting, and mandatory versus optional but recommended statuses."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "ExternalPaymentTransactionStatus5Code supports the status range reported."
+      },
+      {
+        "source": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "ExternalPaymentTransactionStatus5Code rows support ACSC and ACCC meaning settlement completed on the payer's and payee's side. The scheme settling afterwards and Faster Payments as the likely scheme are marked inferences. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

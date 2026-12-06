@@ -1,0 +1,78 @@
+{
+  "uid": "ke-mpesa:rule.messages-what-ends-a-pin-prompt-without-payment",
+  "id": "rule.messages-what-ends-a-pin-prompt-without-payment",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "A Ratiba PIN prompt ends without payment when it fails to reach the phone, times out, is cancelled or gets a wrong PIN",
+  "statement": "The Ratiba page's error table lists the ways a standing-order PIN prompt can end without the customer's approval, each with its own code. Grouped by Orca: the prompt never reached the phone (an old or outdated SIM, or the phone offline) or reached it but the answer came back too late (1037 for both); the customer cancelled it, or it timed out after one to three minutes depending on the phone (1032); the initiating user's password was invalid or the customer entered the wrong PIN (2001, a different meaning from 2001 on B2C and Reversal); another session was already open on the customer's line, or supplementary services are barred (1001); the organisation's own system failed while sending the push (1025) (Ratiba Error Codes). The table also lists a duplicate standing order name (1050) and a malformed request (1051). For the Ratiba table, the page advises warning the customer before sending a prompt and waiting two to three minutes before retrying after 1032 or 1001. M-Pesa Express has no such table: its page shows 1032 alone, in a sample callback described as cancelled by the user, and states no timeout for an Express prompt (Express callback sample). That an Express prompt can also end in the other ways listed here is an [Inference] with no source.",
+  "rests_on": "guidance",
+  "facet": "messages",
+  "parameters": {
+    "time_window": {
+      "count": 3,
+      "unit": "minute",
+      "from": "receipt",
+      "text": "a Ratiba prompt times out after one to three minutes on the phone, depending on the model; the Ratiba table suggests waiting two to three minutes before a new prompt after 1032 or 1001"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-ratiba",
+      "section": "Error Codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-express",
+      "section": "Callback Payload, unsuccessful sample"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.customer"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.mpesa-express-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.ratiba-standing-order-payment"
+    },
+    {
+      "type": "part_of",
+      "to": "ke-mpesa:exc.pin-prompt-ends-without-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja M-Pesa Ratiba page, Error Codes; Daraja M-Pesa Express page, Callback Payload, unsuccessful sample, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The Error Codes table supports every ending the record groups: 1037 for a prompt not reaching the phone and for a late answer, 1032 for cancel or a one to three minute timeout, 2001 for an invalid initiator password or wrong PIN, 1001 for an open session or barred services, 1025 for a failure on the partner system, plus 1050 and 1051. It also supports warning the customer first and waiting two to three minutes after 1032 or 1001. The typed 3 minute window is the upper bound of the stated range."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The unsuccessful callback sample supports 1032 on an Express prompt, described as a request cancelled by the user. The page has no table of other prompt endings and no timeout figure, which the record states, and the reading that Express prompts end in the other ways is marked as inference."
+      }
+    ]
+  }
+}

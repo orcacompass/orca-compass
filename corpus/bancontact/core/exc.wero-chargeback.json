@@ -1,0 +1,60 @@
+{
+  "uid": "bancontact:exc.wero-chargeback",
+  "id": "exc.wero-chargeback",
+  "rail": "bancontact",
+  "class": "Exception",
+  "name": "Wero chargeback and representment",
+  "summary": "After a Wero payment through Bancontact Pro has settled, the payer disputes it and the payer's bank raises a chargeback under EPI's rules. Bancontact Company credits the payer's bank and debits the merchant. It then decides whether the case can be answered with a representment, using evidence the merchant supplies. A Bancontact payment has no such path.",
+  "money_moves": true,
+  "outcome": "The chargeback amount is owed by the merchant at once, netted from that day's payout or requested separately, plus a non-refundable fee; if Bancontact Company represents and the representment goes through, the amount comes back to the merchant with that day's payout. How EPI decides between chargeback and representment is not read.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "bancontact:role.payer-bank"
+    },
+    {
+      "type": "decided_by",
+      "to": "bancontact:role.bancontact-company",
+      "note": "Bancontact Company decides whether to represent; the outcome between the banks follows EPI's scheme rules, which Orca has not read."
+    },
+    {
+      "type": "governed_by",
+      "to": "bancontact:rule.wero-chargeback"
+    },
+    {
+      "type": "governed_by",
+      "to": "bancontact:rule.representment"
+    },
+    {
+      "type": "governed_by",
+      "to": "bancontact:rule.unauthorised-claims-outside-chargeback"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "article 1, definitions of Chargeback and Representment; articles 7.5 and 8"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C articles 1, 7.5 and 8; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Merchant T&C with version date 2026-03-01. The date is that edition's version date; the provision may be older, and when it first applied was not traced [Unverified].",
+    "source_edition": "General Terms and Conditions, Merchants (Bancontact Pro Acceptance Service), version date 2026-03-01 (file name 260129), English PDF of 20 pages, read in full 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 1 (definitions of Chargeback and Representment), articles 7.5 and 8 of the 2026-03-01 edition. Supports, in the record's order: a chargeback is raised by the payer's bank only on a disputed Wero payment, Bancontact Company credits that bank and debits the merchant, and a Bancontact payment cannot be charged back; Bancontact Company decides whether to contest with a representment and may ask the merchant for evidence; the chargeback amount is owed by the merchant when it arrives, either netted from that day's payout or collected by a payment request; a non-refundable fee applies to each chargeback; a representment amount is owed back to the merchant and by default joins that day's payout. How EPI itself decides between chargeback and representment is not in this document, as the record says."
+      }
+    ]
+  }
+}

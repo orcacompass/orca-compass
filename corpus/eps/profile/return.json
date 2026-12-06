@@ -1,0 +1,88 @@
+{
+  "uid": "eps:return",
+  "id": "return",
+  "rail": "eps",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Is there a return, and what stops an eps payment before money moves?",
+  "statement": "eps has no return. A payment that does not go through ends before any money moves: the debtor bank closes it with status NOK, optionally with a status reason such as a cancel by the buyer or the bank, a timeout, a technical or signature fault, or a fraud stop by the Scheme Operator. An initiation can also be refused outright with an error code before the buyer ever reaches their bank. Once a payment has been executed, the only return is the SCT one, raised by the merchant's bank on the transfer [Inference]. Stripe and Adyen report no chargebacks on EPS.",
+  "rules": [
+    "eps:rule.nok-ends-payment-without-transfer",
+    "eps:rule.debtor-bank-decides-execution",
+    "eps:rule.error-in-synchronous-response",
+    "eps:rule.no-eps-return-or-recall",
+    "eps:rule.processor-no-chargebacks"
+  ],
+  "exceptions": [
+    "UNKNOWN is not a failure; the payment may have gone through.",
+    "A merchant that wants to give money back after OK uses an eps refund, which is a new transfer."
+  ],
+  "applies_to": "eps payments (eps-Überweisung) routed through PSA's Scheme Operator under eps protocol versions 2.4 to 2.7, and eps refunds from protocol 2.6",
+  "caveat": "No chargeback is what two processors report for their own EPS acceptance; it is practice, not an eps rule.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AC04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AC06"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AC01"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:refund"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, sections 4.10, 5, 6.2.2.7, 6.2.2.8, 6.4 to 6.13, 7.1.7 and 7.1.11, read 2026-09-19; Stripe Docs and Adyen Docs EPS pages (secondary) for chargebacks.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published that day. The SEPA layer is dated in the linked sepa-sct and sepa-sct-inst facts.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as the Rules cite them, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 4.10, 5, 6.2.2.7, 6.2.2.8, 6.4 to 6.13, 7.1.7 and 7.1.11 of version 2.7 support the claims in order: no return message exists; a payment that fails ends with NOK from the debtor bank and an optional reason code (buyer or bank cancel, the two timeouts, bank or merchant technical fault, failed signature check, Scheme Operator fraud abort); an initiation can be refused by an error code before the buyer reaches the bank; UNKNOWN is written by the Scheme Operator on a late bank confirmation; and the SCT return is marked as inference in the record."
+      },
+      {
+        "source": "eps:src.stripe-eps-payments",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The page read live on 2026-10-19 supports the processor claim: Stripe states that EPS has no standard dispute process, customers cannot file a chargeback through their bank, and it gives the buyer's direct bank authentication as the reason. It describes Stripe's own acceptance only, which the record's caveat says."
+      },
+      {
+        "source": "eps:src.adyen-eps",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The feature table read live on 2026-10-19 (check and cross icons read from the HTML) marks chargebacks as not supported for EPS, which supports the record's claim for Adyen. It describes Adyen's own acceptance only."
+      },
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 2.2 and 8.2 of version 1.0.1 support the exception that money returned after OK goes back through an eps refund, which the Scheme Operator turns into a new SCT order and not a reversal."
+      }
+    ]
+  }
+}

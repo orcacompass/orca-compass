@@ -1,0 +1,79 @@
+{
+  "uid": "eps:exc.refund",
+  "id": "exc.refund",
+  "rail": "eps",
+  "class": "Exception",
+  "name": "Refund",
+  "summary": "A merchant-initiated repayment of a completed eps payment, in full or in part: the Scheme Operator checks the request and writes a new SEPA credit transfer order from the merchant's registered account to the buyer's account, which the merchant's bank executes.",
+  "money_moves": true,
+  "outcome": "Money moves back to the buyer as a new credit transfer, not as a reversal of the original. A success answer from the SO means only that the merchant's bank accepted the order; its own limit and block checks, or a manual release, can still stop the payment.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "eps:role.merchant"
+    },
+    {
+      "type": "decided_by",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "decided_by",
+      "to": "eps:role.creditor-bank"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-merchant-initiated-via-so"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-needs-bank-agreement"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-original-completed-within-13-months"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-cap-original-amount"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-as-new-sct"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-acceptance-not-guarantee"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-refundierung-1-0-1",
+      "section": "sections 2.2, 7.2, 8.1, 8.2, 8.3"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:refund"
+    }
+  ],
+  "basis": {
+    "sources": "eps Refundierung version 1.0.1, sections 2.2, 7.2, 8.1, 8.2 and 8.3, read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 1, 2.2, 7.2, 8.1, 8.2 and 8.3 of version 1.0.1 support the claims in order: only the merchant starts a refund of a completed eps payment, in full or in part; the Scheme Operator checks the request and builds a new SCT order from the merchant's registered account to the buyer's account; a success answer confirms only that the merchant's bank accepted the order; the bank's limit and block checks can still reject it and its further processing may need a manual release."
+      }
+    ]
+  }
+}

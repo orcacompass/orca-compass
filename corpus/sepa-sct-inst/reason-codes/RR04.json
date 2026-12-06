@@ -1,0 +1,132 @@
+{
+  "uid": "sepa-sct-inst:RR04",
+  "id": "RR04",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Regulatory reason",
+  "group": "administrative",
+  "summary": "A regulatory reject for reasons other than those covered by RR01, RR02 and RR03, such as a possible anti-money laundering, embargo or terrorist financing hit.",
+  "triggers": [
+    "A potential match in anti-money laundering, embargo or counter-terrorist financing screening"
+  ],
+  "actions": [
+    "Originator: contact the Originator PSP"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The guidance's suggested action is for the Originator to contact the Originator PSP (EPC059-18 v7.1 section 3), so clear the reason with it before sending again. EPC004-16 2025 v1.2 sets no retry rule for this code; the full text was searched [Inference from absence]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The guidance notes that data protection law in certain SEPA countries bars this code and names MS03 as the alternative (EPC059-18 v7.0 section 3). It does not name the countries. The rulebook allows execution to be stopped for regulatory requirements (EPC004-16 2025 v1.1 section 4.2.1). The EU Instant Payments Regulation changed how PSPs screen for sanctions; the EPC texts read do not describe that change, so it is not recorded here.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-of-the-sct-inst-instruction"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.originator-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-of-the-instruction-by-the-originator-psp",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.1 and process step CT-01.02R"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-a-csm-inside-the-maximum-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-the-beneficiary-psp-inside-the-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR01"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:RR03"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:MS03"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for RR04; EPC004-16 2025 v1.1 sections 4.3.2.1 (CT-01.05R, CT-01.06R), 4.2.3 B and C (5-second target, 7-second time-out) and 4.6.1 AT-R002 and AT-R004 (who may reject, reject reasons); EPC004-16 2025 v1.1 section 4.2.1.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the three return windows against AT-R004's 'Regulatory reason' entries, the 5/7/9-second timing, and the AML/embargo/counter-terrorist-financing trigger in the guidance. Does not address how the Instant Payments Regulation's sanctions-screening change interacts with RR04, since the rulebook text does not describe it."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Section 3 entry supports reject, regulatory reasons other than RR01 to RR03, a possible anti-money laundering, embargo or terrorist financing hit, contacting the originator PSP, and MS03 as the stand-in under data protection law."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "AT-R004 lists regulatory reason for all three reject senders and section 4.2.1 says execution may be stopped for regulatory requirements. Neither EPC text describes a change in sanctions screening, as the caveat says, and Article 5d of Regulation (EU) 2024/886, read separately in a saved copy, does set such a change. A whole-text search found no retry rule."
+      }
+    ]
+  }
+}

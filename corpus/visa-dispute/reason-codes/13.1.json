@@ -1,0 +1,232 @@
+{
+  "uid": "visa-dispute:13.1",
+  "id": "13.1",
+  "rail": "visa-dispute",
+  "class": "ReasonCode",
+  "name": "Merchandise/Services Not Received",
+  "group": "consumer-dispute",
+  "summary": "Consumer dispute where the cardholder took part in the purchase but the goods or services, or bought crypto or NFTs, never arrived because the Merchant or Load Partner would not or could not provide them.",
+  "triggers": [
+    "The cardholder (or Virtual Account holder) took part, and neither they nor a person they authorized received what was bought, because the Merchant or Load Partner was unwilling or unable to provide it",
+    "The merchant cancelled the goods or services",
+    "Goods arrived late and the cardholder returned or tried to return them",
+    "Non-fiat currency or an NFT was not delivered to the wallet address the cardholder gave at purchase; the dispute is limited to its cost at the time of purchase"
+  ],
+  "actions": [
+    "Cardholder: try to resolve it with the Merchant, its liquidator, the Ramp Provider or its Conversion Affiliate before the Issuer files (not required for a travel agency using a Visa Commercial Card Virtual Account under a contract with a T&E Merchant) (VR 11.10.2.2, Table 11-90, ID# 0030314)",
+    "Issuer: dispute only the part not received; certify what was not received and when or where it was due, the attempt to resolve, and any return or cancellation date; give a description of the goods beyond what the Clearing Record carries (unless Enhanced Data describes them); explain any filing before the expected delivery date (VR 11.10.2.5, Table 11-93, ID# 0030317)",
+    "Issuer: supply a signed cardholder letter when the cardholder has disputed 3 or more non-receipt transactions at the same merchant on the same card within one 30-day period (VR 11.10.2.5; letter rules VR 11.10.1, ID# 0030224)",
+    "Europe: for travel from an insolvent provider covered by a bonding authority or insurance scheme, claim there first unless the cover is insufficient, in which case public information may support the dispute (VR 11.10.2.2)",
+    "Merchant: goods held by customs in the merchant's own country remain the merchant's responsibility"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry here means the Acquirer's right to contest. The Acquirer answers with a dispute response; the Issuer may reply with a pre-arbitration attempt, the Acquirer accepts it or declines it, and a case still open goes to arbitration filed by the Issuer (VR 11.2.3, Table 11-2, ID# 0030213). For 13.1 the dispute response may show that the dispute fails this condition's rules, that the cardholder has withdrawn it, or that the Issuer left out a credit or reversal the merchant had already made, or prove the purchase was received: for crypto or NFTs, delivery to the cardholder's wallet with the wallet address or a searchable blockchain hash; for an Airline Transaction, that the flight left; for future services, that the merchant did not cancel and could perform; for other services, that they were provided at the agreed place or time; for physical goods, a pickup record with the cardholder's acknowledgment (card-absent collection), certification that the goods were taken at the till (card-present), or proof of delivery with the full address, since tracking with a partial address is not accepted (VR 11.10.2.6, Table 11-94, ID# 0030318). The Issuer's pre-arbitration attempt answers the merchant's evidence point by point, and for dispute responses processed on or after 18 April 2026 carrying delivery or collection evidence, the Issuer must certify it reviewed that evidence with the cardholder and addressed each item (VR 11.10.2.7, Table 11-95, ID# 0031084). An Acquirer may answer a dispute only once, and a merchant must not put a disputed and returned transaction through again; it may still seek payment from the customer outside the Visa system (VR 11.2.1, ID# 0030211; VR 5.10.1.2, ID# 0003022)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions; Europe adds a bonding and insurance step for travel from insolvent providers"
+  },
+  "caveat": "Invalid under 13.1, grouped by Orca: (a) not a non-receipt problem: the cardholder cancelled before the expected date (buyer's remorse, for example), a complaint about quality, or a claim that the transaction was fraud; (b) delivered or deliverable: goods held by customs in the cardholder's country, crypto or NFTs delivered but later inaccessible to the cardholder, a partial Advance Payment where the balance is unpaid and the merchant can still deliver; (c) types: ATM Cash Disbursement, Straight Through Processing Transaction, Automated Fuel Dispenser Transaction, the Cash-Back portion of a Visa Cash-Back Transaction (VR 11.10.2.3, Table 11-91, ID# 0030315). Waiting periods: none when the merchant is insolvent or bankrupt or when waiting would pass the time limit; the Europe bonding wait falls away when the cover is insufficient. The expected-date extension does not apply to third-party gift cards without an expiry that were not honoured because the third party failed. Brazil counts the 3-dispute letter threshold from the original Authorization Request; clearings with one Multiple Clearing Sequence Number count as one. A T&E Transaction may be disputed under this condition only if the Transaction amount or the partial Dispute amount is at least USD 25 or the local equivalent; the minimum does not apply to Brazil domestic Installment Transactions (VR 11.4.3, Table 11-5, ID# 0030219). Day counts are calendar days unless stated, and the processing date of the event that starts a count is not itself counted (VR 11.2.1, ID# 0030211).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-attempt"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.arbitration"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-europe",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-nigeria-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-13-1-wait-and-limit",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.10.2.4, Table 11-92"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-13-1-europe-bonding-or-insurance",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.10.2.4, Table 11-92"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-nigeria",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.arbitration-filing-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.3"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.7"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.5"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_RECEIVED"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition: VR 11.10.2.1 to 11.10.2.7 (ID# 0030313 to 0030318, 0031084), Tables 11-89 to 11-95; VR 11.10.1 (ID# 0030224); VR 11.4.3, Table 11-5 (ID# 0030219); VR 11.2.1 (ID# 0030211); VR 11.2.3, Table 11-2 (ID# 0030213, stage deadlines and country notes); VR 5.10.1.2 (ID# 0003022); VR 11.6.1, Table 11-7 (ID# 0030222, region labels).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Rules as in the 18 April 2026 edition of the Visa rules. Each rule cited carries its own last-updated month in its ID# footer, which the watch compares edition to edition. The next edition is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition (Visa Public), https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-dispute:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 against the 18 April 2026 edition: 11.10.1, 11.10.2.1 to 11.10.2.7 (Tables 11-89 to 11-95), 11.4.3 (Table 11-5), 11.2.1, 11.2.3 (Table 11-2), 5.10.1.2 and 11.6.1. Supports, in the record's order: the non-receipt ground including a Load Partner and crypto or NFT cases (Table 11-89); the rights, covering the portion-not-received limit, the cardholder's prior attempt to resolve and its travel agency exemption, merchant responsibility for goods in its own country's customs, the late delivery return rule, the crypto cost limit, and the Europe bonding scheme step with the insufficient-cover exception (Table 11-90); issuer documentation including the detailed description unless Enhanced Data covers it, the early filing explanation, and the signed letter at 3 or more disputes in 30 days with the Brazil and multiple clearing notes (Table 11-93, and 11.10.1); dispute response evidence by type of goods or services, wallet delivery proof, airline departure and future services (Table 11-94); the issuer pre-arbitration certification for responses processed on or after 18 April 2026 (Table 11-95); the invalid cases (Table 11-91); the waiting period exceptions for insolvency, for exceeding the time limit, for the bonding step, and the third-party gift card exception, tied to the 15 day, 30 day for MCC 4722, 120 day and 540 day bounds and the Europe 60 day bonding wait (Table 11-92); the category 12 and 13 stage sequence with country variants (Table 11-2); the USD 25 T&E minimum with the Brazil Installment carve-out (Table 11-5); region labels (11.6.1); calendar day counting and no resubmission of a returned transaction (11.2.1 and 5.10.1.2)."
+      }
+    ]
+  }
+}

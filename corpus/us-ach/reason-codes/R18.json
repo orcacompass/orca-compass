@@ -1,0 +1,87 @@
+{
+  "uid": "us-ach:R18",
+  "id": "R18",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Improper effective entry date",
+  "group": "administrative",
+  "summary": "The ACH Operator returned the entry because its effective entry date fell outside the range the operator accepts relative to the processing date.",
+  "triggers": [
+    "Effective entry date set too far ahead of processing; public guides describe the limits as more than two banking days for credits and more than one for debits [Unverified]",
+    "A scheduling system computed the date with the wrong holiday or weekend calendar",
+    "Warehousing logic released a file early"
+  ],
+  "actions": [
+    "Treat this as a file-building defect, not a receiver problem",
+    "Check how your system computes the effective entry date, including holidays and weekends",
+    "Rebuild the entry with a valid date and send it again"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend unchanged. Correct the effective entry date and originate the entry again."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any"
+  },
+  "caveat": "Operator returns are generated before the entry reaches the receiving institution, so the receiver never saw it. Nacha's public overall rate methodology says all return reason codes count; whether operator-generated returns are included in practice is [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.ach-operator",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-operator-reject",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions and ACH record format specifications (not consulted); public bank quick reference guide (cbsbank.com, ACH Return Reason Codes and Time Frames, secondary), ACH Operator rejects section.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this entry.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms R18 is an ACH Operator reject with no separate RDFI return deadline, and confirms the trigger thresholds of more than two banking days ahead of processing for credits and more than one banking day for debits."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-sonnet-2026-10-04-batch-E",
+        "notes": "The bank's return code table lists R18 as an improper effective entry date with the same two date limits the record names, more than two banking days after the operator processing day for a credit and more than one after the processing date for a debit, for consumer or non-consumer entries. It gives R18 a time frame of the next file delivery time following processing, not a count of banking days, which supports the return window the record points to through its operator reject rule. It does not name the ACH Operator as the returning party, which rests on the other source."
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "uid": "fednow:rule.hours-liquidity-management-transfer-window",
+  "id": "rule.hours-liquidity-management-transfer-window",
+  "rail": "fednow",
+  "class": "Rule",
+  "name": "Liquidity management transfer window",
+  "statement": "Neither the October 2026 Operating Procedures (version 3.7) nor the live Operating Hours page now states a separate time window for liquidity management transfers. The hours page says the service processes Instant and LMT payment messages together on one cycle that starts at about 7:01 p.m. ET and rolls over at about the same time the next day. The procedures still say, in Appendix C, that a pacs.009 sent outside the LMT operating hours is rejected, and that those hours are found on the Operating Hours page; and the pacs.009 validation list in section 15.3 still includes a check that the transfer is sent within a valid LMT window. So a window may still be checked, but no public source read gives its times, and the earlier statement of 7 p.m. to 7 a.m. ET on weekdays is not confirmed by any current text. [Unverified] whether any LMT-specific cutoff applies today.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.frbservices-fednow-operating-hours",
+      "section": "General Operating Hours and Operating Hours for Instant Payment Messages, read 2026-10-17"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.fednow-service-operating-procedures-2026-10",
+      "section": "section 6.a, p.15 (as read: LMT messaging is pointed to the operating hours); section 15.3, p.93 (validation list); Appendix C Network Limits, p.121 (LMT operating hours row)"
+    },
+    {
+      "type": "supersedes",
+      "to": "fednow:rule.hours-liquidity-management-transfer-window@2026-10-13"
+    }
+  ],
+  "basis": {
+    "sources": "Written in the 2026-10-17 fix pass after reading Operating Procedures October 2026 version 3.7 (sections 6.a and 15.3 and Appendix C p.121) and the live FedNow Service Operating Hours page fetched 2026-10-17. Observed: the hours page lists one processing cycle for Instant and LMT payment messages and has no LMT hours section; Appendix C p.121 keeps an LMT operating hours row that points to that page and says pacs.009 messages sent outside those hours are rejected; the section 15.3 validation list keeps the line 'LMT is sent within the valid LMT window'. The version 3.7 narrative no longer ties LMT-only participants to a window (watch of 2026-10-17, from the published redline). [Inference] that the old weekday window was dropped from the page rather than moved elsewhere; the documents read do not say.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2026-10-13",
+    "effective_to": null,
+    "effective_note": "In force from the effective date of Operating Procedures version 3.7; the 7 p.m. to 7 a.m. ET weekday window is kept as rule.hours-liquidity-management-transfer-window@2026-10-13. The operating hours page is live and may change at any time (Operating Circular 8 section 11.1).",
+    "source_edition": "FedNow Service Operating Procedures October 2026 version 3.7 (public version, effective 2026-10-13); FedNow Service Operating Hours page as fetched 2026-10-17",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-10",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V37-2026-10-17",
+        "notes": "Read section 6.a on page 15, the pacs.009 validation list in section 15.3 on page 93 and the Network Limits table in Appendix C on page 121. Supports that the procedures give no times for a separate liquidity transfer window, that section 6.a hands liquidity transfer timing to the operating hours page, that Appendix C still has an operating hours row for pacs.009 which points to that page and treats a message outside those hours as rejected, and that the 15.3 validation list still includes a check for a valid window. Also read the published redline: the old sentence tying liquidity-only participants to a window is struck from the narrative, which backs the statement that the older weekday window is not confirmed by the current text. The unverified remark on any current cutoff is a fair reading of this source."
+      },
+      {
+        "source": "fednow:src.frbservices-fednow-operating-hours",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V37-2026-10-17",
+        "notes": "Fetched the page on 2026-10-17. Supports that it describes one 24 hour funds transfer business day with a start and rollover at about 7:01 p.m. ET, covering instant and liquidity transfer messages together, and that it has no separate section of liquidity transfer hours or weekday window. This backs the rule's observation and its conclusion that the earlier weekday window is no longer stated; it also leaves open whether any cutoff specific to these transfers exists."
+      }
+    ]
+  }
+}

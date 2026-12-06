@@ -1,0 +1,147 @@
+{
+  "uid": "uk-bacs-advice:ARUDD.0",
+  "id": "ARUDD.0",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Refer to payer",
+  "group": "funds",
+  "summary": "The paying PSP could not pay the collection, most often because the account lacked funds, or because of a legal bar on the account. It is the common unpaid reason, and the one under which Access says a collection may be presented again within a month.",
+  "triggers": [
+    "Insufficient funds in the payer's account on the collection date",
+    "A legal action such as a garnishee order or an insolvency prevented payment (Access PaySuite)"
+  ],
+  "actions": [
+    "Service user: collect the ARUDD report and decide whether to present again; the item has been debited back through a return",
+    "Service user: follow up with the payer where a retry is wanted [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A collection returned unpaid may be presented again within one month of the first presentation and for the same amount, in the cases the scheme allows; the rule behind that is in the linked Rule."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a Direct Debit collection that the paying PSP returned unpaid, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. Numeral labels code 0 as instruction cancelled for ADDACS and ARUDD together, which does not fit an unpaid return; Acquired, Access (three pages) and the Pay.UK glossary's description of returned unpaid items agree on the refer to payer meaning. The glossary lists insufficient funds as one of the reasons an item is returned unpaid.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.returned-unpaid",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "ARUDD reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-arudd-reason-codes",
+          "section": "ARUDD reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-arudd",
+          "section": "ARUDD reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-codes-guide-2021",
+          "section": "ARUDD reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "ARUDD reason code 0"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Return of Unpaid Direct Debits; Unpaid Direct Debit reason codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Return of Unpaid Direct Debits; Unpaid Direct Debit reason codes"
+        }
+      ],
+      "note": "[Inference] the Pay.UK glossary entries for ARUDD and unpaid Direct Debit reason codes has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any ARUDD code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unpaid-direct-debit-returns-through-arudd"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.arudd-and-arucs-reports-one-to-two-working-days-after-payment-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.reports-should-be-actioned-immediately"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unpaid-debit-may-be-re-presented-within-a-month"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ADDACS.0"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ARUDD.1"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired and Access PaySuite; Numeral's single label for code 0 is read as a combined ADDACS and ARUDD label and is not relied on; the Pay.UK glossary names insufficient funds as a return reason. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Access PaySuite's ARUDD reason codes guide (posted 28 September 2022); Access PaySuite's help centre ARUDD report article; Access PaySuite's 2021 Bacs reporting and codes PDF; Pay.UK's bacs.co.uk glossary. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Access PaySuite's ARUDD reason codes guide (posted 28 September 2022); Access PaySuite's help centre ARUDD report article; Access PaySuite's 2021 Bacs reporting and codes PDF; Pay.UK's bacs.co.uk glossary. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The ARUDD table on Acquired's Bacs Reason Codes page lists code 0 with a meaning that matches the record: the paying PSP could not pay the collection, typically for lack of funds, and the DDI stays in place so a later presentation is possible. Its handling note supports the retry guidance: contact the payer, then coordinate a retry."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-arudd-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Access PaySuite's ARUDD reason codes guide lists code 0 with a meaning that matches the record: the paying PSP could not pay the collection, typically for lack of funds, and the DDI stays in place so a later presentation is possible. The guide also names garnishee orders and insolvency as further causes, which the record attributes to Access alone in its triggers, and says a collection may be presented again up to a month after the original processing day."
+      },
+      {
+        "source": "uk-bacs-advice:src.the-little-bacs-book-version-2-july-2024",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Page 12 of The Little Bacs Book (version 2, July 2024) supports the action line: ARUDD reports should be actioned immediately, and its checklist gives the three working day limit for ADDACS and AWACS advices only, not for ARUDD."
+      },
+      {
+        "source": "uk-bacs-advice:src.direct-debit-an-introduction-to-the-service-version-1-1",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Page 8 of the Direct Debit introduction (version 1.1, 2015 copyright line) supports the retry guidance: an unpaid Direct Debit may be presented again, where appropriate, within one month of first presentation and for the same amount."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

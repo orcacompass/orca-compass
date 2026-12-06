@@ -1,0 +1,58 @@
+{
+  "uid": "pix:rule.settlement-two-message-channels-two-clocks",
+  "id": "rule.settlement-two-message-channels-two-clocks",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Two message channels, two clocks",
+  "statement": "Payments with an expectation of an immediate answer run on the primary channel and settle within 40 seconds. Only Pix Agendado and scheduled Pix Cobranca run on the secondary channel, marked PAGAGD in the payment priority type, and settle within 45 minutes. The first pacs.008 fixes the channel for every later message of that operation, and a return (pacs.004) always goes on the primary channel.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+      "section": "transmission channels chapter, pp. 13 and 14"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+      "section": "sections 1.1 and 1.2"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-agendado"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:rule.finality-how-fast-that-has-to-happen"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of pix:settlement by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from and the see_also link to the Rule that states the same provision at another scope.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2022-04-01",
+    "effective_to": null,
+    "effective_note": "Split out of pix:settlement by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Regulamento do SPI (Resolucao BCB n. 195/2022), consolidated text, latest amendment listed Resolucao BCB n. 554 de 24/3/2026; Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41; Manual de Tempos do Pix 7.0; Catalogo de Servicos do SFN Vol. VI 5.12 dated 2026-03-27",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 7.0 read on 2026-10-19. Section 1.1 supports the 40 second maximum for a Pix sent to the primary channel, with rejection when it is not settled in time; section 1.2 supports the 45 minute maximum for a Pix sent to the secondary channel and, with its footnote, that only scheduled Pix Agendado and scheduled due-date Pix Cobranca payment orders go to that channel, identified by the PAGAGD priority type. The channel assignment of messages and the return rule are supported by the SPI catalogue source."
+      },
+      {
+        "source": "pix:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 5.12 read on 2026-10-19 (same text in version 5.13). The transmission channels chapter (p. 13) supports that the primary channel carries messages that expect an immediate answer, that the secondary channel is reserved for a restricted set of messages and that a pacs.008 marked PAGAGD in the payment priority type goes to the secondary channel. Page 14 supports that the initiating pacs.008 sets the channel for every later message of the operation and that a pacs.004 return, with the pacs.002 answers to it, always uses the primary channel. The secondary channel also carries scheduling and tracking messages, so the record's only applies to payment orders."
+      }
+    ]
+  }
+}

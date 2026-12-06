@@ -1,0 +1,89 @@
+{
+  "uid": "klarna-dispute:exc.dispute-opened",
+  "id": "exc.dispute-opened",
+  "rail": "klarna-dispute",
+  "class": "Exception",
+  "name": "A dispute is opened with Klarna",
+  "summary": "A customer, or a Klarna agent, opens a dispute on a Klarna purchase with one of Klarna's reasons. Klarna checks the claim first and may reject it before the merchant is involved; otherwise the merchant is asked for evidence, Klarna reviews it and closes the case WON or LOST for the merchant (V4 API created_by and states; V3 guide steps 1 to 4). Which clocks apply depends on the dispute's framework: FRAMEWORK_2020 for disputes opened before the merchant's V4 onboarding, FRAMEWORK_2026 from it (migration guide).",
+  "money_moves": true,
+  "outcome": "Closed WON (the merchant keeps the money) or LOST (the disputed amount goes to the customer and the merchant may pay a dispute fee), or rejected before escalation. When the merchant is debited under FRAMEWORK_2026, at opening or only at a lost close, is disputed between two Klarna pages and logged in the conflict register (klarna-v4-when-merchant-is-debited).",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "klarna-dispute:role.customer"
+    },
+    {
+      "type": "initiated_by",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "decided_by",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.framework-fixed-by-opening-date-against-v4-onboarding"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.three-disputes-per-capture"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.klarna-decides-the-case"
+    },
+    {
+      "type": "enters",
+      "to": "klarna-dispute:state.initiated"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeDetailsBase.created_by; PaymentDisputeState"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+      "section": "Dispute Lifecycle, steps 1 to 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Dispute frameworks"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V4 API, V3 guide dispute lifecycle and migration guide, read 2026-10-25. Restated in Orca's order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Dispute details and state definitions support a customer or a Klarna agent creating the dispute and the five states ending in CLOSED with a WON or LOST outcome."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Dispute lifecycle steps 1 to 4 support Klarna checking the claim and rejecting it before the merchant is involved, evidence being requested, and the closing outcomes including the chargeback to the merchant and the fee on a loss."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Framework comparison and concepts sections support the clocks depending on the framework, set by the opening date against the merchant's V4 onboarding. Whether the merchant is debited at opening or only at a lost close is disputed between Klarna's pages, and the record correctly leaves it open."
+      }
+    ]
+  }
+}

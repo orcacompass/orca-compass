@@ -1,0 +1,97 @@
+{
+  "uid": "pix-reject:CN01",
+  "id": "CN01",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Authorisation Cancelled",
+  "group": "authorization",
+  "summary": "The recurring payment was cancelled before it ran. BCB describes it as a scheduled recurring payment cancelled with cancellation status ACCR (confirmed). The receiving participant raises it.",
+  "triggers": [
+    "A Pix Automático or scheduled recurring debit arrives after its cancellation was confirmed (status ACCR) [Inference: ACCR is the camt.029 confirmation of a camt.055 cancellation]"
+  ],
+  "actions": [
+    "Payer's participant: stop sending payments for a schedule whose cancellation is confirmed",
+    "Payer's participant: keep cancellation status in step with the receiving participant [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same reason. The schedule is cancelled. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI, for scheduled recurring payments"
+  },
+  "caveat": "The camt.055 and camt.029 flow is described in the Manual de Fluxos do Processo de Efetivação do Pix, which was not read [Unverified]. The Manual de Tempos gives 12 hours for the camt.029 answer to a cancellation (section 3.4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-cn01-inside-the-time-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:UPAY"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:INDT"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry CN01 (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), version 5.09.1; Manual de Tempos do Pix 7.0, sections 1.2 and 3.4.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.09.1",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 5.09.1, published 2024-08-30 (Notas de Versão in spi.5.13.1.zip (cumulative release notes)). Release note dates are publication dates; the SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Domain table row CN01 in PACS002.xlsx of the 5.12.1 archive supports the ISO name, the meaning stated in the summary, and the receiving participant as the raising party. The notes for version 5.09.1 (2024-08-30) list the code as added, matching the effective note. The camt.029 domain table names ACCR as the accepted cancellation request status, which supports the marked inference in the trigger. Dates of production and the retry guidance are checked against other documents."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The CN01 row of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, meaning and raising party as in 5.12.1, and the release notes for 5.13.1 and 5.13.2 change the pacs.002 table only for other codes (DS02, DU03, RR06 comment, AG01). The statement that the 5.13 line keeps this code with an unchanged comment therefore holds. The 5.13.1 archive is no longer served, so it is read through the cumulative 5.13.2 notes; the record names 5.13.1 where 5.13.2 is now the current archive."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page data read on 2026-10-21 supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page now lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 15 and 16 (Idempotencia) and page 18 (24-hour window for the payment and return cycles) support the retry guidance: a repeated operation within the window gets the answer already sent, the key is the EndToEndId for pacs.008 and the return id for pacs.004, and no retry limit appears in the pages read. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports reading a pacs.002 reject as final. Pages 19 and 20 support the marked inference in the trigger: a camt.055 cancels a scheduled instruction and a camt.029 confirms receipt of it."
+      },
+      {
+        "source": "pix-reject:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 3.4 supports the caveat that the wait for a camt.029 after a camt.055 cancellation of a scheduled debit or charge is 12 hours."
+      }
+    ]
+  }
+}

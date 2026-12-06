@@ -1,0 +1,90 @@
+{
+  "uid": "ph-instapay:settlement",
+  "id": "settlement",
+  "rail": "ph-instapay",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and where do InstaPay payments settle between institutions?",
+  "statement": "InstaPay clears each payment in real time through its switch, run by BancNet (since 2026-06-01 a trading name of Payments Network of the Philippines, Inc., which absorbed the Philippine Clearing House Corporation; BSP Circular Letter CL-2026-029), and settles the resulting obligations between participants later, in central bank money, through the BSP's Peso RTGS. Every direct participant, or the settlement sponsor acting for it, must keep a prefunded demand deposit account at the BSP that covers its net obligation at every moment of a cycle. The switch watches each position against that balance, warns at agreed thresholds, refuses any payment the balance cannot cover, and stops a participant from sending once its position reaches zero. [Inference: absence, 2026-10-12] Orca found neither the settlement cycle times nor the ACH's own settlement rules on the BSP and PPMI pages read that day.",
+  "rules": [
+    "ph-instapay:rule.settlement-settlement-asset-and-venue",
+    "ph-instapay:rule.settlement-a-prefunded-account-at-the-bsp",
+    "ph-instapay:rule.settlement-what-the-switch-does-with-that-balance",
+    "ph-instapay:rule.settlement-net-obligations-settled-in-the-gross-system",
+    "ph-instapay:rule.settlement-sponsors-for-institutions-outside-the-rtgs",
+    "ph-instapay:rule.settlement-accounts-count-toward-reserves-and-may-be-drawn",
+    "ph-instapay:rule.settlement-balance-reports-to-the-switch",
+    "ph-instapay:rule.settlement-cycle-times-and-the-achs-settlement-rules"
+  ],
+  "exceptions": [
+    "The BSP may take enforcement action against a participant that breaches the settlement arrangement even where the ACH's own sanctions also apply (MORPS sec. 701.2, closing paragraph).",
+    "The RTGS itself can refuse a switch's settlement instruction, for example after the settlement cut-off or with an invalid account (BSP ISO 20022 rulebook v1.6, sec. 4.26) [Inference: what the ACH then does is set in its own rules, which Orca has not found].",
+    "Use of a single settlement account instead of separate instant and batch accounts needs prior BSP approval (MORPS sec. 701.2 items b and e)."
+  ],
+  "applies_to": "interbank settlement of obligations arising from InstaPay transfers among direct participants and settlement sponsors holding demand deposit accounts at the BSP",
+  "caveat": "Settlement here is between institutions and happens after the payee has been paid. [Inference: a customer therefore does not see a settlement cycle; the visible effect of an underfunded sending institution is a rejected payment, since the switch refuses any payment the account cannot cover (MORPS sec. 701.2 item f(1)(c)).]",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ph-instapay:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-instapay:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "BSP Manual of Regulations for Payment Systems, updated December 2025 (https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf), secs. 701 and 1203.4; BSP Circular No. 980 (2017); Circular No. 1000 (2018); Circular No. 1135 (2022, https://www.bsp.gov.ph/Regulations/Issuances/2022/1135.pdf); BSP Philippine Rulebook on Payments and Settlements (ISO 20022) v1.6, 2026-05-29 (https://www.bsp.gov.ph/PaymentAndSettlement/ISO20022-Rulebook.pdf); BSP InstaPay FAQ, March 2021; BSP Circular Letter CL-2022-055 for BancNet as operator. All read 2026-09-18. Circular No. 1196 (https://www.bsp.gov.ph/Regulations/Issuances/2024/1196.pdf) has no text layer; both rendered pages were read on 2026-09-22; it amends only sec. 701.2 items b and e (separate or single DDAs), saying nothing on gross or net. The gross or net detail line was rewritten on 2026-09-22 from the BSP InstaPay FAQ (https://www.bsp.gov.ph/PaymentAndSettlement/FAQ_Instapay.pdf) and the rulebook sec. 4.25 and scenario 3, read again that day. On 2026-09-23 the FAQ, the rulebook and MORPS were opened again: the FAQ's two pages carry no printed date, and the March 2021 date comes from the file's own properties, which title it INSTAPAY FAQ (032021) and give a creation date of 2021-03-15; the balance report line was narrowed to the SSA case the rulebook describes at secs. 4.17 and 4.25. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail lines 0, 1, 2 and 5 followed the clause order of Circular No. 980 Appendix part D item f and of MORPS sec. 701.2 items a to g and sec. 701.4; each was read beside the section it cites, fetched from bsp.gov.ph and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning (line 5 now also names the agreed threshold that item g weighs). The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited by fixer F56 on 2026-10-12 to meet the V29 finding (the caveat and EXC1 were unmarked, and the last statement sentence stated non-publication as fact), from MORPS (updated December 2025) sec. 701.2, the BSP ISO 20022 rulebook v1.6 sec. 4.26, the BSP InstaPay FAQ and PPMI's InstaPay page, fetched again that day by a plain compressed request; the edited sentences are in Orca's own structure. The record was and stays draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-01-21",
+    "effective_to": null,
+    "effective_note": "The current settlement text is Circular No. 1000 (2018) as amended by Circular No. 1135 (signed 2022-01-21, effective on publication), consolidated in MORPS sec. 701 as of December 2025. The single account option in items b and e comes from Circular No. 1196 (2024, signed 2024-06-27, effective on publication), read 2026-09-22, which MORPS does not credit.",
+    "source_edition": "MORPS updated December 2025; BSP ISO 20022 rulebook v1.6 (2026-05-29); BSP InstaPay FAQ March 2021, read again 2026-09-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-instapay:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. Sec. 701.2 supports the statement's settlement account claims: a dedicated demand deposit account at the BSP held by the participant or its sponsor, prefunded to cover net obligations at any point in a cycle; the switch recording balances each cycle, notifying at agreed thresholds, rejecting an uncovered payment and suspending a participant at zero position; the BSP's enforcement powers alongside ACH sanctions (closing paragraph); and the single account allowance subject to prior approval (items b and e). Sec. 1401.9 supports settlement in the Peso RTGS. The Manual gives no InstaPay cycle times, matching the record's marked absence observation; the customer-visibility inference is the record's own."
+      },
+      {
+        "source": "ph-instapay:src.bsp-iso-20022-rulebook-v1-6",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12 (version 1.6). Sec. 4.26 supports exception 2: the RTGS may reject a switch operator's batch or net instruction, for example when submitted after the settlement cut-off or with an invalid participant account. Message flow examples name BancNet's InstaPay as sending a batch gross result for settlement, supporting the switch operator reference. No InstaPay cycle times appear in the rulebook."
+      },
+      {
+        "source": "ph-instapay:src.bsp-instapay-faq",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. The how-InstaPay-operates answer supports settlement through the BSP's real time gross settlement system, prefunding of net clearing obligations through participants' accounts at the BSP, and sponsorship for institutions outside that system. The FAQ gives no cycle times."
+      },
+      {
+        "source": "ph-instapay:src.bsp-circular-letter-cl-2026-029",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12. Supports the bracketed merger statement: BancNet and the Philippine Clearing House Corporation merged with BancNet surviving and renamed Payments Network of the Philippines, Inc., doing business under the BancNet name among others, the merger taking effect on 2026-06-01."
+      },
+      {
+        "source": "ph-instapay:src.bsp-circular-1196-settlement-amendments",
+        "checked_on": "2026-10-12",
+        "checked_by": "V31 (claude-sonnet-5-5)",
+        "notes": "Read 2026-10-12 as page images. Supports exception 3: sec. 701.2 items b and e as amended require distinct settlement accounts for instant and batch payments, with use of a single account subject to prior BSP approval."
+      }
+    ]
+  }
+}

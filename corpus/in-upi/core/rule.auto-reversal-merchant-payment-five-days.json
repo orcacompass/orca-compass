@@ -1,0 +1,58 @@
+{
+  "uid": "in-upi:rule.auto-reversal-merchant-payment-five-days",
+  "id": "rule.auto-reversal-merchant-payment-five-days",
+  "rail": "in-upi",
+  "class": "Rule",
+  "name": "UPI payment to a merchant: automatic reversal within five days of the transaction",
+  "statement": "Where a UPI payment to a merchant has debited the payer's account and no confirmation of the transaction reached the merchant, the payment must be reversed automatically within five days of the day of the transaction. The row does not say which bank must do the reversing, unlike the funds transfer row, which names the beneficiary bank. NPCI's UPI Consolidated Circular version 1.0 (sections 32.3 and 32.4) has NPCI query the banks about pending and timed-out transactions and has the remitter bank process the reversal of a debit and the beneficiary bank the credit; it does not say which of them carries this row's deadline, so that is not stated here [Unverified].",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.rbi-tat-circular-2019",
+      "section": "Annex, rows 4(a) and 4(b); general instructions 1 and 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.npci-upi-consolidated-circular-2026",
+      "section": "32.3 and 32.4"
+    },
+    {
+      "type": "applies_to",
+      "to": "in-upi:txn.merchant-payment"
+    },
+    {
+      "type": "part_of",
+      "to": "in-upi:exc.auto-reversal"
+    }
+  ],
+  "basis": {
+    "sources": "RBI/2019-20/67, Annex rows 4(a) and 4(b) with general instructions 1 and 4, read 2026-09-20 and re-read 2026-10-18; row 4(b) names no party, so no binds link is written. NPCI UPI Consolidated Circular v1.0 sections 32.3 and 32.4, from the copy saved 2026-09-23, read 2026-10-18.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2019-10-15",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form from Reserve Bank of India material only, under the decision to publish in-upi as a regulator-only rail. Observation about Orca's access, not about NPCI: its website answered a plain automated request with HTTP 403 on 2026-09-20 and 2026-10-04. NPCI's UPI Consolidated Circular v1.0 of 18 September 2026 is public and was saved 2026-09-23; edited 2026-10-18 to cite its sections 32.3 and 32.4 and to drop an inference about which bank reverses.",
+    "source_edition": "RBI/2019-20/67, DPSS.CO.PD No.629/02.01.014/2019-20, dated 20 September 2019, in effect from 15 October 2019; page read 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.rbi-tat-circular-2019",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-V34-sonnet-2026-10-18",
+        "notes": "Re-read live on 18 October 2026, with the Annex. Supports the rule: row 4(b) for UPI requires automatic reversal within T plus 5 days where the account is debited and confirmation did not reach the merchant, T being the calendar date of the transaction under general instruction 4; the row names no bank, unlike row 4(a) for funds transfers, which names the beneficiary bank. The circular took effect on 15 October 2019, matching the effective date. The per day compensation after the deadline is not stated in the rule and is not needed for it."
+      },
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-V34-sonnet-2026-10-18",
+        "notes": "Read from the saved copy dated 2026-09-23. Sections 32.3 and 32.4 support the rule's second half: UPI itself queries the remitter and beneficiary banks on pending, debit reversal timeout and deemed transactions, and the remitter bank processes the reversal of a debit while the beneficiary bank processes the credit. Neither section ties the T plus 5 deadline to one of the two banks, so the rule's marked refusal to say which bank carries it holds."
+      }
+    ]
+  }
+}

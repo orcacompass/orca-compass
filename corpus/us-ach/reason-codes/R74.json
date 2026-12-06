@@ -1,0 +1,94 @@
+{
+  "uid": "us-ach:R74",
+  "id": "R74",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Corrected return",
+  "group": "administrative",
+  "summary": "The RDFI answers an R69 dishonor by correcting the return, carrying the right values for the fields the ODFI flagged, taken from the original entry.",
+  "triggers": [
+    "The ODFI dishonored a return for field errors (R69), and the RDFI agrees the return data was wrong or incomplete"
+  ],
+  "actions": [
+    "Rebuild the flagged fields from the original batch header, entry detail and addenda records: whichever of the amount, the effective entry date, the company identification, the account number, the trace number, the transaction code or the identification number the ODFI flagged",
+    "Send the correction within 2 banking days of the dishonor's settlement date"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A contest is the last step on the network. If the ODFI still disagrees after a proper contest, the banks resolve it outside the ACH Network; there is nothing further to send."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [
+      "us-ach:txn.iat"
+    ],
+    "text": "every SEC code except IAT"
+  },
+  "caveat": "R74 is how a return with bad data is repaired, rather than sending a new return. [Inference]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.contested-dishonored-return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contest-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contested-dishonor-ends-the-network-dispute"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-codes-exclude-iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R69"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R76"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Jefferson Bank Obligations of Originators (March 2022) and Bank of North Dakota ACH overview (2024), read 2026-09-19. Nacha Operating Rules, contested dishonored return provisions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 5 and 6, contested dishonored return section with the R74 row, and the R69 row with its seven field codes, read. Supports the RDFI correcting a return that the ODFI dishonored for field errors (R69), the seven kinds of data taken from the original batch header, entry detail and addenda records (account number, trace number, amount, individual identification, transaction code, company identification, effective entry date), the two banking day window from the settlement date of the dishonored return, and the exclusion of IAT entries. The link between the flagged fields and the corrected ones follows from the R69 field codes in the same section. The caveat that R74 repairs a bad return rather than replacing it is marked as inference in the record and is not a sourced claim."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 11 text on correcting a dishonored return and the R74 line on page 15 read. Supports the RDFI correcting a return that was dishonored for incomplete or incorrect information, its use against an R69 dishonor, the two banking day response window from the settlement date of the dishonored return, and that a proper response ends the matter inside the network. Does not list the original-entry fields to carry or state the IAT exclusion; those rest on the CBS Bank guide."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 11, the list of contested and corrected dishonored return codes with its lead-in sentence, read. Supports only that R74 is listed under the name corrected return, that a contest can serve to correct the original return, and that it runs within two banking days. It does not say which date the two days count from, which fields are carried or the IAT exclusion; those rest on the CBS Bank guide."
+      }
+    ]
+  }
+}

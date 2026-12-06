@@ -1,0 +1,108 @@
+{
+  "uid": "ca-acss:918",
+  "id": "918",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Personal PAD sent without the required notice to the payor",
+  "group": "authorization",
+  "summary": "The payee did not give the payor a notice Rule H1 requires for a Personal PAD, and the payor claimed a refund from their own institution. The notices in question are notice of a payee name change or of an assignment of the agreement, Pre-notification of an amount or date, and the Confirmation of a new agreement. [Inference] The code carries the Rule H1 s.24 claim on that ground for Personal PADs.",
+  "triggers": [
+    "The Confirmation was missing: none within 5 calendar days after the first PAD where the payor had waived advance Confirmation, or, with no waiver or shortening agreed, none by 10 calendar days before the first PAD's due date (Rule H1 s.16)",
+    "A variable amount PAD, or a changed amount or date on a recurring PAD, without Pre-notification at least 10 calendar days ahead and without a valid waiver (Rule H1 ss.17 to 19)",
+    "The agreement was assigned to another payee, or the payee's name changed, without the notice Rule H1 ss.28 and 29 call for"
+  ],
+  "actions": [
+    "A claim made within 90 calendar days of the debit date must be refunded at once by the payor's institution, to a best efforts standard (Rule H1 s.24(a)(i))",
+    "It must take a completed Reimbursement Claim from the payor, signed or otherwise authenticated, and keep it at least 12 months from the return (Rule H1 s.24(c); Rule F1, 'Reimbursement Claim')",
+    "As payee you must take the return: your institution is bound to honour it (Rule H1 s.24(e)). If you think the claim is wrong, the only route is with the payor directly, outside the rules (Rule H1 s.27)",
+    "The payor's institution owes your side either a copy of the payor's Reimbursement Claim or, if it cannot produce one, the amount itself, within 30 calendar days of a request; your institution has to ask before the 12 month retention period ends (Rule F1, 'Reimbursement Claim')",
+    "Interest on the returned amount is not dealt with under the rules (Rule H1 s.24(d))",
+    "Keep proof that each Confirmation and Pre-notification was given, with the audit trail the payee must hold for 12 months after the last PAD (Rule H1 s.21(a)) [Inference that proof of notice belongs in that trail]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No re-presentment: the rules allow it only after 901 or 908 (Rule F1 s.22). [Inference] Any later debit must be one the agreement actually allows, with whatever Confirmation or Pre-notification Rule H1 ss.16 and 17 require."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Personal PADs, including a Personal PAD miscoded as Business; [Inference] also Funds Transfer PADs other than those coded 650, which share the Personal window but have no code of their own"
+  },
+  "caveat": "[Inference] Rule H1 never names a return reason code, and Standard 007 names the codes without citing H1; this record pairs them by name. After 90 calendar days the claim leaves the rules and the PAD may not be returned through the clearing (Rule H1 s.24(g)). A PAD coded as Business that is really Personal keeps the 90 day window (Rule H1 s.24(a)(i)). Pre-notification is not owed for every change: H1 exempts an amount change the payor itself asked for where the agreement allows that, and a decrease that comes from a cut in tax (Rule H1 s.18).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.reimbursement-claim"
+    },
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.payor-to-their-own-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.payors-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.personal-pad-claim-within-90-days-of-the-debit"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-of-a-claimed-pad-within-the-h1-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:916"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:917"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:921"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 para 6 and Appendix I (category 915 to 921, debits only); Rule H1 ss.1, 5, 15, 16, 17, 20, 23 to 27, 28 to 30 and Appendix III; Rule F1 s.18 and 'Reimbursement Claim'; Rule F4 Part III exceptions for debtor-initiated returns. Payments Canada PDFs read 2026-09-18. Neither Rule H1 nor Standard 007 names the code that carries each H1 claim; the pairing in this record is an inference from the code names. Restated 2026-10-11 under the cite-do-not-reproduce rule: the summary listed the notices of Rule H1 s.24(b)(iii) in its order, trigger 0 walked s.16(a) to (c) in order, the caveat's last sentence listed s.18 (a) and (b) in order, action 0 followed s.24(a) clause by clause and action 3 walked Rule F1 'Reimbursement Claim' (a) and (c) in order; each was read beside the section it cites in Payments Canada Rule H1 (amendment 13, in force 2026-07-27) and Rule F1 (latest amendment in force 2026-07-27), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. The record stays draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code. The heading of the 915 to 921 range was corrected by an administrative amendment in force 2022-11-14 (Standard 007 amendment list, item 5). The Rule H1 claim windows were last reworked in the holistic review in force 2022-10-03 and the recourse clarifications in force 2025-04-28 (H1 amendment list, items 10 and 12); the date each window first applied is [Unverified].",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Appendix I lists 918 in the customer initiated returns category for debits only, labelled as the Personal version of a missing Confirmation or Pre-notification, which supports the meaning and the Personal scope. The standard does not tie 918 to a Rule H1 claim, so the pairing stays the marked inference. Does not address windows."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Section 24(a)(i) supports the 90 calendar days from the debit date for a Personal PAD and the immediate best efforts refund, and 24(b)(iii) the missing Confirmation, Pre-notification or notice ground, with the notices of sections 16, 17, 28 and 29. Section 16 supports the Confirmation timing triggers: 10 calendar days before the first PAD unless waived or shortened, and 5 calendar days after the first PAD when waived. Sections 17 to 19 support the Pre-notification trigger and the exemptions for tax decreases and payor-requested changes. Section 21(a) supports the 12 month audit trail, with proof of notice marked inference. Section 24(c), (d), (e), (g) and 27 support the claim handling actions."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Part III Exceptions to Time Limitation sends payor reimbursement returns to the Rule H1 time limit. The Reimbursement Claim section supports the 12 month retention from the return date, the request form sent before that period ends, and the payor side answering within 30 calendar days with a copy or the amount. Section 22 supports that re-presentment follows 901 and 908 only."
+      }
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "uid": "visa-dispute:13.5",
+  "id": "13.5",
+  "rail": "visa-dispute",
+  "class": "ReasonCode",
+  "name": "Misrepresentation",
+  "group": "consumer-dispute",
+  "summary": "Consumer dispute where the merchant misrepresented the terms of sale. Visa names high-risk sellers where the dispute applies, such as debt relief and credit repair sold card-absent, timeshare resale, fund recovery, business opportunities and investment platforms that block withdrawals.",
+  "triggers": [
+    "The cardholder says the merchant misrepresented the terms of sale",
+    "Card-absent trial, promotional, introductory or one-off purchases of goods or digital goods where the cardholder was not clearly told of further charges",
+    "Card-absent sellers of financial rescue: card interest rate reduction, foreclosure relief, mortgage repair or counselling, credit repair or counselling, debt consolidation; judged by what is sold, not only the MCC",
+    "Timeshare resellers and reseller advisers, or recovery of reseller fees, for property the merchant does not own",
+    "Outbound telemarketing merchants; tech support or software sold through inaccurate online ads or carrying malicious downloads; business opportunities promising income or pressing for more purchases; merchants who promise to recover the cardholder's funds and do not",
+    "Investment goods or services, such as binary options or foreign exchange trading, where the merchant refuses to let the cardholder withdraw an available balance"
+  ],
+  "actions": [
+    "Cardholder: try to resolve it with the merchant or its liquidator first, and return the goods or cancel the service; the dispute is limited to the unused service or the value of goods returned or offered back (VR 11.10.6.2, Table 11-117, ID# 0030338)",
+    "Issuer: explain how the merchant's spoken or written statements differ from the agreed terms, and certify return or cancellation details, any refusal of the return, the date received and the attempt to resolve; for investment platforms, supply the account record at the time of the withdrawal request (or proof the account cannot be reached) and the merchant's acknowledgment of the request; for disputes based on ongoing negotiations, certify the dates and give evidence (VR 11.10.6.5, Table 11-120, ID# 0030341)",
+    "Merchant: goods held by customs in the merchant's own country remain the merchant's responsibility"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry here means the Acquirer's right to contest. The Acquirer answers with a dispute response; the Issuer may reply with a pre-arbitration attempt, the Acquirer accepts it or declines it, and a case still open goes to arbitration filed by the Issuer (VR 11.2.3, Table 11-2, ID# 0030213). For 13.5 the dispute response may prove the terms were not misrepresented or show that the dispute fails this condition's rules, that the cardholder has withdrawn it, or that the Issuer left out a credit or reversal the merchant had already made; for a card-absent trial, promotional, introductory or one-off purchase, it must prove both that the cardholder expressly agreed to future charges at the first transaction and that the merchant gave notice at least 7 days before the charge (VR 11.10.6.6, Table 11-121, ID# 0030342). An Acquirer may answer a dispute only once, and a merchant must not put a disputed and returned transaction through again; it may still seek payment from the customer outside the Visa system (VR 11.2.1, ID# 0030211; VR 5.10.1.2, ID# 0003022)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions"
+  },
+  "caveat": "Invalid under 13.5: a dispute only about quality (see 13.3); a Value-Added Tax dispute; the Cash-Back portion of a Visa Cash-Back Transaction; a Straight Through Processing Transaction (VR 11.10.6.3, Table 11-118, ID# 0030339). A T&E Transaction may be disputed under this condition only if the Transaction amount or the partial Dispute amount is at least USD 25 or the local equivalent; the minimum does not apply to Brazil domestic Installment Transactions (VR 11.4.3, Table 11-5, ID# 0030219). Day counts are calendar days unless stated, and the processing date of the event that starts a count is not itself counted (VR 11.2.1, ID# 0030211).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-attempt"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.arbitration"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-nigeria-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-13-5-limit",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.10.6.4, Table 11-119"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-nigeria",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.arbitration-filing-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.3"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.2"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.1"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition: VR 11.10.6.1 to 11.10.6.6 (ID# 0030337 to 0030342), Tables 11-116 to 11-121; VR 11.4.3, Table 11-5 (ID# 0030219); VR 11.2.1 (ID# 0030211); VR 11.2.3, Table 11-2 (ID# 0030213, stage deadlines and country notes); VR 5.10.1.2 (ID# 0003022); VR 11.6.1, Table 11-7 (ID# 0030222, region labels).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Rules as in the 18 April 2026 edition of the Visa rules. Each rule cited carries its own last-updated month in its ID# footer, which the watch compares edition to edition. The next edition is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition (Visa Public), https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-dispute:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 against the 18 April 2026 edition: 11.10.6.1 to 11.10.6.6 (Tables 11-116 to 11-121), 11.4.3 (Table 11-5), 11.2.1, 11.2.3 (Table 11-2), 5.10.1.2 and 11.6.1. Supports, in the record's order: the misrepresented terms of sale ground (Table 11-116); the rights list, covering the unused-service and returned-goods limit, the cardholder's prior attempt to resolve, merchant responsibility for goods in its own country's customs, card-absent trial, promotional, introductory and one-off purchases, the card-absent financial rescue services judged by what is sold, timeshare resellers, technical support and software, business opportunities, fund recovery claims, outbound telemarketing, and investment platforms that refuse withdrawals (Table 11-117); issuer certifications and explanation, the investment account record with the inaccessible-account evidence, the merchant acknowledgment, and the negotiation evidence (Table 11-120); dispute response evidence including the trial purchase proof of express agreement and 7 days notice (Table 11-121); the invalid cases, covering quality-only disputes, VAT, the cash-back portion and straight through processing (Table 11-118); the 120 day window and the 60 day negotiation route with the 540 day bound (Table 11-119); the category 12 and 13 stage sequence with country variants (Table 11-2); the USD 25 T&E minimum with the Brazil Installment carve-out (Table 11-5); region label All (11.6.1); calendar day counting and no resubmission of a returned transaction (11.2.1 and 5.10.1.2)."
+      }
+    ]
+  }
+}

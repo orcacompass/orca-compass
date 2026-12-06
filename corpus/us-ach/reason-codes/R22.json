@@ -1,0 +1,120 @@
+{
+  "uid": "us-ach:R22",
+  "id": "R22",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Invalid individual ID number",
+  "group": "administrative",
+  "summary": "The receiver told its institution that the identification number the originator used is wrong. In CIE and MTE entries that number is how the receiver's account is identified.",
+  "triggers": [
+    "A consumer bill payment (CIE) carried the wrong customer account number at the biller [Inference]",
+    "An MTE entry carried an identifier the receiver does not recognize",
+    "The identifier changed at the receiver and the originator is still using the old one"
+  ],
+  "actions": [
+    "Confirm the identifier and correct it before resending",
+    "For bill payment services, check the customer's biller account number against the biller's format",
+    "Check that the SEC code used was the right one for this payment"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend unchanged. Correct the identification number, then originate a new entry."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.cie",
+      "us-ach:txn.mte"
+    ],
+    "excludes": [],
+    "text": "CIE, MTE"
+  },
+  "caveat": "CIE entries are credits, so R22 on a CIE entry does not affect debit return rates; only R22 on an MTE debit does. [Inference] One public guide lists R22 with an operator-style timeframe rather than 2 banking days. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cie"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.mte"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R21"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions (not consulted); public bank quick reference guide (cbsbank.com, ACH Return Reason Codes and Time Frames, secondary); Nacha public overall return rate methodology.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this entry.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R22 row on page 2. Supports the meaning, the CIE and MTE scope with the individual ID doing the account-identifying work, and the 2 banking day window. Does not support the caveat that one guide shows a different timeframe; this guide shows 2 banking days."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R22 row on page 3 and the R35 row in the Operator rejects section. Supports the meaning, the CIE and MTE scope, consumer or non-consumer accounts, the 2 banking day window, and that debits are barred for CIE entries (so a CIE entry is a credit). Shows 2 banking days, not a different timeframe."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the unauthorized and the administrative and overall return rate sections. Supports the caveat's premise that the return rate levels are measured on debit entries (the overall level covers all debit entries, RCK aside, returned for any reason), so a return on a credit does not enter them."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-details",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the SEC code table. Supports the caveat's premise that CIE is a credit originated by a consumer through a bill payment provider."
+      }
+    ]
+  }
+}

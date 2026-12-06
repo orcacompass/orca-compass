@@ -1,0 +1,95 @@
+{
+  "uid": "eps-refund-error:021",
+  "id": "021",
+  "rail": "eps-refund-error",
+  "class": "ReasonCode",
+  "name": "Original payment not completed",
+  "group": "administrative",
+  "summary": "The eps transaction the refund refers to was not completed. Completion is the first item on the SO's list of refund checks (section 8.1), and the specification does not say what makes a transaction count as not completed.",
+  "triggers": [
+    "Refund requested for an eps transaction that was not completed"
+  ],
+  "actions": [
+    "Merchant: check the outcome of the original payment before requesting a refund [Inference: the guideline defines the status values OK, VOK, NOK and UNKNOWN (section 6.2.2.7), but neither document says which of them count as completed for a refund]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Only once the original payment has completed. [Inference: the specification does not say that a payment which ended unsuccessfully can never be refunded or needs no refund.]"
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-refund"
+    ],
+    "excludes": [],
+    "text": "an eps refund request"
+  },
+  "caveat": "The number 021 appears in all three eps lists with the same name. In the payment error list it answers a status request made while the transaction was still ongoing, and the status reason list gives it as a transaction still ongoing (eps Implementation Guideline 2.7 sections 4.10 and 6.2.2.8); the refund specification does not narrow the meaning that far. Some other numbers differ between the lists (012, 015), so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.refund-refused",
+      "evidence": [
+        {
+          "source": "eps-refund-error:src.psa-eps-refundierung-1-0-1",
+          "section": "section 4.6 (error codes in epsr:EpsRefundResponse)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-refund-error:src.psa-eps-refundierung-1-0-1",
+          "section": "sections 4.6, 7.2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-answered-in-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-original-completed-within-13-months"
+    },
+    {
+      "type": "see_also",
+      "to": "eps-error:021"
+    },
+    {
+      "type": "see_also",
+      "to": "eps-status-reason:021"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Refundierung version 1.0.1, read 2026-09-19: the refund error code tables in section 4.6 and the refund response in section 7.2; the SO's checks in section 8.1. The caveat's comparison with the eps payment error list and status reason list reads eps Implementation Guideline 2.7 sections 4.10, 6.2.2.7 and 6.2.2.8, read 2026-10-22. The source is in German; the meaning is paraphrased in English in Orca's own words, and triggers, actions and retry guidance are Orca's reading.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Refundierung version 1.0.1 (22 October 2018, file listed 2022-09-01), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-refund-error:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read in full 2026-10-22, edition 1.0.1 dated 22 October 2018, German text read in the original. Covers the meaning of 021 in the section 4.6 tables (the underlying eps transaction was not completed); that completion of the original transaction is the first item among the Scheme Operator refund checks (section 8.1); that the Scheme Operator returns the code in the refund response (sections 4.6, 7.2); and that the refund document does not define what counts as completed, as the summary says. The merchant action and retry reading rest on that gap and are marked Inference."
+      },
+      {
+        "source": "eps-refund-error:src.eps-e-payment-standard-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22, 90-page version 2.7, error handling section 4.10, the status code definition in section 6.2.2.7 and the status reason table in section 6.2.2.8. Covers the caveat: 021 appears in the payment error list, where it answers a status request made while the transaction was ongoing, and in the status reason list as a transaction still ongoing; section 6.2.2.7 lists the status values OK, VOK, NOK and UNKNOWN without saying which count as completed for a refund. Does not cover the refund meaning of 021, which rests on the refund document."
+      }
+    ]
+  }
+}

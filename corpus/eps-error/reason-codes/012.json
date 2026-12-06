@@ -1,0 +1,111 @@
+{
+  "uid": "eps-error:012",
+  "id": "012",
+  "rail": "eps-error",
+  "class": "ReasonCode",
+  "name": "Expiration or execution time not valid",
+  "group": "administrative",
+  "summary": "The expiration time (the guideline also calls it the execution time) in the initiation is invalid or has run out. The merchant may set it between 5 and 60 minutes after the initiation; if the merchant sets none, the Scheme Operator supplies 60 minutes. A bad execution date that is not this time window, and a payment option the merchant is not set up for, are reported under 008 instead.",
+  "triggers": [
+    "ExpirationTime outside the allowed window after the initiation (the guideline gives 5 to 60 minutes; the Technisches Beiblatt v1.8 writes both limits as strict, so a value of exactly 5 or exactly 60 minutes is stated differently in the two documents), or already expired"
+  ],
+  "actions": [
+    "Merchant: send an absolute time with time zone inside the window, or leave it out so the SO applies 60 minutes; checking the merchant server clock is Orca's suggestion [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A new initiation with a valid time may be sent. The guideline says an error ends the transaction; that no payment was executed is Orca's reading of that [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in. In the refund error list 012 means a request creation time more than 3 hours off.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.error-response",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (general error table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (error table for messages from the SO)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "sections 6.5 and 7.1.4 (error codes a debtor bank may send in epsp:BankResponseDetails)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.expiration-window"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.so-validates-initiation"
+    },
+    {
+      "type": "see_also",
+      "to": "eps-refund-error:012"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the general error table in section 4.10, the Scheme Operator's table in section 4.10; the debtor bank lists in sections 6.5 and 7.1.4 (which say who may send it); section 6.3.5 for the ExpirationTime window and the default. The window's limits are also stated in the Technisches Beiblatt (eps, EMS, eID) version 1.8, section 6.1. Meaning in Orca's own words; the retry guidance and the clock suggestion are Orca's reading.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 from the downloaded PDF (90 pages): sections 4.10, 6.3.5, 6.5, 7.1.4. Supports: the general error list names 012 as an invalid execution or expiration time; the Scheme Operator list ties it to an expired or invalid time; a debtor bank may send it in its bank response (6.5, 7.1.4); 6.3.5 gives the 5 to 60 minute merchant-set range, a default of 60 minutes added by the Scheme Operator when none is set, and an absolute time with time zone; the Scheme Operator's list puts an invalid execution date and a payment option not set up for the merchant under 008, as the summary says; an error ends the transaction. The guideline words its range as min 5, max 60, which does not settle whether the ends are inside it. That no payment ran after 012, the clock-check advice and the suggestion to resend are Orca's reading, marked as such in the record."
+      },
+      {
+        "source": "eps-error:src.eps-ems-eid-technisches-beiblatt-version-1-8",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22 from the downloaded PDF (7 pages, version 1.8, November 2025, matching eps version 2.7): section 6.1. Supports the record's statement that this sheet writes both limits of the expiration window as strict, so a time exactly 5 or exactly 60 minutes after the initiation message falls outside it, a difference from the guideline's wording that the record notes. Does not speak to what code 012 means."
+      },
+      {
+        "source": "eps-error:src.eps-refundierung-version-1-0-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22 from the downloaded PDF (18 pages, in German): the refund error list in section 4.6. Supports only the caveat's closing sentence: in the refund list the same number 012 is a timeout whose cause is a request creation time more than 3 hours from the current time. Does not speak to the payment error code 012; the guideline supports that."
+      }
+    ]
+  }
+}

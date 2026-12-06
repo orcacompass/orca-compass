@@ -1,0 +1,116 @@
+{
+  "uid": "sepa-sct:FOCR",
+  "id": "FOCR",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "Following cancellation request",
+  "group": "administrative",
+  "summary": "Positive answer to a recall or a request for recall: the Beneficiary PSP, or the Beneficiary, agrees to pay the funds back.",
+  "triggers": [
+    "The Beneficiary PSP or the Beneficiary accepts a Recall or RFRO"
+  ],
+  "actions": [
+    "Beneficiary PSP debits the Beneficiary's account, after the Beneficiary's authorisation where needed, and sends the funds back in the prescribed response message, never as a new SCT",
+    "Originator PSP credits the Originator with the amount in the positive answer",
+    "For a Recall, the amount sent back can be less than the original: where the Beneficiary PSP adds a fee (AT-R055), the returned amount (AT-R054) is the original amount minus that fee, and section 4.3.2.3 does not limit the difference to the fee. For a request for recall, the rulebook carries a returned amount (AT-R074) and an optional fee (AT-R075) as separate items and gives no formula tying them together"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not applicable: the funds come back with this answer."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "A fee is allowed only on a positive answer to a Recall or RFRO, and has no effect on the normal return procedure (sections 4.3.2.3 and 4.3.2.4). The CSM settles the returned amount; its settlement date is AT-R056 or AT-R076.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.positive-answer-to-a-recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.positive-answer-to-a-request-for-recall-by-the-originator"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.positive-answer-to-a-recall-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.positive-answer-to-a-request-for-recall-within-15-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.4"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:DUPL"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:TECH"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:FRAD"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AC03"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AM09"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:CUST"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.0 section 3, entry for FOCR (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC125-05 2025 v1.1 section 4.3.2.3, CT-02.03, CT-02.03R, CT-02-04 and 4.5.6 DS-06, 4.6.1 AT-R054 to AT-R057 (response to a Recall: Beneficiary PSP, within 15 Banking Business Days of receipt); EPC125-05 2025 v1.1 section 4.3.2.4, Steps 3, 4A, 4B and 4C and 4.5.8 DS-08, 4.6.1 AT-R074 to AT-R078 (response to an RFRO: Beneficiary PSP, within 15 Banking Business Days of receipt); EPC125-05 2025 v1.1 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out, setting 15 November 2026 as the date. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "EPC125-05 SEPA Credit Transfer Rulebook 2025 version 1.1, read in the saved PDF. Section 4.3.2.3 (CT-02.03, CT-02.03A, CT-02-04, CT-02.05, CT-02.06) and section 4.3.2.4 (Steps 3, 4A and 5) support the actions: the Beneficiary PSP debits the Beneficiary, with the Beneficiary's authorisation where national law or contract calls for it, the funds go back in the prescribed response message and never as a new SCT, the CSM settles, and the Originator PSP credits the Originator. The same two sections set the 15 Banking Business Day answer window for a Recall and for an RFRO. Section 4.6.1 supports the amount action: AT-R054 and AT-R055 make the Recall returned amount the original less any fee, section 4.3.2.3 says the returned amount can differ from the original, and AT-R074 and AT-R075 hold the RFRO returned amount and the optional fee as separate items with no formula. AT-R056 and AT-R076 support the settlement date remark. A fee is allowed only on a positive answer in 4.3.2.3 and in Step 4A of 4.3.2.4; the statement that a fee leaves the normal Return procedure untouched is made in 4.3.2.3 for the Recall fee. The rulebook names the answer, not the ISO code, so the code rests on the guidance note."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "EPC135-18 version 6.1 (published 30 September 2026), section 3, entry for FOCR, supports the code as a positive answer, its two uses (answer to a Recall and answer to an RFRO), and the trigger that the Beneficiary PSP or the Beneficiary accepts the request. The entry gives no root cause and no suggested action, which fits the record's retry note that nothing is resent. The guidance sets no window; the answer timing is covered by the rulebook note."
+      }
+    ]
+  }
+}

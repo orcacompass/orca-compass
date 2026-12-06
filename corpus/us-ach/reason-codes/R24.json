@@ -1,0 +1,109 @@
+{
+  "uid": "us-ach:R24",
+  "id": "R24",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Duplicate entry",
+  "group": "administrative",
+  "summary": "The receiving institution believes it has received the same entry twice: trace number, date, amount, or other data match an earlier entry.",
+  "triggers": [
+    "A file was transmitted twice by the originator, a processor, or the ODFI",
+    "A batch was reprocessed after a system failure without checking what had already settled",
+    "Scheduling logic created two entries for one payment",
+    "Separate legitimate payments of the same amount on the same day looked alike to the RDFI"
+  ],
+  "actions": [
+    "Confirm whether the first entry posted. If it did, the R24 did its job",
+    "Check whether a reversal has already been sent for the duplicated file. A reversal plus an R24 can leave the receiver short or over, and unwinding it may need your ODFI",
+    "If the entries were genuinely separate payments, contact the receiver before resending and make the entries distinguishable",
+    "Fix the upstream control that let the duplicate through, such as file-level duplicate checks at the processor and ODFI"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend unless you have confirmed the returned entry was not a duplicate and the amount is still owed."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any"
+  },
+  "caveat": "Public bank guides advise RDFIs to use R24 with care because the originator may already have reversed a duplicated file. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R06"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R17"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions (not consulted); public bank quick reference guide (cbsbank.com, ACH Return Reason Codes and Time Frames, secondary); Nacha public overall return rate methodology.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this entry.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R24 row on page 2. Supports the meaning (the receiving institution sees what looks like a repeat of an earlier entry, matched on trace number, date, amount or other data), the any-entry scope, and the 2 banking day window."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R24 row on page 3. Supports the meaning, the match fields, the any-entry scope, the 2 banking day window, and the caution to receiving institutions that a duplicated file may already have drawn a reversal from the originator, which grounds the actions about checking for a prior reversal."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R24 row. Supports the meaning, the match fields, consumer or non-consumer scope, and the 2 banking day window."
+      }
+    ]
+  }
+}

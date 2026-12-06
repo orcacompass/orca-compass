@@ -1,0 +1,75 @@
+{
+  "uid": "eps:exc.not-completed",
+  "id": "exc.not-completed",
+  "rail": "eps",
+  "class": "Exception",
+  "name": "Payment not completed",
+  "summary": "The debtor bank ends the payment with status NOK in its confirmation: the buyer cancelled, before or after logging in, an error occurred, the merchant did not answer the vitality check, or the expiration time passed. The confirmation may carry an eps:StatusReason code saying why the payment was declined.",
+  "money_moves": false,
+  "outcome": "No credit transfer is executed, so there is nothing to return. The merchant receives the NOK confirmation through the Scheme Operator, and the buyer is sent to the merchant's NOK URL.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "decided_by",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "decided_by",
+      "to": "eps:role.buyer"
+    },
+    {
+      "type": "decided_by",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.debtor-bank-decides-execution"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.expiration-window"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.no-transfer-if-merchant-unreachable"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.nok-ends-payment-without-transfer"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.so-fraud-abort"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "sections 6.2.2.7, 6.2.2.8, 6.3.5, 7.1.7, 7.1.9, 7.1.11, 7.1.15.2"
+    }
+  ],
+  "basis": {
+    "sources": "eps Standard Implementation Guideline version 2.7, sections 6.2.2.7, 6.2.2.8, 6.3.5, 7.1.7, 7.1.9, 7.1.11 and 7.1.15.2, read 2026-09-19. The Scheme Operator is listed as a decider because status reason 115 names it as aborting a payment.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Section 7.1.7 supports NOK on buyer cancel before or after login and on an error; 6.3.5 supports NOK after the expiration time; 7.1.9 and the redirect overview in 7.1.16 support the unanswered vitality check ending the payment with no transfer; 6.2.2.8 supports the optional status reason code and the Scheme Operator abort on a possible fraud check; 7.1.12 and 7.1.15.2 support the merchant receiving the NOK confirmation and the buyer going to the merchant NOK URL."
+      }
+    ]
+  }
+}

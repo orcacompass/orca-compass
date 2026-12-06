@@ -1,0 +1,64 @@
+{
+  "uid": "au-npp:state.mandate-cancelled",
+  "id": "state.mandate-cancelled",
+  "rail": "au-npp",
+  "class": "LifecycleState",
+  "name": "PayTo agreement: cancelled",
+  "summary": "The agreement has been ended, by the payer through their institution or by the side that is permitted to under its terms. It can never again carry a payment request, and a payment procured under it after cancellation counts as unauthorised for a Mandate Claim. The record stays in the operator's database for investigations. Cancelling ends the authorisation, not the payer's contract with the business.",
+  "terminal": true,
+  "money_moved": "no",
+  "visible_as": null,
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-the-payer-customer-can-view-suspend-cancel-and-amend"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-request-may-not-be-sent-unless-the-mandate-is-active"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-regulations-v21",
+      "section": "Regulations 17.6(c)(vii) and (d), 17.7(b)(iv) and 17.10(c)(i)(B)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-payto-service-overview-v2",
+      "section": "page 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.auspayplus-payto-faqs",
+      "section": "can I change, pause, resume or cancel my PayTo agreement"
+    }
+  ],
+  "basis": {
+    "sources": "NPP Regulations v21.0 Regulations 17.6(c)(vii) and (d), 17.7(b) and 17.10(c)(i)(B); PayTo Service Overview v2.0 page 8; AP+ PayTo FAQs. All read 2026-09-23. The Regulations name the operation (Cancel) and treat a cancelled mandate as one no request may use; the Overview says a cancelled agreement cannot be used again. No public source read gives the MMS status value, so visible_as is null. That the record is kept for investigations is [Inference] from 17.7(b)(iv), which preserves access to historic Mandate data for investigations.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the Regulations date individual amendments, not the provision as a whole",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-23 by the product view slice 3 drafting session from the documents named in basis, each opened and read that day.",
+    "source_edition": "NPP Regulations v21.0, 24 September 2024, public redacted version; PayTo Service Overview v2.0, November 2021; AP+ PayTo FAQs, live page read 2026-09-23. The current edition, NPP Product Rules v.31 of September 2026, has no text layer and was not read.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.npp-regulations-v21",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Regulations 17.6(c)(vii) and (d), 17.7(b)(i)(B) and (iv), 17.8(b) and 17.10(c)(i)(B), read in v21.0; each anchor was also located in v22.0. Supports, in the record's order: the payer institution must give the customer a facility to instruct Cancel and promptly act on it, and an initiating Connected Institution may cancel where its role permits, within the Mandate terms; no payment request may go out unless the Mandate is Active; a payment procured when the Mandate was cancelled at the time of the request counts as not authorised for a Mandate Claim; the right to see historic Mandate data for investigations survives porting, which is the Regulations basis for the record's marked inference that the record stays available for investigations."
+      },
+      {
+        "source": "au-npp:src.npp-payto-service-overview-v2",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "PayTo Service Overview v2.0, pages 8 and 15. Supports, in the record's order: an agreement can be cancelled at any time, by the payer or by an authorised third party that is a party to it; once cancelled it cannot initiate any further payment; cancelling does not alter the contract between the payer and the business."
+      }
+    ]
+  }
+}

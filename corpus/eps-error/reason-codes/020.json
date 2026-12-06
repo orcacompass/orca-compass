@@ -1,0 +1,87 @@
+{
+  "uid": "eps-error:020",
+  "id": "020",
+  "rail": "eps-error",
+  "class": "ReasonCode",
+  "name": "Transaction ID not known",
+  "group": "administrative",
+  "summary": "The Scheme Operator does not know the TransactionId sent in a transaction details request or a confirmation status request. A details request is also refused with 020 once the SO holds a confirmation for that transaction.",
+  "triggers": [
+    "Unknown or mistyped TransactionId",
+    "Details requested for a transaction the SO already has a confirmation for"
+  ],
+  "actions": [
+    "Merchant: check the TransactionId from the bank response",
+    "Debtor bank: stop fetching details for a transaction already confirmed"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Only with the correct TransactionId; a details request for a confirmed transaction keeps drawing 020."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.error-response",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (general error table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (error table for messages from the SO)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.status-request-42-days"
+    },
+    {
+      "type": "see_also",
+      "to": "eps-refund-error:020"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the general error table in section 4.10, the Scheme Operator's table in section 4.10 (which say who may send it). Section 6.9 adds the refusal of details requests once a confirmation exists. Meaning in Orca's own words; triggers, actions and retry guidance are Orca's reading of the workflow in section 7.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 from the downloaded PDF: sections 4.10, 6.9, 6.12. Supports, in the record's order: 020 is a transaction id fault that only the Scheme Operator list carries (it is absent from the debtor bank lists); the SO list ties it to an unknown id sent in a transaction details request or a confirmation status request; 6.9 adds that details requests from banks may repeat until the SO holds a confirmation for the transaction, after which no more details are delivered and the request ends with code 020; the details request is a debtor bank message and the status request is a merchant message (6.12), which is why the record names a merchant action and a debtor bank action. The advice to stop fetching details and the retry guidance are Orca's reading. The 42 day status window named on the rule link is not part of this code's claim."
+      }
+    ]
+  }
+}

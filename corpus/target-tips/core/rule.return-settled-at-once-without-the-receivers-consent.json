@@ -1,0 +1,68 @@
+{
+  "uid": "target-tips:rule.return-settled-at-once-without-the-receivers-consent",
+  "id": "rule.return-settled-at-once-without-the-receivers-consent",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "A Return settles at once; the originator side is told, not asked",
+  "statement": "Nobody on the receiving end has to agree to a Return. If TIPS's checks pass, it settles the amount straight away, from the Leg Exit PSP's account to the originator side's, then forwards the Return to the originator side and confirms success to the Leg Exit PSP. The checks are the Leg Exit PSP's rights to send, both accounts (existence, blocking, and funds on the side paying back) and a duplicate test on the Return's identification; a failure goes back only to the Leg Exit PSP, with a code. TIPS does not match the Return against the original payment: the parties are responsible for agreeing what is refunded.",
+  "rests_on": "rule",
+  "facet": "return",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "Returns of outgoing cross-currency (OCT Inst) payments"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 2.3.3 (opening paragraphs and Table 36 steps 2 to 8p); section 1.5.2.3 (closing paragraphs); section 4.1, check 020003"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.leg-exit-psp"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.originator-side"
+    },
+    {
+      "type": "part_of",
+      "to": "target-tips:exc.cross-currency-return"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:AM05"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 2.3.3: opening paragraphs (settled without asking the Return beneficiary for confirmation; independent of the transaction it returns; the actors own the refund agreement) and Table 36 (step 2: access rights, instructing party, account existence, blocking and available amount, beneficiary configured, duplicate check; 2e: first failure reported to the Return requester; 6p to 8p: full amount settled, Return forwarded to the Return beneficiary, positive status report to the requester); section 1.5.2.3 closing paragraphs; section 4.1, check 020003 (duplicate Return, AM05). All read 2026-10-10. Restated in Orca's order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the Return; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 2.3.3 opening supports a Return settling without asking the return beneficiary for confirmation and being independent of the original payment with the parties agreeing the refund; Table 36 step 2 supports the check list (access rights, instructing party, account existence, blocking, available amount, configuration, duplicate), step 2e a failure going only to the Return requester, and steps 6p to 8p the full-amount settlement, forwarding to the return beneficiary and positive report to the requester; section 4.1 check 020003 supports the duplicate test."
+      }
+    ]
+  }
+}

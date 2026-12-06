@@ -1,0 +1,105 @@
+{
+  "uid": "ch-sps-status:BE11",
+  "id": "BE11",
+  "rail": "ch-sps-status",
+  "class": "ReasonCode",
+  "name": "Country absent or not recognised",
+  "group": "technical",
+  "summary": "A country that should be present is missing, or its code is not valid. The guides read do not tie it to a particular element.",
+  "triggers": [
+    "A structured address without a country where the address rules require one [Inference: CT IG v2.2 maps missing mandatory elements to CH21 and country errors to BE09, not BE11]",
+    "Country checks a bank runs beyond the SPS element tables [Unverified]"
+  ],
+  "actions": [
+    "Supply town and country in every structured address; since SPS 2025 both are required for the ultimate debtor as well (SPS delta document SPS 2024 to SPS 2025 v1.0 section 2.2.1)",
+    "Read the additional information text for the element concerned",
+    "Send the corrected payments again in a new message"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected order stays rejected: RJCT is a final status (IG-SR v2.1 Annex B, Table 21). Fix the cause and send the payment again in a new message. Give that message a new Message Identification, because most Swiss banks check it for duplicates over at least 90 days (CT IG v2.2 section 3.8). The SPS set no retry limit."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Swiss Payment Standards customer-to-bank status report (pain.002), on credit transfer (pain.001) and direct debit (pain.008) submissions."
+  },
+  "caveat": "The SPS are a voluntary market practice. A bank may answer with any ISO status reason, with NARR plus its own text, or with a proprietary code, and handles faulty orders under its own customer terms (BR v3.2 section 1.4.2; IG-SR v2.1 section 3.2.4).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sps-status:exc.send-a-status-reason-in-a-pain-002"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sps-status:role.submitters-swiss-financial-institution",
+      "note": "The published deadline row names this Role as the party that sends the status reason. It is the customer's own bank, not an interbank party: these codes never travel in SIC."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sps-status:rule.status-reason-no-deadline-the-banks-own-offer",
+      "evidence": [
+        {
+          "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+          "section": "section 3.2.4, Table 10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:BE09"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sps-status:CH21"
+    }
+  ],
+  "basis": {
+    "sources": "SPS Implementation Guidelines Status Report (pain.002) v2.1 of 2024-02-20, SPS 2024 (IG-SR v2.1) sections 3.1.1, 3.2.3 and 3.2.4 Table 10 (payment-type shading read from the rendered page), Annex B Table 21; CT IG v2.2 read for this code; it does not map BE11 to any element; SPS delta document SPS 2024 to SPS 2025 v1.0 of 2025-11-22 section 2.2.1; SPS Implementation Guidelines Credit Transfer (pain.001) v2.2 of 2025-02-24, SPS 2025 (CT IG v2.2) section 3.8; SPS Business Rules v3.2, SPS 2025 (BR v3.2) section 1.4.2; IG-SR v2.2 of 2026-02-20, SPS 2026, section 3.2.4 Table 10 (unchanged).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-11-18",
+    "effective_to": null,
+    "effective_note": "IG-SR v2.1 (SPS 2024) applies from 2024-11-18 and is still the current pain.002 guide under SPS 2025, because SIX has published no SPS 2025 edition of it [Inference from the SIX download center, read 2026-09-18]. IG-SR v2.2 (SPS 2026, dated 2026-02-20) applies from 2026-11-14 and keeps this code in Table 10 with the same meaning and the same payment-type shading; that edition changes only tracker data and the status sequence annex. Whether the code appears in the SPS 2021 guide (v1.1.2), which still governs 2009-schema submissions until the November 2026 release, was not established from the cited documents, and when the code joined the Swiss list is not dated here [Unverified].",
+    "source_edition": "IG-SR v2.1 (SPS 2024); IG-SR v2.2 (SPS 2026); CT IG v2.2 (SPS 2025); delta document SPS 2025 v1.0; BR v3.2 (SPS 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-1",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V4-sonnet-2026-10-04",
+        "notes": "Re-read for this check. Covers: BE11 is listed in the reason code table (section 3.2.4, Table 10) as a missing or invalid country code with no element named; the table legend marks codes limited to direct debit or to credit transfer by shading, and the BE11 row carries no shading, read from the page drawing instructions, so it applies to both; section 3.1.1, the status message is the banks direct immediate answer to a submitted order and the guide sets no time limit; section 3.2.4, banks may instead use NARR with their own text or an institution specific proprietary code; Annex B Table 21, RJCT is a final status; cover page, in force from 2024-11-18. Does not say when BE11 joined the Swiss list and does not map BE11 to any element."
+      },
+      {
+        "source": "ch-sps-status:src.sps-business-rules-v3-2",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V4-sonnet-2026-10-04",
+        "notes": "Re-read for this check. Covers section 1.4.2: the Swiss Payment Standards are a voluntary market practice, and cut-off times, handling of erroneous orders and reporting of specific order statuses belong to each institution own customer offering and may differ between banks. This supports the no window statement and the caveat. Does not list BE11 or its meaning."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-credit-transfer-v2-2",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V4-sonnet-2026-10-04",
+        "notes": "Read for this check. Covers: section 3.8, duplicate checking happens at least at message level using the Message Identification, and most Swiss banks check uniqueness over at least 90 days, so a resubmission needs a new identification; section 3.11, from November 2025 a structured address must always supply town and country; sections 4.2 and 4.3 element tables, the country element of a party address is tied to CH21 in some places and to BE09 in others (for example the ultimate creditor country), and BE11 is not named against any element anywhere in the guide. Does not define BE11."
+      },
+      {
+        "source": "ch-sps-status:src.sps-delta-document-2025",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V4-sonnet-2026-10-04",
+        "notes": "Read for this check. Covers section 2.2.1, which changes the town name and country of the ultimate debtor in the credit transfer guideline from recommended to mandatory under SPS 2025, and the address chapter of the same document, which says town and country must always be supplied in a structured address. Does not mention BE11."
+      },
+      {
+        "source": "ch-sps-status:src.sps-ig-status-report-v2-2",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V4-sonnet-2026-10-04",
+        "notes": "Read for this check. Covers: cover page, in force from 2026-11-14; change history, version 2.2 adjusts only tracker data and the status sequence annex; Table 10 in section 3.2.4 still lists BE11 with the same meaning and the BE11 row again carries no shading. Does not say when BE11 joined the Swiss list."
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "uid": "uk-fps-reject:1160",
+  "id": "1160",
+  "rail": "uk-fps-reject",
+  "class": "ReasonCode",
+  "name": "Payee account closed",
+  "group": "account",
+  "summary": "The account named for the payee has been closed. Both public sources agree on the meaning. [Inference] Orca reads a closed account as one the receiving side recognised, which would separate it from an unknown sort code and account number; neither source says so.",
+  "triggers": [
+    "The payee closed the account and did not tell the payer",
+    "[Inference] The payee switched bank and the old account is now closed. Neither code page mentions switching. System Principles v11 section 9 (Redirections) says only that the central infrastructure redirects payments aimed at a switched account for a period the switching service sets; it does not say what code follows once that period is over, so linking it to 1160 is Orca's reading",
+    "The receiving institution closed the account"
+  ],
+  "actions": [
+    "Payer: contact the payee for current account details before sending again",
+    "Payee: tell anyone who pays you regularly when an account closes, because a standing order will keep failing"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Only with different account details. Sending the same payment again to a closed account will fail the same way. [Inference] For an immediate payment nothing reached the payee, so there is nothing to return; for a forward dated, standing order or direct corporate access payment the scheme itself sends the funds back (System Principles v11 section 5.5), so wait for that before sending again."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-fps-reject:txn.faster-payment"
+    ],
+    "excludes": [],
+    "text": "a Faster Payments credit push to any account type"
+  },
+  "caveat": "Not an ISO 20022 code. Faster Payments runs on ISO 8583 and these numerics are Pay.UK's own, so never carry a meaning here from an ISO ExternalStatusReason value or from another rail's list. A rejection is also not a return: [Inference] for an immediate payment no money reached the payee, so there is nothing to send back; for a forward dated, standing order or direct corporate access payment that was received and then rejected, the central infrastructure sends a Scheme Return Payment (System Principles v11 section 5.5). NatWest's table of return codes lists a matching reason for a closed account (00000002), for a payment accepted and then sent back; LHV's page and the System Principles do not address this code on the return side.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-fps-reject:exc.rejection",
+      "evidence": [
+        {
+          "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes"
+        },
+        {
+          "source": "uk-fps-reject:src.natwest-faster-payment-reject-and-reason-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-fps-reject:role.receiving-fps-institution",
+      "evidence": [
+        {
+          "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes"
+        }
+      ],
+      "note": "[Inference] LHV's page records that the central infrastructure passes participant rejection codes through to the sending institution, with one stated exception, so a code in this range is read as the receiving institution's rather than the infrastructure's. No public source read says so for this code on its own."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.respond-within-a-few-seconds"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.rejection-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.reject-means-the-payment-never-reaches-the-payee"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps:rule.rejection-and-return-code-lists-are-not-published"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:1114"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:1162"
+    }
+  ],
+  "basis": {
+    "sources": "Listed as a Faster Payments reject code, with the meaning given here in Orca's own words, by two independent public sources on different hosts, both read 2026-09-20: LHV Connect's Faster Payment Reject Codes table (family B) and NatWest's Understanding Faster Payment Rejection and Reason Codes page (family A). Pay.UK's own list, in the FPS Procedures Appendix B section 8.2, was not consulted and is not published. The rejection mechanics come from Faster Payments System Principles v11 and Pay.UK's Certainty of Fate proposed rule clarification, also read 2026-09-20. Confidence is capped at medium because the governing authority's own text was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Faster Payments [Unverified]. Pay.UK does not publish the code list; neither page this record rests on carries a usable date for its content: NatWest's shows none and its page metadata points to 2023 and 2024, and LHV's footer gives only a relative age, so how current the two pages are is [Unverified]. Both were read 2026-09-20 and the dating re-checked 2026-10-21.",
+    "source_edition": "The FPS Procedures, Appendix B, FPS Codes, were not consulted: Pay.UK makes the FPS rules and procedures available to participants' legal departments only, as its 2025 PFMI self-assessment states at key consideration 23.1. This record rests on two independent public sources on different hosts, LHV Connect's code reference tables and NatWest's support centre page, both read 2026-09-20, together with Pay.UK's own public documents for the mechanics.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read live 2026-10-22. The Faster Payment table lists 1160 with a meaning of closed creditor account, which matches the record's name and summary. The page footer shows only a relative age, so the page date stays unknown; the passage on the central infrastructure passing participant codes through, with 1181 as the exception, supports the returned_by note."
+      },
+      {
+        "source": "uk-fps-reject:src.natwest-faster-payment-reject-and-reason-codes",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read live 2026-10-22. The page lists 1160 as a rejection because the beneficiary account is closed, with advice to contact the payee, agreeing with LHV. Its separate return-code table carries 00000002 for a closed account on a payment already accepted, which supports the record's caveat. The page shows no content date; its metadata reads Nov 2023 and Feb 2024."
+      },
+      {
+        "source": "uk-fps-reject:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22. Section 9, Redirections row: after a customer switches PSP through the current account switching service, the central infrastructure redirects payments naming the old account for a period the switching service sets; no code is named for it, so the record's link to 1160 stays marked as Orca's reading. Section 5.5: scheme return payments are sent only by the central infrastructure for asynchronous payments (forward dated, standing order, direct corporate access) that a direct participant received but rejected, which supports the retry and caveat wording. Section 5.4 separates returns of accepted funds from rejection. Section 9 Availability of Funds row: a rejection carries a rejection code and is answered within a few seconds."
+      }
+    ]
+  }
+}

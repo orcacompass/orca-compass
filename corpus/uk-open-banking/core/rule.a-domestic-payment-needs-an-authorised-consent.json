@@ -1,0 +1,68 @@
+{
+  "uid": "uk-open-banking:rule.a-domestic-payment-needs-an-authorised-consent",
+  "id": "rule.a-domestic-payment-needs-an-authorised-consent",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "A domestic payment order needs an AUTH consent, must match it, and uses the consent up",
+  "statement": "A domestic payment consent starts as AWAU, becomes AUTH when the payer authorises it or RJCT if the payer refuses or the bank's own checks fail it, and becomes COND once a payment order has been made from it; COND says the consent was used and nothing about how the payment fared. The bank must refuse at once a consent request it can see is faulty, and set a consent it finds faulty later to RJCT, including one naming a debit account that turns out not to be the payer's. The payment order can only be created on an AUTH consent, and its Initiation and Risk sections must be the consent's; otherwise the bank does not process it and answers 400. A new payment carries RCVD or RJCT, and later reads may show any of thirteen statuses. A funds check is answered only on an AUTH consent, otherwise with a 400 and U009, and does not change the consent's status. Nothing in the consent's Initiation may be changed by the bank, because it is what the payer consented to.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+      "section": "POST and GET /domestic-payment-consents with their Status sections; funds-confirmation; State Model; Notes on OBDomestic2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payments-v4-0-1",
+      "section": "POST /domestic-payments; Status; GET Status"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-openapi-v4-0-1",
+      "section": "schema OBInternalConsentStatus2Code"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-open-banking:txn.domestic-payment"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic Payment Consents resource page v4.0.1 (POST, GET, funds confirmation, state model, OBDomestic2 notes); Domestic Payments resource page v4.0.1 (POST, statuses); Payment Initiation OpenAPI v4.0.1 (OBInternalConsentStatus2Code). All read 2026-10-25. Multiple authorisation, which adds statuses to some payments, is left out.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: domestic-payment-consents and domestic-payments pages, PIS OpenAPI 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST, Status, funds-confirmation, State Model and OBDomestic2 notes support the AWAU start, AUTH and RJCT outcomes, COND after use, immediate refusal of faulty requests, RJCT for later problems, U009 on a funds check for a non-AUTH consent with no status change, and the bank not altering the Initiation."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payments-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST and Status sections support AUTH being required, matching Initiation and Risk with a 400 otherwise, the two initial statuses and the thirteen readable statuses."
+      },
+      {
+        "source": "uk-open-banking:src.obl-pis-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Schema OBInternalConsentStatus2Code supports the four consent statuses. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

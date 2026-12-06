@@ -1,0 +1,62 @@
+{
+  "uid": "bancontact:exc.void",
+  "id": "exc.void",
+  "rail": "bancontact",
+  "class": "Exception",
+  "name": "Void of a held payment",
+  "summary": "With the optional void service, Bancontact Company holds a bulked payment's funds until the merchant confirms or cancels it through the Void API, or until 168 hours pass. A cancellation or the time-out turns the payment into a void and the money goes back to the payer. The API shows the held state as PENDING_MERCHANT_AKNOWLEDGMENT and the result as VOIDED.",
+  "money_moves": true,
+  "outcome": "On confirmation the payment becomes SUCCEEDED and is paid out; on cancellation or time-out Bancontact Company makes reasonable efforts to return the funds to the payer and confirms the void to the merchant.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "bancontact:role.merchant"
+    },
+    {
+      "type": "decided_by",
+      "to": "bancontact:role.merchant"
+    },
+    {
+      "type": "governed_by",
+      "to": "bancontact:rule.void-hold-168-hours"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "article 9.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-errors-statuses-052025",
+      "section": "Payment Statuses"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C article 9.2; errors and statuses guide; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Merchant T&C with version date 2026-03-01. The date is that edition's version date; the provision may be older, and when it first applied was not traced [Unverified].",
+    "source_edition": "General Terms and Conditions, Merchants (Bancontact Pro Acceptance Service), version date 2026-03-01 (file name 260129), English PDF of 20 pages, read in full 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Articles 9.2.1 to 9.2.3 of the 2026-03-01 edition. Supports, in the record's order: the void service is optional and needs the merchant to integrate the Void API; funds of bulked payments are held until the merchant acknowledges, the merchant cancels, or 168 hours pass from creation of the payment in Bancontact Company's systems; acknowledgement makes the payment Succeeded; cancellation or time-out leads Bancontact Company to make reasonable efforts to return the funds to the payer and to confirm the void to the merchant, which is how the outcome field words it."
+      },
+      {
+        "source": "bancontact:src.portal-errors-statuses-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Payment Statuses table of the errors and statuses guide (version 052025). Supports: the held state shows as an intermediary status waiting for the merchant's acknowledgement and the voided result as a final status, both applicable only when the void service is active."
+      }
+    ]
+  }
+}

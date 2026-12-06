@@ -1,0 +1,74 @@
+{
+  "uid": "boleto:hours",
+  "id": "hours",
+  "rail": "boleto",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "What times and deadlines govern boleto payments?",
+  "statement": "Res. 443 sets three clocks: a boleto at or above the R$250,000.00 VR-Boleto goes to STR settlement within 60 minutes of payment (the 2021 convention puts the same hour on any boleto a receiving institution routes by STR, whatever its value), STR devoluções and adjustments go by 12:00, and devoluções and adjustments on automatable grounds are due by the business day after settlement. SILOC's own rulebook adds a fourth: on the netting route the net credits leave Núclea's account at the BCB at 08:20 in the first cycle of a business day and at 16:10 in the second, each after a deposit window that opens at 07:00 and 15:20 and closes at 08:00 and 15:50. Núclea's SILOC manual of operations puts the afternoon cycle on the date its payments were processed and the morning cycle on the business day after; the exact processing cut-off between them, and SILOC's data transmission hours, are not stated in the sources Orca read. The manual of operations leaves the detail of the clearing stage to a separate processing manual, which Orca has not read; whether either figure sits there is [Unverified]. A boleto due on a non-business day can be paid on the next business day without charges.",
+  "rules": [
+    "boleto:rule.str-60-minute-send",
+    "boleto:rule.str-hold-for-irregularity",
+    "boleto:rule.str-transfers-by-noon",
+    "boleto:rule.devolucao-next-business-day",
+    "boleto:rule.siloc-settlement-timing",
+    "boleto:rule.non-business-day-due-date"
+  ],
+  "exceptions": [
+    "The receiving institution may run past the 60 minutes for as long as it needs to check for irregularity.",
+    "Res. 443 does not state the time zone of the 12:00 limit, and neither does the SILOC rulebook for its cycle times; Brasília time is assumed [Inference].",
+    "After a first failure to fund a SILOC position, the remaining participants' positions are recalculated and their deposit deadline runs 15 minutes later than the normal window; only after a second failure are both the deposit period and the credit transfer time moved back by 15 minutes, with the BCB's agreement (SILOC rulebook art. 18, items III and IV). In an emergency, Núclea may, with the BCB's agreement, change the cycle times, including settling on a later business day (art. 31, item a)."
+  ],
+  "applies_to": "The boleto de pagamento in Brazil, in reais: common and dynamic cobrança boletos, proposal boletos and deposit boletos, among institutions authorised by the BCB",
+  "caveat": "SILOC's funds transfer times and the day each cycle falls on are held; the processing cut-off that decides whether a given payment joins the same day afternoon cycle or the next morning's is not.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "boleto:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "Res. BCB 443 arts. 16 and 18; 2021 convention arts. 22, 27 and 31; Núclea SILOC page and PFMI report v4; read 2026-09-19. Núclea SILOC operating rulebook, edition 02.01.2026, arts. 14, 18 and 31, read 2026-09-20; arts. 14, 18 and 31 item a re-read 2026-10-22 by the fixer in the live version 5.0 of 2026-10-14, whose change log lists only a wording edit to art. 31 item g, not yet checked by a validator. Núclea SILOC manual of operations MAPX-OP002-2004, version 31.0, sections 11.1 and 11.1.1, read 2026-09-22.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-02-03",
+    "effective_to": null,
+    "effective_note": "Redrafted 2026-09-20 to carry SILOC's own cycle times, from Núclea's SILOC operating rulebook, version 4.0 of 2026-01-02. The date stays the day Res. BCB 443 entered into force (art. 26); lines from the 2021 convention, CNAB240 and Núclea carry their own dates in their Rules.",
+    "source_edition": "Res. BCB 443 consolidated version 3.0 and IN BCB 611; the 2021 Convenção da Cobrança; CNAB240 version 11.0 (preliminary); Febraban's Nova Plataforma de Boletos page; Núclea's SILOC page and PFMI report version 4; all read 2026-09-19; Regulamento Operacional do SILOC, version 4.0, dated 02.01.2026, read 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.nuclea-siloc-regulamento",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in the live version 5.0 of 2026-10-14. Art. 14 gives the boleto netting cycles: deposit requested at 07:00 and 15:20, deposits accepted until 08:00 and 15:50, net credits transferred at 08:20 and 16:10, with no time zone stated. Art. 18 items III and IV: after a first default only the remaining participants' deposit deadline runs 15 minutes later, and only after a further default are both the deposit period and the credit transfer time pushed 15 minutes, with the BCB's agreement. Art. 31 item a: in an emergency Nuclea may, with the BCB's agreement, change cycle times, including settling on a later business day. The change table shows version 5.0 as a wording edit to art. 31 item g only. The rulebook fixes no processing cut-off deciding which day's payments a cycle carries."
+      },
+      {
+        "source": "boleto:src.nuclea-siloc-manual-operacoes",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in version 31.0 (valid from 2026-01-12). Section 11.1 and the section 11.1.1 time grid give the boleto deposit windows of 07:00 to 08:00 and 15:20 to 15:50 and credit transfers at 08:20 and 16:10, with the morning cycle on the business day after processing and the afternoon cycle on the processing date. After a first recalculation the remaining participants deposit by 08:15 or 16:05; a second one pushes both deposit period and transfer time by 15 minutes with the BCB's agreement. The compensation stage detail is left to a separate processing manual, not read, and no data transmission hours appear in the sections read."
+      },
+      {
+        "source": "boleto:src.convencao-cobranca-2021",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Confirms art. 27 item I and par. 1 (an STR transfer is allowed for a boleto of any value, mandatory at or above the VR-Boleto, and must be sent one by one within one hour of the payer's command, within the STR grid), art. 31 items I and II (return deadlines: business day after settlement, 12:00 when through STR; five business days on the annex VII request) and art. 22 (a boleto due on a non-business day can be received on the next business day without interest or penalty). File checked byte-identical to the recorded hash."
+      },
+      {
+        "source": "boleto:src.bcb-resolucao-443",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Confirms art. 16 item I and par. 1 (STR transfer within 60 minutes of payment for boletos at or above the VR-Boleto), par. 2 (the receiving institution may exceed that only as long as strictly needed to examine signs of irregularity), art. 19 (VR-Boleto of R$250,000.00), and art. 18 pars. 1 and 2 (returns and difference settlements due the business day after settlement where detection can be automated, and by 12:00 when through STR). The text states no time zone for the 12:00 limit. Read from the current consolidated text."
+      }
+    ]
+  }
+}

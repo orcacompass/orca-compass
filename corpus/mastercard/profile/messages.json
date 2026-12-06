@@ -1,0 +1,81 @@
+{
+  "uid": "mastercard:messages",
+  "id": "messages",
+  "rail": "mastercard",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which messages and fields carry a Mastercard payment and its outcome?",
+  "statement": "Mastercard runs two message systems. In the Dual Message System authorization (0100 and 0110) and clearing (First Presentment 1240, through the Global Clearing Management System) are separate; in the Single Message System one financial message (0200 and 0210) does both. Reversals use 0400 and 0420, and advices 0220. The outcome of an authorization is in DE 39, the Merchant Advice Code in DE 48 subelement 84, a clearing reason on a partial presentment (1403 or 1404, in the First Presentment of a Mastercard or Debit Mastercard transaction in the Dual Message System) in DE 25, and the Transaction Link Identifier in DE 105. Chargebacks carry message reason codes of their own, such as 4808 for an authorization-related one, but the texts read do not name the data element that holds them [Unverified]. Disputes run in Mastercom.",
+  "rules": [
+    "mastercard:rule.messages-two-systems",
+    "mastercard:rule.messages-message-types",
+    "mastercard:rule.messages-de-39-response-code",
+    "mastercard:rule.messages-de-48-subelement-84-merchant-advice-code",
+    "mastercard:rule.messages-de-25-message-reason-code",
+    "mastercard:rule.messages-de-105-transaction-link-identifier",
+    "mastercard:rule.messages-other-identifying-fields",
+    "mastercard:rule.messages-clearing-and-dispute-systems",
+    "mastercard:rule.messages-iso-8583"
+  ],
+  "exceptions": [
+    "EEA, UK and Gibraltar: many message types and fields are those defined by the registered switch the customer chooses, not Mastercard's (Transaction Processing Rules, Europe Region, for example rules 2.11, 2.13.1 and 5.1.2, pp. 93, 95, 227).",
+    "Australia: for Mastercard transactions in Australia (domestic and cross-border) from 2027-03-01, an acquirer must route the transaction types the rule lists (card-present purchases and purchases with cash back outside a table of excluded merchant category codes, card-not-present purchases only for a second table of codes, cash disbursements, ATM, payment and refund transactions) through the Real Time Clearing (Clear Now) specifications, or through the Single Message System, which the rule opens for debit and ATM transactions only (Transaction Processing Rules, Asia/Pacific Region rule 2.1, pp. 71 to 76).",
+    "The full field layouts and value lists are in the Customer Interface Specification and the Single Message System Specifications, which are not public to Orca."
+  ],
+  "applies_to": "Transactions processed on Mastercard's network, all regions, with the variations listed",
+  "caveat": "A DE 39 response code and a message reason code (a clearing reason in DE 25, or a chargeback reason) are different things in different messages; do not map one to the other.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mastercard:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:return"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:05"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:51"
+    }
+  ],
+  "basis": {
+    "sources": "Transaction Processing Rules (9 June 2026) rules 2.1, 2.2, 2.5, 2.7, 2.8, 2.10.1.1, 2.11.1, 2.11.3, 2.13, 2.13.1, 2.13.2, 2.14, 2.18.1, 2.18.2, 3.3.1, 4.5.5, 4.9 and regional rules cited; Chargebacks Made Simple Guide (July 2025) p. 5. Read from copies downloaded from Mastercard's public rules page on 2026-09-19. Nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Before the current editions; start not stated in them",
+    "effective_to": null,
+    "effective_note": "Rules as stated in the Mastercard Rules of 2 June 2026, the Transaction Processing Rules of 9 June 2026, the Security Rules and Procedures Merchant Edition of 4 August 2026, the Quick Reference Booklet of 2 June 2026 and the Chargebacks Made Simple Guide of July 2025, as downloaded from Mastercard's public rules page on 2026-09-19. New editions drop past effective dates, so when a rule began is often not shown. Mastercard reissues its manuals on no fixed calendar and announces changes on Mastercard Connect first [Inference]. From 2026-10-23 acquirers must send the original TLID in DE 105 subelement 002 on related merchant-initiated transactions (Transaction Processing Rules rule 2.1).",
+    "source_edition": "Transaction Processing Rules, 9 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/transaction-processing-rules.pdf); Chargebacks Made Simple Guide, July 2025 (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/chargebacks-made-simple-guide.pdf)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mastercard:src.transaction-processing-rules-2026-06-09",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Rules 2.1 and 2.2 (pp. 43 to 45) support the 0100 and 0110 authorization pair, the 0200 and 0210 financial pair, advice 0220, the response code in DE 39 and the Transaction Link Identifier in DE 105. Rule 2.11.1 (p. 59) supports reversals 0400 and 0420. Rule 2.7 (p. 54) supports the Merchant Advice Code in DE 48 subelement 84. Rule 2.8 (pp. 54 to 55) supports 4808 as the authorization-related chargeback code. Rule 2.10.1.1 (pp. 57 to 58) supports 1403 and 1404 in DE 25 of the First Presentment 1240 for Mastercard and Debit Mastercard in the Dual Message System. Rule 2.18.1 (pp. 68 to 69) supports clearing through the Global Clearing Management System, and rule 2.18.2 (p. 69) supports disputes running in Mastercom. Europe Region rules 2.11, 2.13.1 and 2.13.2 (pp. 93 and 95) and 5.1.2 (p. 227) support registered-switch message types and fields in the EEA, UK and Gibraltar. Asia/Pacific Region rule 2.1 (pp. 71 to 76) supports the Australia line: the 2027-03-01 date, Mastercard transactions both domestic and cross-border, the Clear Now route or the Single Message System for debit and ATM only, the listed transaction types and the two merchant category code tables. The record marks as unverified which data element carries chargeback reason codes, and no passage read says."
+      },
+      {
+        "source": "mastercard:src.chargebacks-made-simple-guide-2025-07",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 2.2 (p. 5) supports the two message systems: authorization and clearing as separate first and second messages in the Dual Message System, and one message carrying both in the Single Message System. Section 5.3 (p. 10) supports Mastercom as where disputes are resolved. The guide does not name the message numbers."
+      }
+    ]
+  }
+}

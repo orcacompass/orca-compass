@@ -1,0 +1,58 @@
+{
+  "uid": "in-upi:rule.upi-autopay-pause-and-unpause",
+  "id": "rule.upi-autopay-pause-and-unpause",
+  "rail": "in-upi",
+  "class": "Rule",
+  "name": "UPI AutoPay: pausing a mandate and lifting the pause",
+  "statement": "On UPI a customer can hold back debits under an AutoPay mandate without ending it: NPCI treats opting out of a particular debit and pausing the mandate as one facility, and lifting it again is called unpause (resume in the UPI HELP section). The customer's UPI app must offer the pause, except on mandates in the Loan Payments and EMI Collection categories, where that duty on the app does not apply. The customer's own bank must offer it with no such exception written. NPCI's UPI HELP assistant may also start a pause or a resume, and must then hand the customer to the ordinary AutoPay confirmation screen. On the other side, the payee PSP must make sure every merchant that takes AutoPay payments can cope with a paused mandate. The circular sets no maximum length for a pause and does not say whether one pause may cover several debits.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.npci-upi-consolidated-circular-2026",
+      "section": "sections 14.18, 14.19, 14.20 and 33.4"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.remitter-bank",
+      "note": "section 14.18; the circular's Remitter Bank, which it says is the issuer in UPI"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.third-party-app-provider",
+      "note": "section 14.19 binds the Payer PSP and the UPI Application Provider, which the circular defines as a PSP or a TPAP offering a UPI app; Orca holds no separate Role for a payer PSP"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.merchant",
+      "note": "section 14.20 puts the duty on the payee PSP to ensure its merchants support pause; Orca holds no separate Role for a payee PSP"
+    },
+    {
+      "type": "applies_to",
+      "to": "in-upi:txn.recurring"
+    }
+  ],
+  "basis": {
+    "sources": "NPCI/UPI/CC/01 version 1.0 of 18 September 2026, sections 14.18 to 14.20 and 33.4, read 2026-09-24. That the Loan Payments and EMI Collection exception limits only the app's duty, and does not forbid a pause in those categories, is [Inference]: section 14.19 frames it as an exception to what the app must provide, and section 14.18 gives the bank's duty with no exception. What a pause does to the pre-debit notice and to the debit retries is not stated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-24 from NPCI's UPI Consolidated Circular version 1.0, read from a copy the maintainer saved from npci.org.in on 2026-09-23 because a plain automated request to its website answered HTTP 403 on 2026-09-20 and 2026-10-04 (an observation about Orca's access). The date is the circular's issue date. The circular consolidates Operating Circulars issued up to 31 July 2026 and says it changes none of their effective dates; those circulars were not read, so the rule may have applied earlier.",
+    "source_edition": "NPCI/UPI/CC/01, UPI Consolidated Circular version 1.0, issued 18 September 2026; copy saved 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 from the copy saved 2026-09-23 (a plain request to the live address returned HTTP 403 the same day, an observation about Orca's access only). Sections 14.18 to 14.20, 33.4, plus 14.3 for the unpause event. Supports pause as the opt-out of a particular debit, the bank's duty with no exception written, the app's duty with the Loan Payments and EMI Collection exception, UPI HELP starting a pause or resume with a hand-off to the usual confirmation screen, the payee PSP's duty on merchants, and the unpause name. A search of the whole text finds no maximum pause length and no rule on a pause covering several debits."
+      }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "uid": "pix-return:FR01",
+  "id": "FR01",
+  "rail": "pix-return",
+  "class": "ReasonCode",
+  "name": "Fraud",
+  "group": "authorization",
+  "summary": "A return under the Special Return Mechanism (MED) on well-founded suspicion of fraud. Per the BCB's comment on the code, the sender inside the MED is always the payee's participant, acting on a suspicion it reached itself or on a request from the payer's participant on that ground. Payer-side cases now run in the DICT as a Recuperacao de Valores (funds recovery, MED 2.0), which traces and blocks funds across later hops; FR01 is used only for the return from the account that received the original Pix.",
+  "triggers": [
+    "The payer was scammed, including social engineering, into starting or authorizing the Pix (DICT 8.5 section 10, note 7; situation type scam)",
+    "Someone other than the payer started the Pix: with no digital authentication by the payer at all (account_takeover), or after getting into the payer's channel and passing its checks, in a payment the payer does not recognise (fraudulent_access)",
+    "The payer acted under coercion or extortion (coercion)",
+    "The payee's participant holds the funds under a precautionary block and finds well-founded suspicion of fraud, or finds the fraud itself (Reg. arts. 39-B section 6, I and 41-C, I)"
+  ],
+  "actions": [
+    "Payer's participant (the recovering participant): open a Recuperacao de Valores in the DICT at once after the suspicion or the payer's complaint, and analyse the merits afterwards; cancel it if the case is not fraud, which bars any new case for that Pix (DICT 8.5 sections 20, 20.1.5, 20.1.10)",
+    "Every notified payee participant: block the amount asked for, or the whole balance if that is smaller, with no delay once the notice arrives; until the notice closes or the amount is covered, add each new credit to the block (Reg. art. 41-D section 1; DICT 8.5 section 20.1.4)",
+    "Every notified payee participant: accept or reject the infraction notice with a fraud type; accept even with no balance if the account took part in moving the funds, since acceptance lets later hops be refunded and marks the payee for fraud (DICT 8.5 sections 10.1, 20.1.5)",
+    "Payee's participant of the original Pix: on the DICT refund request, debit the blocked funds and send a pacs.004 with FR01 immediately, then close the request with the amount actually returned (DICT 8.5 sections 17, 20.1.6, 20.4 step 13)",
+    "Payee participants of later hops: do not use FR01; return with a pacs.008 in the participant's own name with purpose IPRT to the account in the request (Reg. art. 41-D section 4; DICT 8.5 section 20.1.6)",
+    "Payee's participant: release blocked funds only after rejecting the notice, after closing the refund request, or when the case is cancelled or ends, and tell the payee (DICT 8.5 section 20.1.7; Reg. art. 41-F)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Only one Recuperacao de Valores may be opened per transaction, even after a cancellation, and none for a Pix already contested directly by an infraction notice (DICT 8.5 section 20.1.1). A payee who disputes the FR01 return itself may contest it once, as a new case with that pacs.004 as root (DICT 8.5 section 20.1.9)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a Pix with well-founded suspicion of fraud where the funds did not go to a good-faith third party, other than a Pix Saque withdrawal or the cash part of a Pix Troco"
+  },
+  "caveat": "Two kinds of case fall outside the MED: fraud whose money ended up in the account of a third party acting in good faith, and disagreements about the deal behind the payment (Reg. art. 41-B section 1). A payee's right to ask for cancellation of a MED return within 30 days (Reg. art. 41-G) was revoked from 2026-07-01 (Res. BCB 559/2026); the fraud contest in DICT 8.5 section 20.1.9 is the route now. If the recovering participant cancels a case after funds came back, it must send them back to each participant that returned them, as far as the payer's balance allows (DICT 8.5 section 20.1.10). A rejected refund request still leaves the fraud mark in place when the notice was accepted (DICT 8.5 section 17). The 6 hour, 7 day and 1,800 second figures are percentile service levels in the Manual de Tempos, not per-case limits, though DICT 8.5 section 20.3 phrases the 7 days as a time allowed. The DICT manual in force since 2026-09-01 is version 8.5, published under versoes_futuras while 8.4 still sits at the main URL; a further 8.5 change on 2026-10-26 adds the graph depth to infraction notices. The payee participant's own-initiative return is taken from the catalog comment and Reg. arts. 39-B and 41-C, I; the DICT manual read covers the payer-side flow. The schema has no fraud group; authorization is used as on the RTP and SEPA rails.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.opening-of-a-funds-recovery"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.block-on-an-infraction-notice"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.analysis-of-the-infraction-notice"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.refund-stage-of-a-funds-recovery"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.fr01-return-from-the-root-account"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.fr01-return-after-a-precautionary-block"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.contest-of-an-fr01-return"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.paying-participant-as-recovering-participant",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-of-each-prioritized-transaction",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-payees-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.payees-participant-contesting-for-the-payee",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.fr01-funds-recovery-opened-at-once-for-a-pix-up-to-80-days-old",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-manual-operacional-dict-8-5",
+          "section": "sections 20, 20.1.1 and 20.2 step 5"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.fr01-block-on-an-infraction-notice-at-once-and-extended"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.fr01-infraction-notice-closed-within-7-days",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-manual-operacional-dict-8-5",
+          "section": "section 20.3 step 5"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.fr01-refund-stage-within-72-hours-of-analysis",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-manual-operacional-dict-8-5",
+          "section": "section 20.1.6"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.fr01-root-return-at-once-on-the-refund-request"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.fr01-return-after-a-precautionary-block"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.fr01-contest-within-80-days-of-the-return",
+      "evidence": [
+        {
+          "source": "pix-return:src.bcb-manual-operacional-dict-8-5",
+          "section": "sections 20.1.1 and 20.1.9"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "pix-return:BE08"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-return:MD06"
+    }
+  ],
+  "basis": {
+    "sources": "BCB SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS004.xlsx Tabela de Dominios entry for FR01 (ISO name and BCB comment); catalog 5.13.1 PACS004.xlsx checked, unchanged. Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text version 41, arts. 39-B (sections 4 to 6), 41-A (II), 41-B (I, section 1), 41-C (I, II a), 41-D (section 1 as worded by Res. BCB 559/2026 from 2026-07-01; section 4, Res. BCB 493/2025), 41-E, 41-F, 41-G (revoked by Res. BCB 559/2026 from 2026-07-01). Manual Operacional do DICT version 8.5 (in force from 2026-09-01, published under versoes_futuras), sections 10, 10.1, 17, 20, 20.1.1, 20.1.4 to 20.1.7, 20.1.9, 20.1.10, 20.2 step 5, 20.3 steps 4 and 5, 20.4 step 13, revision history; version 8.4 sections 20.1.1 and 20.1.9 for the earlier 30 day contest limit. Manual de Tempos do Pix version 7.0, sections 4.2.1.6, 4.2.1.8, 4.2.2.7. Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary's account of the BCB comment, the second trigger, the blocking action, the deadline of the blocking row and the caveat's first sentence tracked the comment's clauses, the DICT 8.5 section 10.1 definitions and Regulamento arts. 41-D section 1 and 41-B section 1 in their order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-01",
+    "effective_to": null,
+    "effective_note": "DICT manual 8.5 took effect on 2026-09-01 and raised the limit to contest a return from 30 to 80 days. Reg. art. 41-D section 1 took its current wording and art. 41-G was revoked on 2026-07-01 (Res. BCB 559/2026). The MED took effect on 2021-11-16 (Res. BCB 103/2021); the funds recovery rules in arts. 41-D section 4 and 41-E come from Res. BCB 493/2025. Code list per SPI catalog 5.12.1; 5.13.1 leaves the pacs.004 codes unchanged. When a DICT 8.6 or later is published, recheck the windows. From 2027-03-01, version 7.4 (September 2026) of the BCB's Requisitos Minimos para a Experiencia do Usuario, adopted as part of the Regulamento, replaces the first action's open-at-once-then-analyse order on the payer's side: the recovering participant must triage the payer's case, collect an account of the fraud and judge eligibility before opening the recovery in the DICT, and must not open one the evidence shows to be outside the MED (chapter 16, items 6, 11 and 16; version 7.3 items 8, 9 and 17 have it opened on the payer's fraud answer). The DICT 8.5 text the action cites is not amended by that version, so the action stands as written until then (2026-10-24).",
+    "source_edition": "SPI catalog 5.12.1 (2026-03-27); Regulamento Pix consolidated version 41; Manual Operacional do DICT 8.5; Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-return:src.bcb-manual-operacional-dict-8-5",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the Recuperacao de Valores flow: the 80 day window to open a case (DICT 8.5 sections 20.1.1 and 20.2 step 5), the immediate and topped up blocking rule in its wording in force since 2026-07-01 (Reg. art. 41-D section 1, Res. BCB 559/2026), the 72 hour window to start the refund stage after analysis closes or the case auto completes otherwise (DICT 8.5 section 20.1.6), the single case per transaction rule that survives cancellation (DICT 8.5 section 20.1.1), the window to contest a devolucao raised from 30 to 80 days effective 2026-09-01 (DICT 8.5 section 20.1.9 and revision history, against DICT 8.4 wording), the pacs.008 IPRT purpose for later hop refunds (section 20.1.6), and the revocation of art. 41-G's 30 day cancellation right effective 2026-07-01 (Res. BCB 559/2026). Confirms the 95th percentile 7 day analysis indicator, that DICT 8.5 section 20.3 step 5 itself phrases the 7 days as time allowed to the participant, and the 99 percent 6 hour and 95 percent 1800 second indicators (Manual de Tempos 7.0 sections 4.2.1.6, 4.2.1.8, 4.2.2.7). Does not confirm any deadlines from the Manual de Resolucao de Disputas or the fraud criteria document under art. 39-C, neither of which was read."
+      }
+    ]
+  }
+}

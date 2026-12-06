@@ -1,0 +1,105 @@
+{
+  "uid": "ca-acss:901",
+  "id": "901",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Not enough money in the payor's account",
+  "group": "funds",
+  "summary": "The payor's institution would not pay a pre-authorized debit because the balance could not cover it. The account is there and open; the money was not. Debits only: Standard 007 never uses this code for a credit.",
+  "triggers": [
+    "The debit's due date fell before the payor's own pay or benefit deposit arrived [Inference]",
+    "Other debits or cheques drew the balance down on the same day [Inference]",
+    "A variable amount PAD came in higher than the payor had planned for [Inference]"
+  ],
+  "actions": [
+    "This is one of the two codes after which the same debit may go through the clearing a second time, as a re-presentment (Rule F1 s.22; Rule H1 s.22(c))",
+    "Re-present the original amount and nothing more: no returned item fee, NSF charge or interest may ride on it (Rule H1 s.22(c) and Appendix I item 20). [Inference] Any fee the payee's terms allow has to be collected some other way",
+    "Send it within 30 calendar days of the return, and treat it as the last attempt: a debit dishonoured again cannot be re-presented (Rule F1 s.22)",
+    "Where the payor's pay cycle is the cause, move the PAD date. On a recurring Personal or Business PAD, a date change needs Pre-notification at least 10 calendar days ahead unless the agreement waived or shortened it (Rule H1 s.17 and s.19)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed once. The second presentment carries the original amount with no charges added, goes within 30 calendar days of the return, and cannot be repeated if it is dishonoured again (Rule F1 s.22; Rule F4, 'Re-presentment and Rejected Returned ISO Transactions'; Rule H1 s.22(c))."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT debits (pre-authorized debits) only"
+  },
+  "caveat": "Re-presentment on this rail is a single further attempt inside 30 calendar days. The code says nothing about whether the account will stay open or usable; 905 and 911 cover those cases.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.payors-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-by-the-payors-institution-next-business-day",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "Part III, 'Time Limitation for Return'"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:908"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:905"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:911"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 paras 5 and 6 and Appendix I (return reason code list, category 900 to 914); Rule F1 Part III, 'Time Limitation for Return' and 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee', and s.22 on re-presentment; Rule F4 Part III, same headings; Rule H1 s.22(a) and (c). Payments Canada PDFs read 2026-09-18. Rule H1 ss.17 and 19 on Pre-notification of a date change. Restated 2026-10-11 under the cite-do-not-reproduce rule: actions 0 to 2 and the retry rule walked Rule F1 s.22 clause by clause in its order; each was read beside the section it cites in Payments Canada Rule F1 (latest amendment in force 2026-07-27), Rule F4 (latest amendment in force 2026-07-27) and Rule H1 (amendment 13, in force 2026-07-27), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. Action 1 now also cites H1 Appendix I item 20, which names the NSF charges and interest a re-presentment may not carry. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Appendix I lists 901 in the dishonoured category 900 to 914 and marks it debit only, so the record's meaning and its debits-only scope hold (paras 5 and 6 give the category). Does not address the return window or re-presentment terms, which rest on Rules F1, F4 and H1."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Part III Time Limitation for Return supports the next Business Day return deadline the record links to. Section 22 supports the re-presentment terms in the actions and retry rule: available after 901 and 908 only, once, within 30 calendar days of the return, same amount, and not again after a second dishonour. Does not address why a debit was dishonoured or the Pre-notification action, which rests on Rule H1."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Section 22(c) supports that a dishonoured PAD is re-presented only as Rule F1 or F4 allow and only for the original amount. Appendix I item 20 supports that a re-presentment carries no interest, NSF charge or other charge. Sections 17 and 19 support the Pre-notification action: a recurring Personal or Business PAD date change needs 10 calendar days of Pre-notification unless the agreement reduces or waives it."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f4",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Part III, Re-presentment and Rejected Returned ISO Transactions, supports the same one-time re-presentment after 901 or 908 for an ISO AFT debit: within 30 calendar days of the return, same amount with no added charges, and not again after a second dishonour. Matches the retry rule."
+      }
+    ]
+  }
+}

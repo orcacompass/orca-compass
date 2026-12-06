@@ -1,0 +1,58 @@
+{
+  "uid": "target-tips:rule.return-returnaccount-is-a-balance-notice",
+  "id": "rule.return-returnaccount-is-a-balance-notice",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "The ReturnAccount message is a balance alert, not a returned payment",
+  "statement": "A TIPS participant may receive messages called ReturnAccount after its payments settle, and they have nothing to do with returning money. ReturnAccount is TIPS's balance notice: it goes to the account or CMB owner when, after a settlement, the account balance or CMB headroom passes below the floor or above the ceiling amount the owner configured. For a TIPS account the owner can also have the floor or ceiling trigger an automatic liquidity transfer with T2, with or without the notice, provided T2 is open.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 2.2.1, Table 22 steps 18p and 19p; section 2.3.3, Table 36 steps 9p and 10p"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part V Article 7a"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.tips-dca-holder"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.hours-liquidity-to-and-from-t2-follows-the-target-day"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 2.2.1, Table 22 steps 18p and 19p, and section 2.3.3, Table 36 steps 9p and 10p (after settlement TIPS compares balance or headroom with the configured floor and ceiling notification amounts, sends a ReturnAccount to the account or CMB owner, and where a rule-based liquidity transfer is configured sends a pull or push liquidity transfer to T2-CLM, subject to the RTGS opening hours check). Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part V Article 7a (floor, ceiling and rule-based liquidity transfer orders). All read 2026-10-10. Recorded under the return facet as a naming trap.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the notice; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. Part V Article 7a carries the M5 marker in the consolidated text, so its present wording comes from Guideline (EU) 2026/1473, which inserts it into the harmonised conditions with effect from 2026-06-15 (Article 1(3) and Annex I of that act, re-read 2026-10-18); the UDFS notice itself is undated. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 2.2.1 Table 22 steps 18p and 19p, and section 2.3.3 Table 36 step 9p, support ReturnAccount being sent to the account or CMB owner after settlement when balance or headroom crosses the configured floor or ceiling, and a rule-based liquidity transfer to T2 being possible with or without the notice, subject to the RTGS opening hours check."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Part V Article 7a supports the holder setting a floor and or ceiling on its TIPS DCA and opting for a rule-based liquidity transfer when one is breached after settlement of an instant payment, a positive recall answer or a liquidity transfer; the Guideline text says nothing of the ReturnAccount notice itself, which rests on the UDFS."
+      }
+    ]
+  }
+}

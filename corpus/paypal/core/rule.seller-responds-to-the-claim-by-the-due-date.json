@@ -1,0 +1,56 @@
+{
+  "uid": "paypal:rule.seller-responds-to-the-claim-by-the-due-date",
+  "id": "rule.seller-responds-to-the-claim-by-the-due-date",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "Seller's response to a claim: by the seller_response_due_date, which PayPal's business guidance puts at 10 days",
+  "statement": "By the seller_response_due_date PayPal sets on the dispute; PayPal's business guidance describes this as 10 days (guidance, not in the agreement)",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-disputes-openapi-1-11",
+      "section": "schema dispute, property seller_response_due_date"
+    },
+    {
+      "type": "part_of",
+      "to": "paypal:exc.seller-responds-to-the-claim"
+    },
+    {
+      "type": "binds",
+      "to": "paypal:role.seller"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:rule.messages-deadlines-and-card-codes"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the published deadline rows of paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED and paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_RECEIVED by the 2026-09 Orca Core migration; the claim and its wording are the row's, which cites schema dispute, property seller_response_due_date of the PayPal Disputes OpenAPI specification, customer_disputes_v1.json, Disputes 1.11. Added by the migration from the row's own words, and unchecked: the part_of and binds links, which name the path and the party the row names and the see_also links to Rules on the same provision.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-01-26",
+    "effective_to": null,
+    "effective_note": "Split out of the deadline rows of the paypal-dispute codes by the 2026-09 Orca Core migration; no rule change identified. effective_since is the codes'.",
+    "source_edition": "Disputes 1.11 (1.12 served); Purchase Protection and Seller Protection (US) 2026-01-26; PayPal User Agreement (US) 2026-09-14",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "The dispute schema property seller_response_due_date supports a date and time set on the dispute by which the merchant must respond, with the dispute closing in the customer's favour if it does not. The Rule's reference to 10 days is not in this file."
+      },
+      {
+        "source": "paypal:src.paypal-brc-what-does-dispute-transaction-mean",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "The article dated 2026-07-17 supports the 10 day figure for the seller's response to a PayPal claim, described as guidance. The agreements were searched for the figure and do not state it, which matches the Rule's own note that it is not in the agreement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "uid": "visa:messages",
+  "id": "messages",
+  "rail": "visa",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which Visa systems carry authorization, clearing and dispute messages?",
+  "statement": "Visa's messages run on VisaNet. Authorizations and online financial messages go through the V.I.P. System, clearing and settlement files through BASE II, and dispute actions and documents through Visa Resolve Online (VROL), with dispute financial messages sent through VROL or VisaNet. The public rules name these systems but not the message standard or field layouts, which are in VisaNet manuals.",
+  "rules": [
+    "visa:rule.messages-visanet",
+    "visa:rule.messages-authorization-v-i-p-system",
+    "visa:rule.messages-clearing-base-ii",
+    "visa:rule.messages-disputes-vrol",
+    "visa:rule.messages-decline-codes",
+    "visa:rule.messages-specifications-not-public"
+  ],
+  "exceptions": [
+    "Europe Region: the VROL rule does not apply to a Member whose Visa Scheme Processor is not Visa; such a Member sends information electronically if it wants Visa to handle arbitration and compliance (VR 11.3.1 note 1). The glossary points Europe to the Electronic Documentation Transfer Method.",
+    "Europe Region: a processing Member must send Visa a daily file of its transactions, approvals and declines included, and an issuer must report a dispute within 15 calendar days of its processing date (VR 7.3.11.1).",
+    "Domestic interchange under a Private Agreement need not use VisaNet or VROL for dispute financial messages (VR 11.3.1)."
+  ],
+  "applies_to": "Visa messaging for authorization, clearing and disputes in all Visa Regions",
+  "caveat": "Message formats, field definitions and the full list of response values are in client-only VisaNet manuals, which were not consulted. Do not assume a Visa field or value from another network's ISO 8583 implementation.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:CATEGORY_4"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf (7,591,762 bytes, 923 pages, PDF created 2026-04-21) and read with python3. Sections read for this record: 7.3.6.3, 7.3.11.1, 11.2.1, 11.3.1, 11.7.5.3, 11.13.2, Appendix A (Supplemental Requirements list), and the glossary entries named. Rules are cited by section and ID#; nothing is quoted, and the wording and order here are Orca's own.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Stated as the rules read in the 18 April 2026 edition; the rules cited carry their own last-updated months in their ID# footers. Visa publishes a new edition each April and October, and the next is expected in October 2026 [Inference from the edition pattern].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read on 2026-10-21 from the live 18 April 2026 edition. Glossary entries for VisaNet (ID# 0025218), V.I.P. System (ID# 0025201), BASE II (ID# 0024341) and Visa Resolve Online (ID# 0025388) support the split of authorization and online financial messages, clearing and settlement files, and dispute actions across those systems. 11.3.1 (ID# 0030214) supports dispute financial messages through VROL or VisaNet, the Europe carve-out for a non-Visa scheme processor, and the Private Agreement domestic exception. The Visa Resolve Online glossary entry supports the pointer for Europe to the documentation transfer method. 7.3.6.3 (ID# 0030640) supports the decline code duty. 11.13.2 (ID# 0030368) supports the authorization record rule. 7.3.11.1 (ID# 0029678) supports the Europe daily file and the 15 calendar day dispute reporting duty. Appendix A lists the VisaNet manuals as separate client documents, and a text search for ISO 8583 and ISO 20022 found neither, which supports the statement that message standard and field layouts are not in the public text."
+      }
+    ]
+  }
+}

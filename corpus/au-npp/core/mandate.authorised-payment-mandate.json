@@ -1,0 +1,139 @@
+{
+  "uid": "au-npp:mandate.authorised-payment-mandate",
+  "id": "mandate.authorised-payment-mandate",
+  "rail": "au-npp",
+  "class": "Mandate",
+  "name": "Authorised Payment Mandate (a PayTo agreement)",
+  "summary": "The ordinary PayTo mandate. It is a record of a payment authorisation the payer gives in favour of a business or a payment initiator, and the record does not live with either of them: it lives in the Mandate Management Service, a central access controlled database the scheme operator runs, under a unique identifier the database itself generates. It gives the holder the right to send requests instructing the payer's own institution to make payments inside the mandate's terms, and it is only active once the payer's institution has recorded in the database that the payer authorised it. Three parties act and an operator holds the record.",
+  "form": "A record in the Mandate Management Service, the scheme operator's own central database, identified by a mandate identifier the database generates. It is not a document either party keeps. The payer authorises it in their own institution's channel after that institution delivers the authorisation request to them in near real time, and the institution then records the confirmation in the database. Lookup rights belong to the parties to the mandate and the information in the record is confidential to them.",
+  "scope": [
+    "a stated amount, purpose and frequency the payer authorised, which the record itself is the evidence of. No amount is typed as a constraint because no source gives a figure: what the sources give is the shape of the range, and three of the reason codes the authority publishes sit at its edges, one for an amount below the minimum the agreement allows, one for an amount that is not the amount agreed or expected, and one for an amount above a limit the payer and their own bank agreed",
+    "one off, ad hoc or recurring payments to the business or provider named in it",
+    "payments the payer's own institution makes as ordinary credit pushes; nothing is pulled",
+    "active only while the payer's institution has recorded the payer's authorisation in the operator's database"
+  ],
+  "constraints": {
+    "recurrence": {
+      "max_occurrences": null,
+      "text": "The mandate states the frequency the payer authorised, and the record in the operator's database is the evidence of it. The Regulations read set no ceiling of their own on the number of payments; whether the Procedures or the current edition do was not established."
+    },
+    "counterparties": {
+      "text": "The mandate names the business or payment initiator it is given to, and where a beneficiary is recorded the record is the evidence of that too. A mandate set up for a payment initiator may be ported to another participant or connected institution on the initiator's instruction (17.5(f)), and a payer's institution must facilitate porting at the payer's request (17.6(c)(vi)); the Regulations read do not say what happens to the authorisation when a mandate is ported."
+    }
+  },
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "au-npp:role.payer-customer"
+    },
+    {
+      "type": "given_to",
+      "to": "au-npp:role.mps-user",
+      "note": "The authorisation runs to the business or payment initiator, but the record is held by the scheme operator and the authorisation is validated and recorded by the payer's own institution. One target uid cannot carry all three positions; the operator's custody is in form and in the rules this mandate is governed by."
+    },
+    {
+      "type": "authorises",
+      "to": "au-npp:txn.mandate-payment"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-mandate-is-a-record-in-the-scheme-operators-database"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-participation-is-mandatory-for-a-payer-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-authorisation-is-delivered-in-near-real-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-request-may-not-be-sent-unless-the-mandate-is-active"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-an-amount-or-frequency-change-comes-from-the-business"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-mandate-may-be-ported-to-another-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-data-is-confidential-to-the-parties"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-an-authorised-mandate-claim-is-deemed-substantiated-by-the-record"
+    },
+    {
+      "type": "revoked_via",
+      "to": "au-npp:rule.mandate-the-payer-customer-can-view-suspend-cancel-and-amend"
+    },
+    {
+      "type": "evidenced_by",
+      "to": "au-npp:rule.mandate-the-record-is-evidence-of-quantum-frequency-and-beneficiary"
+    },
+    {
+      "type": "disputed_via",
+      "to": "au-npp:exc.mandate-claim"
+    },
+    {
+      "type": "see_also",
+      "to": "au-npp:mandate.migrated-ddr-mandate"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:mandate.consumer-debit-authorization"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:mandate.standing-order-instruction"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-regulations-v21",
+      "section": "Regulations 17.1(b) and (c), 17.2(e), 17.5(f), 17.6(c), 17.7(a), 17.8(b), 17.10(d) and (f), and the definition of Active"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.auspayplus-payto-faqs",
+      "section": "what a PayTo agreement is, how PayTo works, and managing agreements"
+    }
+  ],
+  "basis": {
+    "sources": "NPP Regulations v21.0 of 24 September 2024 at the regulations named in the links, and Australian Payments Plus's PayTo FAQs for the customer facing description. Both read 2026-09-21. The typed constraints state only what the sources support: the sources say the mandate carries an amount, purpose and frequency and that the record is the evidence of them, and they give no figure, so no amount range is typed at all and the shape of the range is described in scope instead. That description rests on the reason code meanings in the NPP Payment Initiation Messages guidance v4.0, read the same day.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2020-12-02",
+    "effective_to": null,
+    "effective_note": "Effective since 2020-12-02: the definition of Active carries that drafting date, and the porting provisions took effect 5 May 2023 Drafted 2026-09-21 from the NPP Regulations v21.0 of 24 September 2024, the newest edition of the governing rulebook an agent can read. NPPA publishes the current edition, NPP Product Rules v.31 of September 2026, as 102 scanned page images carrying no text layer, so what moved between the two editions is not held [Unverified].",
+    "source_edition": "NPP Regulations v21.0, 24 September 2024, public redacted version, read 2026-09-21. The current edition, NPP Product Rules v.31 of September 2026, was downloaded on 2026-09-21 and could not be read: 102 pages, no font resource on any page, and no character extractable. Regulation 6.9 and Annexure C are redacted in the edition that was read.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.npp-regulations-v21",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Regulation 17.1(b) and (c) support the mandate as a record of payer authorisation held in the operator's central database under a database-generated identifier and giving the holder the right to send requests. The definition of Active supports activity depending on the payer's institution having confirmed the authorisation. Regulation 17.6(c)(iii) and (v) support near real time delivery and recording of the confirmation, 17.2(e) and 17.7(a) the confidentiality and party-only lookups, and 17.8(b) the bar on requests while inactive and the paying institution sending the clearing request. Regulations 17.5(f) and 17.6(c)(vi) support the porting statements, with nothing read on the authorisation after porting. Regulation 17.10(d) supports the record as evidence of amount, frequency and beneficiary, and 17.10(f) the claim rules. This edition is v21.0 of 2024."
+      },
+      {
+        "source": "au-npp:src.auspayplus-payto-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The consumer section supports a PayTo agreement carrying amount, purpose and frequency terms for one off, ad hoc or recurring payments, the payer authorising it in their own online banking, and the business debiting only within the authorised terms. Read live on 2026-10-19."
+      },
+      {
+        "source": "au-npp:src.npp-payment-initiation-messages-v4",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Appendix F supports the three reason values at the amount edges in the scope: below the agreement minimum, not the agreed or expected amount, and above a limit agreed between the debtor and its bank."
+      }
+    ]
+  }
+}

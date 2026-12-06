@@ -1,0 +1,100 @@
+{
+  "uid": "us-ach:rule.format-transaction-codes",
+  "id": "rule.format-transaction-codes",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "The transaction code: account type, direction and whether money moves",
+  "statement": "Every entry carries a two digit transaction code. In the codes the sources list, a first digit of 2 means a checking account and 3 a savings account; the second digit says what the entry does: 2 a live credit and 7 a live debit, 3 and 8 a zero dollar prenotification of a credit or debit, 4 and 9 a zero dollar entry carrying remittance data (CCD and CTX only). Returns and notifications of change use codes of their own: 1 in the second digit for a credit and 6 for a debit, so a return of a checking credit (22, 23 or 24) goes back as 21, and a return of a savings debit as 36. Other non value entries reuse these codes: automated enrollment and death notification entries take the credit prenote codes (23, 33), and acknowledgements the zero dollar remittance credit codes (24, 34).",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.prenote"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.enr"
+    },
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+      "section": "Transaction Codes table, page 8; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-overview",
+      "section": "Transaction Codes; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.first-citizens-nacha-file-specifications-2024-02",
+      "section": "Transaction Codes, pages 12 and 13; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-dishonored-return-fax-form-instructions-2024-04",
+      "section": "field 6, Transaction Code; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.prenote-optional-zero-dollar-entry"
+    }
+  ],
+  "basis": {
+    "sources": "A bank's code table, Nacha's public developer guide, a second bank's specification and the Federal Reserve's dishonor form instructions, read 2026-09-19. The digit by digit reading is Orca's way of stating the table, checked against every code the sources list; loan and general ledger codes were not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Nacha's public ACH Guide for Developers read 2026-09-19; Commerce Bank table November 2022; First Citizens Bank specification Rev 02/2024; FedACH form instructions version 3.1; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Transaction Codes table on page 8. Supports: the code table by account type and direction, with 22, 27, 32 and 37 as live credits and debits to checking and savings, 23, 28, 33 and 38 as prenotifications, 24, 29, 34 and 39 as zero dollar entries with remittance data for CCD and CTX only, and 21, 26, 31 and 36 as return or notification of change codes for a credit or debit to checking or savings."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Transaction Codes section. Supports: the transaction code sits in positions 2 and 3 of the entry detail; 22 and 32 are credits and 27 and 37 are debits for checking and savings; 23, 33, 28 and 38 are the credit and debit prenotes. It does not list the zero dollar remittance codes or the return codes."
+      },
+      {
+        "source": "us-ach:src.first-citizens-nacha-file-specifications-2024-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Transaction Codes on pages 12 and 13. Supports: demand and savings credit and debit codes 22, 27, 32 and 37; prenotification codes 23, 28, 33 and 38, with 23 and 33 also used for death notification and automated enrollment entries that carry no dollars; zero dollar remittance codes 24, 29, 34 and 39 for CCD and CTX only, with 24 and 34 also used for acknowledgement entries."
+      },
+      {
+        "source": "us-ach:src.frb-dishonored-return-fax-form-instructions-2024-04",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read field instruction 6, Transaction Code. Supports: the return transaction code mirrors the account type and direction of the original, with the example of a demand credit coded 22 being returned as 21."
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "uid": "boleto:rule.write-off",
+  "id": "rule.write-off",
+  "rail": "boleto",
+  "class": "Rule",
+  "name": "Write-off (baixa) of an unpaid title",
+  "statement": "Before payment a title can leave collection in several ways, and the return file reports a write-off with movement code 09 and a list C reason. The beneficiary can order the bank to write it off (remittance code 02), and the reason then says whether the order came by file or online (list C, 10 and 11). The bank can command it itself (list C, 09). Or it lapses: at entry the beneficiary sets whether an unpaid title is to be written off and returned, and after how many calendar days past the due date (segment P fields 38 and 39, descriptions C028 and C029), and the return file then reports a write-off for lapse of time at the client's or the bank's term (list C, 12 and 13). List C also has reasons for a title written off because it was protested (14) or deleted (15) and for two write-offs tied to a duplicata (16 and 17), and C044 has its own return code for a title protested and written off (25). A write-off takes the title out of collection. The standard does not say that it moves money or that it recalls a payment already made, and its return code 17 covers settlement after a write-off, so a write-off does not on its face stop a later payment [Inference].",
+  "rests_on": "guidance",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.febraban-cnab240-v11-0",
+      "section": "C004 code 02 (p. 171); segment P fields 38 and 39 (p. 69); C028 and C029 (pp. 175 to 176); C044 (pp. 177 to 178); C047 list C (p. 182)"
+    },
+    {
+      "type": "binds",
+      "to": "boleto:role.beneficiary"
+    },
+    {
+      "type": "binds",
+      "to": "boleto:role.issuing-institution"
+    }
+  ],
+  "basis": {
+    "sources": "CNAB240 v11.0 segment P, C028, C029, C044 and C047, read 2026-09-19; C004 code 02, C044 codes 09, 17 and 25 and C047 list C re-read 2026-10-21.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-11",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from CNAB240 version 11.0, which Febraban marks preliminary (5.2). The date is that edition's date; the fields and codes cited are older, and when each first appeared was not traced.",
+    "source_edition": "Layout Padrão Febraban 240 posições, version 11.0 of 2026-09-11, marked preliminary; PDF of 260 pages, relevant sections read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.febraban-cnab240-v11-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 in the live PDF (260 pages, byte-identical to the recorded size and SHA-256). C044 (pp. 177 and 178) supports return code 09 for a write-off, return code 25 for a title protested and written off, and return code 17 for settlement after a write-off (which also covers a title not registered), the basis of the record's marked inference. C047 list C (p. 182) supports the write-off reasons in the order the record groups them: bank command, client command by file or online, lapse of time at the client's or the bank's term, protested, deleted, and the two duplicata-related reasons. C004 (p. 171) supports remittance code 02 as the beneficiary's write-off request. Segment P fields 38 and 39 (p. 69) with C028 and C029 (pp. 175 and 176) support the setting made at entry for writing off and returning an unpaid title after a number of calendar days past the due date. The standard defines no effect of a write-off beyond these; it was searched for any statement that a write-off moves money or recalls a payment and has none."
+      }
+    ]
+  }
+}

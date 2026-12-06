@@ -1,0 +1,57 @@
+{
+  "uid": "affirm-dispute:rail.affirm-dispute",
+  "id": "rail.affirm-dispute",
+  "class": "Rail",
+  "rail": "affirm-dispute",
+  "name": "Affirm Dispute Reasons (provider policy, US and Canada)",
+  "governing_authority": "Affirm, Inc. (its own dispute policy; not a scheme)",
+  "record_label": "Dispute Reasons",
+  "brief": "docs/rails/bnpl-disputes.md",
+  "snapshot": "2026-10-25",
+  "watch": {
+    "running": true,
+    "cadence": "monthly",
+    "inputs": [
+      "Affirm Disputes API V3 List disputes and Get dispute pages (default-locale Markdown copies): the dispute_reason and status enum values and the licence declaration",
+      "Affirm page updated dates on the List disputes, Get dispute, About Disputes API V3, V1 to V3 changelog and Global Affirm Integration Guide pages",
+      "Affirm Business Hub Dispute Resolution pages (US and Canada): one plain retry per run; the saved copies outside the repository are the text of record while plain requests are refused",
+      "Affirm Global Integration Guide: the countries with their own API keys (United States and Canada today)",
+      "Affirm V1 to V3 changelog: the statement that V1 stays available to existing partners without further changes"
+    ],
+    "inputs_seen": [
+      "List disputes: updated 2026-05-01; six dispute_reason values (cancellation_or_return_not_processed, incorrect_amount, product_not_received, product_unacceptable, cancellation_not_processed, return_not_processed) and five status values (action_required_merchant, no_merchant_action_needed, closed_customer_favor, closed_merchant_favor, closed_customer_partial_favor); Apache 2.0 declared in the OpenAPI info block; unchanged (read 2026-10-26)",
+      "Get dispute: updated 2026-05-01; the same six reasons and five statuses, response_due_by and the six transition log types; unchanged (read 2026-10-26)",
+      "About Disputes API V3: updated 2026-07-13; lifecycle diagram, funds withheld on the opened webhook, the same six reasons in each webhook payload; unchanged (read 2026-10-26)",
+      "V1 to V3 changelog: updated 2026-03-18; V1 remains available to existing partners and receives no further enhancements; unchanged (read 2026-10-26)",
+      "Global Affirm Integration Guide: updated 2026-05-14; the United States and Canada are the countries with their own API keys, country codes USA and CAN; unchanged (read 2026-10-26)",
+      "Business Hub US Dispute Resolution page: one plain request answered HTTP 403 with a Cloudflare challenge page, as on 2026-10-24 and 2026-10-25; not retried; the Canada page was not requested on 2026-10-26"
+    ],
+    "last_run": "2026-10-26",
+    "result": "no change"
+  },
+  "operators": [
+    "Affirm, which writes the dispute rules, runs the dispute process and has its own agent decide each case"
+  ],
+  "known_gaps": [
+    "Affirm's merchant agreement and its terms at affirm.com/terms were not read; the terms page served no terms text to a plain request on 2026-10-24. The Business Hub dispute pages restate parts of the merchant agreement, and the records cite those pages",
+    "Affirm's consumer terms, its lending partners and consumer credit law are not covered; no rail facts (profile) are held for Affirm in this pass",
+    "the United Kingdom and Australia are out of scope; the Canadian Business Hub page also lists a UK dispute fee, which no record states",
+    "the Disputes API gives no meaning for any of its six reason values; the meanings come from the Business Hub pages, whose list of five reasons differs from the API's six (it adds a duplicate charge reason with no API value and has one combined cancellation or return reason)",
+    "neither the API nor the Business Hub pages read give a fraud or unauthorized purchase reason; how Affirm handles an identity fraud claim was not read",
+    "whether Canadian disputes go through the same V3 Disputes API host is not stated on any page read",
+    "disputes on Affirm's virtual card follow card network processes, which Affirm says may differ, and are not covered",
+    "the Close dispute and Submit dispute evidence API references and the Business Hub's Webform Disputes and Merchant Portal Disputes articles were not opened"
+  ],
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+      "section": "components/schemas/Dispute, properties dispute_reason and status"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-global-integration-guide",
+      "section": "public_api_key; country_code"
+    }
+  ]
+}

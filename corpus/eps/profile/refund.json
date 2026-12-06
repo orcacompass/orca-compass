@@ -1,0 +1,83 @@
+{
+  "uid": "eps:refund",
+  "id": "refund",
+  "rail": "eps",
+  "kind": "rail-fact",
+  "facet": "refund",
+  "name": "Can the buyer get money back, and on what grounds?",
+  "statement": "eps has a refund, and only the merchant can start it. After a completed eps payment the merchant sends the Scheme Operator a refund request, authorised with its PIN, for all or part of the amount; several partial refunds are allowed while their total stays within the original. The SO checks that the payment completed less than 13 months ago, that the merchant and its bank are set up for refunds and that the paying account is registered, then writes a new SEPA credit transfer order from the merchant's account to the buyer's and hands it to the merchant's bank. A success answer means only that the bank accepted the order. None of this is a buyer right.",
+  "rules": [
+    "eps:rule.refund-merchant-initiated-via-so",
+    "eps:rule.refund-needs-bank-agreement",
+    "eps:rule.refund-original-completed-within-13-months",
+    "eps:rule.refund-cap-original-amount",
+    "eps:rule.refund-as-new-sct",
+    "eps:rule.refund-acceptance-not-guarantee",
+    "eps:rule.processor-refund-windows"
+  ],
+  "exceptions": [
+    "Refunds need eps protocol 2.6 or later (eps Refundierung section 1).",
+    "The buyer's IBAN, BIC and name reach the merchant in the confirmation for refunds; the fields are optional (IG sections 6.2.2.9 to 6.2.2.11).",
+    "Processor windows differ: Stripe allows refunds up to 180 days after the payment."
+  ],
+  "applies_to": "eps payments (eps-Überweisung) routed through PSA's Scheme Operator under eps protocol versions 2.4 to 2.7, and eps refunds from protocol 2.6",
+  "caveat": "The 13-month limit is the Scheme Operator's check and Stripe's 180 days is Stripe's; neither is a consumer right, and the SCT rulebook gives nobody a refund right. Which error code a payment older than 13 months draws is not stated [Unverified].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:return"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:consumer-law"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Refundierung version 1.0.1, sections 1, 2.2, 3.2, 4.6, 7.1 to 7.2 and 8.1 to 8.3 (German, paraphrased in English); eps Standard Implementation Guideline version 2.7, sections 6.2.2.9 to 6.2.2.11; read 2026-09-19. Stripe Docs and Adyen Docs EPS pages (secondary) for processor terms.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published that day. The SEPA layer is dated in the linked sepa-sct and sepa-sct-inst facts.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as the Rules cite them, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 1, 2.2, 3.2, 4.6, 7.1, 7.2 and 8.1 to 8.3 of version 1.0.1 support the claims in order: the refund is merchant-initiated through a PIN-authorised request to the Scheme Operator, in full or in part and in several partial steps within the original total; the Scheme Operator's checks (completed payment, merchant and merchant bank enabled, cap, under 13 months old, registered paying account); a new SCT order from the merchant's account to the buyer's account; a success answer confirms only acceptance by the merchant's bank; refunds need protocol 2.6; no buyer right is created; and no error code is defined for a payment older than 13 months."
+      },
+      {
+        "source": "eps:src.stripe-eps-payments",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The page read live on 2026-10-19 supports the processor line: Stripe lets a merchant refund an EPS payment in full or in part up to 180 days after the payment, allows several partial refunds within the original total, and processes each refund as a separate credit and not a reversal. The 180 days is Stripe's own window, which the record presents as such."
+      },
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 6.2.2.9 to 6.2.2.11 of version 2.7 support the exception that the buyer's BIC, IBAN and name can reach the merchant in the confirmation for refund purposes and that all three fields are optional."
+      },
+      {
+        "source": "eps:src.epc125-05-2025-sepa-credit-transfer-scheme-rulebook-version",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read from the saved copy of version 1.2 (effective 30 September 2026) for one caveat clause only: the rulebook defines no refund process at all, and the only after-the-fact routes it defines are the originator PSP's recall and the request for recall by the originator in section 4.3.2, which supports the clause that the SCT rulebook gives nobody a refund right."
+      }
+    ]
+  }
+}

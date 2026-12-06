@@ -1,0 +1,73 @@
+{
+  "uid": "fednow:settlement",
+  "id": "settlement",
+  "rail": "fednow",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does a FedNow payment settle, and between whom?",
+  "statement": "FedNow is real-time gross settlement. Each payment settles on its own, one at a time, by a debit and a credit on the books of a Federal Reserve Bank. [Inference] Nothing in Operating Circular 8 or the public Operating Procedures nets payments for settlement, sets a settlement window or holds a prefunded pool. The one net figure the public text mentions is a risk control: a correspondent may cap a respondent's instant payment activity with a net send limit (Operating Procedures 8.1 and 8.4.b), and the section that says how that limit is measured (10.1) is withheld from the public version. The two banks settle in Reserve Bank Master Accounts, their own or a correspondent's, and the Reserve Banks are parties to the transfer rather than a clearing layer above it.",
+  "rules": [
+    "fednow:rule.settlement-settlement-model",
+    "fednow:rule.settlement-what-settles",
+    "fednow:rule.settlement-the-settlement-entry",
+    "fednow:rule.settlement-when-settlement-is-final",
+    "fednow:rule.settlement-where-the-money-sits",
+    "fednow:rule.settlement-no-prefunding-but-funds-must-be-there",
+    "fednow:rule.settlement-who-the-parties-are",
+    "fednow:rule.settlement-no-intermediary-bank-other-than-a-reserve-bank",
+    "fednow:rule.settlement-settlement-date-is-the-cycle-day-not-the",
+    "fednow:rule.settlement-reporting-lags-settlement"
+  ],
+  "exceptions": [
+    "A liquidity management transfer (pacs.009) settles the same way but only inside the LMT window and only to support liquidity needs of instant payment activity, including moves to or from a Joint Account standing behind an instant payment system run in the private sector. [Inference] The circular does not name which private sector system.",
+    "A correspondent that only settles for a respondent, and does not send or receive messages, is not a party to the funds transfer and may hold no FedNow profile at all.",
+    "Debts to a Reserve Bank can be collected without warning: at its discretion the Reserve Bank may debit the participant's Master Account or recover by other means, which covers a correspondent failing to settle in collected funds.",
+    "Settlement Only is a distinct participation type for a correspondent that wants reporting and net send limits without sending or receiving payments."
+  ],
+  "applies_to": "All FedNow Service value messages between FedNow Participants settling in Reserve Bank Master Accounts. United States only.",
+  "caveat": "The public Operating Procedures withhold Appendix D (error and warning codes), Appendix E (test cases) and Appendix G (service level expectations), so the codes a participant sees when settlement is refused are not public. They also withhold the queues part of section 8 and sections 8.3, 9, 10.1 (the correspondent net send limit), 10.4, 10.5, 11 and 17.2, which were not read; the mechanics above are what the circular and the public sections state, and a withheld section could add detail to them.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:finality"
+    }
+  ],
+  "basis": {
+    "sources": "Federal Reserve Banks Operating Circular 8 effective 2026-04-01, read in full. FedNow Service Operating Procedures April 2026 version 3.6, public version, sections 2, 4, 6 and Appendix B, read. 12 CFR 210 subpart C, read from eCFR. Restated 2026-10-10 under the cite-do-not-reproduce rule: detail lines 0 and 2 to 6 and exception 2 tracked the clause order, or listed items in the order, of Operating Circular 8 effective 2026-04-01 (sections 6.1 to 6.3, 7.1, 7.3, 7.6 to 7.9 and 9.1.14) or the Operating Procedures April 2026 version 3.6 (sections 2 and 4.a), fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. The other lines were read beside their sections and judged Orca's own structure. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-11 by fixer F37 after reading Operating Circular 8 effective 2026-04-01 and the public Operating Procedures version 3.6 (sections 2, 4.a, 8.1, 8.4.b and the withheld-section notices): the no-net, no-window, no-pool sentence is marked [Inference] and scoped to those texts, the correspondent net send limit is named, and the caveat no longer calls the mechanics complete.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Operating Circular 8 effective 2026-04-01 supersedes the edition of 2026-01-05. The Reserve Banks may amend it at any time without prior notice (OC8 22.1), and the Operating Procedures may change at any time with an aim of 30 days' notice for material changes (OP p.6).",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version, file dated 2026-04-28); 12 CFR 210 subpart C as published on eCFR for 2026-09-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read sections 6.1 to 6.3, 7.1 to 7.9, 9.1.14 and 9.7.1, and searched the whole circular for netting, settlement windows and prefunded pools. Supports gross settlement by debit and credit on Reserve Bank books, settlement in the participant's or a correspondent's account, the Reserve Banks being parties to the transfer, a settle-only correspondent not being a party, recovery from a master account at the Reserve Bank's discretion, and liquidity transfers supporting liquidity needs including joint accounts. The absence sentence is marked as inference and holds for the circular."
+      },
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read sections 2, 4.a, 8, 8.1, 8.4.b and the withheld-section notices (queues part of 8, 8.3, 9, 10.1, 10.4, 10.5, 11, 17.2, Appendices D, E, G), and searched for netting and prefunding. Supports real-time gross settlement through Master Account entries, the correspondent net send limit being the only net figure in the public text, the Settlement Only participation type, a correspondent needing a profile only for reporting and limits, and the caveat that withheld sections were unread."
+      },
+      {
+        "source": "fednow:src.regulation-j-12-cfr-210-subpart-c",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V13-2026-10-11",
+        "notes": "Read the commentary to 210.40(b)(1) and 210.46(a) on the eCFR text for 2026-09-01. Supports the sender's Reserve Bank being a bank in the funds transfer chain while a correspondent's Reserve Bank is not a party, and the credit being final when made."
+      }
+    ]
+  }
+}

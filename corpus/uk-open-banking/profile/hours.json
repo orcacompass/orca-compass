@@ -1,0 +1,52 @@
+{
+  "uid": "uk-open-banking:hours",
+  "id": "hours",
+  "rail": "uk-open-banking",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When can an open banking payment be made, and what happens after a bank's cut-off?",
+  "statement": "The standard has no operating hours or cut-off times of its own [Inference: none appears in the pages read]. A bank may give a cut-off time with a single payment consent and must document what happens on either side of it, choosing one of two approaches. A bank that refuses late payments refuses each late step openly: the consent request, the payer's authorisation (the consent becomes RJCT and no token is issued) and the payment order. A bank that accepts late payments lets every step through and executes the payment on the next available working day, which it may signal through expected execution and settlement dates. The PISP must get the payer's authorisation and the payment order in before the cut-off at a bank that refuses late payments.",
+  "rules": [
+    "uk-open-banking:rule.hours-each-bank-chooses-to-refuse-or-roll-after-its-cut-off"
+  ],
+  "exceptions": [
+    "A payment refused for lateness can be set up again as a scheduled payment for the next working day, through a separate endpoint not drafted here.",
+    "The pages read give no cut-off behaviour for VRPs; a VRP payment order starts the bank's immediate payment journey, which may still be delayed at busy periods."
+  ],
+  "applies_to": "Single immediate domestic payments under the Open Banking Read/Write API Standard v4.0.1",
+  "caveat": "Cut-off times and the approach each bank takes are published on that bank's developer portal; Orca holds none. Once the bank sends the payment, the scheme's own hours apply (for Faster Payments, see uk-fps hours).",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:hours"
+    }
+  ],
+  "basis": {
+    "sources": "The Rule listed, read against OBL's Payment Initiation API Profile v4.0.1, CutOffDateTime Behaviour; and the Domestic VRPs resource page v4.0.1, POST, for the VRP exception. Both read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: PIS profile and domestic-vrps pages, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "CutOffDateTime Behaviour supports the optional cut-off, the documented choice between refusing and carrying late orders, the steps affected, no token with RJCT, execution on the next available day with optional expected dates, and the scheduled-payment retry."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST supports the immediate-journey instruction that may be delayed in busy periods and no VRP cut-off being described. The standard having no hours of its own is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

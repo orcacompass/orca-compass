@@ -1,0 +1,101 @@
+{
+  "uid": "pix-reject:AG13",
+  "id": "AG13",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Forbidden Return Payment",
+  "group": "administrative",
+  "summary": "A return of a return is not allowed. BCB describes it as a return of the return of an instant payment. The SPI raises it.",
+  "triggers": [
+    "A participant sends a pacs.004 that returns funds which themselves arrived as a Pix return"
+  ],
+  "actions": [
+    "Participant: do not return a return; if funds must move back, the user makes a new Pix [Inference]",
+    "Participant: check whether the case falls under the special return mechanism (MED) in the DICT instead [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same reason. The SPI will refuse any return of a return. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix returns (devolução, pacs.004) settled in the SPI"
+  },
+  "caveat": "In the DICT's Recuperação de Valores process, when the root transaction being recovered is itself a pacs.004, the refund goes out as a new pacs.008 with the original payer and receiver positions swapped, not as a pacs.004 (DICT operational manual 8.5, section 20.1.6, p.112). Section 20.1.9 (p.113) lets the receiving user contest a return this way, so a contested return is one such case. Version 8.5 sits in BCB's future-versions folder and its effective date was not read [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-ag13-during-return-processing"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AM09"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DT05"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:SL02"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry AG13 (ISO name and definition, BCB comment, raising participant); Catálogo de Serviços do SFN Volume VI (SPI catalog) 5.12, pp.14 and 18 (returns use pacs.004 and pacs.002 on the primary channel); Manual Operacional do DICT 8.5, sections 20.1.6 and 20.1.9 (caveat only).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.02.1",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 5.02.1. Two BCB documents date that version differently: the cumulative release notes (Notas de Versão) head it 2021-03-19, and the Catálogo de Serviços do SFN Volume VI revision history (v5.12, p.23) dates the publication of spi.5.02.1.zip 2021-03-26. Orca does not choose between them. The SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row AG13 of the Tabela de Dominios sheet in PACS002.xlsx of the 5.12.1 archive, read in Portuguese and translated by me. The row gives the ISO name ForbiddenReturnPayment, the meaning in the summary (returning a return of an instant payment is not allowed) and the SPI as the raising party. Trigger, action and scope lines that the record tags as inference or unverified are not stated by the row."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row AG13 of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, BCB comment and raising party as the 5.12.1 row. The cumulative release notes for 5.13.1 and 5.13.2 change the pacs.002 table only for DS02, DU03, AG01 and the RR06 comment (the 5.13.1 removals of some codes concern camt.029, pain.012 and pain.014 for Pix Automatico), so the statement that the 5.13 line keeps this code with an unchanged comment holds. The notes list AG13 as added to the pacs.002 table in 5.02.1, headed 2021-03-19, which supports the effective note; the production date of that catalog was not read [Unverified]. The 5.13.1 archive is no longer served, so it is read through the cumulative notes in 5.13.2."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Page data of the BCB communication page, read on 2026-10-24, supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page now lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Pages 15, 16 and 18 support the retry guidance: an operation sent again inside the 24-hour window gets the answer already given, the key being the EndToEndId for pacs.008 and the return id for pacs.004, and the window covers both the payment cycle and the return cycle; no retry limit appears on the pages read, consistent with the record's Unverified tag. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports reading a pacs.002 reject as final. Page 14 supports the window: a return (pacs.004) and the pacs.002 messages that follow from it always use the primary channel. Page 23 (revision history) lists spi.5.02.1.zip under 2021-03-26, against 2021-03-19 in the release notes, which supports the effective note's statement that the two documents date that version differently."
+      },
+      {
+        "source": "pix-reject:src.manual-operacional-do-dict-versao-8-5",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Sections 20.1.6 (pages 111 and 112) and 20.1.9 (page 113) of version 8.5 support the caveat: in a recovery of values, when the root transaction is itself a pacs.004, the refund goes out as a new pacs.008 with the payer and receiver of the root transaction in swapped positions and not as a pacs.004; and the receiving user may contest any return other than one made for an operational flaw, within 80 days, by a recovery that treats the contested pacs.004 as its root, so a contested return is such a case. The file sits in the BCB future-versions folder (last modified 2026-07-29) and its effective date is not stated on the pages read [Unverified], as the record says."
+      }
+    ]
+  }
+}

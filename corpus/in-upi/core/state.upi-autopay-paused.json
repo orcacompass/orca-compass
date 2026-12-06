@@ -1,0 +1,60 @@
+{
+  "uid": "in-upi:state.upi-autopay-paused",
+  "id": "state.upi-autopay-paused",
+  "rail": "in-upi",
+  "class": "LifecycleState",
+  "name": "UPI AutoPay mandate: paused",
+  "summary": "The customer has put the mandate on hold, so the debit it would otherwise produce does not go ahead, but the mandate itself survives. NPCI counts opting out of one particular debit as this same pause. The customer can get here from their bank, from their UPI app (unless the mandate is for loan payments or EMI collection) or through UPI HELP, and is told by SMS and in the app. Lifting the pause, which NPCI calls unpause or resume, returns the mandate to its registered state [Inference]; the mandate can also still be revoked [Inference], and it lapses anyway if its validity period runs out [Inference].",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": null,
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "in-upi:state.e-mandate-registered"
+    },
+    {
+      "type": "precedes",
+      "to": "in-upi:state.upi-autopay-revoked"
+    },
+    {
+      "type": "precedes",
+      "to": "in-upi:state.upi-autopay-expired"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.upi-autopay-pause-and-unpause"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.upi-autopay-every-mandate-event-is-notified"
+    },
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.npci-upi-consolidated-circular-2026",
+      "section": "sections 14.3, 14.18 to 14.20 and 33.4"
+    }
+  ],
+  "basis": {
+    "sources": "NPCI/UPI/CC/01 version 1.0 of 18 September 2026, sections 14.3, 14.18 to 14.20 and 33.4, read 2026-09-24. The circular names pause and unpause as mandate operations, each notified, and resume as an action in UPI HELP; it gives no status value, so visible_as is null. That pause is a state of the mandate, rather than a skip applied to one debit only, is Orca's reading: section 14.18 treats the two as one facility and section 14.3 lists unpause as an operation of its own, which only makes sense if the pause persists until lifted. How long a pause may last, whether it covers more than one debit, and that a paused mandate can be revoked or expire, are [Inference]; the circular does not say.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-24 from NPCI's UPI Consolidated Circular version 1.0, read from a copy the maintainer saved from npci.org.in on 2026-09-23 because a plain automated request to its website answered HTTP 403 on 2026-09-20 and 2026-10-04 (an observation about Orca's access). The date is the circular's issue date. The circular consolidates Operating Circulars issued up to 31 July 2026 and says it changes none of their effective dates; those circulars were not read, so the state may have existed earlier.",
+    "source_edition": "NPCI/UPI/CC/01, UPI Consolidated Circular version 1.0, issued 18 September 2026; copy saved 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V11-sonnet-2026-10-04",
+        "notes": "Read from the saved PDF copy of NPCI/UPI/CC/01 version 1.0, 54 pages. Section 14.18 gives the remitter bank the duty to let a customer opt out of one particular transaction, which the circular labels pause, or revoke the mandate; section 14.19 gives the payer PSP or app the duty to offer pause and revoke except for the loan payments and EMI collection categories; section 14.20 requires merchants to support pause; section 14.3 requires an SMS from the bank and an app notification for pause and for unpause; section 33.4 names pause, resume and revoke as actions started through UPI HELP. The circular uses unpause and resume for lifting a pause but states no status value and no consequence of lifting; that lifting returns the mandate to registered, that a paused mandate can be revoked, and that it lapses on expiry are marked inferences in the record and were judged only for contradiction, with none found. The circular does not say how long a pause lasts or whether one pause covers more than one debit. The footnote on effective dates supports the note that earlier Operating Circular dates are unchanged."
+      }
+    ]
+  }
+}

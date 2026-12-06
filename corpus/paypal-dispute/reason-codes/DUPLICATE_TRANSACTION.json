@@ -1,0 +1,155 @@
+{
+  "uid": "paypal-dispute:DUPLICATE_TRANSACTION",
+  "id": "DUPLICATE_TRANSACTION",
+  "rail": "paypal-dispute",
+  "class": "ReasonCode",
+  "name": "Duplicate transaction",
+  "group": "administrative",
+  "summary": "The buyer says one purchase was charged more than once. It is a processing error, not a complaint about the goods. PayPal's developer guide says duplicate charges go straight to the claim stage, with no inquiry between buyer and seller. Filed with PayPal (channel INTERNAL) PayPal decides it; the value also labels a card chargeback or bank reversal for a duplicate (channel EXTERNAL), which the issuer or bank decides. The one seller answer the developer guide spells out for this reason is proof that the extra charge was refunded; it also accepts free-form notes or documents as other evidence and gives no example of what those should show.",
+  "triggers": [
+    "The same order was charged twice, for example after a repeated checkout submission [Inference]",
+    "Buyer sees two identical PayPal payments to the same seller and recognises only one purchase",
+    "Buyer asked the card issuer to charge back a duplicated card-funded PayPal payment (arrives as EXTERNAL)"
+  ],
+  "actions": [
+    "Check dispute_channel first: INTERNAL is decided by PayPal, EXTERNAL by the card issuer or bank",
+    "If the charge was duplicated, refund it through PayPal and give the refund identifier as PROOF_OF_REFUND evidence",
+    "Anything else the seller wants weighed can go in as OTHER evidence, as notes or attached documents; the guide names no example for this reason",
+    "Answer by the seller_response_due_date; a seller that misses it loses the case to the buyer"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "INTERNAL: a seller that loses PayPal's decision may appeal through PRE_ARBITRATION and then ARBITRATION within the appeal period PayPal sets. EXTERNAL: PayPal forwards the seller's response to a chargeback through the card network to the card issuer for its decision (PayPal developer guide, Disputes Overview, External disputes); whether the seller gets a further round, and how a bank reversal is answered, are [Unverified: no source read states them]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "PayPal accounts under the US User Agreement; channel INTERNAL and EXTERNAL"
+  },
+  "caveat": "Where PayPal itself recorded or took a payment twice, the US agreement's error resolution rules give the account holder a separate route: report within 60 days of the statement, with PayPal deciding within 10 Business Days, or taking up to 45 days (90 for new accounts, point-of-sale and foreign-initiated transfers) and, in the 45-day case, crediting the amount within 10 Business Days (up to 20 for a new account) (PayPal User Agreement (US), 2026-09-14, Error Resolution). Which route PayPal uses for a buyer-filed duplicate is not stated in the agreement.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.buyer-opens-a-dispute-with-paypal-internal"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.seller-responds"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.buyer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.seller",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.card-issuer-or-buyers-bank",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.open-a-dispute-no-window-stated-for-this-reason",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+          "section": "Internal disputes (undated, read 2026-09-19)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.seller-responds-by-the-response-due-date",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+          "section": "schema dispute, property seller_response_due_date"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.external-window-set-by-the-card-or-bank-rail"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:INCORRECT_AMOUNT"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:PAYMENT_BY_OTHER_MEANS"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:12.6"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0), schemas dispute_reason, dispute_channel, dispute (seller_response_due_date); PayPal developer guide, Dispute reasons and evidence and Disputes Overview (https://developer.paypal.com/disputes/reasons-evidence.md and /overview.md, undated); PayPal User Agreement (US), last updated 2026-09-14, Error Resolution. Nothing is quoted. Medium because PayPal's agreements do not say how this reason is handled when filed with PayPal; the process lines rest on the developer guide. Restated 2026-10-21 after a re-check (batch RC-paypal-dispute-1): the separate-purchases defence had no source and was removed, the OTHER evidence action now follows the guide (notes or documents, no example), and the caveat gives the 45 and 90 day investigation periods and the credit timing as the agreement states them. Draft until a validator re-checks.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-07",
+    "effective_to": null,
+    "effective_note": "Dated from the last push to PayPal's specification repository (2026-04-07), which holds Disputes 1.11; the served 1.12 has the same value. The US User Agreement read was last updated 2026-09-14. The date the value first took effect is unknown.",
+    "source_edition": "Disputes 1.11 (1.12 served); developer guide as read 2026-09-19; PayPal User Agreement (US) 2026-09-14",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 (info.version 1.11). The reason enumeration describes this value as a transaction that was a duplicate. The channel enumeration separates a dispute filed with PayPal (INTERNAL) from one the customer raised with the card issuer or bank (EXTERNAL). The seller response date field supports the last action: a merchant that has not answered by then has the dispute closed in the customer's favour."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Supports the summary: the guide files duplicate charges among billing errors and says they start as claims with no inquiry stage; an internal dispute is decided by PayPal and an external one by the bank or card issuer. Supports the EXTERNAL retry sentence: PayPal passes the merchant's response through the card network to the issuer. The guide gives nothing on a further round or on answering a bank reversal, so those Unverified markers hold. Also gives 180 days from payment to open a dispute, which the linked window Rule relies on."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 (page last updated 14 September 2026). Error Resolution supports the caveat: money wrongly taken or a transaction wrongly recorded is an Error; the report must reach PayPal within 60 days of the first statement showing it; PayPal decides within 10 Business Days or takes up to 45 days and credits the amount within 10 Business Days; new accounts, point-of-sale and foreign-initiated transfers can take up to 90 days, with up to 20 Business Days to credit a new account. The agreement names no route for a buyer-filed duplicate, as the caveat says."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-lifecycle",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The claim stage lists PRE_ARBITRATION as a first merchant appeal after an unfavourable decision and ARBITRATION as a second, each within an appeal period; this supports the INTERNAL retry guidance, and the guide gives no length for the period, as the record implies by not stating one."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-dispute-reasons-and-evidence-2026-06-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 (Markdown form of the page). The section for this reason lists two evidence types: proof of refund, passed as a refund identifier, and other, passed as notes or documents. It gives no example for the other type here, which matches the reworded action. The earlier separate-purchases example is not in this section and is correctly gone."
+      }
+    ]
+  }
+}

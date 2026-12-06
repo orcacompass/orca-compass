@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF0F3;--surface:#FFFFFF;--ink:#0D1B2A;--soft:#5A6472;--faint:#8A93A0;
+  --rule:#CDD5DE;--hair:#E3E8ED;
+  --signal:#A6231A;--signal-bg:#FBEDEB;--signal-rule:#E8C4BF;
+  --go:#1B5E42;--go-bg:#E8F2ED;--go-rule:#BEDCCE;
+  --admin:#7A4A12;--admin-bg:#FBF1E3;--admin-rule:#E8D3B4;
+  --font-sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono','SF Mono',Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B1219;--surface:#121C26;--ink:#E8EDF2;--soft:#9AA6B4;--faint:#6B7784;
+    --rule:#26333F;--hair:#1C2833;
+    --signal:#F08A7C;--signal-bg:#2A1512;--signal-rule:#4A2620;
+    --go:#6ECBA0;--go-bg:#0F2419;--go-rule:#1E4231;
+    --admin:#E0AE68;--admin-bg:#261A0C;--admin-rule:#43301A;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B1219;--surface:#121C26;--ink:#E8EDF2;--soft:#9AA6B4;--faint:#6B7784;
+  --rule:#26333F;--hair:#1C2833;
+  --signal:#F08A7C;--signal-bg:#2A1512;--signal-rule:#4A2620;
+  --go:#6ECBA0;--go-bg:#0F2419;--go-rule:#1E4231;
+  --admin:#E0AE68;--admin-bg:#261A0C;--admin-rule:#43301A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+
+.masthead{padding:40px 0 26px}
+.brand{display:inline-flex;align-items:baseline;gap:7px;font-weight:700;font-size:14px;letter-spacing:-0.01em;color:var(--ink);margin-bottom:26px}
+a.brand{text-decoration:none}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--signal);display:block;transform:translateY(-1px)}
+.masthead h1{font-size:clamp(1.85rem,5vw,2.4rem);font-weight:600;letter-spacing:-0.025em;line-height:1.1;margin-bottom:12px}
+.lede{font-size:16px;color:var(--soft);max-width:56ch;line-height:1.55}
+
+.status{margin:22px 0 0;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:12px 15px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:13px}
+.status dt{color:var(--faint)}
+.status dd{font-family:var(--font-mono);font-size:12.5px;color:var(--ink)}
+.status .warn{color:var(--admin)}
+.status .bad{color:var(--signal)}
+.status .ok{color:var(--go)}
+.cur{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13.5px}
+.cur dt{color:var(--faint)}
+.cur dd{font-family:var(--font-mono);font-size:13px;color:var(--ink)}
+.cur .warn{color:var(--admin)}
+.cur .bad{color:var(--signal)}
+.cur .ok{color:var(--go)}
+.rates{margin:30px 0 6px}
+.rates-intro{font-size:13.5px;color:var(--soft);margin-bottom:12px;max-width:62ch}
+.rate-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate{position:relative;text-align:left;background:var(--surface);border:1px solid var(--rule);border-top-width:3px;border-radius:3px;padding:14px 14px 13px;font-family:var(--font-sans);color:var(--ink);transition:border-color .12s ease,background .12s ease}
+button.rate{cursor:pointer}
+button.rate:hover{border-color:var(--ink)}
+button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rate .num{font-family:var(--font-mono);font-weight:600;font-size:1.5rem;letter-spacing:-0.03em;line-height:1;display:block;margin-bottom:5px}
+.rate .nm{display:block;font-size:13px;font-weight:600;line-height:1.25;margin-bottom:5px}
+.rate .sub{display:block;font-size:11.5px;color:var(--faint);font-family:var(--font-mono);line-height:1.4}
+.rate[data-k="unauth"]{border-top-color:var(--signal)}
+.rate[data-k="unauth"] .num{color:var(--signal)}
+.rate[data-k="admin"]{border-top-color:var(--admin)}
+.rate[data-k="admin"] .num{color:var(--admin)}
+.rate[data-k="overall"]{border-top-color:var(--soft);cursor:default}
+.rate[data-k="overall"] .num{color:var(--soft)}
+.rate.on{background:var(--ink)}
+.rate.on .nm{color:var(--paper)}
+.rate.on .sub{color:var(--paper);opacity:.7}
+.rate.on .num{color:#fff}
+.rates-note{margin-top:10px}
+.rates-note summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--soft)}
+.rates-note p{font-size:12.5px;color:var(--faint);margin-top:7px;line-height:1.5;max-width:64ch}
+
+.controls{position:sticky;top:0;z-index:5;background:var(--paper);padding:18px 0 10px;margin-top:26px;border-bottom:1px solid var(--hair)}
+.searchbox{position:relative}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+#q{width:100%;padding:11px 14px 11px 37px;font-family:var(--font-sans);font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:3px;outline:none}
+#q:focus{border-color:var(--ink)}
+#q::placeholder{color:var(--faint)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;min-height:20px}
+.count{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.clear{background:none;border:none;padding:0;cursor:pointer;font-family:var(--font-sans);font-size:12.5px;font-weight:500;color:var(--signal);text-decoration:underline;text-underline-offset:2px}
+.clear[hidden]{display:none}
+
+.list{margin-top:14px;padding-bottom:8px}
+.code{background:var(--surface);border:1px solid var(--rule);border-radius:3px;margin-bottom:6px;overflow:hidden}
+.code.open{border-color:var(--ink)}
+.bar{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:start;width:100%;text-align:left;padding:13px 15px;background:none;border:none;cursor:pointer;font-family:var(--font-sans);color:var(--ink)}
+.bar:hover{background:var(--hair)}
+.bar:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.cid{font-family:var(--font-mono);font-weight:600;font-size:16px;letter-spacing:-0.02em;line-height:1.3;overflow-wrap:anywhere}
+.cmain{min-width:0;display:block}
+.cname{display:block;font-size:15px;font-weight:600;letter-spacing:-0.01em;line-height:1.3}
+.cmean{display:block;font-size:13.5px;color:var(--soft);line-height:1.45;margin-top:3px}
+.cact{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px}
+.cdl{font-family:var(--font-mono);font-size:11.5px;color:var(--soft);line-height:1.35}
+.cdl b{font-weight:600;color:var(--ink)}
+.cfacet{font-family:var(--font-mono);font-size:11.5px;color:var(--faint)}
+.chips{display:flex;gap:5px;align-items:center;flex-shrink:0}
+
+/* PS-2 trust tiers. A tier badge sits beside every retry, deadline and rate instruction. Drafts
+   are dashed and amber so they never read like checked records; secondary-only or not-from-operator
+   corroboration is amber on solid; primary corroboration is plain; verified is green. */
+.tier,.tt{font-family:var(--font-sans);font-size:11px;font-weight:600;line-height:1.2;padding:4px 7px;border-radius:2px;border:1px solid var(--rule);color:var(--soft);background:var(--surface);white-space:nowrap}
+.tt{font-size:10.5px;padding:2px 6px;margin-left:6px;vertical-align:1px;letter-spacing:0}
+.tk-draft{border-style:dashed;border-color:var(--admin);color:var(--admin);background:var(--admin-bg)}
+.tk-weak{border-color:var(--admin-rule);color:var(--admin);background:var(--admin-bg)}
+.tk-cor{border-color:var(--rule);color:var(--ink);background:var(--surface)}
+.tk-ver{border-color:var(--go-rule);color:var(--go);background:var(--go-bg)}
+.tk-sup{border-color:var(--signal-rule);color:var(--signal);background:var(--signal-bg)}
+.code[data-tier="draft"]{border-style:dashed;border-color:var(--admin);border-left:4px solid var(--admin)}
+.code[data-tier="draft"] .cname::before{content:"DRAFT ";font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.06em;color:var(--admin)}
+.code[data-tier="weak"]{border-left:4px solid var(--admin-rule)}
+.code[data-tier="ver"]{border-left:4px solid var(--go)}
+.code[data-tier="sup"]{opacity:.78}
+.code[data-tier="draft"] .chip.go,.code[data-tier="draft"] .chip.stop{border-style:dashed}
+.trust{font-size:13.5px;line-height:1.55;border-radius:3px;padding:10px 12px;border:1px solid var(--rule);background:var(--paper)}
+.trust b{font-weight:600}
+.trust.tk-draft,.trust.tk-weak{color:var(--ink)}
+.trust.tk-draft b,.trust.tk-weak b{color:var(--admin)}
+
+/* PS-13: the tier explanation, the build figures and the sourcing note are one collapsed panel,
+   not open text above every answer. The one line that changes with the corpus (key-now) stays open. */
+.key{margin:14px 0 0;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:11px 15px}
+.key summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--soft)}
+.key[open] summary{margin-bottom:10px;color:var(--ink)}
+.key .keynote{font-size:12.5px;color:var(--faint);line-height:1.5;margin-top:10px}
+.key .status{margin:12px 0 0;background:none;border:none;border-top:1px solid var(--hair);border-radius:0;padding:12px 0 0}
+.key-now{font-size:13.5px;font-weight:500;color:var(--signal);margin:16px 0 0;line-height:1.5;max-width:64ch}
+.key dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:baseline}
+.key dt{white-space:nowrap}
+.key dd{font-size:13px;color:var(--soft);line-height:1.5}
+.chip{font-size:11px;font-weight:600;line-height:1;padding:5px 8px;border-radius:2px;white-space:nowrap;border:1px solid}
+.chip.go{background:var(--go-bg);color:var(--go);border-color:var(--go-rule)}
+.chip.stop{background:var(--paper);color:var(--soft);border-color:var(--rule)}
+.chip.flag{background:var(--signal-bg);color:var(--signal);border-color:var(--signal-rule)}
+.chip.adm{background:var(--admin-bg);color:var(--admin);border-color:var(--admin-rule)}
+.chip.sup{background:var(--signal-bg);color:var(--signal);border-color:var(--signal-rule);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+/* PS-11: what the answer depends on and Orca does not hold. Not a trust warning, so it is neutral,
+   never amber: it says the reader knows something the corpus cannot. */
+.chip.lim{background:var(--paper);color:var(--soft);border-color:var(--rule);border-left:3px solid var(--soft);white-space:normal}
+.bnd{padding:7px 0;border-top:1px solid var(--hair)}
+.bnd:first-child{border-top:none;padding-top:0}
+.bnd b{display:block;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink)}
+.bnd p{font-size:13px;color:var(--soft);line-height:1.55;margin-top:3px}
+.bnd .src{font-family:var(--font-mono);font-size:11.5px;color:var(--faint);margin-top:2px}
+.cur a{color:var(--ink)}
+
+.body{display:none;padding:2px 15px 18px 15px}
+.code.open .body{display:block}
+@media (min-width:620px){.body{padding-left:72px}}
+.blk{padding-top:15px;border-top:1px solid var(--hair);margin-top:3px}
+.blk:first-child{border-top:none;margin-top:0;padding-top:4px}
+.blk.warn-first{padding-top:0;padding-bottom:3px}
+.blk h3{font-size:12.5px;font-weight:600;color:var(--faint);letter-spacing:0.005em;margin-bottom:7px}
+.blk p{font-size:14.5px;line-height:1.6;color:var(--ink)}
+.blk ul{list-style:none}
+.blk li{position:relative;padding:4px 0 4px 16px;font-size:14.5px;line-height:1.55}
+.blk li::before{content:"";position:absolute;left:1px;top:12px;width:5px;height:1px;background:var(--rule)}
+.rule-box{border-left:2px solid var(--rule);padding:2px 0 2px 13px;font-size:14.5px;line-height:1.6}
+.rule-box.go{border-left-color:var(--go)}
+.rule-box.stop{border-left-color:var(--signal)}
+.rule-box b{font-weight:600}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13.5px}
+.facts dt{color:var(--faint)}
+.facts dd{font-family:var(--font-mono);font-size:13px;color:var(--ink)}
+.facts.dls{grid-template-columns:1fr;gap:2px}
+.facts.dls dd{font-family:var(--font-sans);font-size:14px;line-height:1.55;margin-bottom:8px}
+.feeds{display:flex;flex-wrap:wrap;gap:6px}
+.xref{display:flex;flex-wrap:wrap;gap:6px}
+.xref button,.xref a{font-family:var(--font-mono);font-size:12.5px;font-weight:500;padding:5px 9px;border-radius:2px;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--rule);text-decoration:none;display:inline-block}
+.xref button:hover,.xref a:hover{border-color:var(--ink);background:var(--surface)}
+.xref button:focus-visible,.xref a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.caveat{font-size:13px;color:var(--soft);line-height:1.55;background:var(--paper);border:1px solid var(--hair);border-radius:3px;padding:10px 12px}
+.basis{font-size:12.5px;color:var(--faint);line-height:1.55;font-family:var(--font-mono)}
+.basis b{font-weight:600;color:var(--soft)}
+.basis .conf-high{color:var(--go)}
+.basis .conf-med{color:var(--admin)}
+
+.profile{margin:30px 0 0}
+.profile h2{font-size:15px;font-weight:600;letter-spacing:-0.01em;margin-bottom:6px}
+.profile .intro{font-size:13.5px;color:var(--soft);margin-bottom:12px;max-width:64ch}
+.fbar{grid-template-columns:1fr}
+.dline{padding:7px 0;border-top:1px solid var(--hair)}
+.dline:first-child{border-top:none}
+.dlab{font-size:12.5px;color:var(--faint)}
+.dval{font-size:14.5px;line-height:1.55}
+.cite{font-family:var(--font-mono);font-size:11.5px;color:var(--faint);margin-top:3px}
+.rests{font-weight:500;text-transform:uppercase;letter-spacing:0.04em;margin-right:6px}
+.rests.rule{color:var(--go)}
+.rests.law{color:var(--signal)}
+.rests.guidance{color:var(--admin)}
+.rests.practice{color:var(--soft)}
+
+/* PS-8. A citation sits beside the statement it supports and stays one line until it is opened:
+   source class, section, document. Opened, it gives the authority, the document and its link, the
+   edition, the section, the class, when it was last read and how it can be reached. */
+.cites{margin-top:5px;display:flex;flex-direction:column;gap:3px}
+.src{font-family:var(--font-sans);font-size:12px;line-height:1.5}
+.src summary{cursor:pointer;color:var(--soft);list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 7px;padding:2px 0}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"+";font-family:var(--font-mono);color:var(--faint);font-weight:600}
+.src[open] summary::before{content:"\2212"}
+.src summary:hover{color:var(--ink)}
+.src summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.src .ssec{color:var(--ink);font-weight:500}
+.src .sdoc{color:var(--faint)}
+.sk{font-family:var(--font-mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;border:1px solid var(--rule);border-radius:2px;padding:1px 4px;white-space:nowrap}
+.sk-authoritative_primary{color:var(--go);border-color:var(--go-rule);background:var(--go-bg)}
+.sk-public_primary{color:var(--admin);border-color:var(--admin-rule);background:var(--admin-bg)}
+.sk-secondary{color:var(--soft)}
+.sdl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:4px 0 8px 16px;font-family:var(--font-sans);font-size:12px}
+.sdl dt{font-family:var(--font-sans);font-size:12px;color:var(--faint)}
+.sdl dd{font-family:var(--font-sans);font-size:12px;color:var(--ink);overflow-wrap:anywhere;margin-bottom:0}
+.sdl dd a{color:var(--ink)}
+.sdl dd.flag{color:var(--signal)}
+.nosrc{font-size:12px;color:var(--admin);margin-top:4px}
+/* One line per card saying how far the record's sourcing goes: line by line, or one basis for
+   everything on the card. It is the honest answer for the rail, never a promise the record
+   cannot keep. */
+.prov{font-size:12.5px;color:var(--soft);line-height:1.55;margin-bottom:7px}
+.prov b{color:var(--ink);font-weight:600}
+.dead{font-size:12.5px;line-height:1.55;border:1px solid var(--signal-rule);background:var(--signal-bg);color:var(--ink);border-radius:3px;padding:8px 10px;margin-bottom:7px}
+.dead b{font-weight:600;color:var(--signal)}
+.sflag{color:var(--signal);font-weight:500}
+/* [Inference], [Speculation] and [Unverified] are the corpus's own markers on its own text. The
+   page shows the marker and leaves everything else as the record wrote it; no line the record
+   does not mark is marked here. */
+.mk{font-family:var(--font-mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;border:1px solid var(--admin-rule);background:var(--admin-bg);color:var(--admin);border-radius:2px;padding:1px 4px;white-space:nowrap}
+.mk-unverified{border-color:var(--signal-rule);background:var(--signal-bg);color:var(--signal)}
+
+.code{scroll-margin-top:130px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 0 10px;font-size:12.5px}
+.share + .blk{border-top:none;margin-top:0;padding-top:4px}
+.share .uid{font-family:var(--font-mono);font-size:12.5px;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--faint)}
+.share .uid:hover{border-bottom-color:var(--ink)}
+.share .uid:focus-visible,.share .copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.share .copy{font-family:var(--font-sans);font-size:12px;font-weight:500;padding:3px 8px;border-radius:2px;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
+.share .copy:hover{border-color:var(--ink);background:var(--surface)}
+.share .copied{color:var(--go);overflow-wrap:anywhere}
+
+.empty{text-align:center;padding:44px 20px;color:var(--faint);font-size:14.5px}
+
+.gap{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--signal);border-radius:3px;padding:15px 17px;margin-top:22px}
+.gap h2{font-size:14.5px;font-weight:600;margin-bottom:6px}
+.gap p{font-size:14px;color:var(--soft);line-height:1.6;max-width:62ch}
+.gap code{font-family:var(--font-mono);font-size:13px;color:var(--ink);font-weight:500}
+
+footer{margin-top:26px;padding:22px 0 56px;border-top:1px solid var(--rule)}
+footer p{font-size:12.5px;color:var(--faint);line-height:1.65;max-width:68ch;margin-bottom:9px}
+footer p:last-child{margin-bottom:0}
+footer .how summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--soft)}
+footer .how[open] summary{margin-bottom:9px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:600px){
+  .masthead{padding:30px 0 20px}
+  .rate-row{grid-template-columns:1fr;gap:6px}
+  .rate{border-top-width:1px;border-left-width:3px}
+  .rate[data-k="unauth"]{border-left-color:var(--signal)}
+  .rate[data-k="admin"]{border-left-color:var(--admin)}
+  .rate[data-k="overall"]{border-left-color:var(--soft)}
+  .rate .num{font-size:1.3rem;display:inline-block;margin-right:8px;margin-bottom:0}
+  .bar{grid-template-columns:48px 1fr;gap:11px;padding:12px}
+  /* A rail fact card has no code column: the question takes the full row. */
+  .fbar{grid-template-columns:1fr}
+  .chip,.tier,.tt{white-space:normal}
+  .key dl{grid-template-columns:1fr;gap:3px}
+  .key dd{margin-bottom:7px}
+  .body{padding:2px 12px 16px}
+  .facts,.cur,.status,.sdl{grid-template-columns:1fr}
+  .facts dd,.cur dd,.status dd{margin-bottom:6px}
+  .sdl{margin-left:12px}
+  .sdl dd{margin-bottom:5px}
+  .dval,.cite,.facts dd,.cur dd,.status dd,.basis,.caveat,.src summary{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="brand" href="../index.html" title="All rails"><i></i>Orca</a>
+    <h1>__TITLE__</h1>
+    <p class="lede">__LEDE__</p>
+    <noscript><p class="lede" style="margin-top:12px">This page lists its entries with JavaScript. Without it, the same records sit in the JSON block in this page's source (script#orca-corpus) and in <a href="../corpus.json" style="color:var(--ink)">corpus.json</a>.</p></noscript>
+    <p class="key-now" id="key-now" hidden></p>
+    <details class="key" id="key">
+      <summary>What the tier labels mean, and how far this page has been checked</summary>
+      <dl>
+        <dt><span class="tier tk-draft">Draft</span></dt>
+        <dd>An agent wrote it from published material and nobody has checked it. Use it as a lead to confirm, never on its own as the basis for a retry, a return, a deadline or a compliance decision.</dd>
+        <dt><span class="tier tk-cor">Corroborated</span></dt>
+        <dd>An agent, not a person, checked it against one or more named public sources and found the same answer. Each corroborated entry says how many sources and on how many distinct hosts, and the class in brackets says how strong they are. "Secondary sources only" means bank, processor or industry guides and nothing from the operator or regulator. Corroborated does not mean checked against the governing rulebook, so confirm before you act.</dd>
+        <dt><span class="tier tk-ver">Verified</span></dt>
+        <dd>A person checked it against __AUTHORITY__'s own current text and recorded the edition and date. The only tier that is a human check against the governing text, and still reference material, not legal or compliance advice.</dd>
+      </dl>
+      <p class="keynote">On a rail fact, every detail line names the section or instrument it rests on and whether that is a rule, a law, operator guidance, or observed practice.</p>
+      <dl class="status" id="status" hidden></dl>
+    </details>
+  </header>
+
+  <!--RATES-->
+  <section class="rates" id="rates">
+    <p class="rates-intro">Three return rates __AUTHORITY__ measures over a rolling 60-day window. Select one to see only the codes that count toward it.</p>
+    <div class="rate-row" id="rateRow">
+      <button class="rate" data-k="unauth" type="button">
+        <span class="num">__UNAUTH_LEVEL__</span>
+        <span class="nm">Unauthorized entry return rate</span>
+        <span class="sub">__UNAUTH_CODES__</span>
+      </button>
+      <button class="rate" data-k="admin" type="button">
+        <span class="num">__ADMIN_LEVEL__</span>
+        <span class="nm">Administrative return rate</span>
+        <span class="sub">__ADMIN_CODES__</span>
+      </button>
+      <div class="rate" data-k="overall" aria-label="Overall debit return rate, informational">
+        <span class="num">__OVERALL_LEVEL__</span>
+        <span class="nm">Overall debit return rate</span>
+        <span class="sub">every debit return, all __TOTAL__ codes</span>
+      </div>
+    </div>
+    <details class="rates-note"><summary>What crossing each threshold means</summary>
+    <p>Breaching __UNAUTH_LEVEL__ is a rules violation on its own. The __ADMIN_LEVEL__ and __OVERALL_LEVEL__ levels are inquiry thresholds: crossing them lets __AUTHORITY__ require your ODFI to investigate and reduce the rate, but it is not automatically a violation. Most codes below count toward one or more of the three rates; some (credit-only and enrollment returns) count toward none, and each code's card says which.</p></details>
+  </section>
+  <!--/RATES-->
+
+  <section class="profile" id="profile" hidden></section>__PRODUCTS__
+
+  <div class="controls" id="controls"__CODES_HIDDEN__>
+    <div class="searchbox">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16" y2="16"/></svg>
+      <input type="text" id="q" placeholder="Search a code, a symptom, or a phrase" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="meta">
+      <span class="count" id="count"></span>
+      <button class="clear" id="clear" type="button" hidden>Reset</button>
+    </div>
+  </div>
+
+  <div class="list" id="list"__CODES_HIDDEN__></div>
+  <div class="empty" id="empty" hidden>Nothing matches. Try a code number, or a phrase like "revoked", "savings", or "company name".</div>
+
+  <section class="gap" id="gaps"__GAPS_HIDDEN__>__GAPS__</section>
+
+  <footer>
+    <p>__CHANGES__ change between rulebook editions. Reference material, not legal or compliance advice. Data under CC BY 4.0: see <a href="../data.html">the data files</a>, one JSON file per record.</p>
+    <details class="how">
+      <summary>Where this comes from, and how it is checked</summary>
+      <p>Preview of the __NAME__ __LABEL_LOWER__ corpus, governed by __AUTHORITY__. Content is drawn from publicly available __AUTHORITY__ guidance, operator and regulator publications, and documented industry practice. __AUTHORITY__'s rulebook is copyrighted and is cited here, not reproduced. Each entry states its basis and a confidence level; "high" means the claim follows directly from published rule definitions, "medium" means it depends on institutional practice or interpretation.</p>
+      <p>Every entry shows when its governing rule took force, which edition it targets, when it was last verified, and whether anything has superseded it. Entries flag themselves as aging after 180 days without verification and stale after a year. Each entry says whether it is a draft, corroborated (an agent checked it against one or more named public sources, and the entry says how many sources on how many hosts), or verified (a person checked it against the governing text). Where an entry could not be drawn from the governing authority's own rulebook, it says "not from the operator's rulebook" when an operator or regulator publication is among its sources, and "not from operator's text" when every source is secondary; either way it rests on at least two independent published sources on different hosts and never claims high confidence. The counts on this page come from the records themselves, and the page never implies more checking than was done.</p>
+    </details>
+  </footer>
+
+</div>
+
+<!-- Per-build data (records, rail meta, build date) lives in this JSON block, never in the
+     renderer script below, so the renderer is byte-identical between builds of the same template. -->
+<script type="application/json" id="orca-corpus">__DATA__</script>
+<script>
+const DATA = JSON.parse(document.getElementById("orca-corpus").textContent);
+const RAW = DATA.entries;
+const META = DATA.rails[0];
+const ALL = RAW.map(r => ({
+  uid: r.uid, id: r.id, name: r.name, group: r.group,
+  what: r.summary, why: r.triggers, act: r.actions,
+  retry: r.retry.allowed, retryRule: r.retry.rule,
+  windows: r.facts.return_windows, wsud: r.facts.wsud_required, sec: r.facts.applies_to, feeds: r.facts.counts_toward,
+  caveat: r.caveat, xref: r.related,
+  // PS-11: what this answer depends on and Orca does not hold, derived by the build from the
+  // record itself. Empty on a record with nothing to qualify.
+  bnd: Array.isArray(r.boundaries) ? r.boundaries : [],
+  basis: r.basis.sources, conf: r.basis.confidence,
+  effective: r.currency.effective_since, effectiveNote: r.currency.effective_note,
+  edition: r.currency.source_edition, verified: r.currency.last_verified,
+  // status shown and filtered on is effective_status: a check that rests only on secondary
+  // sources and has gone stale reads as a draft, while the stored status stays what it was.
+  status: r.effective_status || r.currency.status, storedStatus: r.currency.status,
+  effReason: r.effective_status_reason || null, sourceClass: r.source_class || null,
+  supersededBy: r.currency.superseded_by,
+  // currency.corroboration is a list of sources; a record may rest on several.
+  sources: Array.isArray(r.currency.corroboration) ? r.currency.corroboration : (r.currency.corroboration ? [r.currency.corroboration] : []),
+  notPublic: r.currency.primary_not_public === true,
+  // Derived by the build (pre_rules_check): every check predates Orca's 2026-10-04 source rules.
+  preRules: r.pre_rules_check === true
+}));
+// Strongest class first, so a record that also cites the governing body is not described by its weakest source.
+const CLASS_RANK = { authoritative_primary: 0, public_primary: 1, secondary: 2 };
+function className(k){ return String(k).replace(/_/g," "); }
+function strongest(list){ return list.slice().sort((a,b)=>(CLASS_RANK[a.source_class]??9)-(CLASS_RANK[b.source_class]??9))[0]; }
+function sourceLine(k){
+  return `<a href="${esc(k.source_url)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(k.source_title)}</a>, ${esc(className(k.source_class))}, checked ${esc(k.checked_on)} by ${esc(k.checked_by)}`;
+}
+
+// ---------- PS-8: citation inspection ----------
+// provenance is written by the build from this rail's Core records: sources describes each
+// document, refs holds the citation lists (shared, because one Rule serves many codes), claims
+// maps the line the page renders to its list, rules describes a Rule by uid and governed_by names
+// the Rules that govern a code without producing a published line. A rail with no core/ folder
+// sends no provenance at all, and its cards say they carry one basis for the whole record.
+const PROV = DATA.provenance || null;
+const PERCLAIM = !!PROV && PROV.form === "per-claim";
+const SRC = (PROV && PROV.sources) || {};
+const REFS = (PROV && PROV.refs) || {};
+const CLAIMS = (PROV && PROV.claims) || {};
+const PRULES = (PROV && PROV.rules) || {};
+const GOVERNED = (PROV && PROV.governed_by) || {};
+// The conflict register's own entries for this rail's records, or none.
+const CONFLICTS = DATA.conflicts || {};
+// A source that has not been read for this long is flagged wherever it is shown. It is the same
+// line the build draws for effective_status, so the page and the corpus agree on what stale means.
+const STALE_MONTHS = 24;
+function monthsAgo(d){
+  if(!isIso(d)) return null;
+  const a = new Date(d + "T00:00:00Z"), b = new Date(SNAPSHOT + "T00:00:00Z");
+  let m = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
+  if(b.getUTCDate() < a.getUTCDate()) m--;
+  return m;
+}
+function agoText(m){ return m <= 0 ? "this month" : m === 1 ? "1 month ago" : m + " months ago"; }
+function isStale(d){ const m = monthsAgo(d); return m !== null && m > STALE_MONTHS; }
+// The date, how long ago that is against this page's snapshot, and a flag once it is past the line.
+function readWhen(d){
+  const m = monthsAgo(d);
+  if(m === null) return esc(String(d || "not recorded"));
+  return esc(d) + ", " + agoText(m) + (m > STALE_MONTHS ? ` <span class="sflag">past the ${STALE_MONTHS} month line, so treat it as unread</span>` : "");
+}
+function hostOf(u){ const m = /^https?:\/\/([^/]+)/.exec(String(u || "")); return m ? m[1] : ""; }
+// access is the record's own word for whether a reader can open the document at all. A deep link
+// to a document nobody outside the scheme can read is not an audit a reader can finish.
+const ACCESS = {
+  paid: "behind a paywall: the link may not open the text",
+  participant_only: "participants only: the link may not open the text",
+  terms: "terms of use restrict reading or reuse",
+};
+// via is the difference the record itself carries: a source the Rule cites, a source this record's
+// own link to the Rule names as its evidence, or the document a validator checked the record on.
+const VIA = {
+  rule: "The rule cites this document.",
+  link: "This record's link to the rule names this document as its evidence.",
+  "rule+link": "The rule cites this document, and this record's link to the rule names it too.",
+  check: "An agent checked this record against this document.",
+};
+// One citation, closed to a line and open to everything the corpus holds about the document.
+function citeCard(k, extra){
+  const s = SRC[k.src];
+  if(!s) return "";
+  const cls = className(s.source_class);
+  const stale = isStale(s.consulted_on);
+  const shut = !s.access || s.access === "open" ? "" : ACCESS[s.access];
+  return `<details class="src">
+    <summary><span class="sk sk-${esc(s.source_class)}">${esc(cls)}</span>${k.section ? `<span class="ssec">${esc(k.section)}</span>` : ""}<span class="sdoc">${esc(s.name)}</span>${stale || shut ? '<span class="sflag">check this</span>' : ""}</summary>
+    <dl class="sdl">
+      <dt>Authority</dt><dd>${esc(s.publisher)}</dd>
+      <dt>Document</dt><dd>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> (${esc(hostOf(s.url))})` : esc(s.name)}</dd>
+      <dt>Edition</dt><dd>${esc(s.edition)}</dd>
+      <dt>Section</dt><dd>${k.section ? esc(k.section) : "The record cites the document without naming a section."}</dd>
+      <dt>Source class</dt><dd>${esc(cls)}</dd>
+      <dt>Last read</dt><dd class="${stale ? "flag" : ""}">${readWhen(s.consulted_on)}</dd>
+      ${shut ? `<dt>Access</dt><dd class="flag">${esc(shut)}</dd>` : ""}
+      <dt>Why it is here</dt><dd>${esc(VIA[k.via] || "Cited by this record.")}</dd>
+      ${extra || ""}
+    </dl>
+  </details>`;
+}
+// The citations for one rendered line, by the key the build wrote them under. A line the corpus
+// gives no source for says so rather than borrowing the citation of the line above it.
+function cites(key, whenNone){
+  const list = REFS[CLAIMS[key]] || [];
+  if(!list.length) return whenNone ? `<div class="nosrc">${esc(whenNone)}</div>` : "";
+  return `<div class="cites">${list.map(k => citeCard(k)).join("")}</div>`;
+}
+// The record-level check: which document a validator compared the record with, when, by whom, and
+// what the check did and did not cover. On a Core rail the same document is described in full.
+function checkCard(k, uid, i){
+  const key = `${uid}#check.${i}`;
+  const ref = (REFS[CLAIMS[key]] || [])[0];
+  const notes = k.notes ? `<dt>What the check covered</dt><dd>${txt(k.notes)}</dd>` : "";
+  const checked = `<dt>Checked on</dt><dd class="${isStale(k.checked_on) ? "flag" : ""}">${readWhen(k.checked_on)}</dd><dt>Checked by</dt><dd>${esc(k.checked_by)}</dd>${notes}`;
+  if(ref) return citeCard({ ...ref, via: "check" }, checked);
+  const stale = isStale(k.checked_on);
+  return `<details class="src">
+    <summary><span class="sk sk-${esc(k.source_class)}">${esc(className(k.source_class))}</span><span class="sdoc">${esc(k.source_title)}</span>${stale ? '<span class="sflag">check this</span>' : ""}</summary>
+    <dl class="sdl">
+      <dt>Document</dt><dd>${k.source_url ? `<a href="${esc(k.source_url)}" target="_blank" rel="noopener">${esc(k.source_title)}</a> (${esc(hostOf(k.source_url))})` : esc(k.source_title)}</dd>
+      <dt>Source class</dt><dd>${esc(className(k.source_class))}</dd>
+      ${checked}
+      <dt>Authority and edition</dt><dd>This rail records no publisher or edition of its own for a source. The edition the record read is under Source edition above, and it covers the whole record.</dd>
+    </dl>
+  </details>`;
+}
+// One line saying how far this card's sourcing goes, so a reader never takes a citation for more
+// than it supports. Four honest answers, one per kind of record the corpus holds.
+function provNote(kind){
+  if(PERCLAIM && kind === "code") return `<div class="prov"><b>Sourced line by line.</b> Each deadline, the written statement row and each rate count below names the document and section it rests on, and the rules this code is governed by are listed with theirs. The summary, triggers and actions are Orca's own reading of the sources on this card, not separately sourced.</div>`;
+  if(PERCLAIM) return `<div class="prov"><b>Sourced line by line.</b> Every detail line below names the document and section it rests on. The statement at the top is Orca's own summary of those lines.</div>`;
+  if(kind === "code") return `<div class="prov"><b>One basis, whole record.</b> This rail's records carry a single basis and a single source list for everything on this card, so no line here is separately sourced. Read a source as supporting the record, not the line beside it.</div>`;
+  return `<div class="prov"><b>Cited line by line, in the record's own words.</b> Each detail line names its section, but this rail holds no source document record, so a line has no link, class or read date of its own. The sources under Currency cover the record as a whole.</div>`;
+}
+// What the corpus itself says about a source no longer standing up: a newer document has overtaken
+// it, or public sources disagree. Nothing here is inferred; the register's own status and question.
+function conflictBlock(uid){
+  const list = CONFLICTS[uid] || [];
+  if(!list.length) return "";
+  const sup = list.filter(k => k.status === "superseded"), un = list.filter(k => k.status === "unresolved");
+  const head = sup.length
+    ? "A source behind this record has been overtaken."
+    : un.length ? "Public sources disagree about this record." : "A disagreement about this record has been settled.";
+  const say = [];
+  if(sup.length) say.push(`${sup.length} where a newer document replaced the one an earlier answer rested on`);
+  if(un.length) say.push(`${un.length} still unresolved`);
+  const settled = list.length - sup.length - un.length;
+  if(settled) say.push(`${settled} settled`);
+  return `<div class="dead"><b>${esc(head)}</b> The conflict register logs ${list.length} ${list.length === 1 ? "entry" : "entries"} naming this record: ${esc(say.join(", "))}. ${list.map(k => esc(k.question)).join(" ")} The register, with each side and its sources, is in <a href="../conflicts.json">conflicts.json</a>.</div>`;
+}
+// The Rules that govern a code and produced no published line. Their statements are shown with
+// their own citations rather than pinned to a sentence they did not write.
+function governedBlock(uid){
+  const list = GOVERNED[uid] || [];
+  if(!list.length) return "";
+  return `<div class="blk"><h3>Other rules this code is governed by</h3>${list.map(g => {
+    const r = PRULES[g.rule] || {};
+    const list2 = REFS[g.ref] || [];
+    return `<div class="dline">
+      <div class="dlab">${esc(r.name || g.rule)}</div>
+      <div class="dval">${txt(r.statement || "")}</div>
+      <div class="cite"><span class="rests ${esc(r.rests_on || "")}">${esc(r.rests_on || "")}</span>${esc(g.rule)}</div>
+      ${list2.length ? `<div class="cites">${list2.map(k => citeCard(k)).join("")}</div>` : `<div class="nosrc">This rule names no source document in the corpus.</div>`}
+    </div>`;
+  }).join("")}</div>`;
+}
+// A dated id (CODE@YYYY-MM-DD) is an earlier meaning of CODE, shown inside CODE's card, never as its own code.
+const CODES = ALL.filter(c => !c.id.includes("@"));
+const EARLIER = {};
+ALL.filter(c => c.id.includes("@")).forEach(c => { const [b, d] = c.id.split("@"); (EARLIER[b] = EARLIER[b] || []).push({ until: d, c }); });
+Object.values(EARLIER).forEach(a => a.sort((x, y) => x.until < y.until ? 1 : -1));
+function earlierBlock(id){
+  const a = EARLIER[id];
+  if(!a) return "";
+  return `<div class="blk"><h3>Earlier meanings</h3>${a.map(({until, c})=>`
+    <details style="margin-bottom:8px;font-size:13.5px"><summary style="cursor:pointer;font-weight:600">Earlier meaning, until ${esc(until)}: ${esc(c.name)}</summary>
+      <div style="padding:6px 0 0 14px;color:var(--soft);line-height:1.55">
+        <p>${esc(c.what)}</p>
+        <ul style="margin:6px 0 6px 18px">${c.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+        <p>Retry: ${c.retry?"allowed":"not allowed"}. ${esc(c.retryRule)}</p>
+        <p>${c.windows.map(w=>`${esc(w.by)} ${esc(w.action)} window ${esc(w.deadline)}`).join("; ")}.</p>
+        <p>Effective ${esc(c.effective)} until ${esc(until)}. Source edition ${esc(c.edition)}. ${c.verified?"Verified "+esc(c.verified)+".":"Not verified."} ${c.sources.length?`Corroborated before supersession: ${c.sources.map(sourceLine).join("; ")}.`:""}</p>
+        <p>Basis: ${esc(c.basis)} Confidence: ${esc(c.conf)}. ${esc(c.effectiveNote)}</p>
+      </div>
+    </details>`).join("")}</div>`;
+}
+
+// Rail facts: one record per facet, the answer to "how money moves on this rail".
+// Same currency and basis blocks as a code, so the helpers below serve both.
+const RAW_FACTS = DATA.facts;
+const FACTS_ALL = RAW_FACTS.map(f => ({
+  uid: f.uid, id: f.id, facet: f.facet, name: f.name, statement: f.statement,
+  details: f.details, exceptions: f.exceptions, sec: f.applies_to,
+  caveat: f.caveat, xref: f.related,
+  bnd: Array.isArray(f.boundaries) ? f.boundaries : [],
+  basis: f.basis.sources, conf: f.basis.confidence,
+  effective: f.currency.effective_since, effectiveNote: f.currency.effective_note,
+  edition: f.currency.source_edition, verified: f.currency.last_verified,
+  status: f.effective_status || f.currency.status, storedStatus: f.currency.status,
+  effReason: f.effective_status_reason || null, sourceClass: f.source_class || null,
+  supersededBy: f.currency.superseded_by,
+  sources: Array.isArray(f.currency.corroboration) ? f.currency.corroboration : [],
+  notPublic: f.currency.primary_not_public === true,
+  preRules: f.pre_rules_check === true
+}));
+const FACTS = FACTS_ALL.filter(f => !f.id.includes("@"));
+const FACTS_EARLIER = {};
+FACTS_ALL.filter(f => f.id.includes("@")).forEach(f => { const [b, d] = f.id.split("@"); (FACTS_EARLIER[b] = FACTS_EARLIER[b] || []).push({ until: d, c: f }); });
+Object.values(FACTS_EARLIER).forEach(a => a.sort((x, y) => x.until < y.until ? 1 : -1));
+
+// related holds uids ("<rail>:<id>"), so a link may point at an entry on another rail.
+// A link inside this rail jumps within the page; one to another rail opens that rail's page.
+const RAIL = META.rail;
+function splitUid(u){ const i = String(u).indexOf(":"); return { rail: String(u).slice(0, i), id: String(u).slice(i + 1) }; }
+function xrefLink(u, kind){
+  const { rail, id } = splitUid(u);
+  if(rail !== RAIL) return `<a href="../${esc(rail)}/index.html#${kind === "code" ? "code-" : "fact-"}${esc(id)}">${esc(rail)} ${esc(id)}</a>`;
+  if(kind !== "code") return `<button type="button" data-facet="${esc(id)}">${esc(id)}</button>`;
+  const o = CODES.find(z => z.id === id);
+  return `<button type="button" data-goto="${esc(id)}">${esc(id)} ${esc(o ? o.name : "")}</button>`;
+}
+
+// Rate labels come from the rail's own meta; a rail without rates has none.
+const RATES = META.rates || {};
+const RATE_LABEL = {
+  unauth:{t:(RATES.unauthorized?.level||"")+" unauthorized", c:"flag"},
+  admin:{t:(RATES.administrative?.level||"")+" administrative", c:"adm"},
+  overall:{t:(RATES.overall?.level||"")+" overall", c:"stop"}
+};
+
+let rate = null;
+let term = "";
+
+const listEl  = document.getElementById("list");
+const emptyEl = document.getElementById("empty");
+const countEl = document.getElementById("count");
+const clearEl = document.getElementById("clear");
+const qEl     = document.getElementById("q");
+
+// D5 (the maintainer, 2026-09-26): the corpus snapshot is the build date, and every rail page's own
+// DATA.built already is that date (build.mjs sets snapshot = built), so this reads the same
+// corpus-wide snapshot the server used for effective_status and boundaries, not this rail's own
+// meta.snapshot (META.snapshot), which no longer is the corpus snapshot.
+const SNAPSHOT = DATA.built;
+function daysSince(d){ return Math.floor((new Date(SNAPSHOT) - new Date(d)) / 86400000); }
+function isIso(d){ return /^\d{4}-\d{2}-\d{2}$/.test(String(d)); }
+function notInForce(c){ return isIso(c.effective) && c.effective > SNAPSHOT; }
+function ageClass(c){
+  if(c.status === "superseded") return "bad";
+  if(c.status === "corroborated") return "warn";
+  if(c.status !== "verified" || !c.verified) return "warn";
+  const a = daysSince(c.verified);
+  return a > 365 ? "bad" : a > 180 ? "warn" : "ok";
+}
+function ageText(c){
+  const a = daysSince(c.verified);
+  return a > 365 ? "stale, over a year" : a > 180 ? "aging, over 180 days" : a + " days ago";
+}
+// PS-2: the trust tier as a reader meets it beside each instruction. k picks the look (draft,
+// weak, cor, ver, sup), label is the short badge, say is the plain sentence at the top of the
+// expanded card. Built from effective_status, so a stale check reads as a draft. A corroborated
+// record never reads as checked against the rulebook, whatever its source class.
+const AUTH = META.governing_authority;
+// The host of a source URL: lowercased, without a leading www. Two pages of one site are one host.
+function sourceHost(u){
+  const m = /^[a-z][a-z0-9+.-]*:\/\/(?:[^\/?#@]*@)?([^\/?#:]+)/i.exec(String(u));
+  return m ? m[1].toLowerCase().replace(/^www\./, "") : null;
+}
+// How many public sources a record's corroboration list names, and on how many distinct hosts.
+// Null when the list is empty or a source has no URL to read a host from.
+function agentCheck(list){
+  if(!list.length) return null;
+  const hosts = new Set();
+  for(const k of list){ const h = k && k.source_url ? sourceHost(k.source_url) : null; if(!h) return null; hosts.add(h); }
+  const n = list.length, h = hosts.size, tail = " on " + h + " host" + (h === 1 ? "" : "s");
+  return { n, h, short: n + " source" + (n === 1 ? "" : "s") + tail, long: n + " public source" + (n === 1 ? "" : "s") + tail };
+}
+// The migration carry, in words. A source with carried set was checked by an agent against the
+// record this one was split from in the 2026-09 Orca Core migration, and no agent has re-read it
+// for this record. All: every corroboration on the record is such a carry. Some: how many are.
+// The build sets carried from the corroboration note; a source without it reads as a fresh check.
+function carryOf(list){
+  const c = list.filter(k => k && k.carried === true).length;
+  if(!c) return null;
+  const all = c === list.length;
+  return {
+    label: all ? ", carried over from the record it was split from in the 2026-09 migration and not re-read since"
+               : ", " + c + " of " + list.length + " carried over in the 2026-09 migration and not re-read since",
+    all: all,
+    say: all ? " That check was carried over to this record, and no agent has re-read the source for it since."
+             : " " + c + " of its " + list.length + " checks were carried over from the record it was split from in the 2026-09 migration and have not been re-read since."
+  };
+}
+// Decision (b), 2026-10-19: a corroborated record whose every check was made before Orca's
+// 2026-10-04 source rules (docs/validator.md, "Every material part needs a source") says so beside
+// its badge. The build sets preRules from the record's own check dates (pre_rules_check); this only
+// words it. A label, not a demotion: the tier and its look stay what they were.
+function preRulesOf(c){
+  if(c.preRules !== true) return null;
+  return {
+    label: ", checked before Orca's 2026-10-04 source rules",
+    say: " Every check on this record was made before Orca's 2026-10-04 source rules, which require a source for every material part of a claim, and none has been repeated under them. An agent audit found checks of that age wrong or unsupported far more often than later ones, so weigh it as a lead until it is re-checked."
+  };
+}
+// PS-2: a record whose governing text Orca could not use (currency.primary_not_public). Where its
+// checks include an operator or regulator publication (source_class public_primary or
+// authoritative_primary), only the rulebook was missing, and the words say so; where every check
+// is secondary, none of the operator's own text was a source (the maintainer, 2026-10-19).
+function notPublicOf(c){
+  if(!c.notPublic) return null;
+  if(c.sourceClass === "public_primary" || c.sourceClass === "authoritative_primary") return { rulebook: true,
+    label: ", not from the operator's rulebook",
+    say: " " + AUTH + "'s rulebook was not the source for this record: it is not public, or not under terms Orca can use." };
+  return { rulebook: false, label: ", not from operator's text", say: " " + AUTH + "'s own text was not the source for this record." };
+}
+function tier(c){
+  const n = c.sources.length, srcs = n + " named source" + (n === 1 ? "" : "s");
+  const npw = notPublicOf(c), np = npw ? npw.say : "";
+  // Every corroboration in this corpus was made by an agent; only verified is a person's check.
+  // ck says so with the record's own numbers: sources counted from its list, hosts counted from the
+  // hostname of each source URL (lowercased, without a leading www.). It is null where a source
+  // carries no URL to count hosts from, and the wording is then the earlier one, so a caller that
+  // cannot count hosts never states a number it did not compute.
+  const ck = agentCheck(c.sources);
+  if(c.status === "superseded") return { k:"sup", label:"No longer applies", say:"Superseded or retired. Kept for history; do not act on it." };
+  if(c.status === "verified"){
+    const a = c.verified ? daysSince(c.verified) : 0;
+    const old = a > 365 ? "over a year" : a > 180 ? "over 180 days" : "";
+    return { k:"ver", label:"Verified" + (old ? ", " + old + " old" : ""),
+      say:"A person checked this against " + AUTH + "'s own text" + (c.verified ? " on " + c.verified : "") + ", edition " + c.edition + "." + (old ? " That check is " + old + " old, and the rule may have changed since." : "") };
+  }
+  if(c.status === "corroborated"){
+    const pr = preRulesOf(c), cy = carryOf(c.sources), cl = (cy ? cy.label : "") + (pr ? pr.label : ""), cs = (cy ? cy.say : "") + (pr ? pr.say : ""), cr = cy ? (cy.all ? "all" : "some") : undefined;
+    const lead = ck ? "Corroborated by an agent" : "Corroborated", tail = (ck ? ", " + ck.short : "") + cl;
+    const who = cy && cy.all ? "An agent checked the record this one was split from in the 2026-09 migration against " : "An agent checked this against ";
+    const did = ck ? who + ck.long : "A validator compared this with " + srcs;
+    const best = c.sourceClass === "authoritative_primary" ? "a publication of " + AUTH + " itself" : c.sourceClass === "public_primary" ? "an operator or regulator publication" : "a source on file";
+    if(npw) return { k:"weak", label:lead + npw.label + tail,
+      say:did + (npw.rulebook ? ", the strongest being " + best + "." : ck ? ", published by others." : " published by others.") + np + " Nobody has checked it against the rulebook, so confirm with the operator or your institution before acting." + cs, carry: cr };
+    if(c.sourceClass === "secondary") return { k:"weak", label:lead + ", secondary sources only" + tail,
+      say:did + ", all secondary: bank, processor or industry guides. No operator or regulator text was among them, and nobody has checked it against the rulebook." + cs, carry: cr };
+    return { k:"cor", label:lead + " (" + (c.sourceClass ? className(c.sourceClass) : "source on file") + ")" + tail,
+      say:did + ", the strongest being " + best + ". It is not verified: no person has checked it against the current rulebook edition." + cs, carry: cr };
+  }
+  // A draft: never checked, or a secondary-only check that has gone stale.
+  if(c.storedStatus === "corroborated") return { k:"draft", label:"Draft: " + className(c.sourceClass || "source") + " check over 24 months old",
+    say:(c.effReason ? c.effReason + " " : "") + "It reads as a draft: treat its retry, deadline and rate guidance as unchecked." + np };
+  return { k:"draft", label:"Draft, unchecked",
+    say:"An agent wrote this from published material and nobody has checked it." + np + " Treat it as a lead to confirm, not an answer, before acting on any retry, deadline or rate." };
+}
+function tierBadge(c){ const t = tier(c); return `<span class="tier tk-${t.k}">${esc(t.label)}</span>`; }
+// The small tag in the heading of each instruction block in the expanded card. PS-13: on the two
+// headings a reader acts from (Retry, Deadlines; In short on a rail fact), not on every heading.
+function tierTag(c){ const t = tier(c); return `<span class="tt tk-${t.k}" title="${esc(t.say)}">${esc(t.label)}</span>`; }
+// PS-13: the answer comes first. A card opens with a caution only where acting on it could go
+// wrong (draft, secondary-only or not-from-operator, superseded), in a few words. The full
+// sentence about what the tier lets you conclude sits lower, beside Basis and Currency, and the
+// tiers themselves are explained once per page in the key panel at the top.
+const CAUTION = {
+  draft: "Unchecked. Confirm it before you act.",
+  weak: "Nobody has checked this against the rulebook. Confirm it before you act.",
+  sup: "Do not act on this. It is kept for history.",
+};
+function cautionBlock(c){
+  const t = tier(c), w = CAUTION[t.k];
+  return w ? `<div class="blk warn-first"><div class="trust tk-${t.k}"><b>${esc(t.label)}.</b> ${esc(w)}</div></div>` : "";
+}
+function trustBlock(c){ const t = tier(c); return `<div class="blk"><h3>How far to trust this</h3><div class="trust tk-${t.k}"><b>${esc(t.label)}.</b> ${esc(t.say)}</div></div>`; }
+
+// PS-11: where an answer depends on something the reader knows and Orca does not, the card says
+// so at the answer. A few words on the collapsed bar (what it depends on, nothing more), and the
+// whole list in the body, one heading per thing the reader has to settle, each with the place in
+// the record it was read from. Records with no boundary show nothing at all: a clear answer is
+// not weakened. Two boundaries may ask the same question from different evidence, so the body
+// groups by needs and the chip counts the questions, not the lines.
+function boundaryNeeds(c){
+  const out = [];
+  for(const b of c.bnd || []){ const g = out.find(x => x.needs === b.needs); if(g) g.lines.push(b); else out.push({ needs: b.needs, label: b.label, lines: [b] }); }
+  return out;
+}
+function boundaryChip(c){
+  const g = boundaryNeeds(c);
+  if(!g.length) return "";
+  const rest = g.length - 1;
+  return `<span class="chip lim" title="Orca cannot determine ${esc(g.map(x=>x.needs).join("; "))}. Open the record for what it rests on.">Depends on ${esc(g[0].label)}${rest ? " +" + rest : ""}</span>`;
+}
+function boundaryBlock(c){
+  const g = boundaryNeeds(c);
+  if(!g.length) return "";
+  return `<div class="blk"><h3>What Orca cannot determine</h3>${g.map(x=>`
+    <div class="bnd"><b>Orca cannot determine ${esc(x.needs)}.</b>
+      ${x.lines.map(b=>`<p>${esc(b.detail)}</p><div class="src">read from ${esc(b.from)}</div>`).join("")}
+    </div>`).join("")}</div>`;
+}
+
+// PS-3: the collapsed card carries one sentence of meaning and a short deadline; the full text
+// sits in the expanded card. Both helpers only shorten, and mark a cut with an ellipsis.
+function clip(s, max){
+  s = String(s).trim();
+  if(s.length <= max) return s;
+  const cut = s.slice(0, max + 1), i = cut.lastIndexOf(" ");
+  return s.slice(0, i > max / 2 ? i : max).replace(/[\s,;:(\[]+$/, "") + "…";
+}
+const ABBR = /(?:^|[\s(])(?:e\.g|i\.e|etc|No|Nos|s|ss|art|Art|para|Sec|sec|cf|vs|approx|incl|Rev|p|pp|St|Inc|Ltd|Co|U\.S|v)$/;
+function firstSentence(s){
+  s = String(s).trim();
+  const re = /[.!?](?=\s+["'(\[]?[A-Z0-9])/g;
+  let m, out = "";
+  while((m = re.exec(s))){
+    const before = s.slice(0, m.index);
+    if(ABBR.test(before) || /(?:^|\s)[A-Z]$/.test(before)) continue;
+    out = s.slice(0, m.index + 1);
+    // A very short opening ("Yes.", "Two uses.") says little alone, so the next sentence joins it.
+    if(out.length >= 40) break;
+  }
+  return clip(out.length >= 40 || !out ? (out || s) : s, 220);
+}
+function shortDeadline(d){
+  const s = String(d).trim();
+  if(s.length <= 48) return s;
+  const i = s.search(/: |; |\. | \(| \[/);
+  const head = i > 0 ? s.slice(0, i) : s;
+  return head.length <= 48 ? head + " …" : clip(head, 44);
+}
+function deadlineLine(c){
+  const w = c.windows;
+  if(!w.length) return "";
+  const act = String(w[0].action);
+  const lab = act.length <= 24 ? cap(act) : "Deadline";
+  return `<span class="cdl">${esc(lab)}: <b>${esc(shortDeadline(w[0].deadline))}</b>${w.length > 1 ? " (+" + (w.length - 1) + " more)" : ""}</span>`;
+}
+function renderStatus(){
+  // Counts describe the reason codes; a profile-only rail has none, so its counts describe the
+  // rail facts instead. An empty set is never a failure: "0 of 0" is not shown at all.
+  const SET = ALL.length ? ALL : FACTS_ALL;
+  const noun = ALL.length ? "records" : "rail facts";
+  const n = SET.length;
+  const v = SET.filter(c=>c.status==="verified" && c.verified).length;
+  const cor = SET.filter(c=>c.status==="corroborated").length;
+  const stale = SET.filter(c=>c.status!=="superseded" && ageClass(c)==="bad").length;
+  const gone = ALL.concat(FACTS_ALL).filter(c=>c.effReason).length;
+  const sup = SET.filter(c=>c.status==="superseded").length;
+  const w = META.watch;
+  const cls = v === 0 ? "bad" : v < n ? "warn" : "ok";
+  const counts = n ? `
+    <dt>Verified entries</dt><dd class="${cls}">${v} of ${n} ${noun} checked against the governing authority's text</dd>
+    <dt>Corroborated</dt><dd class="${cor?"warn":"bad"}">${cor} of ${n} ${noun} checked by an agent against named public sources, not by a person</dd>
+    <dt>Stale entries</dt><dd class="${stale?"bad":"ok"}">${stale}</dd>
+    <dt>Checks gone stale</dt><dd class="${gone?"bad":"ok"}">${gone} entries rest only on secondary sources checked more than 24 months before this snapshot, so they read as draft</dd>
+    <dt>Superseded</dt><dd>${sup} of ${n} ${noun} replaced or retired, kept for history</dd>` : `
+    <dt>Entries</dt><dd>No records on this rail yet</dd>`;
+  const st = document.getElementById("status");
+  st.hidden = false;
+  st.innerHTML = `
+    <dt>Corpus snapshot</dt><dd>${SNAPSHOT}, drafted from published guidance</dd>
+    ${counts}
+    ${FACTS_ALL.length?`<dt>Rail facts</dt><dd class="${FACTS.length===12?"ok":"warn"}">${FACTS.length} of 12 facets answered: ${FACTS.filter(f=>f.status==="draft").length} draft, ${FACTS.filter(f=>f.status==="corroborated").length} corroborated, ${FACTS.filter(f=>f.status==="verified").length} verified</dd>`:""}
+    <dt>Watch</dt><dd class="${w&&w.running?"ok":"warn"}">${!w?"Not designed for this rail yet.":w.last_run?"Watch last run "+esc(w.last_run)+": "+esc(w.result||"no result recorded"):w.running?"Running, cadence "+esc(w.cadence):"Not yet running. "+esc((w.inputs||[]).join(", "))+" are not being monitored."}</dd>
+    <dt>Machine-readable</dt><dd>Same record embedded as JSON in this page (script#orca-corpus)</dd>`;
+  // PS-2: the key opens with what is true of this page today, in plain words. Current records
+  // only (codes and rail facts); earlier meanings are history.
+  const NOW = CODES.concat(FACTS);
+  const nv = NOW.filter(c=>c.status==="verified").length;
+  const nd = NOW.filter(c=>c.status==="draft").length;
+  const nw = NOW.filter(c=>{ const k = tier(c).k; return k === "weak"; }).length;
+  const np = NOW.filter(c=>c.status==="corroborated" && preRulesOf(c)).length;
+  const kn = document.getElementById("key-now");
+  if(NOW.length){
+    kn.hidden = false;
+    kn.textContent = (nv === 0
+      ? "No record on this page is verified yet: nobody has checked any of these " + NOW.length + " records against " + AUTH + "'s own current text."
+      : nv + " of " + NOW.length + " records on this page are verified; the rest are not.")
+      + " " + nd + " " + (nd === 1 ? "is a draft" : "are drafts") + ", and " + nw + " " + (nw === 1 ? "rests" : "rest") + " on secondary sources only or without the operator's rulebook, which Orca could not use."
+      + (np ? " " + np + " corroborated " + (np === 1 ? "record was" : "records were") + " checked only before Orca's 2026-10-04 source rules, and " + (np === 1 ? "its badge says" : "their badges say") + " so." : "");
+  }
+}
+function cap(s){ s = String(s); return s.charAt(0).toUpperCase() + s.slice(1); }
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+// PS-8: the corpus marks its own uncertainty inside its own prose, as [Inference], [Speculation]
+// or [Unverified], sometimes with a note after a colon. txt shows the marker as a small tag and
+// leaves the note as the text the record wrote. It marks nothing the record does not mark, and it
+// never turns sourced text into inference or the other way round.
+const MARKER = /\[(Inference|Speculation|Unverified)(:\s*)?([^\]]*)\]/g;
+const MARK_SAY = {
+  Inference: "Orca's inference, not a statement any source makes",
+  Speculation: "Orca's speculation, not a statement any source makes",
+  Unverified: "not confirmed against a source",
+};
+function txt(s){
+  return esc(s).replace(MARKER, (m, kind, colon, note) =>
+    `<span class="mk mk-${kind.toLowerCase()}" title="${esc(MARK_SAY[kind])}">${kind}</span>${note ? " " + note : ""}`);
+}
+
+// Shareable record URLs (PS-10). Every card carries its anchor (code-<id>, fact-<facet>) as its id,
+// and the top of its body shows the record's uid, which links to that anchor, and a control that
+// copies the canonical URL: this page's address with the anchor. The uid is the name the record has
+// in corpus.json, so a shared link and the JSON agree.
+function shareLine(uid, anchor){
+  return `<div class="share"><a class="uid" href="#${esc(anchor)}" title="This record's uid in corpus.json; the link is its address on this page">${esc(uid)}</a><button type="button" class="copy" data-copy="${esc(anchor)}" aria-label="Copy link to ${esc(uid)}">Copy link</button><span class="copied" role="status" aria-live="polite"></span></div>`;
+}
+function anchorUrl(anchor){ return String(location.href).split("#")[0] + "#" + anchor; }
+
+// The same currency block serves a code card and a rail fact card.
+function currencyBlock(c, kind){
+  const subject = kind === "code" ? "code" : "fact";
+  return `<div class="blk"><h3>Currency</h3>
+          <dl class="cur">
+            <dt>Effective since</dt><dd class="${notInForce(c)?"warn":""}">${esc(c.effective)}${notInForce(c)?"  (not yet in force at snapshot "+esc(SNAPSHOT)+")":""}</dd>
+            <dt>Source edition</dt><dd>${esc(c.edition)}</dd>
+            <dt>Last verified</dt><dd class="${ageClass(c)}">${c.verified?esc(c.verified)+"  ("+ageText(c)+")":"Not yet verified against a rulebook edition"}</dd>
+            <dt>Status</dt><dd class="${c.status==="verified"?"ok":c.status==="superseded"?"bad":"warn"}">${esc(c.status)}${c.sourceClass?" ("+esc(className(c.sourceClass))+")":c.status==="draft"?" (no source yet)":""}</dd>
+            ${c.effReason?`<dt>Check gone stale</dt><dd class="bad">${esc(c.effReason)} Stored status: ${esc(c.storedStatus)}.</dd>`:""}
+            ${c.sources.length?`<dt>Corroborated by</dt><dd><div class="cites">${c.sources.map((k,i)=>checkCard(k,c.uid,i)).join("")}</div></dd>`:""}
+            ${c.notPublic?(notPublicOf(c).rulebook
+              ?`<dt>Primary source</dt><dd class="warn">Not ${esc(AUTH)}'s rulebook, which is not public or not under terms Orca can use. This record rests on ${c.sources.length} independent published source${c.sources.length===1?"":"s"}, the strongest ${c.sourceClass==="authoritative_primary"?"a publication of "+esc(AUTH)+" itself":"an operator or regulator publication"}, and cannot be verified without a licensed or human check against the rulebook.</dd>`
+              :`<dt>Primary source</dt><dd class="warn">Not ${esc(AUTH)}'s own text. This record rests on ${c.sources.length} independent published source${c.sources.length===1?"":"s"} and cannot be verified without a licensed or human check against the operator's text.</dd>`):""}
+            <dt>Superseded by</dt><dd class="${c.status==="superseded"?"bad":""}">${c.supersededBy?(kind==="code"?`<a href="#code-${esc(c.supersededBy)}" data-goto="${esc(c.supersededBy)}">${esc(c.supersededBy)}</a>. This assertion no longer applies.`:`${esc(c.supersededBy)}. This assertion no longer applies.`):c.status==="superseded"?`No successor. The ${subject} was retired.`:"Nothing. This is the current assertion."}</dd>
+          </dl>
+          <p style="margin-top:8px;font-size:12.5px;color:var(--soft);line-height:1.5">${txt(c.effectiveNote)}</p>
+        </div>`;
+}
+
+// "How money moves": one card per facet, above the code list. Facts arrive in facet order.
+function renderProfile(){
+  const sec = document.getElementById("profile");
+  if(!FACTS.length){ sec.hidden = true; return; }
+  sec.hidden = false;
+  sec.innerHTML = `<h2>How money moves</h2>
+    <p class="intro">${FACTS.length} of the twelve fixed questions about this rulebook, answered one record at a time, each detail line with its own citation.</p>
+    ${FACTS.map(f=>{
+      const chips = [];
+      if(notInForce(f)) chips.push('<span class="chip adm">Not yet in force</span>');
+      const confCls = f.conf === "high" ? "conf-high" : "conf-med";
+      return `
+      <article class="code fact" data-id="${esc(f.id)}" id="fact-${esc(f.facet)}" data-tier="${tier(f).k}">
+        <button class="bar fbar" type="button" data-toggle="${esc(f.id)}" aria-expanded="false">
+          <span class="cmain">
+            <span class="cname">${esc(f.name)}</span>
+            <span class="cmean">${esc(firstSentence(f.statement))}</span>
+            <span class="cact"><span class="cfacet">${esc(f.facet)}</span>${boundaryChip(f)}${tierBadge(f)}${chips.join("")}</span>
+          </span>
+        </button>
+        <div class="body">
+          ${shareLine(f.uid, "fact-" + f.facet)}
+          ${cautionBlock(f)}
+          <div class="blk"><h3>In short${tierTag(f)}</h3><p>${txt(f.statement)}</p></div>
+          ${boundaryBlock(f)}
+          <div class="blk"><h3>Detail</h3>${f.details.map((d,i)=>`
+            <div class="dline">
+              <div class="dlab">${esc(d.label)}</div>
+              <div class="dval">${txt(d.value)}</div>
+              ${PERCLAIM
+                ? `<div class="cite"><span class="rests ${esc(d.rests_on)}">${esc(d.rests_on)}</span></div>${cites(f.uid + "#detail." + i, "The rule behind this line names no source document in the corpus.")}`
+                : `<div class="cite"><span class="rests ${esc(d.rests_on)}">${esc(d.rests_on)}</span> ${esc(d.citation)}</div>`}
+            </div>`).join("")}</div>
+          <div class="blk"><h3>Exceptions</h3><ul>${f.exceptions.map(e=>`<li>${txt(e)}</li>`).join("")}</ul></div>
+          <div class="blk"><h3>Facts</h3><dl class="facts"><dt>Applies to</dt><dd>${txt(f.sec)}</dd></dl></div>
+          ${f.caveat?`<div class="blk"><h3>Worth knowing</h3><div class="caveat">${txt(f.caveat)}</div></div>`:""}
+          <div class="blk"><h3>Basis</h3>${provNote("fact")}${conflictBlock(f.uid)}<div class="basis">${txt(f.basis)} <b>Confidence: <span class="${confCls}">${f.conf}</span></b></div></div>
+          ${trustBlock(f)}
+          ${currencyBlock(f, "fact")}
+          ${factEarlierBlock(f.facet)}
+          ${f.xref.length?`<div class="blk"><h3>See also</h3><div class="xref">${f.xref.map(x=>xrefLink(x, "fact")).join("")}</div></div>`:""}
+        </div>
+      </article>`;
+    }).join("")}`;
+  //MORE{
+  moreInto();
+  //}MORE
+}
+//MORE{
+// Rule reach (an unpublished project note, Move 1): below the Rules a fact lists, the other Rules
+// this rail holds on the same question, and the exceptions and states those Rules govern. The build
+// derives the list from the records; the fact's author did not cite them, and the block says so.
+// Only a rail with such a list gets this code at all.
+const MORE = DATA.more;
+Object.assign(SRC, MORE.sources);
+function moreLine(u){
+  const r = MORE.records[u];
+  const t = r.trust;
+  return `<details style="margin-bottom:4px;font-size:13.5px"><summary style="cursor:pointer">${esc(r.name)}${tierTag(t)}</summary>
+    <div class="dline">
+      <div class="dval">${txt(r.text)}</div>
+      <div class="cite">${r.rests_on ? `<span class="rests ${esc(r.rests_on)}">${esc(r.rests_on)}</span>` : ""}${esc(u)}</div>
+      ${r.cites.length ? `<div class="cites">${r.cites.map(k => citeCard(k)).join("")}</div>` : `<div class="nosrc">This record names no source document in the corpus.</div>`}
+    </div>
+  </details>`;
+}
+function moreBlock(f){
+  const b = MORE.facts[f.uid];
+  if(!b) return "";
+  const n = new Set(b.groups.flatMap(g => g.rules)).size;
+  const head = [n ? n + " more rule" + (n === 1 ? "" : "s") : "", b.governed.length ? b.governed.length + " exception" + (b.governed.length === 1 ? "" : "s") + " or state" + (b.governed.length === 1 ? "" : "s") : ""].filter(Boolean).join(", ");
+  return `<div class="blk"><details><summary style="cursor:pointer;font-weight:600">More rules Orca holds on this question (${esc(head)})</summary>
+    <p style="margin:6px 0 8px;color:var(--soft);font-size:13.5px">Not cited by this fact. Orca files them under the same question.</p>
+    ${b.groups.map(g => `<h3>${esc(g.label)}</h3>${g.rules.map(moreLine).join("")}`).join("")}
+    ${b.governed.length ? `<h3>Exceptions and states these rules govern</h3>${b.governed.map(moreLine).join("")}` : ""}
+  </details></div>`;
+}
+function moreInto(){
+  FACTS.forEach(f => {
+    const html = moreBlock(f);
+    const card = html && document.getElementById("fact-" + f.facet);
+    if(!card) return;
+    const detail = [...card.querySelectorAll(".body > .blk")].find(x => x.firstElementChild && x.firstElementChild.textContent === "Detail");
+    if(detail) detail.insertAdjacentHTML("afterend", html);
+  });
+}
+//}MORE
+function factEarlierBlock(facet){
+  const a = FACTS_EARLIER[facet];
+  if(!a) return "";
+  return `<div class="blk"><h3>Earlier answers</h3>${a.map(({until, c})=>`
+    <details style="margin-bottom:8px;font-size:13.5px"><summary style="cursor:pointer;font-weight:600">Earlier answer, until ${esc(until)}</summary>
+      <div style="padding:6px 0 0 14px;color:var(--soft);line-height:1.55">
+        <p>${esc(c.statement)}</p>
+        <ul style="margin:6px 0 6px 18px">${c.details.map(d=>`<li>${esc(d.label)}: ${esc(d.value)} (${esc(d.rests_on)}, ${esc(d.citation)})</li>`).join("")}</ul>
+        <p>Effective ${esc(c.effective)} until ${esc(until)}. Source edition ${esc(c.edition)}. ${c.sources.length?`Corroborated before supersession: ${c.sources.map(sourceLine).join("; ")}.`:"Not corroborated."}</p>
+        <p>Basis: ${esc(c.basis)} Confidence: ${esc(c.conf)}. ${esc(c.effectiveNote)}</p>
+      </div>
+    </details>`).join("")}</div>`;
+}
+
+function matches(c){
+  if(rate && (c.status === "superseded" || !(c.feeds || []).includes(rate))) return false;
+  if(!term) return true;
+  const t = term.toLowerCase();
+  return (c.id+" "+c.name+" "+c.what+" "+c.why.join(" ")+" "+c.act.join(" ")+" "+(c.caveat||"")+" "+c.sec).toLowerCase().includes(t);
+}
+
+function render(keepOpen){
+  const open = keepOpen || new Set([...listEl.querySelectorAll(".code.open")].map(e=>e.dataset.id));
+  const rows = CODES.filter(matches);
+
+  countEl.textContent = rows.length === CODES.length
+    ? CODES.length + " codes"
+    : rows.length + " of " + CODES.length + " codes";
+  clearEl.hidden = !rate && !term;
+  emptyEl.hidden = rows.length > 0;
+
+  listEl.innerHTML = rows.map(c=>{
+    const chips = [];
+    if(c.status === "superseded" && c.supersededBy) chips.push(`<span class="chip sup" data-goto="${esc(c.supersededBy)}" title="Go to ${esc(c.supersededBy)}">Superseded by ${esc(c.supersededBy)}</span>`);
+    else if(c.status === "superseded") chips.push('<span class="chip flag">Retired</span>');
+    if(notInForce(c)) chips.push('<span class="chip adm">Not yet in force</span>');
+    const confCls = c.conf === "high" ? "conf-high" : "conf-med";
+    // Collapsed (PS-3): code, name, one sentence, then the retry disposition, a short deadline and
+    // the tier side by side (PS-2). Rate counts, WSUD, full timing and citations are in the body.
+    const retryChip = c.retry ? '<span class="chip go">Retry allowed</span>' : '<span class="chip stop">Do not retry</span>';
+
+    return `
+    <article class="code${open.has(c.id)?" open":""}" data-id="${c.id}" id="code-${esc(c.id)}" data-tier="${tier(c).k}">
+      <button class="bar" type="button" data-toggle="${c.id}" aria-expanded="${open.has(c.id)}">
+        <span class="cid">${c.id}</span>
+        <span class="cmain">
+          <span class="cname">${esc(c.name)}</span>
+          <span class="cmean">${esc(firstSentence(c.what))}</span>
+          <span class="cact">${retryChip}${deadlineLine(c)}${boundaryChip(c)}${tierBadge(c)}${chips.join("")}</span>
+        </span>
+      </button>
+      <div class="body">
+        ${shareLine(c.uid, "code-" + c.id)}
+        ${cautionBlock(c)}
+        <div class="blk"><h3>What happened</h3><p>${txt(c.what)}</p></div>
+        <div class="blk"><h3>Do this</h3><ul>${c.act.map(a=>`<li>${txt(a)}</li>`).join("")}</ul></div>
+        ${boundaryBlock(c)}
+        <div class="blk"><h3>Retry${tierTag(c)}</h3><div class="rule-box ${c.retry?"go":"stop"}"><b>${c.retry?"Retry allowed.":"Do not retry."}</b> ${txt(c.retryRule)}</div></div>
+        ${c.windows.length?`<div class="blk"><h3>Deadlines${tierTag(c)}</h3>
+          <dl class="facts dls">
+            ${c.windows.map((w,i)=>`<dt>${esc(w.by)} ${esc(w.action)} window</dt><dd>${txt(w.deadline)}${PERCLAIM?cites(c.uid + "#deadline." + i, "The rule this window comes from names no source document in the corpus."):""}</dd>`).join("")}
+          </dl>
+        </div>`:""}
+        <div class="blk"><h3>Why it happens</h3><ul>${c.why.map(w=>`<li>${txt(w)}</li>`).join("")}</ul></div>
+        <div class="blk"><h3>Facts</h3>
+          <dl class="facts">
+            ${typeof c.wsud === "boolean" ? `<dt>Written statement</dt><dd>${c.wsud?"Required (WSUD)":"Not required"}${PERCLAIM&&c.wsud?cites(c.uid + "#wsud", "The rule behind this requirement names no source document in the corpus."):""}</dd>` : ""}
+            <dt>Applies to</dt><dd>${txt(c.sec)}</dd>
+            ${Array.isArray(c.feeds) ? `<dt>Counts toward</dt><dd>${!c.feeds.length ? "No return rate"
+              : PERCLAIM ? c.feeds.map(f=>`<div>${esc(RATE_LABEL[f].t)}${cites(c.uid + "#counts." + f, "The rule setting this rate names no source document in the corpus.")}</div>`).join("")
+              : c.feeds.map(f=>RATE_LABEL[f].t).join(", ")}</dd>` : ""}
+          </dl>
+        </div>
+        ${governedBlock(c.uid)}
+        ${c.caveat?`<div class="blk"><h3>Worth knowing</h3><div class="caveat">${txt(c.caveat)}</div></div>`:""}
+        <div class="blk"><h3>Basis</h3>${provNote("code")}${conflictBlock(c.uid)}<div class="basis">${txt(c.basis)} <b>Confidence: <span class="${confCls}">${c.conf}</span></b></div></div>
+        ${trustBlock(c)}
+        ${currencyBlock(c, "code")}
+        ${earlierBlock(c.id)}
+        ${c.xref.length?`<div class="blk"><h3>Compare with</h3><div class="xref">${c.xref.map(x=>xrefLink(x, "code")).join("")}</div></div>`:""}
+      </div>
+    </article>`;
+  }).join("");
+}
+
+listEl.addEventListener("click", e=>{
+  const goto = e.target.closest("[data-goto]");
+  if(goto){
+    e.preventDefault();
+    const id = goto.dataset.goto;
+    rate = null; term = ""; qEl.value = "";
+    document.querySelectorAll(".rate").forEach(r=>r.classList.remove("on"));
+    render(new Set([id]));
+    const el = listEl.querySelector(`[data-id="${id}"]`);
+    if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  const bar = e.target.closest("[data-toggle]");
+  if(bar){
+    const card = bar.closest(".code");
+    const now = card.classList.toggle("open");
+    bar.setAttribute("aria-expanded", now);
+  }
+});
+
+document.getElementById("rateRow")?.addEventListener("click", e=>{
+  const btn = e.target.closest("button.rate");
+  if(!btn) return;
+  const k = btn.dataset.k;
+  rate = (rate === k) ? null : k;
+  document.querySelectorAll("button.rate").forEach(r=>r.classList.toggle("on", r.dataset.k === rate));
+  render(new Set());
+});
+
+qEl.addEventListener("input", e=>{ term = e.target.value; render(new Set()); });
+
+clearEl.addEventListener("click", ()=>{
+  rate = null; term = ""; qEl.value = "";
+  document.querySelectorAll("button.rate").forEach(r=>r.classList.remove("on"));
+  render(new Set());
+  qEl.focus();
+});
+
+document.getElementById("profile").addEventListener("click", e=>{
+  const jump = e.target.closest("[data-facet]");
+  if(jump){
+    const el = document.getElementById("fact-" + jump.dataset.facet);
+    if(el){ el.classList.add("open"); el.querySelector(".bar").setAttribute("aria-expanded", "true"); el.scrollIntoView({behavior:"smooth", block:"center"}); }
+    return;
+  }
+  const bar = e.target.closest("[data-toggle]");
+  if(bar){
+    const card = bar.closest(".code");
+    bar.setAttribute("aria-expanded", card.classList.toggle("open"));
+  }
+});
+
+// Copy a record's canonical URL. The clipboard API needs a secure context; where it is missing or
+// refused, a selected textarea and execCommand copy instead, and if both fail the URL is shown
+// so it can be copied by hand. The result is announced in the line's status region.
+document.addEventListener("click", async e=>{
+  const btn = e.target.closest ? e.target.closest("[data-copy]") : null;
+  if(!btn) return;
+  const url = anchorUrl(btn.dataset.copy);
+  const st = btn.parentElement.querySelector(".copied");
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; }
+  catch(err){
+    try {
+      const t = document.createElement("textarea");
+      t.value = url; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      ok = document.execCommand("copy");
+      t.remove();
+    } catch(err2){ ok = false; }
+    btn.focus();
+  }
+  if(st) st.textContent = ok ? "Link copied" : "Copy this link: " + url;
+});
+
+// A link to #code-<id>, #fact-<facet> or #<uid> opens that record and scrolls to it, on load and
+// whenever the hash changes. A dated id (an earlier meaning) opens the card of the code it belongs
+// to, where earlier meanings are shown. Filters are cleared so the record is on the page.
+function openFromHash(){
+  let h = String(location.hash || "").slice(1);
+  try { h = decodeURIComponent(h); } catch(err){}
+  if(!h) return;
+  let kind = null, id = "";
+  if(h.startsWith("code-")){ kind = "code"; id = h.slice(5); }
+  else if(h.startsWith("fact-")){ kind = "fact"; id = h.slice(5); }
+  else if(h.startsWith(RAIL + ":")){ id = h.slice(RAIL.length + 1); kind = CODES.some(c=>c.id === id.split("@")[0]) ? "code" : "fact"; }
+  if(!kind) return;
+  id = id.split("@")[0];
+  let el = null;
+  if(kind === "code"){
+    if(!CODES.some(c=>c.id === id)) return;
+    rate = null; term = ""; qEl.value = "";
+    document.querySelectorAll(".rate").forEach(r=>r.classList.remove("on"));
+    render(new Set([id]));
+    el = document.getElementById("code-" + id);
+  } else {
+    el = document.getElementById("fact-" + id);
+    if(el){ el.classList.add("open"); el.querySelector(".bar").setAttribute("aria-expanded", "true"); }
+  }
+  if(!el) return;
+  const bar = el.querySelector(".bar");
+  if(bar) bar.focus({preventScroll: true});
+  el.scrollIntoView({block: "start"});
+}
+window.addEventListener("hashchange", openFromHash);
+
+renderProfile();
+render(new Set());
+renderStatus();
+// A rail may carry a profile and no code list (the profile belongs to the rulebook, the codes to a
+// message type). The build then hides the code search and list, and writes the lede and the known
+// gaps from the rail's meta, so the page reads the same with JavaScript off.
+if(!CODES.length) document.getElementById("empty").hidden = true;
+openFromHash();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "uid": "fednow:return",
+  "id": "return",
+  "rail": "fednow",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "How does money come back, and on whose say so?",
+  "statement": "There is no reversal on this rail. Money comes back only as a fresh payment, sent by the bank that holds it. That bank usually decides whether to send it, but not always: a receiving bank that rejects a payment it had answered accept without posting, or sees it cancelled, must promptly start a refund payment (Operating Circular 8 section 9.2.5(c); Operating Procedures 15.2.a lists the case). The sending bank may ask, with a return request (camt.056), within 60 days of settlement. The receiving bank answers accepted, partly accepted, rejected or pending, and if it agrees it sends a payment return (pacs.004) which is itself a new value message with its own timeout clock. The receiving bank may also return without being asked, for example when it cannot apply the funds. Apart from that compelled refund, which is owed between the banks, nothing here is a right to be repaid, and the ACH habit of a return by deadline does not transfer.",
+  "rules": [
+    "fednow:rule.return-the-mechanism",
+    "fednow:rule.return-return-request-window",
+    "fednow:rule.return-two-windows-do-not-take-the-60-days",
+    "fednow:rule.return-answering-a-return-request",
+    "fednow:rule.return-warranty-claims-answer-on-a-different-clock",
+    "fednow:rule.return-the-return-itself-is-a-payment",
+    "fednow:rule.return-a-return-needs-no-request",
+    "fednow:rule.return-value-limit-on-a-return",
+    "fednow:rule.return-who-may-send-a-return",
+    "fednow:rule.return-fraud-codes-ride-the-same-messages",
+    "fednow:rule.return-liquidity-transfers-return-differently",
+    "fednow:rule.return-if-there-is-no-answer"
+  ],
+  "exceptions": [
+    "A return request is a request. The receiving bank may reject it with RJCR, and the money then stays where it is.",
+    "When a camt.056 fails the service's validation, the answer does not come from the receiving bank: the service either rejects it at once with an admi.002 or, for the failures it keeps collecting, sends the sender a negative camt.029 itself (Operating Procedures version 3.7 section 15.2.c, validation stage and footnote 139). Which failures take which path is not stated in the public text.",
+    "A participant that cannot initiate a camt.056 for internal technical issues or other business reasons may contact the Support Center for instructions on an alternative way to seek funds back on a request for payment warranty claim (section 12.c, p.47). The same section says participants with Credit Transfer Send and Receive with Receive RFP participation must be able to send and receive camt.056; the text does not tie the alternative route to a profile setting.",
+    "A return may also be made outside the FedNow Service, although returns of FedNow funds are expected to go back through FedNow for reconciliation.",
+    "A request for payment warranty dispute that this process does not resolve has to be taken outside the service, and the Reserve Banks make no finding on whether such a claim is sufficient.",
+    "None of this is a consumer remedy. A consumer who reports an unauthorized or incorrect electronic fund transfer does so to their own bank, which must act on a timely notice of error under Regulation E (12 CFR 1005.11(a) and (b)); neither Operating Circular 8 nor the Operating Procedures version 3.7 says so, and that FedNow credit transfers from a consumer's account fall within 12 CFR 1005.3 is [Inference], not least because 1005.3(c)(3) excludes transfers through Fedwire or a similar wire system used primarily between financial institutions or between businesses, and whether FedNow is such a system is not settled by the texts read."
+  ],
+  "applies_to": "Returning a settled FedNow customer credit transfer or liquidity management transfer, between participants. It is not a right of the payer, the payee or any customer.",
+  "caveat": "The response deadlines above come from the Operating Procedures tables, which say the guidelines are strongly recommended rather than required, except where the text says must, as for the 95 day warranty claim and the next business day warranty answer. The record says which is which because the schema has no field for it. The permitted reason codes for camt.056, camt.029 and pacs.004 are not public beyond FRAD, WNTB and FR01; the lists sit on MyStandards and in the redacted Appendix D.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:consumer-law"
+    }
+  ],
+  "basis": {
+    "sources": "FedNow Service Operating Procedures April 2026 version 3.6, public version, sections 12, 15.2 and Appendix A, read. Operating Circular 8 effective 2026-04-01 sections 9.2.5, 9.6 and 9.8, read. Restated 2026-10-10 under the cite-do-not-reproduce rule: detail lines 0, 3, 4 and 9 and exceptions 1, 2 and 4 tracked the clause order, or listed items in the order, of Operating Circular 8 effective 2026-04-01 section 9.6 or the Operating Procedures April 2026 version 3.6 (sections 12.c, 12.d and 15.2.b with footnote 145, and Appendix A), fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. Two scope corrections: exceptions 2 and 4 stated generally what section 12.c and 12.d say of request for payment warranty claims only. The other lines were read beside their sections and judged Orca's own structure. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Fixed 2026-10-11 by fixer F39 after reading Operating Circular 8 section 9.2.5 and Operating Procedures 15.2.a again (V13): the statement said the holder returns money because it chose to; the refund payment that 9.2.5(c) compels after a rejected or cancelled accept without posting is now named, in line with the finality fact, and the no-right-to-be-repaid sentence excepts it. Fixed 2026-10-17 (final fix pass for V37), after reading Operating Procedures version 3.7 sections 12.c (p.47) and 15.2 (pp.86 to 90) and 12 CFR 1005.3(c)(3): exception 2 now says the service either rejects a failing camt.056 with an admi.002 or sends a negative camt.029, not only the latter; exception 3 follows 12.c (the Support Center route is for a participant that cannot initiate a camt.056 for technical or business reasons, not for a profile without camt.056 enabled); the Regulation E line notes the 1005.3(c)(3) exclusion, as [Inference]. Editing the statement returns the fact to draft; the earlier checks are kept as history. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-17 (fix pass): exception 6's Regulation E sentence, found in neither Operating Circular 8 nor Operating Procedures version 3.7 by V34, was tied to 12 CFR 1005.11(a) and (b) and 1005.3 as published on eCFR (read 2026-10-17: the definition of error as an unauthorized or incorrect electronic fund transfer, and the notice of error to the institution within 60 days of the statement); the step from those sections to FedNow credit transfers is marked [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Operating Circular 8 effective 2026-04-01 with Operating Procedures April 2026 version 3.6. The windows and response times sit in the Operating Procedures, which the Reserve Banks may change at any time with an aim of 30 days' notice for material changes, so they move faster than the circular. Updated 2026-10-17: Operating Procedures October 2026 version 3.7 (effective 2026-10-13) changed the warranty answer deadline in section 12.d from 20 business days to the next business day; the earlier wording is kept as rule.return-warranty-claims-answer-on-a-different-clock@2026-10-13.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version); October 2026 version 3.7 for the warranty answer deadline",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V16-2026-10-11",
+        "notes": "Section 15.2 supports the compelled-refund case listed beside honouring a return request, the sixty day should-level request window and its fraud and warranty carve-out, the four answers, the pacs.004 as a new value message that can be sent unprompted, return outside the service, the service-sent negative response, the value limit and the response times; section 12 supports the warranty alternative route through the Support Center, the 95 day and 20 business day warranty periods and the Reserve Banks making no finding; the public text withholds the code lists in Appendix D. All lines read; the statement no longer says the holder returns money only because it chose to."
+      },
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V38-2026-10-17",
+        "notes": "Section 9.2.5(c) supports the receiver's duty to promptly start a refund payment when it rejects an accept without posting payment or it is cancelled; section 9.6 supports a return being a new transfer with other reasonable means allowed; sections 9.8.6 and 9.8.7 support a Reserve Bank having no duty to cancel and the indemnity exposure of a return request. Re-read from the current circular PDF on 2026-10-17."
+      },
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-10",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V38-2026-10-17",
+        "notes": "Section 15.2 pp.86 to 90 (stage 3 on p.90; the section does not reach pp.91 to 92, which hold section 15.3) supports the statement and exceptions: no reversal, the return as a new value message, the compelled return where funds cannot be applied, the sixty day should-level request, the four answers, a return without a request, the value limit check, return outside the service, the validation stage with admi.002 or a negative camt.029 and footnote 139, and the unstated split of failures. Section 12.c p.47 supports the Support Center alternative route for technical or business reasons and the must be able to send and receive camt.056 requirement for Receive RFP participants, with no tie to a profile setting; section 12.d pp.48 to 49 supports the 95 day claim, the next business day answer and the matter going outside the service with no determination by the Reserve Banks. Appendix C p.121 supports the 20 second timeout clock for a pacs.004. Appendix D code lists are withheld."
+      },
+      {
+        "source": "fednow:src.regulation-e-12-cfr-1005-subpart-a",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V38-2026-10-17",
+        "notes": "Section 1005.11(a)(1)(i) and (ii) supports unauthorized and incorrect transfers counting as errors, and 1005.11(b)(1) supports a notice of error to the institution within sixty days of the statement. Section 1005.3(c)(3) supports the exclusion for transfers through Fedwire or a similar wire system used primarily between financial institutions or between businesses, so the record's wording of that exclusion is accurate. Read from the eCFR text dated 2026-10-01 on 2026-10-17."
+      }
+    ]
+  }
+}

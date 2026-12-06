@@ -1,0 +1,55 @@
+{
+  "uid": "klarna-dispute:state.closed",
+  "id": "state.closed",
+  "rail": "klarna-dispute",
+  "class": "LifecycleState",
+  "name": "CLOSED (WON or LOST)",
+  "summary": "The dispute is over. dispute_outcome says WON (the merchant won) or LOST (the customer won), dispute_outcome_detailed gives one of Klarna's 40-plus closing reasons, and a reason in words may be given on some losses (V4 API; Disputes lifecycle, CLOSED). On a win the disputed amount stays with or returns to the merchant; on a loss or a missed deadline it goes to the customer and the dispute fee is charged where it applies (Disputes lifecycle). Whether money moved in this state depends on the outcome and on when the merchant was debited, which two Klarna pages describe differently (conflict register: klarna-v4-when-merchant-is-debited).",
+  "terminal": true,
+  "money_moved": "unknown",
+  "visible_as": "state CLOSED in the V4 API with dispute_outcome WON or LOST; the payment.dispute.state-change.closed webhook",
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.dispute-fee-for-merchants-with-a-direct-agreement"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeState; DisputeOutcome; DisputeOutcomeDetailed"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "CLOSED"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V4 API and Disputes lifecycle, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Disputes lifecycle (V4); undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "State definition and outcome fields support the final state, a WON or LOST outcome, a detailed closing reason, and a written explanation on some losses."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "CLOSED section supports the withheld amount going back to the merchant on a win, no refund and the dispute fee on a loss or a missed deadline, and the card chargeback fee point. Whether money had already moved depends on timing that two Klarna pages describe differently, and the record leaves it unknown."
+      }
+    ]
+  }
+}

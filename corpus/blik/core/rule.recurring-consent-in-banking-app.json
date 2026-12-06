@@ -1,0 +1,94 @@
+{
+  "uid": "blik:rule.recurring-consent-in-banking-app",
+  "id": "rule.recurring-consent-in-banking-app",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Recurring payment: consent started at the merchant, confirmed in the bank app",
+  "statement": "A BLIK recurring payment is the user's consent for a merchant to start later transactions. The user starts it in the merchant's site or app, typically by choosing BLIK recurring payment and entering a BLIK code, and confirms it in the banking app. In all three BLIK implementation models (A, M, O) that screen identifies the merchant, carries a label for the payment and shows its expiry. The rest depends on the model: in model A it also shows the fixed amount and the frequency; in model M it shows the frequency only when the merchant supplies one, and the recurring amount is absent (the amount of the current transaction is shown); in model O the recurring amount and the frequency are absent from the screen, and a next-payment date may be shown when the frequency is steady, with a first-transaction date appearing only if the merchant supplies the optional initDate. The model O page is not consistent on this point (its screen list shows the current transaction amount, its field table says the amount does not appear), so the current-transaction amount in model O is [Unverified]. Setting it up charges nothing by itself; each later charge is a separate recurring transaction, though the first charge may be taken at set-up. The rulebook's definition of a merchant already covers one that starts a BLIK transaction under authority the user gave it earlier.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-recurring-payments-introduction",
+      "section": "Recurring Payment and Recurring Transaction"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-recurring-payments-model-a",
+      "section": "how it works; information displayed in the banking app"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-recurring-payments-model-m",
+      "section": "information displayed in the banking app; required fields table (amount)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-recurring-payments-model-o",
+      "section": "information shown in mobile banking apps; required fields table (amount, frequency)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+      "section": "§2 (definition of Akceptant a, second indent)"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.recurring"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK Recurring Payments introduction and model A pages, and BLIK rulebook §2, read 2026-09-19; model M and model O pages (Model-M.141951054.html, Model-O.141951072.html) read 2026-10-19 for the banking-app screen contents and re-read 2026-10-22 for the conditions on frequency (model M) and next-payment and first-transaction dates (model O).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "BLIK Recurring Payments pages (undated) as read 2026-09-19; BLIK rulebook single-session edition approved 15 April 2026 for §2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.blik-recurring-payments-introduction",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read the Recurring Payment and Recurring Transaction definitions on 2026-10-22. Supports the record's claims that the recurring payment is the user's consent, started in the merchant's site or app and confirmed in the banking app, that each later charge is a separate merchant-started recurring transaction, that creation alone charges nothing, and that a first charge may be taken at set-up. Does not describe what the banking-app screen shows; the model pages cover that."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-model-a",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. Supports the model A claims: the user starts the payment in the merchant's service by choosing the recurring method and entering a BLIK code, and the banking-app screen shows the merchant, the payment label, the expiry, the fixed amount and the frequency."
+      },
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read section 2 in the 7 July 2026 single-session text on 2026-10-22. Supports the closing claim: the definition of the merchant also covers a business that starts, or lets the user start, a BLIK transaction under authority the user gave it earlier."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-model-m",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. Supports the model M claims: the same start by recurring method choice and BLIK code, the merchant, label and expiry on the banking-app screen, the frequency shown only when the merchant supplies one, and the recurring amount absent from the screen with the current transaction amount shown instead."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-model-o",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. Supports the model O claims: the same start by recurring method choice and BLIK code, the merchant, label and expiry on the banking-app screen, the recurring amount and frequency absent from it, a next-payment date shown when frequency is steady, and a first-transaction date shown only when the merchant gives the optional initDate. The page lists the current transaction amount on the screen while its field table says the amount is absent, as the record states; the record leaves that point marked unverified and this check does not settle it."
+      }
+    ]
+  }
+}

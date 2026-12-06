@@ -1,0 +1,47 @@
+{
+  "uid": "us-ach:rule.format-balanced-and-unbalanced-files",
+  "id": "rule.format-balanced-and-unbalanced-files",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Balanced and unbalanced files",
+  "statement": "An ACH file's form turns on one question: is the offset (settlement) account written into the file itself? Nacha's developer guide calls the file balanced if it is and unbalanced if it is not, and adds only that in the unbalanced case the ODFI manages the offset account. The guide does not say who builds the offset entry, whose account it is, or whether a balanced file's debits and credits net to zero. [Inference] For an Originator this would mean an unbalanced file holds just its own payments and a balanced file needs the offset added by whoever builds the file, while the ODFI takes on the offset work only for unbalanced files; no source read says either. Which form the ODFI accepts is set by the ODFI; none of the public sources read says the network requires either. [Inference]",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-overview",
+      "section": "Types of Files; read 2026-09-19"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha's public developer guide, read 2026-09-19. That the choice is the ODFI's is inferred from the guide saying the ODFI manages the offset account in an unbalanced file.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Nacha's public ACH Guide for Developers read 2026-09-19; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-overview",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Types of Files section read 2026-10-22, and the rest of the page searched for further mention of the offset account. Supports the split between the two forms by whether the offset account sits inside the file, and the ODFI managing the offset account in the unbalanced case. The page is silent on who builds the offset entry, whose account it is, netting to zero, and whether the network requires either form, as the statement says; the consequences for the Originator and the ODFI setting the form are marked Inference in the record."
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "uid": "us-ach:rule.unauthorized-return-rate-threshold",
+  "id": "rule.unauthorized-return-rate-threshold",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Unauthorized entry return rate threshold: 0.5 percent",
+  "statement": "An Originator's rate of debit returns for the unauthorized reasons linked to it must stay at or below 0.5 percent; above it is a rules violation.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "limit": {
+      "rate": 0.5,
+      "unit": "percent",
+      "measured_over": "debit entries over the preceding 60 days [Unverified]",
+      "text": "0.5%"
+    }
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-differentiating-unauthorized-return-reasons"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the rates block of corpus/us-ach/meta.json and the counts_toward lists of the us-ach codes by the 2026-09 Orca Core migration. The sources are those its relations name.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2015-09-18",
+    "effective_to": null,
+    "effective_note": "Reduced to 0.5 percent effective 2015-09-18, per the effective notes of us-ach:R05, R07, R29 and R51.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

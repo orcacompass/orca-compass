@@ -1,0 +1,85 @@
+{
+  "uid": "sepa-sct:CERI",
+  "id": "CERI",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "Check ERI",
+  "group": "technical",
+  "summary": "The transfer is not flagged as carrying Extended Remittance Information (ERI) but contains it.",
+  "triggers": [
+    "An error at the Originator or in the Originator PSP's system built the message with ERI but without the ERI flag"
+  ],
+  "actions": [
+    "Originator PSP to check its message building and, if needed, go back to the Originator",
+    "Resend either without ERI or correctly flagged to a Beneficiary PSP that takes part in the ERI Option [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send again once the ERI flag and content match. A new transfer is a new Credit Transfer Instruction. A rejected instruction that the Originator PSP repairs and resends is also treated as a new instruction (EPC125-05 2025 v1.1 section 4.3.2.2, CT-01.03R)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "CERI comes from the guidance, which lists it as a reject only (EPC135-18 v6.0 section 3). The rulebook's reject reasons for the Originator PSP or the CSM (EPC125-05 2025 v1.1 section 4.6.1, AT-R004) have no entry that clearly matches this case, and neither text says which of those reasons CERI stands for, who sends it, or when [Unverified]. The sender and deadline in this record are the general reject pattern, not a stated rule for this code [Inference]. The ERI Option rules themselves are in ANNEX V. The ERI Option binds only participants that declared it.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.reject-sender-not-stated",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.reject-where-the-epc-states-no-sender-or-timing",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:NERI"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:ERIN"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.0 section 3, entry for CERI (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC125-05 2025 v1.1 sections 4.3.2.1, 4.3.2.2 CT-01.03R and 4.6.1 AT-R002, AT-R004 (reject: before inter-PSP settlement, by the Originator PSP or the CSM, same day and at the latest the next Banking Business Day); EPC125-05 2025 v1.1 sections 0.5.3 and 2.7 and ANNEX V section 4 'ERI Processing' (ERI Option participation, reject or return of ERI sent to a non-participant); EPC125-05 2025 v1.1 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out, setting 15 November 2026 as the date. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC125-05 SEPA Credit Transfer Rulebook 2025 version 1.1, read in the saved PDF and compared with version 1.2, which has the same text in the sections used. Section 4.3.2.1 with CT-01.03R supports the general reject timing and the repaired and resent instruction counting as a new one. Section 4.6.1 AT-R004 lists no reject reason that clearly matches an ERI tag mismatch, as the caveat says. Section 5.2 supports the ERI features binding only participants in the ERI Option, and Annex V holds the ERI Option rules. The glossary supports a Banking Business Day being a T2 day. The rulebook names reasons, not ISO codes, and states no sender or deadline specific to this code, so the code itself rests on the guidance note."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC135-18 version 6.1 (published 30 September 2026), section 3, entry for CERI, supports the meaning (the transfer carries Extended Remittance Information but is not tagged as doing so), reject as the only type, the trigger (error at the Originator or in the Originator PSP's system when building the message) and the action of the Originator PSP checking its processes and possibly going back to the Originator. The entry names no sender and no timing, which matches the caveat that those come from the general reject pattern. The guidance sets no window."
+      }
+    ]
+  }
+}

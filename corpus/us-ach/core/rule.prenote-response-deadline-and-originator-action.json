@@ -1,0 +1,68 @@
+{
+  "uid": "us-ach:rule.prenote-response-deadline-and-originator-action",
+  "id": "rule.prenote-response-deadline-and-originator-action",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Prenotes: when a return or NOC counts, and what the Originator must do",
+  "statement": "A return or NOC answering a prenote is timely if the ODFI has it by the opening of business on the second banking day after the prenote's settlement date. After a timely return the Originator must remedy the cause, and after a timely NOC make the correction, before any live entry goes to that account. A NOC for a prenote that arrives after that deadline is corrected within six banking days or before the next entry to the account, whichever is later.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 2,
+      "unit": "banking_day",
+      "from": "settlement_date",
+      "text": "by the opening of business on the second banking day after the prenote's settlement date"
+    }
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.prenote"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.grand-valley-bank-prenote-waiting-period",
+      "section": "Impact for ODFIs; Impact for Originators"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.treasury-fr-2017-09-11-ach-participation",
+      "section": "2014 Nacha rule book changes, item 9: the no return or NOC condition"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.prenote-wait-before-live-entries"
+    }
+  ],
+  "basis": {
+    "sources": "The Fiscal Service final rule of 2017-09-11 (82 FR 42597) describing the 2014 Nacha change, and bank guides for Originators, read 2026-09-19; the Nacha Operating Rules text was not consulted. Nacha's own 2014 rule page was not found.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2014-09-19",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name; no rule change identified after the date given.",
+    "source_edition": "Nacha public rule pages read 2026-09-19; Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.grand-valley-bank-prenote-waiting-period",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Impact for ODFIs and Impact for Originators read. Supports all three sentences: the deadline of opening of business on the second banking day after the prenote settlement date for a timely return or NOC; remedy of the return or correction of the NOC before any live entry; and for an untimely NOC a correction within six banking days or before the next entry, whichever is later. Single secondary source for the timing; the Federal Register rule of 2017-09-11 confirms only the surrounding waiting-period change."
+      }
+    ]
+  }
+}

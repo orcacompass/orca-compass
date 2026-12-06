@@ -1,0 +1,159 @@
+{
+  "uid": "ke-mpesa-result:SFC_IC0003",
+  "id": "SFC_IC0003",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Named party unknown to M-Pesa",
+  "group": "administrative",
+  "summary": "M-Pesa could not find the party the request names. On B2C the page explains it as the receiving phone number being invalid or not on M-Pesa. The Transaction Status page lists it with only a short description that speaks of an operator, without saying which party is meant. Safaricom sends it in the result callback.",
+  "triggers": [
+    "B2C: the receiving phone number is invalid or does not exist on M-Pesa (B2C Result Codes, row SFC_IC0003)",
+    "Transaction Status: the query names an operator M-Pesa does not have [Inference: probably the initiator or party in the query; the page does not say] (Transaction Status Result codes)"
+  ],
+  "actions": [
+    "B2C: check the receiving number is a 12 digit Kenyan MSISDN without a plus sign, as the request expects (B2C request parameters, PartyB)",
+    "Transaction Status: check the initiator and PartyA in the query [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resend once the number or party is corrected; the same values will be refused again [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.business-to-customer"
+    ],
+    "excludes": [],
+    "text": "B2C payments and Transaction Status queries"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. The Transaction Status page gives this code no explanation beyond its description.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.request-refused-for-setup-account-or-receiver",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row SFC_IC0003; Request Parameter Definition, PartyB"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "Result codes"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.missing-callback-resolved-by-a-status-query",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row SFC_IC0003; Request Parameter Definition, PartyB"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "Result codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row SFC_IC0003; Request Parameter Definition, PartyB"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "Result codes"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-no-deadline-is-set-for-acting-on-a-refused-request",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row SFC_IC0003; Request Parameter Definition, PartyB"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "Result codes"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.participants-portal-users-and-api-roles",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row SFC_IC0003; Request Parameter Definition, PartyB"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "Result codes"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-a-status-query-settles-a-missing-callback",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row SFC_IC0003; Request Parameter Definition, PartyB"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "Result codes"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row SFC_IC0003; Request Parameter Definition, PartyB"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-transaction-status",
+          "section": "Result codes"
+        }
+      ]
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Result Codes, row SFC_IC0003; Request Parameter Definition, PartyB; Daraja Transaction Status page, Result codes, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Transaction Status page (undated, unversioned; page text SHA-256 6f06deb84d42ed08fc849d39e44d76bc62c39fd14b7f90c69bcced6d4b649417, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row SFC_IC0003, supports the code value, B2C as an API listing it, and the meaning that the receiving phone number is invalid or not on M-Pesa. The request parameter table for PartyB supports the twelve digit number without a plus sign. The fix and retry lines marked as inference are not sourced. Page text unchanged against the recorded SHA-256; undated."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-transaction-status",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result codes table lists SFC_IC0003 beside the success code, which supports the code value and Transaction Status as a second API listing it, with only a short description that speaks of an operator and no explanation, as the record says. Which party is meant is not stated; the record marks that as inference. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

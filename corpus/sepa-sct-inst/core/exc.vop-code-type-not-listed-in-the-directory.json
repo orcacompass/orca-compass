@@ -1,0 +1,66 @@
+{
+  "uid": "sepa-sct-inst:exc.vop-code-type-not-listed-in-the-directory",
+  "id": "exc.vop-code-type-not-listed-in-the-directory",
+  "rail": "sepa-sct-inst",
+  "class": "Exception",
+  "name": "Payee check refused: identification code type not listed in the directory (HTTP 400)",
+  "summary": "On an identification code check, the payee's PSP does not list the requested code type as supported in the EPC Directory Service. The payer's PSP should have caught this before sending: it must confirm beforehand that the payee's PSP supports the code, and its copy of the directory is the means the rulebook suggests.",
+  "money_moves": false,
+  "outcome": "No money moves and no outcome is given. The answer is HTTP 400, not NOAP; the specification names no message code for this case. The payer's PSP must give the payer an accurate reason for the failure (rulebook section 3.3.2 B).",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+      "section": "sections 2.3.2 and 4.2.6 note (ii)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct-inst:src.epc218-23-vop-scheme-rulebook-2026-v1-1",
+      "section": "sections 3.2, 3.3.1 and 3.3.2 B, and attribute AT-E013"
+    },
+    {
+      "type": "initiated_by",
+      "to": "sepa-sct-inst:role.vop-responding-psp"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.messages-vop-noap-has-two-meanings"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.messages-vop-the-four-http-statuses"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:codeset.vop-identification-check-outcomes"
+    }
+  ],
+  "basis": {
+    "sources": "EPC103-24 VOP API Specifications 2026 v1.1.1, sections 2.3.2 and 4.2.6 note (ii), and EPC218-23 VOP Scheme Rulebook 2026 v1.1, sections 3.2, 3.3.1, 3.3.2 B and AT-E013, read 2026-10-25. The note says a 400 should be used, without a message code.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-09-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 by the epc-vop batch 1 drafting session from the documents named in basis, each opened and read that day. effective_since is the date rulebook 2026 v1.1 and API 2026 v1.1.1 took effect.",
+    "source_edition": "EPC218-23 VOP Scheme Rulebook 2026 v1.1 (issued 2026-03-16, effective 2026-09-20); EPC103-24 VOP Inter-PSP API Specifications 2026 v1.1.1 (issued 2026-05-04, effective 2026-09-20)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc103-24-vop-api-specifications-2026-v1-1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Sections 2.3.2 and 4.2.6 note (ii) support: where the identification code type is not supported at directory level the answer is an HTTP 400 and not NOAP; the note names no message code; the use case expects the type to be supported before a code check is sent."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc218-23-vop-scheme-rulebook-2026-v1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-epc-vop-sonnet-2026-10-25",
+        "notes": "Sections 3.2 and 3.3.1 and attribute AT-E013 support that the payer's PSP must confirm beforehand that the payee's PSP supports the code type and may use its local copy of the directory for it, and section 3.3.2 B that the payer receives an accurate reason for a failure. Section 1.3 closing paragraph supports that no money moves. Both are documents of one author, the European Payments Council, so they are two documents and not two independent witnesses."
+      }
+    ]
+  }
+}

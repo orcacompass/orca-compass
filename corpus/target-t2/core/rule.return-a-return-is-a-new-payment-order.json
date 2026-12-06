@@ -1,0 +1,74 @@
+{
+  "uid": "target-t2:rule.return-a-return-is-a-new-payment-order",
+  "id": "rule.return-a-return-is-a-new-payment-order",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "A T2 return is a fresh payment order from the bank that was paid, settled like any other",
+  "statement": "T2 has no way to reverse a booked payment [Inference: no reversal function appears in the texts read]. Money goes back only when the bank that received the payment instructs a payment return (pacs.004), and RTGS treats that message as a new payment order of its own: it validates it, processes it as it would any other payment order, settles it by debiting the returning bank's RTGS DCA and crediting the original payer's, and once it has settled passes the pacs.004 on to the next party in the payment chain. Three features set a return apart from an ordinary credit transfer. It always runs at normal priority; high and urgent are not allowed. Each pacs.004 covers exactly one earlier payment. And a central bank may send one on its participant's behalf, but not as a mandated payment. The sender always hears of a validation failure through a payment status report (pacs.002), and gets a report of successful settlement only if it subscribed to one. Once booked, the return is final under the same rule as every RTGS payment, and it can then be neither revoked nor recalled.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.1.4, 3.5.3.8 (Example 1, Table 38), 3.8.2 (Table 97) and 5.3.4.2.1 to 5.3.4.2.3 (printed pages 81, 93 to 95, 228 to 229, 698 and 701)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 18(1)(a)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:exc.return-after-recall"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:rule.finality-only-unsettled-orders-can-be-revoked"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:return"
+    }
+  ],
+  "basis": {
+    "sources": "T2 RTGS UDFS R2026.NOV: section 3.5.3.8 (the counterparty may return by pacs.004, which RTGS processes as any other payment order; optional pacs.002 to the sender; Example 1 and Table 38, settlement on both RTGS DCAs and mandatory forwarding to the requester, printed pages 93 to 95); 5.3.4.2.1 (pacs.004 reverses one previously settled payment; senders are an RTGS Account Holder, a multi-addressee or a CB; pacs.002 always on a validation error, on settlement only by subscription; forwarding on settlement, page 698); 5.3.4.2.3 (settlement priority NORM only, page 701); 3.5.3.1.4 (no mandated payment functionality for pacs.004, page 81); 3.8.2 Table 97 (a CB acting on behalf may initiate a pacs.004, pages 228 to 229). Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part I Article 18(1)(a) (irrevocable when the account is debited). All read 2026-10-24. That T2 has no other way to reverse a booked payment is Orca's reading of these texts [Inference]; no section states it in those words.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The message detail is cited from the R2026.NOV UDFS (11 September 2026); earlier releases were not read.",
+    "source_edition": "T2 RTGS UDFS R2026.NOV (11 September 2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV sections 3.5.3.1.4 and Table 25 (printed pages 73 to 74 and 81), 3.5.3.2 with Tables 31 and 32 (pages 83 to 85), 3.5.3.8 with Example 1 and Table 38 (pages 93 to 95), 3.8.2 with Table 97 (pages 228 to 229) and 5.3.4.2.1 to 5.3.4.2.3 (pages 698 to 702). Supports, in the record order: a pacs.004 sent by the counterparty is validated, handled as an ordinary payment order, settled between the two RTGS DCAs and then forwarded along the payment chain; its only allowed priority is normal; it concerns one payment; a central bank may initiate one on behalf of an account holder while mandated payment functionality does not exist for it; a validation failure always produces a pacs.002 and a settlement report follows only on subscription; a final pacs.004 gets no forwarded revocation and recall exists only for pacs.008 and pacs.009. That RTGS has no other reversal route is the drafter reading of these sections."
+      },
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read Annex I Part I Article 18(1)(a) of the consolidated text 02022O0912-20260615 (read from the Publications Office resolver for the same CELEX number). Supports: apart from the listed exceptions for instant payments, T2S matching and AS procedures, a cash transfer order counts as entered and irrevocable when the participant account is debited, which covers a settled pacs.004."
+      }
+    ]
+  }
+}

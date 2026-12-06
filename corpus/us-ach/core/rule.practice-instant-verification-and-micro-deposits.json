@@ -1,0 +1,88 @@
+{
+  "uid": "us-ach:rule.practice-instant-verification-and-micro-deposits",
+  "id": "rule.practice-instant-verification-and-micro-deposits",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Processor practice: instant verification first, micro-deposits as the fallback",
+  "statement": "Processors offer two main ways to verify an account before debiting it. Instant verification has the customer sign in to their bank through a data connection, which confirms the account at once and can also return balance and ownership data (Stripe Financial Connections); Plaid also names a match against account data. Where that is unavailable, the customer keys in the numbers and proves access by reading small deposits back: Stripe sends one $0.01 credit whose description carries a six character code starting SM, or two small credits described ACCTVERIFY, visible in 1 to 2 business days, and allows 10 days and a capped number of tries (ten for a code, three for amounts). Plaid's same day variant sends one $0.01 credit by Same Day ACH, also seen in one to two business days, with a three letter code in the description beside ACCTVERIFY and three tries before the account is locked. Stripe notes that manually entered accounts carry no balance or ownership data.",
+  "rests_on": "practice",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.micro-entry"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.stripe-ach-accept-a-payment",
+      "section": "Collect payment method details; Verify bank account with microdeposits; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.stripe-ach-direct-debit",
+      "section": "Verification; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.plaid-same-day-micro-deposits",
+      "section": "Same-Day Micro-deposits overview; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.stripe-nacha-validation-rule-faq",
+      "section": "instant and micro-deposit verification"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.web-validation-methods"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.micro-entries-definition-and-labels"
+    }
+  ],
+  "basis": {
+    "sources": "Processor documentation from Stripe and Plaid, read 2026-09-19. This is one processor's and one data provider's practice, not a rule; other providers differ.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Current practice; see source_edition",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from processor documentation; practice changes without notice, so the monthly watch should re-read it.",
+    "source_edition": "Stripe and Plaid public documentation, undated, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.stripe-ach-accept-a-payment",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Collect payment method details and Verify bank account with microdeposits sections read. Supports Stripe instant verification through Financial Connections with manual entry as the fallback, the one cent descriptor deposit whose six character code begins SM, the alternative of two deposits described ACCTVERIFY, the one to two business day arrival, the ten day timeout, the limits of ten failed tries for a code and three for amounts, and the note that manually entered accounts lack balance and ownership data."
+      },
+      {
+        "source": "us-ach:src.stripe-ach-direct-debit",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Verification part of the page read. Supports instant verification by signing in to the bank through Financial Connections, with balance and ownership data available, and that accounts linked by manual entry and microdeposits do not carry that data."
+      },
+      {
+        "source": "us-ach:src.plaid-same-day-micro-deposits",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Overview, verification and attempt-limit parts read. Supports the Plaid variant: one cent credit sent by Same Day ACH, visible in one to two business days, a three letter code in the description beside ACCTVERIFY, and three tries before the item is locked. The page names Instant Match only by name, so the match-against-account-data point rests on the Plaid Auth coverage page."
+      },
+      {
+        "source": "us-ach:src.plaid-documentation-auth-coverage-and-verification-flows",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Verification flow list read. Supports the point that Plaid also offers a match of user input against account data (Instant Match, and Database Auth against known account numbers) alongside its credential-based flow."
+      }
+    ]
+  }
+}

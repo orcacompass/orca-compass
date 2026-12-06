@@ -1,0 +1,62 @@
+{
+  "uid": "uk-open-banking:rule.messages-faster-payments-marks-pisp-and-vrp-payments",
+  "id": "rule.messages-faster-payments-marks-pisp-and-vrp-payments",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "In Faster Payments a PISP payment carries an A sub-type, a VRP a V sub-type, and the PISP is named in field 122",
+  "statement": "When the bank sends a PISP-initiated payment over Faster Payments, the Faster Payments message itself shows where it came from. The bank sets the payment sub-type in field 61.1 with a leading A for any payment a PISP started (ordinarily A00), or a leading V for a sweeping or commercial VRP (ordinarily V01 upwards, as Faster Payments assigns), and Faster Payments requires the PISP to be identified in field 122, the regulatory reporting field. OBL includes these as Faster Payments requirements reproduced for guidance; they are not part of its own standard. Several fields shrink on the way: the end-to-end reference fits 31 characters in Faster Payments against 35 in the API, the reference field 18, the payee account name 40, and Faster Payments carries no creditor postal address; for an oversized value the bank decides whether to refuse the consent or truncate.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+      "section": "ISO 8583, its Mapping table and Notes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "schema OBDomesticVRPInstruction, EndToEndIdentification"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:rule.iso-8583-not-iso-20022"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic Payment Message Formats v4.0.1, ISO 8583 section with its mapping table and notes; VRP OpenAPI v4.0.1, OBDomesticVRPInstruction (the 31 character note). Both read 2026-10-25. These are Faster Payments requirements as OBL reports them; Pay.UK's own specification is not public and was not read [Unverified against Pay.UK].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). When Faster Payments introduced the A and V sub-type prefixes was not traced.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: Domestic Payment Message Formats page and VRP OpenAPI 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "ISO 8583 section with mapping table and notes supports the A and V sub-type prefixes and their usual values, the PISP in field 122, the 31, 18 and 40 character fields, no creditor postal address, the bank's choice to refuse or truncate, and these being scheme requirements shown as guidance."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Schema OBDomesticVRPInstruction supports the 31-character end-to-end note. Pay.UK's own specification was not read, as the record says. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

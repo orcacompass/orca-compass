@@ -1,0 +1,110 @@
+{
+  "uid": "target-tips-reject:AM03",
+  "id": "AM03",
+  "rail": "target-tips-reject",
+  "class": "ReasonCode",
+  "name": "Currency TIPS will not process (listed, no check named)",
+  "group": "administrative",
+  "summary": "An ISO code TIPS lists among the codes it can return, for an amount in a currency it will not process. TIPS added it to its list because it settles more than one currency, and its list marks it as one the SCT Inst code guidance does not have. No check in the R2026.NOV business-rule table names AM03, though: where a payment's currency matches no account or CMB for the BIC, the checks that fire return DNOR on the payer's side and CNOR on the payee's. What the section 4.2.1 row gives is the code's meaning and the reason it was added; it says nothing of the condition under which TIPS sends it. When TIPS actually sends AM03 is therefore not established by the edition read, and Orca does not guess it.",
+  "triggers": [
+    "Not established: AM03 appears in the section 4.2.1 code list, whose row gives only a meaning and the reason for adding it, and no business rule in section 4.1 names it [Unverified]"
+  ],
+  "actions": [
+    "Originator side: check that the payment's currency is one TIPS settles and that its account or CMB for the BIC is held in that currency [Inference]",
+    "Originator side: if AM03 is received, ask its central bank which check produced it, since the published business rules do not say [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A payment refused by TIPS settles nothing, so a corrected payment in a currency TIPS handles for both parties can be sent as a new order [Inference: no source read describes AM03 being sent]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "any instant payment TIPS receives; the UDFS does not tie the code to one flow"
+  },
+  "caveat": "No SCT Inst twin in Orca: the TIPS list marks AM03 as absent from the SEPA document, and sepa-sct-inst holds no AM03. A currency mismatch on a euro payment surfaces through DNOR or CNOR under the published checks. The R2026.JUN edition was not read, so whether an earlier check named AM03 is not known.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.reject-by-tips",
+      "note": "[Inference] The code list puts AM03 among the codes TIPS generates in validation, which happens before any reservation; no business rule names the check.",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.2.1, row AM03"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "target-tips:role.responsible-central-bank",
+      "note": "TIPS applies the checks and sends codes automatically; the Guideline makes the participant's central bank the party that rejects (Annex I Part I Article 17(2))."
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.refused-on-arrival-and-reported-at-once"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.first-failed-check-decides-the-code"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.messages-how-a-rejection-is-reported"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:DNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:CNOR"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 4.2.1, row AM03, re-read row by row in a page-layout extraction 2026-10-10 (ISO name, description column, and the comment marking it absent from the SEPA document and added for currency validity because TIPS is multi-currency); section 4.1 read in full the same day, in which no check names AM03; section 4.1 checks 000003 and 000005 (account or CMB in the settlement currency, DNOR and CNOR). Orca's sepa-sct-inst reason-code directory holds no AM03. The name is Orca's label; restated in Orca's own words; no table text is reproduced.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the code; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10 from the UDFS edition describing release R2026.NOV. The R2026.JUN edition, in production on that date, was not read.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), sections 4.1 and 4.2.1, read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "V9",
+        "notes": "Sections 4.2.1 and 4.1 reread. Supports: AM03 is on the list of ISO codes TIPS generates; the list marks it absent from the SEPA document and gives multi-currency validity as the reason for adding it; no business rule in 4.1 names AM03; checks 000003 and 000005 return DNOR and CNOR when no account or CMB exists in the payment currency for the agent. The record honestly states that when TIPS sends AM03 is not established, and claims no trigger. Confirms an absence in the edition read, not a trigger; the R2026.JUN edition is unread."
+      },
+      {
+        "source": "target-tips-reject:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "V9",
+        "notes": "Read through the Publications Office XHTML of the consolidated text of 15 June 2026. Annex I Part I Article 17(2) supports the returned_by note: the participant central bank rejects a non-conforming cash transfer order and informs the participant. Says nothing about AM03 itself."
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "uid": "pix:txn.pix-agendado",
+  "id": "txn.pix-agendado",
+  "rail": "pix",
+  "class": "TransactionType",
+  "name": "Pix Agendado (scheduled Pix)",
+  "summary": "A Pix the payer sets up now for a later date, once or as a repeating series. Until that date the order waits inside the payer's bank and the balance is untouched; then it runs as an ordinary Pix. On the day, the bank sends it between 00:00 and 08:00 if the balance and the payer's limit allow; if money was short or the send failed for an operational reason it tries again at least once between 18:00 and 21:00, and if only the limit was short it tells the payer. Before sending one addressed by Pix key it looks the key up again and refuses the payment when the key is gone or now leads to someone else. The payer can cancel until 23:59 the day before. A repeating date the month lacks (29 to 31) moves to the 1st of the next month. The order travels on the SPI's secondary channel (pacs.008 with PAGAGD), where the time limit is 45 minutes rather than the 40 seconds of the primary channel. Banks with accounts for natural persons must offer both single and repeating schedules.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+      "section": "arts. 8 to 10"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "arts. 12 to 14 and 17 I"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+      "section": "sections 1.2 and 1.3, footnote 1"
+    }
+  ],
+  "basis": {
+    "sources": "Regulamento Pix arts. 8 to 10 (consolidated version 41) and IN BCB n. 513/2024 arts. 12 to 14 and 17, both read in Portuguese on 2026-09-23 from the BCB normativos data endpoint; Manual de Tempos do Pix 7.0 sections 1.1 to 1.3 with footnote 1, read the same day. Holding the order without touching the balance is Regulamento art. 9; the retry and the key check at send are art. 9 pars. 4 to 6, added by Resolucao BCB n. 402/2024; the duty to offer single and repeating schedules to natural persons is art. 10 as worded by Resolucao BCB n. 425/2024. The send window, the retry and the limit case are IN 513 art. 12 caput and pars. 1, 2 and 5; the month end rule art. 13; the cancellation cut-off art. 14. The channel and the two clocks are Manual de Tempos 1.1 and 1.2, and footnote 1 names the pacs.008 values. The summary's earlier mention of other message types on the secondary channel came from the Catalogo de Servicos do SFN, which this redraft did not reopen, so it is left out. Pix has no standard entry class code, so sec_code is null.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2020-11-03",
+    "effective_to": null,
+    "effective_note": "Redrafted 2026-09-23 from the documents named in basis, replacing the migration's 'Long-standing'. Pix Agendado is defined in art. 8 of the Regulamento as first approved by Resolucao BCB n. 1/2020, and Pix began operating on 2020-11-03 (restricted) and 2020-11-16 (full) under that Resolucao's art. 9; the earlier date is used, as on Pix Cobranca. [Inference] that the product was available from the first day of operation rather than from full operation. Later layers carry their own dates: the retry and key check came with Resolucao BCB n. 402/2024, the duty to offer came with Resolucao BCB n. 425/2024, and IN 513 arts. 12 to 14 have been in force since 2024-10-28 (art. 17 I), with the user experience requirements for Pix Agendado taking effect on 2025-04-01.",
+    "source_edition": "Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text version 41 as served on 2026-09-23, Chapter V, Section II, Subsection I; Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text as served on 2026-09-23; Manual de Tempos do Pix version 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

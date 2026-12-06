@@ -1,0 +1,75 @@
+{
+  "uid": "uk-bacs:rule.reversal-is-a-participant-intervention",
+  "id": "rule.reversal-is-a-participant-intervention",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A reversal is a participant intervention on a processed item",
+  "statement": "A reversal is the one Bacs intervention that works on a component already processed; the other three (extraction, reinput, and amend date, which pairs an extraction with a reinput under a new processing date) take a component out of processing or put one in. It is made by the service user's PSP rather than the service user, normally on day two of the cycle, and both credits and debits can be reversed. The reversal item repeats the original's details except for the transaction code, and the receiving PSP gets output it has to handle. A same day reversal is the variant held back until the last file of the day so that it can still be withdrawn; the PSP receiving one is expected to pair it with the extraction instruction and apply neither to its customer's account.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.payuk-bacs-system-principles-v18",
+      "section": "section 6, Processing Instructions"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-iso20022-translation-guide",
+      "section": "section 7.3.2"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.direct-participant"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.sponsoring-psp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.receiving-psp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.reversal"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs System Principles v18 section 6; ISO 20022/Bacs Translation Guide section 7.3.2 (2017). Both read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "Bacs System Principles v18 (2 January 2026); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 6, the Processing Instructions row, supports the first sentence: the four interventions are extraction, reinput, amend date (an extraction followed by a reinput for a new processing date) and reversal, and only reversal acts on a component already processed. Direct participants must handle reversals and enter instructions through the exceptions tool. It does not cover who triggers a reversal, its timing, or the same day variant."
+      },
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 7.3.2 of version 1.1 (29 November 2017) supports the rest: the service user's PSP triggers a reversal, typically on day two, it applies to credits and debits, the item repeats the original except for the transaction code, the receiving PSP must process the output, and a same day reversal is held to the last file of the day so it can still be withdrawn, with the recipient matching it to the extraction and applying neither. The guide predates later rule changes."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "recall"
+}

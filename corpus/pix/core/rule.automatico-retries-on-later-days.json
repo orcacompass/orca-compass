@@ -1,0 +1,87 @@
+{
+  "uid": "pix:rule.automatico-retries-on-later-days",
+  "id": "rule.automatico-retries-on-later-days",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: retries on later days, at most 3 within 7 days",
+  "statement": "If the payment did not go on the settlement date for want of balance, limit or through an operational failure, the business may try again on later days, but only if the authorisation provides for it; the business picks the policy when it creates the recurrence, either no later retries or up to three. Each retry is a new instruction the payee's bank sends by 23:59 on the day before the retry date, for the same amount as the original, on no more than three different dates, within 7 calendar days of the original settlement date and never on or after the start of the next cycle (or the end of the recurrence, for the last one). On each retry date the payer's bank runs the same 00:00 to 08:00 and 18:00 to 21:00 attempts as on the original date. The payer's bank refuses a retry the recurrence does not allow (pain.014 IRNT), a fourth retry (QUNT) and one from the eighth day on (DTNT).",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "count": 7,
+      "unit": "calendar_day",
+      "from": "settlement_date",
+      "actor": "pix:role.receiver-psp",
+      "text": "up to 3 retries on different dates within 7 calendar days of the original settlement date, only if the authorisation allows it, and never into the next cycle"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "art. 7 paragraphs 5 to 10"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+      "section": "art. 11-U inciso VI"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "Annex IV section 2.1.5"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+      "section": "PAIN014.xlsx domain table, IRNT, QUNT and DTNT"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.receiver-psp"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    }
+  ],
+  "basis": {
+    "sources": "IN BCB n. 513/2024 art. 7 paragraphs 5 to 10, Regulamento Pix art. 11-U inciso VI, the Manual de Padroes para Iniciacao do Pix 2.10.0 Annex IV section 2.1.5 (the politicaRetentativa options NAO_PERMITE and PERMITE_3R_7D), and the pain.014 domain table in spi.5.12.1.zip, all read 2026-09-22.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024, and IN BCB n. 513/2024 art. 17 II puts the Pix Automatico procedures in force on 2025-06-16, which is used here as the date the product's rules began to bind.",
+    "source_edition": "Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place; Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text as served on 2026-09-22, Chapter V, Section II; Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19; SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read art. 7 pars. 1 to 10 of Instrucao Normativa BCB 513 in the text served on 2026-10-19. Supports, in the record's order: when the order did not go on the settlement date for lack of balance, limit or an operational failure, the payee's bank retries by new instructions only at the business's choice and only if the authorisation provides for it (par. 5); retries run for at most seven calendar days from the original settlement date and never reach the day the next cycle starts or the recurrence ends (par. 6); on no more than three different dates (par. 7); for the same amount (par. 8); each instruction sent by 23:59 on the day before the retry date (par. 9); and on each retry date the payer's bank runs the same morning and evening attempts as on the original date (par. 10 with pars. 1 to 4)."
+      },
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read Annex IV sections 2.1.5, 4.1.4 and 4.3.4 of the Manual de Padroes para Iniciacao do Pix 2.10.0 on 2026-10-19. Supports the policy sentence of the record: the business picks the retry policy when it creates the recurrence, either no retries or up to three retries on different days within seven calendar days of the original settlement date; the payer sees the policy and can only accept or refuse the whole recurrence; and the payee's bank refuses a retry request that the recurrence does not allow or that exceeds that rule."
+      },
+      {
+        "source": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read the PAIN014.xlsx domain table in spi.5.12.1.zip and spi.5.13.2.zip on 2026-10-19. Supports the last sentence of the record: the payer's bank refuses a retry with IRNT where the recurrence allows none, QUNT for more than three retries within the seven days, and DTNT for a retry from the eighth day after the due date counting the due date as day zero; all three stay in 5.13.x."
+      }
+    ]
+  }
+}

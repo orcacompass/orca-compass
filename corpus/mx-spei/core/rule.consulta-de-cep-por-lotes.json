@@ -1,0 +1,39 @@
+{
+  "uid": "mx-spei:rule.consulta-de-cep-por-lotes",
+  "id": "rule.consulta-de-cep-por-lotes",
+  "rail": "mx-spei",
+  "class": "Rule",
+  "name": "The public batch lookup for payment receipts, and the shape of its input file",
+  "statement": "Banco de México runs a batch service for generating between two and 500 Comprobantes Electrónicos de Pago at once, downloadable as PDF, XML or both inside a ZIP. The receipts must be for transfers between different SPEI participant institutions and for transfers made from 2018-03-16. The input is a plain text file, UTF-8 without a byte order mark, with one comma separated line per transfer carrying the transfer date as AAAA-MM-DD, the Clave de Rastreo, the sending institution key, the receiving institution key, the beneficiary account as CLABE, debit card number or mobile number, and the amount; the institution keys are published on the service's own list page. Each output file is named by the transfer date and the Clave de Rastreo, and a resumen.txt reports the outcome per line. A file that does not match the structure is rejected in whole.",
+  "rests_on": "guidance",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "mx-spei:src.cep-scl-guia",
+      "section": "sections 2, 3.1 and 4.3"
+    }
+  ],
+  "basis": {
+    "sources": "Guía de Operación para Usuarios del CEP-Servicio de Consulta por Lotes, November 2025, sections 2, 3.1 and 4.3, read in full on 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2018-03-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form. The date is the earliest transfer date for which the service can produce a receipt, which the guide states. The guide's own edition is November 2025.",
+    "source_edition": "Guía de Operación para Usuarios del CEP-Servicio de Consulta por Lotes, November 2025; PDF of 12 pages marked Uso Público read in Spanish on 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mx-spei:src.cep-scl-guia",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 2, 3, 3.1 and 4.3 of the November 2025 guide, re-read 2026-10-19, support the record's claims in order: the batch service produces 2 to 500 CEPs, as PDF, XML or both in a ZIP, only for transfers between different participant institutions and made from 2018-03-16, the input is a UTF-8 text file without a byte order mark with one comma separated line per transfer holding date, Clave de Rastreo, sending and receiving institution keys, beneficiary account (CLABE, debit card or mobile number) and amount, the keys are listed on the service's own page, up to 500 lines, each output file is named by date and Clave de Rastreo with a resumen.txt per line, and a file off the structure is rejected in full."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "uid": "nct-inst:role.csm-of-the-beneficiary-psp-or-another-csm-on-the-path",
+  "id": "role.csm-of-the-beneficiary-psp-or-another-csm-on-the-path",
+  "rail": "nct-inst",
+  "class": "Role",
+  "name": "CSM of the Beneficiary PSP, or another CSM on the path",
+  "summary": "Stops a payment on time-out and sends the AB06 reject back towards the Originator PSP. The reason code guidance (NPC020-01 v3.2, AB06) gives it two cases and does not say which is more common: any CSM between the two PSPs that received the payment only after the deadline, and the Beneficiary PSP's own CSM when nothing at all came back from the Beneficiary PSP in time, in which case it also tells the Beneficiary PSP (NPC010-01 2025 v1.2 sections 4.2.3 C and CT-01.08R). A Role of its own because the published AB06 row names the actor this way.",
+  "kind": "operator",
+  "relations": [],
+  "basis": {
+    "sources": "NPC020-01 Guidance on Reason Codes for NCT Inst R-transactions v3.2 (2026-10-09), section 3, AB06; NPC010-01 NCT Inst Rulebook 2025 v1.2 (2026-10-09), sections 4.2.3 C and 4.3.2.1 (CT-01.08R); read on 2026-10-11. Written by the 2026-09 Orca Core migration with no source opened; rewritten 2026-10-11 (F40) after the V14 validator found the summary called the Beneficiary PSP's own CSM the usual case, which the guidance does not say: it now gives both cases unranked and says what the Role does. The record stays draft until a validator that did not write the wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "NPC020-01 v3.2 (2026-10-09); NPC010-01 NCT Inst Rulebook 2025 v1.2 (2026-10-09)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Reason code guidance NPC020-01 version 3.2 AB06 row read: supports the two cases for the code (a CSM on the path receiving the payment late, the Beneficiary PSP's CSM hearing nothing from the Beneficiary PSP) and the row not saying which is more common. Rulebook NPC010-01 version 1.2 4.2.3 C supports a party in the inter-PSP space that received the transaction after the deadline rejecting at once with the time-out reason, and the Beneficiary PSP's CSM rejecting when no confirmation arrives; 4.3.2.1 CT-01.08R supports the reject going to the Originator PSP and also to the Beneficiary PSP in that case. The statement that the AB06 row names the actor this way is a description of the guidance row and holds."
+      }
+    ]
+  }
+}

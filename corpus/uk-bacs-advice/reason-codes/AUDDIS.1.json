@@ -1,0 +1,143 @@
+{
+  "uid": "uk-bacs-advice:AUDDIS.1",
+  "id": "AUDDIS.1",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Instruction cancelled by payer",
+  "group": "authorization",
+  "summary": "The payer has asked their paying PSP to cancel the instruction, so the DDI cannot stand at that PSP. Acquired notes it can arrive when a payer cancels very soon after set-up and the usual ADDACS cancellation advice is not what the service user sees.",
+  "triggers": [
+    "The payer told their PSP to cancel the new instruction",
+    "The payer cancelled shortly after the DDI was lodged"
+  ],
+  "actions": [
+    "Service user: act on the advice in its report within three working days of the report becoming available.",
+    "Service user: settle with the payer how any money still due will be paid, since collection under this instruction has ended"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not collect under this instruction again. A new, lodged DDI is needed first."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a Direct Debit Instruction a service user lodged electronically under AUDDIS, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. The same character 1 in ADDACS and ARUDD also means a cancelled instruction but arrives at a different point in the DDI's life. Access's 2021 PDF adds that the cancellation may be by the payer or their bank.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.ddi-rejected",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "AUDDIS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "AUDDIS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-auddis-reason-codes",
+          "section": "AUDDIS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-auddis",
+          "section": "AUDDIS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-codes-guide-2021",
+          "section": "AUDDIS reason code 1"
+        },
+        {
+          "source": "uk-bacs-advice:src.payuk-bacs-system-principles-v18",
+          "section": "section 6, Bacs Messaging Service: bank returned AUDDIS advice"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.payuk-bacs-system-principles-v18",
+          "section": "section 6, Bacs Messaging Service: bank returned AUDDIS advice"
+        }
+      ],
+      "note": "[Inference] System Principles v18 section 6 (the bank returned AUDDIS advice carries a reason code) has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any AUDDIS code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.paying-psp-accepts-or-rejects-a-ddi"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.auddis-rejection-reported-within-five-working-days"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ADDACS.1"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ARUDD.1"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's AUDDIS reason codes guide (updated 22 July 2026 by its stamp); Access PaySuite's help centre AUDDIS report article; Access PaySuite's 2021 Bacs reporting and codes PDF. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's AUDDIS reason codes guide (updated 22 July 2026 by its stamp); Access PaySuite's help centre AUDDIS report article; Access PaySuite's 2021 Bacs reporting and codes PDF. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The AUDDIS table on Acquired's Bacs Reason Codes page lists code 1 with a meaning that matches the record: the payer asked their paying PSP to cancel the instruction, so collection under it has ended. Its circumstance also says the code can arrive when a payer cancels shortly after setup instead of the usual ADDACS advice, as the record notes. Its handling note matches the action line."
+      },
+      {
+        "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Numeral's Bacs reason codes table lists code 1 under AUDDIS with a label that matches the record's meaning (the payer asked their paying PSP to cancel the instruction, so collection under it has ended). The row gives a label only, so it supports the meaning and group but not the circumstances, handling or retry guidance."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-auddis-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Access PaySuite's AUDDIS reason codes guide lists code 1 with a meaning that matches the record: the payer asked their paying PSP to cancel the instruction, so collection under it has ended. Its handling note agrees and adds that a new DDI is needed if collections are to continue."
+      },
+      {
+        "source": "uk-bacs-advice:src.the-little-bacs-book-version-2-july-2024",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Page 5 of The Little Bacs Book (version 2, July 2024) supports the action line's three working day duty for advices in reports generally, and Bacs System Principles v18 lists the bank returned AUDDIS advice among the advices. The FAQs and the Pay.UK ADDACS and AWACS pages name the three day limit only for ADDACS and AWACS advices."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

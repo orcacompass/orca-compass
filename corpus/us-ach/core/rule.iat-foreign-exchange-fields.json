@@ -1,0 +1,99 @@
+{
+  "uid": "us-ach:rule.iat-foreign-exchange-fields",
+  "id": "rule.iat-foreign-exchange-fields",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "The foreign exchange fields of the IAT batch header",
+  "statement": "The IAT batch header describes the currency conversion with a Foreign Exchange Indicator, a Foreign Exchange Reference Indicator and a Foreign Exchange Reference, beside the ISO origination and destination currency codes and the destination country. The indicator takes one of three values: FV (fixed to variable), VF (variable to fixed) or FF (fixed to fixed). Who performs the conversion is for the parties to agree; the Nacha rules do not decide it. When the ODFI will not know the rate, as in an FV payment, Nacha's example sets the reference indicator to 3 and leaves the reference blank, the rate being added downstream. An invalid indicator is one of the grounds for a Gateway's R80 return. [Unverified] Whether the reference indicator must be filled on every IAT, including FF entries in US dollars, is not settled by the public sources read: a 2024 practitioner report says an inbound IAT with that field blank passed the ACH Operator.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-faqs-2021-03-09",
+      "section": "questions 25, 57, 58 and 59"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-fedglobal-ach-payments",
+      "section": "Foreign Exchange Options"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-fedglobal-faqs",
+      "section": "Nacha SEC codes used for FedGlobal items"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "IAT section, R80"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-issue-1462",
+      "section": "issue body and maintainer replies"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R80"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from the public sources its sourced_from links name, each opened and read that day; the Nacha Operating Rules themselves were not consulted.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2009-09-18",
+    "effective_to": null,
+    "effective_note": "IAT rules in force since 2009-09-18, per Nacha's 2008 executive summary; no later change to this point identified in the sources read.",
+    "source_edition": "Nacha IAT FAQs (web page dated 2021-05-19; PDF revised 2021-03-09), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-iat-faqs-web",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Origination answer on foreign exchange. Supports: which party performs the currency conversion is decided by the parties to the transaction and falls outside the Nacha rules."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read questions 25, 57, 58 and 59. Supports: the batch header foreign exchange indicator takes FV, VF or FF; the currency conversion party is for the parties to decide and is outside the Nacha rules; for an FV payment the ODFI lacks the rate, so the indicator is FV, the reference indicator is 3 and the reference is left blank for the rate to be added downstream; operators do not edit ISO codes for validity."
+      },
+      {
+        "source": "us-ach:src.frb-fedglobal-faqs",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the answer on which SEC code FedGlobal items use. Supports: the IAT company/batch header carries data on foreign exchange, the origination and destination currencies and the destination country."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R80 entry in the Gateway codes section. Supports: an invalid foreign exchange indicator is one of the conditions for which a Gateway returns an outbound IAT under R80, alongside invalid currency codes, destination country code and similar coding errors."
+      },
+      {
+        "source": "us-ach:src.moov-ach-issue-1462",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the issue opened 2024-08-12 and the maintainer replies. Supports: a practitioner reported that an incoming IAT carrying a blank foreign exchange reference indicator was passed on by the ACH Operator rather than rejected, because the field is required rather than mandatory; the library then allowed a zero value when the exchange indicator is FF. The thread does not settle what the rules require for FF entries."
+      }
+    ]
+  }
+}

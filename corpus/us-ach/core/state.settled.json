@@ -1,0 +1,87 @@
+{
+  "uid": "us-ach:state.settled",
+  "id": "state.settled",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Settled at the Reserve Banks",
+  "summary": "At the settlement time for the entry's window, the Reserve Bank holding each bank's settlement account has debited or credited it for the amount, one side against the other. Value has moved between the banks, and it moved in central bank money, so it can only have happened while the Federal Reserve's settlement service was open. What that is worth differs by direction. On a credit the receiving bank's credit is final and countable as reserves from that time. On a debit the originating side has credit rather than collected funds: Operating Circular 4 makes that credit available on the settlement date, but if finally collected funds for the debits settled on the prior banking day have not arrived by noon ET on the next banking day, the Reserve Banks may reverse the whole settlement window's debits, by 5:30 p.m. ET that day. Settled is not safe either way, because the entry can still be returned. [Unverified] No source read for this record states that return deadlines are counted from the settlement date; that start point is Orca's reading.",
+  "terminal": false,
+  "money_moved": "yes",
+  "visible_as": "the two banks see the amount on their Reserve Bank settlement accounts. What the Receiver's own app or statement shows at this point is not stated by any source read: Nacha's ABCs of ACH page says only that some banks advance their own funds before settlement [Unverified for display after settlement]",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "us-ach:state.settlement-unwound"
+    },
+    {
+      "type": "precedes",
+      "to": "us-ach:state.posted"
+    },
+    {
+      "type": "precedes",
+      "to": "us-ach:state.returned",
+      "note": "a return settles in the opposite direction; [Unverified] that its window is counted from this settlement date is not stated by any source read"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.settlement-what-settlement-is"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.settlement-the-settlement-asset-and-its-hours",
+      "note": "when the state can be entered at all"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.finality-the-moment-settlement-is-final-for-a-credit"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.settlement-credit-given-for-a-debit-is-not-the-same-as"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.finality-settlement-can-be-unwound-the-next-morning",
+      "note": "leaving the state backwards"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.finality-the-practical-window-returns-run-in-days-not",
+      "note": "the return clocks, [Unverified] as to whether they start here"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened for this record. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] Six Rules state the mechanics, the hours, the finality of a credit, the weaker position of a debit and the two ways value can leave again. The state adds only that they are one condition of one payment.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known.",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V6-sonnet-2026-10-04",
+        "notes": "Read in full on 2026-10-04 from the live PDF. Paragraph 10.2 covers the debit and credit of each bank's Reserve Bank settlement account at the scheduled settlement time. Paragraph 11.1(a) covers credit for a debit item being available on the settlement date, subject to the Reserve Bank's refusal where funds may not cover chargeback or return. Paragraph 11.1(b) covers the noon ET test on the next banking day for finally collected funds on the prior day's debit items and the permission to reverse all debit items of the same settlement window by 5:30 p.m. ET that day, with notice by 4:00 p.m. ET; it sets no timing described as the following morning. Paragraph 11.2 covers a credit item's credit being final and usable as reserves at settlement. Paragraphs 14.1 and 14.2 cover returns after settlement. It does not say when return deadlines are counted from, which the record marks unverified, and it says nothing about what a Receiver sees in an app or statement."
+      },
+      {
+        "source": "us-ach:src.fedach-processing-schedule-2022-09-12",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V6-sonnet-2026-10-04",
+        "notes": "Read on 2026-10-04 (schedule shown as effective 2022-09-12). Covers that settlement times are set per submission window and that settlement happens at the times in the Federal Reserve Policy on Payment System Risk and the schedule; it supports the record's reliance on a scheduled settlement time and settlement taking place in the Federal Reserve's service hours. It does not address debit reversal, credit finality, returns or what a Receiver sees."
+      },
+      {
+        "source": "us-ach:src.nacha-abcs-of-ach",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V6-sonnet-2026-10-04",
+        "notes": "Read on 2026-10-04. Covers that the network settles four times a day and that settlement happens only while the Federal Reserve settlement service is open, supporting the record's statement that settlement can only occur in that service's hours. Also covers that some banks advance their own funds to an employee before settlement, which is the only statement on early availability; it says nothing about what a Receiver sees after settlement, which the record marks as not stated, and nothing about debit reversal or returns."
+      }
+    ]
+  }
+}

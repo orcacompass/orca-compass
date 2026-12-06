@@ -1,0 +1,60 @@
+{
+  "uid": "ca-rtr:rule.recall-no-answer-by-day-30-counts-as-refusal",
+  "id": "rule.recall-no-answer-by-day-30-counts-as-refusal",
+  "rail": "ca-rtr",
+  "class": "Rule",
+  "name": "No answer 30 calendar days after receipt counts as a refusal",
+  "statement": "If the receiving participant has neither accepted nor refused a Payment Return Request 30 calendar days after receiving it, the request is treated as refused. The rule sets this without regard to whether an extension was asked for or granted; the 30 days run from receipt of the request, the same point from which any extension is capped.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "parameters": {
+    "time_window": {
+      "count": 30,
+      "unit": "calendar_day",
+      "from": "receipt",
+      "actor": "ca-rtr:role.receiving-participant",
+      "text": "30 calendar days from receipt of the Payment Return Request; silence at that point counts as refusal"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+      "section": "s.16"
+    },
+    {
+      "type": "binds",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "part_of",
+      "to": "ca-rtr:exc.payment-return-request-refused"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 7 s.16, read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 16 supports the 30 calendar day point from receipt, silence counting as refusal, the extension cap running from the same point, and the outcome not depending on whether an extension was asked for."
+      }
+    ]
+  }
+}

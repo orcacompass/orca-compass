@@ -1,0 +1,241 @@
+{
+  "uid": "visa-dispute:12.6",
+  "id": "12.6",
+  "rail": "visa-dispute",
+  "class": "ReasonCode",
+  "name": "Duplicate Processing/Paid by Other Means",
+  "group": "administrative",
+  "summary": "Processing-error dispute for a charge processed twice (same credential, date and amount, with the cardholder having taken part in one), an ATM Deposit Adjustment processed twice, or a purchase the cardholder also paid for by other means.",
+  "triggers": [
+    "Duplicate: one Transaction processed more than once on the same credential, date and amount, and the cardholder took part in one of them; in the US Region this includes ATM Cash Disbursement and PIN-Authenticated Visa Debit adjustments",
+    "Duplicate ATM Deposit Adjustment",
+    "Paid by other means: the cardholder (or Virtual Account holder) paid for the same goods or services another way, including where the merchant accepted a third-party voucher, failed to collect on it, and billed the cardholder"
+  ],
+  "actions": [
+    "Cardholder, for paid by other means: first try to resolve it with the merchant or its liquidator (not required for a travel agency using a Visa Commercial Card Virtual Account under a contract with a T&E Merchant) (VR 11.9.5.2, Table 11-78, ID# 0030303)",
+    "Issuer, for a duplicate: certify the date and Acquirer Reference Number of the valid transaction, or the first adjustment's date and amount",
+    "Issuer, for paid by other means: certify the attempt to resolve and show how the merchant was paid (a cash receipt, a cancelled check, a statement for another card or account, or the Acquirer Reference Number where a Visa card paid, as it applies), or that the merchant accepted the voucher; for disputes processed on or after 18 April 2026 on a card-present transaction, explain why the cardholder presented the card for the second one (VR 11.9.5.5, Table 11-81, ID# 0030306)",
+    "Where different Acquirers processed the two, the Acquirer of the invalid one is liable; if the Issuer cannot tell which, the Acquirer of the second is liable (VR 11.9.5.2)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry here means the Acquirer's right to contest. The Acquirer answers with a dispute response; the Issuer may reply with a pre-arbitration attempt, the Acquirer accepts it or declines it, and a case still open goes to arbitration filed by the Issuer (VR 11.2.3, Table 11-2, ID# 0030213). For 12.6 the dispute response may show that the dispute fails this condition's rules, that the cardholder has withdrawn it, or that the Issuer left out a credit or reversal the merchant had already made; at an ATM it may supply the disbursement or load records showing the credential, a time or sequence number for each transaction, and an indicator that each succeeded; elsewhere it may supply two receipts or records proving two separate purchases, or evidence that the merchant was not paid another way (VR 11.9.5.6, Table 11-82, ID# 0030307). An Acquirer may answer a dispute only once, and a merchant must not put a disputed and returned transaction through again; it may still seek payment from the customer outside the Visa system (VR 11.2.1, ID# 0030211; VR 5.10.1.2, ID# 0003022)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions, with a US domestic row for adjustments and shorter dispute response limits for domestic ATM Transactions in Egypt, India and Poland"
+  },
+  "caveat": "Invalid under 12.6: payments made to different merchants, unless there is evidence that the payment passed from one to the other, as from a travel agent to a T&E Merchant (VR 11.9.5.3, Table 11-79, ID# 0030304). A cash withdrawal processed more than once belongs here, not under 13.9 (VR 11.10.10.3). A T&E Transaction may be disputed under this condition only if the Transaction amount or the partial Dispute amount is at least USD 25 or the local equivalent; the minimum does not apply to Brazil domestic Installment Transactions (VR 11.4.3, Table 11-5, ID# 0030219). Day counts are calendar days unless stated, and the processing date of the event that starts a count is not itself counted (VR 11.2.1, ID# 0030211).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-attempt"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.arbitration"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-us-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-india-domestic-atm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-egypt-domestic-atm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-poland-domestic-atm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-nigeria-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-12-6-120-days-or-atm-deposit-adjustment-date",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.9.5.4, Table 11-80"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-120-days-us-adjustment",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.9.3.3, 11.9.4.4, 11.9.5.4 and 11.10.10.4 (Tables 11-68, 11-74, 11-80 and 11-143)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-india-atm",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-egypt-atm",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-poland-atm"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-nigeria"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-response-by-the-acquirer-tanzania"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-issuer-tanzania"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-acquirer-tanzania"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.arbitration-filing-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.3, Table 11-2 (ID# 0030213)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:12.5"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.9"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:DUPLICATE_TRANSACTION"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:PAYMENT_BY_OTHER_MEANS"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition: VR 11.9.5.1 to 11.9.5.6 (ID# 0030302 to 0030307), Tables 11-77 to 11-82; VR 11.4.3, Table 11-5 (ID# 0030219); VR 11.2.1 (ID# 0030211); VR 11.2.3, Table 11-2 (ID# 0030213, stage deadlines and country notes); VR 5.10.1.2 (ID# 0003022); VR 11.6.1, Table 11-7 (ID# 0030222, region labels).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Rules as in the 18 April 2026 edition of the Visa rules. Each rule cited carries its own last-updated month in its ID# footer, which the watch compares edition to edition. The next edition is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition (Visa Public), https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-dispute:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 against the 18 April 2026 edition: 11.9.5.1 to 11.9.5.6 (Tables 11-77 to 11-82), 11.10.10.3 (Table 11-142), 11.4.3 (Table 11-5), 11.2.1, 11.2.3 (Table 11-2), 5.10.1.2 and 11.6.1. Supports, in the record's order: duplicate processing on one credential, date and amount with the cardholder taking part in one, the ATM Deposit Adjustment duplicate, and payment by other means including the third-party voucher case, with the US adjustment inclusion (Table 11-77); the cardholder's prior attempt to resolve with the merchant or its liquidator and its exemption for the travel agency Virtual Account contract, plus the rule on which acquirer is liable when two acquirers processed the pair (Table 11-78); issuer certifications for a duplicate and for payment by other means, including the evidence list and the card-present explanation for disputes processed on or after 18 April 2026 (Table 11-81); dispute response evidence for ATM and non-ATM cases (Table 11-82); the invalid case of payments to different merchants unless passed on (Table 11-79); the 120 calendar day issuer window with the ATM Deposit Adjustment date and the US domestic adjustment row (Table 11-80); the category 12 and 13 stage sequence, with the shorter Egypt, India and Poland domestic ATM response limits that name this condition (Table 11-2); a repeated cash withdrawal being invalid under 13.9 (Table 11-142); the USD 25 T&E minimum with the Brazil Installment carve-out (Table 11-5); region labels (11.6.1); calendar day counting and no resubmission of a returned transaction (11.2.1 and 5.10.1.2)."
+      }
+    ]
+  }
+}

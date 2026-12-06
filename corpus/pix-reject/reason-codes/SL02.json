@@ -1,0 +1,101 @@
+{
+  "uid": "pix-reject:SL02",
+  "id": "SL02",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Specific Service Offered By Creditor Agent",
+  "group": "administrative",
+  "summary": "A return uses the withdrawal reason for a Pix that was not a withdrawal. BCB describes it as a return (pacs.004) whose referenced transaction is not related to Pix Saque or Pix Troco. The receiving participant raises it.",
+  "triggers": [
+    "A pacs.004 with return reason SL02 refers to an original Pix that was neither a Pix Saque nor a Pix Troco [Inference: SL02 is also the pacs.004 return reason for Saque and Troco]"
+  ],
+  "actions": [
+    "Returning participant: on a pacs.004, the domain table offers SL02 for a return the receiving user asks for over an error or disagreement tied to Pix Saque or Pix Troco, and MD06 for a receiving-user-requested return in general (PACS004.xlsx, Tabela de Domínios, spi.5.12.1.zip). Which of the two a purchase-part return of a Troco should carry is not stated in the sources read [Unverified]",
+    "Returning participant: send the purchase part and the cash part of a Pix Troco as separate returns (Regulamento art. 41, §3)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed as a new return with the right return reason. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix returns (devolução, pacs.004) settled in the SPI"
+  },
+  "caveat": "SL02 is also a pacs.004 return reason; that meaning belongs to the Pix return codes, not this directory. For a Pix Saque or Pix Troco, the return is started by the withdrawal-service facilitator, or by the withdrawal agent, and is admitted in two cases only: an error that facilitator or agent caused, or a disagreement between the parties before the cash is handed over (Regulamento art. 40-A, items I and II). The 1-hour term, counted from when the facilitator or agent finds the return due, applies to a Saque return (art. 41, §2) and to the cash part of a Troco (art. 41, §4). The purchase part of a Troco is returned in a separate transaction (art. 41, §3), and the articles read state no term for it.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.participant-receiving-a-return-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-of-a-return-by-the-participant-receiving-it"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:MD01"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DT05"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AG13"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry SL02 (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), versions 5.02.1, 5.02.3 and 5.07.1; Regulamento annexed to Resolução BCB nº 1/2020 (consolidated, version 43, read 2026-10-22), arts. 40-A and 41; Catálogo de Serviços do SFN Volume VI (SPI catalog) 5.12, p.14; PACS004.xlsx, Tabela de Domínios, rows SL02 and MD06 (spi.5.12.1.zip).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.02.1",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 5.02.1. Two BCB documents date that version differently: the cumulative release notes (Notas de Versão) head it 2021-03-19, and the Catálogo de Serviços do SFN Volume VI revision history (v5.12, p.23) dates the publication of spi.5.02.1.zip 2021-03-26. Orca does not choose between them. The comment was changed in 5.02.3 and 5.07.1. The SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row SL02 of the Tabela de Dominios sheet in PACS002.xlsx of the 5.12.1 archive, read in Portuguese and translated by me. The row gives the ISO name SpecificServiceOfferedByCreditorAgent, the meaning in the summary (a pacs.004 whose referenced transaction is not related to Pix Saque or Pix Troco) and the receiving participant as the raising party. PACS004.xlsx of the same archive gives SL02 as a return requested by the receiving user for an error or disagreement tied to Saque or Troco, and MD06 as a return requested by the receiving user in general, which supports the first action and the caveat sentence that SL02 is also a pacs.004 reason. Trigger, action and scope lines that the record tags as inference or unverified are not stated by the row."
+      },
+      {
+        "source": "pix-reject:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Article 40-A supports the caveat: a Saque or Troco return is started by the withdrawal-service facilitator or by the withdrawal agent, and is admitted in two cases only (an error they caused, or disagreement before cash is handed over). Article 41 paragraph 2 gives the one hour term for a Saque return, paragraph 4 the same for the cash part of a Troco, and paragraph 3 requires a separate return for the cash part apart from the purchase part; no article read sets a term for the purchase part. Text read as consolidated VersaoNormativo 43 on 2026-10-24."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Pages 15, 16 and 18 support the retry guidance: an operation sent again inside the 24-hour window gets the answer already given, the key being the EndToEndId for pacs.008 and the return id for pacs.004, and the window covers both the payment cycle and the return cycle; no retry limit appears on the pages read, consistent with the record's Unverified tag. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports reading a pacs.002 reject as final. Page 14 supports the window: a return (pacs.004) and the pacs.002 messages that follow from it always use the primary channel. Page 23 (revision history) lists spi.5.02.1.zip under 2021-03-26, against 2021-03-19 in the release notes, which supports the effective note's statement that the two documents date that version differently."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Page data of the BCB communication page, read on 2026-10-24, supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page now lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row SL02 of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, BCB comment and raising party as the 5.12.1 row. The cumulative release notes for 5.13.1 and 5.13.2 change the pacs.002 table only for DS02, DU03, AG01 and the RR06 comment (the 5.13.1 removals of some codes concern camt.029, pain.012 and pain.014 for Pix Automatico), so the statement that the 5.13 line keeps this code with an unchanged comment holds. The notes list SL02 as added to the pacs.002 table in 5.02.1, headed 2021-03-19, with comment changes in 5.02.3 (2021-05-24) and 5.07.1 (2023-08-18), which supports the effective note; the production date of those catalogs was not read [Unverified]. The 5.13.1 archive is no longer served, so it is read through the cumulative notes in 5.13.2."
+      }
+    ]
+  }
+}

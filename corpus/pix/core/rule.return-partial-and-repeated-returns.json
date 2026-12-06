@@ -1,0 +1,49 @@
+{
+  "uid": "pix:rule.return-partial-and-repeated-returns",
+  "id": "rule.return-partial-and-repeated-returns",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Partial and repeated returns",
+  "statement": "Multiple partial returns of the same transaction are allowed until the total amount to be returned is reached. A single transaction can therefore generate a string of pacs.004 messages rather than one.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+      "section": "art. 40 par. 2 (wording from 2021-11-16, Resolucao BCB n. 103/2021)"
+    },
+    {
+      "type": "part_of",
+      "to": "pix:exc.devolucao"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of pix:return by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2021-11-16",
+    "effective_to": null,
+    "effective_note": "Split out of pix:return by the 2026-09 Orca Core migration; no rule change identified. The line itself dates this from 2021-11-16.",
+    "source_edition": "Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41, amendments listed through Resolucao BCB n. 559 de 23/4/2026; SPI catalog 5.12.1 dated 2026-03-27, in SPI production since 2026-06-28; Manual Operacional do DICT 8.5",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Art. 40 par. 2 (wording in force since 2021-11-16 by Resolucao BCB n. 103/2021), read on the consolidated text of 2026-10-19, supports the claim that several partial returns of one transaction are allowed until the total to be returned is reached. The record states no deadline or amount limit; the message type is supported by the SPI catalogue source."
+      },
+      {
+        "source": "pix:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 5.12 read on 2026-10-19 (the same text stands in version 5.13). The money transfer messages section (p. 18) supports the record's consequence: a return of funds in Pix is carried by the pacs.004 message answered by pacs.002, and the idempotency key table (p. 16) lists pacs.004 with its own operation identifier, so each partial return is its own pacs.004 operation. It does not address the number of partial returns or their total."
+      }
+    ]
+  }
+}

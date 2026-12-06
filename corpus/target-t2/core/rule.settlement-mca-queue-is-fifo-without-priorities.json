@@ -1,0 +1,58 @@
+{
+  "uid": "target-t2:rule.settlement-mca-queue-is-fifo-without-priorities",
+  "id": "rule.settlement-mca-queue-is-fifo-without-priorities",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "On a main cash account orders rank equally and queue in arrival order, with no offsetting",
+  "statement": "CLM settles an order on an MCA the moment the available liquidity covers it, without RTGS's priority machinery: all orders there rank the same and no offsetting takes place. A regular payment from the central bank that cannot settle waits in one first-in, first-out queue, which the central bank can re-order, change the reject time of or revoke from; CLM keeps retrying it, and while anything waits there later orders do not overtake it, with one exception for a connected payment that the available funds already cover. Some orders are refused instead of queued when funds are short: immediate liquidity transfers, transfers to an overnight deposit account, and connected payments, which change the credit line and move funds on the MCA in one step. An MCA holder can ring-fence part of its liquidity for central bank operations with a reservation, either for the current day or standing for every business day; if it cannot be filled at once it fills from incoming funds, and whatever is still pending lapses at the end of the day. Ordinary orders then see only the unreserved part. Anything still queued on an MCA when CLM's settlement period closes (planned for 18:00 CET in euro), is rejected.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part II Articles 7 and 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-clm-udfs-r2026-nov",
+      "section": "sections 3.4.4.2.3 and 3.5.3, basic principles, entry disposition and rejection after the cut-off (printed pages 67 and 92 to 96)"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.mca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.responsible-central-bank"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part II Article 7(1) to (4) (immediate settlement when liquidity is available; rejection or queueing by order type; FIFO without prioritisation or reordering; rejection at end of day) and Article 8(1) to (4) (current and standing reservations for central bank operations, partial execution, lapse at end of day, use to reduce intraday credit). T2 CLM UDFS R2026.NOV section 3.5.3 (one priority for all orders, no offsetting, FIFO queue, central bank interventions on queued orders, connected payments not queued and allowed to breach FIFO when covered, rejection after the Cut-off for CLM RTS) and section 3.4.4.2.3 (cut-off planned for 18:00 CET in euro, printed page 67). All read 2026-10-24.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. Operational detail and the 18:00 time are cited from the R2026.NOV CLM UDFS (11 September 2026); earlier releases were not read.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 CLM UDFS R2026.NOV (11 September 2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read Annex I Part II Articles 7 and 8 of consolidated text 02022O0912-20260615 (read from the Publications Office resolver for the same CELEX number; the EUR-Lex address itself answers with a bot challenge). Supports: an accepted order settles at once when the payer MCA has liquidity; on a shortfall a central bank payment that changes the credit line and moves the MCA together is rejected while other instructions are queued; an immediate liquidity transfer and a transfer to an overnight deposit account are rejected without partial settlement; queued orders run first in, first out with no prioritisation or reordering; orders still queued at the end of the business day are rejected; a current or standing reservation can be set, is partly filled and continued if unreserved funds fall short, pending reservations lapse at day end, and ordinary orders use only what remains after the reserved amount. Gap: Article 8(1) lets a reservation also cover transfers to overnight deposit accounts, which the record statement leaves out when it describes the purpose as central bank operations; not wrong, but incomplete."
+      },
+      {
+        "source": "target-t2:src.t2-clm-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read CLM UDFS R2026.NOV section 3.4.4.2.3 (printed page 67) and section 3.5.3.8 with its subsections (printed pages 90 to 99). Supports: the planned euro time of the cut-off for CLM RTS is 18:00 CET, after which non-final payment orders are rejected; all cash transfer orders and liquidity tasks share one priority; offsetting is unavailable; settlement is tried at submission and a regular central bank payment that cannot settle joins a first in, first out queue that CLM keeps retrying; a central bank can re-order, revoke or change the reject time of queued items; a connected payment is never queued and may pass a queue only when funds already cover it and no credit line decrease is pending; immediate liquidity transfers and connected payments are rejected on a shortfall; CBO reservations are used first by central bank operations while other orders see only the unreserved part."
+      }
+    ]
+  }
+}

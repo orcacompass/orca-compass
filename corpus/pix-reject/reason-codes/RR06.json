@@ -1,0 +1,73 @@
+{
+  "uid": "pix-reject:RR06",
+  "id": "RR06",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Tax Information Invalid",
+  "group": "technical",
+  "summary": "The order carries tax data it is not allowed to carry. The SPI raises the code. Per the BCB catalog comment, the tax block is allowed only if the payer and the receiver are both legal entities, each identified by a 14-character CNPJ; an individual's CPF on either side rules the block out.",
+  "triggers": [
+    "The pacs.008 carries the tax block while the payer's or the receiver's tax id is a CPF (11 characters)"
+  ],
+  "actions": [
+    "Payer's participant: fill the tax block only when both CPF/CNPJ fields are CNPJs",
+    "Payer's participant: from 2026-10-25, also check the initiation form (see caveat)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed once the cause is fixed. The rejected order itself is final. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "Catalog 5.13.1, in SPI production from 2026-10-25, narrows the rule with a second condition on top of the two CNPJs: the payment's initiation form (formaDeIniciacao) has to be one of QRES, APES, MANU and DICT. This record states the 5.12.1 rule in force at the snapshot. AM23 covers tax amounts that exceed the payment.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-spi-during-processing"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AM23"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:FF07"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry RR06 (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), versions 5.12.1 (added) and 5.13.1 (comment changed); SPI message catalog 5.13.1 (spi.5.13.1.zip), PACS002.xlsx, Tabela de Domínios, entry RR06. Restated 2026-10-10 under the cite-do-not-reproduce rule: the caveat's account of the catalog 5.13.1 comment tracked that comment clause by clause and was rewritten in Orca's own structure with the same meaning; the summary was corrected on 2026-10-10 (F20) to say the 5.12.1 comment allows the block only when both parties are legal entities, re-read in PACS002.xlsx. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-28",
+    "effective_to": null,
+    "effective_note": "Added in catalog 5.12.1, published 2026-03-27 (release notes); SPI production 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 changes the comment from 2026-10-25 (see caveat); supersession is due on or after that date.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-09-21",
+        "checked_by": "validator-sonnet-2026-09-21",
+        "notes": "Confirms code RR06 in catalog 5.12.1, ISO name TaxInformationInvalid, and the BCB comment naming a tax element block that may only be filled when both the payer and the receiver are identified by a 14 character CNPJ, raised by the SPI. Confirms the 5.13.1 domain table narrows the same code from 2026-10-25 to also require the initiation form field to be QRES, APES, MANU or DICT."
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "uid": "rtp-reject:rule.reject-before-settlement",
+  "id": "rule.reject-before-settlement",
+  "rail": "rtp-reject",
+  "class": "Rule",
+  "name": "A rejected or cancelled payment is never settled",
+  "statement": "Rejection comes before settlement, never after it. On release the RTP System holds the amount against the sending side's prefunded position; if the payment is then rejected or cancelled for time-out, the hold is lifted and the receiving side's position is untouched, so no money moved and none has to come back. The sending participant owes the amount only from the moment the receiving participant accepts, or accepts without posting; that response and settlement are simultaneous and final, so from then on a reject is no longer possible.",
+  "rests_on": "rule",
+  "facet": "finality",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "rtp-reject:src.tch-rtp-operating-rules-2026-06-01",
+      "section": "Rules V.E.3.c, III.D, VI.E.2, VI.E.4, VI.E.5, VI.E.6"
+    },
+    {
+      "type": "binds",
+      "to": "rtp-reject:role.rtp-system"
+    },
+    {
+      "type": "binds",
+      "to": "rtp-reject:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "rtp-reject:txn.credit-transfer"
+    }
+  ],
+  "basis": {
+    "sources": "RTP Operating Rules effective 2026-06-01, Rules V.E.3.c, III.D, VI.E.2 and VI.E.4 to VI.E.6, read 2026-09-19. Stated in Orca's words.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted for OC-7 on 2026-09-19 from the RTP Operating Rules edition effective 2026-06-01; no rule change identified since.",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp-reject:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rules V.E.3.c, III.D, VI.E.2, VI.E.4, VI.E.5 and VI.E.6 in the June 1, 2026 edition, read 2026-10-21. Supports the record's points in its order: the System reserves the amount against the sending side's prefunded position on release (VI.E.2); on a reject or time-out cancellation the reservation is lifted and the receiving side's positions are untouched, so a rejected payment is never settled (VI.E.2, VI.E.5, V.E.3.c); the sending participant becomes obligated to pay only when the receiving participant accepts or accepts without posting (III.D); and that response and the settlement entries are deemed simultaneous and final (VI.E.4, VI.E.6). The step that a reject is therefore no longer possible after an accept follows from VI.E.4 and VI.E.6; V.E.2.a describes accept without posting loosely as a step before an accept or reject, but V.E.2.b and VI.E.4 treat it as settled at once."
+      },
+      {
+        "source": "rtp-reject:src.rtp-operating-rules-effective-october-4-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rules V.E.3.c, III.D, VI.E.2, VI.E.4, VI.E.5 and VI.E.6 in the October 4, 2026 edition, read 2026-10-21, and found to say the same as the June 1, 2026 edition on every point the record makes: reservation of the amount on release, its release on a reject or time-out cancellation with the receiving side untouched, the sending participant's obligation arising only on an accept or accept without posting, and that response and settlement being simultaneous and final."
+      }
+    ]
+  }
+}

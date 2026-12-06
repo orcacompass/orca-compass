@@ -1,0 +1,58 @@
+{
+  "uid": "ph-pesonet:rule.return-rejected-by-the-switch",
+  "id": "rule.return-rejected-by-the-switch",
+  "rail": "ph-pesonet",
+  "class": "Rule",
+  "name": "Rejected by the switch",
+  "statement": "A transfer the clearing switch operator rejects, for reasons set in the ACH operating guidelines, is never credited. A separate BSP rule removes a whole participant's instructions from a cycle: if it has not funded its BSP account by the settlement cut-off or within the agreed grace period, the switch leaves all of its instructions out of that cycle's net results. [Inference: such a dropped instruction is not credited and is handled as a failed transfer; no text read says whether it counts as a rejected transaction under the Circular No. 1195 definition.]",
+  "rests_on": "law",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.bsp-circular-1195-consumer-redress-for-a2a-efts",
+      "section": "glossary, rejected transaction"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+      "section": "sec. 701.2 item f(2)(c)"
+    },
+    {
+      "type": "part_of",
+      "to": "ph-pesonet:exc.return-of-funds-for-a-failed-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "ph-pesonet:role.philippine-clearing-house-corporation"
+    }
+  ],
+  "basis": {
+    "sources": "First split out of ph-pesonet:return by the 2026-09 Orca Core migration. Restated by fixer F56 on 2026-10-12 to meet the V30 finding (it treated an instruction dropped for non-funding as a rejected transaction, unmarked), from the Circular No. 1195 glossary (rejected transaction) and MORPS (updated December 2025) sec. 701.2 item f(2)(c), each fetched by a plain compressed request and read that day beside the new wording; the sentences are in Orca's own structure and its sources are those its sourced_from links name. Links other than sourced_from were added by the migration and are unchecked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-12-31",
+    "effective_to": null,
+    "effective_note": "Split out of ph-pesonet:return by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "BSP Circular No. 1195 (2024); MORPS updated December 2025",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-circular-1195-consumer-redress-for-a2a-efts",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, glossary entry for rejected transaction. Supports a transfer not credited to the beneficiary because the clearing switch operator rejected it for reasons set in the ACH operating guidelines. The definition does not say whether a dropped instruction of an unfunded participant counts as rejected; the Rule marks that as an inference."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, sec. 701.2 item f(2)(c). Supports the separate rule that a participant not funded by the settlement cut-off or within the agreed grace period has all its payment instructions left out of that cycle's net results by the switch."
+      }
+    ]
+  }
+}

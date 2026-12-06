@@ -1,0 +1,97 @@
+{
+  "uid": "us-ach:recall",
+  "id": "recall",
+  "rail": "us-ach",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a sent payment be recalled, and who decides?",
+  "statement": "There is no cancel button once a file has gone to the operator. Two paths exist instead. A reversal is a new entry in the opposite direction that the originator may send for a narrow list of errors, within 5 banking days of the original and within 24 hours of spotting the mistake. A request for return asks the receiving bank to send the money back, and it may decline. The two paths leave the receiving bank different amounts of room. For a reversal, the bank guides name the cases where it need not post the debit: the debit would overdraw the account, the account is closed, or the funds are not available. It may also return a reversal it judges improper. For a request for return, the receiving bank may decline.",
+  "rules": [
+    "us-ach:rule.finality-no-recall-by-the-sender-once-the-file-has-gone",
+    "us-ach:rule.recall-what-a-reversal-may-be-used-for",
+    "us-ach:rule.recall-the-two-clocks-on-a-reversal",
+    "us-ach:rule.recall-how-a-reversal-must-be-formatted",
+    "us-ach:rule.recall-the-receiving-side-is-not-obliged-to-fund-it",
+    "us-ach:rule.recall-a-wrongly-used-reversal-can-be-sent-back",
+    "us-ach:rule.recall-reversing-a-whole-file",
+    "us-ach:rule.recall-asking-rather-than-reversing",
+    "us-ach:rule.recall-the-operator-has-its-own-cancellation-power",
+    "us-ach:rule.recall-before-the-file-leaves-it-is-a-different"
+  ],
+  "exceptions": [
+    "A reversal is not available for a credit the originator simply cannot fund. Nacha's 2021 rule page names failure to fund an ACH credit file as an improper use the rule was written to stop.",
+    "One further reversal reason exists for payroll: a PPD credit for wages where the employee was already given a cheque for the same amount before the credit went out [Unverified: read in a search summary of bank originator guides, not in a source read in full for this record].",
+    "The reversal clocks are stated by Popular Bank's ACH Rules Awareness Guide for Businesses rather than by Nacha's public pages; the governing text is the paid rulebook (Nacha Operating Rules, not opened).",
+    "A Reserve Bank's own reversing batch under paragraph 13.2 is a correction of the operator's mistake, not a route available to a sending bank.",
+    "Recall says nothing about who ends up bearing the loss where the money is gone; that is a question of liability, and for a consumer account Regulation E runs separately."
+  ],
+  "applies_to": "ACH entries already sent to an ACH operator by a US originating bank, on consumer and non consumer accounts",
+  "caveat": "Treat a reversal as a request with a deadline, not as a recall. It can be refused for lack of funds, returned as improper, or simply arrive after the money has left the account. An agent that has sent a wrong ACH credit should not assume the money comes back, and should act inside 24 hours.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "us-ach:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:return"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "Two independent organisations for each detail, because the reversal rules are in the paid Nacha Operating Rules. Nacha public rule page Reversals and Enforcement (nacha.org), rule effective 2021-06-30, read 2026-09-17, for the permitted reasons including the wrong date addition, the formatting requirements and the R11 and R17 return routes for an improper reversal. Popular Bank ACH Rules Awareness Guide for Businesses, revised 2025-04-02 (secondary), in that bank's own wording, for the 5 banking day and 24 hour clocks, the full amount requirement, the cases in which a receiving bank need not post a reversing debit, file reversals, and the R06 request path naming Article Two, Subsection 2.12.3. Federal Reserve Banks Operating Circular 4, effective 2026-01-05, paragraphs 13.1 and 13.2. Stripe documentation (secondary) for pre submission cancellation and refund practice. The rulebook itself was not opened.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-06-30",
+    "effective_to": null,
+    "effective_note": "The reversal rule in its current shape, including the wrong date reason and the right to return an improper reversal, took effect 2021-06-30. The 5 banking day and 24 hour clocks predate that change [Unverified: no source read here dates them].",
+    "source_edition": "Nacha public rule pages read 2026-09-17; Federal Reserve Banks Operating Circular 4, effective 2026-01-05; Popular Bank guide revised 2025-04-02",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-reversals-and-enforcement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page read in full 2026-10-21. Supports a reversal being a new opposite-direction entry limited to a narrow set of permitted errors (duplicate, wrong amount, wrong receiver, wrong date since 2021-06-30), the 5 banking day period after the original entry's settlement, failure to fund a credit file being an improper use, and the receiving bank's right to return an improper reversal (R11 for a consumer account, R17 for a non-consumer account or one the bank spots itself). Does not state the 24 hour clock or the cases where a bank need not post."
+      },
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Guide read in full 2026-10-21 (revision date 2025-04-02), page 3. Supports the narrow list of reversal grounds (amount, account number, duplicate), the full-amount requirement, the 5 banking day and 24 hour clocks, the receiving bank having no duty to post a reversing debit that overdraws the account or hits a closed account, file reversals for a duplicate or wholly erroneous file, and the ODFI request return code R06 with the originator's indemnity of the receiving bank when it agrees to return. Does not mention the funds-not-available case."
+      },
+      {
+        "source": "us-ach:src.nicolet-ach-quick-reference-guide",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Guide read in full 2026-10-21, page 5 for reversals and the return code table. Supports the 5 banking day period after the original entry's settlement, transmission within 24 hours of discovering the error, the same narrow list of three grounds, and that the receiving bank is not obliged to comply when funds are not available, which is the third no-post case the record names. Its return code table lists R06 as the ODFI request, with the originator required to accept the return."
+      },
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read in full 2026-10-21. Paragraph 13.1 supports the opening claim that a sent item cannot be amended or revoked by the sending bank or an earlier party except where the ACH rules allow it. Paragraph 13.2 supports the exception that a Reserve Bank may cancel by its own reversing batch only to fix a duplicate or erroneous batch it sent itself, a correction of the operator's error and not a route for a sending bank. Does not address the originator's reversal grounds, clocks, or the request for return."
+      }
+    ]
+  }
+}

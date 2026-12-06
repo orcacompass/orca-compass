@@ -1,0 +1,103 @@
+{
+  "uid": "ca-rtr:settlement",
+  "id": "settlement",
+  "rail": "ca-rtr",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and when does an RTR payment settle, and between whom?",
+  "statement": "Each RTR payment settles on its own: the Association moves the exact amount between two settlement accounts it runs at the Bank of Canada for the Bank, and that transfer is final. Before it happens, the amount is ring-fenced in the sender's account, and settlement goes ahead only if the reservation is confirmed and the receiver has accepted the payment, both within the time limits; otherwise the reservation is released. The receiver then has at most 60 seconds from receiving the Settlement Outcome Message to make the money available to the payee, unless one of the exceptional cases in By-law s.45 applies, in which the receiver follows the Rule 7 procedure for that case instead (Rule 6 s.19). Sorted by what then happens to the money: it waits and is credited once the receiver's systems recover, when an event beyond the receiver's control stops crediting; it goes back to the sender when the receiver has put a restriction on the payee or the account, when the payee asked not to have it and the receiver agreed, or when the message turns out to be a duplicate or to have an error or omission that blocks crediting; and its fate turns on a further choice or on the law when the receiver has reasonable grounds to believe the message carries malicious or harmful content, when the payee's account would need a conversion out of Canadian dollars, or when a law or court order stands in the way (Rule 7 ss.2 to 8). Indirect participants settle through a settlement agent's account, and direct participants prefund their accounts over Lynx. [Inference: no netting step appears in By-law No. 10 or Rule 8, so this is gross settlement in central bank money, one payment at a time, unlike the deferred net settlement of the ACSS.]",
+  "rules": [
+    "ca-rtr:rule.settlement-each-payment-settles-on-its-own",
+    "ca-rtr:rule.settlement-funds-reserved-before-the-outcome",
+    "ca-rtr:rule.settlement-reservation-and-acceptance-lead-to-settlement",
+    "ca-rtr:rule.settlement-reserved-funds-released-when-not-settled",
+    "ca-rtr:rule.settlement-sixty-seconds-to-make-funds-available",
+    "ca-rtr:rule.settlement-direct-participant-funds-its-account-through-lynx",
+    "ca-rtr:rule.settlement-participant-to-participant-transfers"
+  ],
+  "exceptions": [
+    "A participant-to-participant transfer is a separate route between two direct participants: the sender submits a direction with the receiving participant's agreement, but there is no payment message for the receiver to accept and no reservation step. RTR Clearing and Settlement generates the instructions only if the sender's Payment Capacity covers the amount when the direction is submitted, and settlement also needs neither participant to be suspended or caught by an emergency direction (Rule 8 ss.9, 10, 13, 24(c); By-law ss.38 to 40).",
+    "A third-party exchange submits settlement instructions straight to RTR Clearing and Settlement; funds are reserved only if its instructions ask for it, and the exchange directs implementation itself (By-law ss.34, 35, 40(1)(c); Rule 8 s.24(b)).",
+    "In an emergency the President may, with prior notice to the Bank of Canada, direct for a set period that participants stop sending payment messages, submitting settlement instructions or submitting participant-to-participant directions, or that RTR Clearing and Settlement stop accepting instructions from third-party exchanges (By-law s.48(a), (b))."
+  ],
+  "applies_to": "RTR Exchange payments, settlement instructions from third-party exchanges and participant-to-participant transfers, under By-law No. 10 and the RTR Rules in force since 2026-08-24",
+  "caveat": "The rules are in force, but Payments Canada still announces the launch for Q4 2026 (testing and launch page, read 2026-10-10); nothing here says any payment has settled on the RTR. Do not describe RTR settlement as deferred or netted, which is the ACSS model. Only the acceptance time limit is shown to sit in the RTR Service Level Description, which Orca has not read; By-law No. 10 s.36(2)(b) refers the reservation time limit to the Rules, and none of RTR Rules 1 to 15 was found to state it, so where it is set is not established.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ca-rtr:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.settlement-instructions-refused"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.no-acceptance-in-time"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 10 (SOR/2026-133) on Justice Laws and RTR Rules 1, 2, 4 to 10 and 12 to 15 as PDFs from payments.ca, read in full 2026-10-10; Rule 3 and Rule 11 were not used. Payments Canada's testing and launch page read 2026-10-10 for the launch status. Every detail line is a Rule citing its own rule and section. Restated in Orca's own words and order; nothing is quoted. The By-law s.45 exceptional cases are sorted by what happens to the payment (held, sent back, or decided by a further choice or by law, per Rule 7 ss.2 to 8), not in the By-law order. The gross settlement reading is marked as inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24; RTR Rule 4, Participant Access, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD); Payments Canada, RTR testing and launch (web page), read 2026-10-10",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V7 (Sonnet 5.5)",
+        "notes": "Sections 28, 35, 36, 40 and 41 support per-obligation settlement through accounts the Association operates for the Bank, reservation before settlement, the two conditions for a positive outcome and release of reserved funds otherwise, and the transfer being final. Section 43 and section 45 support the payee time limit and the seven exceptional circumstances, which the record regroups by outcome; the currency case sits under a further choice, consistent with the receiver's option not to convert. Sections 34, 38 to 40 support the third-party exchange and participant-to-participant routes and their conditions. Section 48 supports the emergency directions with prior notice to the Bank. Section 36 subsection 2 refers the reservation time limit to the Rules, supporting the caveat. The gross settlement reading is the record's marked inference."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V7 (Sonnet 5.5)",
+        "notes": "Sections 9, 10, 13 and 24(c) support the participant-to-participant route: direct participants only, a direction with the receiver's agreement, instructions generated only with enough Payment Capacity when submitted, no suspension or emergency direction, and the transfer going straight between Payment Capacity balances. Section 19 supports direct participants funding their accounts by a payment over Lynx. Sections 22 to 25 and 27 support reservation, settlement through the settlement agent account for indirect participants, the third-party exchange conditions and release of reserved funds. Sections 14 to 17 are not cited by this record."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V7 (Sonnet 5.5)",
+        "notes": "Sections 13, 14 and 16 support the positive outcome report once acceptance and reservation are confirmed, the direction to settle and the settlement notice. Section 19 supports the 60 second limit from the settlement notice, subject to the Rule 7 exceptions. Section 13 also places the acceptance time limit in the service level description, and no reservation time limit appears in Rule 6, supporting the caveat."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V7 (Sonnet 5.5)",
+        "notes": "Sections 1 to 8 support the relief from the 60 second limit in the exceptional cases and the outcome grouping in the record: wait until recovery for an outside event, return for a receiver restriction, a payee request, a duplicate or a blocking error, and a further choice or the law for malicious content, a non-Canadian-dollar account and a legal bar. Section 3 supports the currency case turning on the receiver choosing whether to convert."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-4-participant-access",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V7 (Sonnet 5.5)",
+        "notes": "Sections 12 and 26 to 27 support indirect participants clearing and settling through a designated settlement agent."
+      },
+      {
+        "source": "ca-rtr:src.payments-canada-rtr-testing-and-launch",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V7 (Sonnet 5.5)",
+        "notes": "The page supports the caveat that launch is announced for the fourth quarter of 2026 and says nothing showing that any payment has settled on the system."
+      }
+    ]
+  }
+}

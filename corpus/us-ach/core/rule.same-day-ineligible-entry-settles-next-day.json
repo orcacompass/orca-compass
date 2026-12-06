@@ -1,0 +1,96 @@
+{
+  "uid": "us-ach:rule.same-day-ineligible-entry-settles-next-day",
+  "id": "rule.same-day-ineligible-entry-settles-next-day",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "An entry that misses any same day condition still clears, one day later",
+  "statement": "FedACH gives a forward entry same day settlement only when all of four tests pass. Timing: the file reached FedACH by a same day deadline, and the batch header's effective entry date is today, stale or invalid rather than a future date. Content: the amount is within the per entry ceiling ($2,500 for RCK and XCK), and the SEC code is neither IAT nor ENR. An entry that fails any one of them is still processed but settles on the next business day, with no Same Day Entry Fee. The test is per entry: in a batch sent for same day, an entry above the ceiling gets the next business day's settlement date while the rest of the batch settles same day. The operators neither edit nor rely on the optional same day indicator an Originator may put in the company descriptive date, and same day did not change how they reject batches or files.",
+  "rests_on": "guidance",
+  "facet": "limits",
+  "parameters": {
+    "limit": {
+      "amount": 2500,
+      "currency": "USD",
+      "per": "entry",
+      "text": "$2,500 per entry for RCK and XCK"
+    },
+    "eligibility": {
+      "direction": "any",
+      "account_type": "any",
+      "transaction_types": [],
+      "excludes": [
+        "us-ach:txn.iat",
+        "us-ach:txn.enr"
+      ],
+      "text": "forward entries other than IAT and ENR, within the ceiling, received by a same day deadline, not future dated"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-same-day-ach-faq",
+      "section": "Value Limit answers; Overall Edits and Reject Process"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-expanding-same-day-ach",
+      "section": "FAQs: eligibility in the third window and the optional SD1800 indicator"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.rck"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.xck"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.limits-eligibility-limits-not-just-dollar-limits"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.limits-the-same-day-ach-ceiling-today"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.same-day-entry-fee"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from the public sources its sourced_from links name, each opened and read that day; the Nacha Operating Rules themselves were not consulted. The Federal Reserve FAQ states the ceiling as $1,000,000; the $10,000,000 ceiling due on 2027-09-17 is a separate Rule, and whether the $2,500 RCK and XCK figure changes with it was not found [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-09-23",
+    "effective_to": null,
+    "effective_note": "Per entry treatment as described in the Federal Reserve FAQ updated 2022-03-23; the ceiling it names has changed over time and is held in its own Rules.",
+    "source_edition": "Federal Reserve Same Day ACH FAQ (updated 2022-03-23), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-same-day-ach-faq",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Value Limit answers and the Overall Edits and Reject Process answers, read in full 2026-10-21 in the FAQ updated 2022-03-23. Supports the four same day conditions (not IAT or ENR, within the per item ceiling with 2,500 dollars for RCK and XCK, input file in by the same day deadline, effective entry date not in the future), an entry failing any one still being processed but settling the next business day with no Same Day Entry Fee, the test applying per item inside a batch, the operators neither editing nor relying on the optional same day indicator, and no change to batch and file rejection. The FAQ gives the general ceiling as 1,000,000 dollars, which the record leaves unstated."
+      },
+      {
+        "source": "us-ach:src.nacha-expanding-same-day-ach",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "FAQs on eligibility in the third window and on the optional settlement time indicator, read 2026-10-21. Supports forward IAT entries and forward entries over the per item dollar limit being outside same day processing, same day being identified by a current date in the effective entry date field plus timely submission, and the optional SD1800 convention in the company descriptive date field. Does not state the 2,500 dollar RCK and XCK limit or the next business day outcome."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "uid": "apple-pay:rule.token-signing-time-five-minutes",
+  "id": "rule.token-signing-time-five-minutes",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "A token signed more than five minutes from the transaction time may be a replay",
+  "statement": "When it verifies an Apple Pay payment token, the merchant inspects the signing time of the cryptographic message syntax signature, as RFC 5652 section 11.3 defines it. If that time and the transaction time differ by more than five minutes, the token may be a replay attack. The token format reference sets this one time check for the merchant. Whether Apple sets any other clock, operating hours, cut-off or settlement calendar for the wallet is not stated on that page [Unverified]; that the wallet settles nothing is [Inference] from Apple's role as a pass-through, not from this source.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "step 1, last bullet"
+    },
+    {
+      "type": "binds",
+      "to": "apple-pay:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "apple-pay:txn.in-app-and-web"
+    },
+    {
+      "type": "part_of",
+      "to": "apple-pay:exc.merchant-ignores-the-transaction"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:hours",
+      "note": "The hours that matter for the payment are the network's."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:hours",
+      "note": "The hours that matter for the payment are the network's."
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, step 1, read 2026-09-20. The five minutes is not carried in a typed time window: the schema's smallest unit is an hour, so the figure lives in this statement (logged as a Core finding).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The reference carries no date or version, so when this text took effect cannot be given [Unverified].",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V3-sonnet-2026-10-04",
+        "notes": "Re-read on 2026-10-04 from the page data JSON, Step 1 signature verification, last bullet. Covers the merchant inspecting the signing time of the CMS signature as defined in RFC 5652 section 11.3, and the possible replay when it differs from the transaction time by more than five minutes. The only other place the page uses a five minute window is Step 5, where it only narrows the search for an already processed transaction identifier, so no second signing time check is set. Says nothing on operating hours, cut-offs or a settlement calendar, which the record marks unverified, nor that the wallet settles nothing, which it marks as an inference. Page carries no date."
+      }
+    ]
+  }
+}

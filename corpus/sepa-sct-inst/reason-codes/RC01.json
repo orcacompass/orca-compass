@@ -1,0 +1,130 @@
+{
+  "uid": "sepa-sct-inst:RC01",
+  "id": "RC01",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "PSP identifier incorrect (invalid BIC)",
+  "group": "technical",
+  "summary": "The BIC is wrong: incomplete for a non-EEA SEPA payment, or not found in the receiving party's BIC directory.",
+  "triggers": [
+    "The Originator gave an 8-character BIC instead of 11 characters for a non-EEA SEPA SCT Inst",
+    "The BIC in the inter-PSP message does not exist in the CSM's or Beneficiary PSP's BIC database"
+  ],
+  "actions": [
+    "Originator: get the correct BIC from the Beneficiary for a non-EEA SEPA payment",
+    "Originator PSP: put the correct, complete Beneficiary PSP BIC in the inter-PSP message"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send a new SCT Inst Transaction with the correct BIC. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The rulebook treats the Beneficiary PSP's BIC as something the Beneficiary must have handed to the Originator before the Originator PSP's obligations start, and only where the Originator PSP explicitly asks for it and one of the two PSPs is in a non-EEA SEPA country or territory. It states no separate duty on the Originator to supply that BIC to its PSP; the Originator's own duty is to give its PSP sufficient, accurate and complete data (EPC004-16 2025 v1.2 section 5.7, the paragraph after point 30, and points 31 and 32).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-of-the-sct-inst-instruction"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.originator-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-of-the-instruction-by-the-originator-psp",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.1 and process step CT-01.02R"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-a-csm-inside-the-maximum-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-the-beneficiary-psp-inside-the-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:CNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AG02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:FF01"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for RC01; EPC004-16 2025 v1.1 sections 4.3.2.1 (CT-01.05R, CT-01.06R), 4.2.3 B and C (5-second target, 7-second time-out) and 4.6.1 AT-R002 and AT-R004 (who may reject, reject reasons); EPC004-16 2025 v1.1 section 5.7 (BIC precondition).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the three return windows against AT-R004's BIC-related reasons for Originator PSP, CSM and Beneficiary PSP, the 5/7/9-second timing, and the non-EEA BIC precondition in section 5.7."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 3, entry for RC01, in version 7.1 of 30 September 2026, supports the summary, both triggers (an 8-character BIC on a non-EEA SEPA payment, and a BIC the CSM or Beneficiary PSP cannot find in its own database) and both actions. The retry text follows from those corrective actions; the guidance sets no retry limit, as the record marks."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Version 1.2 of 30 September 2026. Section 4.6.1 AT-R004 lists an incorrect-BIC reject reason for each of the Originator PSP, the CSM and the Beneficiary PSP, matching the three roles linked to the record. Section 5.7, the paragraph after point 30, supports the first sentence of the caveat: the Beneficiary handing over the BIC is a precondition of the Originator PSP obligations, only on explicit request, only where a PSP sits in a non-EEA SEPA country or territory. Points 31 and 32 support the Originator own duty of sufficient, accurate and complete data. Reading all 32 points of 5.7 found no separate duty on the Originator to supply the BIC, which is the caveat second sentence."
+      }
+    ]
+  }
+}

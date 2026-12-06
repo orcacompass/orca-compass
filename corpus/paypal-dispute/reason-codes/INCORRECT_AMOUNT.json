@@ -1,0 +1,160 @@
+{
+  "uid": "paypal-dispute:INCORRECT_AMOUNT",
+  "id": "INCORRECT_AMOUNT",
+  "rail": "paypal-dispute",
+  "class": "ReasonCode",
+  "name": "Incorrect amount",
+  "group": "administrative",
+  "summary": "The buyer says they were charged a different amount from the one agreed. It is a billing error, not a complaint about the goods; PayPal's developer guide says billing errors go straight to the claim stage. Filed with PayPal (channel INTERNAL) PayPal decides it; the value also labels a card chargeback or bank reversal for a wrong amount (channel EXTERNAL), which the issuer or bank decides. The seller either refunds the difference or shows why the amount charged was right.",
+  "triggers": [
+    "The buyer says the amount charged was wrong (the OpenAPI specification defines the value as a customer charged an incorrect amount)",
+    "Typical situations are a total that differs from the price shown at checkout or on an invoice, or a post-checkout order change such as added shipping or a partial cancellation [Inference: own reading; no source read lists these examples]",
+    "The buyer went to the card issuer or bank rather than PayPal, so the case arrives with channel EXTERNAL (the specification defines EXTERNAL as the customer contacting the card issuer or bank for a refund); the specification also has an ALERT channel for a pre-chargeback alert, which this record does not otherwise treat [Unverified: how an ALERT case is handled for this reason is in no source read]"
+  ],
+  "actions": [
+    "Check dispute_channel first: INTERNAL is decided by PayPal, EXTERNAL by the card issuer or bank",
+    "If the buyer was overcharged, refund the difference through PayPal and give the refund identifier as PROOF_OF_REFUND evidence",
+    "If the amount was right, explain the difference as OTHER evidence, for example taxes, shipping or an order change the buyer accepted",
+    "Where PayPal converted currency, note that the buyer authorised PayPal's rate including its spread, so an exchange-rate difference alone is not an overcharge [Inference]",
+    "Answer by the seller_response_due_date; a seller that misses it loses the case to the buyer"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "PayPal's lifecycle guide gives the merchant a first appeal stage (PRE_ARBITRATION) and, if that is denied, a second (ARBITRATION); an appeal not filed in time leaves the case resolved. The guide does not say whether these stages apply to INTERNAL cases only, and gives no length for the appeal period [Unverified: scope by channel and period length]. EXTERNAL: PayPal forwards the seller's response to a chargeback through the card network to the card issuer for its decision (PayPal developer guide, Disputes Overview, External disputes); whether the seller gets a further round, and how a bank reversal is answered, are [Unverified: no source read states them]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "PayPal accounts under the US User Agreement; channel INTERNAL and EXTERNAL"
+  },
+  "caveat": "The US User Agreement has the buyer authorise PayPal (not the seller) to charge a revised amount after checkout when the order changes; whether that authorisation covers a given increase is a question for the case. Separately, where PayPal itself debited the wrong amount, the agreement's error resolution rules apply: report within 60 days of the statement, PayPal decides within 10 Business Days or credits provisionally. Those figures are the general case; the agreement's longer periods for other situations (for example new accounts, point of sale or foreign-initiated transfers) were not read for this record, and the section is written around electronic fund transfers, so whether it covers every payment funded in another way is [Unverified]. The agreement was read in a web archive copy whose edition was not matched to 2026-09-14 (PayPal User Agreement (US), Authorization of specific transactions; Error Resolution).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.buyer-opens-a-dispute-with-paypal-internal"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.seller-responds"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.buyer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.seller",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.card-issuer-or-buyers-bank",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.open-a-dispute-for-an-incorrect-amount",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+          "section": "Internal disputes (undated, read 2026-09-19)"
+        },
+        {
+          "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+          "section": "Error Resolution; What is an Error"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.seller-responds-by-the-response-due-date",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+          "section": "schema dispute, property seller_response_due_date"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.external-window-set-by-the-card-or-bank-rail"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:DUPLICATE_TRANSACTION"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:CANCELED_RECURRING_BILLING"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:12.5"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0), schemas dispute_reason, dispute_channel, dispute (seller_response_due_date); PayPal developer guide, Dispute reasons and evidence and Disputes Overview (https://developer.paypal.com/disputes/reasons-evidence.md and /overview.md, undated); PayPal User Agreement (US), last updated 2026-09-14, Authorization of specific transactions, How we convert currency, Error Resolution. Re-read 2026-11-01 by a fixer session: the Disputes OpenAPI specification (dispute_channel including ALERT, dispute_reason) and the developer guide Dispute reasons and evidence (INCORRECT_AMOUNT evidence options) were opened; the lifecycle guide (https://developer.paypal.com/disputes/disputes-lifecycle.md) was opened for the appeal stages. The User Agreement was not re-opened. Nothing is quoted. Medium because PayPal's agreements do not say how this reason is handled when filed with PayPal; the process lines rest on the developer guide.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-07",
+    "effective_to": null,
+    "effective_note": "Dated from the last push to PayPal's specification repository (2026-04-07), which holds Disputes 1.11; the served 1.12 has the same value. The US User Agreement read was last updated 2026-09-14. The date the value first took effect is unknown.",
+    "source_edition": "Disputes 1.11 (1.12 served); developer guide as read 2026-09-19; PayPal User Agreement (US) 2026-09-14",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The reason enumeration supports the value and its meaning of an incorrect amount charged. The channel enumeration supports the INTERNAL and EXTERNAL split, the seller response due date field supports the last action (the dispute closes in the customer's favour if the merchant does not answer by then), and the lifecycle stages support the appeal stages in the retry guidance."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Supports the summary and the rewritten EXTERNAL sentence of the retry guidance: billing errors are handled directly as claims, an internal dispute is adjudicated by PayPal, and in an external dispute the bank or card issuer adjudicates while PayPal forwards the merchant's response through the card network to the issuer. The guide says nothing about a further round or how a bank reversal is answered, so those Unverified markers are honest."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Authorization of specific transactions supports the caveat that a changed order amount after checkout is covered by the buyer's authorisation of the revised amount, though the agreement names PayPal, not the seller, as the party that charges it. How we convert currency supports the marked inference that the buyer accepts PayPal's rate including its spread. Error Resolution supports the separate route where PayPal itself debits the wrong amount: report within 60 days of the first statement, PayPal decides within 10 Business Days or credits provisionally."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-lifecycle",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Claim stage supports the INTERNAL retry guidance: a merchant can appeal an unfavourable decision first in PRE_ARBITRATION and then in ARBITRATION, each within an appeal period."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-dispute-reasons-and-evidence-2026-06-05",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The section for the reason supports the evidence actions: proof of refund by refund identifier for the difference in amount, and other evidence such as a price difference reason."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "uid": "target-t2:exc.technical-validation-rejection",
+  "id": "exc.technical-validation-rejection",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Rejection at technical validation (admi.007)",
+  "summary": "The first gate an order meets in RTGS: before any business check, the incoming message or file is tested against its schema. It fails here when its structure, syntax or format is wrong, a mandatory field is empty, the business application header (or, for a file, the file header or the wrapper around each message) is faulty, or it uses a namespace the service does not know or the wrong network service. RTGS keeps checking after the first fault so as to list every error it can find, and answers the sender with a negative receipt acknowledgement (admi.007) carrying T2 error codes. Once a file has been split into its messages, a fault in one message refuses only that message; the others in the file go on. Legally the order was never accepted: the participant's central bank rejects any order that does not meet the technical requirements and must tell the participant.",
+  "money_moves": false,
+  "outcome": "Nothing is queued or settled and the payee never sees the order. The sender learns of it from the admi.007 and has to correct the message and send it again as a new order [Inference: no source read says so in terms].",
+  "relations": [
+    {
+      "type": "decided_by",
+      "to": "target-t2:role.responsible-central-bank"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 17(1)(a) and (b) and (2); Appendix I paragraph 6"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.1.1, 3.5.1.2, 3.5.3.6 and 6.1.1 (rules VR00010 and VR00020) (printed pages 70, 90 and 834 to 835)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirements RTGS.UR.HVP.PAYT.010.005 and RTGS.UR.HVP.PAYT.010.010 in section 1.2.3.1 (printed pages 8 to 9)"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 17(1)(a) and (b) (acceptance requires compliance with the technical and formatting rules of Appendix I) and 17(2) (immediate rejection and information of the participant); Appendix I paragraph 6 (validation rules and error codes in the UDFS). T2 RTGS UDFS R2026.NOV sections 3.5.1.1 and 3.5.1.2 (technical validation checks, maximum errors reported, negative admi.007), 3.5.3.6 (a failed technical validation on receipt is a rejection) and 6.1.1 with rules VR00010 and VR00020 (schema and namespace or network service, answered by admi.007). T2 RTGS URD R2026.NOV requirements RTGS.UR.HVP.PAYT.010.005 (a failing message in a file does not reject the file) and 010.010 (field-level checks). All read 2026-10-24. The checks are grouped by what is tested, not in the order of any source. The Guideline's Appendix I still points to chapter 13 of the RTGS UDFS for error codes; in R2026.NOV they are in section 6.1.1.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The validation detail is cited from the R2026.NOV UDFS, whose deployment to production the ECB's milestones workbook starts on 2026-11-28; validation rules change with each release.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part I Article 17(1)(a) and (b) and (2) and Appendix I paragraph 6 support an order being accepted only if it meets the technical and formatting requirements, the central bank rejecting at once any order that does not and informing the participant, and the validation rules and error codes being kept in the UDFS (the Guideline still names an older chapter number; the codes now sit in section 6.1.1). Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.1.1 and 3.5.1.2 (printed pages 70), 3.5.3.6 (page 90) and 6.1.1 with rules VR00010 and VR00020 (pages 834 to 835) support, in the record's order: the schema-level checks of structure, syntax, format, mandatory fields, business application header, file header and wrapper; unknown namespace or wrong network service being a technical failure; checking continuing so as to report as many errors as possible; the negative admi.007 carrying T2 codes; a file being split and each message validated separately; and a failed technical validation on receipt counting as a rejection. The sentence marked as inference on correcting and resending is not tested."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1.2.3.1 requirements RTGS.UR.HVP.PAYT.010.005 and 010.010 (printed pages 8 to 9) support a faulty message inside a file rejecting only that message while the others are processed, and the field-level and mandatory-field checks with a rejection notice carrying error codes to the sender."
+      }
+    ]
+  }
+}

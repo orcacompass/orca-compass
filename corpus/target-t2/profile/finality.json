@@ -1,0 +1,85 @@
+{
+  "uid": "target-t2:finality",
+  "id": "finality",
+  "rail": "target-t2",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is a T2 payment final, and can it be stopped before then?",
+  "statement": "A T2 payment becomes irrevocable at the moment the payer's account is debited, which is the point the Guideline fixes for the Settlement Finality Directive; since RTGS books debit and credit together, it is final for both banks at once. Until then a queued, warehoused or earmarked order can be revoked by its sender, except while an optimisation algorithm is working on it. Once it has settled nothing in T2 undoes it. For a settled customer or interbank credit transfer the sender can only ask, by a recall, for the money back; the receiving bank may refuse, and money that does come back travels as a new return payment. A settled direct debit or return cannot even be recalled. Liquidity transfers between a participant's own accounts are irrevocable and unconditional once booked. Indirect participants are recorded so that they can share the Directive's protection where national law extends it to them.",
+  "rules": [
+    "target-t2:rule.finality-irrevocable-when-the-account-is-debited",
+    "target-t2:rule.finality-only-unsettled-orders-can-be-revoked",
+    "target-t2:rule.finality-no-revocation-while-an-algorithm-runs",
+    "target-t2:rule.finality-settled-liquidity-transfers-are-unconditional",
+    "target-t2:rule.finality-indirect-participants-and-settlement-finality-protection"
+  ],
+  "exceptions": [
+    "Elsewhere in TARGET the moment differs: TIPS instant payments are irrevocable when the funds are reserved, orders under the RTGS ancillary system settlement procedures when T2 accepts them, and matched T2S transfers when matched; an ancillary system's own rules may set an earlier moment for its orders (Guideline (EU) 2022/912 Annex I Part I Article 18(1)(b) to (d) and 18(2)).",
+    "Whether an indirect participant is protected depends on each country's law implementing the Settlement Finality Directive, which was not read (T2 RTGS UDFS R2026.NOV section 3.3.1.5).",
+    "An immediate liquidity transfer parked in CLM before its settlement window opens can no longer be revoked, although it has not settled (T2 CLM UDFS R2026.NOV section 3.4.4.2.2)."
+  ],
+  "applies_to": "Euro payment orders (pacs.008, pacs.009, pacs.010, pacs.004) and liquidity transfers on RTGS dedicated cash accounts and main cash accounts in T2 under the harmonised conditions of Guideline (EU) 2022/912, Annex I; not TIPS, T2S or ancillary system settlement procedures",
+  "caveat": "Finality here is between the banks on their central bank accounts. When an end customer is credited, and any claim a customer has to recover a mistaken payment, depend on the banks' own terms and on the law outside T2 [Inference]. After settlement, T2 itself offers only the recall request and the return payment.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "target-t2:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sa-sarie:finality"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Part I Articles 3(1) and 18(1) to (3); Part III Article 12; Appendix I paragraph 9(h). T2 RTGS UDFS R2026.NOV sections 3.3.1.5, 3.5.3.8, 3.5.3.9.1 and 3.5.5.2.1. T2 CLM UDFS R2026.NOV sections 3.4.4.2.2 and 3.5.3. T2 RTGS URD R2026.NOV section 1.2.2 and requirement RTGS.UR.HVP.PAYT.070.100. All read 2026-10-24. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); Article 18(1)(a) and (3) are in the original wording. The UDFS edition cited describes release R2026.NOV (11 September 2026).",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 CLM UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part I Articles 3(1) and 18(1) to (3), Part III Article 12 and Appendix I paragraph 9(h) support, in the record's order: irrevocability at the debit of the payer's TARGET account for the Settlement Finality Directive purposes, with debit and credit both final; revocation of queued, warehoused or earmarked orders while no optimisation algorithm is running on them; the recall as a request to the paid bank, which may answer either way, a positive answer not itself returning funds; the different moments for TIPS instant payments, AS settlement orders and matched T2S transfers, and the earlier moment an AS may set by its own rules. The consolidated text was read from the Publications Office resolver because the EUR-Lex address returned an empty answer. The UDFS and Guideline are two documents of one authority, not two independent witnesses. National treatment of indirect participants is not addressed by this text."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.3.1.5 (printed page 27), 3.5.3.8 (pages 93 to 98), 3.5.3.9.1 (pages 99 to 100) and 3.5.5.2.1 (page 157) support, in the record's order: simultaneous settlement of debit and credit with immediate irrevocable posting; revocation only of queued, warehoused or earmarked orders, by camt.056; the settled customer or interbank credit transfer reachable only by a recall forwarded to the paid bank, which answers by camt.029 or by a payment return pacs.004; a settled pacs.010 or pacs.004 not forwarded and told it is final; the settled liquidity transfer being irrevocable and unconditional; and indirect participants recognised so they can use settlement finality protection where a country grants it. Both documents here belong to one authority, so they are not two independent witnesses. The record's wording that nothing else in T2 undoes a settled payment is read as the absence of any reversal function in the sections read."
+      },
+      {
+        "source": "target-t2:src.t2-clm-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 3.4.4.2.2 (printed page 66, note to Table 17) supports the exception that an immediate liquidity transfer parked in CLM before its settlement window opens can no longer be revoked. No other claim of the record rests on this document."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1.2.2 (printed page 7) and requirement RTGS.UR.HVP.PAYT.070.100 (page 19) support the claim that a booking made in RTGS is final, irrevocable and unconditional, and sections 1.4.2 to 1.4.3.5 (pages 27 to 29) support that a settled order can no longer be revoked, a request on it being forwarded as a recall except for a settled direct debit or return."
+      }
+    ]
+  }
+}

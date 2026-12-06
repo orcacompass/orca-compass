@@ -1,0 +1,127 @@
+{
+  "uid": "us-ach:R01",
+  "id": "R01",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Insufficient funds",
+  "group": "funds",
+  "summary": "The account is open and valid. The available balance did not cover the debit at the moment it was presented.",
+  "triggers": [
+    "Debit landed before an expected direct deposit posted",
+    "Month-end stacking of rent, auto, and card payments drained the balance",
+    "Receiver spent down between the day they authorized and the settlement date",
+    "Your debit window sits a day or two ahead of the receiver's pay cycle"
+  ],
+  "actions": [
+    "Retry, but wait for the receiver's funding pattern rather than retrying immediately",
+    "Look for accounts that return R01 on more than one cycle",
+    "[Inference] An account that returns R01 every cycle may be a debit-date timing problem rather than a collection problem, and letting the receiver choose the debit date may reduce repeat R01 returns; no source read says either or measures this",
+    "Track R01 as a share of volume. Plaid's code guide calls it the most common code for consumer ACH debits, and it counts toward the 15 percent overall return rate threshold"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Jefferson Bank's originator guide (March 2022, Reinitiation of ACH Entries) lets an entry returned for insufficient funds be reinitiated up to two times, so three presentments in total, within 180 days after the original entry's settlement date. The company name, company ID and amount must match the original, and the Company Entry Description field must read RETRY PYMT. The same guide's summary table states a single reinitiation, so confirm the limit against the current Nacha rules before relying on it. How reinitiated entries count in the return rate is not stated in the sources read."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any debit"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.reinitiation-after-funds-return"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R09"
+    }
+  ],
+  "basis": {
+    "sources": "First Hawaiian Bank and CBS Bank return code tables (definition and return window); Jefferson Bank Obligations of Originators, March 2022, Reinitiation of ACH Entries (reinitiation terms). Nacha Operating Rules not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Code definition is long-standing. Nacha dates the RETRY PYMT description, the identical-fields requirement and the explicit prohibition on other reinitiations to 2015-09-18 and describes them as clarifying an existing reinitiation rule, so the two-reinitiation and 180-day limits are not shown to start on that date. When those limits first applied was not found in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R01 row on page 1. Supports the meaning (the available balance does not cover the debit), the 2 banking day window, the any-debit scope, and the limit of two further reinitiations; the preface also allows reinitiation only for R01 and R09."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R01 row on page 1 and the banking day definition on page 1. Supports the meaning (the available balance is short of the debit), the 2 banking day window, and the scope of consumer or non-consumer debits."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the section on reinitiation of ACH entries and the returns summary. Supports reinitiation after insufficient funds up to two times within 180 days of the original settlement date, the identical company name, company ID and amount, and the RETRY PYMT description; the returns summary states a single reinitiation, which the record notes. Does not say how reinitiated entries count in the return rate."
+      },
+      {
+        "source": "us-ach:src.ach-return-codes-a-complete-guide-for-businesses",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the frequently asked questions and the R01 section. Supports the statement that R01 is the most common return code for consumer ACH debits, the 2 banking day window, and two re-presentments after the original return. Does not address the return rate threshold."
+      },
+      {
+        "source": "us-ach:src.nacha-how-to-calculate-administrative-or-overall-return-rate",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the 15.0 percent overall return rate level and that the overall measure takes in returns under every reason code, which includes R01. The administrative codes are a separate list that excludes R01."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page 2 supports the 2015-09-18 date for the reinitiation clarifications (identical company name, company ID and amount, and the RETRY PYMT description) and their framing as clarifying changes to an existing reinitiation rule. Page 1 supports the 15.0 percent overall level applying to debit entries returned for any reason."
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "uid": "target-t2:recall",
+  "id": "recall",
+  "rail": "target-t2",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a T2 payment be recalled after it has settled?",
+  "statement": "It can be asked for back, not taken back. For a settled customer or interbank credit transfer (pacs.008 or pacs.009) the payer's bank sends a camt.056 by A2A message, never through the GUI, and RTGS forwards it to the bank that was paid without checking that the payment exists, so the payment may be from an earlier business day. The paid bank decides outside T2: it can refuse or confirm in a camt.029, which RTGS hands back, or send the money with a payment return (pacs.004). A yes alone moves nothing; only the return does. RTGS does not track the case or link the return to the recall, and T2 sets no deadline for asking or answering [Unverified absence: none found in the texts read]; it only processes these messages while RTGS is open for payments. Settled direct debits (pacs.010) and returns (pacs.004) cannot be recalled at all: RTGS refuses the request without forwarding it. The same camt.056 sent while an order is still waiting revokes it instead.",
+  "rules": [
+    "target-t2:rule.recall-a-request-the-payee-is-free-to-refuse",
+    "target-t2:rule.recall-only-settled-credit-transfers-and-only-by-message",
+    "target-t2:rule.recall-rtgs-forwards-without-checking-or-tracking",
+    "target-t2:rule.recall-what-each-bank-hears-back",
+    "target-t2:rule.recall-only-while-rtgs-is-open-and-no-deadline",
+    "target-t2:rule.finality-only-unsettled-orders-can-be-revoked"
+  ],
+  "exceptions": [
+    "An order caught in a running optimisation algorithm cannot be revoked until the run ends; if it settles in the run, the request is refused (Guideline (EU) 2022/912 Annex I Appendix I paragraph 9(h)).",
+    "Any deadline, permitted reason or obligation to answer comes from the scheme or agreement the payment was made under; for euro credit transfers Orca holds the SEPA position on sepa-sct:recall [Inference].",
+    "A request about an order RTGS already rejected or revoked is denied with an error code, not forwarded (T2 RTGS URD R2026.NOV section 1.4.2)."
+  ],
+  "applies_to": "Recall requests (camt.056) on euro customer and interbank credit transfers settled on RTGS dedicated cash accounts in T2 under the harmonised conditions of Guideline (EU) 2022/912, Annex I; not TIPS, T2S, ancillary system settlement procedures or Danish krone",
+  "caveat": "A recall in T2 is a message between two banks. Whether an end customer can get a payment back, and from whom, is outside every T2 text read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "target-t2:return"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:recall"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Part III Article 12; Appendix I paragraph 9(h); Annex III definitions of payee and recall request. T2 RTGS UDFS R2026.NOV sections 3.5.3.8, 4.1.4, 4.1.5, 5.3.2.14 and 5.3.2.22 (printed pages 93 to 98, 240 to 247, 561 to 563 and 655 to 660). T2 RTGS URD R2026.NOV section 1.4 (printed pages 26 to 30). All read 2026-10-24. A rail fact is never above medium while it is a draft; the absence of a deadline is an absence in the texts read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); Part III Article 12 carries no amendment marker. The RTGS detail is cited from the R2026.NOV UDFS and URD.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part III Article 12, Appendix I paragraph 9(h) and the Annex III definitions of payee and recall request support, in the record's order: the RTGS DCA holder's recall request for a settled payment order, forwarded to the payee who may answer either way, with a positive answer not itself returning funds; and a request to revoke an order inside a running algorithm waiting until the run ends and being rejected if the order settled. Deadlines, permitted reasons and any duty to answer are not stated in these provisions, which matches the record's marked absence. Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.3.8 (printed pages 93 to 97), 5.3.2.14 (page 561) and 5.3.2.22 (pages 655 to 656) support, in the record's order: camt.056 as the recall message for settled pacs.008 and pacs.009 payments and not enterable through the GUI; forwarding to the counterparty with no check that the original payment exists, so it may be from an earlier day; the counterparty answering by camt.029 or by a pacs.004 return; RTGS handing the answer back; no check whether a recall preceded a return; a settled pacs.010 or pacs.004 not forwarded and the sender told the order is final; and the same camt.056 revoking an order still waiting. No deadline or time limit was found anywhere in these sections, consistent with the record's marked absence."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 1.4.2 and 1.4.3.1 to 1.4.3.6 (printed pages 27 to 30) support the processing of requests only while RTGS is open for payments, the denial with an error code for an order already rejected or revoked, the forwarding of a request on a settled or unfound payment (not for a direct debit or return), and the forwarding of the answer to the receiver named in it."
+      }
+    ]
+  }
+}

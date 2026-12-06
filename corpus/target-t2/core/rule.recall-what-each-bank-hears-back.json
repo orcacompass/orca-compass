@@ -1,0 +1,74 @@
+{
+  "uid": "target-t2:rule.recall-what-each-bank-hears-back",
+  "id": "rule.recall-what-each-bank-hears-back",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "What the requester and the payee each receive on a revocation or recall",
+  "statement": "The two banks learn the state of a request through different messages. RTGS tells the requester its own part of the outcome in a resolution of investigation (camt.029), whose status carries one of three RTGS confirmation codes: CNCL, FTNA or RJCR. Read against the flows, they match the three things RTGS can do [Inference: the UDFS lists the codes without pairing each to a case]. A revoked waiting order gets CNCL, and the sender of the original order is also sent a payment status report (pacs.002) announcing the revocation. A request passed on to the payee gets FTNA, sent only to a requester that subscribed to that notice. A refused request, whether for a validation error, an order already rejected or revoked, or a final direct debit or return, gets RJCR with error codes. The payee receives the request itself as a camt.056. If it replies with a camt.029, RTGS validates the reply, tells the payee by a receipt (camt.025) whether it was accepted, and when it is, forwards it to the requester. If the payee answers by returning the money, the requester receives the settled pacs.004 instead.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.8 (Tables 38 to 40), 4.1.4 (Tables 105 and 106), 4.1.5 (Tables 107 and 108), 5.3.2.14.1 to 5.3.2.14.3 and 5.3.2.22.1 (printed pages 93 to 98, 243 to 247, 561 to 563 and 655)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "sections 1.4.2 and 1.4.3.4 to 1.4.3.6 (printed pages 27 and 29 to 30)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:exc.revocation-of-unsettled-order"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:exc.negative-recall-answer"
+    }
+  ],
+  "basis": {
+    "sources": "T2 RTGS UDFS R2026.NOV: section 3.5.3.8 with Examples 1 to 3 and Tables 38 to 40 (optional camt.029 on forwarding; camt.025 to the payee on its rejection; camt.029 to the requester; camt.029 and pacs.002 on a successful revocation; pacs.004 forwarded to the requester, printed pages 93 to 98); 4.1.4.1 and 4.1.4.2 with Tables 105 and 106 (revocation execution notification by camt.029, revocation notification by pacs.002, rejection notification by camt.029, counterparty recall request notification by camt.029 subject to message subscription, pages 243 to 245); 4.1.5 with Tables 107 and 108 (validation of the payee's camt.029, camt.025 acceptance or rejection, forwarding by camt.029, pages 246 to 247); 5.3.2.14.1 to 5.3.2.14.3 (RTGS-generated confirmation codes CNCL, FTNA and RJCR, pages 561 to 563); 5.3.2.22.1 (camt.029 with error codes for a business validation error or a revocation of a settled pacs.004 or pacs.010, page 655). T2 RTGS URD R2026.NOV sections 1.4.2 and 1.4.3.4 to 1.4.3.6 (denial for an already rejected or revoked order; revocation notification to the original sender, pages 27 and 29 to 30). All read 2026-10-24.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The message detail is cited from the R2026.NOV UDFS (11 September 2026) and URD (10/09/2026); earlier releases were not read.",
+    "source_edition": "T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV section 3.5.3.8 with Tables 38 to 40 (printed pages 93 to 98), sections 4.1.4 and 4.1.5 with Tables 105 to 108 (pages 243 to 247), section 5.3.2.14 (pages 561 to 563) and 5.3.2.22.1 (page 655). Supports, in the record order: the camt.029 that RTGS itself generates carries one of three confirmation codes (CNCL, FTNA, RJCR); which code goes with which case is the drafter reading, since the UDFS lists the codes without a pairing; a revocation is reported to the requester by a camt.029 and by a pacs.002 revocation notification; a recall passed on is reported by an optional camt.029 that depends on message subscription; a request aimed at a final pacs.010 or pacs.004, or failing validation, is answered by a camt.029 with error codes; the payee receives the camt.056; the payee camt.029 is validated, answered to the payee by a camt.025 as accepted or rejected, and on acceptance forwarded to the requester; a pacs.004 sent in reply is settled and then forwarded to the requester."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS URD R2026.NOV sections 1.4.2 and 1.4.3.3 to 1.4.3.6 (printed pages 27 and 29 to 30). Supports: a request aimed at an order already rejected or revoked is denied with a reason code; on a successful revocation the requester gets an execution notice and the initial sender of the original order gets a revocation notice; a request for a settled order is forwarded to the receiver and the requester is told, except where the order is a direct debit or a payment return; the receiver answers with a return or a recall notification, which RTGS forwards."
+      }
+    ]
+  }
+}

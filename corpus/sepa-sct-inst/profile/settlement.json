@@ -1,0 +1,91 @@
+{
+  "uid": "sepa-sct-inst:settlement",
+  "id": "settlement",
+  "rail": "sepa-sct-inst",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does settlement work, when does it happen, and in what money?",
+  "statement": "SCT Inst turns the usual order around. No beneficiary PSP will hand a customer money it might not get, so the cover is arranged first: passing the transaction to its CSM is the originator PSP's authority for that CSM to hold funds against it. The receiving PSP gets its certainty when its own CSM passes the transaction on to it, in case it accepts; a rejection releases the reservation, and the originator PSP owes settlement only once a positive confirmation reaches it (EPC004-16 2025 v1.2, sections 1.4 and 4.3). The settling itself is still the CSM's job, and the scheme neither names the CSM nor times it. Everything is denominated in euro.",
+  "rules": [
+    "sepa-sct-inst:rule.settlement-cover-first-payment-second",
+    "sepa-sct-inst:rule.settlement-when-the-originator-psp-actually-owes-the-money",
+    "sepa-sct-inst:rule.settlement-settlement-certainty-is-an-obligation-of",
+    "sepa-sct-inst:rule.settlement-what-settlement-means-and-the-date-on-the",
+    "sepa-sct-inst:rule.settlement-the-clock-on-the-message-is-not-a-settlement",
+    "sepa-sct-inst:rule.settlement-the-scheme-names-no-csm-and-no-settlement-model",
+    "sepa-sct-inst:rule.settlement-which-days-count-and-where",
+    "sepa-sct-inst:rule.settlement-the-money",
+    "sepa-sct-inst:rule.settlement-the-full-amount-travels-and-charges-are-shared",
+    "sepa-sct-inst:rule.settlement-value-dating-at-the-receiving-end"
+  ],
+  "exceptions": [
+    "Cover can run out. Code AM23 is the reject for a transaction whose amount exceeds the settlement limit because the originator PSP has too few pre-funded settlement guarantees available for it (EPC059-18 v7.1, section 3). No figure for that cover appears in the documents read for this record, which is a dated observation (September 2026), not a claim about what is published elsewhere.",
+    "Participants, and groups of them, may hold settlement and value limits against each other through their CSMs, so long as the law allows it (EPC004-16 2025 v1.1, section 2.5).",
+    "An agent temporarily suspended from the system produces a rejection: AG10 for any agent in the chain, AG11 where it is the beneficiary PSP itself (EPC059-18 v7.0, section 3).",
+    "A positive confirmation arriving past the tenth second still means the payment worked, by which time the originator PSP has already released the amount it was holding. The rulebook treats that as a financial risk to the sending side and caps any claim at the transaction amount (EPC004-16 2025 v1.1, sections 4.2.3 D and 5.9.2 point 1).",
+    "One Participant may hold the originator PSP and beneficiary PSP roles in the same payment (EPC004-16 2025 v1.2, section 3.1). [Inference: where that happens there may be no inter-PSP settlement to do; the rulebook does not say so.]",
+    "Which CSMs reach each other, and whether the final leg lands in central bank money, is outside the rulebook. [Unverified: no CSM or Eurosystem documentation was read for this record.]"
+  ],
+  "applies_to": "the inter-PSP leg of a SEPA Instant Credit Transfer, between the originator PSP and the beneficiary PSP, through whichever CSMs those Participants use",
+  "caveat": "Settlement certainty and settlement are not the same event. The beneficiary PSP pays its customer against certainty, arranged in advance by reservation at the originator PSP's CSM, not against money that has already moved. An agent reasoning about counterparty risk on this rail should look at the CSM's prefunding arrangement; no figure for it appears in the documents read for this record.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:participants"
+    }
+  ],
+  "basis": {
+    "sources": "EPC004-16 SEPA Instant Credit Transfer Scheme Rulebook 2025 version 1.1 (effective 2025-10-05, marked Public), read for this record: sections 2.4, 2.5, 3.1, 3.2, 3.3, 4.2.1, 4.2.2, 4.2.3 A and D, 4.2.4, 4.3 principles 1 to 3, 4.6.1 (AT-T051, AT-T056), 5.7 points 7 and 9, 5.8 point 7, 5.9.2 point 1, chapter 7 (Settlement, Banking Business Day, Reservation of the Amount). EPC059-18 v7.0 (2025-10-05), section 3, for AM23, AG10 and AG11. Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886, Articles 5a(3), 5a(4)(d) and 5b(1), and Directive (EU) 2015/2366 consolidated 2024-04-08, Article 81, read on EUR-Lex.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT Inst rulebook was issued and took effect on 2025-10-05. Annex IV to that edition records that the Time Stamp must now include milliseconds, and that the Banking Business Day definition changed TARGET2 into T2. The upfront settlement certainty model is older than this edition; the date it first took effect is [Unverified] because earlier editions were not read. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC004-16 SCT Inst Scheme Rulebook 2025 version 1.2 (2026-09-30); EPC059-18 v7.1 (2026-09-30); Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886; Directive (EU) 2015/2366 consolidated 2024-04-08",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the three settlement-certainty principles and cover-before-payment model (4.3), that the originator PSP's payment duty bites only on positive confirmation (4.3 principle 3, 4.2.3 D), the originator PSP's settlement-certainty contracting duty in obligation 7 and 9 (5.7) and the parallel beneficiary PSP duty (5.8 point 7), the Settlement glossary entry and AT-T051/AT-T056 attributes including that AT-T056 is a time-of-receipt stamp and not a settlement date (chapter 7, 4.6.1), the scheme naming no CSM or settlement model (3.1, 3.3), no business day or cut-off in the payment flow versus banking business days on Recall/RFRO (4.2.2, chapter 7), and the AM23, AG10 and AG11 reason codes against EPC059-18 v7.0 section 3. Does not independently confirm Regulation 260/2012 Article 5a(3)(c), 5a(4)(d) or 5b(1) as amended by 2024/886, or Directive 2015/2366 Article 81(1); EUR-Lex remains unreachable."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read sections 1.4, 2.4, 2.5, 3.1, 3.3, 4.2.3 D, 4.3 principles 1 to 3 and 5.9.2 point 1, and the chapter 7 entry for Settlement. Supports the statement: cover is arranged first when the originator PSP passes the transaction to its CSM, the beneficiary PSP's certainty arrives when its CSM passes the transaction on, a rejection releases the reservation, the originator PSP's settlement duty bites only on a positive confirmation, settlement and clearing are left to CSMs the scheme does not name or time, and euro as the transaction currency. Supports the exceptions: settlement and value limits between Participants (2.5), the late-success risk and the cap at the transaction amount (4.2.3 D, 5.9.2), and that one Participant can hold both PSP roles in a payment (3.1), which the record rightly marks as an inference for the settlement consequence."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read section 3, the AM23, AG10 and AG11 entries. Supports the exceptions: AM23 for a transaction above the settlement limit because the originator PSP lacks pre-funded settlement guarantees, AG10 for a suspended agent anywhere in the chain when it cannot be told whether it is the beneficiary PSP, and AG11 for a suspended beneficiary PSP. The document carries no figure for the cover, which supports the dated observation. Compared with v7.0 these entries are unchanged, so the v7.0 citation in the record still holds."
+      }
+    ]
+  }
+}

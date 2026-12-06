@@ -1,0 +1,87 @@
+{
+  "uid": "paypal-dispute:PROBLEM_WITH_REMITTANCE",
+  "id": "PROBLEM_WITH_REMITTANCE",
+  "rail": "paypal-dispute",
+  "class": "ReasonCode",
+  "name": "Problem with remittance",
+  "group": "administrative",
+  "summary": "PayPal's specification defines this value only as a problem with the remittance, and its developer guide on dispute reasons leaves it out entirely. The most likely meaning is a Remittance Transfer Error under the US agreement: a consumer's personal cross-border Send Money payment of 15 US dollars or more, received in a PayPal account abroad, where the sender was overcharged, the recipient got less than the receipt showed, the money arrived late or not at all, or PayPal made a calculation error [Inference: PayPal does not link the value to that section]. If so, the case sits between the sender and PayPal, with PayPal investigating, rather than between a buyer and a merchant.",
+  "triggers": [
+    "Sender of a personal cross-border payment says the recipient received less than the receipt promised [Inference]",
+    "Funds reached the recipient after the availability date on the receipt, or never arrived [Inference]",
+    "Sender was charged more than the receipt total, or PayPal miscalculated the amount received [Inference]"
+  ],
+  "actions": [
+    "Treat any meaning beyond PayPal's one-line definition as unconfirmed",
+    "Check dispute_channel and the transaction type: a checkout payment to a merchant is not a Remittance Transfer under the US agreement",
+    "Where evidence is asked for, the evidence types PayPal accepts generally (a refund identifier as PROOF_OF_REFUND, or notes and documents as OTHER) are the fallback; the guide gives none for this reason [Inference]",
+    "Answer by any response due date PayPal sets on the dispute"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "If the case runs as a Remittance Transfer Error, PayPal investigates and corrects; the sender may ask for the documents PayPal relied on [Inference on the mapping]. If it runs as a merchant dispute, a seller that loses PayPal's decision may appeal through PRE_ARBITRATION and then ARBITRATION within the appeal period PayPal sets."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Uncertain. If the inferred mapping holds: personal PayPal accounts under the US User Agreement sending money abroad by Send Money for personal purposes"
+  },
+  "caveat": "Low confidence. PayPal gives this value a one-line meaning in the specification and no section in its developer guide on dispute reasons, and no agreement read names it. The link to the US agreement's Remittance Transfer Errors section and the administrative group are both inferences. Errors caused by extraordinary circumstances, fraud screening or sanctions requirements, and changes the recipient asked for, are outside the remittance error right.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.sender-reports-a-remittance-transfer-error"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.paypal-decides-a-remittance-error-and-corrects-it"
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.sender-personal-account",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.paypal",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.remittance-error-report-180-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.remittance-error-decision-90-days"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:OTHER"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0), schema dispute_reason and its one-line description; Disputes v1 schema served at developer.paypal.com, Disputes 1.12, same value; PayPal developer guide, Dispute reasons and evidence (https://developer.paypal.com/disputes/reasons-evidence.md, undated), which has sections for nine values and none for this one; PayPal User Agreement (US), last updated 2026-09-14 (https://www.paypal.com/us/legalhub/paypal/useragreement-full), Remittance Transfer Errors. Nothing is quoted. Low because the meaning beyond PayPal's one line and the mapping to the remittance section are inferred.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2026-04-07",
+    "effective_to": null,
+    "effective_note": "Dated from the last push to PayPal's specification repository (2026-04-07), which holds Disputes 1.11; the served 1.12 has the same value. The remittance rules come from the US User Agreement last updated 2026-09-14. The date the value first took effect is unknown.",
+    "source_edition": "Disputes 1.11 (1.12 served); PayPal User Agreement (US) 2026-09-14; developer guide as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

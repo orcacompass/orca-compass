@@ -1,0 +1,75 @@
+{
+  "uid": "bancontact:rule.card-payments-no-chargeback-per-processors",
+  "id": "rule.card-payments-no-chargeback-per-processors",
+  "rail": "bancontact",
+  "class": "Rule",
+  "name": "Processors: Bancontact card and app payments have no chargebacks",
+  "statement": "Two processors that acquire Bancontact online say it has no dispute path that ends in a chargeback: Stripe lists dispute support as no and explains that the payer authenticates with the bank, and Adyen's feature table marks chargebacks as not supported for Bancontact card and Bancontact mobile payments. Neither is the scheme's own text, which is not public; nothing read covers card payments at a terminal. The operator's own merchant terms say the same for the Bancontact leg of Bancontact Pro.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.stripe-bancontact",
+      "section": "payment method properties; Disputes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.adyen-bancontact-card",
+      "section": "feature table, Chargebacks column"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.card-online"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.mobile-p2m"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:rule.bancontact-leg-no-chargeback"
+    }
+  ],
+  "basis": {
+    "sources": "Stripe Docs, Bancontact payments; Adyen Docs, Bancontact card; both read 2026-09-19. Two processors on different hosts, each describing its own integration. Whether the scheme rules provide any chargeback or dispute right for in-store card payments is [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the processors' pages carry no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from processors' documentation pages, which describe their own integrations and carry no date. The Bancontact scheme rules are not public, so the record carries primary_not_public and needs two independent sources on different hosts before it can be corroborated.",
+    "source_edition": "Stripe Docs, Bancontact payments, live page read 2026-09-19; Adyen Docs, Bancontact card, live page read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "bancontact:src.stripe-bancontact",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Disputes section and capabilities list of the Stripe Bancontact page, read 2026-10-21. Supports Stripe's half of the statement: disputes are marked unsupported, the customer authenticates directly with the bank, customers cannot file a chargeback through their bank, and the bank sends them back to the merchant. It covers online payments by card or app only, not terminals."
+      },
+      {
+        "source": "bancontact:src.adyen-bancontact-card",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Feature table of the Adyen Bancontact card page, read 2026-10-21. Supports Adyen's half of the statement for card payments online: the chargebacks column is marked unsupported. The page says nothing about terminal payments."
+      },
+      {
+        "source": "bancontact:src.adyen-docs-bancontact-mobile",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Feature table of the Adyen Bancontact mobile page, read 2026-10-21. Supports Adyen's half of the statement for app (mobile) payments online: the chargebacks column is marked unsupported."
+      },
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 1 (Chargeback definition) and article 8 of the 2026-03-01 edition. Supports the closing sentence of the statement: for the Bancontact leg of Bancontact Pro the terms rule out a chargeback, and only Wero payments can be charged back. The terms say nothing on card payments at a terminal or on the processors' integrations."
+      }
+    ]
+  }
+}

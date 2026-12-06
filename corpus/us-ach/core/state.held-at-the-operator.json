@@ -1,0 +1,55 @@
+{
+  "uid": "us-ach:state.held-at-the-operator",
+  "id": "state.held-at-the-operator",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Held at the operator, waiting on the sending bank",
+  "summary": "The operator has the file and will not carry it forward until the sending side says to. Two routes reach this condition. A Reserve Bank has told the sending bank it is holding what looks like a duplicate file, or another problem with it, and will not process it unheard from; or the FedACH Risk Origination Monitoring Service has stopped a batch that crossed a dollar threshold the ODFI itself set, and only the ODFI can let it go. Waiting here costs the payment its day: a batch let go after the last same day deadline settles on the next business day, and a batch nobody answers for takes whatever end of day default the ODFI chose. Both Rules behind this state are the Federal Reserve's, so Orca cannot say whether the private operator holds a file the same way.",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": "The sending bank is the party the sources say is told: Operating Circular 4 (paragraphs 3.5 and 6.3) has the Reserve Bank notify the sending bank of a suspected duplicate or other problem and hold the file for the sending bank or its agent, and the Risk Origination Monitoring Service leaves a batch pending for the ODFI to review and release. Whether anyone else, such as the Originator or Receiver, can see the hold or the delay is not stated by any source read [Unverified]",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "us-ach:state.awaiting-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.messages-a-suspected-duplicate-file-waits-for-the-sender",
+      "note": "the operator's own query holds the file"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.same-day-risk-pended-batches",
+      "note": "the ODFI's monitoring service holds the batch, and what a late release costs"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened for this record. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] Two Rules, one about a Reserve Bank waiting on the sending bank and one about a batch pended by the FedACH Risk Origination Monitoring Service, describe the same condition from two directions: the operator holds the payment and the sending side has to act.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known.",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Paragraphs 3.5 and 6.3 support the first route: a Reserve Bank notifies the sending bank of a suspected duplicate or other problem and does not process the file without approval from the sending bank or its agent. Appendix E paragraphs 4.3 to 4.6 support the second route: a pended batch is released or rejected by an authorised contact of the bank using the service, a same day batch not released by the final same day deadline does not settle that day, and the bank's chosen end of day default applies otherwise. Nothing read says who besides the sending bank can see the hold."
+      },
+      {
+        "source": "us-ach:src.frb-same-day-ach-faq",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Risk Origination Monitoring question supports the second route: the ODFI sets dollar thresholds, a batch over them is pended for the ODFI to release, release after the last same day deadline gives next business day settlement, and an unreleased batch follows the ODFI's end of day default."
+      }
+    ]
+  }
+}

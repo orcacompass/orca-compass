@@ -1,0 +1,58 @@
+{
+  "uid": "ca-acss:exc.return",
+  "id": "exc.return",
+  "rail": "ca-acss",
+  "class": "Exception",
+  "name": "Return",
+  "summary": "An institution that cannot post an item, or whose customer refuses it, sends it back through the clearing as a type I or J record (or an ISO payment return).",
+  "money_moves": true,
+  "outcome": "The item goes back to the institution that sent it with a Standard 007 reason code, and the return settles, reversing the original's value.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ca-acss:role.payors-institution"
+    },
+    {
+      "type": "initiated_by",
+      "to": "ca-acss:role.institution-the-item-was-addressed-to"
+    },
+    {
+      "type": "initiated_by",
+      "to": "ca-acss:role.account-holders-institution"
+    }
+  ],
+  "basis": {
+    "sources": "Written by the 2026-09 Orca Core migration from the ca-acss records whose lines name this path; no source was opened for this record. [Unverified]",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "Payments Canada Rules F1 and H1 as amended in force 2026-07-27; Standard 007 amendment 10, in force 2026-07-03",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Part III supports an unposted, dishonoured or refused transaction being returned to the originating direct clearer with a Standard 007 code, and Part V ACSS Entries includes record types I and J in settlement entries, which supports the return settling. The statement that it reverses the original's value is a reading of those entries."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Section C describes record type I as the returning institution's return of credit-side records and type J as its return of debit-side records, and Section D says they carry a 900-series reason code. Supports the type I or J wording."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-iso-aft-usage-guidelines-part-c",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "The guideline is the ISO payment return for AFT, a restricted pacs.004.001.06 carrying the Payments Canada return reason code. Supports the ISO payment return wording."
+      }
+    ]
+  }
+}

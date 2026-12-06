@@ -1,0 +1,47 @@
+{
+  "uid": "apple-pay:rule.merchant-verifies-then-processes",
+  "id": "rule.merchant-verifies-then-processes",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "The merchant checks the transaction details, then either processes or ignores it",
+  "statement": "After decryption the merchant checks the payment against what it knows about the request: that the currency code matches the currency of the original payment request, that the transaction amount matches the total charge, and that the application data field matches the hash of the data the original request used and that the data is right, for instance that an order number in it is the order the payment is being applied to. If the signature is valid, the hash values match and the merchant's own validation passes, it uses the decrypted payment data to process the payment. Otherwise it ignores the transaction. The same instruction closes the signature step: where the signature is invalid or a hash does not match, ignore the transaction.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "steps 1, 6 and 7"
+    },
+    {
+      "type": "binds",
+      "to": "apple-pay:role.merchant"
+    },
+    {
+      "type": "part_of",
+      "to": "apple-pay:exc.merchant-ignores-the-transaction"
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, steps 1, 6 and 7, read in full 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The reference carries no date or version, so when this text took effect cannot be given [Unverified].",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read steps 6 and 7 and the note closing step 1 from the live documentation data (identical to the copy saved 2026-09-20). Supports, in the record's order: after decryption the currency code must match that of the original payment request, the transaction amount must be correct against the total charge, and the application data must match the hash of the data the original request used, with the example of an order number belonging to the order being paid; if the signature is valid, the hashes match and the transaction validation passes, the decrypted data is used to process the payment, otherwise the transaction is ignored; the same ignore instruction follows an invalid signature or a mismatched hash in step 1."
+      }
+    ]
+  }
+}

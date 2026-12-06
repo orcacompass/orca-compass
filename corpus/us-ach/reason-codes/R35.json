@@ -1,0 +1,97 @@
+{
+  "uid": "us-ach:R35",
+  "id": "R35",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Return of improper debit entry",
+  "group": "administrative",
+  "summary": "A debit was sent where debits are not permitted: to a loan account, or as a CIE entry, other than a reversal.",
+  "triggers": [
+    "Debit to a loan account instead of a checking or savings account",
+    "Debit sent under the CIE SEC code, which carries credits only",
+    "Transaction code for a loan account used on a debit"
+  ],
+  "actions": [
+    "Check the transaction code and account type captured for this receiver",
+    "Obtain a debitable account from the receiver if you still need to collect",
+    "Fix SEC code selection so CIE is never used for debits"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend to the same account. Obtain an eligible account and correct the transaction code first."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "debits to loan accounts; CIE debits; reversals excepted"
+  },
+  "caveat": "Public bank guides list R35 among ACH Operator returns. [Unverified] whether RDFIs may also use it. Operator returns are generated before the entry reaches the receiving institution, so the receiver never saw it. Nacha's public overall rate methodology says all return reason codes count; whether operator-generated returns are included in practice is [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.ach-operator",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-operator-reject",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R20"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions and ACH record format specifications (not consulted); public bank quick reference guide (cbsbank.com, ACH Return Reason Codes and Time Frames, secondary), ACH Operator rejects section.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this entry.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the ACH Operator rejects section and the R35 row. Supports the meaning (debits barred for CIE entries and for loan accounts, reversals excepted), the three triggers, that the code sits among the Operator-only codes, and that a rejected entry never reached the receiving institution and must be originated again. Does not state when an Operator reject reaches the originator; the timing comes from the Commerce Bank table."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R35 row. Supports the meaning (debits barred for CIE entries and loan accounts, reversals excepted), scope of consumer and non-consumer entries, and the timing: the reject comes back in the Operator's next file delivery after processing, not on a banking-day count."
+      },
+      {
+        "source": "us-ach:src.nacha-how-to-calculate-administrative-or-overall-return-rate",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the one-page sheet. Supports the caveat that the overall rate counts every return reason code. Silent on whether an Operator-side reject is counted in practice, which the record already marks unverified."
+      }
+    ]
+  }
+}

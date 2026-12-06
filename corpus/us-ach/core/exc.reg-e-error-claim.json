@@ -1,0 +1,57 @@
+{
+  "uid": "us-ach:exc.reg-e-error-claim",
+  "id": "exc.reg-e-error-claim",
+  "rail": "us-ach",
+  "class": "Exception",
+  "name": "Regulation E error claim",
+  "summary": "A consumer tells their own bank that an electronic transfer, such as an ACH debit, was unauthorized or wrong. The bank investigates and decides whether an error occurred, on the Regulation E clock, whatever the ACH return windows say.",
+  "money_moves": true,
+  "outcome": "An error found: the bank corrects it and recredits the consumer, and may then recover through an ACH return or a warranty claim. No error: any provisional credit is reversed after notice.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.receiver"
+    },
+    {
+      "type": "decided_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.reg-e-12-cfr-1005",
+      "section": "1005.11"
+    },
+    {
+      "type": "enters",
+      "to": "us-ach:state.recredited-under-regulation-e"
+    }
+  ],
+  "basis": {
+    "sources": "Written for the 2026-09 Orca Core migration from the us-ach consumer-law, refund and decision-points facts, which cite 12 CFR 1005.11 as read 2026-09-17.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified. Pending and not adopted: in its request for information and comment on first-party fraud topics (comment period open to 11 December 2026), Nacha proposes that from 2027-06-18 the Nacha rules' duty to recredit a consumer promptly after a Written Statement of Unauthorized Debit would not run ahead of the point at which Regulation E requires a provisional credit, tying the network recredit to the Regulation E clock this claim runs on, while Nacha states that the return deadline and recrediting before the return stay as they are [Unverified until adopted].",
+    "source_edition": "12 CFR 1005 as on eCFR 2026-09-17",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.reg-e-12-cfr-1005",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Sections 1005.2(b) and (e), 1005.3(a) and (b)(1), and 1005.11(a) to (d) read from the eCFR text current at 2026-10-21. Supports a consumer (a natural person) notifying their own financial institution of an unauthorized or incorrect electronic fund transfer, ACH debits falling in the covered class of direct withdrawals, the institution investigating and deciding whether an error occurred on the section 1005.11 timetable, correcting a confirmed error and returning provisional credit only after notice when it finds none. It does not address recovery from the ODFI, which rests on the Nacha warranty rule page."
+      },
+      {
+        "source": "us-ach:src.nacha-limitation-on-warranty-claims",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rule page read in full, including its FAQ answers. Supports a consumer unauthorized debit being returnable by the RDFI inside the network window or claimed against the ODFI authorization warranty, the RDFI error-resolution and recredit duties to its account holder staying governed by Regulation E and its own agreements and not changed by the ACH time limits, and RDFIs generally still being able to recover what they must pay consumers under Regulation E. The rule page is about the claim windows, not the Regulation E timetable, which rests on the eCFR text."
+      }
+    ]
+  }
+}

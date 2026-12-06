@@ -1,0 +1,67 @@
+{
+  "uid": "paypal:rule.external-window-for-not-as-described-unsourced",
+  "id": "rule.external-window-for-not-as-described-unsourced",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "Chargeback or bank reversal for goods not as described: the card network sets chargeback timelines, no source read states who sets a bank reversal's",
+  "statement": "For a chargeback the card network sets the dispute rules and timelines, not PayPal. For a bank reversal, no source read states who sets the timing [Unverified]; Purchase Protection mentions only the card issuer's own filing deadline",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-disputes-openapi-1-11",
+      "section": "schema dispute_channel"
+    },
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-developer-guide-disputes-overview",
+      "section": "Parties involved in dispute management (undated, read 2026-10-08)"
+    },
+    {
+      "type": "part_of",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "binds",
+      "to": "paypal:role.card-issuer-or-buyers-bank"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:rule.return-card-chargeback"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the published deadline row of paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED by the 2026-09 Orca Core migration; the claim and its wording are the row's, which cites schema dispute_channel of the PayPal Disputes OpenAPI specification, customer_disputes_v1.json, Disputes 1.11. Added by the migration from the row's own words, and unchecked: the part_of and binds links, which name the path and the party the row names and the see_also links to Rules on the same provision.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-01-26",
+    "effective_to": null,
+    "effective_note": "Split out of the deadline rows of the paypal-dispute codes by the 2026-09 Orca Core migration; no rule change identified. effective_since is the codes'.",
+    "source_edition": "Disputes 1.11 (1.12 served); Purchase Protection and Seller Protection (US) 2026-01-26; PayPal User Agreement (US) 2026-09-14",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Parties involved in dispute management supports the first sentence: the card network sets dispute resolution rules and timelines, so a chargeback's timing is not PayPal's to set. The guide says nothing on who sets the timing of a bank reversal, so the marked statement that no source read states it is honest on that half."
+      },
+      {
+        "source": "paypal:src.paypal-purchase-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Dispute with PayPal or Your Card Issuer supports the closing remark: the only issuer timing the page mentions is the card issuer's own deadline for filing a dispute, in the passage on PayPal reimbursing a buyer whose recovery shrinks because PayPal decided late. The page states no timing for a bank reversal."
+      },
+      {
+        "source": "paypal:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The dispute channel schema supports only the framing: the EXTERNAL value marks a dispute the customer raised with a card issuer or bank. It says nothing about timing, so it supports no part of the timing claim."
+      }
+    ]
+  }
+}

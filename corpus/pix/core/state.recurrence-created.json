@@ -1,0 +1,66 @@
+{
+  "uid": "pix:state.recurrence-created",
+  "id": "state.recurrence-created",
+  "rail": "pix",
+  "class": "LifecycleState",
+  "name": "Pix Automatico recurrence: created",
+  "summary": "The business has created the recurrence at its bank and the payer has not yet authorised it. In journey 1 a confirmation request is on its way to, or waiting at, the payer's bank; in journeys 2 to 4 it waits behind a QR code. On the messages it is pending (PDNG).",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": "API Pix recurrence status CRIADA; pain.012 MandateStatus PDNG; the payer sees it under Pending authorisations in journey 1",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "pix:state.recurrence-approved"
+    },
+    {
+      "type": "precedes",
+      "to": "pix:state.recurrence-rejected"
+    },
+    {
+      "type": "precedes",
+      "to": "pix:state.recurrence-cancelled"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-four-journeys-to-an-authorisation"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-a-pending-request-lapses-after-30-days"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "Annex I section 5.1 item VII, and Annex IV sections 2.1.4 and 2.1.6"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 Annex I section 5.1 item VII and Annex IV section 2.1, read 2026-09-22. The message statuses that match (PDNG, CFDB, CCLD) are in the pain.012 domain table of spi.5.12.1.zip, read the same day.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The states are the API Pix states the Manual de Padroes para Iniciacao do Pix defines for the recurrence object.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19; SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 2.10.0 read on 2026-10-19. Annex I section 5.1 item VII supports that the created status marks a recurrence the receiving user created, with the payer's acceptance still to come (accepted is a separate status). Annex IV sections 2.2 and 4 together with Annex V section 3.2 support the journey 1 claim: the confirmation request (pain.009) goes from the receiving PSP to the payer's PSP, and the pain.012 answer carries the pending status PDNG, a value exclusive to journey 1. Annex IV section 4.4 supports that journeys 2, 3 and 4 use a composed QR code, so the pending recurrence waits behind a QR code there."
+      },
+      {
+        "source": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 7.3 of December 2025, chapter 15 (Pix Automatico), pages 83 and 85, read on 2026-10-19. Supports the record's statement of what the payer sees: the payer PSP's Pix Automatico menu must hold a pending authorisations item for authorisations still awaiting the payer's confirmation, and in journey 1 the payer is told to confirm there and the list shows requests not yet confirmed. Says nothing about the other claims of the record, which rest on the Pix Initiation Standards Manual."
+      }
+    ]
+  }
+}

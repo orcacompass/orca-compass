@@ -1,0 +1,102 @@
+{
+  "uid": "us-ach:R21",
+  "id": "R21",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Invalid company identification",
+  "group": "administrative",
+  "summary": "The identification number carried in the company identification field is not valid for the entry as presented.",
+  "triggers": [
+    "The receiving bank judged the value in the company identification field not valid; the CBS Bank guide gives no test for what makes it invalid [Unverified]",
+    "[Inference] The value differs from the one your ODFI holds for you; no source read says what the receiving bank checks it against",
+    "[Inference] A change of legal entity, EIN, or company name was not carried into the origination profile; no source read ties such changes to R21",
+    "[Inference] A batch header was set up wrongly after a platform migration or a new origination setup; no source read names this as a cause",
+    "[Inference] On a customer-initiated entry (CIE), the identification presented is not the one the biller expects; the CBS Bank guide says only that R21 is generally used on CIE"
+  ],
+  "actions": [
+    "Look at the whole batch, not the single entry. [Inference] The identification value sits in the batch header, so a wrong value would affect every entry that carries it; no source read says how often R21 arrives alone",
+    "Verify the company identification value against what your ODFI has registered for you",
+    "[Inference] A recent change to entity, EIN, or DBA is worth checking against the origination profile; no source read says such changes cause R21",
+    "Review batch header configuration in your origination platform, particularly after a migration"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not retry until the identification value is corrected with your ODFI. The same header produces the same return."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "non_consumer",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "non-consumer accounts; generally CIE"
+  },
+  "caveat": "The CBS Bank guide lists R21 as a non-consumer return and says it is generally used on customer-initiated entries (CIE); the guides read say nothing more about its scope or how often it appears. [Inference] Confirm the specific cause with your ODFI rather than assuming.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    }
+  ],
+  "basis": {
+    "sources": "First Hawaiian Bank and CBS Bank return code tables (definition, entry-type remark and return window). Nacha Operating Rules not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this entry.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22. Supports the meaning, the remark on general use with CIE and the 2 banking day window. This table lists no entry type column, so non-consumer scope rests on the CBS Bank guide alone."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 3 R21 row read 2026-10-22 supports four claims: the meaning, non-consumer entry type, the CIE remark (stated as general use, not exclusive) and the 2 banking day window from the guide's own key. It gives no test for what makes the number invalid, which the record's first trigger says. The record's other triggers are marked Inference and are not sourced."
+      },
+      {
+        "source": "us-ach:src.nacha-how-to-calculate-administrative-or-overall-return-rate",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22. Supports the counts_toward link to the overall return rate: the overall level takes in all return reason codes, so R21 on a debit counts. The sheet does not list R21 by name and says nothing of its meaning or window."
+      }
+    ]
+  }
+}

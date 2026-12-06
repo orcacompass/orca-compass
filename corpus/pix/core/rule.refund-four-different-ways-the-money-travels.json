@@ -1,0 +1,41 @@
+{
+  "uid": "pix:rule.refund-four-different-ways-the-money-travels",
+  "id": "rule.refund-four-different-ways-the-money-travels",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Four different ways the money travels",
+  "statement": "The route depends on where in the chain the money sits. Straight from the account that received the disputed payment, it goes back as a pacs.004 tagged FR01, unless what was disputed was itself a return, in which case it is a pacs.008 with the original two parties swapped. From an account further down the chain, the bank debits its customer and sends a pacs.008 in its own name, tagged IPRT. For a botched Pix Automatico, a pacs.008 tagged REFU addressed to the payer's bank by its CNPJ. For an operational failure, a pacs.004 tagged BE08.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-operacional-dict-8-5",
+      "section": "sections 20.1.6 and 17.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+      "section": "PACS004.xlsx domain table for BE08 and FR01"
+    },
+    {
+      "type": "part_of",
+      "to": "pix:exc.med"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of pix:refund by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from. Confidence is medium, not high: on 2026-09-29 step 10 of scripts/migrate.mjs removed the check it had carried over from pix:refund, because that check's note does not name the Pix Automatico REFU route, and the FR01 and BE08 tags rest on the message definitions, which no check records.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-01",
+    "effective_to": null,
+    "effective_note": "Split out of pix:refund by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Manual Operacional do DICT version 8.5, effective 2026-09-01 and 2026-10-26; Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41; SPI catalog 5.12.1 dated 2026-03-27",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "uid": "uk-chaps:messages",
+  "id": "messages",
+  "rail": "uk-chaps",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What does a CHAPS payment look like on the wire, and what codes come back?",
+  "statement": "CHAPS has carried ISO 20022 messages over Swift's InterAct service since 19 June 2023, replacing the older MT format, with the Bank copied on each message. A customer payment is a pacs.008 (version 001.08), a payment between banks is a pacs.009 (001.08) in a core and a cover form, a return is a pacs.004 (001.09), a status report is a pacs.002 (001.10), and reporting and liquidity messages are camt and admi types, with a standalone header (head.001.001.02). Since 1 May 2025 purpose codes and legal entity identifiers are mandatory on payments between financial institutions and purpose codes on property payments. The Bank deferred its entire November 2026 message release on 27 August 2026 and expects the changes in November 2027, subject to confirmation, so the planned camt.056 cancellation request, the CLRG code on pacs.004 and the rejection of unstructured addresses are planned and deferred, not in force. The schemas and Technical Guidance, which hold the fixed status reason list and the detail of returns, are on Swift MyStandards, which Orca did not open (observation of Orca's own access, 2026-10-31), so Orca holds no CHAPS reject or return code and names none.",
+  "rules": [
+    "uk-chaps:rule.messages-iso-20022-over-swift-interact-since-june-2023",
+    "uk-chaps:rule.messages-customer-payments-are-pacs-008-bank-payments-pacs-009-returns-pacs-004",
+    "uk-chaps:rule.messages-status-reporting-and-liquidity-messages",
+    "uk-chaps:rule.messages-purpose-codes-and-leis-mandatory-since-may-2025",
+    "uk-chaps:rule.messages-structured-remittance-and-unstructured-address-changes-are-not-yet-mandated",
+    "uk-chaps:rule.messages-the-november-2026-release-is-deferred",
+    "uk-chaps:rule.messages-schemas-guidance-and-status-reason-list-sit-behind-a-login",
+    "uk-chaps:rule.messages-schema-changes-follow-an-annual-cycle-ending-in-november"
+  ],
+  "exceptions": [
+    "Contingency Transfers that cannot go over Swift (a written instruction, a manual Party To Party Transfer in BERTI, the CBCA route or the 4S spreadsheet) are not Swift payment messages but are still Payments under the Reference Manual (RM glossary, Contingency Transfer, Payment).",
+    "Annual releases can be deferred in whole: the November 2026 release was (Bank news, 27 August 2026)."
+  ],
+  "applies_to": "CHAPS payments and their supporting messages between Direct Participants; indirect participants reach the messages through their provider",
+  "caveat": "The Technical Guidance, schemas and the CHAPS status reason list are on MyStandards, and the Operational Reference Manual is a separate document; Orca read neither (2026-10-31), so field-level detail, the timing of returns and any reject or return codes are a declared gap. The Handbook was last updated on 24 October 2024 and several of its dates have been overtaken by the Bank's ISO 20022 page of 27 August 2026; where they differ this record follows the page. Whether the November 2025 structured remittance plan took effect is not stated in anything read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:return"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-chaps:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-chaps:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-chaps:finality"
+    }
+  ],
+  "basis": {
+    "sources": "Bank of England ISO 20022 Handbook (last updated 24 October 2024) sections 2 to 5; Bank of England ISO 20022 page (last updated 27 August 2026); Bank of England news of 27 August 2026; ISO 20022 Change Management, November 2026: CHAPS DPs (planned changes as at 19 December 2025) pages 2, 20 to 22, 24 and Annex B; CHAPS Reference Manual (30 June 2026) sections 9.1, 19.8 to 19.11 and glossary. Every detail line is a Rule citing its own sections, read 2026-10-31. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-30",
+    "effective_to": null,
+    "effective_note": "2026-06-30 is the date of the Reference Manual version read. Its change control register says that version changed only sections 33 to 35 and three glossary terms, so the wording of the provisions cited here is older; the register does not date each section, so when each first applied is [Unverified]. The message position follows the Bank's pages as read on 2026-10-31: the ISO 20022 Handbook (last updated 24 October 2024), the ISO 20022 page and news item (27 August 2026, which defer the whole November 2026 release with no new date) and the December 2025 change request list. A confirmed new release date would need a successor record.",
+    "source_edition": "Bank of England ISO 20022 Handbook web page, last updated 24 October 2024; Bank of England ISO 20022 web page, last updated 27 August 2026; Bank of England news item of 27 August 2026, Delay to the November 2026 RTGS standards release; Bank of England ISO 20022 Change Management, November 2026: CHAPS DPs, planned changes as at 19 December 2025; CHAPS Reference Manual, version 30 June 2026 (DocID E#00094); all read 2026-10-31",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-chaps:src.boe-iso-20022-handbook",
+        "checked_on": "2026-11-01",
+        "checked_by": "Sonnet 5.5 validator 2026-11-01",
+        "notes": "Supports the 19 June 2023 move to ISO 20022 in CHAPS, the message versions for customer and institution payments and returns, the replacement of MT 202 returns by pacs.004, and the schemas and Technical Guidance being on MyStandards. The page does not address access conditions, and the fact states Orca not opening MyStandards as its own observation. Its older dates are overtaken by the Bank ISO 20022 page, as the caveat says."
+      },
+      {
+        "source": "uk-chaps:src.boe-iso-20022-web-page",
+        "checked_on": "2026-11-01",
+        "checked_by": "Sonnet 5.5 validator 2026-11-01",
+        "notes": "Supports the deferral of the entire November 2026 release, the expected move into November 2027 subject to confirmation, the annual release cycle dates and the purpose code and LEI mandate for payments between financial institutions."
+      },
+      {
+        "source": "uk-chaps:src.boe-news-november-2026-release-deferred-2026-08-27",
+        "checked_on": "2026-11-01",
+        "checked_by": "Sonnet 5.5 validator 2026-11-01",
+        "notes": "Supports the 27 August 2026 deferral of the whole November 2026 release, with no revised date confirmed and an expected move of about twelve months."
+      },
+      {
+        "source": "uk-chaps:src.boe-iso20022-change-request-nov-2026-chaps-dps",
+        "checked_on": "2026-11-01",
+        "checked_by": "Sonnet 5.5 validator 2026-11-01",
+        "notes": "Pages 2, 20 to 22 and 24 and Annex B support the planned content of the deferred release, the status reason list staying unchanged on the backlog, and the message versions in use."
+      },
+      {
+        "source": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+        "checked_on": "2026-11-01",
+        "checked_by": "Sonnet 5.5 validator 2026-11-01",
+        "notes": "The glossary supports pacs.008 for customer credit transfers, pacs.009 for institution transfers, the Swift closed user group and the Bank copy, and the contingency transfer exception; section 9.1 and 19.8 support eligibility and the enhanced data scope. All eight Rules the fact lists are corroborated."
+      }
+    ]
+  }
+}

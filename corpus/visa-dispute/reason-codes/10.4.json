@@ -1,0 +1,198 @@
+{
+  "uid": "visa-dispute:10.4",
+  "id": "10.4",
+  "rail": "visa-dispute",
+  "class": "ReasonCode",
+  "name": "Other Fraud – Card-Absent Environment",
+  "group": "authorization",
+  "summary": "Fraud dispute for a card-absent transaction (online, mail, phone) that the cardholder says they neither authorized nor took part in. Among other grounds, the dispute is invalid where the Issuer authenticated the payment through Visa Secure or a token check, where certain CVV2 or AVS results came back, or where the card's earlier undisputed use matches the disputed one; since 24 October 2026 that match (the rule Visa calls Compelling Evidence 3.0) may draw on earlier transactions at other merchants.",
+  "triggers": [
+    "The cardholder denies authorizing or taking part in a Transaction in a Card-Absent Environment",
+    "US domestic: for Electronic Commerce Transactions at merchants with MCC 4829, 5967, 6051, 6540, 7801, 7802 or 7995 (money transfer, adult content, crypto and foreign currency or money orders, stored-value loads, online gambling, racing and betting), the dispute is available whatever the Electronic Commerce Indicator value (VR 11.7.5.2, Table 11-27, ID# 0030253)"
+  ],
+  "actions": [
+    "Issuer: before filing, report the Fraud Activity to Visa (VR 11.7.5.2, ID# 0030253)",
+    "Issuer: certify that the cardholder denies the transaction (VR 11.7.5.5, ID# 0030256); a certification made for the cardholder must rest on information gathered through a secure channel such as authenticated online or telephone banking, and a letter signed by the cardholder may be used instead (VR 11.7.1, ID# 0030223)",
+    "Issuer: check the invalid cases below before filing, in particular authentication results, CVV2 and AVS results, the 35-dispute limit and the card's earlier undisputed transactions at any merchant",
+    "Issuer declining a pre-arbitration attempt that carried Compelling Evidence: certify either that the contact details given do not match the cardholder's records, or that the cardholder was contacted, reviewed the evidence and explained why they still dispute; if the evidence is delivery to an address with an AVS result of Y, explain that result (VR 11.2.2, Table 11-1)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry here means the Acquirer's right to contest. Category 10 and 11 disputes skip the dispute response stage: the Acquirer contests through a pre-arbitration attempt, the Issuer either accepts or declines it, and an unresolved case goes to arbitration, filed by the Acquirer (VR 11.2.2, Table 11-1, ID# 0030212). For 10.4 the pre-arbitration attempt may rest on any one of these: proof that the dispute is invalid under this condition, that the cardholder has dropped it, or that the Issuer ignored a credit or reversal the merchant had already issued; Compelling Evidence from Table 11-6 (for example: delivery to an address that matched AVS, proof linking whoever received or used the goods to the cardholder, a purchase by a household or family member, earlier undisputed use sharing at least 3 identifiers such as device, IP address, email or login) [Inference: which conditions each Table 11-6 item serves is read from the table's column marks, whose layout the extracted text does not show clearly]; for a delayed charge, proof that it belongs to an earlier stay, trip or rental during which an Imprint was obtained; for an Airline Transaction, proof that the cardholder's name is on the departed flight's manifest and matches the itinerary; or the history match. For disputes processed from 24 October 2026 the history match needs 2 earlier transactions, at this merchant or any other, on the same card or a credential linked to it (a token, for instance) that the Issuer had not reported as fraud, whose processing fell more than 120 calendar days before the dispute's submission and no more than 365 calendar days before its processing date; a detailed description of the purchase in the disputed and both earlier transactions; and a match on the device ID or fingerprint, or on the IP address, plus at least one further identifier from: IP address, device ID or fingerprint, full delivery address, or the login ID that authenticated the cardholder (an Agentic Payment Provider's login counts). Device ID and fingerprint count as one element, and the evidence may draw only on transactions this Acquirer itself accepted and processed (VR 11.7.5.6, Table 11-31 and its notes, ID# 0030257; VR 11.5.1, ID# 0030221). The dated row asks for no certification of the date the goods or services were provided, which the row it replaced required [Inference: read from the row's content; the edition does not state this as a change]. An Acquirer may answer a dispute only once, and a merchant must not put a disputed and returned transaction through again; it may still pursue the customer for payment outside the Visa system (VR 11.2.1, ID# 0030211; VR 5.10.1.2, ID# 0003022)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions, with region rows: US domestic MCC rights and airline AVS rule; the AVS result U rule for domestic transactions in Canada, the US and (through 2027-04-23) the UK, widening on 2027-04-24 to Australia, New Zealand, Singapore, the Europe Region and seven LAC countries; Kazakhstan domestic QR rule; the history match does not make a dispute invalid in Chile"
+  },
+  "caveat": "Invalid under 10.4 for disputes processed from 24 October 2026, grouped by Orca: (a) authenticated: a Secure Electronic Commerce Transaction with ECI 5 where the Issuer confirmed authentication through Visa Secure with EMV 3DS and the CAVV was in the Authorization Request; an ECI 5 transaction on an Authenticated Payment Credential with a TAVV where the Issuer or Token Requestor approved a Cardholder Verification Method; an EMV 3DS attempt (ECI 6) with CAVV where the Issuer or Visa on its behalf gave an Attempt Response, unless the card is a Non-Reloadable Prepaid Card; (b) CVV2: CVV2 present (presence indicator 1) with result U, or present with result N where the request was approved regardless; (c) fraud history: the credential was reported as Fraud Activity before the approval (types C and D and declined-transaction reports aside), or was reported under fraud type 3, C or D; (d) volume: the Issuer has filed more than 35 disputes on the payment credential in the previous 120 calendar days (clearings with a Multiple Clearing Sequence Number from one authorization count as one; Brazil domestic Installment Transactions are counted from the original authorization); (e) history match (Compelling Evidence 3.0 as widened from 24 October 2026; not in Chile): the card, or a credential tied to it such as a token, was used at this or any other merchant in 2 earlier transactions the Issuer had not reported as fraud (a fraud report on them counts only if Visa's fraud reporting system had it before the dispute's processing date), whose processing fell more than 120 calendar days before the dispute's submission and no more than 365 calendar days before its processing date (the 120 day floor is lifted where the earlier transactions were Original Credit Transactions); for the disputed and both earlier transactions there is either a detailed description of the purchase or, on an ECI 7 e-commerce transaction carrying a valid TAVV through Visa Token Service, a valid Match Key through the Visa Intelligent Data Exchange API or a valid CAVV through Visa Secure, the purchase order number sent to the cardholder; and the device ID or fingerprint, or the IP address, matches together with at least one further identifier (IP address, device ID or fingerprint, full delivery address, or the login ID that authenticated the cardholder, an Agentic Payment Provider's login included). Format: every identifier in clear text except a device fingerprint, which may be hashed; a device ID the cardholder can verify, at least 15 characters; a fingerprint of at least 20 characters built from at least 2 device properties; the complete shipping address; the cardholder's public IPv4 or IPv6 address; a login the cardholder recognises; device ID and fingerprint count as one element (Table 11-28 notes 4, 5, 6, 8 and 9); (f) types outside the condition: Emergency Cash Disbursement, Straight Through Processing Transaction, Mobile Push Payment Transaction, Visa Commercial Choice Omni Product, urban mobility and Known Fare debt recovery (Transactions on or after 18 April 2026), a delayed charge flagged with message reason code 3902 and linked to an earlier stay with an Electronic Imprint; (g) crypto and NFT purchases the cardholder made but says they were tricked into sending to a fraudster; (h) region rows: US domestic airline or passenger rail tickets where AVS returned Y and tickets were mailed to the billing address, or the Issuer was not in AVS that day; domestic transactions with an authorization where the Acquirer attempted AVS and received result code U [Inference: the extracted text runs U into the note marker 7, and note 7 sets the card-type exception] in Canada and the US, and in the UK for disputes processed through 2027-04-23; the same row covers Australia, New Zealand, Singapore, the Europe Region and, in LAC, Argentina, Brazil, Mexico, Paraguay, Peru, Puerto Rico and Uruguay from 2027-04-24 (not where the Issuer could not answer the AVS request because the card was a Visa Commercial Card or a non-reloadable Prepaid Card); Kazakhstan domestic card-absent transactions started by reading a QR code with terminal entry capability code 3 (VR 11.7.5.3, Table 11-28, ID# 0030254 in the 18 April 2026 edition; VR 11.8.5.3, Table 11-29 in the 24 October 2026 edition, which is where the region dates above were read). Day counts are calendar days unless stated, and the processing date of the event that starts a count is not itself counted (VR 11.2.1, ID# 0030211).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-attempt"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.arbitration"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-nigeria-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-120-days-from-processing",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.7.2.4, 11.7.3.4, 11.7.4.4, 11.7.5.4, 11.9.2.4, 11.10.3.4 and 11.10.10.4 (Tables 11-11, 11-17, 11-23, 11-29, 11-61, 11-99 and 11-143)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer-nigeria",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-issuer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.arbitration-filing-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.1"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.3"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.5"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.1"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:UNAUTHORISED"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, 24 October 2026 edition (PDF created 2026-10-23, 936 pages), read 2026-11-01: VR 11.8.5.3, Table 11-29 (ID# 0030254, last updated Oct 2026) for the AVS result U regions and dates, the payment credential wording of the 35-dispute limit and the history match rows, and Summary of Changes pp. 45, 51 and 54. The section numbers moved by one in this edition (10.4 is now VR 11.8.5, was 11.7.5); the cites that follow are to the 18 April 2026 edition. Earlier basis: Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition, re-read 2026-10-24 (still the edition at Visa's public URL that day, PDF created 2026-04-21, 923 pages): VR 11.7.5.1 to 11.7.5.6 (ID# 0030252 to 0030257), Tables 11-26 to 11-31, the rows for disputes processed on or after 24 October 2026 and the AVS rows dated 24 October 2026 and 24 April 2027, with Table 11-28 notes 1 to 9 and Table 11-31 notes 1 to 6; VR 11.5.1, Table 11-6 (ID# 0030221); VR 11.7.1 (ID# 0030223); Summary of Changes pp. 48 and 51 (Compelling Evidence 3.0 update, AVS liability shift in selected countries); VR 11.2.1 (ID# 0030211); VR 11.2.2, Table 11-1 (ID# 0030212, stage deadlines and country notes); VR 5.10.1.2 (ID# 0003022); VR 11.6.1, Table 11-7 (ID# 0030222, region labels).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-24",
+    "effective_to": null,
+    "effective_note": "This statement applies to disputes processed on or after 2026-10-24, when Visa widened the history match (Compelling Evidence 3.0) and counted the 35-dispute limit per payment credential (VR 11.7.5.3, ID# 0030254; VR 11.7.5.6, ID# 0030257; Summary of Changes pp. 48 and 51 of the April edition). The rule for disputes processed through 2026-10-23 is visa-dispute:10.4@2026-10-24. Corrected 2026-11-01 against the 24 October 2026 edition (VR 11.8.5.3, Table 11-29, ID# 0030254, last updated Oct 2026; Summary of Changes pp. 51 and 54): the AVS result U row did not move on 2026-10-24 as the April edition said. It stays Canada, US and UK through 2027-04-23, and from 2027-04-24 covers Australia, New Zealand, Singapore, the Europe Region and seven LAC countries. Known dated change: 2027-04-24; under the dated-id procedure the watch renames this record 10.4@2027-04-24 and drafts a successor once that date has passed. Returned to draft 2026-11-01 because the caveat and applies_to changed.",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition (Visa Public), https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-dispute:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Re-read 2026-10-24 from the public PDF of the 18 April 2026 edition (923 pages): Summary of Changes pp. 48 and 51, 11.7.5.1 to 11.7.5.6 (Tables 11-26 to 11-31 with Table 11-28 notes 1 to 9 and Table 11-31 notes 1 to 6), 11.5.1 (Table 11-6), 11.7.1, 11.2.1, 11.2.2 (Table 11-1), 5.10.1.2, 11.6.1, and the glossary entry for Card-Absent Environment. Supports the card-absent scope and the dispute reason, the reporting duty and the US domestic MCC rights, the issuer certification and secure-channel or signed-letter alternative, the 35-dispute limit, each invalid case grouped in the caveat including the 24 October 2026 history match with its age window, identifier formats, one-element rule for device ID and fingerprint, purchase-order alternative and Chile exception, the region rows for airline AVS, AVS result U (Canada, US, UK through 23 October 2026, then Europe and seven LAC countries, with Australia, New Zealand and Singapore from 24 April 2027) and Kazakhstan QR, the 120 day limit, the pre-arbitration routes and the dated row for the same-card history match limited to the acquirer own transactions, the issuer pre-arbitration certification duties, the no-dispute-response stage and 30, 30 and 10 day cycle, single acquirer response and no resubmission of a returned transaction. The Table 11-6 item marks and the AVS result U note marker reading remain inferences the record already flags; the online, mail and phone gloss in the summary is illustrative and is not itself set out in the glossary entry."
+      }
+    ]
+  }
+}

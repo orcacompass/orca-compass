@@ -1,0 +1,100 @@
+{
+  "uid": "ca-rtr:FF01",
+  "id": "FF01",
+  "rail": "ca-rtr",
+  "class": "ReasonCode",
+  "name": "Message not built to the RTR ISO 20022 specifications",
+  "group": "technical",
+  "summary": "The receiving participant refuses the payment because the message does not follow the RTR ISO 20022 Message Specifications. The test is those RTR specifications, not ISO 20022 usage in general.",
+  "triggers": [
+    "The payment message does not follow the RTR ISO 20022 Message Specifications"
+  ],
+  "actions": [
+    "Sending participant: compare the message with the RTR ISO 20022 Message Specifications and correct how it is built",
+    "Sending participant: where a connection service provider builds or carries the message, take it up with the provider; the participant stays responsible for the provider's work (By-law s.2(3))"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected payment does not settle and any funds reserved for it are released to the sender [Inference: from By-law ss.36(2) and 40(2) and Rule 8 s.27], so nothing has to be returned. After the format is corrected, the payment can go again as a new message with a new UETR."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "ca-rtr:txn.rtr-payment"
+    ],
+    "excludes": [],
+    "text": "an RTR payment message (pacs.008) that the receiving participant answers with a pacs.002 rejection"
+  },
+  "caveat": "Read the meaning from Rule 6 s.12 only, not from the ISO code list or another rail. The RTR Exchange checks message format before forwarding (Rule 6 ss.3 and 4), so many format faults would be caught there first [Inference]. Rule 6 s.4 also names a Companion Document, which Orca has not used because it carries a confidential marking; the receiver's ground in Rule 6 s.12 refers to the Message Specifications. The rules are in force from 2026-08-24, but Payments Canada announces the launch for Q4 2026 and Orca has not established that any payment has moved on the RTR.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-rtr:exc.receiver-reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.messages-receiver-answers-within-the-service-level-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.messages-what-a-payment-message-must-contain"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.exchange-reject"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:messages"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 s.12, which assigns this code its meaning on the RTR, and Rule 6 ss.3, 4 and 9, Rule 8 s.27 and By-law No. 10 ss.2(3), 36 and 40, read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). The name is Orca's label, not the rule's. Restated in Orca's own words and order; nothing is quoted. The time within which the receiver must answer is in the RTR Service Level Description, which Orca has not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 12 supports the code meaning as a message not formatted to the RTR ISO 20022 Message Specifications. Sections 3 and 4 support the exchange checking format first and the Companion Document being a further named document, behind the inference that many faults stop at the exchange. Section 9 supports a new attempt needing a new UETR."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 2 subsection 3 supports the participant staying responsible for work done by a connection service provider. Sections 36 subsection 2 and 40 subsection 2 support the retry guidance that a rejected payment does not settle and its reserved funds are released, marked as inference."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 27 supports the release of reserved funds back to the sending participant when the Association is not required to settle."
+      },
+      {
+        "source": "ca-rtr:src.payments-canada-rtr-testing-and-launch",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "The page supports the caveat that launch is announced for the fourth quarter of 2026 and says nothing showing that the system is live."
+      }
+    ]
+  }
+}

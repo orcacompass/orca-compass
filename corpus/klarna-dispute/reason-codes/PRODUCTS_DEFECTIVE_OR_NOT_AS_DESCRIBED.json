@@ -1,0 +1,151 @@
+{
+  "uid": "klarna-dispute:PRODUCTS_DEFECTIVE_OR_NOT_AS_DESCRIBED",
+  "id": "PRODUCTS_DEFECTIVE_OR_NOT_AS_DESCRIBED",
+  "rail": "klarna-dispute",
+  "class": "ReasonCode",
+  "name": "Products defective or not as described",
+  "group": "consumer-dispute",
+  "summary": "The merchant must show the goods matched what was sold or offer a remedy Klarna accepts: the customer has received the goods or service and says they were faulty, damaged, not authentic or otherwise off from the listing. Klarna judges the claim against its significant deviation rules, may ask either side for evidence such as return tracking, photos or the product description, and decides the compensation itself if no agreement is reached within 21 days of its first contact after escalation. Earlier names: faulty_goods in V2 (Klarna's V2 to V4 mapping) and PRODUCTS_FAULTY in V3 [Inference: matched by meaning].",
+  "triggers": [
+    "The item arrived damaged, broken or unusable, and the listing did not disclose it",
+    "A different item, or one materially unlike its description in condition, size, colour, fabric or features, was delivered",
+    "Parts or features are missing",
+    "The item was sold as authentic and is counterfeit"
+  ],
+  "actions": [
+    "Answer within the framework's evidence deadline (FRAMEWORK_2026: up to 21 days from opening; FRAMEWORK_2020: up to 14 days from the first request)",
+    "Offer a reasonable remedy: missing parts, repair, fair compensation for a working item, or a return for refund; send a prepaid return label for a valid claim and cover return shipping in full",
+    "Or show the claim does not qualify, for example a defect the listing disclosed, quality in line with the price, or a made-to-order choice the customer made",
+    "Do not offer a voucher in place of a requested return, charge for the return, or negotiate a discount when the customer wants to return"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No appeal is open until Klarna's appeal stage starts: a FRAMEWORK_2026 dispute then goes from REPRESENTMENT straight to CLOSED, and Klarna's migration guide gives two different start dates for the stage (conflict register: klarna-appeal-workflow-start-date). Once it runs, Klarna offers an appeal only on a lost preliminary decision where the merchant's first evidence answered everything asked, the merchant has 10 days to appeal, and a lost appeal costs a fee (Klarna, Disputes lifecycle V4). Separately, the customer may dispute the same capture again, within Klarna's limit of three disputes per capture."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Klarna disputes read through Disputes API V4 (FRAMEWORK_2026, and FRAMEWORK_2020 disputes read through V4); Klarna does not say the list differs by market [Inference: one list for every Klarna market]"
+  },
+  "caveat": "Klarna's own dispute policy, not a scheme rule: Klarna writes the reason list, runs the process and decides each case itself, and the merchant is bound through its own agreement with Klarna, which Orca has not read.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.customer",
+      "note": "The customer raises this reason when opening the dispute with Klarna; returned_by is the link that names who acts on the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.merchant",
+      "note": "The merchant is the party that must answer the evidence request for this reason."
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.framework-fixed-by-opening-date-against-v4-onboarding"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-evidence-request-up-to-21-days-from-opening"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-missed-deadline-or-accepted-loss-closes-lost"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2020-evidence-request-deadlines"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2020-resolution-time-before-klarna-steps-in"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.three-disputes-per-capture"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.klarna-decides-the-case"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.dispute-fee-for-merchants-with-a-direct-agreement"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.significant-deviation-what-counts-and-what-fixes-it"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.merchant-protection-program-conditions"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.3",
+      "note": "Another system's reason for a similar complaint; Orca does not assert that the two are equivalent or handled alike."
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED",
+      "note": "Another system's reason for a similar complaint; Orca does not assert that the two are equivalent or handled alike."
+    }
+  ],
+  "basis": {
+    "sources": "Value and meaning from Klarna's Disputes API v4; process from the V4 overview and V3 guide reason sections; what counts and which remedies Klarna accepts from the Merchant Protection Program, Version July, 2026, section 6 and the annex; V2 name from the migration guide. All read 2026-10-25. Grounds regrouped by Orca; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Dispute Management V4 overview; undated; read 2026-10-25; Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25; Klarna, Merchant Protection Program, Version July, 2026 (day not given); PDF read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason meaning supports the customer receiving the goods or service and finding them off in authenticity, condition or otherwise defective; value spelled as Klarna writes it."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v4-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Products Defective or Not as Described section supports Klarna asking either side for photos, descriptions or return tracking and judging by its significant deviation rules; dispute limitations supports the retry cap."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Products Faulty section supports the V3 name matching this reason by meaning (marked as an inference) and the 14 day request deadline of the earlier framework."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-merchant-protection-program-2026-07",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Section 6, the quality of goods annex and the faulty goods decision rules support the triggers, the accepted remedies, the prepaid return label and full return shipping by the merchant, the practices Klarna rejects, the claims that do not qualify, and Klarna deciding compensation after 21 days from its first contact once escalated."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason mapping supports the V2 name faulty_goods mapping to this value; appeal endpoint section supports the retry guidance on the appeal start and the two dates."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "PRE_ARBITRATION section supports the appeal conditions, the 10 day window and the appeal fee in the retry guidance."
+      }
+    ]
+  }
+}

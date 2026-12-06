@@ -1,0 +1,134 @@
+{
+  "uid": "sepa-sdd-core:MD01",
+  "id": "MD01",
+  "rail": "sepa-sdd-core",
+  "class": "ReasonCode",
+  "name": "No valid mandate, or unauthorised transaction",
+  "group": "authorization",
+  "summary": "The debtor PSP says no valid mandate supports the collection. As a refund, it is the debtor's claim that a collection was unauthorised, which can be made up to 13 months after the debit.",
+  "triggers": [
+    "No mandate exists between this creditor and debtor",
+    "The debtor cancelled the mandate",
+    "The mandate lapsed after 36 months with no collection presented; the rulebook puts the duty to cancel on the creditor, and the guidance also lists a debtor PSP cancellation on this ground",
+    "The creditor sent no unique mandate reference (UMR), or a UMR that does not match the mandate data",
+    "The debtor tells the debtor PSP the collection was not authorised (refund)"
+  ],
+  "actions": [
+    "Compare the mandate data in the collection (UMR, CI, creditor name, debtor IBAN, sequence type, date of signing) with the signed mandate you hold",
+    "Check whether the debtor cancelled or 36 months passed since the last presented collection; if so, stop and obtain a new mandate",
+    "On an unauthorised refund claim, expect a mandate copy request through the creditor PSP. The creditor PSP has up to 3 Banking Business Days to pass it on and the creditor's answer is due within 7 Banking Business Days (PT-04.22, PT-04.23)",
+    "Keep each signed mandate at least as long as the unauthorised refund period after it ends (PT-01.03, PT-03.02)",
+    "After a refund, take the dispute up with the debtor; it is outside the scheme"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not collect again until you hold a valid signed mandate that matches the collection data. After 36 months with no collection presented, a new mandate is required (EPC016-06 2025 v1.1 section 4.2)."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD Core"
+  },
+  "caveat": "The debtor PSP's decision on an unauthorised refund claim is final within the scheme (PT-04.24). The 13-month period comes from payment services law; the rulebook cites Article 71 of the Payment Services Directive (section 4.3.4). A no-questions-asked refund within 8 weeks carries MD06, not MD01. The debtor PSP may add refund compensation (interest) to the amount claimed (PT-04.24, PT-04.16). The scheme does not oblige debtor PSPs to check mandates before paying, but a PSP may tell its CSM about an agreed mandate check so that the CSM rejects collections that lack the agreement before routing them (EPC016-06 2025 v1.2 section 4.6.4, PT-04.10); the text does not say which reason code such a CSM reject carries, and MD01 is the nearest fit [Inference]. The guidance's causes for the reject and return are a missing mandate, a mandate the debtor cancelled, or one the debtor PSP cancelled under the 36 month rule (EPC173-14 v8.1 section 3).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.return"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.refund-claim-unauthorised-transaction"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.refund-unauthorised-transaction"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.csm-or-debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-through-the-debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.reject-by-the-debtor-psp-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.return-settled-within-5-inter-psp-business-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.unauthorised-refund-claim-within-13-months"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.unauthorised-refund-sent-and-settled"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MD06"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MD02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MS02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:SL01"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for MD01 (R-transaction types, use cases, root causes, suggested creditor action); EPC016-06 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC016-06 2025 v1.1 sections 4.2, 4.3.4, 4.6.4 PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+5 Inter-PSP Business Days); EPC016-06 2025 v1.1 sections 4.3.4, 4.6.4 PT-04.20 to PT-04.27 and 4.8.39 AT-R004 (unauthorised refund: 13 months; request, mandate copy and settlement timelines); EPC016-06 2025 v1.1 sections 4.2 (36-month rule), 4.5.1 PT-01.03 and 4.6.3 PT-03.02 (mandate retention).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC016-06 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD Core rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC016-06 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD Core rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC016-06 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-0-sdd-reason-codes",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the code name and meaning and the R-transaction types reject, return and refund for SDD Core per EPC173-14 v8.0 section 3. Confirms each return_windows entry against EPC016-06 2025 v1.1: reject before settlement; return by D+5; unauthorised refund claim within 13 months of the debit date (section 4.3.4, citing PSD Article 71); refund itself sent within 4 inter-PSP business days after the creditor's response or after 30 calendar days with no response, settled no later than 30 calendar days + 4 inter-PSP business days after the 13-month claim period ends (sections 4.6.4 PT-04.20 to PT-04.27). Also confirms the 3 banking business day and 7 banking business day mandate-copy-request timings (PT-04.22, PT-04.23) and the mandate-retention rule tied to the unauthorised refund period (PT-01.03, PT-03.02). Does not separately address SDD B2B mandate-confirmation mechanics, which are out of scope for this SDD Core record."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Section 3 entry supports the meaning, reject, return and refund types, and the causes: no mandate, mandate cancelled by the debtor, cancellation under the 36 month rule by the debtor PSP, creditor UMR faults, and the unauthorised refund up to 13 months for Core only."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Sections 4.2, 4.3.4, 4.4, 4.8.39, PT-01.03, PT-03.02, PT-04.10 and PT-04.20 to PT-04.24 support: the 36 month disuse rule with the cancel duty on the creditor, the 13 month unauthorised claim citing Article 71 of the Payment Services Directive, the 3 and 7 banking business day mandate copy timings, the debtor PSP decision being final, refund compensation, mandate retention for at least the unauthorised refund period, the MD06 split for the eight week refund, and the optional CSM reject where a PSP told its CSM of an agreed mandate check. The record marks MD01 as the fit for that CSM reject as inference."
+      }
+    ]
+  }
+}

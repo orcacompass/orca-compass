@@ -1,0 +1,62 @@
+{
+  "uid": "pix:txn.pix-automatico",
+  "id": "txn.pix-automatico",
+  "rail": "pix",
+  "class": "TransactionType",
+  "name": "Pix Automatico",
+  "summary": "A recurring Pix for paying a business. The payer authorises it once, at their own bank, before the first charge; after that the business's bank sends a payment instruction for each charge, from 2 to 10 days before it is due, and the payer's bank schedules it and sends the payment itself on the due date between 00:00 and 08:00, retrying that evening if funds or limit fall short. Every collection is a credit push from the payer's bank, not a debit taken by the business. Only a legal person whose CNPJ has been active for at least six months can be offered it as the receiver; every participant holding accounts must offer it to its customers as payers, though one may ask the BCB to be excused for business accounts.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+      "section": "arts. 11-Q to 11-V"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "arts. 5 to 7 and 17 II"
+    }
+  ],
+  "basis": {
+    "sources": "Regulamento Pix arts. 11-Q to 11-V (consolidated version 41) and IN BCB n. 513/2024 arts. 2 to 9, 15-A and 17, both read in Portuguese on 2026-09-23 from the BCB normativos data endpoint. The definition (the payer's bank starts each Pix on receiving periodic instructions from the receiver's bank, under a prior specific authorisation) is art. 11-Q; the mandatory offer to payers and the optional offer to receivers are arts. 11-S and 11-T; the six month CNPJ condition is art. 11-T par. 1 as worded by Resolucao BCB n. 482/2025 from 2025-06-16. The 2 to 10 day window is IN 513 art. 5 par. 1, the 00:00 to 08:00 send and the 18:00 to 21:00 retry are art. 7 caput and par. 1. The record makes no claim that a collection settles as an ordinary Pix or on which time limit: the re-check of 2026-10-22 found no cited source saying so. Pix has no standard entry class code, so sec_code is null.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Redrafted 2026-09-23 from the documents named in basis, replacing the 2026-09 Orca Core migration stub (effective 'Long-standing', no source opened). The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024; IN BCB n. 513/2024 art. 17 II puts its Pix Automatico procedures in force on 2025-06-16, the date used here, as on the Mandate. The stub's corroboration of 2026-09-22 checked the earlier summary; the summary is new, so the record returns to draft and awaits re-validation. Restated again 2026-10-22: the unsupported clause that a collection settles as an ordinary Pix was removed from the summary, so the record is back at draft.",
+    "source_edition": "Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text version 41 as served on 2026-09-23, Chapter V, Section II, Subsection IV; Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text as served on 2026-09-23, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-09-22",
+        "checked_by": "validator-sonnet-2026-09-22",
+        "notes": "The periodic payment messages sections confirm the payer authorises a recurrence in advance through the pain.009 or pain.012 flow, the receiving participant sends the payment instruction as pain.013 on each due charge, and the payer's participant then starts the payment on the due date."
+      },
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Art. 11-Q supports the product being the payer's bank starting each Pix on the receiver's bank instructions, and its par. 1 item I supports the single prior authorisation at the payer's own bank. Art. 11-S caput and par. 1 support the mandatory offer to payers and the BCB excuse for business accounts. Art. 11-T par. 1 supports the legal person receiver with a CNPJ active at least six months. Read in consolidated version 43 on 2026-10-22; nothing in these articles covers settlement of a collection, and the record makes no such claim."
+      },
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Art. 5 par. 1 supports the 2 to 10 day window for the payment instruction, art. 6 supports the payer's bank scheduling the order, art. 7 caput supports sending the order between 00:00 and 08:00 on the settlement date, and art. 7 par. 1 supports the same day retry between 18:00 and 21:00 when funds or limit fall short. Read in version 5 on 2026-10-22."
+      }
+    ]
+  }
+}

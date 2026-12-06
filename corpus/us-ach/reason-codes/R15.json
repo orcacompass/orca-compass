@@ -1,0 +1,99 @@
+{
+  "uid": "us-ach:R15",
+  "id": "R15",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Beneficiary or account holder (other than a representative payee) deceased",
+  "group": "account",
+  "summary": "The beneficiary entitled to the payments, or the accountholder, has died.",
+  "triggers": [
+    "Accountholder died and the institution has been notified",
+    "A benefit beneficiary died and payments continued until the payer learned of it",
+    "The estate has not yet closed or retitled the account"
+  ],
+  "actions": [
+    "Stop all future entries to this receiver",
+    "[Inference] Credits such as pension or benefit payments may have been made after the death; whether and how they are recovered is not described in the sources read, so take it to whoever handles recovery in your organization",
+    "[Inference] For debits such as loan or subscription payments, an estate process may suit better than collections; no source read says so",
+    "[Inference] Update your records so the same person is not debited through another account without authority; no source read says what authority applies"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not retry. The return signals that future payments to this receiver should stop. [Inference] Any later entry would need authority from whoever now controls the account or estate; no source read says so."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "consumer",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "consumer accounts"
+  },
+  "caveat": "A Death Notification Entry (DNE) is a separate non-dollar entry sent by federal agencies to receiving institutions; it is not a return. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.modern-treasury-ach-return-code-reference"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R14"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions (not consulted); public bank quick reference guide (cbsbank.com, ACH Return Reason Codes and Time Frames, secondary); Nacha public overall return rate methodology.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this entry.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.modern-treasury-ach-return-code-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R15 row of the return code table. Supports the beneficiary or account holder deceased meaning, consumer scope, and the 2 banking day window. Does not address the Death Notification Entry caveat."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R15 row on page 2. Supports the meaning (the beneficiary or the account holder other than a payee has died), the consequence that future payments stop, consumer-only scope, and the 2 banking day window. The guide lists the death notification entry only as a non-dollar entry type in its code tables, so it does not settle the caveat."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R15 row on page 2. Supports the meaning, consumer scope, and the 2 banking day window."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R15 row on page 2. Supports the meaning for either beneficiary or account holder, consumer scope, and the 2 banking day window."
+      }
+    ]
+  }
+}

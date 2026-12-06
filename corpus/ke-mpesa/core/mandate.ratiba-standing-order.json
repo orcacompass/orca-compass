@@ -1,0 +1,76 @@
+{
+  "uid": "ke-mpesa:mandate.ratiba-standing-order",
+  "id": "mandate.ratiba-standing-order",
+  "rail": "ke-mpesa",
+  "class": "Mandate",
+  "name": "M-Pesa Ratiba standing order",
+  "summary": "A standing order on a customer's M-Pesa wallet that an organisation creates through the Ratiba API and the customer approves by entering the M-Pesa PIN on a prompt Safaricom sends; the PIN also proves the customer holds the phone number (Ratiba How It Works step 2). Whether that PIN is the only approval is unresolved: How It Works step 2 calls it consent to everything that follows, which reads as one approval at creation, while FAQ 5 says a deduction needs the customer's authorisation by PIN, which reads as an approval at each deduction; the page does not reconcile the two and Orca does not choose. It names one Paybill or Till, a fixed amount in whole shillings, a start and an end date and a frequency, and each customer's orders must have distinct names (Ratiba request parameters; Error Codes, 1050). Each time it falls due, the amount is taken from the customer's balance only if the balance is enough (Ratiba FAQ 5). The organisation must have signed Safaricom's commercial agreement (Ratiba Prerequisites). How the customer views, changes or cancels an order, and how a disputed execution is handled, are not on the page read.",
+  "form": "electronic, given once by the customer's M-Pesa PIN on a prompt Safaricom sends when the organisation submits the order",
+  "scope": [
+    "recurring",
+    "single (one-off frequency)",
+    "fixed amount"
+  ],
+  "constraints": {
+    "recurrence": {
+      "max_occurrences": null,
+      "text": "one of nine frequency codes: 1 one-off, 2 daily, 3 weekly, 4 bi-weekly, 5 monthly, 6 bi-monthly, 7 quarterly, 8 half-yearly, 9 yearly, between the order's start and end dates"
+    },
+    "counterparties": {
+      "text": "one Paybill (receiver identifier type 4) or Till (type 2) per order"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-ratiba",
+      "section": "Overview; Prerequisites; How It Works; Request Parameter Definition; Error Codes; FAQ 5"
+    },
+    {
+      "type": "given_by",
+      "to": "ke-mpesa:role.customer"
+    },
+    {
+      "type": "given_to",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "authorises",
+      "to": "ke-mpesa:txn.ratiba-standing-order-payment"
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.ratiba-a-standing-order-is-consented-by-pin-and-runs-on-a-schedule"
+    },
+    {
+      "type": "evidenced_by",
+      "to": "ke-mpesa:rule.ratiba-a-standing-order-is-consented-by-pin-and-runs-on-a-schedule"
+    },
+    {
+      "type": "disputed_via",
+      "to": "ke-mpesa:exc.customer-complaint-and-appeal-to-cbk"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja M-Pesa Ratiba page, Overview; Prerequisites; How It Works; Request Parameter Definition; Error Codes; FAQ 5, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The overview and How It Works support an organisation creating the order through the API and the customer approving by PIN on a prompt that also proves phone ownership; the request parameters support the single Paybill or Till, the whole-shilling amount, the dates, the frequency and the distinct name per customer, with error 1050 on a duplicate name; Prerequisites support the signed commercial agreement; FAQ 5 supports the balance test. The unresolved single PIN against per-deduction PIN ambiguity is stated as such. The page does not cover viewing, changing or cancelling an order, as the record says."
+      }
+    ]
+  }
+}

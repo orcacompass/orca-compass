@@ -1,0 +1,66 @@
+{
+  "uid": "au-becs:rule.settlement-missed-pd-day-settles-by-9am-next-business-day-with-interest",
+  "id": "rule.settlement-missed-pd-day-settles-by-9am-next-business-day-with-interest",
+  "rail": "au-becs",
+  "class": "Rule",
+  "name": "Settlement that misses PD Day happens by 9.00am Sydney time the next business day, with an interest adjustment",
+  "statement": "If exceptional circumstances stop settlement on PD Day, it must be completed by 9.00am Sydney time on the business day after PD Day, unless the Management Committee sets other times, methods or rates. Whenever an item settles on any day other than its PD Day, for whatever reason, the creditor and debtor Tier 1 participants adjust interest between them at the rate the Reserve Bank pays on overnight Exchange Settlement Account balances. Where the late obligation goes into a Nine AM Settlement, RITS works out the interest on each pair's net position for the days elapsed and adds the adjustment entries to that settlement automatically; otherwise the sending and receiving participants settle the interest themselves, by RITS cash transfer or as they agree.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "09:00"
+      ],
+      "timezone": "Australia/Sydney",
+      "on": "business_day",
+      "actor": "au-becs:role.tier-1-framework-participant",
+      "text": "by 9.00am Sydney time on the business day after PD Day, where exceptional circumstances prevented settlement on PD Day"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "au-becs:src.becs-procedures-v072",
+      "section": "clause 9.1 (second paragraph) and clause 9.2.6"
+    },
+    {
+      "type": "binds",
+      "to": "au-becs:role.tier-1-framework-participant"
+    },
+    {
+      "type": "binds",
+      "to": "au-becs:role.rba-lvss-operator"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "The public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026, at the clauses named in the record's links. Read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2013-11-23",
+    "effective_to": null,
+    "effective_note": "effective_since is the date the Procedures' footnotes give for the last amendments to clause 9.1 and clause 9.2.6 (version 051, effective 23 November 2013). Drafted 2026-10-25 from the public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026.",
+    "source_edition": "BECS Procedures Version 072 (public edition), effective 1 October 2026, read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-becs:src.becs-procedures-v072",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-au-becs-sonnet-2026-10-25",
+        "notes": "Clauses 9.1 (second paragraph) and 9.2.6 support completion by 9.00am Sydney time on the next business day unless the committee sets otherwise, interest between creditor and debtor Tier 1 participants at the Reserve Bank's overnight rate on any settlement away from PD Day, automatic calculation and entries in the nine am settlement, and otherwise settlement of the interest by RITS cash transfer or agreement."
+      }
+    ]
+  }
+}

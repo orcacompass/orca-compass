@@ -1,0 +1,93 @@
+{
+  "uid": "visa-decline:78",
+  "id": "78",
+  "rail": "visa-decline",
+  "class": "ReasonCode",
+  "name": "Blocked, first used or special condition (account is temporarily blocked)",
+  "group": "account",
+  "summary": "The account is blocked for now, for example because a new card has not been activated or a special condition applies. Visa places it in category 2, the codes for an issuer that cannot approve at present, so the merchant may reattempt within the cap.",
+  "triggers": [
+    "A new or replacement card is used before activation [Inference from the label]",
+    "The issuer has placed a temporary block on the account [Inference]"
+  ],
+  "actions": [
+    "Cardholder: activate the card or contact the issuer [Inference]",
+    "Merchant: retry after the cardholder confirms the block is lifted, within the cap"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Yes, within a cap: after a category 2 decline the merchant may reattempt, up to 20 attempts in 30 days (VR 7.3.6.3, Table 7-2, ID# 0030640). A reattempt must not deliberately change data from the original request, for example the MCC, the POS entry mode, the e-commerce indicator or the merchant or acquirer country (VR 1.7.2.1, ID# 0008752). Urban mobility merchants follow their own resubmission rule instead (VR 7.3.6.2, ID# 0030046)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions: an issuer decline of an authorization request or account verification request, under VR 7.3.6.3 and Table 7-2"
+  },
+  "caveat": "This is a temporary block set by the issuer; where an issuer of consumer cards offers the cardholder a block or limit control, its declines for that control use 9G instead, except in the LAC Region (Chile) (VR 4.1.19.1, ID# 0031150). Commercial-card declines made for the Visa Payment Controls service use 5C, not 9G (VR 8.6.2.1, ID# 0027238). A decline moves no money and is not a return.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-reattempt"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-or-visa-stand-in",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.merchant-through-acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-response-within-the-issuer-time-limit"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-reattempt-cap",
+      "evidence": [
+        {
+          "source": "visa-decline:src.visa-rules-2026-04-18",
+          "section": "VR 7.3.6.3, Table 7-2 (ID# 0030640)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:9G"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:62"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf and read with python3. Table 7-2 in VR 7.3.6.3 (ID# 0030640, last updated April 2026) gives the code, Visa's short label (used here as the name), its category and the merchant reattempt limit; VR 1.7.2.1 (ID# 0008752) bars manipulating data on a reattempt; VR 7.3.4.1 (ID# 0004385) sets the issuer response time limits. Also read: VR 4.1.19.1 (ID# 0031150) and VR 8.6.2.1 (ID# 0027238). Visa gives each code a label and a category only; triggers and actions marked [Inference] are Orca's reading. Nothing is quoted apart from the label, which is Visa's defined name for the code.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Listed in Table 7-2 of the 18 April 2026 edition; the table rule was last updated in April 2026 and gives no start date for this code. Visa publishes a new edition each April and October; the next is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (Table 7-2, ID# 0030640)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-decline:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 from the 923-page PDF dated 18 April 2026. Table 7-2 in VR 7.3.6.3 (ID# 0030640) lists code 78 with Visa's label under category 2, with the reattempt limit of 20 attempts in 30 days; VR 1.7.2.1 (ID# 0008752) and VR 7.3.6.2 (ID# 0030046) support the data-change bar and the urban mobility exception. The caveat holds: VR 4.1.19.1 (ID# 0031150) sets 9G for declines made under a consumer-card block or limit control, with the LAC (Chile) footnote, and VR 8.6.2.1 (ID# 0027238) sets 5C for commercial-card declines under Visa Payment Controls. That rule also has a Chile footnote that the record does not repeat on its 5C sentence. Triggers are marked as Orca inference and are not claimed as sourced."
+      }
+    ]
+  }
+}

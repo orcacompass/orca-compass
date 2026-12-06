@@ -1,0 +1,50 @@
+{
+  "uid": "ph-instapay:exc.return-of-funds-for-a-failed-transfer",
+  "id": "exc.return-of-funds-for-a-failed-transfer",
+  "rail": "ph-instapay",
+  "class": "Exception",
+  "name": "Return of funds for a failed transfer",
+  "summary": "A transfer the switch rejects or the receiving institution returns uncredited, or one that times out, goes back to the sender under the BSP's redress clock.",
+  "money_moves": true,
+  "outcome": "The debited amount is back in the sender's account within one hour of the instruction; a returnable fee follows on the same clock.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ph-instapay:role.bancnet",
+      "note": "Rejects under the ACH guidelines"
+    },
+    {
+      "type": "initiated_by",
+      "to": "ph-instapay:role.receiving-financial-institution",
+      "note": "Returns on account, limit or fraud grounds"
+    }
+  ],
+  "basis": {
+    "sources": "Written by the 2026-09 Orca Core migration from the ph-instapay records whose lines name this path; no source was opened for this record. [Unverified]",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "BSP Manual of Regulations for Payment Systems, updated as of December 2025; BSP Circulars No. 980 (2017), 1000 (2018), 1160 (2022), 1195 (2024), 1223 (2025) and 1238 (2026)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-instapay:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-sonnet-v29-2026-10-12",
+        "notes": "Read the December 2025 edition on 2026-10-12. Sec. 1104.3 item b supports the outcome: for instant payments the debited amount is returned to the sender within one hour of the sender instruction for rejected, returned and timed-out transfers, and item c supports a returnable fee following on the same timeline. The item excludes unauthorized and erroneous transfers."
+      },
+      {
+        "source": "ph-instapay:src.bsp-circular-1195-consumer-redress-for-a2a-efts",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-sonnet-v29-2026-10-12",
+        "notes": "Read the six-page circular on 2026-10-12. Its glossary entries for rejected, returned and timed-out transactions support the three triggers in the summary (the switch operator rejecting, the receiving institution returning, no response in time), and its sec. 1104.3 item b the one hour return, the text MORPS sec. 1104.3 repeats."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "uid": "paypal:rule.fraud-external-window-set-by-the-card-or-bank-rail",
+  "id": "rule.fraud-external-window-set-by-the-card-or-bank-rail",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "Fraud chargeback or bank reversal on an EXTERNAL case: timing set by the card network, bank reversal unverified",
+  "statement": "For a fraud chargeback the card network sets the dispute rules and timelines, not PayPal. For a bank reversal, who sets the timing is [Unverified]: no source read states it",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-disputes-openapi-1-11",
+      "section": "schema dispute_channel"
+    },
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-developer-guide-disputes-overview",
+      "section": "Parties involved in dispute management (undated, read 2026-10-08)"
+    },
+    {
+      "type": "part_of",
+      "to": "paypal:exc.fraud-chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "binds",
+      "to": "paypal:role.card-issuer-or-buyers-bank"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:rule.return-card-chargeback"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the published deadline row of paypal-dispute:UNAUTHORISED by the 2026-09 Orca Core migration; the claim and its wording are the row's, which cites schema dispute_channel of the PayPal Disputes OpenAPI specification, customer_disputes_v1.json, Disputes 1.11. Added by the migration from the row's own words, and unchecked: the part_of and binds links, which name the path and the party the row names and the see_also links to Rules on the same provision.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Split out of the deadline rows of the paypal-dispute codes by the 2026-09 Orca Core migration; no rule change identified. effective_since is the codes'.",
+    "source_edition": "Disputes 1.11 (1.12 served); PayPal User Agreement (US) 2026-09-14; Seller Protection (US) 2026-01-26",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Parties involved in dispute management supports the first sentence: the card network sets dispute resolution rules and timelines, so a fraud chargeback's timing is not PayPal's to set. The second sentence is an honest marker: the guide names the bank or card issuer as the party that manages and adjudicates an external case and says nothing about who sets the timing of a bank reversal, so that half stays unverified."
+      },
+      {
+        "source": "paypal:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The dispute channel schema supports only the framing: the EXTERNAL value marks a dispute the customer raised with a card issuer or bank. It says nothing about timing, so it supports no part of the timing claim; the card network point rests on the developer guide."
+      }
+    ]
+  }
+}

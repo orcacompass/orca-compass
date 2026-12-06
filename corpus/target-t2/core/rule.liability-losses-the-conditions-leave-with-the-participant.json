@@ -1,0 +1,77 @@
+{
+  "uid": "target-t2:rule.liability-losses-the-conditions-leave-with-the-participant",
+  "id": "rule.liability-losses-the-conditions-leave-with-the-participant",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Three losses that stay with the participant: paying a participant already announced as suspended, double processing in a contingency, and duplicated back-up payments",
+  "statement": "Some risks the T2 texts place on the participant whatever the central bank did. First, paying a counterparty that is out: when a central bank suspends or ends a participant's participation it announces this by broadcast to all TARGET participants, the participants count as informed once the broadcast reaches them, and any loss from an order that entered the system in favour of the suspended or excluded participant after that point is borne by the participants. Second, contingency processing: an order that was queued before the central bank switched to contingency processing may be processed in the contingency as well, and although the central bank tries to prevent it settling twice, the participants carry the risk if it does. Third, back-up payments: a back-up liquidity redistribution payment (a pacs.009 with the code word BACP) that a participant enters in the GUI after a major incident at its own site stands as a payment in its own right, RTGS has no control to stop the original order also being processed later, and following up with the receiver is the sender's sole responsibility.",
+  "rests_on": "rule",
+  "facet": "liability",
+  "parameters": {
+    "liability_holder": {
+      "role": "target-t2:role.rtgs-dca-holder",
+      "condition": "an order entered after a suspension or termination broadcast was received; double processing of a queued order in contingency; an original order processed after a back-up payment",
+      "text": "The participants (for the broadcast and contingency cases) and the sending RTGS account holder (for back-up payments)"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 25(4) and (5); Appendix IV paragraphs 2.3(e) and 3.2(d)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "section 3.5.3.5.2 (Table 35) (printed pages 88 to 89)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.backup-payment"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.mca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.responsible-central-bank"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:rule.participants-suspension-termination-and-blocking"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 25(4) (broadcast to all participants of a suspension or termination) and 25(5) (participants deemed informed on receipt; they bear losses from orders to the suspended or terminated participant entered after receipt); Appendix IV paragraph 2.3(e) for RTGS DCAs and 3.2(d) for MCAs (queued orders may undergo contingency processing; the central bank endeavours to avoid double processing; participants bear the risk). T2 RTGS UDFS R2026.NOV section 3.5.3.5.2.1 with Table 35 and 3.5.3.5.2.2 (backup liquidity redistribution payments are payments of their own; no RTGS control against processing the original orders; follow-up the sender's sole responsibility, printed pages 88 to 89). All read 2026-10-24.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1). Part I Article 25(4) and (5) and Appendix IV paragraphs 2.3(e) and 3.2(d) carry no amendment marker in the consolidated text read. The back-up payment detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026). Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part I Article 25(4) and 25(5), and Appendix IV paragraphs 2.3(e) for RTGS dedicated cash accounts and 3.2(d) for main cash accounts, read in the consolidated text for CELEX 02022O0912-20260615 as served by the Publications Office resolver. Supports the first two losses in the record: the announcement of a suspension or termination to participants, their being treated as informed on receipt, and the participants bearing losses on orders entered in favour of the suspended or terminated participant after that point; and queued orders possibly undergoing contingency processing as well, with the central bank trying to avoid double processing and the participants carrying the risk. The third loss (back-up payments) rests on the RTGS UDFS source. One authority text on one host."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 3.5.3.5 (exceptional payments via U2A, printed pages 87 to 89), especially 3.5.3.5.2.1 with its table and 3.5.3.5.2.2. Supports the third loss in the record: a back-up liquidity redistribution payment is a pacs.009 with the code word BACP entered in the GUI after a major incident at the sender site; it counts as a payment in its own right; RTGS has no control that stops the original orders being processed as well; and following up with the receiver of the funds is solely the sender responsibility. The first two losses rest on the Guideline source."
+      }
+    ]
+  }
+}

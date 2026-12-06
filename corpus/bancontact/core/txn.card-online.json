@@ -1,0 +1,68 @@
+{
+  "uid": "bancontact:txn.card-online",
+  "id": "txn.card-online",
+  "rail": "bancontact",
+  "class": "TransactionType",
+  "name": "Bancontact card payment online",
+  "summary": "A card not present payment with a Bancontact card on a website or in an app, authenticated strongly: through the Bancontact Pay app, a bank app or a card reader. One processor, Adyen, describes it as a card payment with no security code (still shown for co-badged cards) and mandatory 3D Secure; no second independent source for the missing security code was found. Bancontact One Click stores the card credentials for repeat and recurring payments; its rules were not read.",
+  "sec_code": null,
+  "directions": [
+    "debit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.bancontact-card-page",
+      "section": "online shopping and recurring payment sections"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.adyen-bancontact-card",
+      "section": "introduction"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.scf-response-2014",
+      "section": "question 23 a"
+    }
+  ],
+  "basis": {
+    "sources": "Bancontact card page; Adyen Bancontact card page; SCF response question 23 a (2014); read 2026-09-19. sec_code is null.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the scheme's card not present rules are not public",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from processors' documentation pages, which describe their own integrations and carry no date. The Bancontact scheme rules are not public, so the record carries primary_not_public and needs two independent sources on different hosts before it can be corroborated.",
+    "source_edition": "bancontact.com, Bancontact card (consumer page), live page read 2026-09-19; Adyen Docs, Bancontact card, live page read 2026-09-19; Response of the Bancontact/Mister Cash card scheme to the Eurosystem questionnaire on SEPA compliance of card schemes, Bancontact SA/NV, May 2014, English PDF of 13 pages, read in full 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "bancontact:src.bancontact-card-page",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Live page read 2026-10-22. Online shopping section lists three ways to confirm: card linked to the Bancontact Pay app, a bank app, or a card reader. The One Click part describes storing card credentials for later purchases, with merchant-initiated scheduled payments after set-up. The page does not mention a security code or 3D Secure."
+      },
+      {
+        "source": "bancontact:src.adyen-bancontact-card",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Live page read 2026-10-22 as raw HTML text. The introduction lists the differences from an ordinary card payment: no CVC field, though one can still show for co-badged cards; 3D Secure compulsory; no separate captures. Integration options are web, iOS and Android, so the page covers online payments. Recurring use is noted as going through a wallet-initiated programme. The page carries no date."
+      },
+      {
+        "source": "bancontact:src.scf-response-2014",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22. In the answer to question 23 a (page 9) the scheme says it permits only secure implementations, with strong authentication on every card not present transaction. The document is from May 2014 and states the position of that date; the current requirement comes from the Adyen page. It names no authentication methods."
+      }
+    ]
+  }
+}

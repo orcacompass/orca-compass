@@ -1,0 +1,62 @@
+{
+  "uid": "eps:rule.so-timeouts-20-seconds",
+  "id": "rule.so-timeouts-20-seconds",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "Connection and read timeouts of 20 seconds",
+  "statement": "Every connection to or from the Scheme Operator times out after 20 seconds to connect and after 20 seconds without data, for all of PSA's eServices. A debtor bank that does not answer an initiation in time draws error 008 for the merchant, and one that cannot be reached draws 014.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eservices-technisches-beiblatt-1-8",
+      "section": "sections 5.2.1, 5.2.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "sections 4.5, 7.1.3, 7.1.5"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.scheme-operator"
+    }
+  ],
+  "basis": {
+    "sources": "Technisches Beiblatt version 1.8 (November 2025), section 5.2; eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), sections 4.5, 7.1.3 and 7.1.5; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eservices-technisches-beiblatt-1-8",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 (version 1.8, November 2025). Sections 5.2.1 and 5.2.2 support the 20 second connection timeout and the 20 second read timeout, both stated as uniform for all services, which covers the all eServices scope in the record."
+      },
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Section 4.5 points to the technical sheet for the timeout values. Section 7.1.3 supports error 008 returned to the merchant when the debtor bank misses the timeout on an initiation, and section 7.1.5 supports error 014 when the debtor bank cannot be reached; the SO error table in 4.10 gives the same pairing for 008 and 014."
+      }
+    ]
+  }
+}

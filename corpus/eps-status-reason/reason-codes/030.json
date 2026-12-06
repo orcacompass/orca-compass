@@ -1,0 +1,76 @@
+{
+  "uid": "eps-status-reason:030",
+  "id": "030",
+  "rail": "eps-status-reason",
+  "class": "ReasonCode",
+  "name": "Cancelled by the buyer",
+  "group": "authorization",
+  "summary": "The buyer cancelled the payment in their bank, before or after logging in to online banking, so the debtor bank ended it with NOK and executed nothing.",
+  "triggers": [
+    "The buyer cancels the payment in the debtor bank's online banking, before or after login (7.1.7). The guideline does not describe a buyer who leaves the screen without cancelling [Inference: with no bank message that case looks more like the redirect without confirmation, 033, than a bank NOK]."
+  ],
+  "actions": [
+    "Merchant: the buyer is sent to the NOK URL, with ERROR3 added for a buyer cancellation, and the guideline's own example of handling is redirecting the buyer to the shop basket (7.1.15.2). [Inference] Offering eps or another method again is Orca's suggestion."
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "With a NOK the payment was not executed (7.1.12 overview), so nothing was debited. [Inference] The guideline does not address a new payment; a new eps payment would be a fresh initiation."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.not-completed",
+      "evidence": [
+        {
+          "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 6.2.2.8 (eps:StatusReason ReasonCode table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank",
+      "note": "[Inference] Section 7.1.7 has the debtor bank send NOK when the buyer cancels; that this reason code goes with it is Orca's reading."
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.expiration-window"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.debtor-bank-decides-execution"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the ReasonCode table in section 6.2.2.8, which ties a StatusReason to a declined payment; the status rules in sections 6.2.2.7, 6.2.2.11 and 7.1. Meaning in Orca's own words. The guideline does not say which party writes each reason or which status each accompanies; those links are Orca's reading and are marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 (version 2.7, PDF of 2,221,917 bytes). Section 6.2.2.8 supports the meaning of 030 as a buyer cancellation and its place among the reasons for a declined payment. Section 7.1.7 supports a buyer cancelling before or after login to online banking and the debtor bank then sending a NOK confirmation. The overview in 7.1.12 supports that a NOK means the payment was not executed. Section 7.1.15.2 supports the NOK URL redirect, the ERROR3 parameter for a buyer cancellation, and the shop basket as the guideline's example of handling. The guideline does not state who writes the reason, which the record marks as an inference, and does not address a new payment, also marked."
+      }
+    ]
+  }
+}

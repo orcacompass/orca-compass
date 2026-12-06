@@ -1,0 +1,51 @@
+{
+  "uid": "au-becs:rule.messages-an-item-is-addressed-by-bsb-and-account-number",
+  "id": "rule.messages-an-item-is-addressed-by-bsb-and-account-number",
+  "rail": "au-becs",
+  "class": "Rule",
+  "name": "An item is addressed by BSB and account number, and the Ledger FI may ignore the name",
+  "statement": "A BECS item is routed and posted on numbers, not names. Positions 2 to 8 of the detail record carry the BSB number in the form XXX-XXX, whose leading two or three digits identify the institution under AusPayNet's BSB allocation, and positions 9 to 17 carry the account number, up to nine characters, leading zeros kept and hyphens dropped if needed to fit. The account title in positions 31 to 62 travels too, but the Ledger FI is entitled to process every item on the account number details alone, whether or not a name was sent or is known to it, and owes nobody a duty to check that the number is right. The account number details are the BSB and account number, or the account number alone at an institution whose account numbers are unique. Who bears the loss when that goes wrong is a liability rule.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "au-becs:src.becs-procedures-v072",
+      "section": "clauses 4.1.1 and 4.18, the note to clause 4.19, and Annexure C1 (record type 1, positions 2 to 17 and 31 to 62)"
+    },
+    {
+      "type": "binds",
+      "to": "au-becs:role.ledger-fi"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "The public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026, at the clauses named in the record's links. Read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2004-05-03",
+    "effective_to": null,
+    "effective_note": "effective_since is the date the Procedures' footnotes give for the last amendment to clause 4.18 (version 020, effective 3 May 2004). Drafted 2026-10-25 from the public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026.",
+    "source_edition": "BECS Procedures Version 072 (public edition), effective 1 October 2026, read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-becs:src.becs-procedures-v072",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-au-becs-sonnet-2026-10-25",
+        "notes": "Clauses 4.1.1, 4.18, the notes to 4.19 and Annexure C1 (positions 2 to 17 and 31 to 62) support the BSB and account number fields and their handling, the title field, the Ledger FI's entitlement to process on account number details alone, and the definition of account number details."
+      }
+    ]
+  }
+}

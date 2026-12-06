@@ -1,0 +1,89 @@
+{
+  "uid": "sepa-sct:ACVA",
+  "id": "ACVA",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "Accepted value date adjustment",
+  "group": "administrative",
+  "summary": "Positive answer to a claim for value date correction: the Beneficiary PSP agrees to correct the value date but wants interest compensation from the Originator PSP first.",
+  "triggers": [
+    "The Beneficiary PSP agrees the value date was wrong and the cause did not lie with it"
+  ],
+  "actions": [
+    "Originator PSP to pay the interest compensation (and any fee) first, preferably through DS-11 (section 4.4.4)",
+    "Then expect a confirmed positive answer, MODI, once the Beneficiary PSP has corrected the value date"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not applicable: this is an answer to an inquiry. The Beneficiary PSP reports the total compensation and fee only once (section 4.4.2)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "Interest compensation runs for the calendar days between the original and corrected value dates, at the €STR rate of the first Banking Business Day of each month on a 360-day year, and may be claimed only when that rate is positive (section 4.4.2). A Beneficiary PSP may still ask for just a fee when the rate is negative.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.positive-answer-to-an-inquiry-claim-for-value-date-correction"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.positive-answer-to-a-value-date-inquiry-within-10-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.4.2"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:MODI"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:CVAA"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:RJVA"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.0 section 3, entry for ACVA (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC125-05 2025 v1.1 sections 4.4.1 and 4.4.2 and 4.5.10 DS-10 (SCT inquiry: debit date within 13 months before the Originator submits it; Beneficiary PSP answers within 10 Banking Business Days); EPC125-05 2025 v1.1 sections 4.4.2 and 4.4.4, 4.5.10 DS-10, 4.5.11 DS-11 and 4.6.1 AT-Q005 to AT-Q007 (value date correction: interest compensation at the €STR rate, fee, payment via DS-11); EPC125-05 2025 v1.1 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out, setting 15 November 2026 as the date. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC125-05 SEPA Credit Transfer Rulebook 2025 version 1.1, read in the saved PDF and compared with version 1.2, which has the same text in the sections used. Section 4.4.1 supports the value date inquiry and its 13-month limit. Section 4.4.2 supports the 10 Banking Business Day answer, the Beneficiary PSP's right to compensation only where the cause is not its own, interest counted on calendar days between the two value dates at the euro short-term rate of the first Banking Business Day of the month on a 360-day year and claimable only when that rate is positive, a fee still being possible when it is negative, the option to be paid before correcting, and the total being reported only once. Section 4.6.1 AT-Q005 to AT-Q007 cover the new value date, interest and fee, and section 4.4.4 with DS-11 supports payment through DS-11. The glossary supports a Banking Business Day being a T2 day. The rulebook names reasons, not ISO codes, so the code itself rests on the guidance note."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC135-18 version 6.1 (published 30 September 2026), section 3, entry for ACVA, supports the meaning (the Beneficiary PSP agrees to correct the value date but wants interest compensation from the Originator PSP first), its use as a positive answer to a claim for value date correction, the trigger (the cause lies outside the Beneficiary PSP), the action of the Originator PSP paying the compensation first, and, through the entry for MODI, the follow-on confirmed answer. The guidance sets no window; timing and the compensation rules are covered by the rulebook note."
+      }
+    ]
+  }
+}

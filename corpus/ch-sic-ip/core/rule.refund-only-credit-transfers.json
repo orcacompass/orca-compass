@@ -1,0 +1,50 @@
+{
+  "uid": "ch-sic-ip:rule.refund-only-credit-transfers",
+  "id": "rule.refund-only-credit-transfers",
+  "rail": "ch-sic-ip",
+  "class": "Rule",
+  "name": "Only credit transfers",
+  "statement": "The only customer payment type in the IP service is the instant customer payment (IPCPMT); there are no direct debits and so no debit-side refund right in the service.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ch-sic-ip:src.six-ig-sic-ip-release-5-2",
+      "section": "IP Customer Payments (pacs.008) v2.2 (valid from 21 November 2025), sections 3.1 and 3.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ch-sic-ip:src.snb-report-on-the-sic-system-2025",
+      "section": "chapter 2 'Unified settlement'"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of ch-sic-ip:refund by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to SIX Interbank Clearing, Implementation Guidelines SIC IP Service, IP Customer Payments (pacs.008) v2.2 (valid from 21 November 2025), sections 3.1 and 3.2; SNB, The Swiss Interbank Clearing (SIC) payment system: Report on the SIC System and Disclosure Report 2025 (published May 2026), chapter 2 'Unified settlement'. Its sources are those its sourced_from links name.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "Split out of ch-sic-ip:refund by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "SIX SIC IP Implementation Guidelines release 5.2 (pacs.008 v2.2; camt.056 v2.3; camt.029 v2.3; pacs.004 v2.3; pacs.002 v2.3); SNB Report on the SIC System and Disclosure Report 2025 (May 2026); Code of Obligations status 2026-01-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read pacs.008 v2.2 (valid from 21 November 2025) sections 3.1 and 3.2: the single use case and the single payment type are the IP customer payment, a credit transfer message from the debtor's bank through the service to the creditor's bank. The IP module-document list in Base Document v2.5 section 2.5.2 holds no direct debit message. So the service carries credit transfers only and has no debit-side refund mechanism; that last step is a reading of the absence, not a stated rule. The SNB report chapter 2 section linked from the record describes IP as retail-only but does not itself say the service lacks direct debits, so it was not relied on."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read version 2.5 of 28 February 2025, section 2.5.2 (module documents for IP participants) and section 2.6 (message versions). Neither the IP module list nor the table of ISO message versions includes a direct debit message, which supports the rule's statement that the IP service offers credit transfers only. Absence from the list is the evidence; the document does not state the exclusion in words."
+      }
+    ]
+  }
+}

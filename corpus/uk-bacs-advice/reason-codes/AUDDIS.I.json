@@ -1,0 +1,137 @@
+{
+  "uid": "uk-bacs-advice:AUDDIS.I",
+  "id": "AUDDIS.I",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Payer reference is not unique",
+  "group": "administrative",
+  "summary": "The DDI's payer reference matches one the paying PSP already holds for the service user, so it cannot be told apart from the existing instruction; Acquired describes the match as against an existing DDI with a similar reference. Access PaySuite's help article alone adds that the paying PSP checks across all DDIs held under the service user number, not just the current file.",
+  "triggers": [
+    "A reference was reused for a second payer or a second instruction",
+    "A reference differs from an existing one only slightly"
+  ],
+  "actions": [
+    "Service user: act on the advice in its report within three working days of the report becoming available.",
+    "Service user: allocate a reference that is new to that service user number, then lodge the instruction again"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Lodge again with a different, unique reference."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a Direct Debit Instruction a service user lodged electronically under AUDDIS, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. Pay.UK's FAQ prints this code with a lowercase letter that looks like a digit; the meaning given beside it fixes it as the capital I. It is not L (incorrect account details), not O (invalid reference) and not the digit 1. Access's 2021 PDF swaps the H and I labels and is not relied on.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.ddi-rejected",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "AUDDIS reason code I"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "AUDDIS reason code I"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-auddis-reason-codes",
+          "section": "AUDDIS reason code I"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-auddis",
+          "section": "AUDDIS reason code I"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-faqs",
+          "section": "AUDDIS reason code I"
+        },
+        {
+          "source": "uk-bacs-advice:src.payuk-bacs-system-principles-v18",
+          "section": "section 6, Bacs Messaging Service: bank returned AUDDIS advice"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.payuk-bacs-system-principles-v18",
+          "section": "section 6, Bacs Messaging Service: bank returned AUDDIS advice"
+        }
+      ],
+      "note": "[Inference] System Principles v18 section 6 (the bank returned AUDDIS advice carries a reason code) has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any AUDDIS code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.paying-psp-accepts-or-rejects-a-ddi"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.auddis-rejection-reported-within-five-working-days"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:AUDDIS.L"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:AUDDIS.O"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite, and Pay.UK's FAQ confirms the meaning in an answer about ADDACS reason code 3 items returned unpaid. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's AUDDIS reason codes guide (updated 22 July 2026 by its stamp); Access PaySuite's help centre AUDDIS report article; Pay.UK's bacs.co.uk FAQs. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's AUDDIS reason codes guide (updated 22 July 2026 by its stamp); Access PaySuite's help centre AUDDIS report article; Pay.UK's bacs.co.uk FAQs. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "Row I in the AUDDIS table supports the meaning (the paying PSP matched the instruction to an existing one with a similar reference), the repeat route (allocate a different reference and lodge again) and the retry allowed flag. It does not mention a check across every instruction held under the service user number, so the second sentence of the summary is not supported by this page and is credited to Access in the record. It says nothing on the three working day action window."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-help-auddis",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "The code I row supports the meaning and the sentence the record attributes to Access alone: the paying PSP can match an instruction to an existing similar one even when the reference looks unique in the current file, because the check runs across all instructions held under the service user number. It also fits the duplicate-reference triggers. It is a vendor help article and does not give the action window."
+      },
+      {
+        "source": "uk-bacs-advice:src.the-little-bacs-book-version-2-july-2024",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "Page 5 (Take our advice) supports the action line: advices are to be acted on within three working days of becoming available, and a bureau or software supplier collecting the reports does not remove the duty. It names no reason code, so it supports nothing about the meaning of code I."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

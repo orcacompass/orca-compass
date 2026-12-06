@@ -1,0 +1,65 @@
+{
+  "uid": "eps:liability",
+  "id": "liability",
+  "rail": "eps",
+  "kind": "rail-fact",
+  "facet": "liability",
+  "name": "Who bears the loss when an eps payment goes wrong?",
+  "statement": "The eps documents Orca read assign loss in only a few places. Under a guaranteed merchant contract the debtor bank stands behind a payment it has confirmed with OK. If the bank cannot get its confirmation through in three attempts, the buyer is told the transfer was executed and the guideline leaves the next steps to buyer and merchant. A refund accepted by the merchant's bank can still be stopped by that bank. For other losses Orca found no assignment in those documents; the SCT rulebook and payment services law may apply [Inference, not checked here].",
+  "rules": [
+    "eps:rule.guarantee-on-ok",
+    "eps:rule.vok-without-guarantee",
+    "eps:rule.three-confirmation-attempts",
+    "eps:rule.refund-acceptance-not-guarantee",
+    "eps:rule.merchant-contract",
+    "eps:rule.bank-legal-framework"
+  ],
+  "exceptions": [
+    "No guarantee attaches to VOK or to a payment with a future option date (IG section 7.1.12).",
+    "The per-payment guarantee request field is not in use (IG section 6.3.1)."
+  ],
+  "applies_to": "eps payments (eps-Überweisung) routed through PSA's Scheme Operator under eps protocol versions 2.4 to 2.7, and eps refunds from protocol 2.6",
+  "caveat": "The eServices legal framework agreement and the merchant contracts were not read; none was among the documents on PSA's download list when Orca looked on 2026-10-19.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:finality"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, sections 1.2, 3.2, 3.4, 6.3.1, 7.1.12 and 7.1.13; eps Refundierung version 1.0.1, sections 7.2 and 8.3; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published that day. The SEPA layer is dated in the linked sepa-sct and sepa-sct-inst facts.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as the Rules cite them, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Section 1.2 supports the debtor bank standing behind OK under the guaranteed option; the 7.1.12 table and 6.3.1 support the guarantee being handled by the merchant contract, no guarantee on VOK or a future-dated payment, and the unused per-payment guarantee field; 7.1.13 supports the buyer being told the transfer was executed after the third failed attempt with next steps left to buyer and merchant. No loss allocation beyond these was found in the guideline. The SCT rulebook and payment services law points are the record's marked inference."
+      },
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Section 7.2 supports an accepted refund not being a guarantee, since limit and block checks at the merchant account can still reject the order; section 8.3 supports the merchant bank confirming only receipt, with further processing and a possible manual release left to it. The foreword supports the refund scope starting at protocol 2.6."
+      }
+    ]
+  }
+}

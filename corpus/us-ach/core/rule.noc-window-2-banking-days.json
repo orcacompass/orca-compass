@@ -1,0 +1,104 @@
+{
+  "uid": "us-ach:rule.noc-window-2-banking-days",
+  "id": "rule.noc-window-2-banking-days",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Notification of change: 2 banking days after the entry settles",
+  "statement": "An RDFI that sends an NOC must send it within 2 banking days of the settlement date of the entry it corrects. NOCs caused by a merger, acquisition or a similar event at the RDFI are outside that limit.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "parameters": {
+    "time_window": {
+      "count": 2,
+      "unit": "banking_day",
+      "from": "settlement_date",
+      "text": "2 banking days after the settlement date of the original entry (merger and similar NOCs excepted)"
+    }
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.gateway",
+      "note": "The sources name the RDFI; C14 is sent by a Gateway, which is read as held to the same window. [Inference]"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "Notifications of Change introduction"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+      "section": "NOC reason code table, time frame column"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+      "section": "NOC codes, time frame column"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+      "section": "Notification of Change (NOC), page 15"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+      "section": "notification of change"
+    }
+  ],
+  "basis": {
+    "sources": "Five independent public guides (CBS Bank, BMO, Commerce Bank, Jefferson Bank, Bank of North Dakota) state the 2 banking day window; the merger exception is in CBS Bank and Bank of North Dakota. Read 2026-09-19. The Nacha Operating Rules were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notifications of Change introduction read. Supports both sentences: an NOC goes out within two banking days of the settlement date of the entry it relates to, and NOCs arising from a merger, acquisition or similar event are outside that limit."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notification of change section read. Supports both sentences: two banking days from the original settlement date, with an exception for NOCs generated because of a merger or acquisition."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notification of Change code table read. Supports the two banking day window counted from the original entry settlement date, shown against every change code. Says nothing on the merger carve-out."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notification of Change table read. Supports the two banking day window from the original entry settlement date for the change codes listed. Says nothing on the merger carve-out."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Notification of Change section on page 15 read. Supports the two banking day window from the settlement date of the original entry. Says nothing on the merger carve-out."
+      }
+    ]
+  }
+}

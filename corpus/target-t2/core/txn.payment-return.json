@@ -1,0 +1,60 @@
+{
+  "uid": "target-t2:txn.payment-return",
+  "id": "txn.payment-return",
+  "rail": "target-t2",
+  "class": "TransactionType",
+  "name": "Payment return (pacs.004)",
+  "summary": "Money from a settled T2 payment comes back only as a fresh payment in the opposite direction: the bank that received the original payment sends a pacs.004, and RTGS treats it as a new payment order, settling it gross from that bank's RTGS DCA to the original payer's and then forwarding it along the payment chain. Each return covers one original payment, and RTGS does not match it to that payment or check whether a recall request came first, so it can follow a recall or be sent on the bank's own initiative. It must state a return reason, which RTGS passes on without using it for settlement. It always runs at normal priority, can be keyed in through the GUI, and cannot be sent by a central bank as a mandated payment. While unsettled the sender can revoke it; once settled it is final, and RTGS neither forwards a revocation request on it nor allows a recall of it.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.2 (Table 24), 3.5.3.1.4, 3.5.3.2 (Table 31), 3.5.3.8 and 5.3.4.2 (Table 350) (printed pages 72, 81, 83, 93 to 95, 698 and 704)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Article 12(2)"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:exc.payment-return"
+    }
+  ],
+  "basis": {
+    "sources": "T2 RTGS UDFS R2026.NOV: Table 24 in section 3.5.2 (pacs.004 as a credit transfer order for a payment return, GUI possible), 3.5.3.1.4 (no mandated payment for pacs.004), Table 31 (normal is the only priority), 3.5.3.8 (processed as any other payment order without checking for a preceding recall; no forwarding of a revocation for a final pacs.004; recall only for pacs.008 and pacs.009), 5.3.4.2.1 (one payment per return, no verification against the settled payment, forwarding on settlement, printed page 698) and Table 350 (return reason mandatory, not relevant for settlement, page 704). Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part III Article 12(2) (a positive recall answer does not itself start a return). All read 2026-10-24. That a return can be sent without any recall is Orca's reading [Inference] from RTGS not checking for one. account_types is any because the returned funds may belong to a consumer or a business customer.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The message detail is cited from the R2026.NOV UDFS, whose deployment to production the ECB's milestones workbook starts on 2026-11-28.",
+    "source_edition": "T2 RTGS UDFS R2026.NOV (11 September 2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV Table 24 in section 3.5.2 (printed page 72), 3.5.3.1.4 (page 81), Tables 31 and 32 (pages 83 to 85), 3.5.3.8 with Table 38 (pages 93 to 95), 5.3.4.2.1 (page 698) and Table 350 (page 704). Supports, in the record order: a pacs.004 is settled as a new payment order between the two DCAs and forwarded along the chain; it covers one payment and is not matched to the original or to a preceding recall; the return reason is mandatory and not used for settlement; normal is its only priority; GUI entry is possible; no mandated payment version; a revocation is possible while unsettled, a final pacs.004 gets no forwarded revocation and cannot be recalled. That a return may be sent with no recall first is the drafter reading from RTGS not checking for one."
+      },
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read Annex I Part III Article 12(2) of the consolidated text 02022O0912-20260615 (read from the Publications Office resolver for the same CELEX number). Supports: a recall request is forwarded to the payee of the settled order, who may answer positively or negatively, and a positive answer does not itself start a return of funds."
+      }
+    ]
+  }
+}

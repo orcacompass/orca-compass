@@ -1,0 +1,135 @@
+{
+  "uid": "ke-mpesa-result:11",
+  "id": "11",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Paying short code account not active",
+  "group": "account",
+  "summary": "M-Pesa refused a B2C payment or a reversal because the organisation's account under the short code is not in a state that lets it be debited; both pages explain it as the account not being active. Safaricom sends it in the result callback.",
+  "triggers": [
+    "B2C: the organisation's B2C account is not active (B2C Result Codes, row 11)",
+    "Reversal: the organisation's short code account is not active (Reversal Result Codes, row 11)"
+  ],
+  "actions": [
+    "Ask Safaricom's M-Pesa business team why the short code's account is inactive [Inference: neither page gives a fix]",
+    "Do not resend until the account is active; the same request will be refused again [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send again only after Safaricom confirms the account is active [Inference: the pages give no retry rule]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.business-to-customer"
+    ],
+    "excludes": [],
+    "text": "B2C payments and reversals of customer payments, as the result of the asynchronous request"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. The pages explain 11 and 2006 the same way, as an inactive account; which situations produce one rather than the other is not stated.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.request-refused-for-setup-account-or-receiver",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 11"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 11"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 11"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 11"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-no-deadline-is-set-for-acting-on-a-refused-request",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 11"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 11"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.participants-portal-users-and-api-roles",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 11"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 11"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 11"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 11"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ke-mpesa-result:2006"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Result Codes, row 11; Daraja Reversals page, Result Codes, row 11, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row 11, supports the code value, the B2C API as the place it appears, and its meaning as the organisation's B2C account being inactive. The page's callback description supports that the result is sent to the merchant's ResultURL. Does not say what separates 11 from 2006, which the record says; the fix and retry lines marked as inference are not sourced. Page text read unchanged against the recorded SHA-256 on the day of the check; undated, so no effective date is claimed beyond the first read."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row 11, supports the code value, the Reversal API as a second place it appears, and its meaning as the organisation's short code account being inactive. The Reversal result goes to the merchant's ResultURL as an asynchronous callback. No distinction from 2006 is stated; inference-marked fix and retry lines are not sourced. Page text read unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

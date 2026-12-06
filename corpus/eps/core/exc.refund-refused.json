@@ -1,0 +1,63 @@
+{
+  "uid": "eps:exc.refund-refused",
+  "id": "exc.refund-refused",
+  "rail": "eps",
+  "class": "Exception",
+  "name": "Refund request refused",
+  "summary": "The Scheme Operator answers an EpsRefundRequest with an error in epsr:StatusCode of the epsr:EpsRefundResponse, so no payment order is created.",
+  "money_moves": false,
+  "outcome": "No money moves and the original eps payment stands.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "decided_by",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-answered-in-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-original-completed-within-13-months"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-cap-original-amount"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-needs-bank-agreement"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-refundierung-1-0-1",
+      "section": "sections 4.6, 7.2, 7.2.1"
+    }
+  ],
+  "basis": {
+    "sources": "eps Refundierung version 1.0.1, sections 4.6, 7.2 and 7.2.1, read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Sections 7.2 and 7.2.1 support the Scheme Operator answering a refund request with an epsr:StatusCode in the EpsRefundResponse, with an error code in place of the success code; 4.6 supports the error codes; 8.1 and 8.2 support the checks coming before the payment order is created, so a refused request creates none, which is also the basis for no refund money moving."
+      }
+    ]
+  }
+}

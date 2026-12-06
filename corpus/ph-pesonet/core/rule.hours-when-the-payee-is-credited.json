@@ -1,0 +1,73 @@
+{
+  "uid": "ph-pesonet:rule.hours-when-the-payee-is-credited",
+  "id": "rule.hours-when-the-payee-is-credited",
+  "rail": "ph-pesonet",
+  "class": "Rule",
+  "name": "When the payee is credited",
+  "statement": "PPMI's table pairs the 10:00, 13:00 and 16:00 cut-offs with credit to the beneficiary by 13:00, 16:00 and 19:00, noting that some institutions credit on the next banking day. The BSP's ceiling for batched transfers is two hours from the receiving institution's receipt of the clearing advice, or no later than the next settlement cycle where several run, and the BSP 3MBS FAQ says institutions had a one-hour grace, up to three hours, during the 3MBS rollout. [Inference: PPMI's three-hour gaps run from the cut-off, while the two hours run from the clearing advice that follows settlement, so the two need not conflict; no source reconciles them.]",
+  "rests_on": "law",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "count": 2,
+      "unit": "hour",
+      "from": "receipt",
+      "text": "two hours from the receiving institution's receipt of the clearing advice, or by the next cycle"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.ppmi-pesonet-page",
+      "section": "credit to the beneficiary account table"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+      "section": "sec. 1104.3.a (from BSP Circular No. 1195, 2024)"
+    },
+    {
+      "type": "binds",
+      "to": "ph-pesonet:role.receiving-financial-institution"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.bsp-pesonet-3mbs-faq-2024-08-27",
+      "section": "question 3 (credit timing and rollout grace period)"
+    }
+  ],
+  "basis": {
+    "sources": "First split out of ph-pesonet:hours by the 2026-09 Orca Core migration. Restated by fixer F56 on 2026-10-12 to meet the V30 finding (the BSP rule behind it was unsourced and the three-hour gaps were not reconciled with the two-hour ceiling), from PPMI's PESONet page, MORPS (updated December 2025) sec. 1104.3 item a and the BSP PESONet 3MBS FAQ question 3, each fetched by a plain compressed request and read that day beside the new wording; the sentences are in Orca's own structure and its sources are those its sourced_from links name. Typed parameters and the links other than sourced_from were added by the migration and are unchecked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-07-08",
+    "effective_to": null,
+    "effective_note": "Split out of ph-pesonet:hours by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "BSP PESONet 3MBS FAQ as of 2024-08-27; PPMI PESONet page as read 2026-09-18; MORPS updated December 2025",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.ppmi-pesonet-page",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12. The cut-off and credit table pairs 10:00, 13:00 and 16:00 cut-offs with credit to the beneficiary at 13:00, 16:00 and 19:00, with a footnote that some institutions credit on the next banking day. Supports the first sentence. Does not state the two-hour ceiling or the rollout grace, and does not reconcile its three-hour gaps with the ceiling; that reconciliation is the record's marked inference."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-manual-of-regulations-for-payment-systems",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, sec. 1104.3 item a. Supports the BSP ceiling for batched transfers: credit to the beneficiary within two hours of the receiving institution's receipt of the clearing advice from the switch, or no later than the next settlement cycle where several run. Matches the typed two-hour window counted from receipt."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-pesonet-3mbs-faq-2024-08-27",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, question 3. Supports credit typically within two hours of the recipient institution receiving the inward clearing advice, and the one-hour grace during the initial 3MBS rollout that lets institutions take up to three hours."
+      }
+    ]
+  }
+}

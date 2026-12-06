@@ -1,0 +1,123 @@
+{
+  "uid": "uk-fps-return:00000007",
+  "id": "00000007",
+  "rail": "uk-fps-return",
+  "class": "ReasonCode",
+  "name": "Return requested by the sender of the original payment",
+  "group": "authorization",
+  "summary": "The money is coming back because the party that sent the original payment asked for it back and the receiving side agreed. Both public sources agree on the meaning. This is the nearest thing Faster Payments has to a recall, and it is not a recall: the scheme has no recall message and no obligation on the receiving side to agree. What has happened is that the receiving institution chose to send a fresh payment back.",
+  "triggers": [
+    "The payer told their bank straight away that they had paid the wrong account or the wrong amount",
+    "A recovery process for a payment sent in error succeeded and the receiving side is returning the money",
+    "The sending institution asked for the money back after spotting its own error"
+  ],
+  "actions": [
+    "Payer: ask your bank at once if you have paid the wrong account. Speed is what decides whether the money is still there, because the scheme gives you no right to it back",
+    "Payer: do not assume this will work. Nothing in any public Pay.UK document read obliges the receiving bank to return the money"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "This is not a payment to retry. It is money coming back at the sender's request. Send a fresh payment to the right account if that is what was intended."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-fps-return:txn.faster-payment"
+    ],
+    "excludes": [],
+    "text": "a Faster Payments credit push to any account type, returned after acceptance at the original sender's request"
+  },
+  "caveat": "A return on this rail is a new payment that references the original payment, sent over Faster Payments where possible. Pay.UK's Principles do not call it a reversal. No public source read says how the payee's account is treated on a return or who finally receives the returned money; the only party named is the originating institution, which the returning institution contacts when transaction limits block a full return [Unverified]. Not an ISO 20022 code either: these eight digit numerics are Pay.UK's own, so never carry a meaning here from an ISO ExternalStatusReason value or another rail. Do not read this reason as evidence of a recall right. Pay.UK states that a payment cannot be revoked or recalled once it has been sent to the central infrastructure and that the system has no revocation messaging capability. This reason records a return the receiving side chose to make.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-fps-return:exc.return-payment",
+      "evidence": [
+        {
+          "source": "uk-fps-return:src.lhv-connect-payment-return-codes"
+        },
+        {
+          "source": "uk-fps-return:src.natwest-faster-payment-reject-and-reason-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-fps-return:role.receiving-fps-institution",
+      "evidence": [
+        {
+          "source": "uk-fps-return:src.natwest-faster-payment-reject-and-reason-codes"
+        }
+      ],
+      "note": "[Inference] The receiving institution sends the Return Payment, although the request behind it comes from the original sending side. No public source read states the sender for this reason on its own."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps:rule.return-payment-within-1-to-3-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-return:rule.return-is-a-new-payment"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-return:rule.return-reason-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps:rule.rejection-and-return-code-lists-are-not-published"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-return:00000009"
+    }
+  ],
+  "basis": {
+    "sources": "Listed as a Faster Payments return reason, with the meaning given here in Orca's own words, by two independent public sources on different hosts, both read 2026-09-20: LHV Connect's Faster Payment Return Codes table (family B) and NatWest's Understanding Faster Payment Rejection and Reason Codes page (family A). Pay.UK's own list was not consulted and is not published. The return mechanics come from Faster Payments System Principles v11 and Pay.UK's Certainty of Fate proposed rule clarification, also read 2026-09-20. Confidence is capped at medium because the governing authority's own text was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Faster Payments [Unverified]. Pay.UK does not publish the code list; the two pages this record rests on were last updated within the year before they were read on 2026-09-20.",
+    "source_edition": "The FPS Procedures, Appendix B, FPS Codes, were not consulted: Pay.UK makes the FPS rules and procedures available to participants' legal departments only, as its 2025 PFMI self-assessment states at key consideration 23.1. This record rests on two independent public sources on different hosts, LHV Connect's code reference tables and NatWest's support centre page, both read 2026-09-20, together with Pay.UK's own public documents for the mechanics.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "uk-fps-return:src.lhv-connect-payment-return-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The Faster Payment table lists this code for a return requested by the sender of the original payment, which supports the record's meaning. It says nothing about return mechanics, timing or who receives the funds."
+      },
+      {
+        "source": "uk-fps-return:src.natwest-faster-payment-reject-and-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The table lists this code as a return by the receiving bank made at the sender's request, which supports the meaning and the point that the receiving institution is the one sending the payment back. It gives no advice to retry, consistent with the record's retry guidance."
+      },
+      {
+        "source": "uk-fps-return:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 5.4 and the Returns and Revocability rows of the section 9 table support the caveat that a return is a new payment referencing the original and sent over Faster Payments where possible, and that a submitted payment cannot be revoked or recalled. The Credit Payment Recovery row describes a process that attempts recovery of wrongly sent payments and promises no outcome, which fits the statement that the receiving side is not obliged to agree. It names no recall message and nothing about the payee account or who finally receives the funds."
+      },
+      {
+        "source": "uk-fps-return:src.payuk-pfmi-self-assessment-2025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Key consideration 8.1 supports the claims that no Faster Payments payment can be reversed after submission to the central infrastructure and that the system has no revocation messaging capability, which is the basis for the statement that the scheme has no recall message. It says nothing about the return code itself."
+      },
+      {
+        "source": "uk-fps-return:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Annex rule 10.1 supports two caveat claims: a return carries a return reason, and the originating institution is the party the returning institution contacts when transaction limits block a full return. It names no recipient of the returned funds and says nothing about the payee account, as the caveat states."
+      }
+    ]
+  }
+}

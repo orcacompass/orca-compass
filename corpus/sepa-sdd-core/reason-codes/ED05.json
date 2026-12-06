@@ -1,0 +1,81 @@
+{
+  "uid": "sepa-sdd-core:ED05",
+  "id": "ED05",
+  "rail": "sepa-sdd-core",
+  "class": "ReasonCode",
+  "name": "Settlement of the collection failed",
+  "group": "network",
+  "summary": "The collection could not settle because the debtor PSP's inter-PSP funding for SDD was not enough.",
+  "triggers": [
+    "The debtor PSP's inter-PSP SDD funding facilities were insufficient to settle this collection"
+  ],
+  "actions": [
+    "Ask the creditor PSP what happens next; the outcome depends on the service agreement between the debtor PSP and the CSM",
+    "Do not read this as a problem with the debtor's own account [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "EPC016-06 2025 v1.2 sets no rule on presenting again after this code; a search of the full v1.2 text found only the sequence type rule [Inference from absence]. Any new attempt is a new collection with its own Due Date and the usual D-1 receipt rule [Inference]."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD Core"
+  },
+  "caveat": "This is a failure between the debtor PSP and the CSM, not a statement about the debtor. The rulebook lists it among reject reasons (section 4.8.39, AT-R004); neither the rulebook nor the guidance (EPC173-14 v8.1 section 3, which says only that the debtor PSP or the CSM must report the failure) says when in the settlement cycle it is reported, so any timing is an inference [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.reject-when-settlement-fails-on-the-due-date"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:DNOR"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for ED05 (R-transaction types, use cases, root causes, suggested creditor action); EPC016-06 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC016-06 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD Core rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC016-06 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD Core rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC016-06 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-0-sdd-reason-codes",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the code name and meaning and the R-transaction types reject only for SDD Core per EPC173-14 v8.0 section 3. Confirms each return_windows entry against EPC016-06 2025 v1.1: reject at the attempted inter-PSP settlement on the due date, reported by the debtor PSP or the CSM. Does not say exactly when within a CSM's settlement cycle the failure is reported; the record already marks that CSM-specific and unconfirmed."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Section 3 entry supports the name, reject only, the debtor PSP or CSM reporting the failure, the single root cause (the debtor PSP inter-PSP funding for SDD too small) and the action depending on the service agreement between debtor PSP and CSM."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "AT-R004 lists settlement failure among reject reasons and section 4.4 puts rejects before inter-PSP settlement. No text says when in the settlement cycle it is reported, so the timing stays an inference as the record says. A whole-text search found no presenting-again rule beyond sequence type."
+      }
+    ]
+  }
+}

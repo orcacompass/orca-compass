@@ -1,0 +1,47 @@
+{
+  "uid": "pix:rule.cobranca-the-payees-bank-computes-the-final-amount",
+  "id": "rule.cobranca-the-payees-bank-computes-the-final-amount",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Cobranca: who computes interest, fines, discounts and rebates",
+  "statement": "The payee's bank computes the amount due on a due date charge, from the terms the business set when it created the charge (how any rebate, discount, interest and fine is calculated) and the payer's municipality and intended payment date. The due date charge the payer's app fetches carries a final amount, which is compulsory, beside optional figures for the original amount, rebate, discount, interest and fine; where all of those except the original are zero the app shows only the final amount. [Inference: for due date charges, then, the app has no need to fall back to the original amount, since a payload without a final amount does not meet the standard.] The payload of an immediate charge is different: it carries an original amount and has no final amount field, so this does not extend to immediate charges. As a rule, a charge should not be built so that its discount could exceed the original amount.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "sections 2.7.1.2 and Annex III sections 1 and 3"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.receiver-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-cobranca"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 section 2.7.1.2 (the valor object and its cardinalities) and Annex III sections 1 and 3, read 2026-09-22 and again 2026-10-19 (the field table of 2.7.1.1 for immediate charges, 2.7.1.2 for due date charges). The sentence that no fallback case exists is [Inference] from valor.final being mandatory in the due date payload only; the immediate payload has no such field.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the provisions predate version 2.10.0 and their dates were not traced",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. Pix Cobranca entered the Regulamento on 2020-11-03 (Resolucao BCB n. 30/2020); the manual details read are those of version 2.10.0.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 2.7.1.2 supports the payer municipality and intended date inputs to the payee bank calculation, the mandatory final amount beside the optional original, rebate, discount, interest and fine figures, and showing only the final amount when the others are zero. Annex III sections 1 and 3 support the payee bank calculating from the terms set at creation and the rule against a discount that could exceed the original amount. Section 2.7.1.1 supports the immediate charge carrying an original amount and no final amount field. The marked inference about no fallback case is the record's own reading and is not claimed by the source. Read in version 2.10.0."
+      }
+    ]
+  }
+}

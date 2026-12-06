@@ -1,0 +1,62 @@
+{
+  "uid": "ke-mpesa:exc.reversal-of-a-customer-payment-by-the-organisation",
+  "id": "exc.reversal-of-a-customer-payment-by-the-organisation",
+  "rail": "ke-mpesa",
+  "class": "Exception",
+  "name": "Organisation reverses a customer payment it received (Reversal API)",
+  "summary": "An organisation that received a Paybill, Till or M-Pesa Express payment it should not keep sends a reversal request naming the original M-Pesa receipt number and amount; M-Pesa processes it, returns the money to the customer and sends the customer an SMS, and the organisation gets the result at its result URL (Reversal Overview, How It Works, request parameters; Express FAQ 7). The organisation's API user needs the Org Reversals Initiator role (Reversal FAQs). A receipt already reversed, or one M-Pesa cannot find, is refused with R000001 or R000002, and a short code without enough money to cover the reversal gets code 1 (Reversal Result Codes).",
+  "money_moves": true,
+  "outcome": "The amount goes back from the organisation's short code to the customer's wallet and the customer is told by SMS; a reversal of an unknown or already reversed receipt, or one the short code cannot fund, does not happen.",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-reversal",
+      "section": "Overview; How It Works; Request Parameter Definition; Result Codes; FAQs"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-express",
+      "section": "FAQ 7"
+    },
+    {
+      "type": "initiated_by",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "decided_by",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.return-the-reversal-api-reverses-payments-an-organisation-received"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja Reversals page, Overview; How It Works; Request Parameter Definition; Result Codes; FAQs; Daraja M-Pesa Express page, FAQ 7, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Overview, How It Works, Use Cases and request parameters support reversal by receipt number and amount, the refund and the SMS. The FAQs support the Org Reversals Initiator role, and Result Codes support R000001, R000002 and code 1."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "FAQ 7 supports reversing M-Pesa Express payments through the Reversal API."
+      }
+    ]
+  }
+}

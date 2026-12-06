@@ -1,0 +1,71 @@
+{
+  "uid": "google-pay:rule.message-expiration",
+  "id": "rule.message-expiration",
+  "rail": "google-pay",
+  "class": "Rule",
+  "name": "The payload expires, and an expired one must be rejected",
+  "statement": "The decrypted payload carries messageExpiration, the time the message expires given as UTC milliseconds since the epoch, and an integrator should reject any message that has expired. Checking that the current time is earlier than messageExpiration is one of the steps for consuming the payload, and the intermediate signing key must also be checked for expiry before its signature is trusted. Google publishes no figure for how long a payload lives, so the clock is read from the field rather than from a rule. The wallet keeps no operating hours and no settlement calendar, because it settles nothing.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.payment-data-cryptography",
+      "section": "steps for consuming the payload; encrypted message, messageExpiration"
+    },
+    {
+      "type": "binds",
+      "to": "google-pay:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "google-pay:txn.device-token-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "google-pay:txn.card-on-file-payment"
+    },
+    {
+      "type": "part_of",
+      "to": "google-pay:exc.payload-rejected"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:hours",
+      "note": "The hours that matter for the payment are the network's."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:hours",
+      "note": "The hours that matter for the payment are the network's."
+    }
+  ],
+  "basis": {
+    "sources": "Payment data cryptography, read in full 2026-09-20. No duration is typed because the page gives none; the field carries an absolute time set per message.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-02-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the rule; the field or behaviour may be older [Unverified].",
+    "source_edition": "Payment data cryptography for merchants, last updated 2026-02-20 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page now shows last updated 2026-10-16), the consuming steps, the signed key table and the encrypted message table. Supports in the record's order: messageExpiration is the moment the message lapses, given as UTC milliseconds since the epoch, and integrators should refuse an expired message; the sixth step is to confirm the current time is earlier than that field; the intermediate signing key carries its own keyExpiration and an expired key is to be rejected, with step three checking it. The page gives no lifetime figure for a message, and I found no operating hours or settlement calendar on it. The record's last sentence, that the wallet keeps no hours or calendar because it settles nothing, is a reading that rests on the Terms of Service and the settlement fact. The record's edition label (last updated 2026-02-20) is out of date; the content is unchanged."
+      },
+      {
+        "source": "google-pay:src.google-pay-api-tos",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21 in full (Google Pay Acceptance Terms of Service, effective 2026-10-15). Supports only the record's closing sentence: Section 1 says Google only enables transactions by sharing payment credentials and that its enablement does not mean the payment will be authorised or processed, and the terms set no operating hours, cutoff or settlement calendar anywhere. That the wallet therefore settles nothing is a reading, not a stated line."
+      }
+    ]
+  }
+}

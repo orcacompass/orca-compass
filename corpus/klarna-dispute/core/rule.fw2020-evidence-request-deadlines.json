@@ -1,0 +1,66 @@
+{
+  "uid": "klarna-dispute:rule.fw2020-evidence-request-deadlines",
+  "id": "rule.fw2020-evidence-request-deadlines",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "FRAMEWORK_2020: the merchant answers a first request within 14 days (7 for unauthorized), each follow-up within 7",
+  "statement": "Once a V3 dispute is escalated, Klarna sends the merchant a request with a deadline, through the Disputes App in the Merchant Portal or the Disputes API. A first request gives up to 14 days (336 hours) for every reason except unauthorized purchases, which get up to 7 days (168 hours); for unauthorized purchases Klarna sends that first request within 4 business days of the dispute being raised, and may send further requests, up to a maximum of three, though some merchants' contracts allow only one request. Every follow-up request gives 7 days. A merchant that does not answer in time loses: Klarna resolves the dispute for the customer and the merchant can no longer defend it.",
+  "rests_on": "guidance",
+  "parameters": {
+    "time_window": {
+      "count": 14,
+      "unit": "calendar_day",
+      "from": "receipt",
+      "actor": "klarna-dispute:role.merchant",
+      "text": "up to 14 days (336 hours) from Klarna's first request; 7 days (168 hours) for unauthorized purchases and for every follow-up request"
+    }
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "FRAMEWORK_2020 disputes once escalated"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "part_of",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+      "section": "Request deadline; Purchase Unauthorized"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V3 guide, step 3 request deadline and the Purchase Unauthorized reason section, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Dispute lifecycle step 3 and the Purchase Unauthorized section support the first request deadline of 14 days (336 hours) and 7 days (168 hours) for unauthorized purchases, Klarna sending the unauthorized first request within 4 business days, follow-ups of 7 days up to three requests with some contracts allowing one, the Disputes App or API channels, and the loss for no answer."
+      }
+    ]
+  }
+}

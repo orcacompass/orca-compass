@@ -1,0 +1,70 @@
+{
+  "uid": "us-ach:rule.return-window-operator-reject",
+  "id": "rule.return-window-operator-reject",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "ACH Operator reject: returned in the next file delivery after processing",
+  "statement": "An entry the ACH Operator rejects when it processes it comes back in the Operator's next file delivery after that processing, not after a count of banking days.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.ach-return-codes-a-complete-guide-for-businesses"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the return windows of us-ach:R13, us-ach:R18, us-ach:R19, us-ach:R25, us-ach:R26, us-ach:R27, us-ach:R28, us-ach:R35 and us-ach:R36 by the 2026-09 Orca Core migration. Reworded 2026-09-30 after reading the public bank and processor return code guides named in its relations: each gives these codes the timeframe of the next file delivery time following processing, and none says the return is made at processing. The Nacha Operating Rules were not consulted. Federal Reserve Operating Circular 4 (2026-01-05, paragraph 6.3) lets a Reserve Bank reject an item and the FedACH Processing Schedule (effective 2022-09-12) lists delivery times, but neither names a return timing for an Operator reject.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out by the 2026-09 Orca Core migration; no rule change identified. The window wording was corrected on 2026-09-30 from returned at processing to the next file delivery after processing; the sources did not change.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.ach-return-codes-a-complete-guide-for-businesses",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Return code list read 2026-10-21. Supports R13, R19, R25, R26, R27, R28, R35 and R36 being initiated by the ACH Operator and returned on the next file delivery time following processing, not on a banking day count. The guide labels R18 as initiated by the RDFI while giving it the same time frame, so R18 as an Operator return rests on the other sources."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Return code table on pages 2 to 4 read 2026-10-21. Supports R13, R18, R19, R25, R26, R27, R28, R35 and R36 each carrying a time frame of the next file delivery time following processing, against 2 banking days for most other codes. The table does not say which party returns these codes, so the Operator as the returning party rests on the Plaid list."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Return code table on pages 2 and 3 read 2026-10-21. Supports R13, R26 and R28 carrying a time frame of the next file delivery time following processing, against 2 banking days for most other codes. It does not list R18, R19, R25, R27, R35 or R36 and does not name the Operator as the returning party, so those rest on the other two sources."
+      }
+    ]
+  }
+}

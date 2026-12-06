@@ -1,0 +1,106 @@
+{
+  "uid": "rtp-return-request:UAPA",
+  "id": "UAPA",
+  "rail": "rtp-return-request",
+  "class": "ReasonCode",
+  "name": "Fraudulently induced payment",
+  "group": "authorization",
+  "summary": "The sending participant asks for money back, and reports fraud to TCH, because it has determined that the payer authorized a payment but was deceived into making it, for example by impersonation or social engineering. TCH has required this code for that report on RTP-native payments since 2026-03-31, and from 2026-09-30 it also covers IDS payments, where the determination may come from the IDS Originating Institution or from the sending participant's own processes. An unauthorized payment takes FRAD instead. This record states the duty as it stands until 2027-03-01, when a two business day reporting deadline and OBO payment reporting begin (see the effective note).",
+  "triggers": [
+    "The sending participant determines the sender was deceived into sending an RTP-native payment, for example by someone impersonating a trusted party",
+    "From 2026-09-30: an IDS Originating Institution tells the sending participant it has found an IDS payment to have been fraudulently induced, or the sending participant reaches that finding itself"
+  ],
+  "actions": [
+    "Sending participant: send a Request for Return of Funds (camt.056) with UAPA as the fraud report required by Operating Rule II.G.2; email to TCH is not a substitute for an individual payment report",
+    "Sending participant: if the induced payment also meets the Request for Payment warranty claim prerequisites, use UPAY instead of UAPA",
+    "Sending participant: when fraud is confirmed after an earlier camt.056 for the same payment went out under another code, a second camt.056 with UAPA is required",
+    "Receiving participant: respond with a Response to Request for Return of Funds (camt.029); it must respond but has no duty to return funds (Operating Rules VII.D.1)",
+    "Receiving participant: if funds are returned, send them as a new payment, not a reversal"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A request may not be resubmitted after a negative response with reason CUST (Operating Rules VII.D.4), unless TCH requires it. The rules interpretation requires a second camt.056 with UAPA when fraud is confirmed after an earlier request under another code. [Inference] The 2021 guideline allowances for one more request after NOAS or no response apply as for other codes; the guidelines predate UAPA."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a settled RTP-native credit transfer (not an RTP/Zelle Message) that the sending participant has determined the sender was fraudulently induced to send; from 2026-09-30 also an IDS payment found to be fraudulently induced"
+  },
+  "caveat": "UAPA does not appear in the Operating Rules text (editions effective 2026-06-01, 2026-09-30, 2026-10-04); it is required by a TCH rules interpretation issued under Operating Rule I.C. An RTP payment is final and irrevocable once accepted (Operating Rules I.E, III.E). A Request for Return of Funds is a request, not a cancellation or a debit (VII.D). The IDS duty rests on Operating Rule II.G.2.c as the interpretation cites it; that rule text was not read for this record.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.uapa-fraud-report-request"
+    },
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.response-to-a-request-for-return-of-funds"
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.sending-participant-debtor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.receiving-participant-creditor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.uapa-fraud-report-no-deadline-until-2027-03-01"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.answer-to-uapa-10-banking-days-by-inference"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:FRAD"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:UPAY"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:CUST"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Rules Interpretation, Fraud Reporting and Acting on Alerts, RTP Operating Rule II.G, dated 2026-09-14 (marked Public; 222,026 bytes, reread 2026-10-01), introduction, section 1.b (category chart and notes 3, 4, 6), 1.c, 1.d.i, 1.d.ii and note 8. TCH RTP Network Compliance Bulletin 1-2026, dated 2026-02-23 (marked PUBLIC), confirming the UAPA requirement from 2026-03-31 (read in the 2026-09-17 watch run, not reopened 2026-10-01). TCH RTP Operating Rules, editions effective 2026-06-01, 2026-09-30, and 2026-10-04, Rule VII.D.1, VII.D.2, VII.D.4, I.E, III.E; searched for UAPA, not found (2026-09-17 run). TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), items 4 and 8, for return as a new payment and resubmission; these predate UAPA. Group authorization chosen as the nearest fit for fraud; the schema has no fraud group. Restated 2026-10-10 under the cite-do-not-reproduce rule: action 2, which followed note 4 of the 2026-09-14 interpretation clause by clause; they were compared with the the 2026-09-14 interpretation, fetched and read again on 2026-10-10, and rewritten in Orca's own structure with the same meaning. The record stays draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-30",
+    "effective_to": "2027-03-01",
+    "effective_note": "Successor to UAPA@2026-09-30, which stated the duty for RTP-native payments only. From 2026-09-30, under section 1.d.ii of the rules interpretation dated 2026-09-14, a Sending Participant of IDS Payments must also send UAPA for an IDS Payment found to have been fraudulently induced, whether the IDS Originating Institution passes that determination on or the Sending Participant reaches it through its own processes (note 8). Date confirmed held on the 2026-10-01 watch run: the document library lists the Operating Rules effective 2026-09-30 as current and the interpretation is unchanged by byte size since 2026-09-26. This record's statement stops applying 2027-03-01, when the two business day reporting deadline (section 1.c) and OBO payment reporting with FRAD or UAPA (section 1.d.i) begin; the watch then drafts the next successor under the dated-id procedure in an unpublished project note.",
+    "source_edition": "TCH RTP Rules Interpretation, Fraud Reporting and Acting on Alerts, dated 2026-09-14; TCH RTP Network Compliance Bulletin 1-2026, dated 2026-02-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp-return-request:src.tch-rtp-rules-interpretation-fraud-reporting-2026-09-14",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Sections 1.a to 1.d and notes 2, 3, 4, 6 and 8 support the record: UAPA as the camt.056 reason for a fraudulently induced RTP-native payment since 2026-03-31, FRAD for unauthorized ones, UPAY where the warranty claim prerequisites are met, the second request when fraud is confirmed after an earlier request, IDS payments covered from 2026-09-30 whether the determination comes from the IDS Originating Institution or the sending participant, the email channel being for material findings without payment level detail, and the two business day deadline and OBO reporting beginning 2027-03-01, which bounds the effective_to date. The interpretation is issued under Operating Rule I.C."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-operating-rules-2026-10-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Rule VII.D.1 supports the duty to respond with no duty to return funds, VII.D.4 the CUST resubmission bar, II.G.2.a to II.G.2.c the fraud reporting duty including IDS payments (the caveat says the IDS rule text was not read, but II.G.2.c was read and matches), and I.C the binding force of TCH interpretations; a search of this edition, the 2026-09-30 edition and the 2026-06-01 edition found no mention of UAPA, as the caveat says."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Guideline 4 supports returned funds travelling as a new payment and guideline 8 the resubmission allowances the retry text carries over by marked inference; the guidance predates UAPA, as the record says."
+      }
+    ]
+  }
+}

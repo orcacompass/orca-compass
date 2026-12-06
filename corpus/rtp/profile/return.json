@@ -1,0 +1,87 @@
+{
+  "uid": "rtp:return",
+  "id": "return",
+  "rail": "rtp",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Is there a return, and what can stop a payment before it settles?",
+  "statement": "RTP has no return. There is no message by which a receiving participant sends a settled payment back the way an ACH RDFI returns an entry, because RTP is credit push only and a settled payment is final. What RTP has instead is a reject, which happens before settlement and means the payment never settles at all, and, after settlement, a request that the receiving bank may decline. Anyone carrying ACH R-code intuition onto this rail will get the timing and the actor wrong.",
+  "rules": [
+    "rtp:rule.return-credit-push-only",
+    "rtp:rule.return-the-pre-settlement-stop-is-a-reject",
+    "rtp:rule.return-a-receiving-bank-may-only-reject-for-listed",
+    "rtp:rule.return-a-reject-carries-a-reason-code-the-rules-do-not",
+    "rtp:rule.return-the-system-can-stop-a-payment-too",
+    "rtp:rule.return-a-cancelled-payment-can-be-sent-again-as-a-new",
+    "rtp:rule.return-after-settlement-there-is-no-return-only-a",
+    "rtp:rule.return-one-case-where-a-refund-is-compulsory"
+  ],
+  "exceptions": [
+    "The rules give the receiving participant no obligation to give the receiver status information when it rejected under Rule V.C.1, V.C.2 or V.C.3 (Rule II.F.1.a).",
+    "Rule V.C lets a receiving participant decline a conforming payment message on three grounds only, sorted here by whose choice it is: the receiver account itself (closed, invalid, not a transaction account under Regulation D, or under watch for suspected fraud or other illegal activity), the account owner's own instruction not to take some or all RTP payments, and legal or regulatory compliance. Suspected fraud on the incoming payment is not named as a ground of its own [Inference: Rule V.C mentions fraud only as a reason the account is being watched]; a receiving participant with that concern can still answer accept without posting for a legal or compliance review (Rule V.E.2.a).",
+    "A payment blocked for legal reasons after an accept without posting is neither refunded nor posted; the receiving participant must tell the sending participant the amount has been blocked (Rule V.E.2.e.iii).",
+    "A TCH rules interpretation issued 2024-07-25 on Rule V.E.1 says that a receiving participant which has answered accept and received the system's acknowledgement, and then sends the payment back instead of making the funds available to the receiver, violates that rule, for example when its own core system cannot credit the account. TCH says it would take the circumstances into account in an enforcement review and expects such cases to be rare. A return the receiver chooses after being paid is not a violation (rtp:src.tch-rtp-rules-interpretation-return-of-funds-2024-07-25, footnote 4 and page 2)."
+  ],
+  "applies_to": "RTP credit transfers, both before settlement (reject, cancellation) and after settlement (no return path)",
+  "caveat": "The word return on this rail means a Request for Return of Funds, which is a request. It does not mean an ACH-style return, and a reject is not a return either: a reject happens before settlement, is sent by a different actor for a different reason set, and leaves the payment unsettled.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "rtp:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), read in full for this record: Rule II.F.1.a (no status duty after certain rejects), IV.A.2 to IV.A.4 (TCH review, exception transactions, time-out), V.C (general acceptance requirement and the permitted reject reasons), V.E.2.e (refund after accept without posting), V.E.3 (reject), VI.E.3 (system reject for insufficient position), VII.D and VII.D.1 (Request for Return of Funds). TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), operating guideline 1. TCH rules interpretation issued 2024-07-25 on return of funds following an accept response, downloaded and read in full on 2026-10-18 (rtp:src.tch-rtp-rules-interpretation-return-of-funds-2024-07-25). Restated 2026-10-10 under the cite-do-not-reproduce rule: every detail line (Credit push only, The pre-settlement stop is a reject, A receiving bank may only reject for listed reasons, A reject carries a reason code the rules do not list, The system can stop a payment too, A cancelled payment can be sent again, as a new payment, After settlement there is no return, only a request, One case where a refund is compulsory) and exception 1 tracked the wording or clause order of the Operating Rules edition effective 2026-06-01 and the 2021 guidelines, fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. Two meaning corrections were made on the way: the reason code line no longer says the reject codes are unavailable from any public source, since Orca holds them from public bank and processor pages; and the compulsory refund line no longer calls the accept without posting refund the only case, since the Request for Payment warranty claim also compels a return (Rule VII.C.6.d and VII.C.7.d, now cited). The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-10 by fixer F35 after validator V10: exception 1 now names all three grounds of Rule V.C, the account owner's opt-out included, and marks as Orca's inference that suspected fraud on the payment is not a ground of its own; Rules V.C and V.E.2.a were read that day in the editions effective 2026-06-01 and 2026-10-04 (V.C unchanged; V.E.2.a now asks for reasonable cause). Fixed 2026-10-18 by the batch 2 fixer, from the 2024-07-25 interpretation read that day: exception 3 states what the interpretation says in place of the Unverified marker, and cites the new RuleSource. This edit returns the record to draft; the earlier checks are kept as history.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The provisions cited are present in the edition effective 2026-06-01, and the 2021 guidelines describe the same credit-push, no-return design, so the substance predates 2021. Earlier editions were not read.",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC); TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the reject message and pre-settlement stop, and that rejected payments are not settled (V.E.3.a, V.E.3.c); the closed list of permitted reject reasons, excluding payment size (V.C.1-3); the reject reason code requirement sitting in the gated Technical Specifications (V.E.3.b); TCH's own review, rejection of non-conforming or believed-erroneous/duplicate messages, and time-out cancellation (IV.A.2-4); resubmission of a cancelled payment only as a new payment message (IV.A.4.a); the Request for Return of Funds as the only post-settlement mechanism, with no obligation to return funds (VII.D, VII.D.1); the compulsory refund after a declined accept without posting (V.E.2.e); and no status-information duty after certain rejects (II.F.1.a)."
+      },
+      {
+        "source": "rtp:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Page 3, re-read 2026-10-10, supports the no return design: a settled credit transfer is final, the creditor bank has no duty to return funds, a Request for Return of Funds does not itself move money, and any return goes back as a new credit transfer or another electronic payment. The guidance is non binding and disclaims accuracy."
+      },
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-10-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Supports the statement, exceptions 0 to 2 and the caveat: no debit initiation and credit transfers only (I.E, VII.B.1), reject before settlement with no settlement of rejected payments (V.E.3), the three permitted grounds for declining a conforming payment message including the account owner opt out (V.C.1 to V.C.3), no status duty after those rejects (II.F.1.a), accept without posting for legal or compliance review and the blocked notice (V.E.2.a, V.E.2.e.iii), TCH review and time out (IV.A.2 to IV.A.4), system reject on insufficient position (VI.E.3), and the Request for Return of Funds being optional for the receiving bank (VII.D.1). The unverified marker in exception 3 stays: the 2024-07-25 interpretation was not cited here."
+      }
+    ]
+  }
+}

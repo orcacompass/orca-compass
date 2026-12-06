@@ -1,0 +1,67 @@
+{
+  "uid": "pix:rule.automatico-instructions-go-2-to-10-days-ahead",
+  "id": "rule.automatico-instructions-go-2-to-10-days-ahead",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: when a collection instruction may be sent",
+  "statement": "The payee's bank sends each cycle's instruction, carrying the charge's details, as a rule between 10 and 2 calendar days before the planned settlement date. The payer's bank refuses an instruction that arrives more than 10 days ahead (pain.014 FCD1) or less than 2 days ahead (FCD2). Late is allowed only as an exception, where the business had trouble producing the instruction: there must still be 2 calendar days between scheduling and settlement, the settlement date must fall before the next cycle starts (or before the recurrence ends, for the last cycle), and the business may charge no late fees for the delay it caused. The payee's bank must send an instruction only if it matches the authorisation, never before the authorisation is confirmed, and must identify the business by its CNPJ as the Federal Revenue registers it.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "count": 2,
+      "unit": "calendar_day",
+      "from": "settlement_date",
+      "actor": "pix:role.receiver-psp",
+      "text": "the instruction reaches the payer's bank no later than 2 calendar days and, as a rule, no earlier than 10 calendar days before the planned settlement date"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "art. 5 paragraphs 1, 2, 7, 8 and 10"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+      "section": "PAIN014.xlsx domain table, FCD1 and FCD2"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.receiver-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    }
+  ],
+  "basis": {
+    "sources": "IN BCB n. 513/2024 art. 5 and the pain.014 domain table in spi.5.12.1.zip, read 2026-09-22.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024, and IN BCB n. 513/2024 art. 17 II puts the Pix Automatico procedures in force on 2025-06-16, which is used here as the date the product's rules began to bind.",
+    "source_edition": "Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place; SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read art. 5 pars. 1, 2, 7, 8 and 10 and art. 6 par. 1 V of Instrucao Normativa BCB 513 in the text served on 2026-10-19. Supports, in the record's order: the payee's bank sends each cycle's instruction as a general rule between two and ten calendar days before the planned settlement date (art. 5 par. 1) and the payer's bank refuses one outside that rule (art. 6 par. 1 V); a late instruction is an exception for a business that had trouble producing it, needing at least two calendar days between scheduling and settlement, settlement before the next cycle starts or the recurrence ends, and no late charges for a delay the business caused (art. 5 par. 2); the instruction is sent only if it matches the authorisation and never while the permission is unconfirmed (pars. 7 and 8); and the business is identified by its CNPJ as the Federal Revenue registers it (par. 10)."
+      },
+      {
+        "source": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read the PAIN014.xlsx domain table in spi.5.12.1.zip and spi.5.13.2.zip on 2026-10-19. Supports the refusal codes in the record: FCD1 for a pain.013 received more than ten days before the planned settlement and FCD2 for one received less than two days before, both filled by the payer's bank and present in both archives."
+      }
+    ]
+  }
+}

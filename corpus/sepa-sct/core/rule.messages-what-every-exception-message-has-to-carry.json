@@ -1,0 +1,55 @@
+{
+  "uid": "sepa-sct:rule.messages-what-every-exception-message-has-to-carry",
+  "id": "rule.messages-what-every-exception-message-has-to-carry",
+  "rail": "sepa-sct",
+  "class": "Rule",
+  "name": "What every exception message has to carry",
+  "statement": "A Reject, Return, Recall, Request for Recall or inquiry message is routed along the path the original SEPA Credit Transfer took, carries a record of the original data unaltered, enough to give an audit trail, and carries a reason code attribute: Rejects and Returns AT-R004 and are tied to the Originator PSP's original reference, Recalls AT-R051, Requests for Recall AT-R071 and inquiries AT-Q001. Rejects and Returns travel back towards the Originator PSP, while Recalls, Requests for Recall and inquiries are sent on from the Originator PSP towards the Beneficiary PSP. Two carve-outs apply to the Return: the Beneficiary PSP and the Originator PSP may agree another path, and for the last leg from the Originator PSP to the Originator the parties may agree a mechanism that differs from the original path (section 4.3.2.2). The negative answer to a Recall carries AT-R057.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-2",
+      "section": "sections 4.3.2.1 to 4.3.2.4 (Reject, Return, Recall, Request for Recall), 4.4.1 (inquiry), 4.5.3 to 4.5.9 and 4.6.1"
+    },
+    {
+      "type": "part_of",
+      "to": "sepa-sct:exc.reject"
+    },
+    {
+      "type": "part_of",
+      "to": "sepa-sct:exc.return"
+    },
+    {
+      "type": "part_of",
+      "to": "sepa-sct:exc.recall"
+    },
+    {
+      "type": "part_of",
+      "to": "sepa-sct:exc.request-for-recall-by-the-originator"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of sepa-sct:messages by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to EPC125-05 SCT Rulebook 2025 v1.2, sections 4.3.2.1 to 4.3.2.4 (Reject, Return, Recall, Request for Recall), 4.4.1 (inquiry), 4.5.3 to 4.5.9 and 4.6.1. Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "Split out of sepa-sct:messages by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "EPC125-05 SCT Scheme Rulebook 2025 version 1.2 (2026-09-30); EPC115-06 SCT Inter-PSP Implementation Guidelines 2025 version 1.0 (republished 2026-09-30); EPC135-18 v6.1 (2026-09-30); EPC153-22 v2.2 (2026-09-30); Regulation (EU) No 260/2012 (consolidated text of 2024-04-08)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the locally saved copy of EPC125-05 2025 v1.2 (issued and effective 2026-09-30) on 2026-10-21. Supports every part of the Rule: Reject, Return, Recall, Request for Recall and inquiry messages travel the path of the original transfer and carry a trail of the original data without alteration (4.3.2.1 to 4.3.2.4, 4.4.1); Rejects and Returns are tied to the Originator PSP's original reference and carry AT-R004, Recalls AT-R051, Requests for Recall AT-R071, and inquiries AT-Q001 in DS-09 (4.6.1, 4.5); the negative answer to a Recall carries AT-R057; Rejects and Returns run back to the Originator PSP while a Recall, Request for Recall or inquiry is started by the Originator PSP and goes to the Beneficiary PSP; the Return may take another path if the Beneficiary PSP and Originator PSP agree, and the last leg to the Originator may use an agreed mechanism (4.3.2.2)."
+      }
+    ]
+  }
+}

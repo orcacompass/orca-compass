@@ -1,0 +1,111 @@
+{
+  "uid": "au-npp-reject:AC02",
+  "id": "AC02",
+  "rail": "au-npp-reject",
+  "class": "ReasonCode",
+  "name": "Invalid debtor account number",
+  "group": "account",
+  "summary": "The paying customer's own account number is not one the institution can use: it is invalid, it was left out, or it is not an account that can be reached on the platform. The authority gives this code the ISO name for an invalid debtor account number.",
+  "triggers": [
+    "The account number in the instruction was mistyped, malformed or left out",
+    "The account given exists at the institution but is not reachable on the platform"
+  ],
+  "actions": [
+    "Payer: check the account number and the branch prefix on the instruction and send a corrected one",
+    "Institution: tell the customer which of its accounts can be used for a platform payment"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A corrected instruction can be sent. A rejected instruction is a status separate from settled, so nothing settled on it and no settled payment has to come back."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "au-npp:txn.payment-initiation-instruction"
+    ],
+    "excludes": [],
+    "text": "a payment instruction a corporate, government or third party customer sends its own NPP financial institution, and the status report that answers it. Not the interbank leg."
+  },
+  "caveat": "Not a mandatory scheme code. The governing authority publishes this list as guidance for the payment instruction a customer sends its own institution, and notes that an institution may offer alternative reason codes, so another Australian institution may use a different value for the same failure or this value for a different one. It is also not the interbank code set: the NPP Regulations place the reason codes a rejected clearing request carries in the NPP Procedures (3.17), and Orca has not opened the Procedures, so it holds none of those values (observation as of 2026-10-21). The string is an ISO 20022 external code, and this record follows the description the authority prints in Appendix F, so a meaning should not be carried here from another rail's list. Westpac's public BankRec list gives this value a different meaning, an account closing or closed, which Appendix F and the ISO 20022 external code set (2Q2026) give to AC05. Orca follows the authority's reading; the conflict register entry au-npp-ac02-meaning, resolved on 2026-09-22, holds the comparison.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "au-npp:exc.payment-initiation-rejection"
+    },
+    {
+      "type": "returned_by",
+      "to": "au-npp:role.payer-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.messages-an-institution-may-offer-alternative-codes"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.messages-the-payment-initiation-leg-is-proprietary"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.messages-the-interbank-reason-code-values-are-not-public"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.messages-no-published-deadline-for-a-payment-initiation-status-report"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-npp:txn.payment-initiation-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "au-npp:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an NPP reason code, with the meaning given here in Orca's own words, by the governing authority's own published guidance: NPP Payment Initiation Messages v4.0, Appendix F, read 2026-09-21. A second source on a different host, Westpac's public BankRec documentation for the New Payments Platform, read the same day, lists the same value with a different meaning, an account that is closing or closed. Orca follows the authority: the ISO 20022 external code set (2Q2026, ExternalStatusReason1Code, read 2026-10-21) gives AC02 a debtor account number that is invalid or missing and gives the closed debtor account to AC05, as Appendix F does, and a secondary source, GoCardless's guide to PayTo error and status codes (read 2026-10-21), also keeps the two apart. Westpac's page names no leg for its table. The comparison is logged and resolved in corpus/conflicts.json under au-npp-ac02-meaning (2026-09-22). The authority's own note under Appendix F says an NPP financial institution may offer alternative reason codes and that further guidance on how the codes are used comes from that institution, so this record describes an indicative value on a leg the scheme does not mandate, and confidence is capped at medium for that reason and not because of the source's class.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2019-11-22",
+    "effective_to": null,
+    "effective_note": "Effective since 2019-11-22, the date the guidance's own document control gives for version 1.0; the appendix has changed across versions and whether this value was in version 1.0 is [Unverified]. Drafted 2026-09-21 from the authority's own published list. The list is indicative: the guidance says an institution's acceptance of customer payment instructions and provision of status reports is proprietary and at its discretion, and that an institution may offer alternative reason codes. No record here may be read as saying an institution must use this value or must use it with this meaning.",
+    "source_edition": "NPP Payment Initiation Messages, technical guidance v4.0 dated 20 November 2025, Appendix F, read 2026-09-21. The governing authority publishes this list as guidance for a leg it does not mandate, and notes under the appendix that an NPP financial institution may offer alternative reason codes. The NPP Regulations v21.0 (definition of Reason Code) place the scheme's own interbank code set in the NPP Procedures 3.17, which Orca has not opened (observation as of 2026-10-21). The AP+ Scheme Rules v3.0 (rule 1.2(e)) have the Scheme Operator keep the current Scheme Documentation in a repository accessible to Members and Direct Affiliates; whether anyone else may open the Procedures is not established [Unverified].",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp-reject:src.npp-payment-initiation-messages-v4",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Appendix F row AC02 (page 26) supports the meaning, a debtor account number that is invalid, missing or not reachable via NPP, and the ISO name used as the record name; the AC05 row gives the closed debtor account to the other value. Appendix E (page 25) marks a rejected transaction as a status of its own, apart from settled and completed, and the pain.002 reason code entry (page 20) says a reason code is populated only when the status is rejected; together they support the retry line that nothing settled on a rejected instruction. The note under Appendix F supports the caveat that an institution may offer alternative reason codes. Background (page 4) supports the customer to institution scope and the discretionary status of the leg, and the document control table (page 2) supports 2019-11-22 as the first published version, though whether this value was in that version is not shown. Triggers and actions are Orca practice guidance, not statements of the document."
+      },
+      {
+        "source": "au-npp-reject:src.iso-20022-external-code-sets-2q2026-externalstatusreason1cod",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "The 2Q2026 release gives AC02 an invalid or missing debtor account number and gives the closed debtor account number to AC05, which supports the basis line that Orca follows the authority and the ISO set rather than Westpac's reading."
+      },
+      {
+        "source": "au-npp-reject:src.westpac-bankrec-npp",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Westpac's return and reversal table lists AC02 with the different meaning of an account closing or closed, which supports the caveat and basis statement that Westpac contrasts with the authority. The page names no leg for its table, as the basis states. It does not support the record's meaning; Orca follows the authority and the ISO set."
+      },
+      {
+        "source": "au-npp-reject:src.regulations-for-the-new-payments-platform-v21-0-public-versi",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "The definition of Reason Code and Regulation 6.3(a)(ii) support the caveat that the scheme's own reason codes for a rejected clearing request sit in the NPP Procedures 3.17, which were not opened, so no interbank value is held here. It does not address the meaning of the value."
+      },
+      {
+        "source": "au-npp-reject:src.ap-scheme-rules-version-3-0",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Scheme Rule 1.2(e) supports the statement in source_edition that the Scheme Operator keeps the current Scheme Documentation in a repository accessible to Members and Direct Affiliates. It says nothing about access by anyone else, which the record marks unverified."
+      }
+    ]
+  }
+}

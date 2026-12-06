@@ -1,0 +1,78 @@
+{
+  "uid": "uk-fps:return",
+  "id": "return",
+  "rail": "uk-fps",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "How does money come back on this rail?",
+  "statement": "As a new payment, never as a reversal. Where a payment was accepted and then could not be made available to the payee, for instance because it turned out to be fraudulent or failed a money laundering check, the receiving institution raises a fresh credit push that references the original payment and carries a return reason, and sends it over Faster Payments where it can. The Principles describe a return as a new payment that references the original, and section 5.4 does not say what becomes of the payee's account or of the original entry; Orca has found no public source that does [Inference: absence of a hit is not proof that none exists]. It must go within one to three working days of the original payment, depending on the answer the receiving participant gave. Where only part of the money can go back, or a Return Payment cannot be built, the institution makes a New Payment instead, but only with the agreement of the original initiator and quoting the first 18 characters of the original payment identifier. A Scheme Return Payment is a different thing: only the central infrastructure can send one, and the Principles name it for returning the funds of an asynchronous payment (forward dated, standing order or Direct Corporate Access) that a participant received and rejected, so a rejection of that kind is followed by money moving back.",
+  "rules": [
+    "uk-fps:rule.return-payment-is-a-new-payment",
+    "uk-fps:rule.return-payment-within-1-to-3-working-days",
+    "uk-fps-return:rule.return-reason-required",
+    "uk-fps:rule.partial-return-needs-the-originators-agreement",
+    "uk-fps:rule.scheme-return-sent-only-by-the-infrastructure"
+  ],
+  "exceptions": [
+    "A rejection is not a return. A Return Payment sends back funds that were first accepted. A rejection is a different response from the receiving participant; the exception is an asynchronous payment (forward dated, standing order or Direct Corporate Access) a participant received and then rejected, where the central infrastructure sends a Scheme Return Payment to return the funds.",
+    "The Return Payment rules say a return carries a return reason, but neither the Principles nor the Certainty of Fate annex lists the reasons. As of 2026-10-19 Orca has found no public Pay.UK list of them [Inference: absence of a hit is not proof that none exists]; it holds in uk-fps-return only the values two independent public source families agree on, and holds the rest back."
+  ],
+  "applies_to": "Faster Payments in the United Kingdom, in sterling: single immediate payments, standing orders, forward dated payments and Direct Corporate Access payments, among Pay.UK's directly connected settling and non-settling participants and the indirect agencies they carry",
+  "caveat": "Automated clearing house and SEPA intuition can mislead here. The Principles describe the return as a new credit payment that references the original, not a debit pull, and FPS messages are ISO 8583 rather than camt. What happens to the original entry when a return is made is not described in the public documents read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "rtp:return"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-return:rail.uk-fps-return"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Faster Payments System Principles v11, sections 5.4 and 5.5 and the Returns row of the Required Elements table; Pay.UK's Certainty of Fate proposed rule clarification, annex rule 10.1 (re-read 2026-10-19; the annex names FPS Procedures Appendix B only for qualifier and rejection codes, not return reasons). The ISO 8583 point rests on the tag references in the Account Statement and Payment Information rows of the Principles' Required Elements table. Which response maps to which of the one to three working days sits in the FPS Procedures, which are not public.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Pay.UK does not publish the FPS Rules, so the public documents read do not date these provisions",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form from Pay.UK's public documents. Pay.UK does not publish the FPS Rules or the FPS Procedures, so when each scheme provision first applied is [Unverified]; the dates given are the editions of the public documents that describe them.",
+    "source_edition": "Faster Payments System Principles v11 (2 January 2026); Pay.UK's 2025 PFMI self-assessment (published November 2025); Pay.UK's Certainty of Fate proposed rule clarification v1.0 (January 2026); Pay.UK's Faster Payment System, transaction limits, participant list and Confirmation of Payee FAQ pages; FPS Reimbursement Rules Schedule 4 v3.0 (26 September 2024); PSR Specific Direction 20 (July 2024) and the two PSR notices of value; PSR Specific Direction 17 as consolidated July 2026; the Payment Services Regulations 2017, Part 7. All read 2026-09-20.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-fps:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in full 2026-10-22. Section 5.4 and the Returns row of the Required Elements table: a Return Payment is how funds are sent back after an accepted payment could not be made available to the beneficiary (fraud and anti-money-laundering failure are the examples given), it is a new payment that references the original and should go over FPS where possible, within 1 to 3 working days of the original depending on the response the direct participant receiver gave. Neither place says what happens to the payee account or the original entry. Section 5.5: Scheme Return Payments can only be sent by the FPS central infrastructure, to return funds for asynchronous payments (forward dated, standing order, Direct Corporate Access) that a DCSP or DCNSP received and rejected, so money does move back after that kind of rejection. The ISO 8583 point rests on tag 35, 120 and 121 references in the Required Elements table."
+      },
+      {
+        "source": "uk-fps:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read in full 2026-10-22, annex rule 10.1 (page 6 image checked: the return bullets are in regular type, so existing text, not part of the proposal). A receiving institution sends Return Payments over FPS specifying a return reason; where a transaction limit prevents returning the whole amount, it must contact the originating institution to agree how the funds go back; where a Return Payment cannot be used (partial return or inability to build one), a New Payment is allowed only with the original initiator's agreement and quoting the first 18 characters of the original payment identifier. The paper names no list of return reasons. Pay.UK's 30 March 2026 summary paper annex 1 prints the made rule with the same return provisions."
+      },
+      {
+        "source": "uk-fps:src.payuk-pfmi-self-assessment-2025",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22, section 2.2.2: FPS supports single immediate, forward dated, standing order and Direct Corporate Access payments, all credit push payments, and also Returns. This supports describing a return as a credit sent back as a new payment and not a debit pull. Section on Principle 8 and the standards section: FPS uses ISO 8583 for its messages, which supports the caveat that camt messages do not apply on this rail."
+      }
+    ]
+  }
+}

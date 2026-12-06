@@ -1,0 +1,96 @@
+{
+  "uid": "us-ach:rule.format-enr-entry-codes",
+  "id": "rule.format-enr-entry-codes",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Transaction codes and addenda in an automated enrollment (ENR) entry",
+  "statement": "An ENR entry, sent by an RDFI to a federal agency to sign a customer up for direct deposit, moves no money: its amount is all zeros, and for the federal agencies the Green Book covers its transaction code is the prenote credit code for checking (23) or savings (33). The account the agency is to pay into is described in the addenda, where the account type is 22 for checking or 32 for savings; a value the agency cannot use comes back as R41. An ENR carries at least one addenda, can carry up to 9,999 when all are for the same benefit program, and at least one paying agency needs alphabetic data in upper case. A returned ENR travels on the return code for a credit, 21 or 31. [Inference] from the general code table; one open source library began accepting 21 and 31 in ENR batches in 2025 after a user report.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.federal-government-agency"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.enr"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.treasury-green-book-2025-03",
+      "section": "Chapter 1, Enrollment: ENR description, Entry Detail Record and Addenda Record; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+      "section": "Transaction Codes table, page 8; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-issue-1672",
+      "section": "issue body and maintainer reply of 2025-10-31; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.first-citizens-nacha-file-specifications-2024-02",
+      "section": "Transaction Codes, pages 12 and 13; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R41"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R40"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.return-window-enr-agency"
+    }
+  ],
+  "basis": {
+    "sources": "The Green Book's ENR pages, a bank's code table, a second bank's specification and a practitioner issue, read 2026-09-19. The return codes rest on the general table and a library change, not on any source that states them for ENR.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Green Book edition published 2025-03; Commerce Bank table November 2022; First Citizens Bank specification Rev 02/2024; moov-io/ach issue 1672 read 2026-09-19; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Chapter 1 sections A and F (pages 1-4, 1-24 to 1-29). Supports: an ENR is a non-monetary entry sent by an RDFI to a federal benefit agency to enrol a recipient in direct deposit; its amount field is all zeros; for the federal agencies covered the entry detail transaction code is 23 or 33; the addenda carries the account type 22 for checking or 32 for savings; an incorrect transaction code in the addenda is returned as R41; at least one addenda is required and up to 9,999 are allowed when all are for the same federal benefit program; one paying agency requires upper case alphabetic data and the book treats upper case as the de facto standard. The book gives no return transaction codes for an ENR."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Transaction Codes table on page 8. Supports: 23 and 33 are the checking and savings prenotification credit codes, 22 and 32 the live checking and savings credits, and 21 and 31 the return or notification of change codes for a credit to checking or savings; the table does not mention ENR itself."
+      },
+      {
+        "source": "us-ach:src.first-citizens-nacha-file-specifications-2024-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Transaction Codes on pages 12 and 13. Supports: 23 and 33 are the demand and savings credit prenotification codes that the bank table also assigns to automated enrollment entries that carry no dollars; 22 and 32 are live credits; the table does not say how a returned ENR is coded."
+      },
+      {
+        "source": "us-ach:src.moov-ach-issue-1672",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the issue opened 2025-09-29 and the maintainer fix of 2025-10-31. Supports: a user returning an ENR was refused by the library because it accepted only transaction codes 23 and 33 for ENR batches; the maintainer then changed the library to allow the return transaction codes 21 and 31 in ENR batches. The thread is a library report, not a statement of the rule, so the return code claim stays an inference."
+      }
+    ]
+  }
+}

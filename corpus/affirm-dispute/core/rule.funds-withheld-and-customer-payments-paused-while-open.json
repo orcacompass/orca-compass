@@ -1,0 +1,86 @@
+{
+  "uid": "affirm-dispute:rule.funds-withheld-and-customer-payments-paused-while-open",
+  "id": "rule.funds-withheld-and-customer-payments-paused-while-open",
+  "rail": "affirm-dispute",
+  "class": "Rule",
+  "name": "While a dispute is open Affirm withholds the disputed amount from the merchant and the customer need not pay",
+  "statement": "Opening an Affirm dispute has two effects at once. On the merchant's side, the disputed amount is held back from it until the case is decided, and Affirm's dispute-opened webhook goes out at the point the hold is made. On the customer's side, the obligation to keep paying is suspended for as long as the case is open. If the merchant wins, the withheld funds are released to it.",
+  "rests_on": "guidance",
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "jurisdictions": {
+      "codes": [
+        "US",
+        "CA"
+      ],
+      "text": "Affirm merchants in the United States and Canada"
+    },
+    "text": "Affirm merchants in the United States and Canada"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.affirm"
+    },
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.customer"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-about-disputes-api-v3",
+      "section": "Dispute Events, purchase_dispute_opened"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+      "section": "Disputes Process Overview; Resolution"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+      "section": "Dispute Process Overview; Resolution"
+    }
+  ],
+  "basis": {
+    "sources": "About Disputes API V3 and the Business Hub US and Canada pages, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Affirm's pages give the date each page was last updated, not when each rule took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Affirm's own developer pages and its US and Canadian Business Hub dispute pages, each opened and read that day. Scope is the United States and Canada.",
+    "source_edition": "Affirm, About Disputes API V3 (Markdown copy), page updated 2026-07-13; read 2026-10-25; Affirm Business Hub (US), Dispute Resolution, process last updated 2024-07-15; text taken from a browser reading on 2026-10-25; Affirm Business Hub (Canada), Dispute Resolution, no process date shown; text taken from a browser reading on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "affirm-dispute:src.affirm-about-disputes-api-v3",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "Dispute Events for the opened webhook supports the funds being withheld from the merchant when the dispute opens, with the webhook sent at that point."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "US page, Disputes Process Overview and Resolution, supports the customer not having to pay while the case is open, Affirm withholding the disputed amount, and release of withheld funds when the merchant wins."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "Canadian page, Dispute Process Overview and Resolution, supports the same suspension of customer payments, withholding of the amount, and release on a merchant win."
+      }
+    ]
+  }
+}

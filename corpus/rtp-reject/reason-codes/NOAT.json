@@ -1,0 +1,141 @@
+{
+  "uid": "rtp-reject:NOAT",
+  "id": "NOAT",
+  "rail": "rtp-reject",
+  "class": "ReasonCode",
+  "name": "Receiving account does not take this message type",
+  "group": "technical",
+  "summary": "The receiving side does not support or accept this type of message. Not an ISO 20022 code: it is absent from ISO's status reason list, and Cross River Bank lists it among the codes TCH defines for RTP outside ISO. No public source read says whether the receiving participant or the RTP System sends it, so both are linked [Inference]; Cross River Bank lists it among TCH's own codes that come back from the network level, while its result code wording speaks of the customer's account.",
+  "triggers": [
+    "The receiver's account or the receiving participant is not enabled for this message type [Inference]"
+  ],
+  "actions": [
+    "Sender: pay by another rail or use a message type the receiving side supports"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not the same message type to the same account."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "rtp-reject:txn.credit-transfer"
+    ],
+    "excludes": [],
+    "text": "an RTP credit transfer"
+  },
+  "caveat": "Same code, different rail: FedNow, SEPA and other ISO 20022 rails use their own lists and meanings, so never carry a meaning over from them.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp-reject:exc.reject",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.crossriver-instant-request-response-codes"
+        },
+        {
+          "source": "rtp-reject:src.crossriver-instant-error-codes"
+        },
+        {
+          "source": "rtp-reject:src.trice-rtp-system-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.receiving-participant",
+      "note": "[Inference] No public source read says which side sends this code; both possible senders are linked."
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.rtp-system",
+      "note": "[Inference] No public source read says which side sends this code; both possible senders are linked."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reason-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.receiver-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-response-timeout"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.system-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.system-reject-on-receipt"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AG03"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AG01"
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an RTP reject code by the Cross River Bank request and response codes page (family A); the Cross River Bank error codes page, section on TCH's own RTP codes (family A); the Trice RTP system codes page (family B), all read 2026-09-19; the families agree on the meaning. ISO 20022 External Code Sets 2Q2026: not in ExternalStatusReason1Code. Reject mechanics from the TCH RTP Operating Rules effective 2026-06-01, Rules IV.A, V.C and V.E.3. No TCH code list was consulted: the permitted list sits in the RTP Technical Specifications, under terms Orca has not accepted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source dates it",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on RTP [Unverified]. The pages it rests on were published or updated between 2023 and 2026.",
+    "source_edition": "RTP Message Specifications not consulted (terms not accepted); the record rests on public bank and processor pages read 2026-09-19, and on the RTP Operating Rules effective 2026-06-01 for how a reject works",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "rtp-reject:src.crossriver-instant-error-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section on the TCH RTP specific error codes, read 2026-10-21. Lists NOAT among the proprietary codes TCH defines for RTP outside ISO 20022, with a meaning of a message type not supported or accepted. Its usage note says these codes come back in the status reason of a payment status report or, for technical rejections, in an administration advice, and that they arise at the network level. Supports the record's statements that the code is not an ISO code, that Cross River Bank places it among TCH's own codes and that it comes back from the network level. It does not say which party sends it."
+      },
+      {
+        "source": "rtp-reject:src.trice-rtp-system-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "RTP list on the system codes page, a list headed as the codes that can come back when an RTP transfer or request for payment is sent, read 2026-10-21. Lists NOAT as a message type that is not supported or not accepted, which matches the record's meaning. The code sits in the RTP list and not in the FedNow list. It gives no sender, timing or action."
+      },
+      {
+        "source": "rtp-reject:src.crossriver-instant-request-response-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Reject and reason code table of the result code field, read 2026-10-21. Lists NOAT as a customer account that does not support the message type, which matches the record's meaning and its name. The page names TCH as the network platform for RTP payments but does not tie this table to RTP alone. It gives no sender, timing or action."
+      },
+      {
+        "source": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "ExternalStatusReason1Code in the 2Q2026 external code sets file, read 2026-10-21. NOAT is not a member, which supports the record's statement that it is not an ISO 20022 status reason code. It says nothing about RTP use or about who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rules IV.A.2, III.E, V.A, V.C, V.E.3 and VI.E.3 to VI.E.6 in the June 1, 2026 edition, read 2026-10-21. Covers how a reject operates on RTP, not this code. IV.A.2: TCH may review an incoming payment message and reject one that fails the rules or the Technical Specifications. V.C: the grounds on which a receiving participant may decline. V.E.3: a receiving participant's reject needs a valid, fitting reason code, and a rejected payment is not settled. VI.E.5 and VI.E.6: a rejected message leaves the receiving side's positions unchanged and settlement is final, which backs the statement that the rejected payment never settled. It does not list this code or any reject code and does not say who sends it."
+      },
+      {
+        "source": "rtp-reject:src.rtp-operating-rules-effective-october-4-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rules IV.A.2, V.A, V.C, V.E.3 and VI.E.3 to VI.E.6 in the October 4, 2026 edition, read 2026-10-21, and found to say the same as the June 1, 2026 edition on every point used here. Covers how a reject operates on RTP, not this code. TCH may reject on receipt (IV.A.2); a receiving participant may decline on the V.C grounds, and its reject carries a valid, fitting reason code and is not settled (V.E.3); a rejected message changes no receiving side position (VI.E.5, VI.E.6), which backs the statement that the rejected payment never settled. It does not list this code or any reject code and does not say who sends it."
+      }
+    ]
+  }
+}

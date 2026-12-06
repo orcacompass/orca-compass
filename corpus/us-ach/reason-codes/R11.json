@@ -1,0 +1,135 @@
+{
+  "uid": "us-ach:R11",
+  "id": "R11",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Entry not in accordance with the terms of the authorization",
+  "group": "authorization",
+  "summary": "The consumer authorized you, and the authorization still stands, but this particular debit did not match its terms. Wrong amount, a debit taken earlier than authorized, an incomplete transaction, or an improper reinitiation.",
+  "triggers": [
+    "Debited a different amount than the authorization specified, or than the receiver was notified of",
+    "Debited on a date outside what the authorization allowed",
+    "Changed the amount or date of a recurring debit without telling the receiver, if the authorization required notice [Inference]",
+    "Applied a fee, a proration, or a true-up the authorization never contemplated",
+    "Debited for a transaction the receiver considers incomplete",
+    "Improperly reinitiated a previously returned entry",
+    "ARC, BOC, or POP entry with a source-document problem"
+  ],
+  "actions": [
+    "Do not treat this like R10. The relationship is intact. The error is in what you sent, and it is usually fixable",
+    "Find the specific mismatch, for example amount, date, or missing notice",
+    "Correct the underlying error and, if the receiver still owes you, originate a new entry that does match the authorization",
+    "If the cause was a change the authorization did not allow for, fix how you give notice of changes. Whether a notice duty applies to recurring consumer debits comes from rules this record did not read (Regulation E, the authorization itself), and no source read says how often a missing notice is behind R11 [Unverified]",
+    "Track R11 separately from R10 in reporting. They share the 0.5 percent unauthorized entry return rate threshold but not a root cause"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not reinitiate the returned entry. Nacha allows the originator to correct the error and send a new entry that matches the authorization within 60 days of the R11 settlement date, and that corrected entry is not treated as a reinitiation. Nacha says some errors cannot be corrected this way: for ARC, BOC and POP, a missing or deficient notice to the receiver, or a source document that was not eligible for conversion. A new entry that repeats the mismatch will come back the same way."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "consumer debit; also a debit with a consumer SEC code sent to a non-consumer account, and ARC, BOC, POP and IAT entries (Nacha; CBS Bank)"
+  },
+  "caveat": "R11 was repurposed in 2020 so that entries with a valid authorization and a mechanical error would stop being returned as R10. It still counts toward the 0.5 percent unauthorized entry return rate threshold. The relief is in the diagnosis and the corrected-entry path, not in the threshold math.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.written-statement-of-unauthorized-debit",
+      "evidence": [
+        {
+          "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.r11-corrected-entry",
+      "evidence": [
+        {
+          "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.unauthorized-return-rate-threshold",
+      "effective_since": "2020-04-01",
+      "evidence": [
+        {
+          "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons"
+        }
+      ],
+      "note": "An earlier version of this record hedged that R11 joined the unauthorized rate on a later phased date; the 2026-09-17 check against Nacha's page found it counted from phase 1, 2020-04-01. Guides that leave R11 out of the rate, and the Nacha text that settles it, are in the source conflict register, corpus/conflicts.json, entry us-ach-r11-unauthorized-return-rate."
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "concerns",
+      "to": "us-ach:mandate.consumer-debit-authorization"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R10"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R07"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, 2020 R10/R11 rule change, WSUD requirements, unauthorized entry return rate definition. The 60-day corrected-entry window is stated in the rule change; confirm the current edition for any later amendment.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2020-04-01",
+    "effective_to": null,
+    "effective_note": "Code repurposed 2020-04-01. Nacha puts R11 into the Unauthorized Entry Return Rate in that same first phase (2020-04-01); only the Unauthorized Entry Fee waited for the second phase on 2021-04-01.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Page read in full. Supports the meaning and its list of examples (amount error, earlier debit, incomplete transaction, improper reinitiation, plus the ARC, BOC and POP source document and notice cases), the 2020-04-01 first phase date, that R11 counts in the unauthorized return rate from that first phase while the unauthorized entry fee came 2021-04-01, the 60 day return limit with a written statement, scope covering consumer receivers and consumer codes sent to non-consumer accounts, and the corrected-entry path within 60 days that is not a reinitiation, with its uncorrectable cases. Does not address IAT or the notice duty on recurring debits."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return table (R11 row) and the sixty calendar day footnote read. Supports the post-2020 meaning (authorization exists but the entry departs from its terms), the 60 calendar day deadline with a written statement required, and scope extending to consumer entries, to non-consumer accounts for ARC, BOC, POP and IAT entries. Does not address the corrected-entry path or the rate thresholds."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return reason code list (R11 entry) read. Supports the post-2020 meaning (authorization obtained but the payment has an error, such as a wrong amount, a debit date before the authorized one, or an incomplete transaction) and the reinitiation section naming a corrected R11 entry as outside reinitiation. Does not address scope beyond consumer entries or the rate thresholds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "uid": "target-t2:exc.unsettled-at-cut-off",
+  "id": "exc.unsettled-at-cut-off",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Queued order rejected at the cut-off",
+  "summary": "In T2 a payment that cannot settle for want of funds does not fail at once: it waits in the urgent, high or normal queue while RTGS keeps trying to settle it, through offsetting with incoming payments and the optimisation algorithms. Unless its sender revokes it while it waits, or has given it a reject time that arrives first (see target-t2:exc.reject-time-reached), it fails only when the day runs out. At the cut-off for its type RTGS stops taking new orders of that type, makes a last settlement attempt, and then rejects whatever is still unsettled, whether the cause was missing liquidity, liquidity held back by a reservation, or a bilateral or multilateral limit. In euro the customer payment cut-off is 17:00 CET; interbank payments, liquidity transfers and ancillary system orders follow at 18:00 CET. The sender always receives the rejection, carrying the T2 error code E074 (rule VR00250), which T2 uses for orders still open when its cut-off processing runs. Queued payment orders on a main cash account in CLM are likewise rejected at the end of the business day.",
+  "money_moves": false,
+  "outcome": "The order ends unsettled on that business day and the payee never sees it; nothing carries over to the next day. A payer that still owes the money must send a new order on the next business day [Inference: no source read says so in terms].",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part II Article 7(4); Part III Articles 9(3) and 10(5); Appendix V paragraph 6, rows 17:00 and 18:00"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.4.4.4.3 to 3.4.4.4.5 (Tables 17 to 20), 3.5.3.3 (Table 33, reject time), 3.5.3.6, 3.5.3.9.1 and 6.1.1 (rule VR00250) (printed pages 63 to 65, 90, 101 to 102 and 835)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirements RTGS.UR.HVP.PAYT.030.030 and 030.040 in section 1.2.3.3 (printed pages 12 to 13)"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:exc.timeout-expiry"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part II Article 7(4) (queued MCA orders rejected at end of day); Part III Articles 9(3) (orders that cannot settle are queued) and 10(5) (queued orders rejected if not settled by the cut-off for their message type); Appendix V, the 17:00 and 18:00 rows. T2 RTGS UDFS R2026.NOV sections 3.4.4.4.3 to 3.4.4.4.5 with Tables 17 to 20 (windows, closure to new orders, last settlement attempt, rejection; 17:00 and 18:00 CET in euro), 3.5.3.3 with Table 33 (a reject time set in the order rejects it before the cut-off), 3.5.3.6 (rejection when a settlement window ends; mandatory notice), 3.5.3.9.1 (queues, and rejection during cut-off processing for lack of liquidity, reservation or limits) and 6.1.1 (rule VR00250 with code E074, printed page 835). T2 RTGS URD R2026.NOV requirements RTGS.UR.HVP.PAYT.030.030 and 030.040 (customer and interbank cut-offs; rejection of queued orders). All read 2026-10-24. Danish krone orders have a different cut-off pattern and are out of scope.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. Times are as planned in the R2026.NOV UDFS and in Appendix V of the consolidated text of 15 June 2026; Article 19(2) of Part I allows the operating schedule to be changed in exceptional circumstances.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Annex I Part III Articles 9(3) and 10(5) support payment orders that cannot settle being queued and rejected if still unsettled at the cut-off for their message type. Article 10(4) with Appendix I paragraphs 8 and 9 supports offsetting and optimisation during queueing. Article 16(1) with Appendix I paragraph 7 supports a latest debit time causing rejection earlier than the cut-off. Appendix I paragraph 9(h) with Part I Article 18(3) supports a queued order being open to revocation except while inside a running algorithm. Appendix V paragraph 6 supports 17:00 for customer payment orders and 18:00 for interbank payments, liquidity transfers and ancillary system orders. Part II Article 7(4) supports queued main cash account orders in CLM being rejected at end of day. It does not address the error code E074. Read from the Publications Office resolver for the same consolidated text because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Sections 3.4.4.4.3 to 3.4.4.4.5 with Tables 17 to 20 (printed pages 63 to 65) support the 17:00 CET customer cut-off, the 18:00 CET cut-off for the other order types, closure to new orders, a last settlement attempt and rejection of what remains non-final. Section 3.5.3.3 with Table 33 (pages 85 to 86) supports a reject time in the order rejecting it before the cut-off, while the warning-only option leaves it queued until the cut-off. Section 3.5.3.6 (page 90) supports the mandatory rejection notice to the sender. Section 3.5.3.9.1 (pages 99 to 102) supports queueing in the urgent, high and normal queues and rejection after the last attempt for lack of liquidity, reservation or limits. Section 3.5.3.8 supports revocation of a queued order. Section 6.1.1 (page 835) with the validation workbook row for rule VR00250 supports error code E074 for rejection by end-of-day processing at the relevant cut-off."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Requirements RTGS.UR.HVP.PAYT.030.030 and 030.040 (printed pages 12 to 13) support separate predefined cut-off times for customer and interbank payment orders, settlement of new orders only before the relevant cut-off, and rejection of queued orders not settled by it. They say the cut-offs could depend on the currency and give no clock times, so the 17:00 and 18:00 figures rest on the Guideline and the UDFS."
+      }
+    ]
+  }
+}

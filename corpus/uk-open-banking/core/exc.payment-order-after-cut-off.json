@@ -1,0 +1,51 @@
+{
+  "uid": "uk-open-banking:exc.payment-order-after-cut-off",
+  "id": "exc.payment-order-after-cut-off",
+  "rail": "uk-open-banking",
+  "class": "Exception",
+  "name": "Single domestic payment reaches the bank after its cut-off",
+  "summary": "Part of the single payment journey (the consent, the payer's authorisation or the payment order) arrives after the cut-off time the bank applies to that payment type. What happens is the bank's choice, made in advance and published on its portal: some banks refuse anything late, others accept it and pay on the next working day.",
+  "money_moves": false,
+  "outcome": "At a bank that refuses late orders, the late step fails openly: a late consent request is refused, a late authorisation gets no access token and leaves the consent RJCT, and a late payment order is refused; the PISP can start again as a scheduled payment for the next working day. At a bank that accepts late orders, everything goes through and the payment is executed on the next available working day, which the bank may signal through the expected execution and settlement dates. Either way nothing moves on the day.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-open-banking:role.pisp"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.hours-each-bank-chooses-to-refuse-or-roll-after-its-cut-off"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "CutOffDateTime Behaviour, Reject the Payment-Order and Accept the Payment-Order"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Payment Initiation API Profile v4.0.1, CutOffDateTime Behaviour and its two subsections, read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: PIS profile, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "CutOffDateTime Behaviour with its Reject and Accept subsections supports the bank's documented choice, the refusal of consent, authorisation (RJCT, no token) and payment order at a refusing bank, a possible scheduled-payment retry for the next working day, and next-available-day execution with optional expected dates at an accepting bank."
+      }
+    ]
+  }
+}

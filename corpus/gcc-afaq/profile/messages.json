@@ -1,0 +1,90 @@
+{
+  "uid": "gcc-afaq:messages",
+  "id": "messages",
+  "rail": "gcc-afaq",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which messages carry an AFAQ payment, a return and a confirmation?",
+  "statement": "GPC's FAQ lists three payment message pairs for AFAQ, each named in both SWIFT MT and ISO 20022 form: a customer credit transfer (MT103 or pacs.008), an interbank transfer (MT202 or pacs.009) and a return (MT202 RTRN or pacs.004). In a 2023 interview GPC's management said the interfaces to central banks use MT formats while the cross-currency service uses ISO 20022 MX formats internally, and SAMA's rules give the regional gateway the job of converting between MX and MT. SAMA's rules for Saudi participants also name field numbers that look like SWIFT MT fields, and list MT950 end-of-day statements of the shadow accounts among the Central Component's outputs [Inference: the rules do not label the field numbers as MT, and they do not say who receives the statements]. A Payment Completion Confirmation travels back to the sender once the receiving country's domestic RTGS system accepts a payment. GPC's FAQ says AFAQ does not use the SWIFT network and runs on its own private network. SAMA's rules list the detailed format guides among controlled documents shared with the pilot banks; Orca found no public copy [Unverified that none is published].",
+  "rules": [
+    "gcc-afaq:rule.messages-the-three-message-pairs",
+    "gcc-afaq:rule.messages-mt-at-the-edges-mx-inside",
+    "gcc-afaq:rule.messages-field-references-and-mt950-in-samas-rules",
+    "gcc-afaq:rule.messages-confirmation-and-rejection",
+    "gcc-afaq:rule.messages-network",
+    "gcc-afaq:rule.messages-tracking-and-free-text-since-june-2026",
+    "gcc-afaq:rule.messages-format-guides-are-controlled-documents"
+  ],
+  "exceptions": [
+    "No public text read says which message and field carries an RJ rejection code or a return reason code to a Saudi participant; the format guides that would say were not found published [Unverified; the return pair is the likely carrier by inference].",
+    "Participants under other central banks deal with their own country's domestic RTGS system. In SAMA's description of the standard set-up, that system is the participants' point of contact and, where needed, converts messages into the format the sending gateway expects (OR 4.1.1); on the receiving side the gateway converts into the format the receiving domestic RTGS system expects (OR 4.1.4). What format a participant uses toward its own domestic RTGS system is not stated in any public text read [Unverified].",
+    "No request-for-return, recall or status-inquiry message is named in any public text read."
+  ],
+  "applies_to": "AFAQ cross-currency service, all GCC participants for the message pairs and network; the MT field references are SAMA's rules for Saudi direct participants",
+  "caveat": "GPC calls AFAQ ISO 20022, but GPC's management also says the interface to central banks uses MT, and SAMA's rules for Saudi participants cite field numbers that look like MT fields [Inference]. Ask which side of the gateway a question is about.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:return"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ12"
+    }
+  ],
+  "basis": {
+    "sources": "Gulf Payments Company pages read 2026-09-18: AFAQ FAQs, Our Services, the 2023 interview reprint and the news item of 2026-06-25 (public_primary). SAMA rulebook portal, English page read 2026-09-18: Operating Rules circular 42068309 (2021-05-05), sections 2.8, 4.1.2, 4.1.5, 5.1, 7.3, 7.5, 7.6, 7.9 and Appendix 1 (public_primary; the portal denies legal effect). SAMA's rules say the message format guides are controlled documents shared with the pilot banks, and Orca found no public copy, hence primary_not_public. The GPC Operating Rules and Regulations were not used. Nothing is quoted. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail lines MT at the edges, MX inside, Confirmation and rejection and Tracking and free text since June 2026 and the second exception tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "Dated from SAMA circular 42068309 (2021-05-05, 1442-09-24 H). The GPC FAQ is undated as read 2026-09-18; tracking and free-text messaging launched 2026-06-25.",
+    "source_edition": "OR 42068309 (2021-05-05); GPC pages as read 2026-09-18",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "gcc-afaq:src.gpc-afaq-faqs",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Page read in full. Payment Flows and Types lists the customer credit transfer as MT103 or pacs.008, the interbank transfer as MT202 or pacs.009 and the return as MT202 RTRN or pacs.004, and says AFAQ follows ISO 20022. Network and Connectivity says AFAQ does not use the SWIFT network, runs on a private encrypted MPLS-VPN network connecting all participants, supports STP, and offers API connectivity through payment gateway applications. The page names no status or inquiry message and does not describe the controlled format guides."
+      },
+      {
+        "source": "gcc-afaq:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Circular 42068309, English portal page, re-read against the restated lines. Section 4.1.2 supports conversion between MX and MT among the regional gateway tasks. Sections 4.1.5, 5.1 item 5, 7.6 and 7.9 support the field 59, field 72 and routing code AFAQSD100 references and the end-of-day MT950 shadow account statements, without the text labelling the fields as MT or saying who receives the statements. Section 7.3 supports a refused payment coming back as a return payment with the reason, and a resend needing a new unique message reference while the UETR may stay the same. Section 7.5 supports the Payment Completion Confirmation sent by the receiving domestic RTGS and carried back through the gateways and the Central Component with the payment unique message reference. Section 2.8 and Appendix 1 support the controlled documents list, including MT and MX format guides, a REST API specification and gateway design specifications, described as shared with the pilot banks. Sections 4.1.1 and 4.1.4 support the exception on translation at the domestic RTGS and the receiving gateway. No request-for-return, recall or status message is named."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-interview-reprint-2023-06-19",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Interview reprint dated 19 June 2023 read: management puts MT message formats at the interface to the central banks and ISO 20022 MX formats inside the cross-currency service, and says the network and gateway services rest on a public key infrastructure. It names no message type for returns, status or inquiries."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-our-services-page",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V7-sonnet-2026-10-04",
+        "notes": "Read the About AFAQ System section. Confirms that GPC provides digital certificates and a public key infrastructure service and links the system and the national central banks through a private network. Does not describe message formats."
+      },
+      {
+        "source": "gcc-afaq:src.gpc-news-2026-06-25-tracking-and-free-text",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "News item of 25 June 2026 read: two new features, end-to-end payment tracking that shows the stages of a payment during execution including confirmation that the funds were credited to the beneficiary account, and free-text messaging between participating banks. No message types are named behind either feature."
+      }
+    ]
+  }
+}

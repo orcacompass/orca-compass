@@ -1,0 +1,92 @@
+{
+  "uid": "ca-lynx:rule.settlement-liquidity-savings-mechanism-priorities-and-offsetting",
+  "id": "rule.settlement-liquidity-savings-mechanism-priorities-and-offsetting",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "Liquidity Savings Mechanism: priorities, a queue, net send limits and offsetting",
+  "statement": "A payment sent to the Liquidity Savings Mechanism settles at once only if the sender's LSM account can cover it and no payment of higher priority is already queued; otherwise it joins the LSM queue. The LSM is the only mechanism that settles queued payments by bilateral and multilateral offsetting as well as one by one, and payments settled together by offsetting are each still entered at their own gross amount. It is also the only mechanism with net send limits a participant can set on another participant and with priority levels a sender can choose, and its queue uses the FIFO by-pass sequence. At the end of Settlement Window 1 Lynx makes a last offsetting run that counts all the sender's liquidity, including its RTM balance and its available credit limit; whatever is still queued after that is rejected. A participant cannot settle in the LSM until it has funded it to its Minimum Liquidity Requirement.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+      "section": "ss.3(c), 16, 17"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-7-settlement-queues-and-conditional-release-mechanism",
+      "section": "ss.1, 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-4-commencement",
+      "section": "ss.2, 3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-003-system-parameters",
+      "section": "s.2.2"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.association"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Lynx Rule 8 ss.3(c), 16, 17; Lynx Rule 7 ss.1, 4; Lynx Rule 4 ss.2, 3; TSP-003 s.2.2, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; Lynx Rule 7, Settlement Queues and Conditional Release Mechanism, implemented 2021-08-29, one amendment, effective 2025-11-24; Lynx Rule 4, Commencement, implemented 2021-08-29, one amendment, effective 2025-11-24; TSP-003, Lynx System Parameters, implemented 2021-08-29, three amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 16 and 17 support the record's parts in its order: immediate settlement in the LSM only where liquidity and priority allow, otherwise queueing (s.17(a)); offsetting available only within the LSM, with each obligation entered at its own gross value (s.17(a)); net send limits set by one participant on another, in the LSM only (s.16); the LSM toolset including the FIFO by-pass and priority levels (s.17(b)); a last offsetting attempt at the end of Settlement Window 1 that counts the RTM balance and the available credit limit (s.17(c)). Section 3(c) supports apportionment of credit limit for queued LSM instructions just before the LSM closes."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-7-settlement-queues-and-conditional-release-mechanism",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1 supports queueing in the LSM where liquidity falls short or a higher-priority instruction is already queued; section 4 supports rejection of anything still queued at the end of Settlement Window 1 in any of the liquidity optimising mechanisms."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-4-commencement",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 2 and 3 support the last sentence: a participant that has not apportioned enough to the LSM to meet its minimum liquidity requirement stays inactive there and cannot settle in the LSM until it does. The record states no figure for the requirement, and none is checked."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-003-system-parameters",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2.2 parameter table supports the exclusivity claims and the queue sequence: net send limits and selectable priority levels apply on the LSM and not on the UPM or RCM, and the LSM alone uses the FIFO by-pass settlement sequence. The record gives no priority value and none is checked."
+      }
+    ]
+  }
+}

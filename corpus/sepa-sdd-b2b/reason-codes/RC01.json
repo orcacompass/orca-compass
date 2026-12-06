@@ -1,0 +1,109 @@
+{
+  "uid": "sepa-sdd-b2b:RC01",
+  "id": "RC01",
+  "rail": "sepa-sdd-b2b",
+  "class": "ReasonCode",
+  "name": "PSP identifier incorrect (invalid BIC)",
+  "group": "technical",
+  "summary": "A BIC on the collection is wrong, incomplete, or does not exist in the BIC directory.",
+  "triggers": [
+    "For a collection involving a non-EEA SEPA country, the creditor supplied an 8-character BIC where the full 11-character BIC was needed",
+    "The creditor PSP, the CSM or the debtor PSP put a BIC in the inter-PSP message that is not in the BIC directory"
+  ],
+  "actions": [
+    "For a non-EEA collection, get the correct and complete BIC from the debtor",
+    "Ask the creditor PSP to put the correct and complete debtor PSP BIC in the inter-PSP message"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Correct the BIC and collect again. A rejected collection that is corrected and presented again must keep its original sequence type: one-off stays one-off, recurrent stays recurrent (PT-04.04, PT-04.06, PT-04.08)."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD B2B"
+  },
+  "caveat": "A customer needs to give a BIC only where at least one of the two PSPs is in a non-EEA SEPA country (EPC222-07 2025 v1.1 sections 4.7.2 DS-01 and 4.7.4 DS-03). Within the EEA the IBAN is enough, so RC01 on an EEA collection points to a PSP or CSM data error [Inference]. The B2B mandate check lists the debtor PSP BIC among the attributes that must match (section 4.6.4, PT-04.09); how that applies to an EEA mandate that carries no BIC is not stated [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.debtor-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.reject-before-settlement-on-the-due-date",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.4 and 4.6.4 PT-04.06 and PT-04.08, with section 4.8.37 AT-R002"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.return-settled-within-3-inter-psp-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.2, 4.3.2, 4.3.4 and 4.6.4 PT-04.09 and PT-04.10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:DNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:CNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:AC01"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for RC01 (R-transaction types, use cases, root causes, suggested creditor action); EPC222-07 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC222-07 2025 v1.1 sections 4.2, 4.3.2, 4.3.4, 4.6.4 PT-04.09 and PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+3 Inter-PSP Business Days); EPC222-07 2025 v1.1 section 4.6.4 PT-04.04, PT-04.06, PT-04.08 (re-presented rejects keep their sequence type); EPC222-07 2025 v1.1 sections 4.7.2 DS-01 and 4.7.4 DS-03 (BIC only for non-EEA cases); EPC222-07 2025 v1.1 section 4.6.4 PT-04.09.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC222-07 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD B2B rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC222-07 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD B2B rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC222-07 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of EPC222-07 version 1.1 and compared word by word with version 1.2; the sections named read the same in both. Section 4.8.39 AT-R004 with 4.8.37 AT-R002: the PSP identifier reason is listed for a Reject by the CSM or the Debtor PSP and for a Return by the Debtor PSP. PT-04.08 and 4.4: a Reject comes before Inter-PSP Settlement. PT-04.09 and PT-04.10 with 4.3.4: a Return must settle no later than D+3 Inter-PSP Business Days. PT-04.04, PT-04.06 and the recurrent half of PT-04.08: a corrected collection presented again keeps its sequence type; the one-off sentence of PT-04.08 is cut short in the printed text, so the one-off half rests on PT-04.04 and PT-04.06. Sections 4.7.2 DS-01 and 4.7.4 DS-03 with 4.8.24 AT-C002 and 4.8.26 AT-D002: the debtor PSP BIC is to be given by the customer only where the creditor side explicitly asks for it and at least one of the two PSPs is in a non-EEA SEPA country or territory, while the creditor PSP BIC stays mandatory in the inter-PSP collection, backing the caveat and the second trigger. PT-04.09 table: the debtor PSP BIC must be identical to the stored mandate data, and the rulebook does not say how this applies to an EEA mandate with no BIC, matching the Unverified marker. The Inference marker on an EEA collection is the record own reading. Does not cover the code meaning, root causes or actions, which sit in the EPC guidance on SDD reason codes, EPC173-14."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of EPC173-14 version 8.1, published 30 September 2026, and compared word by word with version 8.0; the RC01 entry reads the same in both. Section 3 entry for RC01: a Reject and Return code; the BIC of the scheme participant is not correct, matching the summary; the root causes (an 8-character BIC where the full BIC is needed for a non-EEA SEPA collection, a BIC in the inter-PSP message missing from the BIC database) match the two triggers; the suggested creditor actions (get the correct and complete BIC from the debtor for a non-EEA collection, ask the creditor PSP to put the correct debtor PSP BIC in the inter-PSP message) match the two actions."
+      }
+    ]
+  }
+}

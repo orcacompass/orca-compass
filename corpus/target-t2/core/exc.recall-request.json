@@ -1,0 +1,77 @@
+{
+  "uid": "target-t2:exc.recall-request",
+  "id": "exc.recall-request",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Recall request on a settled payment (camt.056)",
+  "summary": "Once a customer or interbank credit transfer has settled, the payer cannot undo it, only ask for the money back. It sends a cancellation request (camt.056) by message; recalls cannot be entered in the GUI. RTGS does not look for the original payment, so the recall may concern a payment settled on an earlier business day, and it simply passes the request on to the payee, telling the requester, if asked, that it has done so with a resolution of investigation (camt.029). The payee weighs the request outside T2 and has two ways to answer: a refusal (or confirmation) by camt.029, which RTGS passes back, or the money itself, sent back as a payment return (pacs.004). A positive answer alone moves no funds. RTGS keeps no link between the recall and any return, and nothing in the T2 texts read sets a time limit for the answer [Unverified absence]. Settled returns and direct debits cannot be recalled.",
+  "money_moves": false,
+  "outcome": "The request itself moves nothing and the original payment stands. The payer gets either the payee's refusal, passed on by RTGS, or its money back through a payment return that settles like any other payment.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "target-t2:role.payer"
+    },
+    {
+      "type": "decided_by",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Article 12; Annex III, definition of recall request"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.8 (Examples 1 and 2, Tables 38 and 39) and 3.5.9.2 (printed pages 93 to 97 and 215)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "sections 1.4.2, 1.4.3.5 and 1.4.3.6 (printed pages 27 to 30)"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:exc.recall-request"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:exc.return-request"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 12 (a holder may request the return of a settled payment order; forwarded to the payee, who may answer either way; a positive answer does not itself return funds) and the Annex III definition of recall request. T2 RTGS UDFS R2026.NOV section 3.5.3.8 with Examples 1 and 2 (recall only of pacs.008 and pacs.009; not via the GUI; no check that the payment exists; forwarding to the counterparty; optional camt.029 on forwarding; answers by camt.029 or pacs.004; no check that a recall preceded a return) and 3.5.9.2 (a recall gets a business case of its own). T2 RTGS URD R2026.NOV sections 1.4.2, 1.4.3.5 and 1.4.3.6 (forwarding of the request and of the answer; processing within opening hours). All read 2026-10-24. That no time limit applies is an absence in the texts read, not a statement in them; any deadline would come from the scheme or the parties (for example SEPA rules, held in sepa-sct) [Inference].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part III Article 12 and the Annex III definition of recall request support the payer-side request for return of a settled payment, forwarding to the payee who may answer either way, and a positive answer not itself returning funds. The absence of any time limit is the record's marked absence; the provisions state none. Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.3.8 (Examples 1 and 2, Tables 38 and 39) and 5.3.2.22 (printed pages 93 to 97 and 655 to 656) support, in the record's order: a settled customer or interbank credit transfer being recallable by camt.056 but not through the GUI; no check that the original payment exists, so an earlier-day payment can be named; forwarding to the payee with an optional camt.029 to the requester; the payee's two ways to answer (camt.029, or a pacs.004 return); no check that a recall preceded a return so no link kept; and settled returns and direct debits not being recallable. Section 3.5.9.2 (page 215) supports a recall getting a business case of its own. No time limit appears in these sections."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 1.4.2, 1.4.3.5 and 1.4.3.6 (printed pages 27 to 30) support forwarding of the request on a settled or unfound payment (not a direct debit or return), the notice to the requester that it was forwarded, the payee answering by return or by notification, and processing only within RTGS opening hours."
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "uid": "klarna-dispute:state.arbitration",
+  "id": "state.arbitration",
+  "rail": "klarna-dispute",
+  "class": "LifecycleState",
+  "name": "ARBITRATION (Klarna's final internal review)",
+  "summary": "The merchant has appealed and Klarna's own arbitration team takes a final, binding look at the evidence already on file; no new evidence is accepted (Disputes lifecycle, ARBITRATION). Klarna indicates about 14 days for this review, varying with complexity (Disputes lifecycle, timelines). This is Klarna reviewing its own decision, not independent or card network arbitration [Inference from the lifecycle page]. Reached only once the appeal stage runs (conflict register: klarna-appeal-workflow-start-date).",
+  "terminal": false,
+  "money_moved": "unknown",
+  "visible_as": "state ARBITRATION in the V4 API; the payment.dispute.state-change.arbitration webhook",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "klarna-dispute:state.closed"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-appeal-stage-when-it-runs"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.klarna-decides-the-case"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "ARBITRATION; timelines"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeState"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna Disputes lifecycle and V4 API, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Disputes lifecycle (V4); undated; read 2026-10-25; Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "ARBITRATION section and timelines support a final binding review by Klarna's arbitration team of the evidence already filed, no new evidence being accepted, and about 14 days of review. The reading that this is not independent arbitration is marked as an inference and is consistent with the page."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "State definition supports a final review by Klarna with a binding decision."
+      }
+    ]
+  }
+}

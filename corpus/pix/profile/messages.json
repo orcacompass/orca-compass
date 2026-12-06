@@ -1,0 +1,93 @@
+{
+  "uid": "pix:messages",
+  "id": "messages",
+  "rail": "pix",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages carry a Pix, and what is not a message at all?",
+  "statement": "The SPI speaks ISO 20022 XML. A payment is a pacs.008 answered by a pacs.002; a return is a pacs.004 answered by another pacs.002; Pix Automatico adds the pain and camt families for authorizations and instructions. Disputes sit outside that catalog: infraction notices, return requests and the whole fraud recovery run through the DICT's own API, so an operator looking for a dispute message in the catalog will not find one. The catalog also has no request for payment and no recall: pain.013 here is a recurring payment instruction, not an RFP, and there is no camt.056. Two catalog versions are usually live at once; each recent one was published about three months before its SPI production date (5.12: 2026-03-27 to 2026-06-28; 5.13: 2026-07-24 to 2026-10-25, per the BCB data-communication page).",
+  "rules": [
+    "pix:rule.messages-the-standard-and-the-envelope",
+    "pix:rule.messages-the-payment-pair",
+    "pix:rule.messages-the-return-pair-and-its-four-reasons",
+    "pix:rule.messages-rejection-reasons-live-on-the-pacs-002",
+    "pix:rule.messages-two-channels-and-the-first-message-picks-one",
+    "pix:rule.messages-pix-automatico-authorization-messages",
+    "pix:rule.messages-pix-automatico-instruction-messages",
+    "pix:rule.messages-reporting-payments-that-never-touched-the-spi",
+    "pix:rule.messages-disputes-are-rest-not-iso",
+    "pix:rule.messages-resending-is-safe-by-design",
+    "pix:rule.messages-two-catalogs-alive-at-once"
+  ],
+  "exceptions": [
+    "There is no request for payment on Pix. pain.013 is a Pix Automatico or scheduled payment instruction between banks, not a request a payee sends a payer, and it travels only on the secondary channel (Catalogo 5.12 pp. 13 and 20).",
+    "There is no camt.056 and no other recall message. The only cancellations in the catalog act before a payment settles (Catalogo 5.12 message chapter).",
+    "admi.002 carries no code list at all. It reports message level and non terminal processing errors in free text, and it travels back on whichever channel brought the message it answers (Catalogo 5.12 pp. 13 and 17).",
+    "pibr.001 and pibr.002 move no money. They are connectivity tests, and pibr.002 echoes back on the channel the pibr.001 arrived on (Catalogo 5.12 pp. 13, 17 and 18).",
+    "Catalog 5.13.1 removes 13 Pix Automatico code entries relative to 5.12.1: four on camt.029, four on pain.012 and five on pain.014 (six distinct codes: AG12, AM23, DS27, RC09, RC10, RR06), with pain.011 unchanged; the release notes tie these removals to validation moving to admi.002. An integration built on the current catalog needs work before 2026-10-25 (spi.5.13.2.zip release notes, section Versao 5.13.1)."
+  ],
+  "applies_to": "the ISO 20022 messages carried by the SPI for Pix, and the boundary between them and the DICT interface",
+  "caveat": "The catalog is not the whole interface. A large part of what an operator has to build for Pix, everything to do with keys and everything to do with disputes, goes through the DICT API and is specified in a different manual on a different release cycle. Do not size a Pix integration from the message catalog alone, and do not expect an ISO code to exist for a dispute step.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:return"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:participants"
+    }
+  ],
+  "basis": {
+    "sources": "Catalogo de Servicos do SFN, Volume VI, Pagamentos Instantaneos, version 5.12 dated 2026-03-27, read for this record: pp. 9 to 22, covering the envelope and versioning, date and time, transmission channels, idempotency and the message chapter. Definicoes detalhadas das mensagens do Catalogo do SPI, archives spi.5.12.1.zip and spi.5.13.1.zip, both fetched and opened for this record: PACS004.xlsx and PACS002.xlsx domain tables. Manual Operacional do DICT, version 8.5, sections 10, 10.1, 17 and 20, for the DICT side. The 5.13.1 code removals and the 5.13.2 AG01 addition were read on 2026-10-19 in the release notes inside spi.5.13.2.zip. Comunicacao eletronica de dados page on bcb.gov.br, read through its public page data endpoint, for catalog versions and production dates. No secondary source was used.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-28",
+    "effective_to": null,
+    "effective_note": "Catalog 5.12.1 has been in SPI production since 2026-06-28 and is the version this record describes. Catalog 5.13.1 was published 2026-07-24 and enters production 2026-10-25, adding DS02 and DU03 to the pacs.002 rejection reasons and removing 13 Pix Automatico code entries across camt.029, pain.012 and pain.014 (six distinct codes); an archive 5.13.2 dated 2026-10-02 later adds AG01 to the pacs.002 reasons; the pacs.004 return reasons are unchanged between the two. On 2026-10-25 this record needs a new version, not an edit.",
+    "source_edition": "Catalogo de Servicos do SFN Vol. VI version 5.12 dated 2026-03-27; message definition archives spi.5.12.1.zip (production 2026-06-28) and spi.5.13.1.zip (production 2026-10-25); Manual Operacional do DICT 8.5",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the ISO 20022 envelope and head.001 wrapper, the pacs.008/pacs.002 payment pair, the pacs.004/pacs.002 return pair with its four reason codes unchanged between 5.12.1 and 5.13.1 (MD06, SL02, BE08, FR01, cross checked against the PACS004.xlsx domain table in spi.5.12.1.zip and spi.5.13.1.zip), the primary and secondary channel split, the absence of camt.056 and of any request for payment message, and the idempotency window. The comunicacaodados page data confirms catalog 5.12.1 SPI production on 2026-06-28 and 5.13.1 on 2026-10-25, stated plainly in the record's currency fields. Manual Operacional do DICT 8.5 sections 10, 17 and 20 were also read and support the REST-versus-ISO claim; this corroboration records the Catalogo source only."
+      },
+      {
+        "source": "pix:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The page data read on 2026-10-19 supports the catalog 5.12 publication date of 2026-03-27 with SPI production on 2026-06-28, and the catalog 5.13 publication date of 2026-07-24 with SPI production on 2026-10-25, which is the lead time of about three months the statement gives. It also lists spi.5.13.2.zip dated 2026-10-02, supporting the effective note on the later archive."
+      },
+      {
+        "source": "pix:src.definicoes-detalhadas-das-mensagens-do-catalogo-do-spi-archi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The release notes inside the archive, section for version 5.13.1, support the 13 removed Pix Automatico code entries: four on camt.029, four on pain.012 and five on pain.014, six distinct codes (AG12, AM23, DS27, RC09, RC10, RR06), with pain.011 not listed. The notes tie the removals to validation moving to admi.002, and the same section supports the addition of DS02 and DU03 to pacs.002. The section for version 5.13.2 dated 2026-10-02 supports the later addition of AG01 to pacs.002."
+      },
+      {
+        "source": "pix:src.bcb-manual-operacional-dict-8-5",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Sections 10, 17 and 20 support infraction notices, return requests and the fraud recovery being handled through DICT functions and their own field tables rather than through catalog messages. The manual does not describe the interface as REST, so the record does not claim it."
+      }
+    ]
+  }
+}

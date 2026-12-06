@@ -1,0 +1,75 @@
+{
+  "uid": "us-ach:state.sent-to-the-operator",
+  "id": "state.sent-to-the-operator",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Sent to the ACH Operator",
+  "summary": "Every release step is done and the file has gone to an ACH Operator. The sending side can no longer amend the entry or take it back: what is left are the routes the rules themselves give, which are a fresh reversing entry for one of a short list of errors, or asking the receiving bank to send the entry back and hoping it agrees. Neither is a cancellation, and neither is owed. The operator has not yet said whether it will carry the entry.",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": "still pending in the Originator's app; the ODFI can see the file it transmitted, and no account on either side has moved",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "us-ach:state.held-at-the-operator",
+      "note": "where the operator queries the file or the ODFI's own monitoring stops a batch"
+    },
+    {
+      "type": "precedes",
+      "to": "us-ach:state.awaiting-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.finality-no-recall-by-the-sender-once-the-file-has-gone"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.hours-release-not-transmission-is-what-counts",
+      "note": "what counts as having sent the file"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.finality-reversals-exist-and-they-are-new-entries",
+      "note": "one way out, and it is a new entry"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.recall-asking-rather-than-reversing",
+      "note": "the other way out, and the receiving bank may refuse"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened for this record. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] The Rules state what the sending side may and may not do once the file has gone, which is what makes this a condition of its own rather than part of origination.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known.",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Paragraphs 3.4, 6.4 and 13.1 support the record's claims: a file counts as sent when every release step is complete, the sending bank cannot amend or revoke an item once sent to a Reserve Bank except as the ACH rules allow, and a Reserve Bank acknowledgment does not mean the items are accepted, so the operator has not yet committed to carry the entry. These are the Federal Reserve operator's terms; the record does not claim the other operator's."
+      },
+      {
+        "source": "us-ach:src.nacha-reversals-and-enforcement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "FAQ on reversals: supports a reversal being a newly originated entry with the same Company ID, SEC code and amount and the word reversal in the description, allowed only for a short list of errors (duplicate, wrong receiver, wrong amount, wrong date, certain employment related credits), transmitted within five banking days of the erroneous entry's settlement date, and an improper reversal being returnable by the receiving bank."
+      },
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Return reason code table entry for the return at the ODFI's request: supports the sending side being able to ask the receiving bank to return an entry, with the ODFI indemnifying the receiving bank if it agrees, which is an optional step for the receiving bank and not a cancellation."
+      }
+    ]
+  }
+}

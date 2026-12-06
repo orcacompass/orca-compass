@@ -1,0 +1,135 @@
+{
+  "uid": "target-tips-reject:TBL1",
+  "id": "TBL1",
+  "rail": "target-tips-reject",
+  "class": "ReasonCode",
+  "name": "Payer's account, CMB or account holder is blocked for debits",
+  "group": "account",
+  "summary": "A TIPS code of its own, not an ISO one. TIPS refuses a payment, a positive recall answer or a cross-currency return because the money would leave a blocked place. The block can sit at three levels, from the widest down: on the participant or ancillary system that owns the paying account, on that account, or on the CMB the payer settles under (or the account behind it). Any of them, blocked for debits or for both directions, is enough. The check runs before any funds are reserved, so nothing moves. A block that comes after the reservation does not stop the payment.",
+  "triggers": [
+    "The TIPS participant or ancillary system owning the account is blocked for debits or for both (UDFS section 4.1, check 000006)",
+    "The account to be debited is blocked for debits or for debits and credits (UDFS section 4.1, check 000006)",
+    "The payer settles under a CMB, and that CMB or its account is blocked for debits or for both (UDFS section 4.1, check 000006)"
+  ],
+  "actions": [
+    "Originator side: find out from its central bank, or from its own treasury if it blocked its own CMB, why the block was set and when it will be lifted [Inference]",
+    "Originator side: tell the payer the payment was not executed"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resending fails while the block stands. Blocks on participants, accounts and CMBs take effect at once and can be lifted at any hour (UDFS section 1.5.1); once lifted, a new payment can be sent [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "payments, positive recall answers and cross-currency returns debiting a TIPS DCA or TIPS AS technical account in euro"
+  },
+  "caveat": "Not an ISO code: it sits in TIPS's non-ISO list, and Orca's sepa-sct-inst directory holds no such code. Who blocks: central banks and the TIPS Operator block participants, ancillary systems and accounts; a CMB can also be blocked by its participant, ancillary system or instructing party (UDFS section 1.2.5, Table 1). A block or suspension after funds were reserved leaves that payment to settle (Guideline Annex I Part V Article 10(4); UDFS section 1.5.2.1).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.reject-by-tips",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 000006; section 2.2.1, Table 22 steps 7 and 7e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.positive-recall-answer",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 000006; section 2.3.1, Table 34 steps 12p and 12e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.cross-currency-return",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 000006; section 2.3.3, Table 36 step 2"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "target-tips:role.responsible-central-bank",
+      "note": "TIPS applies the check and sends the code automatically; the Guideline makes the participant's central bank the party that rejects (Annex I Part I Article 17(2))."
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.refused-on-arrival-and-reported-at-once"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.participants-blocking-and-suspension"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.finality-reserved-payments-survive-blocking-and-suspension"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.first-failed-check-decides-the-code"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:TBL2"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:DNOR"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 4.1, check 000006 (account, CMB and owner blocking on the debit side, code TBL1); section 4.2.2, row TBL1; section 1.2.5, Table 1 (who may block what); section 1.5.1 (blocks applied at any time with immediate effect, in strict order with payments); section 1.5.2.1 (a reserved payment still settles after a block); section 2.2.1, Table 22 steps 7 and 7e; section 2.3.1, Table 34; section 2.3.3, Table 36. Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part V Article 10. All read 2026-10-10. The name is Orca's label; restated in Orca's own words; no table text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the code; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10 from the UDFS edition describing release R2026.NOV. The R2026.JUN edition, in production on that date, was not read, so whether this code or its check differs there is [Unverified].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), sections 1.2.5, 1.5.1, 1.5.2.1, 2.2.1, 2.3.1, 2.3.3, 4.1 and 4.2.2; Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 4.1 check 000006 is the only check naming TBL1 and covers the debited account, the credit memorandum balance and its account, and the owning participant or ancillary system being blocked for debit or both; section 4.2.2 lists the code among the non-ISO codes; Table 22 steps 7 and 7e (before the reservation at step 9), Table 34 steps 12p and 12e and Table 36 support the flows; section 1.2.5 Table 1 supports who may block what; section 1.5.1 supports blocks taking effect at once at any hour; section 1.5.2.1 supports a reserved payment still settling after a later block."
+      },
+      {
+        "source": "target-tips-reject:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Part V Article 10(4) supports a reserved payment of a suspended or terminated holder still being processed, which is why a block after reservation does not stop it; Part I Article 17(2) supports the central bank rejecting and informing."
+      }
+    ]
+  }
+}

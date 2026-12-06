@@ -1,0 +1,110 @@
+{
+  "uid": "ca-rtr:DUPL",
+  "id": "DUPL",
+  "rail": "ca-rtr",
+  "class": "ReasonCode",
+  "name": "Payment repeats a UETR already used",
+  "group": "administrative",
+  "summary": "The receiving participant refuses the payment as a duplicate: it carries a UETR the sending participant had already given to an earlier payment message. A sender may never reuse a UETR. The RTR Exchange itself turns away a reuse within the previous 90 calendar days; this code is the receiver's own answer to a reused UETR that reaches it.",
+  "triggers": [
+    "The payment message carries a UETR the sending participant already assigned to an earlier payment message"
+  ],
+  "actions": [
+    "Sending participant: find out whether the earlier payment with this UETR settled before doing anything else, since the payee may already have the money",
+    "Sending participant: if a second payment really is intended, send it as a new message with a new UETR"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected payment does not settle and any funds reserved for it are released to the sender [Inference: from By-law ss.36(2) and 40(2) and Rule 8 s.27], so nothing has to be returned. Do not resend this message. A genuinely separate payment goes as a new message with a new UETR; if the aim was to repeat the earlier payment, first confirm the earlier one did not settle."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "ca-rtr:txn.rtr-payment"
+    ],
+    "excludes": [],
+    "text": "an RTR payment message (pacs.008) that the receiving participant answers with a pacs.002 rejection"
+  },
+  "caveat": "Read the meaning from Rule 6 ss.9 and 12 only, not from the ISO code list or another rail. A duplicate can surface at three points: the RTR Exchange rejects a UETR reused within 90 calendar days (Rule 6 s.9); the receiver may reject with this code (Rule 6 s.12); and a duplicate found only after settlement is returned under Rule 7 s.2 with a named reason that carries no code. A receiver has no duty to look for duplicates after settlement (Rule 7 s.2). The rules are in force from 2026-08-24, but Payments Canada announces the launch for Q4 2026 and Orca has not established that any payment has moved on the RTR.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-rtr:exc.receiver-reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.messages-receiver-answers-within-the-service-level-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.messages-uetr-never-reused-90-day-check"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:rule.return-before-crediting-by-the-next-business-day"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.exchange-reject"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:messages"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 s.12, which assigns this code its meaning on the RTR, and Rule 6 s.9, Rule 7 s.2, Rule 8 s.27 and By-law No. 10 ss.36 and 40, read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). The name is Orca's label, not the rule's. Restated in Orca's own words and order; nothing is quoted. The time within which the receiver must answer is in the RTR Service Level Description, which Orca has not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 12 supports the code meaning as rejection for the reused UETR circumstance of section 9. Section 9 supports the sender never reusing a UETR, the exchange rejecting a reuse within the previous 90 calendar days, and a new payment needing a new UETR."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 2 supports a duplicate found after settlement being returned, with no duty on the receiver to detect duplicates. Section 9 supports the named return reason carrying no code."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Sections 36 subsection 2 and 40 subsection 2 support the retry guidance that a rejected payment does not settle and its reserved funds are released, marked as inference."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 27 supports the release of reserved funds back to the sending participant when the Association is not required to settle."
+      },
+      {
+        "source": "ca-rtr:src.payments-canada-rtr-testing-and-launch",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "The page supports the caveat that launch is announced for the fourth quarter of 2026 and says nothing showing that the system is live."
+      }
+    ]
+  }
+}

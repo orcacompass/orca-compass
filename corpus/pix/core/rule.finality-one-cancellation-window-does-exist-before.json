@@ -1,0 +1,54 @@
+{
+  "uid": "pix:rule.finality-one-cancellation-window-does-exist-before",
+  "id": "rule.finality-one-cancellation-window-does-exist-before",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "A cancellation window exists inside the fraud hold, before settlement",
+  "statement": "A cancel route exists inside the fraud hold; it is not the only one before settlement, since a scheduled Pix Agendado, a scheduled Pix Cobranca with a due date and a scheduled Pix Automatico payment can each be cancelled by the payer up to 23:59 on the day before the settlement date (IN BCB 513/2024 arts. 8 and 14). When the payer's PSP cancels a scheduled payment at the payer's request, it tells the receiver's PSP by a camt.055 message and expects a camt.029 acknowledgement within 12 hours (Manual de Tempos do Pix 7.0 section 3.4). Within the hold: while the payer's PSP is analysing a payment it suspects of fraud, it owes the payer two things: word that the payment is being looked at, and a way to cancel it for as long as the analysis lasts. The analysis is bounded by the maximum time the Manual gives the payer's PSP to authorise the order: up to 30 minutes for orders received on business days between 08:00 and 20:00 Brasilia time and up to 60 minutes at any other hour or day, counted from the PSP's receipt of the order (these figures do not cover withdrawal and change transactions or Transferencias Inteligentes). The Manual does not say the cancel option lasts until settlement; settlement has its own clock for suspect orders, which starts when the SPI receives the order (section 1.1).",
+  "rests_on": "rule",
+  "facet": "finality",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+      "section": "sections 1.1, 2 and 3.4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "arts. 8 and 14"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of pix:finality by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from. Corrected 2026-10-19 after a re-check, and restated 2026-10-22 after a second one: the statement rests on IN BCB 513/2024 arts. 8 and 14 (read 2026-10-22 on the BCB normativos page) and the Manual de Tempos do Pix 7.0 sections 1.1, 2 and 3.4 (read 2026-10-22), now linked as sourced_from. The Manual's 30 or 60 minute figure is the payer PSP's maximum time to authorise an order; no section read says the payer's cancel option lasts until settlement, so the statement no longer says so.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-04-01",
+    "effective_to": null,
+    "effective_note": "Split out of pix:finality by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Regulamento do SPI (Resolucao BCB n. 195/2022), consolidated text as published on the BCB normativos page, latest amendment listed Resolucao BCB n. 554 de 24/3/2026; Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41; Manual de Tempos do Pix 7.0; Catalogo de Servicos do SFN Vol. VI 5.12 dated 2026-03-27",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22, version 7.0. Section 2 supports the 30 minute and 60 minute maximum authorisation time for orders flagged as suspect, the hour and business-day split in Brasilia time, the exclusion of withdrawal, change and Transferencias Inteligentes, the count starting at the payer PSP's receipt of the order, and the duty to notify the payer and offer a cancel option while the analysis runs. Section 1.1 supports the separate settlement clock for suspect orders starting at SPI receipt, and the absence of any statement that the cancel option lasts to settlement. Section 3.4 supports the camt.055 notice of a payer-requested scheduled cancellation and the 12 hour wait for the camt.029 reply."
+      },
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22, version 5.0. Art. 8 item I supports the payer cancelling a scheduled Pix Automatico payment up to 23:59 on the day before the settlement date in the payment instruction, and art. 14 the same cut-off for scheduled Pix Agendado and scheduled due-date Pix Cobranca payments."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "uid": "uk-open-banking:rule.limits-an-idempotency-key-guards-a-create-for-24-hours",
+  "id": "rule.limits-an-idempotency-key-guards-a-create-for-24-hours",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "An idempotency key of at most 40 characters stops a duplicate consent or payment for 24 hours",
+  "statement": "Creating a consent or a payment order needs an x-idempotency-key header, so that a resend after a failure does not make a second payment. The key may be no longer than 40 characters; a longer one gets a 400. If the same TPP sends the same key again within 24 hours of the first request, the bank creates nothing new and answers 201 with the existing resource's current status, at least as fresh as its own online channels show. The TPP must keep the request body unchanged under one key (a bank may treat a changed body as fraud and will not apply it), must wait at least a second before resending a payment request even if no answer came, must not use resends as a way to poll for status, and may check status with a GET first. Where an endpoint takes no key the bank ignores one. The VRP OpenAPI file also defines a 422 response described as a duplicate idempotency key; which of these cases draws it is not stated in the pages read [Unverified].",
+  "rests_on": "rule",
+  "facet": "limits",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Design Principles, Idempotency; Basics, Idempotency"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+      "section": "parameter x-idempotency-key; response 422Error"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+      "section": "Endpoints (Idempotency Key column)"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.pisp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Read/Write Data API Profile v4.0.1, Idempotency (Design Principles and Basics); VRP OpenAPI v4.0.1, the x-idempotency-key parameter and the 422Error response; Domestic VRPs resource page v4.0.1, endpoint table. All read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: R/W Data API Profile and domestic-vrps pages, VRP OpenAPI 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Idempotency section supports the key length ceiling with a 400 above it, the 24-hour repeat window, the 201 with current status, the unchanged body requirement, the one-second delay, the ban on polling by resend, the optional GET check, and keys being ignored where unused."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Parameter x-idempotency-key and the 422 response, labelled as a duplicate idempotency key, support the closing remark; which case draws the 422 is marked unverified in the record."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Endpoint table supports the key being used on the POST. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

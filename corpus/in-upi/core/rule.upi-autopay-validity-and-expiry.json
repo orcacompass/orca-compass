@@ -1,0 +1,53 @@
+{
+  "uid": "in-upi:rule.upi-autopay-validity-and-expiry",
+  "id": "rule.upi-autopay-validity-and-expiry",
+  "rail": "in-upi",
+  "class": "Rule",
+  "name": "UPI AutoPay: a mandate lasts at most 30 years and lapses at its end date",
+  "statement": "No AutoPay mandate is open-ended. Each one is registered with a validity period, and the payee PSP must keep that period to 30 years or less. When the customer sets the mandate up, the merchant's flow must let them change the end date, and afterwards the customer's bank must let them change the validity period whenever they like, having told them at registration that they can. When the period runs out, NPCI's glossary treats the mandate as expired and no longer valid, with no act by either side needed to end it.",
+  "rests_on": "rule",
+  "facet": "limits",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.npci-upi-consolidated-circular-2026",
+      "section": "sections 14.5 and 14.16; Annexure A, Mandate Validity Period"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.remitter-bank",
+      "note": "section 14.16"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.merchant",
+      "note": "section 14.5 puts the 30-year ceiling and the end-date option on the payee PSP, acting through the merchant; Orca holds no separate Role for a payee PSP"
+    },
+    {
+      "type": "applies_to",
+      "to": "in-upi:txn.recurring"
+    }
+  ],
+  "basis": {
+    "sources": "NPCI/UPI/CC/01 version 1.0 of 18 September 2026, sections 14.5 and 14.16 and the Annexure A definition of Mandate Validity Period, read 2026-09-24. The 30-year ceiling cannot be carried in parameters: time_window has no year unit and no registration anchor. Whether the customer is told when a mandate expires is not stated for AutoPay: section 14.3 lists the operations that must be notified and expiry is not among them, while section 16.11 lists expiry for UPI Reserve Pay.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-09-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-24 from NPCI's UPI Consolidated Circular version 1.0, read from a copy the maintainer saved from npci.org.in on 2026-09-23 because a plain automated request to its website answered HTTP 403 on 2026-09-20 and 2026-10-04 (an observation about Orca's access). The date is the circular's issue date. The circular consolidates Operating Circulars issued up to 31 July 2026 and says it changes none of their effective dates; those circulars were not read, so the rule may have applied earlier.",
+    "source_edition": "NPCI/UPI/CC/01, UPI Consolidated Circular version 1.0, issued 18 September 2026; copy saved 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 from the copy saved 2026-09-23 (a plain request to the live address returned HTTP 403 the same day, an observation about Orca's access only). Sections 14.5 and 14.16 and the Annexure A glossary entry for Mandate Validity Period. Supports the validity period on every mandate, the 30 year ceiling on the payee PSP, the end date edit at registration through the merchant, the bank's facility to change the period at any time after telling the customer at registration, and the glossary treatment of a mandate as expired and invalid once the period ends."
+      }
+    ]
+  }
+}

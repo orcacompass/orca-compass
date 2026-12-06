@@ -1,0 +1,71 @@
+{
+  "uid": "klarna-dispute:role.klarna",
+  "id": "role.klarna",
+  "rail": "klarna-dispute",
+  "class": "Role",
+  "name": "Klarna (provider and decision maker)",
+  "summary": "Klarna runs the whole dispute itself: it takes the customer's claim, decides whether the claim is valid enough to send on, asks the merchant for evidence and sets the deadlines, makes the decision, and from the appeal stage reviews its own preliminary decision through its own arbitration team (V3 guide steps 3 and 4; Disputes lifecycle, ARBITRATION). No outside body or card network decides a Klarna dispute; Klarna's ARBITRATION is an internal review, not arbitration in the legal or card network sense [Inference from the lifecycle page]. A dispute may be created by a Klarna agent rather than by the customer (created_by KLARNA_AGENT; whether on the customer's behalf is not stated [Unverified]), and Klarna raises PURCHASE_HIGH_RISK on its own risk signals (V4 API). It decides in its reasonable discretion whether a claim qualifies for the Merchant Protection Program (programme section 2). Where a customer disputes with a card issuer instead, Klarna only passes the case and the merchant's evidence to the card network (programme section 7).",
+  "kind": "operator",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+      "section": "Step 3, dispute escalation and investigation; Step 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "ARBITRATION"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "created_by; PaymentDisputeReason PURCHASE_HIGH_RISK"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-merchant-protection-program-2026-07",
+      "section": "section 2, closing paragraphs; section 7"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V3 guide steps 3 and 4, Disputes lifecycle, V4 API and Merchant Protection Program sections 2 and 7, read 2026-10-25. The statement that ARBITRATION is internal rests on the lifecycle page's description of it as a final review by Klarna's own team.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25; Klarna, Disputes lifecycle (V4); undated; read 2026-10-25; Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Merchant Protection Program, Version July, 2026 (day not given); PDF read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Dispute lifecycle steps 3 and 4 support Klarna assessing whether a claim is valid, rejecting incomplete claims before escalation, requesting evidence with a deadline, and deciding the outcome."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Lifecycle section on ARBITRATION and the pre-arbitration window supports Klarna's own team making a final binding review of the evidence on file after an appeal. The record's reading of that stage as an internal review, not outside arbitration, is marked as an inference and is consistent with the page."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason meanings support Klarna raising the high risk flag on its own signals, and the created_by values support a Klarna agent being able to create a dispute. What the agent value means is not stated, and the record says so."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-merchant-protection-program-2026-07",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Section 2 supports Klarna deciding programme eligibility in its reasonable discretion; section 7 supports Klarna acting as intermediary that passes a card issuer dispute and the merchant's evidence to the card network."
+      }
+    ]
+  }
+}

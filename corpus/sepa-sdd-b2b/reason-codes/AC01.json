@@ -1,0 +1,115 @@
+{
+  "uid": "sepa-sdd-b2b:AC01",
+  "id": "AC01",
+  "rail": "sepa-sdd-b2b",
+  "class": "ReasonCode",
+  "name": "Account identifier incorrect (invalid IBAN)",
+  "group": "account",
+  "summary": "The debtor's IBAN on the collection is wrong. As a reject it can mean the IBAN fails format checks or does not exist at the debtor PSP; as a return it means the IBAN does not exist there.",
+  "triggers": [
+    "The debtor gave a wrong IBAN when signing the mandate",
+    "The creditor's customer records hold a mistyped or stale IBAN",
+    "A processing fault on the creditor side corrupted the IBAN while building the collection",
+    "The IBAN fails its format or check digit validation (reject only)"
+  ],
+  "actions": [
+    "Contact the debtor and get the correct IBAN before collecting again",
+    "If the collection followed a mandate amendment, check the new account details the debtor gave",
+    "Remind the debtor that the debtor PSP holding the corrected account must have the mandate confirmed before it will pay (EPC222-07 2025 v1.1 sections 4.1 and 5.8)",
+    "Validate IBAN format and check digits when the mandate is captured, so format errors never reach the scheme [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not present again to the same IBAN. Once the debtor gives a correct IBAN, record the change as a mandate amendment and collect with the corrected data. A rejected collection that is corrected and presented again must keep its original sequence type: one-off stays one-off, recurrent stays recurrent (PT-04.04, PT-04.06, PT-04.08)."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD B2B"
+  },
+  "caveat": "A CSM is one of the parties the rulebook lets reject a collection for a technical fault (section 4.4), and the invalid-IBAN reason appears in its list of reasons for a reject by the CSM or the debtor PSP. The EPC reason code guidance lists both the invalid-format case and the IBAN-not-existing-at-the-debtor-PSP case for an AC01 reject without saying which party sends which, so this record does not say. The B2B return window is D+3, two Inter-PSP Business Days shorter than in SDD Core.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.debtor-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.reject-before-settlement-on-the-due-date",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.4 and 4.6.4 PT-04.06 and PT-04.08, with section 4.8.37 AT-R002"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.return-settled-within-3-inter-psp-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.2, 4.3.2, 4.3.4 and 4.6.4 PT-04.09 and PT-04.10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:AC04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:RC01"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for AC01 (R-transaction types, use cases, root causes, suggested creditor action); EPC222-07 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC222-07 2025 v1.1 sections 4.2, 4.3.2, 4.3.4, 4.6.4 PT-04.09 and PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+3 Inter-PSP Business Days); EPC222-07 2025 v1.1 section 4.6.4 PT-04.04, PT-04.06, PT-04.08 (re-presented rejects keep their sequence type); EPC222-07 2025 v1.1 sections 4.1 and 5.8 (debtor PSP mandate confirmation).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC222-07 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD B2B rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC222-07 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD B2B rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC222-07 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read from the saved copy of EPC222-07 version 1.1 and compared with version 1.2; the sections named read the same in both apart from address-format wording elsewhere. Section 4.4: the CSM is among the parties that may reject a collection for a technical reason before inter-PSP settlement, and a return is a debtor PSP action after settlement. Sections 4.8.37 AT-R002 and 4.8.39 AT-R004: the reject sender types include the CSM and the Debtor PSP, the invalid account identifier reason is on the reject list for the CSM or Debtor PSP and on the return list for the Debtor PSP (where the return wording also covers a non-existent account number). This backs the reject and return uses in the summary, the Debtor PSP or CSM actors and the caveat, which now claims only these two facts. Sections 4.1 and 5.8 items 10 and 11: the Debtor PSP confirms first-collection mandate data with the debtor before debiting and checks later collections against stored data, backing the action on a corrected account. Section 4.5.2 PT-02.02, PT-02.03 and AT-M007 in 4.8.8: a changed debtor account is a mandate amendment sent with the next collection and reported to the Debtor PSP, backing the retry guidance. PT-04.04 and PT-04.06 for both sequence types, and the recurrent half of PT-04.08: a corrected collection presented again keeps its sequence type; the one-off sentence of PT-04.08 is garbled in the printed text, so that half rests on the other two steps. PT-04.09 and PT-04.10 with 4.2, 4.3.2 and 4.3.4: a return settles no later than D+3 Inter-PSP Business Days, as the caveat and retry timing say. Does not cover the code definition, use cases or root causes, which sit in the EPC reason code guidance."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read from the saved copy of EPC173-14 version 8.1, published 30 September 2026. Section 1: the guidance applies to both the Core and the B2B rulebook. Section 3 entry for AC01: listed as both a Reject and a Return code. For a Reject the use cases are an invalid IBAN format and an IBAN that does not exist at the Debtor PSP; for a Return, only an IBAN that does not exist there. This matches the summary and the reject versus return meaning. The entry does not say which party sends which Reject case, which is what the revised caveat states. The three root causes (wrong data from the debtor, wrong IBAN data in the creditor customer records, a creditor technical problem when building the collection) match the first three triggers; the format and check digit trigger matches the Reject use case together with the technical reject ground in section 4.4 of the B2B rulebook. The suggested creditor actions (contact the debtor for the correct IBAN; check the data supplied after a mandate amendment) match the first two actions. The remaining items marked Inference in the record are its own reading and are not tested by this source."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read from the saved copy of the SDD Core Scheme Rulebook EPC016-06 version 1.2, for the comparison in the caveat only. Section 4.3.2 and PT-04.09 and PT-04.10: in the Core scheme a Return may settle up to five Inter-PSP Business Days after the Settlement Date, so the B2B limit of three Inter-PSP Business Days (read in the B2B rulebook PT-04.09, PT-04.10 and section 4.3.4) is two days shorter, as the caveat says. Nothing else in the AC01 record is tested against this source."
+      }
+    ]
+  }
+}

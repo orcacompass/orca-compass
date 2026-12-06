@@ -1,0 +1,79 @@
+{
+  "uid": "us-ach:state.funds-available",
+  "id": "state.funds-available",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Funds available to the side that received them",
+  "summary": "The money can be used. On a credit to a Receiver the receiving bank has to let it be withdrawn by the deadline for the kind of entry and the window it arrived in, and nothing stops the bank releasing it sooner. Nacha's FAQ on faster funds availability gives a Same Day credit a later deadline when the receiving bank is east of the Atlantic time zone and west of the International Date Line: 9:00 a.m. its local time on the banking day after settlement. It also lets a bank on Atlantic time use Eastern time for the usual deadlines. On a debit the originating side has its credit from the settlement date, although a Reserve Bank may hold back its use where it doubts the sending bank's account will cover a return. Available is still not safe: a bank's published return-code guide (CBS Bank, Quick Reference Guide) gives most returns a window of 2 banking days after settlement and an unauthorised consumer debit 60 calendar days, so money can be spent and then taken back.",
+  "terminal": false,
+  "money_moved": "yes",
+  "visible_as": "the Receiver can withdraw a credit; on a debit the originating side has the proceeds on its own account",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "us-ach:state.returned"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.hours-when-the-receiver-can-use-the-money"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.hours-same-day-credit-funds-availability"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.hours-one-geographic-exception-to-that-availability"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.settlement-credit-given-for-a-debit-is-not-the-same-as",
+      "note": "the debit side of the same condition"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.finality-the-practical-window-returns-run-in-days-not",
+      "note": "why this state is not terminal"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened when it was first drafted. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] Three availability Rules cover a credit to the Receiver and one settlement Rule covers the originating side of a debit. Orca reads them as one condition, the value being usable by whoever received it; no source groups them. The 2 banking day and 60 calendar day return windows in the summary come from the CBS Bank ACH Return Reason Codes quick reference guide (cbsbank.com, codes with the 2 banking day and 60 calendar day markers, R10 among them), read 2026-10-21; that guide is not among this record's corroboration sources.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known.",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-funds-availability-non-same-day-credits",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the credit side for entries that are not Same Day: the receiving bank must make the credit withdrawable by a set morning time on the settlement date (rule effective 2026-09-18). Does not cover Same Day credits or the debit side."
+      },
+      {
+        "source": "us-ach:src.nacha-providing-faster-funds-availability",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "FAQ section supports the Same Day credit deadlines by window, the allowance for an Atlantic time bank to use Eastern time, and the later next banking day 9:00 a.m. deadline for a receiving bank east of the Atlantic zone and west of the International Date Line. Does not address the debit side or return windows."
+      },
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Paragraph 11.1(a) supports the debit side: the originating side's credit is usable from the settlement date, and a Reserve Bank may refuse its use where it doubts the sending bank's settlement account will cover a chargeback or return."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Opening notes and the R10 row support the final claim: most returns have a 2 banking day deadline counted from the original settlement date and an unauthorised consumer debit return has 60 calendar days. Supports nothing on availability."
+      }
+    ]
+  }
+}

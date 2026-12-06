@@ -1,0 +1,94 @@
+{
+  "uid": "nct-inst:messages",
+  "id": "messages",
+  "rail": "nct-inst",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which messages carry an NCT Inst payment and its exceptions, and whose rules govern them?",
+  "statement": "NCT Inst runs on ISO 20022 XML in its 2019 message versions. Between PSPs the NPC's Inter-PSP Implementation Guidelines are binding: the payment is a pacs.008, the instant answer a pacs.002, a Recall or RFRO a camt.056, a refusal a camt.029, money going back a pacs.004, and a status enquiry a pacs.028. The customer-facing formats are only recommended. The reason codes inside these messages come from the NPC's own guidance for NCT Inst, not from the settlement operators, which keep separate error code lists. The two central bank services document versions differently: the Riksbank's RIX-INST Instructions name the same versions as the guidelines (pacs.008.001.08, pacs.002.001.10, pacs.004.001.09, camt.056.001.08) while warning that RIX-INST messages may differ in content or version from the Eurosystem's TIPS, and Danmarks Nationalbank's TARGET DKK appendices list the message types processed on TIPS accounts without giving versions. Each adds its own validation and error codes.",
+  "rules": [
+    "nct-inst:rule.messages-binding-between-banks-optional-towards-customers",
+    "nct-inst:rule.messages-the-message-set",
+    "nct-inst:rule.messages-how-a-payment-identifies-itself-as-nct-inst",
+    "nct-inst:rule.messages-nordic-features-in-the-payload",
+    "nct-inst:rule.messages-a-format-change-with-a-date",
+    "nct-inst:rule.messages-reason-codes-come-from-the-npc-guidance",
+    "nct-inst:rule.messages-sek-same-versions-own-header-and-own-errors",
+    "nct-inst:rule.messages-dkk-validate-what-you-receive"
+  ],
+  "exceptions": [
+    "DKK: under an NPC waiver recorded in a Finans Danmark note of 2025-03-10, TIPS DKK was allowed to fall short of the scheme on recall answers: a DKK recall answered with ARDT or NOOR was rejected, until Danmarks Nationalbank brings TIPS DKK into line with the rulebook. [Unverified: whether the waiver still applies.] (Finans Danmark AOS note, 2025-03-10)",
+    "NOK: no NOK settlement service exists, so no operator message rules for NOK exist yet (Norges Bank, Financial Infrastructure 2026, 2026-06-10).",
+    "SEK: RIX-INST's ELKT Model for cross-currency payments uses its own header code .XCY and its own validation, and recalls in that model are not supported; it is not an NCT Inst route (RIX-INST Instructions June 2026, sections 14.2 and 15.1).",
+    "Communities may add ISO 20022 elements as Additional Optional Services; a receiving PSP that is not in the community may disregard them, or may reject the message (NPC012-01 2025 v1.2, section 1.2).",
+    "The two NPC texts do not list quite the same reject codes. The Inter-PSP guidelines give their pacs.002 reject codes as examples and include DS24 and RR09, which the reason code guidance v3.2 does not describe (NPC012-01 2025 v1.2, section 2.2.2; NPC020-01 v3.2, section 3). Which list bounds the codes a Participant may use is not settled by either text. [Unverified]"
+  ],
+  "applies_to": "the inter-PSP ISO 20022 messages for NCT Inst payments in SEK, DKK or NOK and their R-transactions, and the settlement operators' message handling for SEK and DKK",
+  "caveat": "Three code lists can appear on the same wire: the NCT Inst reason codes, the settlement operator's own error codes, and any product-level codes a bank's app shows. A code seen in a RIX-INST or TIPS rejection is not necessarily an NCT Inst reason code.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "nct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "NPC012-01 NCT Inst Inter-PSP Implementation Guidelines 2025 v1.2 (issued and effective 2026-10-09), abstract, sections 0.1, 1, 1.2 to 1.7, 2.1.1, 2.2.2 and the table of contents 2.1 to 2.11. NPC010-01 NCT Inst Rulebook 2025 v1.2 (2026-10-09), sections 0.5.1, 2.7, 4.2.3 A, 4.3.2.1 to 4.3.2.3, 5.2. NPC020-01 v3.2 (2026-10-09), sections 1 and 3. NPC017-01 v3.3 (2026-10-09), sections 2.11 and 2.17. Sveriges Riksbank RIX-INST Instructions (June 2026), the introduction (page 10), sections 2.2, 14, 15, 22 and Annex 6. Danmarks Nationalbank Terms and Conditions for Accounts in TARGET DKK and Appendices (2026-06-15), Appendix list of message types processed on TIPS DCAs. Finans Danmark AOS note (2025-03-10). Wording history: restated 2026-10-10 under the cite-do-not-reproduce rule; revised 2026-10-11 (F40) after the V14 validator found the statement said the SEK and DKK services use the same message versions, which the RIX-INST Instructions show for SEK only: the statement now says what each operator's document gives. Exceptions 3 and 4 and the NPC sources are cited to the 2026-10-09 editions, whose cited sections were read on 2026-10-11, as were the RIX-INST Instructions and the TARGET DKK appendices. The record stays draft until a validator that did not write the wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "Inter-PSP IG and rulebook 2025 v1.1 took effect 2025-11-21. Version 1.2 of both, clarification paper 3.3 and reason code guidance 3.2 were issued and took effect on 2026-10-09; they change only the unstructured address end date, which the NPC's Scheme Management Committee withdrew on 2026-09-22 with no new date set. The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC012-01 Inter-PSP IG 2025 v1.2 (2026-10-09); NPC010-01 Rulebook 2025 v1.2 (2026-10-09); NPC020-01 v3.2 (2026-10-09); NPC017-01 v3.3 (2026-10-09); RIX-INST Instructions (June 2026); Danmarks Nationalbank Terms and Conditions and Appendices (2026-06-15)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Read in the archive of 2026-10-09: Inter-PSP IG NPC012-01 version 1.2 (introduction, coverage and AOS text, 2.1.1 to 2.5.1, 2.2.2 reject code table), rulebook NPC010-01 version 1.2 (0.5.1, 4.3.2.1 to 4.3.2.3, 5.2), reason code guidance NPC020-01 version 3.2, clarification paper NPC017-01 version 3.3 section 2.17. Supports: the 2019 message versions; the Inter-PSP guidelines being binding; the message map of pacs.008, pacs.002, camt.056 for Recall and RFRO, camt.029 for refusal, pacs.004 for money going back and pacs.028 for status enquiry; customer-side formats only recommended; reason codes set by the NPC guidance; community additions that a non-member receiving PSP may ignore or reject; and the reject code table in the guidelines holding DS24 and RR09 as examples, which the guidance rows do not describe. The edition and effective-date note on version 1.2 and the end date withdrawal is supported by the notices and version histories. Does not address the operator documents."
+      },
+      {
+        "source": "nct-inst:src.riksbank-rix-inst-instructions-2026-06",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Introduction page 10, 3.4, 14.2, 15.1, 22 and Annex 6 read. Supports: RIX-INST naming pacs.008.001.08, pacs.002.001.10, pacs.004.001.09 and camt.056.001.08 for the Standard Model, the warning that RIX-INST messages may differ in content or version from the Eurosystem TIPS messages, its own table of error codes, the ELKT Model using the .XCY header code with no recall support, and the Standard Model following NCT Inst."
+      },
+      {
+        "source": "nct-inst:src.nationalbanken-target-dkk-appendices-2026-06-15",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Appendix on message types and appendix on validation read. Supports: the TIPS account message types being listed by ISO message name without version numbers, and message validation and error codes being those of the TARGET services documents rather than the NCT Inst reason codes."
+      },
+      {
+        "source": "nct-inst:src.finans-danmark-aos-dupl-tech-2025-03-10",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Both pages read. Supports exception 1: the note of 10 March 2025 says TIPS DKK holds a waiver from the NPC and will reject recall handling that uses the codes ARDT and NOOR until aligned with the rulebook. The note says the camt.056 is rejected, where the record says the recall answer is rejected; the codes are answer codes, so the record reading is plausible but the note wording is loose. Whether the waiver still applies is marked Unverified in the record."
+      },
+      {
+        "source": "nct-inst:src.norges-bank-financial-infrastructure-2026",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "Web report read. Supports exception 2: Norges Bank is still working to establish a NOK instant payment settlement service (NBO INST) on the Eurosystem TIPS platform with a revised plan, so no live NOK operator service exists for it to publish message rules for. The page does not state in terms that none exists, which is the record reading of work in progress."
+      },
+      {
+        "source": "nct-inst:src.npc-news-launch-of-public-consultations-on-the-2027-rulebook",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v17-sonnet-5-5",
+        "notes": "News item read. Supports the effective note: the 2027 NCT and NCT Inst rulebooks enter into effect in November 2027, consultation open until 3 June 2026, and the item gives no publication date for them (the November 2026 date it names belongs to the One-Leg Out rulebook)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "uid": "uk-chaps:settlement",
+  "id": "settlement",
+  "rail": "uk-chaps",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does CHAPS settle?",
+  "statement": "Each CHAPS payment settles on its own, gross and in real time, by debit and credit between the sending and receiving Direct Participants' accounts at the Bank of England in RTGS, so the receiver gets central bank money on the day the payment is sent; there is no deferred net settlement and so no settlement risk between Direct Participants. Only sterling is paid, for same-day value. The sender releases a payment once its own checks are done and is expected to settle promptly through the day; non-urgent payments can wait in the liquidity saving mechanism, which settles offsetting payments together. Each participant must hold enough in its accounts at the Bank to settle the day's CHAPS payments, the Bank lends intraday liquidity against high-quality collateral, and a shortfall below the Bank's minimum balance can become an event of default. The Bank may stop acting on a participant's account in default or to protect CHAPS and RTGS.",
+  "rules": [
+    "uk-chaps:rule.settlement-gross-payment-by-payment-in-central-bank-money",
+    "uk-chaps:rule.settlement-sterling-only-and-same-day-value",
+    "uk-chaps:rule.settlement-the-sender-releases-a-payment-after-its-own-checks",
+    "uk-chaps:rule.settlement-liquidity-saving-mechanism-queues-and-offsets",
+    "uk-chaps:rule.settlement-the-account-must-cover-the-days-chaps-settlement",
+    "uk-chaps:rule.settlement-the-bank-may-stop-acting-on-an-account",
+    "uk-chaps:rule.settlement-unsettled-payments-are-cancelled-at-day-end"
+  ],
+  "exceptions": [
+    "A payment still unsettled at the end of the day is cancelled and must be sent again on the next business day (PFMI 2023 key consideration 8.2; [Unverified] for the renewed RTGS service).",
+    "Internalised payments between two customers of one Direct Participant settle across that participant's books in commercial bank money, not in RTGS (RM 38.20).",
+    "When RTGS runs on MIRS the liquidity saving mechanism is unavailable and participants schedule payments themselves (RM 22.5)."
+  ],
+  "applies_to": "Sterling CHAPS payments between Direct Participants; indirect participants settle through their CHAPS Indirect Access Provider",
+  "caveat": "CHAPS and RTGS are different things: CHAPS is the payment system with a rulebook; RTGS is the Bank's ledger, which also settles Bacs, Faster Payments and other systems, most of them on a deferred net basis (compare uk-fps:settlement and uk-bacs:settlement). The intraday loans annex to the RTGS terms and the RTGS Service Description, which set the liquidity mechanics in detail, were not read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sa-sarie:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-chaps:finality"
+    }
+  ],
+  "basis": {
+    "sources": "CHAPS Reference Manual (30 June 2026) sections 1.4, 8.2, 22.5, 36.7, 36.8, 38.20 and glossary; RTGS Account Mandate Terms and Conditions (March 2026) and CHAPS settlement annex (April 2025); PFMI 2023 section 2 and Principles 7, 8 and 9; Bank of England CHAPS page; ISO 20022 Handbook section 6, read 2026-10-25. Every detail line is a Rule citing its own sections. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-30",
+    "effective_to": null,
+    "effective_note": "2026-06-30 is the date of the Reference Manual version read. Its change control register says that version changed only sections 33 to 35 and three glossary terms, so the wording of the provisions cited here is older; the register does not date each section, so when each first applied is [Unverified]. The RTGS terms read are the March 2026 edition; the CHAPS settlement annex is the April 2025 edition. Neither gives a day. The self-assessment describes the service as at 31 October 2023, before the renewed RTGS service the Reference Manual was aligned to in April 2025 (change control register, row effective 28/04/25).",
+    "source_edition": "CHAPS Reference Manual, version 30 June 2026 (DocID E#00094); RTGS Account Mandate Terms and Conditions, March 2026 (DocID E#00030), with the CHAPS settlement Annex, April 2025 (DocID E#0021); Bank of England self-assessment of the RTGS and CHAPS services against the PFMI 2023, as at 31 October 2023, published September 2024 (web page last updated 27 January 2025); Bank of England CHAPS web page, last updated 17 August 2026; Bank of England ISO 20022 Handbook web page, last updated 24 October 2024; all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Sections 1.4, 8.2(c) and (d), 22.5, 36.7, 36.8, 38.20 and the glossary (RTGS, LSM, MIRS) support gross real-time settlement in central bank money, sterling-only same-day value, release to RTGS after the participant's own checks, the general expectation to settle promptly, loss of the queuing mechanism when MIRS is active, and internalised payments settling outside RTGS."
+      },
+      {
+        "source": "uk-chaps:src.boe-rtgs-account-mandate-terms-and-conditions-2026-03",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Clause 1 (Minimum Balance), clauses 6.1(a), 8.1, 9.1, 9.2 and 9.4 and the CHAPS settlement annex 2.1, 2.3, 3.2, 4.1 and 6.1 support the settlement liquidity group, sterling-only rights on those accounts, the duty to hold enough for the day's CHAPS settlement, a shortfall below the minimum becoming an event of default on a default notice, and the Bank's power to stop acting on an account."
+      },
+      {
+        "source": "uk-chaps:src.boe-rtgs-chaps-pfmi-self-assessment-2023",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Principle 7 and key considerations 7.1, 8.2 and 9.1 support the queuing mechanism (started April 2013, matching queued non-urgent payments, parameters set by participants), same-day settlement, automatic cancellation of unsettled payments with next-day resubmission as described at 31 October 2023 (the record marks the renewed service as unverified), intraday liquidity against high-quality collateral, and RTGS as the ledger settling other systems, most of them net."
+      },
+      {
+        "source": "uk-chaps:src.boe-chaps-web-page",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "The how CHAPS works and benefits sections support gross same-day settlement and the elimination of settlement risk between direct participants at the cost of a greater liquidity need."
+      }
+    ]
+  }
+}

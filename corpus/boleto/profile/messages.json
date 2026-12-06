@@ -1,0 +1,81 @@
+{
+  "uid": "boleto:messages",
+  "id": "messages",
+  "rail": "boleto",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages and files carry a boleto?",
+  "statement": "Three layers. Between a company and its bank, Febraban's CNAB240 files register titles and report payments, write-offs and rejections, and the slip carries a barcode and typed line to a specification traced to the BCB. Every boleto is registered in the central database Núclea runs before it is presented, and between institutions the registration prevails over the slip. Between institutions, a boleto of R$250,000.00 or more moves in a dedicated STR message; a smaller one moves in SILOC files of write-offs and returns of write-offs, or by STR if the receiving institution chooses. The SILOC rulebook places the layouts of those files in a boleto clearing module manual, which Orca did not find among Núclea's public documents when it looked on 2026-09-20. Núclea does publish the SILOC layouts manual, but it covers only the participant relation file and the message that reports a participant's multilateral result. A boleto may also carry a Pix QR code.",
+  "rules": [
+    "boleto:rule.minimum-content",
+    "boleto:rule.central-database-registration",
+    "boleto:rule.barcode-standard",
+    "boleto:rule.company-bank-file-standard",
+    "boleto:rule.str-route-large-boletos",
+    "boleto:rule.siloc-file-exchange",
+    "boleto:rule.pix-qr-on-boleto"
+  ],
+  "exceptions": [
+    "The STR message code used for boletos was not identified [Unverified]."
+  ],
+  "applies_to": "The boleto de pagamento in Brazil, in reais: common and dynamic cobrança boletos, proposal boletos and deposit boletos, among institutions authorised by the BCB",
+  "caveat": "CNAB240 codes are bank-to-client file codes, not interbank reason codes.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Res. BCB 443 arts. 3, 7, 10 and 16; 2021 convention arts. 2, 5, 11, 14, 17 and 72; CNAB240 v11.0 1.1, 3.2.1, C010, C047, G063, segment Y-04 and 5.2; Núclea SILOC page and PFMI report v4; read 2026-09-19. Núclea SILOC operating rulebook, edition 02.01.2026, arts. 1, 2 and 9, and SILOC layouts manual version 9.0, read 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-02-03",
+    "effective_to": null,
+    "effective_note": "Redrafted 2026-09-20 to say what the SILOC files carry and which of Núclea's layout manuals are public, from its SILOC operating rulebook version 4.0 of 2026-01-02 and its SILOC layouts manual version 9.0. The date stays the day Res. BCB 443 entered into force (art. 26); lines from the 2021 convention, CNAB240 and Núclea carry their own dates in their Rules.",
+    "source_edition": "Res. BCB 443 consolidated version 3.0 and IN BCB 611; the 2021 Convenção da Cobrança; CNAB240 version 11.0 (preliminary); Febraban's Nova Plataforma de Boletos page; Núclea's SILOC page and PFMI report version 4; all read 2026-09-19; Regulamento Operacional do SILOC version 4.0 of 02.01.2026 and Manual de Leiautes do SILOC version 9.0 of 2026-02-27, read 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.nuclea-siloc-manual-leiautes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Reread 2026-10-21 (version 9.0, file matches the recorded SHA-256). Supports the record statement that the published SILOC layouts manual covers only the participant relation file and the multilateral result message, and no boleto transaction layout."
+      },
+      {
+        "source": "boleto:src.bcb-resolucao-443",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Consolidated text reread 2026-10-21. Art. 16 item I supports a boleto at or above the reference value of R,000.00 moving in a specific STR service catalog message, and item II supports a smaller one going through a netting system or by STR at the receiving institution choice. Art. 3 item VIII and par. 2 support the central database as part of the arrangement used to register and look up boletos."
+      },
+      {
+        "source": "boleto:src.convencao-cobranca-2021",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Reread 2026-10-21. Art. 11 par. 1 and par. 2 support registration of each boleto in the central database before presentment (art. 12 puts an unregistered payment document outside the convention). Art. 17 par. 1 supports the registered conditions prevailing between institutions over the slip, except while the lookup system is unavailable. Art. 14 supports the printed barcode and typed line carrying the same data."
+      },
+      {
+        "source": "boleto:src.febraban-cnab240-v11-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Reread 2026-10-21 (file matches the recorded SHA-256). The 3.2.1 events table (p. 66) supports the company-to-bank layer: files that register titles and report payment, write-off and rejection. G063 (p. 208) supports the barcode specification traced to a BCB circular. Field C010, segment Y-04 (p. 74) and the C044 and C047 code lists support a boleto carrying a Pix QR code."
+      },
+      {
+        "source": "boleto:src.nuclea-siloc-regulamento",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 in the live version 5.0 and the recorded version 4.0, same on these points. Art. 9 item 1 supports SILOC boleto cycles carrying write-offs from receiving institutions and returns of write-offs from destination institutions, which build the files to be settled. Art. 1, the definition of correlated documents, names a layouts manual for the boleto clearing module, supporting where the record places the boleto file layouts; the record dated observation that Orca did not find that manual among public documents is its own and is not a statement of this rulebook."
+      },
+      {
+        "source": "boleto:src.nuclea-pfmi-report-v4",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page 5, business structure item 6, supports that Nuclea operates the central database of boletos and calls it the Plataforma Centralizada de Recebiveis. File matches the recorded SHA-256, read 2026-10-21."
+      }
+    ]
+  }
+}

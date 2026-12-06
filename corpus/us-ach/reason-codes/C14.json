@@ -1,0 +1,94 @@
+{
+  "uid": "us-ach:C14",
+  "id": "C14",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Incorrect SEC code for outbound international payment",
+  "group": "technical",
+  "summary": "A Gateway has found that a domestic entry is really an international payment and asks that future entries be sent as IAT, which carries the data the Gateway needs for OFAC screening.",
+  "triggers": [
+    "A CCD or PPD entry posted to a Receiver who has told the RDFI to forward the funds to an account in another country"
+  ],
+  "actions": [
+    "Send future entries to this Receiver as IAT",
+    "Update the stored data before the next entry, within the time the linked Rule gives"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing to retry: the entry was handled and no money came back. Do not resend it. Send later entries to this account with the corrected data."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.ccd",
+      "us-ach:txn.ppd"
+    ],
+    "excludes": [],
+    "text": "CCD and PPD entries that turn out to be outbound international"
+  },
+  "caveat": "Only a Gateway may use C14. IAT coding rules belong to the IAT records.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-originator-applies-the-change"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cor",
+      "note": "The code travels in a COR entry."
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.ccd"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.ppd"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:txn.iat"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Jefferson Bank Obligations of Originators (March 2022) and Modern Treasury documentation, read 2026-09-19. Nacha Operating Rules (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2013-03-15",
+    "effective_to": null,
+    "effective_note": "Jefferson Bank's guide gives C14 an effective date of 2013-03-15.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Notifications of Change table (C14 row) read. Supports that C14 concerns a CCD or PPD entry posted to a Receiver whose standing instruction forwards the funds to an account abroad, that future entries are requested as IAT with the data the Gateway needs for OFAC compliance, and that only a Gateway may use the code. Does not address the effective date."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "NOC reason codes section (C14 entry) read. Supports the effective date of 2013-03-15, that a Gateway identified an outbound international payment and asks for future entries as IAT, and that only a Gateway uses the code. Does not address the CCD and PPD scope or the standing instruction trigger."
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "uid": "us-ach:R46",
+  "id": "R46",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Invalid representative payee indicator",
+  "group": "enrollment",
+  "summary": "The representative payee indicator in the ENR addenda is missing or does not agree with the agency's records.",
+  "triggers": [
+    "Indicator left blank. The Green Book shows 0 for no representative payee and 1 for a representative payee",
+    "Indicator set to 0 when the agency pays the benefit to a representative payee, or to 1 when it does not",
+    "An ENR for a representative payee sent to an agency that does not take them. The Green Book says VA and OPM do not allow ENR enrollments for representative payees; which code those agencies return is [Unverified]"
+  ],
+  "actions": [
+    "Check how the benefit payment is styled. A payee styled as one person for another indicates a representative payee",
+    "Confirm the account is titled to show the representative payee's fiduciary role before enrolling",
+    "For VA and OPM representative payees, enroll by another method",
+    "Send a corrected ENR, or enroll another way, and tell the customer the enrollment did not take effect"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend unchanged. Correct the representative payee indicator, then send a new ENR, or enroll another way."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.enr"
+    ],
+    "excludes": [],
+    "text": "ENR (automated enrollment) entries only"
+  },
+  "caveat": "An ENR is a zero-dollar enrollment entry that a financial institution sends to a federal benefit agency for its customer, so the reader of this return is that institution, not a business originator. No money moved and no return rate is affected. An ENR that fails the ACH Operator's own edits is rejected with an operator code and never reaches the agency. No public source consulted gives the agency a deadline for this return. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.federal-government-agency"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-enr-agency"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.enr"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R14"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R40"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions for ENR entries (not consulted). Bureau of the Fiscal Service, Green Book: A Guide to Federal Government ACH Payments, chapter 1, section F, Return Reason Codes and ENR Addenda Record (https://tfx.treasury.gov/system/files/2025-03/greenbook-chapter1.pdf, public_primary for federal ENR practice, not the Nacha rulebook). CBS Bank, Quick Reference Guide: ACH Return Reason Codes and Time Frames (https://www.cbsbank.com/wp-content/uploads/2025/03/ACH-Return-Reason-Codes.pdf, secondary), section on codes used by federal government agencies returning ENR entries. BMO ACH Return Reason Codes guide, May 2025 (secondary), which lists the ENR codes with no timeframe. Group is enrollment per Orca's US ACH rail brief (the rail's unpublished planning brief). counts_toward is empty by inference: an ENR carries no dollar amount and is not a debit, and the return rates measure debit returns.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

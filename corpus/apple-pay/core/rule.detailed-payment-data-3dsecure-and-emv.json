@@ -1,0 +1,47 @@
+{
+  "uid": "apple-pay:rule.detailed-payment-data-3dsecure-and-emv",
+  "id": "rule.detailed-payment-data-3dsecure-and-emv",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "The two detailed payment data forms, 3D Secure and EMV",
+  "statement": "Where the payment data type is 3DSecure, the detailed payment data holds an online payment cryptogram as 3D Secure defines it, and optionally an ECI indicator. Where it is EMV, the detailed payment data holds the EMV payment structure as base64, which is output from the Secure Element, and for RSA_v1 only an encrypted PIN, encrypted under the bank's key.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "detailed payment data keys (3D Secure); detailed payment data keys (EMV)"
+    },
+    {
+      "type": "applies_to",
+      "to": "apple-pay:txn.in-app-and-web"
+    },
+    {
+      "type": "applies_to",
+      "to": "apple-pay:txn.in-store-contactless"
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, read in full 2026-09-20. Which channel produces which form is not stated on the page; the pairing of EMV with an in-store tap is not asserted here [Unverified].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The reference carries no date or version, so when this text took effect cannot be given [Unverified].",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read the 3D Secure and EMV detailed payment data key tables, saved page data of 2026-09-20. Supports: for the 3DSecure type an online payment cryptogram as 3D Secure defines it and an optional ECI indicator; for the EMV type the Secure Element's EMV structure as base64 and, for RSA_v1 only, a PIN encrypted under the bank's key. The page does not say which channel yields which form, as the record notes."
+      }
+    ]
+  }
+}

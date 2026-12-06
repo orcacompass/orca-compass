@@ -1,0 +1,72 @@
+{
+  "uid": "paypal:hours",
+  "id": "hours",
+  "rail": "paypal",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When does PayPal process payments, and which days count?",
+  "statement": "The US agreement sets no operating hours or cut-off for PayPal-to-PayPal payments; the service runs online and the agreement promises no time for completing a payment. What the agreement does fix is the Business Day: Monday to Friday, less ten named US holidays, and most consumer deadlines are counted in Business Days. Timing that depends on the funding rail, such as e-check clearing, is stated in Business Days too. The UK and Irish agreements add an execution rule with a 4 pm cut-off.",
+  "rules": [
+    "paypal:rule.hours-no-service-window",
+    "paypal:rule.hours-business-day",
+    "paypal:rule.hours-deadlines-counted-in-business-days",
+    "paypal:rule.hours-e-check",
+    "paypal:rule.hours-seller-completion"
+  ],
+  "exceptions": [
+    "UK and Irish accounts: a payment leaves the payer's account within the Business Day after PayPal receives a complete instruction, or within two Business Days if the instruction arrives on a day that is not a Business Day or after 4 pm (Irish local time in the Irish agreement); a later execution date can be requested (PayPal User Agreement (UK), PayPal UK Ltd, 2026-07-15, and (Ireland), 2026-01-22, How long will my payment take?).",
+    "The UK and Irish agreements use Business Days for their own deadlines but their definitions of Business Day were not compared with the US one.",
+    "[Inference: card and bank funding legs follow the operating days of their own rails; no source read states it.]",
+    "Agreements for regions other than the US, the UK and Ireland were not read."
+  ],
+  "applies_to": "PayPal accounts under the US User Agreement; UK and Irish accounts as noted in exceptions",
+  "caveat": "No clock time for PayPal-to-PayPal payments appears in the US agreement; do not infer a 24/7 settlement guarantee from the absence of hours.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "paypal:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:recall"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19 with a plain fetch: PayPal User Agreement (US), PayPal, Inc., last updated 2026-09-14 (https://www.paypal.com/us/legalhub/paypal/useragreement-full), read in full, sections Business Days, Automatic payments, E-check, In case of Errors or questions about your electronic transfers, Communications Between You and Us, How to purchase something or make a donation, No warranty; PayPal User Agreement (UK), PayPal UK Ltd, 2026-07-15, and PayPal User Agreement (Ireland), 2026-01-22, section How long will my payment take?. Nothing is quoted. Medium because the central point, that no service hours exist, is an absence read across a long agreement. Restated 2026-10-07 under the cite-do-not-reproduce rule: the detail lines No service window, E-check and Seller completion tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Dated from the US User Agreement edition read (last updated 2026-09-14). The UK agreement read was last updated 2026-07-15 and the Ireland agreement 2026-01-22. The US Policy Updates page (last updated 2026-08-06) listed no notice with a later effective date on 2026-09-19.",
+    "source_edition": "PayPal User Agreement (US) 2026-09-14; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Read against the whole record. The Business Days definition supports the weekday basis, the ten named holidays and the weekend shift; the sections on automatic payments, e-check, errors and pending orders support the three day stop notice, the Business Day counting of consumer deadlines, the four to seven Business Day e-check time and the 30 day cap on a seller completing an order. No operating hours or cut-off for PayPal-to-PayPal payments appear anywhere in the agreement, and it makes no commitment on completion time; its notice on cancelling a payment says only that most payments are received within seconds, which is not a promise. The marked inference about card and bank funding legs is honest: the agreement says nothing on it."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-uk-2026-07-15",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "How long will my payment take? supports the UK half of exception 1: the payment leaves the payer's account within the Business Day after a complete instruction, within two Business Days if the instruction comes on a non Business Day or after 4 pm, and a later date can be requested. The statement's remark that the UK and Irish agreements add a 4 pm execution rule holds for the UK. The comparison of Business Day definitions is stated in the record as not done, so nothing is claimed there."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-ireland-2026-01-22",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "How long will my payment take? supports the Irish half of exception 1: the same one Business Day and two Business Day timing, with the 4 pm cut-off counted in Irish local time, and a later requested date. Nothing else in the record rests on this agreement."
+      }
+    ]
+  }
+}

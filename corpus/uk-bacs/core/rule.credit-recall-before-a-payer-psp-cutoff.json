@@ -1,0 +1,101 @@
+{
+  "uid": "uk-bacs:rule.credit-recall-before-a-payer-psp-cutoff",
+  "id": "rule.credit-recall-before-a-payer-psp-cutoff",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A Direct Credit can be recalled if the payer's PSP is asked before a cut-off",
+  "statement": "To stop a Direct Credit, the payer goes to the PSP that holds their account at least one working day before the credit date. That PSP contacts the beneficiary's PSP, and the contact is the recall. The payer should check their statement and gets the money back in a few days. Once the deadline has passed the payer may have to approach the payee directly, but should ask their own PSP first.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-faqs",
+      "section": "Bacs Direct Credit, how do I stop a Bacs Direct Credit payment"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-little-guide-direct-credit",
+      "section": "page 5"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Recalling PSP"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.payer"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.sponsoring-psp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.receiving-psp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.credit-recall"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-credit"
+    },
+    {
+      "type": "counted_on",
+      "to": "uk-bacs:cal.bacs-processing-days"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs FAQs; Little Bacs guide to Bacs Direct Credit page 5 (2021 vintage); Bacs glossary. All read 2026-10-16. The guide speaks of a specific cut-off time without giving it; the FAQ gives the working day rule.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk FAQs page (live page, undated); The Little Bacs guide to Bacs Direct Credit (document code LBDC/GH/0321/K, March 2021 by its code); the bacs.co.uk glossary (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The Direct Credit answer on stopping a payment supports every point in the record's order: the payer contacts the PSP holding their account no later than one working day before the credit date; that PSP contacts the beneficiary PSP, which is the recall; the payer should check the statement and expects the account to be re-credited within a few days; and after the deadline the payer may have to approach the beneficiary directly but should check with their PSP first. The page is live and undated."
+      },
+      {
+        "source": "uk-bacs:src.bacs-little-guide-direct-credit",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Page 5 (document code of March 2021) supports the record's premise that a payment can be recalled after submission if the originator's PSP is told before a specific cut-off time, a time the guide does not state. It gives no working day rule, refund timing or after-deadline advice."
+      },
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The entry for the recalling PSP supports only the record's use of the term: the PSP that recalls a Bacs Direct Credit payment. It gives no timing and does not describe the payer's steps."
+      },
+      {
+        "source": "uk-bacs:src.stripe-bacs-recall-requests-stripe-com",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "A payments provider's guide, read live and undated but citing 2024 volumes, supports from an independent host the record's sequence: the payer's bank starts the recall and routes it to the recipient's bank, the deadline falls on the business day before the payment is due to settle, funds usually return within a few business days, and after the deadline the recipient must agree to return the money. It names a noon cut-off that the Pay.UK pages do not, and it does not say to ask the payer's own PSP first."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "recall",
+  "parameters": {
+    "time_window": {
+      "count": 1,
+      "unit": "business_day",
+      "from": "settlement_date",
+      "actor": "uk-bacs:role.payer",
+      "text": "contact the PSP no later than one working day before the payment is due to be credited"
+    }
+  }
+}

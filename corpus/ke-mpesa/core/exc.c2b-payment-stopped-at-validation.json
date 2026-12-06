@@ -1,0 +1,51 @@
+{
+  "uid": "ke-mpesa:exc.c2b-payment-stopped-at-validation",
+  "id": "exc.c2b-payment-stopped-at-validation",
+  "rail": "ke-mpesa",
+  "class": "Exception",
+  "name": "Customer payment stopped at the organisation's validation step",
+  "summary": "When an organisation has external validation switched on, M-Pesa asks it about each incoming Paybill or Till payment before completing it. The organisation stops the payment by answering with one of the rejection codes C2B00011 to C2B00016 instead of 0; if M-Pesa cannot reach it or gets no answer in about eight seconds, M-Pesa applies the default the organisation registered, and a default of Cancelled stops the payment as well (C2B How It Works; Response Codes; ResponseType parameter). With a default of Completed, or no URLs registered, the payment completes as usual (C2B How It Works steps 6 and 7). These codes run the other way from a ResultCode: the organisation sends them to M-Pesa, which then cancels the payment.",
+  "money_moves": false,
+  "outcome": "M-Pesa cancels the payment and the customer is shown a message suited to the rejection code; nothing leaves the customer's wallet [Inference: the page says the transaction is cancelled, not that a debit is reversed].",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-c2b",
+      "section": "How It Works; Request Parameter Definition, ResponseType; Response Codes, Validation Response and Result Codes"
+    },
+    {
+      "type": "initiated_by",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "decided_by",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.decision-points-the-organisation-validates-c2b-payments"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja C2B page, How It Works; Request Parameter Definition, ResponseType; Response Codes, Validation Response and Result Codes, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Customer To Business (C2B) page (undated, unversioned; page text SHA-256 6d4ef7137a573c787d23d0cd1fe85c3545d46160c4336e11ea220d2dd8c669cc, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-c2b",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "How It Works supports validation when enabled, the default action when the organisation cannot be reached in about eight seconds, and completion when no URLs are registered. Response Codes and the ResponseType parameter support rejection with C2B00011 to C2B00016 and the more fitting customer message. The page speaks of rejecting, and the record reads this as the payment being cancelled; the record marks the point that nothing leaves the wallet as an inference."
+      }
+    ]
+  }
+}

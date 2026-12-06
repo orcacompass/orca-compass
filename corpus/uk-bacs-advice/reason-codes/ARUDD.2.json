@@ -1,0 +1,142 @@
+{
+  "uid": "uk-bacs-advice:ARUDD.2",
+  "id": "ARUDD.2",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Payer deceased",
+  "group": "account",
+  "summary": "The payer has died, so the collection is returned and the instruction is over.",
+  "triggers": [
+    "The paying PSP learned of the payer's death before the collection"
+  ],
+  "actions": [
+    "Service user: collect the ARUDD report and act on it at once; Pay.UK's guide says these reports should be actioned immediately and gives no three working day limit for them.",
+    "Service user: stop collections and close the arrangement"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No retry."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a Direct Debit collection that the paying PSP returned unpaid, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.returned-unpaid",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "ARUDD reason code 2"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "ARUDD reason code 2"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-arudd-reason-codes",
+          "section": "ARUDD reason code 2"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-arudd",
+          "section": "ARUDD reason code 2"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-codes-guide-2021",
+          "section": "ARUDD reason code 2"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Return of Unpaid Direct Debits; Unpaid Direct Debit reason codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Return of Unpaid Direct Debits; Unpaid Direct Debit reason codes"
+        }
+      ],
+      "note": "[Inference] the Pay.UK glossary entries for ARUDD and unpaid Direct Debit reason codes has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any ARUDD code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unpaid-direct-debit-returns-through-arudd"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.arudd-and-arucs-reports-one-to-two-working-days-after-payment-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.reports-should-be-actioned-immediately"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ADDACS.2"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:AUDDIS.2"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ARUDD reason codes guide (posted 28 September 2022); Access PaySuite's help centre ARUDD report article; Access PaySuite's 2021 Bacs reporting and codes PDF. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ARUDD reason codes guide (posted 28 September 2022); Access PaySuite's help centre ARUDD report article; Access PaySuite's 2021 Bacs reporting and codes PDF. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The ARUDD table on Acquired's Bacs Reason Codes page lists code 2 with a meaning that matches the record: the payer has died, so the collection is returned and the arrangement ends. Its circumstance wording describes an attempt to create a DDI on a deceased person's account, which fits AUDDIS better than ARUDD; the label supports the record."
+      },
+      {
+        "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Numeral's Bacs reason codes table lists code 2 under ARUDD with a label that matches the record's meaning (the payer has died, so the collection is returned and the arrangement ends). The row gives a label only, so it supports the meaning and group but not the circumstances, handling or retry guidance."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-arudd-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Access PaySuite's ARUDD reason codes guide lists code 2 with a meaning that matches the record: the payer has died, so the collection is returned and the arrangement ends. Its handling note agrees: stop all future collections."
+      },
+      {
+        "source": "uk-bacs-advice:src.the-little-bacs-book-version-2-july-2024",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Page 12 of The Little Bacs Book (version 2, July 2024) supports the action line: ARUDD reports should be actioned immediately, and its checklist gives the three working day limit for ADDACS and AWACS advices only, not for ARUDD."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

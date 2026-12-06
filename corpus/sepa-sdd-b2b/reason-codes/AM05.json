@@ -1,0 +1,128 @@
+{
+  "uid": "sepa-sdd-b2b:AM05",
+  "id": "AM05",
+  "rail": "sepa-sdd-b2b",
+  "class": "ReasonCode",
+  "name": "Duplicate collection",
+  "group": "administrative",
+  "summary": "The CSM or the debtor PSP believes an identical collection was sent or processed very recently. As a reversal, the creditor side uses it to pay back a collection it sent twice.",
+  "triggers": [
+    "A technical fault at the creditor or creditor PSP resubmitted a file or collection",
+    "A human error on the creditor side entered the same collection twice"
+  ],
+  "actions": [
+    "Check whether the collection really was duplicated before doing anything else",
+    "If a duplicate settled and was not rejected or returned, pay it back with a reversal inside the reversal window",
+    "If a debtor PSP opens an inquiry about a duplicate after the return window, answer through the creditor PSP within the Annex VI timelines (EPC222-07 2025 v1.1 Annex VI, steps 3 and 4)",
+    "If it was not a duplicate, take it up with the creditor PSP before sending anything again [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the same collection. If it was wrongly flagged as a duplicate, agree the next step with the creditor PSP first [Inference]."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD B2B"
+  },
+  "caveat": "The rulebook's inquiry annex gives debtor PSPs a working test: a collection with the same amount and Due Date as another is strongly presumed a duplicate, and the same amount with very close Due Dates may be one (EPC222-07 2025 v1.1 Annex VI, section 2.1). There is no scheme refund in B2B, but a debtor may claim a duplicate back from its debtor PSP under Article 89 of the Payment Services Directive, and the debtor PSP may then use the inquiry procedure to seek reimbursement from the creditor PSP (Annex VI). Creditor errors in the amount or Due Date count as authorised collections, which B2B does not refund (Annex VI, section 2.1). A reversal must be for the full amount; partial reversals are not allowed (section 4.8.54, AT-R042).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.return"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.reversal"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.csm-or-debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.creditor-or-creditor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.reject-before-settlement-csm-or-debtor-psp",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.4 and 4.6.4 PT-04.06 and PT-04.08, with section 4.8.37 AT-R002"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.return-settled-within-3-inter-psp-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.2, 4.3.2, 4.3.4 and 4.6.4 PT-04.09 and PT-04.10"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.reversal-from-settlement-to-d-plus-5",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.3.4, 4.4 and 4.6.5 PT-05.01 to PT-05.03"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:MS03"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for AM05 (R-transaction types, use cases, root causes, suggested creditor action); EPC222-07 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC222-07 2025 v1.1 sections 4.2, 4.3.2, 4.3.4, 4.6.4 PT-04.09 and PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+3 Inter-PSP Business Days); EPC222-07 2025 v1.1 sections 4.3.4, 4.4, 4.6.5 PT-05.01 to PT-05.03 and 4.8.53 AT-R041 (reversal: Creditor or Creditor PSP, D to D+5 Inter-PSP Business Days); EPC222-07 2025 v1.1 section 4.8.54 AT-R042 (no partial reversal); EPC222-07 2025 v1.1 Annex VI sections 2.1 and 3 (duplicate presumption, inquiry procedure).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC222-07 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD B2B rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC222-07 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD B2B rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC222-07 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the code name, B2B scope, and that AM05 covers Reject, Return and Reversal (EPC173-14 v8.0 section 3). Confirms the reject window: before Inter-PSP Settlement on the Due Date, sent by the Debtor PSP or the CSM (EPC222-07 2025 v1.1 sections 4.6.4 PT-04.06 and PT-04.08, section 4.8.39 AT-R004). Confirms the return window: D+3 Inter-PSP Business Days, sent by the Debtor PSP (sections 4.6.4 PT-04.09 and PT-04.10). Confirms the reversal window: Settlement Date (D) to D+5 Inter-PSP Business Days counted end-to-end from the Creditor's instruction (PT-05.01) to the CSM forwarding to the Debtor PSP (PT-05.03), sent by the Creditor or Creditor PSP (sections 4.5.5 and 4.6.5 PT-05.01 through PT-05.03). Does not define what counts as an identical or recent collection."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Section 3 entry supports the meaning, the reject, return and reversal types and the creditor or creditor PSP technical or human error cause."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Sections 4.4, 4.6.5 PT-05.01 to PT-05.03, AT-R002, AT-R004, AT-R041 and AT-R042 support reject before settlement, return by D+3, reversal by the creditor or creditor PSP from settlement to D+5, duplicate entry as a reversal reason and full amount only. Annex VI sections 2.1 and 3 support the duplicate presumption test, the point that amount or due date errors by the creditor count as authorised and are not refunded, the debtor claim under Article 89 of the Payment Services Directive, and the inquiry timings."
+      }
+    ]
+  }
+}

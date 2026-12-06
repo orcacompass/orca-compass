@@ -1,0 +1,54 @@
+{
+  "uid": "paypal:rule.settlement-us-bank-funding",
+  "id": "rule.settlement-us-bank-funding",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "US bank funding",
+  "statement": "Paying from a US bank account means PayPal pulls the money electronically from that account. A rejection by the bank is not final: PayPal may try the same transfer twice more at most. The e-check option leaves the recipient waiting on the bank, typically 4 to 7 Business Days and longer for an account outside the US, because nothing is received until the bank transfer is processed. PayPal's developer guide uses the term ACH return for a US bank reversal.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-user-agreement-us-2026-09-14",
+      "section": "Bank account transfers; E-check"
+    },
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-developer-guide-disputes-overview",
+      "section": "types of external disputes (undated, read 2026-09-19)"
+    },
+    {
+      "type": "binds",
+      "to": "paypal:role.paypal"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of paypal:settlement by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to PayPal User Agreement (US), 2026-09-14, Bank account transfers; E-check; PayPal developer guide, Disputes Overview, types of external disputes (undated, read 2026-09-19). Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Split out of paypal:settlement by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "PayPal User Agreement (US) 2026-09-14; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22; developer guide as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Bank account transfers supports the electronic pull from the bank account and re-presentment of a rejected transfer up to two times; E-check supports the 4 to 7 Business Day wait, longer for a non-US bank account, and the recipient not receiving funds until the bank transfer is processed."
+      },
+      {
+        "source": "paypal:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Types of external disputes supports the guide's use of the term ACH return for a bank reversal; it does not limit the term to US accounts, so for a US bank reversal is a non-blocking scope phrase of the Rule."
+      }
+    ]
+  }
+}

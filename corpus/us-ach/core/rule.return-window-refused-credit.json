@@ -1,0 +1,56 @@
+{
+  "uid": "us-ach:rule.return-window-refused-credit",
+  "id": "rule.return-window-refused-credit",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Return window for a refused credit: 2 banking days from the refusal",
+  "statement": "When the Receiver refuses a credit, the RDFI has 2 banking days from receiving that refusal to return the entry.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 2,
+      "unit": "banking_day",
+      "from": "notice_of_refusal",
+      "text": "2 banking days after the RDFI receives the Receiver's notice of refusal"
+    }
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the return windows of us-ach:R23 by the 2026-09 Orca Core migration; the claim is theirs. No source has been checked for it.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "R23 note on page 1 and the R23 row of the table, read 2026-10-21. Supports the RDFI sending a refused credit back so the ODFI has it by opening of business on the second banking day after the RDFI receives the Receiver notice of refusal, which is a 2 banking day clock running from receipt of the refusal rather than from settlement."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "R23 row on page 3 read 2026-10-21. Supports the same 2 banking day clock counted from the RDFI receiving notice of refusal from its Receiver, with the return made available to the ODFI by opening of business on that second banking day."
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "uid": "uk-bacs:recall",
+  "id": "recall",
+  "rail": "uk-bacs",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a Bacs payment be stopped or recalled once submitted?",
+  "statement": "It depends on the scheme and the timing. To try to recall a Direct Credit the payer has to ask their own PSP at least one working day before the credit date; that PSP says whether it can act, and if it does it approaches the beneficiary's PSP, with the payer re-credited within a few days. The recall is a request, not an assured outcome. Bank grade users can send an automated recall, but only on input day, and the destination bank must pair it with the original so that neither is applied or both are. A debit cannot be recalled. Until 22:30 on input day a PSP can be asked to withdraw a whole file from the processing run, and a participant can reverse a processed item, usually on day two. A Direct Debit is stopped by the payer cancelling through their bank at any time, and Pay.UK advises doing so at least a full day before collection because a payment already in flight cannot be stopped.",
+  "rules": [
+    "uk-bacs:rule.credit-recall-before-a-payer-psp-cutoff",
+    "uk-bacs:rule.automated-recall-on-input-day-only",
+    "uk-bacs:rule.a-debit-cannot-be-recalled",
+    "uk-bacs:rule.reversal-is-a-participant-intervention",
+    "uk-bacs:rule.file-extraction-before-2230-on-input-day",
+    "uk-bacs:rule.payer-may-cancel-direct-debit-at-any-time"
+  ],
+  "exceptions": [
+    "After the recall deadline a payer who sent a Direct Credit in error may have to approach the payee, and should ask their own PSP first.",
+    "A payer's statutory right to revoke a Direct Debit order ends after the end of the business day before the debit; see the finality fact."
+  ],
+  "applies_to": "Bacs Direct Credit and Bacs Direct Debit in the United Kingdom, in sterling, among Pay.UK's direct participants and the indirect PSPs, bureaux and service users they carry",
+  "caveat": "Extraction, reversal, recall and return are four different things on this rail. Extraction takes a file or component out of the processing run (output reaches participants over input day, so the sources do not say extraction always precedes output); a reversal is a participant intervention on a processed item; a recall is a credit-only payer request; a return is the receiving side sending the item back after the fact. The public documents give no cut-off for a manual recall beyond the one working day before the credit date.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:recall"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs FAQs; Little Bacs guide to Bacs Direct Credit page 5; ISO 20022/Bacs Translation Guide sections 7.3.2 and 8.3.3; Bacs System Principles v18 section 6; directdebit.co.uk Guarantee and cancelling page. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 in Orca Core form from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when each provision first applied is [Unverified]; the dates given are the editions of the public documents that describe them.",
+    "source_edition": "the bacs.co.uk FAQs page (live page, undated); The Little Bacs guide to Bacs Direct Credit (document code LBDC/GH/0321/K, March 2021 by its code); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017); Bacs System Principles v18 (2 January 2026); the directdebit.co.uk Direct Debit Guarantee page (live page); the directdebit.co.uk cancelling a Direct Debit page (live page)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Two answers support the fact. The answer on stopping a Direct Credit supports the payer's request to their own PSP, the one working day lead before the credit date, the PSP's advising whether it can act, the approach to the beneficiary PSP, re-crediting within a few days, and the exception that after the deadline the payer may need to approach the beneficiary and should ask their PSP first. The answer on extracting a payment file supports withdrawal of a whole file from the processing run on request before 22:30 on input day. Does not give any cut-off for a manual recall beyond the one working day. Read live 2026-10-19."
+      },
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Version 1.1 of 29 November 2017. Section 8.3.3 supports a debit being non-recallable, automated recalls being submittable on day one only, the destination bank's duty to pair the recall with the original so neither or both are applied, and the manual recall process sitting outside the bank messages with no cut-off given. Section 7.3.2 supports a reversal being triggered by the participant on a processed item, typically on day two. Section 8.3.2 supports a return being the receiving side sending an item back. Document is from 2017; this fact leans on it for mechanics only. PDF re-fetched 2026-10-19 and identical to the earlier copy."
+      },
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 6 (Required Elements, processing instructions and output) supports the caveat and the statement on interventions: extraction takes a submission component out of processing, a reversal is an intervention on a previously processed component, the two are different interventions, and output is sent to participants over the course of input day, so extraction is not stated to precede all output. Version 18 PDF re-fetched 2026-10-19; identical to the earlier copy."
+      },
+      {
+        "source": "uk-bacs:src.directdebit-cancelling",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The page supports the Direct Debit sentence: the payer stops it by telling their bank or building society, and the operator's own consumer advice is to do so at least a full day before collection because a payment already in flight cannot be stopped. It is consumer guidance, not a rule. Read live 2026-10-19."
+      },
+      {
+        "source": "uk-bacs:src.directdebit-guarantee",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The Guarantee text supports the payer being able to cancel a Direct Debit at any time by contacting their bank or building society. It speaks of the right to cancel the instruction, not of the statutory revocation point. Read live 2026-10-19."
+      },
+      {
+        "source": "uk-bacs:src.psrs-2017-part-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Regulation 83(3) supports the second exception: for a direct debit the payer cannot revoke the payment order after the end of the business day before the day agreed for debiting. The record does not mention that regulation 63(5) lets a provider and a user who is not a consumer, micro-enterprise or charity agree to disapply regulation 83, so the exception reads as general where the statute carves out an opt-out for such users. Read in the consolidated text 2026-10-19."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

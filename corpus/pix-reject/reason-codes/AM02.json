@@ -1,0 +1,103 @@
+{
+  "uid": "pix-reject:AM02",
+  "id": "AM02",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Not Allowed Amount",
+  "group": "account",
+  "summary": "The credit would push the receiving account past the limit allowed for its type. BCB describes it as a payment or return whose value exceeds the limit permitted for the type of transactional account credited. The receiving participant raises it.",
+  "triggers": [
+    "The credited account type has a balance or value limit that this Pix would exceed [Unverified: the catalog does not name the limits]"
+  ],
+  "actions": [
+    "Payer: send a smaller amount or pay into another account [Inference]",
+    "Receiving participant: tell its user the account limit blocks the credit [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed with a lower amount or to another account. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) and returns (devolução, pacs.004) settled in the SPI"
+  },
+  "caveat": "This is the receiving account's limit, not a value limit set by the payer's participant under Regulamento art. 37 [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-receiving-participant-inside-the-time-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AG03"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AM09"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry AM02 (ISO name and definition, BCB comment, raising participant); Regulamento annexed to Resolução BCB nº 1/2020 (consolidated, version 41), art. 37; Manual de Tempos do Pix 7.0, sections 1.1, 1.2 and 4.1.1.2.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.02.1",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 5.02.1. Two BCB documents date that version differently: the cumulative release notes (Notas de Versão) head it 2021-03-19, and the Catálogo de Serviços do SFN Volume VI revision history (v5.12, p.23) dates the publication of spi.5.02.1.zip 2021-03-26. Orca does not choose between them. The SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row AM02 of the Tabela de Dominios sheet in PACS002.xlsx of the 5.12.1 archive, read in Portuguese and translated by me. The row gives the ISO name NotAllowedAmount, the meaning in the summary (a payment or return whose value exceeds the limit permitted for the type of transactional account credited) and the receiving participant as the raising party; the row names payments and returns, which supports the scope line. The row does not name the limits, as the Unverified tag on the trigger says. Trigger, action and scope lines that the record tags as inference or unverified are not stated by the row."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row AM02 of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, BCB comment and raising party as the 5.12.1 row. The cumulative release notes for 5.13.1 and 5.13.2 change the pacs.002 table only for DS02, DU03, AG01 and the RR06 comment (the 5.13.1 removals of some codes concern camt.029, pain.012 and pain.014 for Pix Automatico), so the statement that the 5.13 line keeps this code with an unchanged comment holds. The notes list AM02 as added to the pacs.002 table in 5.02.1, headed 2021-03-19, which supports the effective note; the production date of that catalog was not read [Unverified]. The 5.13.1 archive is no longer served, so it is read through the cumulative notes in 5.13.2."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Page data of the BCB communication page, read on 2026-10-24, supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page now lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Pages 15, 16 and 18 support the retry guidance: an operation sent again inside the 24-hour window gets the answer already given, the key being the EndToEndId for pacs.008 and the return id for pacs.004, and the window covers both the payment cycle and the return cycle; no retry limit appears on the pages read, consistent with the record's Unverified tag. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports reading a pacs.002 reject as final. Page 23 (revision history) lists spi.5.02.1.zip under 2021-03-26, against 2021-03-19 in the release notes, which supports the effective note's statement that the two documents date that version differently."
+      },
+      {
+        "source": "pix-reject:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Article 37 (current wording from Resolucao BCB 506/2025) lets participants set value limits on transactions for fraud and money-laundering risk reasons; this supports reading the receiving account's limit in the row as a different thing from the payer-side limit, as the caveat does [Inference]. Text read as consolidated VersaoNormativo 43 on 2026-10-24."
+      },
+      {
+        "source": "pix-reject:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read sections 1.1, 1.2 and 4.1.1.2 of version 7.0 (revision history through 2026-02-02, the edition served at the BCB address on 2026-10-24). They support every figure in the window this code is governed by: a 40 second ceiling for a Pix sent on the primary message channel and a 45 minute ceiling on the secondary channel; the secondary channel is used only for scheduled Pix Agendado and scheduled due-date Pix Cobranca orders; an order not settled inside its ceiling is rejected, and a rejection after the SPI holds the order is always made by the SPI; and the receiving side answer time, counted by the SPI from making the pacs.008 available to receiving the pacs.002, has a service level of 1.4 seconds at the 50th percentile and 2.3 seconds at the 95th, excluding secondary channel orders and settlements cut off by an SPI timeout. The Manual does not mention this code or its meaning, which are checked against the catalog."
+      }
+    ]
+  }
+}

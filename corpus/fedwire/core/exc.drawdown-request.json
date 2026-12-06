@@ -1,0 +1,77 @@
+{
+  "uid": "fedwire:exc.drawdown-request",
+  "id": "exc.drawdown-request",
+  "rail": "fedwire",
+  "class": "Exception",
+  "name": "Drawdown request (pain.013) and response (pain.014)",
+  "summary": "A bank, for itself or for a customer, asks another bank to pay it by sending a pain.013 drawdown request (local instrument DRRB for a bank, DRRC for a customer). It is a nonvalue message: it asks and moves nothing. The bank that receives it decides whether to honour it and answers with a pain.014 response, which the guide describes as the receiver's expected reply and the circular does not require. If it honours the request it sends a drawdown transfer (CTRD or BTRD) back to the requesting bank, and only to that bank. The request runs to 6:45 p.m. ET for DRRC and 7:00 p.m. ET for DRRB.",
+  "money_moves": false,
+  "outcome": "No money moves on the request. If it is honoured, a drawdown transfer moves value to the requester's bank; if it is refused or unanswered, nothing happens.",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "pages 3 to 4, 21 to 24"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.oc6-2026-01-05",
+      "section": "section 8.1.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "processing times table, drawdown rows"
+    },
+    {
+      "type": "initiated_by",
+      "to": "fedwire:role.sending-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "fedwire:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "fedwire:rule.decision-points-the-receiver-chooses-whether-to-honour-a-drawdown-request"
+    },
+    {
+      "type": "governed_by",
+      "to": "fedwire:rule.messages-nonvalue-messages-move-no-money-and-need-no-reply"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) pages 3 to 4, 21 to 24; Operating Circular 6 (effective 2026-01-05) section 8.1.3; Fedwire Funds Service operating hours page (live page) processing times table, drawdown rows. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-01-05",
+    "effective_to": null,
+    "effective_note": "2026-01-05 is the effective date of the Operating Circular 6 edition read; the other sources cited are dated earlier or give no start date, so the later date is the one every source read supports.",
+    "source_edition": "Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com); Operating Circular 6 effective 2026-01-05 (supersedes the 2025-02-18 edition); Operating hours page as live on 2026-10-16 (no effective date printed). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Pages 3 to 4 and 21 to 24 read. Support: the pain.013 request with DRRB for a bank and DRRC for a customer, a bank requesting for itself or on behalf of a customer, the receiving bank deciding whether to honour and answering with a pain.014 it should send, and the drawdown transfer going back only to the requesting bank. The guide is the 2025-02-27 revision read from a participant bank's host, so it is used for structure only."
+      },
+      {
+        "source": "fedwire:src.oc6-2026-01-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Section 8.1.3 read. Support: the request being a nonvalue message making no accounting entry and no participant duty to respond."
+      },
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table, drawdown rows. Support: the DRRC request running to 6:45 p.m. ET and the DRRB request to 7:00 p.m. ET."
+      }
+    ]
+  }
+}

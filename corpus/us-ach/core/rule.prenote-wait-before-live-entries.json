@@ -1,0 +1,81 @@
+{
+  "uid": "us-ach:rule.prenote-wait-before-live-entries",
+  "id": "rule.prenote-wait-before-live-entries",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Prenotes: the wait before the first live entry",
+  "statement": "An Originator that has sent a prenote may send live entries to that account from the third banking day after the prenote's settlement date, as long as its ODFI has received no return or NOC for the prenote. The wait was six banking days until the 2014 rule change, effective 2014-09-19.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "count": 3,
+      "unit": "banking_day",
+      "from": "settlement_date",
+      "text": "live entries from the third banking day after the prenote's settlement date"
+    }
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.prenote"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.treasury-fr-2017-09-11-ach-participation",
+      "section": "2014 Nacha rule book changes, item 9"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.grand-valley-bank-prenote-waiting-period",
+      "section": "Impact for Originators; rule date 2014-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nicolet-ach-quick-reference-guide",
+      "section": "Prenotification (Pre-note)"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.prenote-response-deadline-and-originator-action"
+    }
+  ],
+  "basis": {
+    "sources": "The Fiscal Service final rule of 2017-09-11 (82 FR 42597) describing the 2014 Nacha change, and bank guides for Originators, read 2026-09-19; the Nacha Operating Rules text was not consulted. Nacha's own 2014 rule page was not found.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2014-09-19",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19. The three banking day wait replaced a six banking day wait on 2014-09-19.",
+    "source_edition": "Nacha public rule pages read 2026-09-19; Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.grand-valley-bank-prenote-waiting-period",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The one page summary read in full 2026-10-21. Supports the three banking day wait before live entries, the six banking day wait it replaced, the 2014-09-19 date of the rule change, and the condition that no return or NOC comes back for the prenote. The summary counts the three days from transmission of the prenote, while the Federal Register rule counts from its settlement date, which the record follows."
+      },
+      {
+        "source": "us-ach:src.treasury-fr-2017-09-11-ach-participation",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Part A, item 9 on the 2014 Nacha rule book changes, read in full 2026-10-21. Supports the shortened wait for live entries after a prenote, that the six banking day wait was the earlier rule, that the count runs from the prenote settlement date, and that it holds only when the ODFI has received no return or NOC for the prenote. Does not give the 2014-09-19 effective date, which rests on the bank summary."
+      },
+      {
+        "source": "us-ach:src.nicolet-ach-quick-reference-guide",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Prenotification section on page 3 read 2026-10-21. Supports the three banking day wait, counted from the prenote settlement, before the first live entry. Silent on the 2014 change, the earlier six day wait and the no return or NOC condition."
+      }
+    ]
+  }
+}

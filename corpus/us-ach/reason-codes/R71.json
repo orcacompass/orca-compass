@@ -1,0 +1,89 @@
+{
+  "uid": "us-ach:R71",
+  "id": "R71",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Misrouted dishonored return",
+  "group": "administrative",
+  "summary": "The RDFI contests a dishonored return that the ODFI addressed to the wrong routing number.",
+  "triggers": [
+    "The ODFI placed an incorrect routing number in the receiving institution field of its dishonored return"
+  ],
+  "actions": [
+    "As the ODFI receiving R71, check the routing number you used on the dishonor"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A contest is the last step on the network. If the ODFI still disagrees after a proper contest, the banks resolve it outside the ACH Network; there is nothing further to send."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [
+      "us-ach:txn.iat"
+    ],
+    "text": "every SEC code except IAT"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.contested-dishonored-return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contest-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contested-dishonor-ends-the-network-dispute"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-codes-exclude-iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R61"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Jefferson Bank Obligations of Originators (March 2022) and Bank of North Dakota ACH overview (2024), read 2026-09-19. Nacha Operating Rules, contested dishonored return provisions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 5, contested dishonored return section: the lead-in sentence on the response deadline and the R71 row, read. Supports the contest code for a dishonor the ODFI addressed to a wrong routing number, the ODFI having put an incorrect number in the receiving institution field, the RDFI as the party that uses it, the two banking day window counted from the settlement date of the dishonored return, and the exclusion of IAT entries. Does not say what a proper contest does to the dispute, so the last-step retry guidance rests on the Jefferson Bank guide."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 11 contested dishonored returns text and the R71 line on page 15 read. Supports the meaning (the ODFI placed an incorrect routing number in the RDFI identification field), the two banking day response window from the settlement date of the dishonored return, and that a contest made on time and without error obliges the ODFI to accept it and take any further dispute outside the ACH Network, which is the basis for the last-step retry guidance. Does not state the IAT exclusion."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 11, the list of contested and corrected dishonored return codes with its lead-in sentence, read. Supports only that R71 is listed under this name as a contest code and that a contest runs within two banking days. It does not say which date the two days count from, the IAT exclusion or the effect of a contest; those rest on the CBS Bank and Jefferson Bank guides."
+      }
+    ]
+  }
+}

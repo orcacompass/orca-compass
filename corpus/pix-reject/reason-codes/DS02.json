@@ -1,0 +1,75 @@
+{
+  "uid": "pix-reject:DS02",
+  "id": "DS02",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Order Cancelled",
+  "group": "network",
+  "summary": "The SPI refuses the order because of controls the sending institution's own operators set for it in SPI-Web. Per the BCB's comment, either the Conta PI is down to the minimum operating balance they configured, or outgoing Pix are blocked, automatically or by hand. The SPI raises it. Valid from 2026-10-25.",
+  "triggers": [
+    "The Conta PI has reached the minimum operating limit configured in SPI-Web",
+    "An automatic block on outgoing Pix configured in SPI-Web is active",
+    "The institution's operators have manually blocked outgoing Pix in SPI-Web"
+  ],
+  "actions": [
+    "Payer's participant: check its SPI-Web settings and Conta PI balance, then lift the block or fund the account [Inference]",
+    "Payer's participant: tell the payer the Pix failed for a reason on the institution's side [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed once the block is lifted or the balance is above the configured floor. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "Not valid before 2026-10-25. SPI-Web is the BCB's web interface for participants [Unverified: not described in the texts read]. AM04 covers a Conta PI balance too low to settle.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-spi-during-processing"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AM04"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DS0G"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.13.1 (spi.5.13.1.zip), PACS002.xlsx, Tabela de Domínios, entry DS02 (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), version 5.13.1; BCB Comunicação eletrônica de dados page (SPI production date). Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary and the order of the triggers tracked the BCB comment's list of three settings in its order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-25",
+    "effective_to": null,
+    "effective_note": "Added in catalog 5.13.1; in force 2026-10-25; pending at snapshot 2026-09-17",
+    "source_edition": "SPI message catalog 5.13.1 (spi.5.13.1.zip, PACS002.xlsx, pacs.002 v1.17, 2026-07-24); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-1",
+        "checked_on": "2026-09-21",
+        "checked_by": "validator-sonnet-2026-09-21",
+        "notes": "Confirms code DS02, ISO name OrderCancelled, and the BCB comment naming a reject under settings the sending institution's own operators configured in SPI-Web, a manual block on sending Pix, an automatic block on sending Pix, or reaching the Conta PI minimum operating balance, raised by the SPI. Confirms catalog 5.13.1 enters SPI production on 2026-10-25 under Comunicado 45.630."
+      }
+    ]
+  }
+}

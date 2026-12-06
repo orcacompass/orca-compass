@@ -1,0 +1,51 @@
+{
+  "uid": "us-ach:rule.web-validation-existing-accounts",
+  "id": "rule.web-validation-existing-accounts",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "WEB account validation: accounts already in use",
+  "statement": "The rule does not reach back: accounts already used for WEB debits before it took effect need not be validated again. An account that has already been used successfully for earlier payments, whether by WEB or by another SEC code, needs no fresh validation when a new WEB authorization is taken for it, because a successful payment history is itself an accepted method.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.web"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-supplementing-fraud-detection-web-debits",
+      "section": "FAQs: existing customers and accounts with prior payments; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.web-validation-methods"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha's public rule page and FAQs for the WEB debit account validation rule, read 2026-09-19, and the other sources its sourced_from links name; the Nacha Operating Rules text was not consulted, so no rulebook section is cited.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-03-19",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name; no rule change identified after the date given.",
+    "source_edition": "Nacha public rule pages read 2026-09-19; Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-supplementing-fraud-detection-web-debits",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "FAQs on existing customers and accounts with prior payments support both claims: the rule applies going forward to new account numbers and not retroactively to numbers already used for WEB debits, and an account number with a proven history of successful payments, WEB or not, serves as validation for a new WEB authorization. The FAQ also says a changed number not used before must still be validated, which the record does not contradict."
+      }
+    ]
+  }
+}

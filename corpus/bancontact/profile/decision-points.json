@@ -1,0 +1,71 @@
+{
+  "uid": "bancontact:decision-points",
+  "id": "decision-points",
+  "rail": "bancontact",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Where does the rail stop and someone decide?",
+  "statement": "The card issuer or payer's bank approves or declines each payment. Bancontact Company decides, before SUCCEEDED, whether to refuse or suspend a Bancontact Pro payment, and may block or end a merchant's service on security, fraud, chargeback, breach or instruction grounds, including instructions from the acquirer or EPI. After a Wero chargeback it decides whether to represent. In the app, three wrong PINs block access, Card Stop blocks the app or cards on the user's call, and Bancontact Company may block the app for security or suspected misuse.",
+  "rules": [
+    "bancontact:rule.issuer-approves",
+    "bancontact:rule.refusal-and-suspension",
+    "bancontact:rule.blocking-and-termination",
+    "bancontact:rule.representment",
+    "bancontact:rule.app-and-card-blocking"
+  ],
+  "exceptions": [
+    "After SUCCEEDED, Bancontact Company may no longer refuse or suspend the payment."
+  ],
+  "applies_to": "Bancontact in Belgium, in euro: Bancontact card payments at terminals and online, Mobile Bancontact Transactions in the Bancontact Pay app (person to merchant and person to person), and Bancontact Pro payments settled by Bancontact or by Wero",
+  "caveat": "The thresholds Bancontact Company applies to chargeback and fraud levels are its own judgment and not published.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:limits"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C articles 7.2.1, 7.5, 12 and 16; App T&C articles 4, 6.2.4, 7.3, 8 and 18.3; errors and statuses guide; SCF response question 16 (May 2014); read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the version date of the Merchant T&C and the start date of App T&C version 8.0; lines from the 2014 scheme answer, the developer guides and processors carry their own dates in their Rules.",
+    "source_edition": "Merchant T&C version date 2026-03-01; Bancontact Pay App T&C version 8.0; the scheme's May 2014 SEPA compliance answer; bancontact.com pages; Bancontact Pro developer guides versioned 052025; Stripe and Adyen Bancontact pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Articles 1, 7.2.1, 7.5, 12.1.1, 12.1.2, 12.2 and 16.3 of the 2026-03-01 edition, read in full. Supports, in the record's order: only payments the payer's bank approves are credited to the merchant; Bancontact Company may refuse or suspend a Bancontact Pro payment until it reports Succeeded and loses that power afterwards; it may block or end the merchant's service on security, fraud, chargeback-level, breach and acquirer, EPI or authority instruction grounds; after a Wero chargeback it alone decides whether to answer with a representment. The terms leave chargeback and fraud levels to Bancontact Company's own view and give no figures, which matches the record's caveat. The app-side parts of the statement are not in this document."
+      },
+      {
+        "source": "bancontact:src.app-terms-8-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Articles 4, 6.2.4, 7.3, 8.1, 8.2 and 18.3 of version 8.0. Supports the app part of the statement: three wrong Mobile PINs in a row block access to the app; Card Stop blocks the app alone or chosen cards when the user notifies it; Bancontact Company may block or deactivate the app on security grounds, suspected misuse or fraud, user breach, or a legal or authority instruction; and it gives no promise that an issuer will approve a payment, which leaves approval to the issuer."
+      },
+      {
+        "source": "bancontact:src.portal-errors-statuses-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Payment Statuses section of the errors and statuses guide (version 052025). Supports the first claim: a bank-side decline is a final status for a transaction that fails the bank's checks, for example for funds or card limits, so approval or decline sits with the payer's bank."
+      },
+      {
+        "source": "bancontact:src.scf-response-2014",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Question 16 and its answer, plus the fraud strategy answer to question 23 a, of the scheme's May 2014 response. Supports the first claim for card payments: the scheme reported that transactions are authorised by the issuer, online or offline by the chip, and that it allowed only online transactions. It is a 2014 description of the scheme and says nothing about chargeback or fraud thresholds."
+      }
+    ]
+  }
+}

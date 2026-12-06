@@ -1,0 +1,71 @@
+{
+  "uid": "fednow:refund",
+  "id": "refund",
+  "rail": "fednow",
+  "kind": "rail-fact",
+  "facet": "refund",
+  "name": "When does money go back without the receiver being asked?",
+  "statement": "FedNow has no general refund right. There is one place where the rules oblige the money to go back on their own: a payment the receiving bank accepted without posting, and then rejected after investigating. There the bank must promptly initiate a refund payment to the sender, and the sender is not excused from paying its Reserve Bank in the meantime. Everything else is either a request the receiving bank may refuse, a warranty claim between the two banks, or a consumer's separate right under Regulation E against their own bank.",
+  "rules": [
+    "fednow:rule.refund-accept-without-posting-is-not-acceptance",
+    "fednow:rule.refund-the-one-mandatory-refund",
+    "fednow:rule.refund-the-deadline-for-deciding",
+    "fednow:rule.refund-the-sender-still-owes-its-reserve-bank",
+    "fednow:rule.refund-a-rejection-after-acwp-is-not-a-reject-message",
+    "fednow:rule.refund-warranty-breach-is-a-claim-not-a-refund-right",
+    "fednow:rule.refund-what-does-not-make-the-money-come-back",
+    "fednow:rule.refund-the-consumers-own-path",
+    "fednow:rule.refund-partial-return-is-allowed"
+  ],
+  "exceptions": [
+    "Instead of posting or refunding, the receiving bank may block the funds under applicable law, for example by keeping the amount in a segregated account, and it must then send a final status that says so.",
+    "Operating Circular 8 section 2.9 sets the ACWP deadline by skipping weekends and the holidays the participant itself observes, while Operating Procedures section 15.d names the standard business day that return request responses also use. [Inference: a participant with its own holiday could see the two calendars differ; no text says how, and the deadline line states both wordings.]",
+    "A liquidity management transfer carries no request for confirmation and no ACWP, so this whole path does not exist for a pacs.009.",
+    "Where an ACWP payment is ultimately accepted, the receiving bank must make funds available to the beneficiary immediately, and no refund arises.",
+    "None of this reaches a payment the consumer authorised and later regrets."
+  ],
+  "applies_to": "FedNow instant payments where the receiving bank answered accept without posting, and request for payment warranty claims between participants. United States only.",
+  "caveat": "This facet is thin on purpose, because the rail is thin here. FedNow has one automatic refund, tied to a compliance hold, and otherwise leaves repayment to a request the holder of the money may refuse. Anyone reading across from SEPA direct debit refund rights or card chargebacks will look for something that does not exist.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:return"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:consumer-law"
+    }
+  ],
+  "basis": {
+    "sources": "Operating Circular 8 effective 2026-04-01 sections 2.9, 9.2 and 9.6, read. FedNow Service Operating Procedures April 2026 version 3.6 public version, sections 12, 15.d and 15.2, read. 12 CFR 210.40(b)(4), 210.44(b)(3) with commentary, and 12 CFR 1005.11, read from eCFR for 2026-09-01. Restated 2026-10-10 under the cite-do-not-reproduce rule: detail lines 0 to 3 and 5 and exception 0 tracked the clause order of Operating Circular 8 effective 2026-04-01 (sections 2.9, 9.2.2 and 9.2.5) or the Operating Procedures April 2026 version 3.6 (sections 12.c and 12.d), fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. The other lines were read beside their sections and judged Orca's own structure. Reworked 2026-10-10 (F34, after the Core migration review): exception 1 and the deadline line now name both the circular's and the procedures' wording of the ACWP deadline, and the no-refund-right line is marked as an absence inference. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Operating Circular 8 effective 2026-04-01 with Operating Procedures April 2026 version 3.6. The 95 day and warranty answer figures sit in the Operating Procedures and can change between versions; October 2026 version 3.7 (effective 2026-10-13) moved the answer deadline from 20 business days to the next business day, which the warranty rule records.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version); 12 CFR 210 subpart C and 12 CFR 1005 subpart A as published on eCFR for 2026-09-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read sections 2.9, 9.2.2, 9.2.5 and 9.6 after the 2026-10-10 rework. Supports the single compulsory refund after a rejected accept without posting, the sender still owing its Reserve Bank, the block option with a final status, no ACWP path for liquidity management transfers, immediate funds availability on acceptance, and the two wordings of the deadline with the marked inference."
+      },
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read sections 12.c, 12.d, 15.d with footnote 125 and 15.2. Supports the warranty claim limits and answer, the standard business day wording of the ACWP deadline, and the refund travelling as a payment return."
+      }
+    ]
+  }
+}

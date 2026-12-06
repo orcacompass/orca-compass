@@ -1,0 +1,87 @@
+{
+  "uid": "klarna-dispute:NON_GUARANTEED_PAYMENT_PROGRAM",
+  "id": "NON_GUARANTEED_PAYMENT_PROGRAM",
+  "rail": "klarna-dispute",
+  "class": "ReasonCode",
+  "name": "Non-guaranteed payment program (unpaid claim reversed)",
+  "group": "administrative",
+  "summary": "Klarna sends an unpaid claim back to the acquiring partner: this happens under Klarna's Debit Risk payment program only, and rests on Klarna's own finding that the customer did not pay. Klarna identifies it, not the customer, so it is not a customer complaint. Klarna's V2 to V4 mapping marks it new and gives it no V2 name; the V3 enum already carries the same spelling. The Debit Risk program's own terms were not read, so who in turn bears the loss downstream is not known.",
+  "triggers": [
+    "The transaction is under Klarna's Debit Risk payment program",
+    "Klarna has found that the customer did not pay"
+  ],
+  "actions": [
+    "Check whether the transaction was under the Debit Risk program and the dispute details",
+    "What the acquiring partner is to do about the reversal is not described on any page read; the Debit Risk program's terms were not read [Unverified]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No appeal route for this reason is described on the pages read [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Transactions under Klarna's Debit Risk payment program only (Disputes API V4)"
+  },
+  "caveat": "Klarna's own dispute policy, not a scheme rule: Klarna writes the reason list, runs the process and decides each case itself, and the merchant is bound through its own agreement with Klarna, which Orca has not read. The Debit Risk payment program's terms have not been read.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.klarna",
+      "note": "Klarna raises the reversal."
+    },
+    {
+      "type": "returned_by",
+      "to": "klarna-dispute:role.payment-service-provider-or-acquiring-partner",
+      "note": "The claim is reversed to the acquiring partner."
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.non-guaranteed-reversal-no-deadline-stated"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.klarna-decides-the-case"
+    }
+  ],
+  "basis": {
+    "sources": "Value and meaning from Klarna's Disputes API v4 and V3 enum; marked new in V4 in the migration guide. Read 2026-10-25. Group administrative is Orca's choice [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna Disputes API (3.0.0) page, OpenAPI 3.0.3, info.version v3; undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31 from the page's embedded OpenAPI data. Supports the value spelling, Klarna finding the transaction unpaid by the customer, the claim reversed to the acquiring partner, and the scope limited to the Debit Risk payment program. No answer route or deadline is given; the record marks that unverified."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v3",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31. The same value appears in the V3 reason enumeration with the same meaning. No answer route or deadline is given; the record marks that unverified."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31. The mapping table lists the value as new in V4 with no V2 counterpart."
+      }
+    ]
+  }
+}

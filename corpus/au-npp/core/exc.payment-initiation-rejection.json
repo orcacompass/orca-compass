@@ -1,0 +1,58 @@
+{
+  "uid": "au-npp:exc.payment-initiation-rejection",
+  "id": "exc.payment-initiation-rejection",
+  "rail": "au-npp",
+  "class": "Exception",
+  "name": "Payment initiation rejection",
+  "summary": "A corporate, government or third party customer sends its own institution an instruction to make one or more payments, and the institution answers with a status report saying it will not. This is the leg the NPP payment initiation guidance describes, and for an ordinary payment instruction it sits before the scheme's own clearing machinery: the instruction has not become a clearing request and no money has moved. A PayTo payment differs in one respect, because its initiation request is sent between institutions and the paying institution answers it with a status report that carries a reason code if it refuses (Regulation 17.8(b)). The guidance says an institution's acceptance of these instructions and its provision of status reports are proprietary and at its discretion.",
+  "money_moves": false,
+  "outcome": "The instruction does not become a payment. The status report carries a rejection status and a reason code, and the guidance notes that an institution may offer alternative values for both. Where the instruction is rejected before clearing nothing settles, so there is nothing to return and no claim to make; the customer corrects the instruction, or asks its own institution what its requirements actually are, and sends it again. At group level a rejection status means the initial file check failed before any transaction was validated; partial processing is a separate status value, for a bulk file handled in portions, and is not a form of rejection.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "au-npp:role.payer-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "au-npp:role.payer-participant"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-payment-initiation-messages-v4",
+      "section": "Background, Appendix E and Appendix F, and the notes under each appendix"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-regulations-v21",
+      "section": "Regulation 17.8(b)"
+    }
+  ],
+  "basis": {
+    "sources": "NPP Payment Initiation Messages, technical guidance v4.0 of 20 November 2025, published by Australian Payments Plus and NPP Australia, read 2026-09-21; NPP Regulations v21.0 Regulation 17.8(b), read 2026-10-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2019-11-22",
+    "effective_to": null,
+    "effective_note": "Effective since 2019-11-22, the date the guidance's own document control gives for version 1.0. Drafted 2026-09-21. This exception describes a leg the guidance itself says is proprietary and at each institution's discretion, so what an institution actually does on it may differ.",
+    "source_edition": "NPP Payment Initiation Messages v4.0, dated 20 November 2025, uploaded March 2026, read 2026-09-21.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.npp-payment-initiation-messages-v4",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The Background section supports the customer to institution instruction leg, the status report coming back, its place before the clearing request, and the leg being proprietary and at the institution's discretion. Appendix E supports the rejection and partial processing status values and the group level meaning of rejection, and Appendix F the reason values, each with a note that an institution may offer alternatives. The document control table supports the 22 November 2019 date for version 1.0, though what that version contained is not shown. The document carries a confidential footer and an acceptance block that is disclaimers only."
+      },
+      {
+        "source": "au-npp:src.npp-regulations-v21",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Regulation 17.8(a) and (b) support a PayTo initiation request being sent between institutions and the paying institution answering it with a status report that carries a valid and applicable reason code when it rejects. This edition is v21.0 of 2024."
+      }
+    ]
+  }
+}

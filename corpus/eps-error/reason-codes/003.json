@@ -1,0 +1,77 @@
+{
+  "uid": "eps-error:003",
+  "id": "003",
+  "rail": "eps-error",
+  "class": "ReasonCode",
+  "name": "Currency not accepted",
+  "group": "administrative",
+  "summary": "The debtor bank refused the initiation over the currency given with the instructed amount. The guideline does not list accepted currencies; its examples and the refund service use euro only [Inference].",
+  "triggers": [
+    "AmountCurrencyIdentifier is a currency the debtor bank does not accept"
+  ],
+  "actions": [
+    "Merchant: send the amount in euro with currency code EUR [Inference] and initiate again"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "After the currency is corrected; nothing was debited."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.error-response",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (general error table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "sections 6.5 and 7.1.4 (error codes a debtor bank may send in epsp:BankResponseDetails)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the general error table in section 4.10, the debtor bank lists in sections 6.5 and 7.1.4 (which say who may send it). The SO table in section 4.10 does not list it, so only the debtor bank sends it. Meaning in Orca's own words; triggers, actions and retry guidance are Orca's reading of the workflow in section 7.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 from the downloaded PDF: sections 4.10, 6.2 (instructed amount and its currency attribute), 6.5, 7.1.3, 7.1.4. Supports, in the record's order: 003 is a currency fault in the general list; it appears in the debtor bank lists of 6.5 and 7.1.4 and not in the Scheme Operator's own list, so it comes from the debtor bank; the currency sits on the instructed amount as an ISO 4217 code that the buyer cannot change; the guideline names no list of accepted currencies and its sample messages all carry euro. The record's marked inferences, that the refund service is euro only and that a merchant should therefore send euro, are not shown by this guideline. A code in these lists ends the transaction and the buyer is redirected to the bank only when no error occurred, which fits the record's statement that nothing was debited. Actions and retry guidance are Orca's reading."
+      }
+    ]
+  }
+}

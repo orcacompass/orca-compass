@@ -1,0 +1,84 @@
+{
+  "uid": "us-ach:C64",
+  "id": "C64",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Incorrect individual identification number",
+  "group": "technical",
+  "summary": "The ODFI refuses an NOC whose individual identification number does not identify the Receiver.",
+  "triggers": [
+    "The identification number on the NOC does not match the one on the original entry"
+  ],
+  "actions": [
+    "As the RDFI, copy the identification number from the original entry, with its spaces and characters as sent"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing to retry: no money moved. As the RDFI, check the original entry and decide whether to send a new, correct NOC. [Inference]"
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any NOC"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.refused-notification-of-change"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.refused-noc-window-none-found"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cor",
+      "note": "The refusal travels in a COR entry."
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.noc-federal-agencies-accept-six-codes"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025) and Jefferson Bank Obligations of Originators (March 2022), and Treasury Green Book (2025-03), Notification of Change chapter section C, read 2026-09-19. Nacha Operating Rules (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Refused NOC codes section (C64 entry) read. Supports that C64 covers an individual identification number that cannot be matched to the Receiver, including a number that can be found while the individual cannot. The guide gives no timeframe for the refusal."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Refused NOC list under the ODFI change reason codes read. Supports that C64 is one of the nine codes C61 to C69 the ODFI uses to refuse an NOC, under the title the record gives it. Does not address the meaning or any timeframe."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Chapter 6 claim number structure (section A) and refused notification of change (section C) read. Supports that C64 is one of the six refused change codes authorized for federal government entries, and that federal claim numbers must keep every space, hyphen, prefix, suffix and zero as in the original payment information, which grounds the copy-as-sent action for federal payments. Does not address non-federal entries or any timeframe."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "uid": "pix:rule.automatico-settles-between-00-and-08-with-an-evening-retry",
+  "id": "rule.automatico-settles-between-00-and-08-with-an-evening-retry",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: the settlement window on the day and the same day retry",
+  "statement": "On the settlement date the payer's bank sends the payment for settlement between 00:00 and 08:00, provided the account holds enough money and the payer's Pix Automatico limit has room. If it cannot, for want of balance or of limit, or because of an operational failure, it must tell the payer the payment did not go and try at least once more between 18:00 and 21:00 the same day. It may try more often, but the last try must be by 21:00. If the last try fails the payer is told again, and told to pay by other means. The funds test is made on the day and not when the payment is scheduled, so a collection is never refused at scheduling for want of funds.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "00:00",
+        "08:00",
+        "18:00",
+        "21:00"
+      ],
+      "timezone": "America/Sao_Paulo",
+      "on": "calendar_day",
+      "actor": "pix:role.payer-psp",
+      "text": "first attempt between 00:00 and 08:00 on the settlement date; at least one more between 18:00 and 21:00 the same day; none after 21:00"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "art. 7 caput and paragraphs 1 to 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+      "section": "chapter 15 items 04, 48 and 49"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    }
+  ],
+  "basis": {
+    "sources": "IN BCB n. 513/2024 art. 7 and the Requisitos Minimos 7.3 chapter 15 items 04, 48 and 49, read 2026-09-22. The closing sentence reads the absence of any funds code in the pain.014 domain table of spi.5.12.1.zip against art. 7 and is [Inference].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024, and IN BCB n. 513/2024 art. 17 II puts the Pix Automatico procedures in force on 2025-06-16, which is used here as the date the product's rules began to bind.",
+    "source_edition": "Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place; Requisitos Minimos para a Experiencia do Usuario version 7.3 of December 2025; its cover announces version 7.4 in force from 2027-03-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read in version 5.0 on 2026-10-19. Art. 7 caput supports the 00:00 to 08:00 window on the settlement date and the conditions of enough funds and room under the transactional limit. Par. 1 and par. 2 support the notice to the payer and the further attempt between 18:00 and 21:00 the same day, for want of funds, want of limit or an operational failure. Par. 3 supports extra attempts with the last one by 21:00. Par. 4 supports the second notice after a failed last attempt. Arts. 6 and 7 together put the funds test on the settlement day and not at scheduling: the refusal grounds listed for scheduling in art. 6 par. 1 do not include funds, which supports the closing sentence, a reading the record itself marks as an inference."
+      },
+      {
+        "source": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read chapter 15 in version 7.3 on 2026-10-19. Item 04 supports that a payer is told a failed payment gets at least one more try the same day. Items 44 to 47 support the notice after the first window and the stated hour of the last try. Item 48 supports the closing notice after the last try when balance or the daily Pix Automatico limit is still short, telling the payer to pay by other means. Item 49 supports the same closing notice for an operational failure on the last try. These items also show the limit in play is the daily Pix Automatico limit."
+      },
+      {
+        "source": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read the domain table of PAIN014.xlsx in archive spi.5.12.1 on 2026-10-19. It lists the codes a payer bank can refuse a scheduling instruction with: amount, date, creditor, mandate and timing codes, and no code for lack of funds or of limit. That supports the record's closing reading, flagged there as an inference, that a collection is not refused at scheduling for want of funds. It does not address the hours or the retry window, which rest on the Instrucao Normativa."
+      }
+    ]
+  }
+}

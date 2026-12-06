@@ -1,0 +1,141 @@
+{
+  "uid": "us-ach:R38",
+  "id": "R38",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Stop payment on source document",
+  "group": "check-conversion",
+  "summary": "The payer had placed a stop payment on the check that you converted to an ACH debit (ARC or BOC), and the receiving institution applied that stop to the converted entry.",
+  "triggers": [
+    "The payer mailed or handed over a check, then stopped payment on it before it cleared",
+    "The payer disputes the underlying bill or purchase and used a check stop rather than an ACH dispute",
+    "The payer believed the check was lost and stopped it, not knowing it had been converted"
+  ],
+  "actions": [
+    "Treat it as a check stop payment, not an ACH authorization problem. Contact the payer and find out why they stopped the check",
+    "If the payer thought the check was lost, explain that it was received and converted, and ask for a replacement payment",
+    "If the payer is disputing the underlying debt, route it to your collections or dispute process",
+    "Check your conversion notice and timing. A long gap between receiving a check and converting it invites lost-check stops [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not reconvert or resend the same check. Get a new payment from the payer."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.arc",
+      "us-ach:txn.boc"
+    ],
+    "excludes": [],
+    "text": "ARC, BOC debit"
+  },
+  "caveat": "POP is generally not listed for R38, since at the point of sale the check is voided and handed back, leaving no live check to stop. [Inference] Whether the extended window rests on a receiver statement or on the stop payment order itself is not confirmed here. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.arc",
+      "evidence": [
+        {
+          "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.boc",
+      "evidence": [
+        {
+          "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R08"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R39"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted mostly from general knowledge. Nacha Operating Rules, ARC and BOC rules and return reason code definitions (not consulted). BMO ACH Return Reason Codes guide, May 2025 (secondary), for the ARC and BOC scope and the 60 calendar day timeframe. Nacha, How to calculate administrative or overall return rate levels (https://www.nacha.org/system/files/2024-01/Calculate_Admin_or_Overall_Return_Rate.pdf), for the overall rate definition.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R38 row. Supports the meaning (a stop payment on the source check was found by the receiving bank for an ARC or BOC entry), the ARC and BOC scope, consumer or non-consumer accounts, and the 60 calendar day window."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R38 row on page 4. Supports the meaning (a stop order on the source check, with the item clearing as an ACH entry unnoticed), the ARC and BOC scope with no mention of POP, consumer or non-consumer accounts, the 60 calendar day window, and that no written statement is required for this code."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R38 row. Supports the meaning, the ARC and BOC scope, consumer or non-consumer accounts, and the 60 calendar day window."
+      },
+      {
+        "source": "us-ach:src.nacha-how-to-calculate-administrative-or-overall-return-rate",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the one-page sheet. Supports the basis point that the overall rate counts returns under every reason code, which includes R38."
+      }
+    ]
+  }
+}

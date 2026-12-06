@@ -1,0 +1,130 @@
+{
+  "uid": "sepa-sdd-b2b:MD01",
+  "id": "MD01",
+  "rail": "sepa-sdd-b2b",
+  "class": "ReasonCode",
+  "name": "No mandate, or unable to obtain mandate confirmation from the Debtor",
+  "group": "authorization",
+  "summary": "The debtor PSP holds no valid B2B mandate for the collection, or could not get the debtor to confirm the mandate before debiting. In B2B this code is a reject or return only; there is no refund.",
+  "triggers": [
+    "No mandate exists between this creditor and debtor",
+    "The debtor has not yet confirmed the B2B mandate to the debtor PSP",
+    "The debtor PSP tried and failed to get the debtor's confirmation of the mandate",
+    "The debtor cancelled the mandate and told the debtor PSP",
+    "The mandate lapsed after 36 months with no collection presented; the rulebook puts the duty to cancel on the creditor, and the guidance also lists a debtor PSP cancellation on this ground",
+    "The creditor sent no unique mandate reference (UMR), or a UMR that does not match the mandate data"
+  ],
+  "actions": [
+    "Before the first collection, ask the debtor to tell its debtor PSP about the new mandate and confirm it; the debtor PSP must have that confirmation before debiting (EPC222-07 2025 v1.1 sections 4.1, 4.6.1 PT-01.04 and 5.8 item 10)",
+    "Compare the mandate data in the collection (UMR, CI, debtor IBAN, debtor PSP BIC, scheme code, sequence type) with the signed mandate you hold; these are the attributes the debtor PSP checks (PT-04.09)",
+    "Check whether the debtor cancelled or 36 months passed since the last presented collection; if so, stop and obtain a new mandate",
+    "Answer a mandate copy request promptly: the creditor PSP has up to 3 Banking Business Days to pass it on and the creditor's answer is due within 7 Banking Business Days (PT-06.02, PT-06.03)",
+    "Keep each signed mandate for as long as it exists, and after cancellation as long as national law and the creditor PSP terms require (sections 4.1, PT-01.03)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not collect again until you hold a valid signed B2B mandate that matches the collection data and the debtor has confirmed it to its debtor PSP. After 36 months with no collection presented, a new mandate is required (EPC222-07 2025 v1.1 section 4.2)."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD B2B"
+  },
+  "caveat": "The guidance's refund use of MD01 (unauthorised transaction, 13 months) is for SDD Core only (EPC173-14 v8.0 section 3); refunds are not part of SDD B2B (EPC222-07 2025 v1.1 sections 4.3.4 and 4.4). A B2B debtor who says a collection was unauthorised can still claim from its debtor PSP within 13 months under payment services law; the rulebook's informational Annex V says the debtor PSP may not recover such a refund from the creditor PSP, and Annex VI puts unauthorised refunds outside the scheme. The debtor PSP may instead open the Annex VI inquiry: request to the creditor PSP within 4 Banking Business Days of the debtor's claim, creditor PSP reply within 3 Banking Business Days or 10 if it asks the creditor, creditor answer within 7, and escalation after 20 without a reply. Annex VI still names the CAC for escalation, which the change history says became the Dispute Resolution Committee in 2020 [Inference that escalation now goes to the DRC]. Section 4.1 ties mandate retention to rectification of an unauthorised transaction under section 4.6.4, which has no such step in this rulebook [Unverified what retention period this implies]. Unlike SDD Core, the B2B debtor PSP must check every collection against the confirmed mandate (PT-04.09). The guidance's causes for MD01 include a B2B mandate the debtor has not yet confirmed and one the debtor PSP could not get confirmed (EPC173-14 v8.1 section 3), so a collection stopped for want of a confirmed mandate is an MD01 case; the rulebook names no code for a mismatch in the other checked attributes, where MD01 is a likely but unconfirmed choice [Inference]. The rulebook lists this reason among those a CSM or the debtor PSP may give for a reject, without saying which of the two uses it (section 4.8.39, AT-R004); the debtor PSP is the likely sender, since it holds the mandate data and the debtor's confirmation [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.csm-or-debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.reject-before-settlement-on-the-due-date-csm-first",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.4 and 4.6.4 PT-04.06 and PT-04.08, with section 4.8.37 AT-R002"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.return-settled-within-3-inter-psp-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.2, 4.3.2, 4.3.4 and 4.6.4 PT-04.09 and PT-04.10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:MD02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:MS02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:SL01"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:AC13"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:BE05"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for MD01 (R-transaction types, use cases, root causes, suggested creditor action); EPC222-07 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC222-07 2025 v1.1 sections 4.2, 4.3.2, 4.3.4, 4.6.4 PT-04.09 and PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+3 Inter-PSP Business Days); EPC222-07 2025 v1.1 sections 4.2, 4.3.4 and 4.4 (no refund under the B2B scheme); EPC222-07 2025 v1.1 sections 4.1, 4.2, 4.6.1 PT-01.04 and PT-01.05, 4.6.4 PT-04.09 and 5.8 items 1, 10, 11 and 21 (debtor PSP mandate confirmation and checks); EPC222-07 2025 v1.1 section 4.2 (36-month rule); EPC222-07 2025 v1.1 sections 4.1 and 4.6.1 PT-01.03 (mandate retention); EPC222-07 2025 v1.1 section 4.6.6 PT-06.01 to PT-06.03 (mandate copy); EPC222-07 2025 v1.1 Annex V item 1 and Annex VI sections 1 and 3 (unauthorised claims, inquiry procedure); EPC222-07 2025 v1.1 section 0.2 (CAC replaced by DRC).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC222-07 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD B2B rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC222-07 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD B2B rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC222-07 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17c",
+        "notes": "Confirms MD01 as a reject and return reason for SDD B2B, with no refund under the B2B scheme, per EPC173-14 v8.0 section 3 and EPC222-07 2025 v1.1 sections 4.3.4 and 4.4. Confirms the reject reasons list and the D+3 return window, section 4.8.39 AT-R004 and PT-04.10. Confirms the Annex VI inquiry procedure timelines of 4, 3 or 10, 7 and 20 Banking Business Days, and that the 2019 v1.1 change history dated 05/03/2020 folded the CAC and Appeals Committee into the Dispute Resolution Committee, while Annex VI itself still names the CAC. Does not confirm which body actually handles an escalation today; the record labels that an inference. Does not confirm what mandate retention period section 4.1's cross-reference to section 4.6.4 implies."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Section 3 entry supports the meaning, reject and return for B2B, the causes (no mandate, B2B mandate not yet confirmed by the debtor, debtor PSP unable to obtain confirmation, cancellation by the debtor, the 36 month rule, creditor UMR faults), and that the unauthorised refund use belongs to Core only."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Sections 4.1, 4.2, 4.3.4, 4.4, PT-01.03 to PT-01.05, PT-04.09, PT-04.10, PT-06.02, PT-06.03, section 5.8 items 5, 10, 11 and 21, Annex V item 1, Annex VI sections 1 to 3 and the change history in section 0.2 support: no refund in B2B, the debtor PSP duty to obtain the mandate confirmation and check every collection, the 36 month rule, the 3 and 7 banking business day mandate copy timings, mandate retention, the 13 month claim under payment services law that the debtor PSP cannot recover from the creditor PSP, the inquiry procedure with its 4, 3 or 10, 7 and 20 banking business day limits, and the committee name change. The inferences are marked as such in the record."
+      }
+    ]
+  }
+}

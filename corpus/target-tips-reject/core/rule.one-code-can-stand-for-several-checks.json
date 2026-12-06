@@ -1,0 +1,46 @@
+{
+  "uid": "target-tips-reject:rule.one-code-can-stand-for-several-checks",
+  "id": "rule.one-code-can-stand-for-several-checks",
+  "rail": "target-tips-reject",
+  "class": "Rule",
+  "name": "Several TIPS codes each cover more than one check",
+  "statement": "On TIPS the code alone often leaves open which check failed, because a handful of codes are shared across many checks. AM23 is raised both for an amount above the per-currency maximum and for a payment that the account balance or the credit memorandum headroom cannot cover. DNOR and CNOR each cover a missing account or CMB for that BIC in the payment's currency, a technical sender not registered for the BIC, a BIC set to recalls and investigations only, and refusals in the cross-currency set-up. AG09 covers every case where TIPS cannot find the payment a message points to, and, for an investigation, one that arrives too early. MS01 is the fallback TIPS uses where no ISO code has been defined for the error. To tell the cases apart a participant has to look at which message failed, at what stage, and at its own reference data [Inference: no source read says how a participant should diagnose a shared code].",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips-reject:src.tips-udfs-r2026-nov",
+      "section": "section 4.1 (the Error codes column, checked row by row for AM23, DNOR, CNOR, AG09 and MS01); section 4.2.1, row MS01 (comment); section 1.3.2.1 (R-only BIC)"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.responsible-central-bank"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:rule.first-failed-check-decides-the-code"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 4.1, read row by row 2026-10-10: AM23 from checks 010005, 000008 and 020001; DNOR from 000003, 000004, 000010, 0000012, 070001, 090002, 090004 and 090005; CNOR from 000005, 000009, 0000011, 0000013 and 090004; AG09 from 010007, 070003, 030001, 030002 and 090003; MS01 from 010006, 070002, 030003 and 090001. Section 4.2.1, the MS01 row's comment (generic use where ISO defines no matching code). Section 1.3.2.1 for what an R-only BIC is (recalls and investigations only). Orca's own grouping; no table is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the checks; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read, so whether the same codes are shared there is [Unverified].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 4.1 read row by row supports the code to check groupings: AM23 from 010005, 000008 and 020001; DNOR from 000003, 000004, 000010, 0000012, 070001, 090002, 090004 and 090005; CNOR from 000005, 000009, 0000011, 0000013 and 090004; AG09 from 010007, 030001, 030002, 070003 and 090003; MS01 from 010006, 030003, 070002 and 090001; section 4.2.1 supports MS01 being the generic fallback; section 1.3.2.1 supports the recalls-only BIC. The diagnosis advice is the record marked inference."
+      }
+    ]
+  }
+}

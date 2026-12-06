@@ -1,0 +1,47 @@
+{
+  "uid": "apple-pay:rule.signature-and-decryption-checks",
+  "id": "rule.signature-and-decryption-checks",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "The checks a merchant runs on a payment token before it decrypts",
+  "statement": "Before it can use a payment token the merchant verifies the signature. It checks that the certificates carry the right custom object identifiers, 1.2.840.113635.100.6.29 on the leaf certificate and 1.2.840.113635.100.6.2.14 on the intermediate certificate authority, where only their presence counts and not their value. It checks that the root is the Apple Root CA G3, published by Apple's certificate authority. It checks that a valid X.509 chain of trust runs from the signature to that root. It checks the token's own signature: for EC_v1 an ECDSA signature with SHA-256 over the joined ephemeral public key, data, transaction identifier and application data values; for RSA_v1 an RSA signature with SHA-256 over the joined wrapped key, data, transaction identifier and application data values. Then it uses the public key hash to find which merchant public key Apple used, retrieves that certificate and its private key, restores the symmetric key, and decrypts the data value with AES-256 in GCM mode for EC_v1 or AES-128 in GCM mode for RSA_v1, in both cases with an initialisation vector of sixteen null bytes and no associated authentication data.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "steps 1 to 4"
+    },
+    {
+      "type": "binds",
+      "to": "apple-pay:role.merchant"
+    },
+    {
+      "type": "part_of",
+      "to": "apple-pay:exc.merchant-ignores-the-transaction"
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, steps 1 to 4, read in full 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The reference carries no date or version, so when this text took effect cannot be given [Unverified].",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read steps 1 to 4 from the live documentation data (identical to the copy saved 2026-09-20). Supports, in the record's order: the marker object identifiers on the leaf and intermediate certificates, presence only; Apple Root CA G3 as root; a valid chain of trust from the signature; the ECDSA with SHA-256 signature over ephemeral key, data, transaction identifier and application data for EC_v1, and the RSA with SHA-256 signature over wrapped key and the same other values for RSA_v1; use of the public key hash to find the merchant certificate and private key (step 2), restoring the symmetric key (step 3), and AES-256 GCM for EC_v1 or AES-128 GCM for RSA_v1 with a sixteen null byte initialisation vector and no associated data (step 4). The record leaves out the signing-time check of step 1, which another record holds."
+      }
+    ]
+  }
+}

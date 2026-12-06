@@ -1,0 +1,105 @@
+{
+  "uid": "us-ach:state.awaiting-settlement",
+  "id": "state.awaiting-settlement",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Processed, awaiting settlement",
+  "summary": "The file has been taken in and processed and the entry now has a settlement date and time: one of the same day times on the day of receipt if it passed every same day test, and otherwise the single morning event on the banking day its effective date points at. Nothing has moved between the banks. The entry is not safe here either. A Reserve Bank acknowledges the file it received, and the acknowledgement says only that: not that the items are accepted, and the Reserve Bank may still reject any of them. One that expects a settlement account to be short at settlement time may decline to settle for the item at all. Whether the Receiver can already see the money is the receiving bank's own choice rather than the network's, which is why money_moved reads unknown rather than no.",
+  "terminal": false,
+  "money_moved": "unknown",
+  "visible_as": "Depends on the receiving bank. Nacha's public page says some banks and credit unions advance their own funds to the customer before settlement, so a credit can already show on the Receiver's account at some banks and not at others. How a given bank or app labels the entry at this point, for example whether it calls it pending, is not covered by any source Orca has read [Unverified]",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "us-ach:state.settled"
+    },
+    {
+      "type": "precedes",
+      "to": "us-ach:state.posted",
+      "note": "where the receiving bank advances its own money, the entry can be on the account before it settles"
+    },
+    {
+      "type": "precedes",
+      "to": "us-ach:state.returned",
+      "note": "an item the operator rejects comes back to the sending side as a return"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.messages-the-operator-acknowledges-a-file-it-has-taken-in",
+      "note": "entering the state, and why the acknowledgement is not acceptance"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.settlement-which-day-is-the-settlement-day"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.settlement-same-day-settlement-clock-times"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.settlement-future-dated-settlement-clock-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.same-day-ineligible-entry-settles-next-day",
+      "note": "which settlement day the entry gets"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.finality-settlement-can-also-be-refused-before-it-happens",
+      "note": "leaving the state without settling"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.decision-points-whether-funds-appear-before-settlement",
+      "note": "why money_moved is unknown and not no"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened for this record. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] This closes decision 4 of OC-8: money_moved is unknown because the corpus holds a Rule saying early availability is some banks' practice and not a requirement, so Orca cannot say from the network's position whether the Receiver has the money. The acknowledgement and refusal Rules are the Federal Reserve's own, so what the private operator does at the same point is not held.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known.",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Paragraphs 6.3, 6.4, 10.4 and Appendix B 3.1 to 3.2 support the state's parts: a Reserve Bank may reject an item and its file acknowledgment is not acceptance, a Reserve Bank may refuse to settle when it doubts the settlement account will cover the item, and which banking day an item settles follows its effective date and whether it qualifies for same day. Does not address how any bank labels the entry."
+      },
+      {
+        "source": "us-ach:src.fedach-processing-schedule-2022-09-12",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Settlement rows and footnote 7 support the state's settlement date and time: three same day clock times on the day of receipt for an entry that qualifies, and the single 08:30 Eastern event for an entry that does not qualify or is future dated."
+      },
+      {
+        "source": "us-ach:src.frb-same-day-ach-faq",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the claim that an entry failing a same day condition is still processed and takes the next business day as its settlement date."
+      },
+      {
+        "source": "us-ach:src.nacha-abcs-of-ach",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the visible_as claim only: some receiving banks advance their own funds before settlement, so early availability varies by bank. Says nothing about how a bank or app labels the entry, which the record marks Unverified."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Operator Rejects section supports the precedes note only: an entry failing the operator's format edits is returned (or its whole batch or file rejected) and was not delivered to the receiving bank. Supports nothing else in the record."
+      }
+    ]
+  }
+}

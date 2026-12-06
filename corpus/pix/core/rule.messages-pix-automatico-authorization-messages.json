@@ -1,0 +1,54 @@
+{
+  "uid": "pix:rule.messages-pix-automatico-authorization-messages",
+  "id": "rule.messages-pix-automatico-authorization-messages",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: authorization messages",
+  "statement": "Setting up a recurring authorization uses pain.009 to ask, pain.012 to answer and confirm, and pain.011 to cancel, with a pain.012 acknowledging the cancellation. The SPI retransmits each of these from one bank to the other. The central bank also checks the traffic: it issues admi.002 for message-layer errors such as bad syntax, a bad signature or a wrong sender, and since catalog 5.13.1 some Pix Automatico rejection reasons that its validation covers are reported through admi.002 instead of as codes on pain.012.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+      "section": "p. 19, and p. 17 for admi.002"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.definicoes-detalhadas-das-mensagens-do-catalogo-do-spi-archi",
+      "section": "NotasDeVersao.pdf, section Versao 5.13.1, PAIN.012 v1.4 item 2"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of pix:messages by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-28",
+    "effective_to": null,
+    "effective_note": "Split out of pix:messages by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Catalogo de Servicos do SFN Vol. VI version 5.12 dated 2026-03-27; message definition archives spi.5.12.1.zip (production 2026-06-28) and spi.5.13.2.zip (catalog dated 2026-10-02); Manual Operacional do DICT 8.5",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Page 19 supports the message roles: pain.009 is the request message in the route where the receiving bank starts the setup, pain.012 carries the payer bank answer and the acknowledgements, pain.011 cancels and is answered by a pain.012, and the SPI relays each between the banks. The same page says other setup routes start from a QR code, in which case the payer acceptance travels as pain.012. Page 17 supports the admi.002 sentence: the central bank sends it for message-layer faults, with bad syntax, a bad signature and a wrong sender among the listed cases."
+      },
+      {
+        "source": "pix:src.definicoes-detalhadas-das-mensagens-do-catalogo-do-spi-archi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The 5.13.1 section of the release notes, under the pain.012 version 1.4 entry, shows four rejection codes (AG12, DS27, RC09, RC10) removed from the pain.012 domain, with the stated reason that the central bank validation model for Pix Automatico runs through admi.002. This supports the record last sentence: some Pix Automatico rejection reasons moved from pain.012 codes to admi.002 from catalog 5.13.1. The notes name those four codes only, which fits the record saying some reasons and not all."
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "uid": "sepa-sct-inst:CUST",
+  "id": "CUST",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Requested by customer (RFRO reason, or Beneficiary refusal)",
+  "group": "authorization",
+  "summary": "Two uses. As an RFRO reason, the Originator wants a settled payment back and gives no specific reason. As an answer to a recall or RFRO, the Beneficiary refuses to return the funds.",
+  "triggers": [
+    "RFRO: the Originator wants the funds of a settled transaction back without giving a particular reason",
+    "Negative answer: the Beneficiary does not agree to the recall or RFRO, usually because it claims it is entitled to the funds"
+  ],
+  "actions": [
+    "RFRO: Originator PSP tells the Originator the request does not guarantee a refund (section 4.3.2.3)",
+    "Negative answer: Originator (and Originator PSP, if the recall was for its own error) contacts the Beneficiary directly to recover the funds outside the scheme",
+    "Where AM04 is barred by data protection law, CUST may stand for insufficient funds [Inference from the guidance note on AM04]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not within the scheme. After the Beneficiary PSP answers, the Originator PSP may not send another recall or RFRO for the same SCT Inst Transaction (EPC004-16 2025 v1.1 sections 4.3.2.2 and 4.3.2.3). Any recovery is between Originator and Beneficiary."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The guidance tells Beneficiary PSPs to use CUST instead of AM04 where data protection law bars AM04 (EPC059-18 v7.0 section 3, AM04). The Beneficiary's decision on an RFRO settles the matter for both PSPs (EPC004-16 2025 v1.1 section 4.3.2.3, step 4B). A negative answer ends the recall or RFRO; the Originator PSP may not send another one for the same transaction (EPC004-16 2025 v1.1 sections 4.3.2.2 and 4.3.2.3). Recovery then happens outside the scheme.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.request-for-recall-by-the-originator"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.response-to-a-recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.response-to-an-rfro"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.originator-psp-at-the-originators-request",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.request-for-recall-by-the-originator-13-months",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.response-to-a-recall-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.response-to-an-rfro-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AC03"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AM09"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AM04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:NOAS"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:FOCR"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for CUST and AM04; EPC004-16 2025 v1.1 section 4.3.2.2 and CT-02.01 to CT-02.07 (recall reasons, 10 Banking Business Days or 13 months, one recall, 15 Banking Business Day answer), 4.6.1 AT-R051 and AT-R057; chapter 7 (Banking Business Day is a T2 day); EPC004-16 2025 v1.1 section 4.3.2.3 and PR-03 steps 1 to 5 (13 months, one RFRO, 15 Banking Business Day answer), 4.6.1 AT-R071 and AT-R077; chapter 7 (Banking Business Day is a T2 day).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms both uses: the no-reason RFRO (AT-R071, 'By request of the Originator without any reason specified') and the negative recall/RFRO response ('Beneficiary's Refusal', AT-R057 and AT-R077); confirms the 13-month RFRO window and the 15 Banking Business Day response windows. Does not name the countries whose data protection law substitutes CUST for AM04."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 3, entries for CUST and AM04, in version 7.1 of 30 September 2026, support the record in its order: the requested-by-customer code has two uses, an RFRO where the Originator gives no specific reason and a negative answer to a recall or RFRO where the Beneficiary refuses, with the causes of wanting funds back and of the Beneficiary claiming entitlement, the actions of no step for the first use and direct recovery outside the scheme for the second, and the AM04 note directing CUST to be used where data protection law bars AM04."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 1.2 of 30 September 2026. Section 4.3.2.3 with 4.6.1 AT-R071 supports the no-reason RFRO, the 13-month check, the duty to tell the Originator an RFRO guarantees nothing, one RFRO per transaction and the 15 Banking Business Day answer; 4.3.2.2 and 4.3.2.3 with AT-R057 and AT-R077 support the Beneficiary refusal as a negative answer to a recall or RFRO, the step 4B point that the Beneficiary decision settles the matter for both PSPs, and the bar on a second recall or RFRO after an answer. The data-protection substitution of CUST for AM04 is guidance only, not a rulebook point."
+      }
+    ]
+  }
+}

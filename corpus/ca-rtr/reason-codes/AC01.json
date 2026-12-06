@@ -1,0 +1,128 @@
+{
+  "uid": "ca-rtr:AC01",
+  "id": "AC01",
+  "rail": "ca-rtr",
+  "class": "ReasonCode",
+  "name": "Payee account cannot take this payment",
+  "group": "account",
+  "summary": "The receiving participant refuses the payment before settlement because of the payee account it names. On the RTR this single code covers four different problems: the account is restricted, it cannot accept deposited payments, it is held in a currency other than Canadian dollars, or its number fails the receiver's format or validation checks. It is wider than a bad account number, and the code alone does not say which of the four applied.",
+  "triggers": [
+    "The payee account is restricted",
+    "The payee account cannot accept deposited payments",
+    "The payee account is held in a currency other than Canadian dollars",
+    "The account number does not pass the receiving participant's format or validation checks"
+  ],
+  "actions": [
+    "Sending participant: tell the payor the payment was refused because of the payee account, without assuming which of the four cases applied",
+    "Payor: check the account details with the payee, including whether the account takes Canadian dollar deposits, before paying again",
+    "Sending participant: send any new attempt as a new payment message with a new UETR"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A rejected payment does not settle and any funds reserved for it are released to the sender [Inference: from By-law ss.36(2) and 40(2) and Rule 8 s.27], so nothing has to be returned. A new attempt is a new payment with a new UETR, since Rule 6 s.9 forbids reusing one, and is worth sending only once the account problem is resolved or other account details are in hand."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "ca-rtr:txn.rtr-payment"
+    ],
+    "excludes": [],
+    "text": "an RTR payment message (pacs.008) that the receiving participant answers with a pacs.002 rejection"
+  },
+  "caveat": "Read the meaning from Rule 6 s.12 only, not from the ISO code list or another rail: the RTR folds a foreign currency account, a restricted account and an account that cannot take deposits into this code. When the receiver learns only after settlement that the account is restricted or held in another currency, it does not use this code; it returns the funds under Rule 7 with a named reason that carries no code. The rules are in force from 2026-08-24, but Payments Canada announces the launch for Q4 2026 and Orca has not established that any payment has moved on the RTR.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-rtr:exc.receiver-reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.messages-receiver-answers-within-the-service-level-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-rtr:rule.messages-what-a-payment-message-must-contain"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:rule.decision-points-foreign-currency-account-convert-or-return"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:exc.return-before-crediting"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:AC09"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:912",
+      "note": "[Inference] Comparison only: the ACSS code for a wrong or malformed account number, on a different Payments Canada system with its own rules."
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:909",
+      "note": "[Inference] Comparison only: the ACSS code for an item whose currency differs from the account's, on a different Payments Canada system with its own rules."
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-rtr:messages"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 s.12, which assigns this code its meaning on the RTR, and Rule 6 ss.5, 6 and 9, Rule 7 ss.3, 6 and 9, Rule 8 s.27 and By-law No. 10 ss.36 and 40, read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). The name is Orca's label, not the rule's. Restated in Orca's own words and order; nothing is quoted. The time within which the receiver must answer is in the RTR Service Level Description, which Orca has not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 12 supports the code meaning on the RTR as one reject covering a restricted account, an account that cannot take deposited payments, a foreign currency account and a failed account number format or validation. Section 9 supports a new attempt needing a new UETR. The record own reading that the code folds these cases together beyond the ISO list stands on section 12 alone."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Sections 3, 6 and 9 support the caveat that a foreign currency or restricted account found only after settlement leads to a return with a named reason that carries no code."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Sections 36 subsection 2 and 40 subsection 2 support the retry guidance that a rejected payment does not settle and its reserved funds are released, which the record marks as inference."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "Section 27 supports the release of reserved funds back to the sending participant when the Association is not required to settle."
+      },
+      {
+        "source": "ca-rtr:src.payments-canada-rtr-testing-and-launch",
+        "checked_on": "2026-10-10",
+        "checked_by": "RTR-V6 (Sonnet 5.5)",
+        "notes": "The page supports the caveat that launch is announced for the fourth quarter of 2026 and says nothing showing that the system is live."
+      }
+    ]
+  }
+}

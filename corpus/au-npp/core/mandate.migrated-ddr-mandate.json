@@ -1,0 +1,140 @@
+{
+  "uid": "au-npp:mandate.migrated-ddr-mandate",
+  "id": "mandate.migrated-ddr-mandate",
+  "rail": "au-npp",
+  "class": "Mandate",
+  "name": "Migrated DDR Mandate",
+  "summary": "A PayTo mandate created out of an existing direct debit arrangement. The payer authorised the original direct debit, but gives no fresh authorisation for the PayTo record. The business and its sponsoring participant create it in the operator's database unilaterally, and it is deemed active the moment it is created, with no authorisation step. The Regulations switch off the payer participant's duties to deliver an authorisation request to the payer customer and to facilitate porting for it (17.4(b), 17.6(c)(viii)). Its safeguards are notice and delay rather than a new consent, and its risk shows up in the claim rules, where a claim is treated as substantiated unless the sponsoring participant produces written evidence, so the burden of proof falls on the sponsor rather than on the payer.",
+  "form": "A record the business's sponsoring participant creates in the Mandate Management Service from an existing direct debit request, mapped across as the procedures prescribe, and deemed active on creation. The payer gives no authorisation for the record itself; the only authorisation behind it is the one for the original direct debit. The payer's own institution may choose to satisfy itself that the record matches its customer's existing direct debit and may ask the customer to confirm, but it is not obliged to, and pending any word from the customer it must keep processing requests against the record.",
+  "scope": [
+    "an existing direct debit arrangement and nothing else; one of these cannot be created from scratch",
+    "deemed active on creation, with no payer authorisation step",
+    "unusable for a payment initiation request until 5 days after it was created",
+    "conditional on the business having given the payer written notice, as its direct debit service agreement requires or at least 14 days beforehand",
+    "conditional on direct debit processing of the same arrangement stopping from the migration date, except in a genuine outage",
+    "no end date for creating one appears in the Regulations read; AusPayNet had targeted June 2030 for retiring the direct debit system these mandates come from, removed that target on 16 December 2025 with no replacement, and its 8 July 2026 release set none either (AusPayNet media releases of 16 December 2025 and 8 July 2026), so no retirement date for BECS is currently held"
+  ],
+  "constraints": {
+    "recurrence": {
+      "max_occurrences": null,
+      "text": "The terms are the terms of the direct debit arrangement the record was mapped from, not terms the payer gave the operator's database. That is why a claim about one is tested against the original direct debit authorisation."
+    },
+    "counterparties": {
+      "text": "The business is the direct debit user the participant already sponsored, deemed approved as a user of the service by the act of creating the record, and its BECS user identifier must be carried in the record so the payer's institution can check the arrangement against its own customer's history."
+    }
+  },
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "au-npp:role.payer-customer",
+      "note": "Only in the sense that the payer once authorised the direct debit this record was mapped from. The Regulations record no authorisation step for the PayTo record itself (17.4(b), 17.6(c)(viii))."
+    },
+    {
+      "type": "given_to",
+      "to": "au-npp:role.mps-user"
+    },
+    {
+      "type": "authorises",
+      "to": "au-npp:txn.mandate-payment"
+    },
+    {
+      "type": "derived_from",
+      "to": "au-npp:mandate.authorised-payment-mandate",
+      "note": "Not derived in the sense of being granted under it. The two are the two kinds of mandate the service holds, and this link records that they are the same class of record in the same database, differing on whether the payer consented. The rulebook reaches the opposite way: the rules on authorisation delivery and porting facilitation are switched off for this one."
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-migrated-mandate-is-created-without-a-consent-step"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-fourteen-days-notice-before-a-migrated-mandate-is-created"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-five-days-before-a-migrated-mandate-may-be-used"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-the-payer-participant-keeps-processing-pending-word"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-migrated-mandate-claim-is-deemed-substantiated"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-request-may-not-be-sent-unless-the-mandate-is-active"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-data-is-confidential-to-the-parties"
+    },
+    {
+      "type": "revoked_via",
+      "to": "au-npp:rule.mandate-the-payer-customer-can-view-suspend-cancel-and-amend"
+    },
+    {
+      "type": "evidenced_by",
+      "to": "au-npp:rule.mandate-the-record-is-evidence-of-quantum-frequency-and-beneficiary"
+    },
+    {
+      "type": "disputed_via",
+      "to": "au-npp:exc.mandate-claim"
+    },
+    {
+      "type": "see_also",
+      "to": "au-npp:mandate.authorised-payment-mandate"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-regulations-v21",
+      "section": "Regulations 17.4(a) to (f), 17.6(c)(viii) and 17.10(c)(ii) and (e)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.auspayplus-payto-faqs",
+      "section": "moving direct debits to PayTo agreements"
+    }
+  ],
+  "basis": {
+    "sources": "NPP Regulations v21.0 of 24 September 2024 at Regulation 17.4 and Regulation 17.10(e), and Australian Payments Plus's PayTo FAQs, which put the same arrangement to customers as 14 days notice, an opt out during that period, no re-approval and 5 days before the first debit. Both read 2026-09-21. The retirement outlook in scope rests on AusPayNet's media releases of 16 December 2025 (auspaynet.com.au/insights/Media-Release/BECS_outlook) and 8 July 2026 (auspaynet.com.au/Media-Release/BECS_Outlook_072026), both read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-06-30",
+    "effective_to": null,
+    "effective_note": "Effective since 2021-06-30: Regulation 17.4(d) carries that drafting date, and Regulation 17.4(e) was amended 7 December 2021 Drafted 2026-09-21 from the NPP Regulations v21.0 of 24 September 2024, the newest edition of the governing rulebook an agent can read. NPPA publishes the current edition, NPP Product Rules v.31 of September 2026, as 102 scanned page images carrying no text layer, so what moved between the two editions is not held [Unverified].",
+    "source_edition": "NPP Regulations v21.0, 24 September 2024, public redacted version, read 2026-09-21. The current edition, NPP Product Rules v.31 of September 2026, was downloaded on 2026-09-21 and could not be read: 102 pages, no font resource on any page, and no character extractable. Regulation 6.9 and Annexure C are redacted in the edition that was read.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.npp-regulations-v21",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-round2-sonnet-2026-10-25",
+        "notes": "Regulation 17.4(a) and (b) support creation from an existing direct debit arrangement by the sponsoring participant, deemed active on creation, and the business deemed approved as a user. 17.4(c) supports the written notice (the agreement period or at least fourteen days), the evidence the business must hold, and direct debit processing stopping except in a genuine outage. 17.4(d) supports existing arrangements only, unilateral set up, the payer institution optionally checking and seeking confirmation, and continued processing meanwhile. 17.4(e) supports the five day wait and carrying the business debit user identifier in the record. 17.6(c)(viii) supports the duties to deliver an authorisation request and to facilitate porting not applying. 17.10(c)(ii) and 17.10(e) support the claim tests against the direct debit authorisation and the deemed substantiation with the burden on the sponsor. No end date for creating these mandates appears in Part 17. Edition read is v21.0 of 2024, pages 97 to 101 and 104 to 105 of the PDF."
+      },
+      {
+        "source": "au-npp:src.auspayplus-payto-faqs",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-round2-sonnet-2026-10-25",
+        "notes": "The section on moving direct debits to PayTo supports the fourteen day advance notice from the business, no re-approval because the original direct debit request was already authorised, the opt out during the notice period, and the five day wait before the first debit. Read live on 2026-10-25."
+      },
+      {
+        "source": "au-npp:src.auspaynet-media-release-16-december-2025-revised-outlook-for",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-round2-sonnet-2026-10-25",
+        "notes": "Supports the scope remark that AusPayNet removed its June 2030 target end-date for decommissioning BECS on 16 December 2025, sets no replacement date, and would consider a target again only once an account-to-account roadmap exists. Read live on 2026-10-25."
+      },
+      {
+        "source": "au-npp:src.auspaynet-media-release-8-july-2026-update-on-the-outlook-fo",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-round2-sonnet-2026-10-25",
+        "notes": "Supports the scope remark that the BECS outlook was unchanged by the 8 July 2026 release, so no retirement date for BECS is held after it. Read live on 2026-10-25."
+      }
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "uid": "visa-dispute:10.2",
+  "id": "10.2",
+  "rail": "visa-dispute",
+  "class": "ReasonCode",
+  "name": "EMV Liability Shift Non-Counterfeit Fraud",
+  "group": "authorization",
+  "summary": "Fraud dispute for a lost, stolen or never-received PIN-Preferring Chip Card used in person where the acceptance setup did not protect the PIN: no chip reader, a chip reader that was not EMV PIN-compliant, or an online chip transaction without online PIN whose chip data the Acquirer did not send.",
+  "triggers": [
+    "The Transaction qualifies for the EMV liability shift (VR 1.10.1.2) and the cardholder denies authorizing it or taking part in it",
+    "A PIN-Preferring Chip Card was used in a Card-Present Environment",
+    "The PIN was not protected: a chip transaction authorized online without online PIN and without Full-Chip Data in the Authorization Request, a chip read at a device that was not EMV PIN-compliant, or no Chip-Reading Device at all"
+  ],
+  "actions": [
+    "Issuer: before filing, report the Fraud Activity as fraud type code 0 (lost), 1 (stolen) or 2 (card not received as issued, NRI) (VR 11.7.3.2, ID# 0030240)",
+    "Issuer: certify that the card is a PIN-Preferring Chip Card and that the cardholder denies the transaction; explain any change from the fraud type first reported (VR 11.7.3.5, ID# 0030243)",
+    "Acquirer: check the terminal's PIN capability and the chip data sent; contest an invalid dispute at pre-arbitration"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry here means the Acquirer's right to contest. Categories 10 and 11 have no dispute response stage: the Acquirer contests with a pre-arbitration attempt, the Issuer accepts it or declines it, and a case still open goes to arbitration filed by the Acquirer (VR 11.2.2, Table 11-1, ID# 0030212). For 10.2 the pre-arbitration attempt must show that the dispute fails this condition's rules, that the cardholder has withdrawn it, or that the Issuer left out a credit or reversal the merchant had already made, or, for a delayed charge, that it belongs to an earlier stay, trip or rental during which an Imprint was taken at an EMV PIN-compliant chip reader. Compelling Evidence is not among the options for this condition (VR 11.7.3.6, Table 11-19, ID# 0030244). An Acquirer may answer a dispute only once, and a merchant must not put a disputed and returned transaction through again; it may still seek payment from the customer outside the Visa system (VR 11.2.1, ID# 0030211; VR 5.10.1.2, ID# 0003022)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions"
+  },
+  "caveat": "Invalid under 10.2, grouped by Orca: (a) PIN handled properly: the Transaction was correctly processed at an EMV PIN-Compliant Acceptance Device; (b) fraud already on record before the approval, with the same carve-outs as 10.1 (fraud type C or D, or reports about declined Transactions); (c) cash: ATM Cash Disbursement and Emergency Cash Disbursement; (d) channels without a PIN step or with their own rules: Contactless Transaction, Visa Easy Payment Service (VEPS), Mobility and Transport Transaction, Fallback Transaction; (e) other types: Mobile Push Payment Transaction, Visa Commercial Choice Omni Product; (f) a delayed charge flagged with message reason code 3902 and linked to an earlier stay, trip or rental where an Imprint was taken at an EMV PIN-compliant chip reader (VR 11.7.3.3, Table 11-16, ID# 0030241). Day counts are calendar days unless stated, and the processing date of the event that starts a count is not itself counted (VR 11.2.1, ID# 0030211).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-attempt"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.arbitration"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-nigeria-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-poland-domestic-atm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-120-days-from-processing",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.7.2.4, 11.7.3.4, 11.7.4.4, 11.7.5.4, 11.9.2.4, 11.10.3.4 and 11.10.10.4 (Tables 11-11, 11-17, 11-23, 11-29, 11-61, 11-99 and 11-143)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer-nigeria",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer-poland-atm",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-issuer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.arbitration-filing-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.1"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.3"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:liability"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition: VR 11.7.3.1 to 11.7.3.6 (ID# 0030239 to 0030244), Tables 11-14 to 11-19; VR 11.7.1 (ID# 0030223); VR 11.2.1 (ID# 0030211); VR 11.2.2, Table 11-1 (ID# 0030212, stage deadlines and country notes); VR 5.10.1.2 (ID# 0003022); VR 11.6.1, Table 11-7 (ID# 0030222, region labels).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Rules as in the 18 April 2026 edition of the Visa rules. Each rule cited carries its own last-updated month in its ID# footer, which the watch compares edition to edition. The next edition is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition (Visa Public), https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-dispute:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 against the 18 April 2026 edition: 11.7.3.1 to 11.7.3.6 (Tables 11-14 to 11-19), 11.2.1, 11.2.2 (Table 11-1), 11.5.1 (Table 11-6), 5.10.1.2 and 11.6.1. Supports, in the record's order: scope as a PIN-Preferring Chip Card used card-present with the three PIN-protection failure paths (Table 11-14); issuer reporting under fraud type 0, 1 or 2 and the two certifications with the explanation for a changed type (Tables 11-15 and 11-18); the category 10 and 11 stage sequence with no dispute response and its 30, 30 and 10 calendar day steps and country variants (Table 11-1); the 120 calendar day issuer window from the Transaction Processing Date (Table 11-17); pre-arbitration grounds that include a delayed charge tied to an Imprint at an EMV PIN-compliant reader, with Compelling Evidence absent from this condition (Table 11-19, and the condition has no column in Table 11-6); the invalid cases including the correctly processed PIN-compliant device, cash, contactless, VEPS, mobility, fallback, mobile push and Commercial Choice Omni (Table 11-16); region label All (11.6.1); calendar day counting, one response only and no resubmission of a returned transaction (11.2.1 and 5.10.1.2)."
+      }
+    ]
+  }
+}

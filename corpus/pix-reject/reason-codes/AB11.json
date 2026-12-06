@@ -1,0 +1,98 @@
+{
+  "uid": "pix-reject:AB11",
+  "id": "AB11",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Timeout Debtor Agent",
+  "group": "technical",
+  "summary": "The SPI rejects because the participant that sent the payment order took too long. BCB describes it as a timeout of the participant sending the order. The SPI raises it.",
+  "triggers": [
+    "The payer's participant exceeds the time allowed on its side of the flow [Inference: the catalog does not say which step is timed]",
+    "Time from the payer's order (t0') to settlement passes the 40-second or 45-minute limit because of delay at the payer's participant [Inference]"
+  ],
+  "actions": [
+    "Payer's participant: release the held amount and tell the payer the Pix did not go through [Inference]",
+    "Payer's participant: check its initiation times; its service level for t1 minus t0' is 0.9 seconds at the 50th percentile and 1.5 seconds at the 95th (Manual de Tempos do Pix 7.0, section 4.1.1.1)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed once the cause is fixed. The rejected order itself is final. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "AB03 covers a timeout in the SPI itself. The catalog does not explain how the SPI measures the payer side's delay [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-spi-during-processing"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AB03"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:ED05"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry AB11 (ISO name and definition, BCB comment, raising participant); Manual de Tempos do Pix 7.0, sections 1.1, 1.2 and 4.1.1.1.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.02.1",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 5.02.1. Two BCB documents date that version differently: the cumulative release notes (Notas de Versão) head it 2021-03-19, and the Catálogo de Serviços do SFN Volume VI revision history (v5.12, p.23) dates the publication of spi.5.02.1.zip 2021-03-26. Orca does not choose between them. The SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The AB11 row of the pacs.002 domain table in the 5.12.1 archive supports the ISO name, the meaning in the summary (a timeout at the participant that sent the order) and the SPI as the raising party. The AB03 row supports the caveat that AB03 is the timeout inside the SPI, and the ED05 row supports it as the generic processing error cross-reference. The cumulative release notes list AB11 as added in version 5.02.1, dated 2021-03-19 there. Timing limits, service levels, retry guidance and production dates are checked against other documents."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The AB11 row of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, meaning and raising party as in 5.12.1, and the 5.13.1 and 5.13.2 release notes change the pacs.002 table only for other codes (DS02, DU03, RR06, AG01). The statement that the 5.13 line keeps this code with an unchanged comment therefore holds. The 5.13.1 archive is no longer served, so it is read through the cumulative 5.13.2 notes; the record names 5.13.1 where 5.13.2 is now the current archive."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page data read on 2026-10-21 supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings or about the date of catalog 5.02.1."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Pages 15 and 16 (Idempotencia) and page 18 (24-hour window for the payment and return cycles) support the retry guidance: a repeated operation within the window gets the answer already sent, and the key is the EndToEndId for pacs.008 and the return id for pacs.004. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports treating a pacs.002 reject as final. No retry limit appears in the pages read. The revision history on page 23 dates the publication of spi.5.02.1.zip 2021-03-26, which supports the second date in the effective note; the first date comes from the release notes in the archive."
+      },
+      {
+        "source": "pix-reject:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Sections 1.1 and 1.2 support the 40-second primary channel limit and the 45-minute secondary channel limit, both counted from the payer participant receiving the order, with rejection by the SPI on expiry. Section 4.1.1.1 supports the initiation indicator of 0.9 seconds at the 50th percentile and 1.5 seconds at the 95th for the payer side, measured from t0 prime to t1."
+      }
+    ]
+  }
+}

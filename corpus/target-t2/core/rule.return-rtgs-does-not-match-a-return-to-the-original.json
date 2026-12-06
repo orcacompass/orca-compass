@@ -1,0 +1,55 @@
+{
+  "uid": "target-t2:rule.return-rtgs-does-not-match-a-return-to-the-original",
+  "id": "rule.return-rtgs-does-not-match-a-return-to-the-original",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "RTGS does not tie a return to the payment it gives back",
+  "statement": "The link between a return and the payment it reverses lives only in what the returning bank writes into the pacs.004. RTGS checks neither that the original payment exists and settled nor whether a recall came before the return. The returning bank fills in the original payment's references (its message identifier and message name, its end-to-end identification and UETR, and its amount and settlement date); RTGS passes these on to the receiver, uses the original end-to-end identification in its duplicate check, and otherwise does not act on them. What settles is the returned interbank settlement amount the pacs.004 states, on the settlement date it states, while the original amount is ignored for settlement and only forwarded. So RTGS itself does not stop a return for more or less than the original payment [Inference: no check comparing the two amounts appears in the pacs.004 description read]. Because nothing in RTGS pairs the two, a return can answer a recall, follow an arrangement between the banks, or be sent on the returning bank's own initiative [Inference].",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.8 and 5.3.4.2.1 to 5.3.4.2.3 (printed pages 93, 698 to 701)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:rule.return-a-return-is-a-new-payment-order"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:rule.recall-rtgs-forwards-without-checking-or-tracking"
+    }
+  ],
+  "basis": {
+    "sources": "T2 RTGS UDFS R2026.NOV: section 3.5.3.8 (RTGS does not check whether a recall request was sent before a payment return, printed page 93); 5.3.4.2.1 (no verification in RTGS against a previous settled payment, page 698); 5.3.4.2.2 (the transaction elements relevant for settlement, page 699); 5.3.4.2.3 (original message identifier and message name, creation time, end-to-end identification and UETR to be copied from the original and forwarded; original end-to-end identification duplicate checked; original instruction identification, clearing system reference, interbank settlement amount and settlement date ignored and forwarded if provided; returned interbank settlement amount and interbank settlement date relevant for settlement, pages 700 to 701). All read 2026-10-24.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The message detail is cited from the R2026.NOV UDFS (11 September 2026); earlier releases were not read.",
+    "source_edition": "T2 RTGS UDFS R2026.NOV (11 September 2026), read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV section 3.5.3.8 (printed page 93), 5.3.4.2.1 (page 698), 5.3.4.2.2 (page 699) and 5.3.4.2.3 with Tables 350 and 352 (pages 700 to 708). Supports: RTGS does not check a return against an earlier settled payment or against a preceding recall; the sender fills in the original message identifier, message name, creation time, end-to-end identification, UETR, amount and settlement date, and the outbound example repeats them; the original end-to-end identification is duplicate checked; the original instruction identification, clearing reference, amount and settlement date are ignored for settlement and forwarded; the returned amount and the settlement date are the elements that settle. That no amount comparison exists is the drafter reading from the sections read."
+      }
+    ]
+  }
+}

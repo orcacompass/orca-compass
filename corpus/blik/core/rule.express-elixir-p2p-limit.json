@@ -1,0 +1,82 @@
+{
+  "uid": "blik:rule.express-elixir-p2p-limit",
+  "id": "rule.express-elixir-p2p-limit",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Phone transfers over Express Elixir: 100,000 PLN per transfer",
+  "statement": "An Express Elixir payment order with the MP2P code, the code BLIK phone transfers use, may not exceed the system transaction limit of 100,000 PLN. Each bank also sets its own transaction limit per order code, which may not go above that ceiling.",
+  "rests_on": "rule",
+  "facet": "limits",
+  "parameters": {
+    "limit": {
+      "amount": 100000,
+      "currency": "PLN",
+      "per": "entry",
+      "text": "100,000 PLN per MP2P order in Express Elixir"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.kir-express-elixir-rulebook-1-91",
+      "section": "definitions 14, 15 and 36"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.kir-express-elixir-bank-page",
+      "section": "limits paragraph"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.p2p"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.p2p-request"
+    }
+  ],
+  "basis": {
+    "sources": "Express Elixir rulebook version 1.91, definitions 14, 15 and 36, and KIR's Express Elixir page, read 2026-09-19. Applies only to the Express Elixir leg; a phone transfer booked inside one bank or settled in the BLIK system is not bound by it [Inference].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-02-01",
+    "effective_to": null,
+    "effective_note": "The date is when Express Elixir rulebook version 1.91 came into force; the limit may be older [Unverified].",
+    "source_edition": "Regulamin systemu Express Elixir version 1.91, in force 1 February 2026, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.kir-express-elixir-rulebook-1-91",
+        "checked_on": "2026-09-19",
+        "checked_by": "blik-validator-2026-09-19",
+        "notes": "Confirms definition 36, the system transaction limit of 100,000 PLN for RTTR, RTSP and MP2P payment orders including phone transfers, and definition 14, that each institution's own transaction limit for those codes may not exceed that systemwide ceiling."
+      },
+      {
+        "source": "blik:src.kir-express-elixir-bank-page",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "KIR page for banks read on 2026-10-19 at its present address (the address first recorded now answers not found). Gives the highest Express Elixir transaction limit as 100,000 PLN for a standard transfer, and 250,000 PLN for transfers to customs and tax authorities, which agrees with the record ceiling."
+      },
+      {
+        "source": "blik:src.regulamin-systemu-express-elixir-wersja-1-92",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Express Elixir rulebook version 1.92 (in force from 1 October 2026 according to its own history table; read on 2026-10-19; it follows version 1.91 which the record still names as in force). Definition 36 sets the system limit at 100,000 PLN for orders with the phone transfer code, definition 15 ties that code to the alias database, and definition 14 keeps each participant unit limit per order code at or below that ceiling. Section 15 has the system reject orders above the system limit."
+      },
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Rulebook text approved 7 July 2026, read on 2026-10-19 (the URL no longer serves the 15 April 2026 text; the sections cited here are numbered the same). Supports the record saying BLIK phone transfers use the MP2P code in Express Elixir: the issuer services for phone transfers and transfer requests rely on that code in the Express Elixir system (3.13), and a phone transfer or transfer request routed through Express Elixir is sent for settlement with MP2P as the service type (23.1 c, 23.2 d). The 100,000 PLN ceiling itself comes from the Express Elixir sources."
+      }
+    ]
+  }
+}

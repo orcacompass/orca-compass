@@ -1,0 +1,192 @@
+{
+  "uid": "visa-dispute:11.1",
+  "id": "11.1",
+  "rail": "visa-dispute",
+  "class": "ReasonCode",
+  "name": "Card Recovery Bulletin",
+  "group": "authorization",
+  "summary": "Authorization dispute for a sale below the merchant's Floor Limit, taken without authorization, on an account that the Card Recovery Bulletin listed for the merchant's Visa Region that day. It applies only to disputes processed through 23 October 2026, and the rules name no successor.",
+  "triggers": [
+    "No authorization was sought because the amount was under the Merchant's Floor Limit",
+    "On the Transaction Date the account was in the Card Recovery Bulletin for the Visa Region where the Merchant Outlet is; a blocked BIN counts even if the account itself is not listed",
+    "If the Clearing Record has no Transaction Date, a listing within the 10 calendar days before the Transaction Processing Date counts"
+  ],
+  "actions": [
+    "Issuer: file within 75 calendar days of the Transaction Processing Date, and only for disputes processed through 23 October 2026",
+    "Acquirer at a car rental, cruise line or lodging merchant with several authorizations: show the account was not listed on the rental, embarkation or check-in date"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry here means the Acquirer's right to contest. Categories 10 and 11 have no dispute response stage: the Acquirer contests with a pre-arbitration attempt, the Issuer accepts it or declines it, and a case still open goes to arbitration filed by the Acquirer (VR 11.2.2, Table 11-1, ID# 0030212). For 11.1 the pre-arbitration attempt may show that the dispute is invalid or that the Issuer left out a merchant credit or reversal, or, for a car rental, cruise line or lodging merchant with several authorizations, that the account was not listed on the relevant start date (VR 11.8.1.4, Table 11-39, ID# 0030264). An Acquirer may answer a dispute only once, and a merchant must not put a disputed and returned transaction through again; it may still seek payment from the customer outside the Visa system (VR 11.2.1, ID# 0030211; VR 5.10.1.2, ID# 0003022)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions, for disputes processed through 23 October 2026"
+  },
+  "caveat": "Invalid under 11.1, grouped by Orca: (a) covered by chip rules instead: a Transaction at a Chip-Reading Device that qualifies for the EMV liability shift; (b) device or type: a Contactless-Only Acceptance Device, an ATM Cash Disbursement, a Mobile Push Payment Transaction (VR 11.8.1.2, Table 11-37, ID# 0030262). A T&E Transaction may be disputed under this condition only if the Transaction amount or the partial Dispute amount is at least USD 25 or the local equivalent; the minimum does not apply to Brazil domestic Installment Transactions (VR 11.4.3, Table 11-5, ID# 0030219). Day counts are calendar days unless stated, and the processing date of the event that starts a count is not itself counted (VR 11.2.1, ID# 0030211).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.dispute"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-attempt"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.pre-arbitration-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.arbitration"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-nigeria-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.acquirer-poland-domestic-atm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-tanzania-domestic",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.dispute-11-1-75-days-through-2026-10-23",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.8.1.3, Table 11-38"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer-nigeria",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-attempt-by-the-acquirer-poland-atm",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-issuer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.pre-arbitration-response-by-the-issuer-tanzania",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.arbitration-filing-by-the-acquirer",
+      "evidence": [
+        {
+          "source": "visa-dispute:src.visa-rules-2026-04-18",
+          "section": "VR 11.2.2, Table 11-1 (ID# 0030212)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:11.2"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:11.3"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:return"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition: VR 11.8.1.1 to 11.8.1.4 (ID# 0030261 to 0030264), Tables 11-36 to 11-39, each limited to disputes processed through 23 October 2026; VR 11.4.3, Table 11-5 (ID# 0030219); VR 11.2.1 (ID# 0030211); VR 11.2.2, Table 11-1 (ID# 0030212, stage deadlines and country notes); VR 5.10.1.2 (ID# 0003022); VR 11.6.1, Table 11-7 (ID# 0030222, region labels).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": "2026-10-23",
+    "effective_note": "Rules as in the 18 April 2026 edition; every 11.1 rule (ID# 0030261 to 0030264, last updated Oct 2025) is limited to disputes processed through 23 October 2026, and the edition names no replacement condition. Retired 2026-10-24 by the watch run of 2026-11-01: the 24 October 2026 edition (sections 11.9.1.1 to 11.9.1.4, ID# 0030261 to 0030264) still marks every 11.1 rule as effective through 23 October 2026 and names no successor condition, so the status is superseded with superseded_by null. Disputes processed through 23 October 2026 keep this meaning.",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026 edition (Visa Public), https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "superseded",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-dispute:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 against the 18 April 2026 edition: 11.8.1.1 to 11.8.1.4 (Tables 11-36 to 11-39), 11.4.3 (Table 11-5), 11.2.1, 11.2.2 (Table 11-1), 5.10.1.2, 11.6.1, plus 5.7.1.1 and 10.6.2.1 for the end date. Supports, in the record's order: sale below the floor limit without authorization on an account listed in the bulletin for the merchant outlet's region that day, with the blocked BIN and ten day fallback when the clearing record lacks a transaction date (Table 11-36); every 11.1 rule, and the related acquirer and merchant bulletin rules, limited to disputes processed through 23 October 2026, with no successor condition named anywhere in the edition; the 75 calendar day issuer window from the Transaction Processing Date, which matches the window stated on the linked Core Rule (Table 11-38); the invalid cases, covering chip-reader transactions under the liability shift, contactless-only devices, ATM cash and mobile push (Table 11-37); pre-arbitration grounds including the not-listed certification for car rental, cruise and lodging merchants by check-in, rental or embarkation date (Table 11-39); the category 10 and 11 stage sequence at 30, 30 and 10 calendar days with country variants and no dispute response (Table 11-1); the USD 25 T&E minimum applying here with the Brazil Installment carve-out (Table 11-5); region label All (11.6.1); calendar day counting, one response only and no resubmission of a returned transaction (11.2.1 and 5.10.1.2)."
+      }
+    ]
+  }
+}

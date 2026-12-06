@@ -1,0 +1,85 @@
+{
+  "uid": "ke-mpesa:rule.messages-no-deadline-is-set-for-acting-on-a-refused-request",
+  "id": "rule.messages-no-deadline-is-set-for-acting-on-a-refused-request",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "No deadline is set for acting on a refused request; the refusal arrives in the result callback",
+  "statement": "When M-Pesa refuses a B2C, Business Pay Bill or Reversal request after accepting it, it says so in the result it posts to the organisation's result URL, with a ResultCode other than 0 (B2C How It Works and FAQ 4; Reversal FAQs; Business Pay Bill unsuccessful result). The Daraja pages read set no time within which the organisation must act on a refusal: it corrects the cause and sends a new request when it is ready. A refused request moves no money, so there is nothing to undo.",
+  "rests_on": "guidance",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "How It Works; FAQ 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-reversal",
+      "section": "FAQs, how to determine success"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-business-pay-bill",
+      "section": "Unsuccessful Result Body"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-pay-bill"
+    },
+    {
+      "type": "part_of",
+      "to": "ke-mpesa:exc.request-refused-for-setup-account-or-receiver"
+    },
+    {
+      "type": "part_of",
+      "to": "ke-mpesa:exc.refused-for-want-of-funds"
+    },
+    {
+      "type": "part_of",
+      "to": "ke-mpesa:exc.refused-by-a-limit-rule"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, How It Works; FAQ 4; Daraja Reversals page, FAQs, how to determine success; Daraja Business Pay Bill page, Unsuccessful Result Body, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja Business Pay Bill page (undated, unversioned); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "How It Works and FAQ 4 support the later result at the result URL and a ResultCode other than 0 as failure."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "The FAQ on determining success supports the same for reversals."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-business-pay-bill",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "The unsuccessful result body supports a refusal arriving as a non-zero ResultCode. No page read states a deadline for acting on a refusal, as the record says."
+      }
+    ]
+  }
+}

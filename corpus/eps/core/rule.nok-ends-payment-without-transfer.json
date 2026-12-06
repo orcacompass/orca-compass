@@ -1,0 +1,51 @@
+{
+  "uid": "eps:rule.nok-ends-payment-without-transfer",
+  "id": "rule.nok-ends-payment-without-transfer",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "A failed payment ends with NOK, not a return",
+  "statement": "A payment that is not carried out never reaches the money: the debtor bank ends it with status NOK in the confirmation, which may carry an eps:StatusReason code explaining the decline. Because nothing was debited, nothing needs to be sent back.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "sections 6.2.2.7, 6.2.2.8, 7.1.7, 7.1.11"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "applies_to",
+      "to": "eps:txn.eps-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:return"
+    }
+  ],
+  "basis": {
+    "sources": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), sections 6.2.2.7, 6.2.2.8, 7.1.7 and 7.1.11, read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Sections 7.1.7 and 7.1.11 support the debtor bank ending a cancelled or failed payment with a NOK confirmation, and section 6.2.2.7 the NOK value; section 6.2.2.8 supports the optional status reason on a decline. The status table in 7.1.12 pairs NOK with a buyer termination or a payment not executed, which carries the closing point that nothing moved so nothing is sent back. No return message exists in the guideline."
+      }
+    ]
+  }
+}

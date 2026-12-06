@@ -1,0 +1,121 @@
+{
+  "uid": "uk-fps-reject:1162",
+  "id": "1162",
+  "rail": "uk-fps-reject",
+  "class": "ReasonCode",
+  "name": "Payee account name does not match the account number",
+  "group": "account",
+  "summary": "The name given for the payee does not match the name held on the account that the account number identifies. Both public sources agree. This is a name check made by the receiving institution when the payment arrives, and it is separate from Confirmation of Payee, which is an overlay the payer's side runs before the payment is sent.",
+  "triggers": [
+    "The payer typed a shortened, married, trading or misspelled version of the account holder's name",
+    "The payer has the right name for the wrong account, or the right account for the wrong person",
+    "A business account is held in a registered name the payer does not know"
+  ],
+  "actions": [
+    "Payer: get the exact name on the account from the payee and use Confirmation of Payee before sending again",
+    "Payer: treat a name mismatch on a payment you were pressed to make as a fraud warning, not a clerical problem"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send again once the name is confirmed with the payee. [Inference] For an immediate payment nothing reached the payee, so there is nothing to return; for a forward dated, standing order or direct corporate access payment the scheme itself sends the funds back (System Principles v11 section 5.5), so wait for that before sending again."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-fps-reject:txn.faster-payment"
+    ],
+    "excludes": [],
+    "text": "a Faster Payments credit push to any account type"
+  },
+  "caveat": "Not an ISO 20022 code. Faster Payments runs on ISO 8583 and these numerics are Pay.UK's own, so never carry a meaning here from an ISO ExternalStatusReason value or from another rail's list. A rejection is also not a return: [Inference] for an immediate payment no money reached the payee, so there is nothing to send back; for a forward dated, standing order or direct corporate access payment that was received and then rejected, the central infrastructure sends a Scheme Return Payment (System Principles v11 section 5.5). Do not read this as a Confirmation of Payee result. Confirmation of Payee is an overlay service that lets a payer check a new payee's name against what the payee's PSP holds (System Principles v11 sections 9 and 10.3); this code comes back after the payment was sent.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-fps-reject:exc.rejection",
+      "evidence": [
+        {
+          "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes"
+        },
+        {
+          "source": "uk-fps-reject:src.natwest-faster-payment-reject-and-reason-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-fps-reject:role.receiving-fps-institution",
+      "evidence": [
+        {
+          "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes"
+        }
+      ],
+      "note": "[Inference] LHV's page records that the central infrastructure passes participant rejection codes through to the sending institution, with one stated exception, so a code in this range is read as the receiving institution's rather than the infrastructure's. No public source read says so for this code on its own."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.respond-within-a-few-seconds"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.rejection-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.reject-means-the-payment-never-reaches-the-payee"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps:rule.rejection-and-return-code-lists-are-not-published"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:1171"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:1114"
+    }
+  ],
+  "basis": {
+    "sources": "Listed as a Faster Payments reject code, with the meaning given here in Orca's own words, by two independent public sources on different hosts, both read 2026-09-20: LHV Connect's Faster Payment Reject Codes table (family B) and NatWest's Understanding Faster Payment Rejection and Reason Codes page (family A). Pay.UK's own list, in the FPS Procedures Appendix B section 8.2, was not consulted and is not published. The rejection mechanics come from Faster Payments System Principles v11 and Pay.UK's Certainty of Fate proposed rule clarification, also read 2026-09-20. Confidence is capped at medium because the governing authority's own text was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Faster Payments [Unverified]. Pay.UK does not publish the code list; neither page this record rests on carries a usable date for its content: NatWest's shows none and its page metadata points to 2023 and 2024, and LHV's footer gives only a relative age, so how current the two pages are is [Unverified]. Both were read 2026-09-20 and the dating re-checked 2026-10-21.",
+    "source_edition": "The FPS Procedures, Appendix B, FPS Codes, were not consulted: Pay.UK makes the FPS rules and procedures available to participants' legal departments only, as its 2025 PFMI self-assessment states at key consideration 23.1. This record rests on two independent public sources on different hosts, LHV Connect's code reference tables and NatWest's support centre page, both read 2026-09-20, together with Pay.UK's own public documents for the mechanics.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read live 2026-10-22. The Faster Payment table lists 1162 with a meaning of creditor account name not matching the account number, matching the record's name and summary. The footer shows only a relative age. The passage on the central infrastructure passing participant codes through supports the returned_by note."
+      },
+      {
+        "source": "uk-fps-reject:src.natwest-faster-payment-reject-and-reason-codes",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read live 2026-10-22. The page lists 1162 as a rejection by the receiving bank because the beneficiary account name does not match the account number, agreeing with LHV, and its return table has a separate entry for the same fault on an accepted payment. The page shows no content date; its metadata reads Nov 2023 and Feb 2024."
+      },
+      {
+        "source": "uk-fps-reject:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22. Section 10.3 describes Confirmation of Payee as letting a payer check, for a new payee, the name they hold against the account name; section 9 Error Checking row calls it an overlay with an account name validation step that a sending participant may promote and whose use is competitive. This supports keeping it separate from the code, which comes back after submission. The part of 10.3 naming whose records the name is compared with is not machine readable in the file; the Pay.UK FAQ page covers it. Section 5.5: scheme return payments are sent by the central infrastructure for asynchronous payments received but rejected, supporting the retry and caveat wording. Section 9 Availability of Funds row: a rejection carries a code."
+      },
+      {
+        "source": "uk-fps-reject:src.pay-uk-confirmation-of-payee-faqs",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22. The FAQ describes Confirmation of Payee as a check a payer's PSP can run while a new payment is being set up, comparing the payee's name and account details before the payment proceeds, which supports treating it as a pre-payment overlay separate from a reject code. The page was not used for any outcome count, which the record no longer states."
+      }
+    ]
+  }
+}

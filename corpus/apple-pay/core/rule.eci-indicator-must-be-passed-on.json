@@ -1,0 +1,57 @@
+{
+  "uid": "apple-pay:rule.eci-indicator-must-be-passed-on",
+  "id": "rule.eci-indicator-must-be-passed-on",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "A received ECI indicator must be passed to the payment processor",
+  "statement": "The payment data inside the token may include an ECI indicator, an optional field the reference describes as defined by 3D Secure and says the card network may add. A merchant that receives one has to hand it to its payment processor, and the reference says the transaction fails otherwise. The reference sets no rule here about changing the value, and says nothing about what a given value means for authorisation or liability.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "detailed payment data keys (3D Secure), eciIndicator"
+    },
+    {
+      "type": "binds",
+      "to": "apple-pay:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "apple-pay:txn.in-app-and-web"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:liability",
+      "note": "Network liability facet. The token reference does not say how an ECI value bears on liability; no network document was read for this record."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:liability",
+      "note": "Network liability facet. The token reference does not say how an ECI value bears on liability; no network document was read for this record."
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, Detailed payment data keys (3D Secure), eciIndicator row, read 2026-09-20 and again 2026-10-21 from the saved page data. The last sentence of the statement marks what that row does not say; no network document was read for this rail.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The reference carries no date or version, so when this text took effect cannot be given [Unverified].",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read live 2026-10-21. The 3D Secure detailed payment data table, eciIndicator row, supports every part: the field is optional and belongs to the 3D Secure form, the card network may add it, a recipient has to pass it to its payment processor, and the transaction fails otherwise. The page sets no rule on altering the value and gives no meaning for authorisation or liability, which matches the record's closing sentence."
+      }
+    ]
+  }
+}

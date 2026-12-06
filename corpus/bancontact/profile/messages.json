@@ -1,0 +1,65 @@
+{
+  "uid": "bancontact:messages",
+  "id": "messages",
+  "rail": "bancontact",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages and codes does Bancontact use?",
+  "statement": "Orca found no public payment reason code list. The Bancontact Pro APIs report ten payment statuses, four intermediary and six final, and thirteen common error codes with HTTP status codes; these describe the integration, not bank returns, so they live here and not in a code directory. Refund and reconciliation data are signed with JSON Web Signatures, payouts and refunds carry remittance information within the EPC's 140 characters, and the API URLs changed from 2026-05-11 when the Payconiq brand was retired. Payouts themselves are SEPA credit transfers.",
+  "rules": [
+    "bancontact:rule.payment-statuses",
+    "bancontact:rule.api-errors",
+    "bancontact:rule.api-keys-and-signatures",
+    "bancontact:rule.remittance-information",
+    "bancontact:rule.payconiq-url-change"
+  ],
+  "exceptions": [
+    "The refunds guide uses REFUND_NOT_AVAILABLE, which the common error list does not name."
+  ],
+  "applies_to": "Bancontact in Belgium, in euro: Bancontact card payments at terminals and online, Mobile Bancontact Transactions in the Bancontact Pay app (person to merchant and person to person), and Bancontact Pro payments settled by Bancontact or by Wero",
+  "caveat": "Status names are spelled as the publisher spells them, including PENDING_MERCHANT_AKNOWLEDGMENT.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:refund"
+    }
+  ],
+  "basis": {
+    "sources": "Errors and statuses, refunds and payouts guides (052025); Merchant T&C articles 1 and 5.1; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the version date of the Merchant T&C and the start date of App T&C version 8.0; lines from the 2014 scheme answer, the developer guides and processors carry their own dates in their Rules.",
+    "source_edition": "Merchant T&C version date 2026-03-01; Bancontact Pay App T&C version 8.0; the scheme's May 2014 SEPA compliance answer; bancontact.com pages; Bancontact Pro developer guides versioned 052025; Stripe and Adyen Bancontact pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.portal-errors-statuses-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Whole errors and statuses guide (version 052025) plus the notice at its top. Supports, in the record's order: ten payment statuses, four intermediary and six final; thirteen common error codes alongside the HTTP status codes; these are integration messages and not bank return reasons; the Payconiq-brand URL notice, which gives production rollout starting 11/05/2026 (read as 11 May 2026, the page does not state its date format) and describes the changes as already live in pre-production. The page announces the rollout and does not itself confirm that it happened. The spelling caveat holds: the guide spells the pending status with the misspelled word for acknowledgment."
+      },
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 1 (definitions of API Key, Digital signatures and JSON Web Key Sets) and article 5.1 of the 2026-03-01 edition. Supports the signing claim: refund and reconciliation data exchanged with the merchant are secured with JSON Web Signatures, using key set endpoints exchanged between Bancontact Company and the integrator. Statuses, error codes, remittance text and the URL notice are not in this document."
+      },
+      {
+        "source": "bancontact:src.portal-refunds-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Get Refund IBAN error table and Introduction of the refunds guide (version 052025). Supports: the refunds guide uses a not-available refund error code that the common error list in the errors guide does not name; the create refund call is protected by a JSON Web Signature."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "uid": "ca-lynx:txn.reserved-collateral-payment",
+  "id": "txn.reserved-collateral-payment",
+  "rail": "ca-lynx",
+  "class": "TransactionType",
+  "name": "Payment to the Bank of Canada for CDS (Type R, Reserved Collateral Mechanism)",
+  "summary": "A pacs.009 a participant sends to the Bank of Canada to pay what it, or a CDSX settling institution it serves, owes CDS in the CDSX Payment Exchange; TSP-005 calls it a Type R payment, and the value R in the LocalInstrument element sends it to the Reserved Collateral Mechanism (TSP-005, Specific use pacs.009 messages and Request PayLoad; Rule 1 s.2, Reserved Collateral Payment Message). Lynx rejects one addressed to any participant other than the Bank (TSP-005; Rule 8 s.18(c)). It is funded by securities pledged out of CDSX for that purpose alone, the participant must have its RCM status active by 15:00, and one still queued at the close of Settlement Window 1 is rejected (Rule 8 ss.13(b), 18(a), (b)).",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-1-interpretation",
+      "section": "s.2, Reserved Collateral and Reserved Collateral Payment Message"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+      "section": "ss.13(b), 18"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+      "section": "Specific use pacs.009 messages; Request PayLoad; RCM Validation"
+    }
+  ],
+  "basis": {
+    "sources": "Lynx Rule 1 s.2, Reserved Collateral and Reserved Collateral Payment Message; Lynx Rule 8 ss.13(b), 18; TSP-005 Specific use pacs.009 messages; Request PayLoad; RCM Validation, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted. Restated in Orca's words.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Lynx Rule 1, Interpretation, implemented 2021-08-29, seven amendments, the last effective 2025-11-24; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "The specific-use section on the payment to the Bank for CDS supports the pacs.009 sent to the Bank, either for the sender's own CDS obligation or on behalf of a CDSX settling institution that is its customer, the Type R name, the sole CDSX Payment Exchange purpose and rejection when the receiver is not the Bank; the request payload section supports the value R sending a payment to the RCM; the RCM validation row supports the Bank being on one side."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 18(a) supports rejection of an instruction still queued in the RCM at the close of Settlement Window 1; section 18(b) supports funding by securities pledged for that purpose; section 18(c) supports rejection of a message not between the Bank and the participant; section 13(b) supports the 15:00 deadline for an active RCM status."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-1-interpretation",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2 definitions of Reserved Collateral and Reserved Collateral Payment Message support securities pledged out of CDSX solely to collateralise the payment, and a payment message sent to the Bank for the purpose of paying CDS during the CDSX Payment Exchange."
+      }
+    ]
+  }
+}

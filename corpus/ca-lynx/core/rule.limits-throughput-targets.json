@@ -1,0 +1,78 @@
+{
+  "uid": "ca-lynx:rule.limits-throughput-targets",
+  "id": "rule.limits-throughput-targets",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "Throughput targets ask each participant to settle most of its day's payments well before the close",
+  "statement": "To spread liquidity use through the day and stop participants holding payments back, every participant other than the Bank of Canada must follow TSP-004's throughput targets, which ask it to avoid delaying submission where it can and to aim for these shares of its daily payment messages, counted on what has settled rather than what was sent: by 10:00 Eastern Time, 40% by count and 25% by value; by 13:00, 60% by count and by value; by 16:30, 80% by count and by value. The Association monitors each participant against the targets and its month-over-month trend, reports to it monthly, and takes up material deviations with it, allowing for business model, location and payment history; it accepts that a participant with little overnight international traffic, or based mainly outside the Eastern time zone, may find the 10:00 target hard.",
+  "rests_on": "rule",
+  "facet": "limits",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "10:00",
+        "13:00",
+        "16:30"
+      ],
+      "timezone": "America/Toronto",
+      "on": "business_day",
+      "text": "settled share of daily payment messages: 40% by count and 25% by value by 10:00; 60% and 60% by 13:00; 80% and 80% by 16:30 Eastern Time"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-004-throughput-target",
+      "section": "ss.1 to 3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-6-payment-transmission",
+      "section": "s.9"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    }
+  ],
+  "basis": {
+    "sources": "TSP-004 ss.1 to 3; Lynx Rule 6 s.9, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "TSP-004, Lynx Throughput Target, implemented 2021-08-29, two amendments, the last effective 2025-11-24; Lynx Rule 6, Payment Transmission, implemented 2021-08-29, four amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-tsp-004-throughput-target",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1 supports the aim of spreading liquidity use and earlier settlement. Section 2 supports the exclusion of the Bank, the settled-basis measure, the avoid-delay expectation and the three targets (40 percent of volume and 25 percent of value before 10:00 Eastern Time, 60 and 60 before 13:00, 80 and 80 before 16:30). Section 3 supports monthly monitoring against targets and trends, monthly reporting, engagement on material deviations, allowance for business model, location and payment history, and the understanding about the 10:00 target for participants with little overnight international traffic or outside the Eastern zone. Edition 2025, two amendments, latest effective 2025-11-24. The sources say before each time, where the record says by."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-6-payment-transmission",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 9 supports every participant other than the Bank having to adhere to the TSP-004 throughput target requirements. Edition 2025, four amendments, latest effective 2025-11-24."
+      }
+    ]
+  }
+}

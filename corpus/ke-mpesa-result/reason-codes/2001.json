@@ -1,0 +1,301 @@
+{
+  "uid": "ke-mpesa-result:2001",
+  "id": "2001",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Credentials invalid: API user's on B2C, Reversal and Business Pay Bill; customer's PIN on a Ratiba prompt",
+  "group": "authorization",
+  "summary": "One value with two meanings depending on the API. On B2C, Reversal and Business Pay Bill it means the API user's credentials did not check out: a wrong username, a wrongly encrypted password, or the wrong certificate or algorithm used to encrypt it. On an M-Pesa Ratiba PIN prompt it means the customer gave an invalid PIN or password. Read it together with the API that returned it. Safaricom sends it in the result callback.",
+  "triggers": [
+    "B2C: the API user's username, encrypted password or encryption method is wrong (B2C Result Codes, row 2001; FAQ 12)",
+    "Reversal: the API user's credentials are invalid, or the user is not an API-channel user or not active (Reversal Result Codes, row 2001; FAQs)",
+    "Business Pay Bill: the page's sample unsuccessful result carries 2001 for invalid initiator information (Business Pay Bill, Unsuccessful Result Body)",
+    "M-Pesa Ratiba prompt: the customer entered the wrong M-Pesa PIN or an invalid password (Ratiba Error Codes, row 2001)"
+  ],
+  "actions": [
+    "B2C, Reversal or Business Pay Bill: check the initiator username and re-encrypt the password with the current public key certificate, using the portal's tool if needed (B2C FAQ 12)",
+    "Ratiba prompt: ask the customer to enter the correct PIN on a fresh prompt (Ratiba Error Codes, row 2001)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resend after the credentials are corrected; for a Ratiba prompt, send a new prompt. Repeated wrong API passwords lock the user, which then returns 8006 (B2C FAQ 13)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.business-to-customer",
+      "ke-mpesa:txn.business-pay-bill",
+      "ke-mpesa:txn.ratiba-standing-order-payment"
+    ],
+    "excludes": [],
+    "text": "B2C, Reversal and Business Pay Bill requests (the API user) and M-Pesa Ratiba prompts (the customer)"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. A single list keyed by value would merge two different failures; Orca keeps one record for the value, with each API's meaning as its own trigger.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.request-refused-for-setup-account-or-receiver",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.pin-prompt-ends-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-no-deadline-is-set-for-acting-on-a-refused-request",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.participants-portal-users-and-api-roles",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-what-ends-a-pin-prompt-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-pay-bill",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.ratiba-standing-order-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "concerns",
+      "to": "ke-mpesa:mandate.ratiba-standing-order",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2001; FAQs 12 and 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 2001; FAQs"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+          "section": "Unsuccessful Result Body"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 2001"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ke-mpesa-result:8006"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Result Codes, row 2001; FAQs 12 and 13; Daraja Reversals page, Result Codes, row 2001; FAQs; Daraja Business Pay Bill page, Unsuccessful Result Body; Daraja M-Pesa Ratiba page, Error Codes, row 2001, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); Daraja Business Pay Bill page (undated, unversioned; SHA-256 of Orca's tag-stripped text 31fdd8e7ecf43410429343b2c5307aedc0611bb29b58df1e375f77b1e7f13250); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row 2001, and FAQ 12 support the code value, B2C as an API, and the meaning that the API user's credentials are wrong, with the three causes of a wrong username, a wrongly encrypted password and a wrong certificate or algorithm. FAQ 13 supports that repeated failures lock the user, which the record links to 8006. Page text unchanged against the recorded SHA-256; undated."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row 2001, supports the code value, the Reversal API as a second place it appears, and the meaning that the API user's credentials are invalid. The FAQ on the initiator error supports that the user must be an active user on the API channel. Page text unchanged against the recorded SHA-256; undated."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-business-pay-bill",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "The unsuccessful result body sample and its field table carry 2001 with the same initiator description as the other pages, which supports the record's Business Pay Bill trigger as a sample only. The page has no result code table of its own, as the record says. Page text hashed from the tag-stripped fragments; undated."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Error Codes table, row 2001, supports the code value, the Ratiba prompt as an API, the separate meaning there (the customer gave an invalid password input or the wrong PIN on the prompt), and the advice to have the customer enter the correct PIN. Sending a fresh prompt is the record's own step. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

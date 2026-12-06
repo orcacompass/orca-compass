@@ -1,0 +1,47 @@
+{
+  "uid": "mx-spei:exc.devolucion-no-acreditada",
+  "id": "exc.devolucion-no-acreditada",
+  "rail": "mx-spei",
+  "class": "Exception",
+  "name": "Devolución of a transfer not credited to a customer account",
+  "summary": "The receiving participant sends a new transfer order of the return type back through the same SPEI instance, stating a cause from the catalogue in section 9 of the Manual, which Orca does not hold. Sixty seconds from the settlement advice is the general deadline, and Regla 25a departs from it in these cases. Participant to participant orders are not bound by it. A CoDi order gets eight seconds at any hour of any day. A low value order received by a credit institution or a mobile-transfer clearing house gets ten seconds; for a credit institution or electronic payment fund institution with fewer than 3,000 accounts that ten second deadline runs only for settlement advices between 06:00:00 and 17:59:50, and later ones are due by 06:00:10 the next banking day (fracción III gives the larger institutions no such window). Overnight cases run to a fixed clock time instead: a participant that is neither a credit institution nor the clearing house, for orders received from SPEI opening to 05:59:00, is due by 06:01:00 the same day (fracción II); a Pago Programado is due by 06:00:10 on its operation date (fracción IV); an order other than a Pago Programado received in the alternate account is due by 06:01:00 if it arrived before 06:00:00 and by SPEI closing time if it arrived later (fracción V); and for a credit institution or the clearing house, an order above 1,500 UDIS received between opening and 05:59:59 is due by 06:00:10 (fracción VI). A return sent on a later operating day is the extemporánea type and its amount must include the Regla 87a compensation, except that orders received in the last five minutes of the operating day may be returned in the first five minutes of the next one with no compensation (Regla 86a). The sending participant credits its own customer within five seconds of the return's settlement advice, four for CoDi, and tells the customer the cause within five seconds of crediting.",
+  "money_moves": true,
+  "outcome": "The receiving participant must return the payment in any of ten situations that Regla 23a lists. Authority or fraud blocks: the transfer is flagged as presumed fraudulent under the Convenio, or a judicial or administrative order bars the beneficiary account from receiving funds. Account problems: the beneficiary account does not exist, or the participant never set up with its customer the account to sweep funds to once the Regla 70a balance limit is reached. Order problems: the data does not meet section 8 of the Manual, the sending participant already used the same Clave de Rastreo on that operation date, the order is of an optional type the participant told the Administrador it would not take, or it is a CoDi order outside the permitted cases. Misdirected money: a payment that is not a Pago Programado lands in the receiving participant's alternate account, unless it is a return order that another participant sent from its own alternate account. The tenth is open-ended: any further return cause that section 9 of the Manual marks as one.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "mx-spei:role.participante-receptor"
+    },
+    {
+      "type": "decided_by",
+      "to": "mx-spei:role.participante-receptor"
+    },
+    {
+      "type": "sourced_from",
+      "to": "mx-spei:src.reglas-spei",
+      "section": "Reglas 23a, 24a, 25a, 25a Bis, 26a and 27a"
+    }
+  ],
+  "basis": {
+    "sources": "Reglas del SPEI 23a, 24a, 25a, 25a Bis, 26a and 27a, read 2026-09-20 and re-read 2026-10-22, with the transitorias of Circulares 1/2022 and 2/2025 for the dates.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-03-24",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form from the compiled text of Circular 14/2017 and restated 2026-10-22. The newest change to the provisions cited is Circular 2/2025 (Diario Oficial de la Federación 2025-02-21), which modified Regla 25a fracción VI and took effect on 2025-03-24 under its first transitorio. The other cited provisions were last set by Circular 1/2022 (published 2022-03-23) and came into force on dates between 2022-03-24 and 2023-06-19 under its first, second, seventh and ninth transitorios, so one date does not cover every sentence.",
+    "source_edition": "Circular 14/2017, Reglas del Sistema de Pagos Electrónicos Interbancarios, texto compilado, published in the Diario Oficial de la Federación on 2017-07-04 and including the amendments made by Circulares 5/2018, 11/2018, 18/2018, 3/2019, 8/2019, 1/2022, 15/2022, 16/2022, 12/2023, 2/2025 and 9/2026, the last of them published in the DOF on 2026-06-17; PDF of 296 pages read in Spanish on 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mx-spei:src.reglas-spei",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Reglas 23a, 24a, 25a, 86a and 87a support every part of the record: same-instance return with a Manual section 9 cause, the sixty second general deadline and the fracciones I to VII departures (participant to participant, the 06:01:00 case, low value ten seconds with the under 3,000 account window and 06:00:10 fallback, Pago Programado, alternate account, above 1,500 UDIS, CoDi eight seconds), the ten return situations including the alternate account carve-out, the extemporanea type with the compensation and the last five minutes exception, and the five and four second crediting and five second customer notice of Regla 27a. Currency dates checked against the transitorias of Circulares 1/2022 and 2/2025 in the compiled text."
+      }
+    ]
+  }
+}

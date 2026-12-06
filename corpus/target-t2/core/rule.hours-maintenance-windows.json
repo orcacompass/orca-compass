@@ -1,0 +1,88 @@
+{
+  "uid": "target-t2:rule.hours-maintenance-windows",
+  "id": "rule.hours-maintenance-windows",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Maintenance windows: compulsory until 02:30 after every closing day, optional from 03:00 to 05:00 on other days",
+  "statement": "T2 stops for maintenance in the night, in one of two patterns. On a business day that follows a closing day, and so on every business Monday, maintenance is compulsory: it begins at 02:30 on the closing day and ends at 02:30 on the business day, when the daytime settlement phase opens. On the other business days the operator can open an optional window from 03:00 to 05:00 when it needs one; otherwise settlement runs through the night without a break. During a window neither the GUI nor the data warehouse nor the reference data can be reached, and messages and files that arrive in A2A are held and processed once settlement resumes. A window does not change the status of any order. When T2S runs extra night-time cycles, the start of the compulsory window can be put back by up to two hours, to 04:30 at the latest.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "02:30",
+        "03:00",
+        "05:00"
+      ],
+      "timezone": "Europe/Berlin",
+      "on": "business_day",
+      "text": "Planned times, local time at the ECB's seat (CET or CEST): the compulsory window ends at 02:30 on a business day after a closing day; the optional window runs from 03:00 to 05:00 on other business days"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Appendix V paragraph 6, the 02:30 row"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2024-2616",
+      "section": "Annex point 1, replacement of Appendix V point 6, and Article 2(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.4.1, 3.4.3, 3.4.4.3 and 3.4.4.4 (printed pages 50, 53, 59 to 61)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-clm-udfs-r2026-nov",
+      "section": "sections 3.4.3 and 3.4.4.3 (printed pages 57 and 70)"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.operator"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Appendix V paragraph 6, the 02:30 row (non-optional window until 02:30 on business days after closing days including Mondays; optional window 03:00 to 05:00 if needed). Guideline (EU) 2024/2616, Annex point 1 and Article 2(2) (the table in force from 1 December 2024). T2 RTGS UDFS R2026.NOV sections 3.4.1 (maintenance on closing days), 3.4.3 (two kinds of window; no effect on order status), 3.4.4.3 (no GUI, DWH or reference data; A2A parked; start at 02:30 on the closing day, postponable to 04:30; optional window 03:00 to 05:00) and 3.4.4.4 (RTS II starts after the compulsory window). T2 CLM UDFS R2026.NOV sections 3.4.3 and 3.4.4.3 (the same windows for CLM). All read 2026-10-24.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2024-12-01",
+    "effective_to": null,
+    "effective_note": "2024-12-01 is the date from which the euro area central banks apply Guideline (EU) 2024/2616 (its Article 2(2)), which put in place the Appendix V table cited. The table in force from 2023-03-20 was not read, so whether these windows also held before 2024-12-01 is not checked here.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; Guideline (EU) 2024/2616 (OJ L, 4.10.2024); T2 RTGS UDFS R2026.NOV (11 September 2026); T2 CLM UDFS R2026.NOV (11 September 2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read at the Publications Office copy of the same CELEX text because EUR-Lex gave an empty reply to a plain request. Appendix V point 6, the 02:30 row, supports a non-optional maintenance window on business days that follow closing days, including every business Monday, ending at 02:30, and an optional window from 03:00 to 05:00 on business days if needed. The rest of the record (what is unreachable, parked A2A traffic, no change to order status, postponement to 04:30) comes from the UDFS, not the Guideline. Guideline and UDFS are two documents of one authority."
+      },
+      {
+        "source": "target-t2:src.ecb-guideline-2024-2616",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read at the Publications Office copy of CELEX 32024O2616. The Appendix V point 6 table it inserts carries the same two maintenance rows as the record, and Article 2(2) has the central banks apply it from 1 December 2024. Validity of the windows before that date was not read, as the record says."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 3.4.1 (printed pages 49 to 50) supports RTGS being in maintenance on closing days. Section 3.4.3 (page 53) supports the two kinds of window and the window not affecting order status. Section 3.4.4.3 (pages 59 to 60) supports the compulsory window starting at a planned 02:30 CET on the closing day and ending at 02:30 CET on the next working day, postponement of the start by up to two hours to 04:30 CET at the latest when extra T2S night cycles are on, the optional window at a planned 03:00 to 05:00 CET, and the GUI, data warehouse and reference data being unreachable with A2A traffic parked. Section 3.4.4.4 (page 61) supports the daytime settlement period starting after the compulsory window."
+      },
+      {
+        "source": "target-t2:src.t2-clm-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.4.3 (printed page 57) and 3.4.4.3 (page 70) support the same two windows for CLM, with the same planned CET times and the same postponement of the start to 04:30 CET at the latest."
+      }
+    ]
+  }
+}

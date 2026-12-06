@@ -1,0 +1,88 @@
+{
+  "uid": "us-ach:exc.refused-notification-of-change",
+  "id": "exc.refused-notification-of-change",
+  "rail": "us-ach",
+  "class": "Exception",
+  "name": "Refused notification of change",
+  "summary": "The ODFI sends an NOC back to the RDFI because the NOC cannot be used: it went to the wrong bank, it cannot be matched to the original entry, or its corrected data is badly formatted or does not agree with the original. It carries a code from C61 to C69.",
+  "money_moves": false,
+  "outcome": "The Originator's records stay unchanged; the RDFI learns why and may send a proper NOC. [Inference]",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "decided_by",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "follows",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.refused-noc-window-none-found"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "ODFI change reason codes for refused NOCs"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+      "section": "refused Notification of Change codes, page 16"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+      "section": "refusing an NOC"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.treasury-green-book-2025-03",
+      "section": "Notification of Change chapter, section C"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Jefferson Bank Obligations of Originators (March 2022), Bank of North Dakota ACH overview (2024) and Treasury Green Book (2025-03), read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Chapter 6 section C, Refused Notification of Change (page 6-7), read. Supports a refused NOC being an automated notice that the correction data sent cannot be processed, in the federal-payment setting. The Green Book lists only six refused codes for federal entries (C64 to C69), so the full C61 to C69 range and the grounds rest on the bank guides."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 9, the ODFI change reason codes for refused NOCs, C61 to C69, read. Supports the ODFI sending an NOC back to the RDFI, the code range C61 to C69, and the grounds: a misrouted notice, a trace number or identification that cannot be matched, badly formed corrected data, and corrected fields or a transaction code that do not agree with the original entry. The guide gives no window for a refused NOC, which fits the record rule that none was found. The outcome line is marked as inference in the record."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 16, the refused Notification of Change codes C61 to C69, read. Supports the code range and the grounds the record lists: a notice sent to the wrong ODFI, a trace number or company or individual identification that could not be matched, corrected data that could not be processed, and routing number, account number or transaction code that do not match the original entry. It states no window for a refused NOC."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 6 on refusing an inaccurate NOC and page 12 on the refused NOC codes read. Supports a refused NOC being the answer to an NOC that carries wrong data about the original transaction, the code list C61 to C69, and the guide naming the originator or its bank as the party that refuses. It gives no window and does not explain the code grounds beyond their names."
+      }
+    ]
+  }
+}

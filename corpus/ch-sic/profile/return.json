@@ -1,0 +1,90 @@
+{
+  "uid": "ch-sic:return",
+  "id": "return",
+  "rail": "ch-sic",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can a receiving bank send a settled SIC RTGS payment back, and how?",
+  "statement": "Yes. After settlement, the receiving bank sends money back with a payment return (pacs.004), which the RTGS service settles as a fresh payment to the original sender's bank. The return can answer a return request or stand on its own, and it may carry any ISO return reason, with fixed usage for three codes. No public source read sets a deadline for it or obliges a bank to return a payment it cannot credit.",
+  "rules": [
+    "ch-sic:rule.return-the-message",
+    "ch-sic:rule.return-reasons-it-may-carry",
+    "ch-sic:rule.return-link-to-the-original-payment",
+    "ch-sic:rule.return-deadline",
+    "ch-sic:rule.return-finality-of-the-return"
+  ],
+  "exceptions": [
+    "Unsettled payments are never returned: a payment still in the wait file is cancelled by the sender (camt.008) or deleted at day end instead (SNB Report and Disclosure Report 2025, chapter 6 'Settlement algorithm').",
+    "SEPA returns in euro (payment type SEPRTN) follow the SEPA implementation guidelines and belong to euroSIC, not to the Swiss franc RTGS service (Payment Returns (pacs.004) v2.4, section 3.2 and reason code element).",
+    "Unlike ACH-style schemes, no public source gives a receiving bank a right to return on a fixed reason list within a fixed window; the return is a tool, and when to use it is left to the banks. [Inference from the open reason list and the missing deadline]",
+    "From 2026-11-13 the pacs.004 guideline v2.6 applies; it keeps the same reason code rules and adds address rules for returns (Payment Returns (pacs.004) v2.6, 20 May 2026, change history and reason code element)."
+  ],
+  "applies_to": "returns of settled Swiss franc payments between participants in the SIC RTGS service",
+  "caveat": "The return is a separate, new payment. Its reason code tells the original sender why, but it has no legal force beyond what the banks agree; a customer's rights to the money are a matter between the customer and its bank under Swiss contract law.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:return"
+    }
+  ],
+  "basis": {
+    "sources": "SIX Interbank Clearing Implementation Guidelines release 4.12 (in force from 21 November 2025): SIC RTGS Payment Returns (pacs.004) v2.4, chapter 2, sections 3.2 and 3.11 and the reason and amount elements; Base Document v2.5, sections 3.2 and 3.3. Release 5.3 Payment Returns (pacs.004) v2.6 (20 May 2026) compared. SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapters 2 and 6. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail line Reasons it may carry tracked the source's wording or clause order and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when pacs.004 v2.4 took effect. Whether earlier editions already carried the open reason list with the FOCR, NARR and CUST rules was not checked. Release 5.3 brings pacs.004 v2.6 on 2026-11-13 with unchanged reason code rules.",
+    "source_edition": "SIX Implementation Guidelines release 4.12 (Base Document v2.5; SIC RTGS pacs.004 v2.4); release 5.3 pacs.004 v2.6; SNB Report on the SIC System and Disclosure Report 2025 (May 2026)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic:src.six-ig-sic-rtgs-release-4-12",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Payment Returns (pacs.004) v2.4 supports the Reasons it may carry line: any ISO external return reason code is allowed, an additional information entry is mandatory for FOCR (carrying the return request's identification) and for NARR, and a return at the original creditor's request must use CUST, which the service does not validate. Sections 3.2, 3.9, 3.10 and 3.11 support the payment types CSTRTN and SEPRTN, the mandatory references to the original payment (transaction reference, settlement amount, settlement date), and the returned amount sharing the 13 digit, 99,999,999,999.99 ceiling. Return Request (camt.056) v2.4 section 3.1 supports the return answering a request. No deadline for a return appears in the pacs.004, camt.056 or Base Document texts read, which supports the Deadline line as a statement about what was read."
+      },
+      {
+        "source": "ch-sic:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Chapter 2 (settlement finality) supports the Finality of the return line: every SIC payment, a return included, settles individually, irrevocably and with finality once the settlement account is debited, so a wrong return can only be put right by another payment. Chapter 6 (settlement algorithm) supports the first exception: a payment still in the wait file is cancelled by the sender or deleted at the end of the clearing day, not returned. The report gives no time limit for returns."
+      },
+      {
+        "source": "ch-sic:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Version 2.5 of 28 February 2025. Sections 3.2 and 3.3 (step 8) support the first line and the statement: a pacs.004 payment return is settled by the RTGS service and then delivered to the original debtor's participant, as a new payment, either as the creditor agent's alternative to a rejection after a return request or on its own. A search of the Base Document, the pacs.004 and camt.056 guidelines and the SNB report for a duty to return a payment the bank cannot credit found none, which supports the record's closing sentence as a statement about what was read."
+      },
+      {
+        "source": "ch-sic:src.six-sic-rtgs-module-documents",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Payment Returns (pacs.004) v2.6 of 20 May 2026, valid from 13 November 2026, supports the third exception: its change history changes the address rules for returns (town name and country mandatory for CSTRTN only, transitional rules for SEPRTN), and its return reason code element keeps the same rules as v2.4 (any ISO code, FOCR and NARR need additional information, CUST for a return at the original creditor's request)."
+      }
+    ]
+  }
+}

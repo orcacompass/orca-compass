@@ -1,0 +1,74 @@
+{
+  "uid": "apple-pay:finality",
+  "id": "finality",
+  "rail": "apple-pay",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is an Apple Pay payment final, and can it be undone?",
+  "statement": "Apple Pay decides neither. Apple's own agreement says Apple is not a party to a payment made through the Apple Pay APIs and is not responsible for one, and that the payment runs between the merchant and its bank, its acquirer and the card networks. So finality is the card network's question, answered by the visa and mastercard facts and by the issuer's and acquirer's agreements, and the wallet adds nothing to it and takes nothing from it. What Apple does set is narrower and concerns the token, not the payment's finality. Its token reference has the merchant or processor run a checklist on the credential before using it. A signature that does not verify or a hash that does not match tells the merchant to ignore the transaction, and so does a failed overall validation at the end of the checklist (which also covers the currency, amount and application data against the original request). A signing time more than five minutes from the transaction time is flagged only as a possible replay, and a transaction identifier already marked processed is a check against crediting the same payment twice; the reference attaches no separate instruction to either. That an ignored transaction is never presented to the card network is Orca's reading, since not processing it means nothing is sent [Inference]. Once a payment does reach the network, no wallet mechanism for pulling it back appears in the pages read [Inference].",
+  "rules": [
+    "apple-pay:rule.apple-is-not-a-party",
+    "apple-pay:rule.merchant-processes-through-its-own-chain",
+    "apple-pay:rule.merchant-verifies-then-processes",
+    "apple-pay:rule.token-signing-time-five-minutes",
+    "apple-pay:rule.duplicate-transaction-id-check",
+    "apple-pay:rule.card-and-merchant-terms-keep-governing"
+  ],
+  "exceptions": [
+    "If the token's signature or hashes fail, or the merchant's overall validation fails, Apple's reference tells the merchant to ignore the transaction; that nothing then goes to the network is Orca's reading [Inference]. A five-minute signing-time gap alone is a replay warning, not a stated rejection.",
+    "Apple may disable Apple Pay on a website at any time, which stops Apple Pay transactions there from then on. The guidelines say nothing about the effect on payments already made, so what happens to those is not stated in the pages read [Unverified]."
+  ],
+  "applies_to": "Apple Pay used to pay a merchant with a credit, debit or prepaid card held in Wallet, in an app, on the web, or in a store. Not Apple Cash, not Apple Card, not Wallet passes, and not a purchase from Apple itself.",
+  "caveat": "Do not answer whether an Apple Pay payment is final from this record. It says who answers. The answer is in visa:finality or mastercard:finality for the network the card runs on, and the channel matters there: a tap in a store and a payment in an app are different transactions under those rules.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:finality",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:finality",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "google-pay:finality",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Developer Program License Agreement 3.3.9(C)(i); payment token format reference steps 1, 5 and 7; Apple Pay and privacy notice; Acceptable Use Guidelines for Apple Pay on the Web, Prohibited Uses closing sentence, for the disabling right; read 2026-09-20. No Visa or Mastercard document was read for this rail.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Apple pages saved that day. The date is the last-updated date the Developer Program License Agreement gives for itself and Schedule 1; the other pages carry no date, and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Apple Developer Program License Agreement, public copy; the page states the Agreement and its Schedule 1 were last updated 2026-08-18, Schedules 2 and 3 on 2025-12-17 and their exhibits on 2026-08-27, and that the version accepted in a developer account is the binding one; read 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.developer-program-license-agreement",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read live 2026-10-22, public copy dated 2026-10-13 (the record cites the 2026-08-18 edition; the clause reads the same). Section 3.3.9(C)(i), first item, supports: Apple is not a party to payments made through the Apple Pay APIs and is not responsible for them, and such payments are between the developer and its bank, acquirer, card networks or other processing parties, under the agreements the developer holds with them. That the card network, not the wallet, therefore answers the finality question is the record's own inference from this clause, and the record marks the closing step as inference. The agreement speaks of payments through the Apple Pay APIs and says nothing separate about an in-store tap. It states no finality rule and no recall mechanism, which fits the record's statement that Apple decides neither."
+      },
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read live 2026-10-22. Steps 1, 5, 6 and 7 support the record: the merchant or processor verifies the signature chain and hashes, and an invalid signature or mismatched hash tells it to ignore the transaction; a signing time more than five minutes from the transaction time is described only as a possible replay, with no ignore instruction attached; step 5 checks that no payment with the same transaction identifier already shows as processed, again with no ignore instruction of its own; step 6 checks currency, amount and the application data hash against the original request; step 7 says to process only when signature, hashes and the merchant validation all pass, and otherwise to ignore the transaction. The page does not say whether an ignored transaction ever reaches the card network, which the record marks as its own reading."
+      },
+      {
+        "source": "apple-pay:src.acceptable-use-guidelines-web",
+        "checked_on": "2026-10-23",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read live 2026-10-22. The closing sentence of the Prohibited Uses section supports the record's exception: Apple reserves the right to disable Apple Pay transactions on a website at any time and for any reason it considers prudent. The guidelines say nothing about payments already made before a disablement, which the record marks as not stated."
+      }
+    ]
+  }
+}

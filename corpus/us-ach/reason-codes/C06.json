@@ -1,0 +1,108 @@
+{
+  "uid": "us-ach:C06",
+  "id": "C06",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Incorrect DFI account number and incorrect transaction code",
+  "group": "account",
+  "summary": "Both the account number and the account type are wrong; the NOC carries both.",
+  "triggers": [
+    "The account number is wrong and the entry is also coded for the wrong type of account"
+  ],
+  "actions": [
+    "Take the account number from positions 1 to 17 and the transaction code from positions 21 and 22 of the corrected data",
+    "Update the stored data before the next entry, within the time the linked Rule gives",
+    "Refuse the NOC through the ODFI only if the NOC itself is wrong, using a code from C61 to C69"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing to retry: the entry was handled and no money came back. Do not resend it. Send later entries to this account with the corrected data."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "the corporate and consumer SEC codes CBS Bank lists for it (CCD, CIE, CTX, MTE, PPD, POS, SHR), CBR and PBR; CBS Bank's list also names IAT, but the same entry bars the code for outbound IAT, and whether inbound IAT may carry it is not settled by the sources read"
+  },
+  "caveat": "IAT use is unsettled. Nacha's IAT FAQ (Q91) and CBS Bank bar the code for outbound IAT, citing field length limits on the correcting data; Nacha is the rule-maker, and on that reading inbound IAT is not barred. Jefferson Bank's originator guide (March 2022) says the code is not available for IAT and gives no outbound qualifier. No other source read speaks to IAT for this code. Treat inbound IAT as unconfirmed.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-originator-applies-the-change"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-rdfi-warrants-the-corrected-data"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-corrected-data-layout"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cor",
+      "note": "The code travels in a COR entry."
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:C01"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:C05"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), BMO NOC table (May 2025), Commerce Bank code table (2022), Jefferson Bank Obligations of Originators (March 2022) and First Hawaiian Bank NOC codes, read 2026-09-19. Nacha Operating Rules, NOC provisions and change code definitions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Notifications of Change table (C06 row) and its lead paragraph read. Supports the meaning (wrong account number together with a wrong transaction code, so the entry is aimed at the wrong account type), the corrected data layout of account number in the first 17 positions and transaction code in positions 21 and 22, the entry type list that includes CBR, PBR and IAT, the bar on outbound IAT use because of field length, and the two banking day transmission rule. Does not address inbound IAT."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "NOC section and NOC reason code list (C06 entry) read. Supports the meaning (account number and transaction code both wrong), the account number in the first 17 positions and transaction code in positions 21 and 22 with blanks between, the two banking day NOC transmission and RDFI warranty, and the refused NOC code list C61 to C69. The guide calls the code unavailable for IAT with no outbound qualifier, which the record states as a disagreement."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "NOC code table (C06 row) read. Supports the meaning (account number and transaction code both incorrect), the account number in the first 17 positions and transaction code in positions 21 and 22 with blanks in positions 18 to 20, and the two banking day NOC window. Does not address IAT."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Answer 91 read. Supports the caveat: Nacha names this code, with C03 and C07, as unavailable for outbound IAT because of field length limits on the correcting information, and says nothing about inbound IAT. Does not address non-IAT entry types."
+      }
+    ]
+  }
+}

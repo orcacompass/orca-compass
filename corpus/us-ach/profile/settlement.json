@@ -1,0 +1,114 @@
+{
+  "uid": "us-ach:settlement",
+  "id": "settlement",
+  "rail": "us-ach",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and when does money actually settle between the banks?",
+  "statement": "ACH items settle between banks through settlement accounts at the Federal Reserve. Entries are collected into files and an operator sorts them (Nacha, How ACH Payments Work, read 2026-10-22). At the scheduled clock time on the settlement date, the Reserve Bank holding the sending bank's settlement account debits or credits it by the amount of the item, and the Reserve Bank holding the receiving bank's account makes the opposite entry. The sources read do not describe the settlement as net or deferred net, so Orca does not say so. Ordinarily settlement happens at those scheduled times, not when a file or an item is received (prefunded credit originations are the stated exception, see the caveat). Which clock time applies depends on the window the file made and on whether the entry is same day, next day or two day.",
+  "rules": [
+    "us-ach:rule.settlement-what-settlement-is",
+    "us-ach:rule.settlement-whose-obligation-it-is",
+    "us-ach:rule.settlement-same-day-settlement-clock-times",
+    "us-ach:rule.settlement-future-dated-settlement-clock-time",
+    "us-ach:rule.settlement-which-day-is-the-settlement-day",
+    "us-ach:rule.settlement-effective-date-windows-are-bounded",
+    "us-ach:rule.settlement-the-settlement-asset-and-its-hours",
+    "us-ach:rule.settlement-credit-given-for-a-debit-is-not-the-same-as",
+    "us-ach:rule.settlement-prefunding-where-a-reserve-bank-requires-it",
+    "us-ach:rule.return-how-a-return-settles"
+  ],
+  "exceptions": [
+    "This record describes settlement through the Federal Reserve Banks. The Clearing House operates EPN, the other ACH operator; its settlement arrangements were not read and are not stated here [Unverified].",
+    "The 08:00 pm Eastern transmission window runs Sunday through Thursday only, not Friday, so the file that would settle the next morning is not available every night (FedACH Processing Schedule, footnote 10).",
+    "Distribution times in the schedule are targets and the Reserve Banks disclaim liability for a later distribution, so the time a receiving bank actually sees a file is not a guaranteed time (FedACH Processing Schedule, footnote 2).",
+    "Where prefunding applies, Appendix C of Operating Circular 4 overrides inconsistent provisions of the circular, including parts of the ordinary settlement mechanics (Operating Circular 4, paragraph 5.3).",
+    "Settlement between banks is not funds availability to the customer. For credit entries the receiving bank's duty to make funds available is set separately: by the Nacha rules (Providing Faster Funds Availability, citing Article Three, 3.3.1) and, for electronic payments generally, by Regulation CC (12 CFR 229.10(b), which looks to the business day after the bank receives the payment). The Nacha page does not mention Regulation CC and the eCFR text does not name ACH, so that Regulation CC reaches ACH credits is an [Inference] here. Both sources were read 2026-10-22 and are not among this record's recorded corroborations."
+  ],
+  "applies_to": "ACH credit and debit entries cleared and settled through the Federal Reserve Banks as ACH operator (FedACH), between US depository institutions holding or using a settlement account at a Reserve Bank",
+  "caveat": "The schedule's regular settlement times are the three same day times and the single 08:30 morning event. A prefunded origination instead settles when the Reserve Bank processes the items (Operating Circular 4, Appendix C, paragraph 3.1), and the Reserve Banks' Same Day ACH FAQ describes a separate advice for it. Between banks, the settlement time of an ordinary entry is therefore decided mainly by which deadline the originating bank makes, not by how fast any party acts afterwards. A bank may also set its own file cutoffs ahead of the Reserve Bank deadlines. The one bank guide read, Bank of North Dakota's ACH overview (2024, page 1), gives 1 p.m. Central (2 p.m. Eastern) for same day files, 45 minutes before the 2:45 p.m. Eastern deadline (the second of the three same day transmission deadlines), and 4 p.m. Central for future-dated files; no other bank's cutoffs were read, so how far ahead banks generally sit is [Unverified].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "us-ach:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:return"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "Federal Reserve Banks Operating Circular 4 (ACH Items), effective 2026-01-05, read in full for this record at frbservices.org: paragraphs 5.3, 8.1, 8.2, 9.3, 10.1, 10.2, 10.4, 11.1, 11.2, 14.2, and Appendix B paragraphs 2.1, 2.2 and 3.1, and Appendix C paragraph 3.1 (re-read 2026-10-21). FedACH Processing Schedule, effective 2022-09-12, read at frbservices.org 2026-09-17 and again 2026-10-21, for the transmission deadlines, target distribution times and settlement times, and its footnotes 2, 3, 7 and 10 (footnotes 4, 5 and 6 only refer back to 1, 2 and 3). Federal Reserve Same Day ACH FAQ (Advices and Balancing, question 1), read 2026-10-21, for the advice reserved for prefunded origination settlement. Nacha public page The ABCs of ACH, read 2026-09-17, for the count of settlements per business day and the Federal Reserve settlement system hours. The Nacha Operating Rules themselves are paid and were not opened.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-09-12",
+    "effective_to": null,
+    "effective_note": "The clock times are those of the FedACH Processing Schedule effective 2022-09-12, which the Reserve Banks may amend at any time (Operating Circular 4, paragraph 2.1(n)). The Operating Circular 4 paragraphs cited are those of the edition effective 2026-01-05; earlier editions were not read, so the date each paragraph first took this form is [Unverified]. Pending and not adopted: Nacha's request for comment on the definition of the term Banking Day (a Proposed Rule whose comment period closed 23 October 2026) would, from a proposed 2027-06-18, tie the Nacha Settlement Date to a Banking Day, meaning a weekday that is not a federal banking holiday, and provide that an ODFI or RDFI being closed on such a day does not stop settlement, which would take away a closed RDFI's option to defer settling a debit, an option Nacha says no RDFI uses today, while credit settlement and the Reserve Bank schedule stay as they are [Unverified until adopted].",
+    "source_edition": "Federal Reserve Banks Operating Circular 4, effective 2026-01-05; FedACH Processing Schedule, effective 2022-09-12; Nacha public pages read 2026-09-17",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Paragraphs 5.3, 10.4, 11.1, 11.2 and 14.2 and the processing schedule definition in 2.1(n) support settlement through Reserve Bank accounts on the settlement date, the schedule being amendable, Reserve Bank discretion to refuse, and the prefunding override. Appendix C paragraph 3.1 supports prefunded credit originations being deducted when the Reserve Bank processes the items. Does not describe settlement as net."
+      },
+      {
+        "source": "us-ach:src.fedach-processing-schedule-2022-09-12",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Schedule table supports the three same day settlement times, the single 8:30 a.m. ET future-dated settlement, and the 2:45 p.m. ET second same day deadline. Footnote 2 supports distribution times being targets without liability, footnote 7 the 8:30 a.m. settlement for non-same-day items, and footnote 10 the 8:00 p.m. window running Sunday through Thursday only."
+      },
+      {
+        "source": "us-ach:src.nacha-how-ach-payments-work",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the originating bank sending combined files to an ACH Operator that sorts entries to the right destination, with two operators, the Federal Reserve and The Clearing House."
+      },
+      {
+        "source": "us-ach:src.nacha-providing-faster-funds-availability",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the Article Three 3.3.1 availability duty for credits, with the 9:00 a.m. local time rule for non-same-day credits. Does not mention Regulation CC."
+      },
+      {
+        "source": "us-ach:src.regulation-cc-12-cfr-229-10-ecfr",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Subsection (b) supports electronic payments being available by the business day after the bank receives them, with receipt meaning final collected funds plus account and amount information. The text does not name ACH, so its reach to ACH credits stays the record's marked inference."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 1 origination cutoffs support 1 p.m. Central for same day files and 4 p.m. Central for future-dated files, so a bank may set its own cutoffs, and show nothing about other banks."
+      },
+      {
+        "source": "us-ach:src.frb-same-day-ach-faq",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Advices and Balancing question 1 supports a separate advice reserved for prefunded origination settlement, and question 4 under processing supports the transmission deadline deciding the settlement date and time."
+      }
+    ]
+  }
+}

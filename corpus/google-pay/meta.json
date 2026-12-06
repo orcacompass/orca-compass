@@ -1,0 +1,57 @@
+{
+  "uid": "google-pay:rail.google-pay",
+  "id": "rail.google-pay",
+  "class": "Rail",
+  "rail": "google-pay",
+  "name": "Google Pay (pass-through wallet)",
+  "governing_authority": "Google LLC, through the Google Pay API Terms of Service and the Google Pay and Wallet APIs Acceptable Use Policy, for the wallet's own rules; the card network, the card issuer and the merchant's card acquiring bank for the payment itself",
+  "record_label": "Rail Facts",
+  "brief": "docs/rails/pass-through-wallets.md",
+  "snapshot": "2026-09-20",
+  "operators": [
+    "Google LLC, which offers the Google Pay API to merchants under the Google Pay API Terms of Service effective 2021-03-01; the Google entity that provides the consumer wallet in each country was not read"
+  ],
+  "known_gaps": [
+    "no money moves on this rail: Google Pay hands a card credential to a merchant, and the payment is a card payment on the card network, so every facet below says what Google rules and what the network rules, and links to the visa and mastercard facts rather than restating them",
+    "two credentials, and only one is a token: CRYPTOGRAM_3DS returns an Android device token with a cryptogram, PAN_ONLY returns the card number saved to the user's Google Account with no cryptogram; the device-token rules, the eciIndicator and Google's liable-party table do not reach a PAN_ONLY payment",
+    "the network rules themselves are not restated here and no Visa or Mastercard document was read for this rail; the wallet facts link by uid to corpus/visa, corpus/mastercard and corpus/visa-dispute, which rest on those rulebooks",
+    "the pages read cover the Google Pay API for the web; Google Pay used to tap in a store, the Android API and the merchant and PSP APIs were not read, so no in-store transaction type is recorded",
+    "the Google APIs Terms of Service, which the Google Pay API Terms of Service incorporate, the Google Pay API Brand Guidelines, the Google Wallet consumer terms and the token lifecycle management guide: named on the pages read but not read",
+    "no amount limit of Google's own was found in the pages read; the one amount rule is that a merchant may not set a minimum or maximum specific to a buyer paying through the API",
+    "the reach of Google's own report-a-problem flow for a card payment to a third-party merchant is not stated on the help page that was read",
+    "Google merchant tokens (merchantTokenId, tokenUpdateUrl) for merchant-initiated charges: how one is revoked or disputed was not read, so no Mandate is drafted",
+    "outside this rail: Google's stored balance and bank-transfer features, Google Pay in India (a UPI app), Google Wallet passes, and purchases of Google's own goods and services such as Google Play and YouTube, where Google is the seller"
+  ],
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.google-pay-api-tos",
+      "section": "sections 1 to 7"
+    },
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.acceptable-use-policy",
+      "section": "whole page"
+    },
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.payment-data-cryptography",
+      "section": "payment method token structure and eciIndicator"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:participants",
+      "note": "The payment is a card payment; the Visa facts hold the network layer."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:participants",
+      "note": "The payment is a card payment; the Mastercard facts hold the network layer."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:rail.apple-pay",
+      "note": "The other pass-through wallet in the corpus, under the same brief."
+    }
+  ]
+}

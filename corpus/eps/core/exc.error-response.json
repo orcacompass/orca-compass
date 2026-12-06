@@ -1,0 +1,63 @@
+{
+  "uid": "eps:exc.error-response",
+  "id": "exc.error-response",
+  "rail": "eps",
+  "class": "Exception",
+  "name": "Error response",
+  "summary": "An eps request answered with an ErrorCode other than 000. For a payment initiation the answer is epsp:BankResponseDetails, from the debtor bank or from the Scheme Operator itself, and the transaction ends there. A transaction details or confirmation status request can also draw an error: code 020 for an unknown transaction ID, code 021 while the transaction is still ongoing. Errors the SO writes carry the prefix SO: in ErrorMsg.",
+  "money_moves": false,
+  "outcome": "The guideline sends the buyer on to online banking only when no error occurred, so an initiation that draws an error is followed by no authorisation and nothing is debited [Inference from IG sections 7.1.4 and 7.1.6]. What a 020 or 021 answer to a details or status request does to the payment itself is not stated in the guideline.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "initiated_by",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "decided_by",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "decided_by",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.so-validates-initiation"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "sections 4.10, 6.5, 7.1.2, 7.1.4, 7.1.5, 7.1.6"
+    }
+  ],
+  "basis": {
+    "sources": "eps Standard Implementation Guideline version 2.7, sections 4.10, 6.5, 7.1.2, 7.1.4, 7.1.5 and 7.1.6, read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Sections 6.5, 7.1.3 to 7.1.5 and 7.1.2 support an error code other than 000 in the bank response ending the initiation, sent by the debtor bank or by the Scheme Operator; 4.10 supports codes 020 and 021 on details and status requests and the SO prefix; 7.1.4 and 7.1.6 support the record's marked inference that no authorisation follows an error. The guideline does not say what a 020 or 021 answer does to the payment, as the record states."
+      }
+    ]
+  }
+}

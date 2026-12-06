@@ -1,0 +1,86 @@
+{
+  "uid": "nct-inst:NOOR",
+  "id": "NOOR",
+  "rail": "nct-inst",
+  "class": "ReasonCode",
+  "name": "Original transaction never received (response to a recall or RFRO)",
+  "group": "administrative",
+  "summary": "The Beneficiary PSP, or the Beneficiary, says it never received the payment that the recall or RFRO concerns.",
+  "triggers": [
+    "The recall or RFRO was sent to the wrong Beneficiary PSP"
+  ],
+  "actions": [
+    "Originator PSP: find the right Beneficiary PSP and direct the request there"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not to the same Beneficiary PSP. The rulebook allows one recall or RFRO per transaction, and the texts read do not say whether a request sent to the wrong PSP uses up that one chance [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "NCT Inst, in any NPC Scheme Currency"
+  },
+  "caveat": "The guidance's advice to redirect sits uneasily with the one-recall and one-RFRO limits (NPC010-01 2025 v1.1 sections 4.3.2.2 and 4.3.2.3) [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.response-to-a-recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.response-to-an-rfro"
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.response-to-a-recall-within-15-banking-business-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.response-to-an-rfro-within-15-banking-business-days"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AG09"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:RC01"
+    }
+  ],
+  "basis": {
+    "sources": "NPC020-01 v3.1 section 3, NOOR; NPC012-01 2025 v1.1 sections 2.4.2 and 2.9.2 (camt.029 negative response codes for a recall and for an RFRO); NPC010-01 2025 v1.1 section 4.3.2.2 and CT-02.01 to CT-02.07 (three recall reasons, 10 Banking Business Days or 13 months, one recall, 15 Banking Business Day response), 4.6.1 AT-R051 and AT-R057; chapter 7 (Banking Business Day); NPC010-01 2025 v1.1 section 4.3.2.3 and its steps 1 to 5 (13 months, one RFRO, 15 Banking Business Day response), 4.6.1 AT-R071 and AT-R077; chapter 7 (Banking Business Day).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "NPC010-01 2025 v1.1 and NPC012-01 2025 v1.1 were issued and took effect on 2025-11-21; the 2025 rulebook first took effect on 2025-10-05 as v1.0. NPC020-01 v3.1 was published and took effect on 2026-07-03 as a clarification and correction release. Version 1.2 of the rulebook and the Inter-PSP IG, and version 3.2 of NPC020-01, took effect on 2026-10-09 and change only the unstructured address end date and, in the guidance, the sentence tying it to the rulebook effective 5 October 2025 (version histories; the two guidance texts compared 2026-10-18); this record's wording, written from the earlier editions, is unaffected. The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC020-01 v3.1; NPC010-01 2025 v1.1; NPC012-01 2025 v1.1",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc020-01-nct-inst-reason-codes-v3-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the name and meaning, a recall or RFRO addressed to the wrong Beneficiary PSP, and that it is a negative response only against NPC020-01 v3.1 section 3, NOOR. Confirms the 15 Banking Business Day recall and RFRO response windows against NPC010-01 2025 v1.1 sections 4.3.2.2 and 4.3.2.3, and the one-recall and one-RFRO limit per transaction against the same sections."
+      },
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "V14 (Sonnet 5.5)",
+        "notes": "Read in rulebook version 1.2 (word-compared with 1.1, unchanged on these points): step CT-02.03R of 4.3.2.2 supports a transaction never received as a ground for a negative response; 4.3.2.2 and 4.3.2.3 support the 15 Banking Business Day answer windows and one Recall and one RFRO per transaction. Reason code guidance 3.2 row for NOOR is unchanged from 3.1."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "uid": "blik:finality",
+  "id": "finality",
+  "rail": "blik",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is a BLIK payment final, and can it be undone?",
+  "statement": "A BLIK payment is fixed the moment the user's bank authorises it: the authorisation is irrevocable and nobody can withdraw the order. When PSP registers the issuer's positive answer, a settlement order enters the BLIK system and cannot be revoked from then on. The rulebook gives the Settlement Finality Act's effect to the net settlement orders PSP places in SORBNET3 for the participants, which are a different thing from that registered order. What the user sees as instant is the bank's commitment; the money between banks moves in the next net settlement on a business day. The rulebook names three routes back: a separate refund; a cancellation or correction (PSP or the acquirer may cancel for a technical error, and a cancellation or correction is possible for 13 months from authorisation, for which the rulebook names no reason); and a complaint. It does not say these are the only routes, and it does not say how Mastercard's rules bear on BLIK-C. Phone transfers sent over Express Elixir follow KIR's rule instead: irrevocable once KIR registers them.",
+  "rules": [
+    "blik:rule.order-entry-and-irrevocable-authorisation",
+    "blik:rule.settlement-order-irrevocable",
+    "blik:rule.p2p-express-elixir-irrevocable",
+    "blik:rule.cancellation-or-correction-13-months"
+  ],
+  "exceptions": [
+    "BLIK-C runs on Mastercard's network as well; whether Mastercard's own finality and chargeback rules reach a BLIK-C payment is not stated in the BLIK rulebook [Unverified].",
+    "A phone transfer booked inside one bank never enters Express Elixir or BLIK settlement; its finality is that bank's own [Inference]."
+  ],
+  "applies_to": "BLIK in Poland, in PLN: code payments, cash, refunds to the user, contactless BLIK-C, phone transfers and transfer requests, and recurring payments, among PSP's participants",
+  "caveat": "Do not read BLIK as instant settlement. Authorisation is real time and irrevocable, but interbank settlement of code payments is deferred and net, and only a phone transfer over Express Elixir is an instant credit transfer.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mastercard:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "blik:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "blik:recall"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook §12, §29 and §31.3; Express Elixir rulebook 1.91 §18; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form from the BLIK rulebook editions approved on 15 April 2026 and PSP's public pages. The rulebook prints no effective date, so when each provision first applied is [Unverified].",
+    "source_edition": "BLIK rulebook single-session and multi-session editions approved 15 April 2026; BLIK FAQ and recurring payments pages; Express Elixir rulebook 1.91; Stripe and Adyen BLIK pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Single-session rulebook text approved 7 July 2026, read on 2026-10-19 apart from the personal-data chapter. Supports, in the record's order: authorisation is irrevocable and neither a participant nor a third person can withdraw the order (12.1); the settlement order enters the BLIK system when PSP registers the issuer's positive result and cannot be revoked from then (29.2, 29.4); the Settlement Finality Act effect is given to orders placed in SORBNET3 through PSP, a separate provision from the registered order (31.3, 31.8); the issuer's payment commitment arises at authorisation (12.2); interbank money moves in net settlement on Polish business days (29.5, 29.7, 31.4, 31.5); the three routes back are a refund transaction (definition of mobile transaction, section 2), a technical-error cancellation by PSP or the acquirer (12.4), cancellation or correction within 13 months with no reason or actor named (12.5), and complaints (section 9); no provision says these are the only routes and none addresses Mastercard rules for BLIK-C. Phone transfer routing to an instant payment system is tied to Express Elixir by 3.13 and 7.1 l."
+      },
+      {
+        "source": "blik:src.kir-express-elixir-rulebook-1-91",
+        "checked_on": "2026-09-19",
+        "checked_by": "blik-validator-2026-09-19",
+        "notes": "Confirms that phone transfers routed over Express Elixir follow KIR's own irrevocability rule, fixed once KIR registers the order, distinct from BLIK's own finality rule."
+      },
+      {
+        "source": "blik:src.regulamin-systemu-express-elixir-wersja-1-92",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Express Elixir rulebook version 1.92, whose history table gives 1 October 2026 as its start, read on 2026-10-19. Supports the record's last sentence: an order cannot be withdrawn once KIR has registered it in the system (18.1, 18.2) and the receiving unit's authorisation is irrevocable (18.6); the MP2P code marks the phone transfer service type (section 2, definitions 15 and 23). Does not address BLIK settlement."
+      }
+    ]
+  }
+}

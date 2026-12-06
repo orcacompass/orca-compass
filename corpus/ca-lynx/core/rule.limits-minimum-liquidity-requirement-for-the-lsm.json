@@ -1,0 +1,101 @@
+{
+  "uid": "ca-lynx:rule.limits-minimum-liquidity-requirement-for-the-lsm",
+  "id": "rule.limits-minimum-liquidity-requirement-for-the-lsm",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "A participant must fund the LSM to its Minimum Liquidity Requirement before it can settle there",
+  "statement": "The By-law lets the Association require a participant other than the Bank of Canada to put at least a set amount of liquidity into a settlement mechanism, and a participant below that amount cannot settle in it. Only the Liquidity Savings Mechanism has such a requirement today; for the RTM, the UPM and the RCM it is zero. When the LSM opens, the participant apportions enough from its credit limit to meet its requirement, by hand or by a standing transfer set up beforehand, and the Association marks its LSM active only once the requirement is met; a participant that falls short stays inactive in the LSM until it apportions more, which may mean pledging more collateral. Each participant's LSM requirement is calculated from its own history, as 1% of the average daily value of the payments it sent over the previous 12 months, rounded to the nearest $10,000, with forecast activity used for a new participant until it has enough Lynx history. The Association recalculates it every quarter: each participant is told its new figure by email on business day 2 of January, April, July and October, the figure takes effect when the operating schedule of business day 5 of that month opens, and each year's recalculation dates are sent out before the year begins. Lynx screens and technical documents call it the Minimum Start of Day (SOD).",
+  "rests_on": "law",
+  "facet": "limits",
+  "parameters": {
+    "limit": {
+      "rate": 1,
+      "unit": "percent",
+      "measured_over": "the participant's average daily value of payments sent over the prior 12 months, recalculated quarterly and rounded to the nearest $10,000",
+      "kind": "formula",
+      "text": "LSM Minimum Liquidity Requirement: 1% of average daily payment value sent over the prior 12 months; zero for the RTM, UPM and RCM"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+      "section": "ss.20, 21(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-1-interpretation",
+      "section": "s.2, Minimum Liquidity Requirement"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-4-commencement",
+      "section": "ss.1(d), 2, 3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-003-system-parameters",
+      "section": "ss.2.3, 2.3.1"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.association"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9 ss.20, 21(2); Lynx Rule 1 s.2, Minimum Liquidity Requirement; Lynx Rule 4 ss.1(d), 2, 3; TSP-003 ss.2.3, 2.3.1, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 1, Interpretation, implemented 2021-08-29, seven amendments, the last effective 2025-11-24; Lynx Rule 4, Commencement, implemented 2021-08-29, one amendment, effective 2025-11-24; TSP-003, Lynx System Parameters, implemented 2021-08-29, three amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 20 supports the Association setting a minimum apportionment for a settlement mechanism before the cycle, excluding the Bank. Section 21(2) supports the participant having to apportion at least that minimum. Text current to 2026-09-30."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-4-commencement",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1(d) supports apportioning to the LSM on its opening, manually or through standing transfers arranged earlier. Section 2 supports activation of the LSM status only once the requirement is met and the Bank being exempt. Section 3 supports a short participant staying inactive in the LSM until it apportions more, possibly after pledging more collateral. Edition 2025, one amendment effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-003-system-parameters",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2.3 supports the requirement being set per mechanism, currently only on the LSM with zero for the RTM, UPM and RCM, and the Minimum Start of Day name in technical documents and the Web Client. Section 2.3.1 supports the calculation basis (prior 12 months of payments sent, 1 percent of average daily value, rounded to the nearest ten thousand dollars), forecast use for a new participant, quarterly update, notice by email on the second business day of January, April, July and October with effect on the fifth business day, and an annual schedule of recalculation dates before each year. Edition 2025, three amendments, latest effective 2025-11-24. The record states a calculation method and zero values, not any participant amount."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-1-interpretation",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2 definition of Minimum Liquidity Requirement supports the requirement being a minimum apportionment, excluding the Bank, for eligibility to settle within that mechanism, and the Minimum Start of Day name in technical documents and the Web Client. Edition 2025, seven amendments, latest effective 2025-11-24."
+      }
+    ]
+  }
+}

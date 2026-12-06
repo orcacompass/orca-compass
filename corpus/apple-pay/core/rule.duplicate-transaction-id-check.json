@@ -1,0 +1,51 @@
+{
+  "uid": "apple-pay:rule.duplicate-transaction-id-check",
+  "id": "rule.duplicate-transaction-id-check",
+  "rail": "apple-pay",
+  "class": "Rule",
+  "name": "A repeated transaction identifier means the payment was already credited",
+  "statement": "Before it credits a payment the merchant confirms that no payment carrying the same transaction identifier already shows as processed. The reference says it is enough to look at payments whose transaction time falls inside the same five minute window as the identifier being checked. The transaction identifier is generated on the device and travels in the token header.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "apple-pay:src.payment-token-format-reference",
+      "section": "step 5; header keys and values, transactionId"
+    },
+    {
+      "type": "binds",
+      "to": "apple-pay:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "apple-pay:txn.in-app-and-web"
+    },
+    {
+      "type": "part_of",
+      "to": "apple-pay:exc.merchant-ignores-the-transaction"
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, step 5 and the header table, read 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The reference carries no date or version, so when this text took effect cannot be given [Unverified].",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read step 5 and the last bullet of step 1 of the verification procedure, and the header table row for the transaction identifier, from the live documentation data (identical to the copy saved 2026-09-20; the page itself is script-rendered). Supports, in the record's order: before crediting, the party checks that no payment with the same transaction identifier already shows as processed; for efficiency only payments whose transaction time lies within the five minute window of the current identifier need be examined, the window being set in step 1; the identifier is a hexadecimal string generated on the device and sits in the token header."
+      }
+    ]
+  }
+}

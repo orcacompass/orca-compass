@@ -1,0 +1,59 @@
+{
+  "uid": "boleto:rule.devolucao-next-business-day",
+  "id": "rule.devolucao-next-business-day",
+  "rail": "boleto",
+  "class": "Rule",
+  "name": "Automatable devoluções and adjustments by the next business day",
+  "statement": "Where the problem behind a devolução or an acerto de diferença is one that can be detected automatically, the transfer must be made no later than the business day after the original settlement.",
+  "rests_on": "rule",
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 1,
+      "unit": "business_day",
+      "from": "settlement_date",
+      "text": "by the business day after settlement"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.bcb-resolucao-443",
+      "section": "art. 18 §1"
+    },
+    {
+      "type": "binds",
+      "to": "boleto:role.destination-institution"
+    },
+    {
+      "type": "binds",
+      "to": "boleto:role.receiving-institution"
+    },
+    {
+      "type": "part_of",
+      "to": "boleto:exc.interbank-devolucao"
+    }
+  ],
+  "basis": {
+    "sources": "Res. BCB 443 art. 18 §1, read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-02-03",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from Res. BCB 443, consolidated version 3.0. The date is the day the resolution entered into force (art. 26).",
+    "source_edition": "Resolução BCB nº 443 of 2024-12-12, consolidated text version 3.0 (amended by Res. BCB 467/2025 and 515/2025), read in Portuguese from the BCB normativos data endpoint on 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.bcb-resolucao-443",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Art. 18 §1 supports the single claim: where the problem behind a devolução or adjustment can be detected automatically, both are due by the business day after the settlement of the original obligation."
+      }
+    ]
+  }
+}

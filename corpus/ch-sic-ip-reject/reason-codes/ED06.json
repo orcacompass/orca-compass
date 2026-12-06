@@ -1,0 +1,105 @@
+{
+  "uid": "ch-sic-ip-reject:ED06",
+  "id": "ED06",
+  "rail": "ch-sic-ip-reject",
+  "class": "ReasonCode",
+  "name": "SIC IP cancelled a transfer out of SIC IP",
+  "group": "network",
+  "summary": "Until release 5.3 on 2026-11-13, the SIC IP service uses ED06 to tell a participant that it cancelled that participant's own liquidity transfer out of the IP service. It is not a customer payment code, and it is withdrawn from 2026-11-13, after which cancellation notices cover only IP customer payments.",
+  "triggers": [
+    "The SIC IP service cancels a transfer payment from the SIC IP service (pacs.009, payment type IPLQTF) that the participant submitted to move liquidity from its IP settlement account to its RTGS settlement account (IP-pacs.002 v2.3 sections 3.1.6 and 4.3; IP-pacs.009 v2.3 section 3.1)",
+    "Why the service cancels such a transfer is not stated in the public guidelines [Unverified]; lack of cover on the IP settlement account is one possibility [Speculation]"
+  ],
+  "actions": [
+    "Participant (liquidity management): the funds stayed on the IP settlement account; check the RTGS position and submit a new transfer if liquidity is still needed there [Inference]",
+    "Participant: expect no ED06 after 2026-11-13; SIX changed how transfer payments are handled under CR2026-SIC-0005, and the release notes point to an extranet document for the new process (SIC Platform Release Notes 2026 v1.3 section 4.2.3)",
+    "Systems teams: keep ED06 readable for notices dated before 2026-11-13 and for archives [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The cancelled transfer is not revived. A new transfer payment from the SIC IP service may be submitted [Inference]. The public guidelines set no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SIC IP service, until 2026-11-13 only: the IP Cancellation Information (pacs.002 CNC002, status CANC) for a transfer payment from the SIC IP service (pacs.009, payment type IPLQTF), a participant moving its own liquidity out of the IP service. Not used for customer payments."
+  },
+  "caveat": "Withdrawn from 2026-11-13 with SIC platform release 5.3: IP-pacs.002 v2.4 limits cancellation information to IP customer payments (section 3.1.6) and drops ED06 from the reason list (section 4.3), as part of CR2026-SIC-0005, the move of the RTGS service to the SIC5 platform. How a failed transfer out of SIC IP is reported after that is described only in an extranet document, which is participant-only.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.cancel-a-transfer-payment-ed06"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.sic-ip-service",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.cancellation-of-a-transfer-payment-ed06",
+      "evidence": [
+        {
+          "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+          "section": "IP Status Report (pacs.002) v2.4, change history and section 4.3"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:ED05"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:TM01"
+    }
+  ],
+  "basis": {
+    "sources": "IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21) sections 3.1.6 and 4.3 (CNC002 for pacs.009 and code ED06); IP-pacs.002 v2.4 (2026-02-27, valid from 2026-11-13) change history for version 2.4 (CR2026-SIC-0005) and sections 3.1.6 and 4.3; IP-pacs.009 v2.3 (2026-02-27, valid from 2026-11-13) sections 3.1 and 3.2 (transfer payment from SIC IP service, IPLQTF); SIC Platform Release Notes 2026 v1.3 (dated 2026-09-21) section 4.2.3.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Listed in the edition in force since release 5.2; first listing not established",
+    "effective_to": null,
+    "effective_note": "Listed as a CNC002 reason in IP-pacs.002 v2.3 (2025-02-28), in force since 2025-11-21 with SIC platform release 5.2; which edition first listed it was not established. Withdrawn from 2026-11-13: IP-pacs.002 v2.4 (2026-02-27), valid from that date with release 5.3, removes ED06 (change history, CR2026-SIC-0005; section 4.3). Not superseded yet: the monthly watch retires this record once 2026-11-13 has passed.",
+    "source_edition": "IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21) and v2.4 (2026-02-27, valid from 2026-11-13)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "IP Status Report guide v2.3 (28 Feb 2025, valid from 2025-11-21, SIC platform release 5.2): section 3.1.6 lets the cancellation notice refer to a transfer payment from the SIC IP service (pacs.009) as well as to customer payments, and the reason rule in section 4.3 names ED06 as the code for the service cancelling such a transfer. This supports the summary, the trigger and the applies-to text for the period until release 5.3. The edition shows ED06 in force; it does not date its first listing, as the effective note says. The guide sets no time for such a cancellation and gives no reason for it."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "IP Status Report guide v2.4 (27 Feb 2026, valid from 2026-11-13): the change history for this edition, tied to CR2026-SIC-0005 (the move of the RTGS service to the SIC5 platform), restricts the cancellation notice to IP customer payments (section 3.1.6), drops the pacs.009 message type from it and removes ED06 from the cancellation reasons (section 4.3). This supports the withdrawal date of 2026-11-13, the statement that cancellation notices afterwards cover only IP customer payments, and the caveat. The guide does not describe how a failed transfer out of the IP service is reported afterwards."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-sic-platform-release-notes-2026-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Release Notes 2026 v1.3 of 2026-09-21, section 4.2.3 with Table 21, and the timeline in section 1.3: release 5.3 goes live on 2026-11-13; CR2026-SIC-0005 adjusts some IP service processes, with the IP status report and IP transfer payment messages among those affected, and the participant impact is described in an extranet document (SIC5 Project Phase 2) that is not public. This supports the second action line and the caveat's pointer to a participant-only description."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-interbank-clearing-implementation-guidelines-cross-servi",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "IP Transfer Payments guide, pacs.009 v2.3 (27 Feb 2026, valid from 2026-11-13), sections 3.1 and 3.2 and the account elements in the technical part: the transfer payment from the SIC IP service is payment type IPLQTF, submitted by the participant in the IP service and delivered to the system manager, with an IP execution confirmation returned to the participant afterwards; the debited account is the IP settlement account and the credited one is the RTGS settlement account. This supports the trigger's description of the participant's own liquidity transfer. The change history lists the CR2026-SIC-0005 changes for this edition. The guide says nothing about why such a transfer would be cancelled."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-interbank-clearing-implementation-guidelines-cross-servi-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "IP Transfer Payments guide, pacs.009 v2.2 (28 Feb 2025, valid from 2025-11-21), the use case and payment type sections and the account elements: the edition in force until release 5.3 has the same IPLQTF transfer payment from the SIC IP service, with the IP settlement account as the debited account and the RTGS settlement account as the credited one. This supports the trigger for the period when ED06 is live. The record cites the later v2.3 for the same points; the two editions agree on them."
+      }
+    ]
+  }
+}

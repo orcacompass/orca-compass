@@ -1,0 +1,51 @@
+{
+  "uid": "eps:rule.no-transfer-if-merchant-unreachable",
+  "id": "rule.no-transfer-if-merchant-unreachable",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "No transfer when the merchant misses the vitality check",
+  "statement": "If the merchant does not answer the vitality check before the timeout, the Scheme Operator tells the debtor bank with HTTP status 412, the bank shows the buyer an error and sends them to the merchant's NOK URL, and no credit transfer is executed; the buyer's TAN counts as used.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "section 7.1.9"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "eps:txn.eps-payment"
+    }
+  ],
+  "basis": {
+    "sources": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), section 7.1.9, read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Section 7.1.9 supports every part in the record order: the merchant missing the vitality check inside the timeout, the SO informing the debtor bank with HTTP 412, the bank showing the buyer an error and redirecting to the merchant NOK URL, no credit transfer being executed, and the buyer TAN being marked used."
+      }
+    ]
+  }
+}

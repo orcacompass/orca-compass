@@ -1,0 +1,149 @@
+{
+  "uid": "rtp-return-request:FRAD",
+  "id": "FRAD",
+  "rail": "rtp-return-request",
+  "class": "ReasonCode",
+  "name": "Fraudulent origin (claimed fraud or unauthorized payment)",
+  "group": "authorization",
+  "summary": "The sending participant asks for money back because it claims the RTP payment was fraudulent, for example an account takeover or other unauthorized payment. The Operating Rules name this code and exempt it from the ten banking day response deadline so the receiving participant can investigate.",
+  "triggers": [
+    "The sender's account was taken over and a payment went out that the account holder did not authorize",
+    "The account holder reports a payment they did not make",
+    "The sending participant has determined that an RTP-native payment was not authorized by the sender: the Fraud Reporting and Acting on Alerts interpretation of 2026-09-14 (section 1.b) requires FRAD for that report"
+  ],
+  "actions": [
+    "Sending participant: reach for FRAD as soon as a payment looks unauthorized, an account takeover for example, whether the customer reported it or the bank suspects it; the 2021 guidelines treat the coded request as the bank's report of unauthorized payments to TCH under the Operating Rules. Under the 2026-09-14 interpretation (section 1.b, note 3) the duty to use FRAD attaches once the bank has determined the payment was unauthorized, and a return sought without that determination may go under another code, such as CUST",
+    "Sending participant: where the receiving participant answered the original payment with accept without posting (ACWP), hold the request until it has said what it will finally do with the payment (2021 guidelines item 5)",
+    "Sending participant: consider offering the standard optional indemnity with the request; the 2021 guidelines expect it to accompany FRAD, DUPL, or TECH most often",
+    "Receiving participant: FRAD is outside the ten banking day deadline, but the investigation should start promptly and the answer go out as soon as it is finished",
+    "Receiving participant: if funds are returned, send them as a new payment addressed to the original sender's account and referencing the original payment"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A request may not be resubmitted after a negative response with reason CUST (Operating Rules VII.D.4), unless TCH requires the resubmission. The 2021 guidelines (item 8) allow one more request for the balance after a partial return, after a NOAS answer or no answer within the ten banking day window, or where the parties agree [Inference: the ten banking day trigger does not fit FRAD, which has no fixed response deadline]. Confirming reportable fraud after an earlier request under another code obliges a second request, with FRAD or UAPA (2026-09-14 interpretation, section 1.b, note 4)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "a settled RTP credit transfer claimed to be fraudulent or unauthorized"
+  },
+  "caveat": "An RTP payment is final and irrevocable once accepted, and the sender cannot cancel it (Operating Rules I.E, III.E). A Request for Return of Funds is a non-financial message, not a cancellation, not a debit, and not an ACH-style return (VII.D). The receiving participant must answer it but need not return funds (VII.D.1). If funds come back, they travel as a new payment, never a reversal: a wire, an ACH credit, another RTP credit transfer or, discouraged by the guidance, a check (2021 guidelines item 4). Since 2026-03-31 an RTP-native payment the sender was fraudulently induced to authorize takes UAPA, not FRAD, or UPAY where the induced payment meets the Request for Payment warranty claim prerequisites, and the required fraud reporting covers RTP-native payments only, not RTP/Zelle messages (2026-09-14 interpretation, section 1.b).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.request-for-return-of-funds"
+    },
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.response-to-a-request-for-return-of-funds"
+    },
+    {
+      "type": "raised_in",
+      "to": "rtp:exc.return-of-funds-as-a-new-payment"
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.sending-participant-debtor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp:role.receiving-participant-creditor-fi",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a request reason (DUPL, FRAD, TECH, UAPA, UPAY) the sending participant writes the code in the camt.056 and the receiving participant acts on it without sending it; on an answer reason (CUST, NOAS) the receiving participant writes it in the camt.029."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.frad-request-no-deadline-until-2027-03-01",
+      "evidence": [
+        {
+          "source": "rtp-return-request:src.tch-rtp-rules-interpretation-fraud-reporting-2026-09-14",
+          "section": "section 1.c"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.answer-to-frad-or-upay-when-the-investigation-ends",
+      "evidence": [
+        {
+          "source": "rtp-return-request:src.tch-rtp-operating-rules-2026-06-01",
+          "section": "Rule VII.D.2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp:rule.return-within-2-business-days-of-a-yes-as-a-guideline",
+      "evidence": [
+        {
+          "source": "rtp-return-request:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+          "section": "operating guideline 2"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:UPAY"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:CUST"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:NOAS"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-return-request:UAPA"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VII.D (any reason, including unauthorized payments), VII.D.1 (must respond, no duty to return), VII.D.2 (names FRAD and exempts it from the ten banking day deadline), VII.D.4, I.E and III.E (finality); Rule VII.D reads the same in the edition effective 2026-10-04. TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), items 2, 4, 5, 6, 7, 8 and 11. TCH RTP Rules Interpretation, Fraud Reporting and Acting on Alerts, dated 2026-09-14 (marked Public), sections 1.b, 1.c and 1.d and notes 1, 3 and 4. TCH Compendium of RTP Rule Change Summaries, November 2019 to 2026 (marked Public), summary 22, effective 2019-11-18. ISO 20022 External Code Sets 2Q2026 (file 2Q2026_externalcodesets_v3.json): FRAD is in ExternalCancellationReason1Code, where ISO names it fraudulent origin. All read 2026-10-04. Group authorization chosen because the claim is that the payment was not authorized by the account holder or was fraud; the schema has no fraud group. Restated 2026-10-10 under the cite-do-not-reproduce rule: actions 0, 1 and 3, the retry rule, the request and response rows and the caveat's list of payment methods, which followed guideline 7, item 5, item 8 and item 4 of the 2021 guidelines, Operating Rules VII.D.2 and section 1.c and note 4 of the 2026-09-14 interpretation in their wording or order; they were compared with the Operating Rules edition effective 2026-06-01, the 2021 guidelines and the 2026-09-14 interpretation, fetched and read again on 2026-10-10, and rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2019-11-18",
+    "effective_to": null,
+    "effective_note": "The FRAD exemption from the response deadline is stated in the 2019-11-18 rule change summary (summary 23 in the TCH Compendium of RTP Rule Change Summaries as served 2026-10-10; the compendium numbers newest first, so the number moves as summaries are added), when the deadline became ten banking days (then Rule VII.C.2, now VII.D.2). The code itself may be older [Unverified]. The required use of FRAD to report a payment determined to be unauthorized dates from 2020-01-01. From 2026-09-30 the fraud reporting duty with FRAD or UAPA extends to IDS payments (2026-09-14 interpretation, section 1.d.ii); on 2027-03-01 it extends to OBO payments (section 1.d.i) and the two business day deadline in section 1.c begins.",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VII.D.2; TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), items 5 to 8; TCH RTP Rules Interpretation, Fraud Reporting and Acting on Alerts, dated 2026-09-14",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp-return-request:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Rule VII.D supports a request for any reason including unauthorized payments and its not being a cancellation, VII.D.1 the duty to answer without a duty to return, VII.D.2 FRAD being exempt from the ten banking day period with prompt investigation expected, VII.D.4 the CUST resubmission bar, and I.E and III.E the finality line in the caveat. Read in the edition effective 2026-06-01; unchanged in the edition effective 2026-10-04."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Operating guideline 7 supports using FRAD where an account takeover or other unauthorized payment is suspected or reported and treating that as the report to TCH; guideline 5 supports holding the request until an accept without posting is finally disposed of and the fraud claim exemption from the 60 and 10 day timeframes; guideline 6.I supports the indemnity expected to accompany FRAD; guideline 8 supports the retry cases; guidelines 11 and 4 support the new payment to the original sender account and the payment methods in the caveat. Guidance, not a rule."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-rules-interpretation-fraud-reporting-2026-09-14",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Section 1.b with notes 3 and 4 supports the required use of FRAD for a payment determined to be unauthorized, the freedom to use another code such as CUST without that determination, and the second request after a later determination; the category chart supports UAPA for fraudulently induced payments from 2026-03-31 and UPAY where the warranty claim prerequisites are met, and the limit of the required reports to RTP-native payments and not RTP/Zelle messages (caveat). Section 1.c supports the 2027-03-01 timing in the effective note, sections 1.d.i and 1.d.ii the OBO and IDS extensions, and note 1 the 2020-01-01 date for the FRAD requirement. Read 2026-10-10."
+      },
+      {
+        "source": "rtp-return-request:src.tch-rtp-compendium-of-rule-change-summaries",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "The summary effective 2019-11-18 (numbered 23 in the compendium as now published; the record effective note cites it as summary 22) supports the response period for a request for return changing from two business days to ten banking days with FRAD and UPAY requests excluded, which supports the effective date for the exemption. It says nothing on whether the code existed earlier, which the record marks unverified."
+      },
+      {
+        "source": "rtp-return-request:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V7-sonnet-2026-10-04",
+        "notes": "Read the cancellation reason code list in the 2Q2026 release file. Confirms the code is defined there as a cancellation requested after a transaction originated fraudulently and that ISO leaves its use to be governed by jurisdictions, which supports the record name. Does not address any RTP rule or deadline."
+      }
+    ]
+  }
+}

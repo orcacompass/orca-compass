@@ -1,0 +1,86 @@
+{
+  "uid": "uk-bacs:rule.output-applied-by-0700-on-day-three",
+  "id": "rule.output-applied-by-0700-on-day-three",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "Items are applied to accounts by 07:00 on day three",
+  "statement": "By 07:00 on day three a receiving direct participant must have put on its customers' accounts the items that the central infrastructure routed to it on day two. A paying PSP that is not itself a direct participant gets its output via its sponsoring direct participant, and a few receive it directly.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.payuk-pfmi-self-assessment-2025",
+      "section": "2.2.1"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.direct-participant"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.receiving-psp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "counted_on",
+      "to": "uk-bacs:cal.bacs-processing-days"
+    }
+  ],
+  "basis": {
+    "sources": "Pay.UK 2025 PFMI self-assessment section 2.2.1, read 2026-10-16. Bacs System Principles v18 section 6 says output is sent to a participant over the course of input day depending on its configuration; how that fits the day two routing in the self-assessment is not explained in either document [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "Pay.UK's 2025 PFMI self-assessment (position as at end of August 2025, published November 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.payuk-pfmi-self-assessment-2025",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 2.2.1 supports both sentences: the central infrastructure routes items to receiving direct participants on day two, 07:00 on day three is the time by which they are due on destination accounts, and a paying PSP that is not a direct participant receives its output through its sponsoring direct participant, with some receiving it directly. Position as at end of August 2025."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-how-long-do-bacs-payments-take",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The cycle and timing sections support the day structure and the early morning arrival: day two is processing and routing to the recipient bank, and on day three most credits reach the recipient between 1am and 7am, with a missing payment after about 7am expected on the next working day. It states typical timing, not a duty on the receiving bank, and does not mention sponsoring banks or direct receipt."
+      },
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The Bacs cycle entry supports the day structure: day two is processing, when accepted data passes to the receiving PSPs, and day three is entry, when the destination accounts are credited or debited. It gives no clock time and does not mention sponsoring or direct receipt."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "07:00"
+      ],
+      "timezone": "Europe/London",
+      "on": "business_day",
+      "text": "applied to destination accounts by 07:00 on day three"
+    }
+  }
+}

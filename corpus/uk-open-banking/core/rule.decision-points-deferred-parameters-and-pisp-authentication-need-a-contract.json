@@ -1,0 +1,62 @@
+{
+  "uid": "uk-open-banking:rule.decision-points-deferred-parameters-and-pisp-authentication-need-a-contract",
+  "id": "rule.decision-points-deferred-parameters-and-pisp-authentication-need-a-contract",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "A bank may accept deferred VRP parameters (non-sweeping only) or the PISP's authentication, each only under a contract",
+  "statement": "Three options in the VRP standard are each the bank's to allow, and each only where it has a suitable contract with the PISP. For VRPs other than sweeping, the PISP may register a consent without the limit parameters, or without the payee's account and bank, and supply them with each payment instead. For any VRP consent, the bank may rely on the PISP to carry out strong customer authentication on its behalf, through the jwt-bearer grant the Read/Write profile describes. A consent must also name the authentication methods acceptable for its payments; one of them means the payer need not authenticate each payment and need not be present, which the profile notes suits sweeping but is not limited to it. Without such a contract the bank need offer none of these, so whether a given PISP can use them is a bank by bank question.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Deferred specification of VRP Consent Parameters; Deferred specification of CreditorAccount and CreditorAgent; PSU Authentication Methods; SCA through the PISP"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Consent re-authentication through TPP"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.pisp"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-open-banking:txn.domestic-vrp-other"
+    }
+  ],
+  "basis": {
+    "sources": "OBL VRP API Profile v4.0.1: the two deferred specification sections, PSU Authentication Methods and SCA through the PISP; Read/Write Data API Profile v4.0.1, Consent re-authentication through TPP. All read 2026-10-25. The profile describes the second authentication method as SCA by the TPP under contract, while OBL's code set names the value UK.OBIE.SCA and describes it as the consent being authorised through SCA; the two texts do not match, and this Rule follows the profile for the contract condition.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: VRP and R/W Data API profile pages as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Deferred specification sections, PSU Authentication Methods and SCA through the PISP support deferral of limits or of payee account and bank for non-sweeping VRPs only under a contract, reliance on the PISP for SCA by contract, the two authentication method options, and the jwt-bearer reference."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent re-authentication through the TPP supports the jwt-bearer grant and the contract condition. The mismatch with the code set's wording of the SCA value is noted in the record. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

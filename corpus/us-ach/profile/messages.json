@@ -1,0 +1,123 @@
+{
+  "uid": "us-ach:messages",
+  "id": "messages",
+  "rail": "us-ach",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What message format does the rail use, and what travels with a payment?",
+  "statement": "ACH does not send messages, it sends files of fixed width records, 94 bytes to a line, grouped into batches. Each batch carries a three letter Standard Entry Class code saying how the payment was authorised, and each entry may carry addenda records for remittance detail. The format is defined in the Nacha rules, which are paid; the Federal Reserve's circular simply requires that format and whatever media it prescribes. Every source read describes the entries as fixed width records and none describes an ISO 20022 form of them [Inference: absence in the sources read, not a statement by Nacha or the Federal Reserve that none exists].",
+  "rules": [
+    "us-ach:rule.messages-the-record-line",
+    "us-ach:rule.messages-the-record-types-a-payment-uses",
+    "us-ach:rule.messages-who-defines-the-format",
+    "us-ach:rule.messages-the-standard-entry-class-code",
+    "us-ach:rule.messages-traffic-that-moves-no-money",
+    "us-ach:rule.messages-correcting-the-data-rather-than-the-payment",
+    "us-ach:rule.messages-the-description-field-is-becoming-meaningful",
+    "us-ach:rule.messages-reversal-is-a-field-value-not-a-message-type",
+    "us-ach:rule.messages-what-identifies-an-entry-afterwards",
+    "us-ach:rule.messages-character-handling-is-not-uniform-between"
+  ],
+  "exceptions": [
+    "The full record layouts, field positions and the complete SEC code list sit in the Nacha rules and its appendices, which are paid; this record names the structure without reproducing any layout.",
+    "Addenda capacity differs by code, with corporate formats carrying far more remittance data than consumer ones; this record does not state the per code limits [Unverified: no public source read gives them].",
+    "Nacha runs programmes mapping between ACH and ISO 20022 for participants that need it, but the entries themselves remain fixed width records [Unverified: taken from Nacha's site navigation, not from a page read for this record].",
+    "Federal payments carry Treasury specific conventions on top of the format, including claim number structures in the individual identification field (Green Book, Returns chapter, edition published 2025-03).",
+    "The 94 byte line and the record types are stable, but the character table rule takes effect 2027-01-01 and should be re-read then."
+  ],
+  "applies_to": "ACH files exchanged between US depository institutions and the ACH operators, in the Nacha file format",
+  "caveat": "An agent used to ISO 20022 will find much less structure here. A domestic entry gives a batch header, fixed fields and a three letter class code [Inference: this is thinner party data than an ISO 20022 message, and outside IAT no equivalent reason for payment code was found in the sources read]. International ACH (IAT) entries are the exception: seven mandatory addenda records carry the names and physical addresses of the parties and their account and routing details, and the first addenda record holds a three character transaction type code for the reason for payment (Nacha, IAT Frequently Asked Questions, revised 2021-03-09, questions 66 and 73; Jefferson Bank, Obligations of Originators, March 2022, IAT section). Responses also travel as entries, not as a separate message type: returns, dishonored returns and notifications of change carry reason codes, and acknowledgement entries (ACK and ATX) let a company confirm receipt of a corporate credit (CBS Bank, ACH Return Reason Codes guide, March 2025, transaction code table; Bank of North Dakota, ACH Overview 2024). Anything richer than the fixed fields has to go in addenda records, and whether the receiving side ever sees them depends on that bank.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "us-ach:return"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:participants"
+    }
+  ],
+  "basis": {
+    "sources": "Two independent organisations for each structural line, because the format specification is in the paid Nacha Operating Rules. Nacha public rule pages (nacha.org), read 2026-09-17: Currently Accepted Characters in the ACH Network, effective 2027-01-01, for the 94 byte record and operator character differences; Risk Management Topics, Company Entry Descriptions, effective 2026-03-20, naming Appendix Three, Subpart 3.2.2; Reversals and Enforcement, rule effective 2021-06-30. US Treasury Bureau of the Fiscal Service Green Book, edition published 2025-03 (tfx.treasury.gov), for the record types around a return, the trace number and the matching fields. Federal Reserve Banks Operating Circular 4, effective 2026-01-05, paragraphs 3.3(a), 3.3(b), 2.1(j) and 19.1. Stripe documentation (secondary) for the SEC code's role. Popular Bank guide revised 2025-04-02 (secondary) for notification of change handling. For the 2026-10-21 restatement of the caveat and the last sentence of the statement, re-read 2026-10-21: the Nacha IAT Frequently Asked Questions revised 2021-03-09 (questions 66 and 73), the Jefferson Bank Obligations of Originators guide, March 2022 (IAT section), the CBS Bank ACH Return Reason Codes guide, March 2025 (transaction code table) and the Bank of North Dakota ACH Overview 2024 (ACK and ATX descriptions); none is among this record's recorded corroborations. No rulebook appendix was opened and no layout is reproduced here.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The file format is long-standing and no source read here dates it. Two dated changes touch this facet: standard company entry descriptions from 2026-03-20, and the documented character table from 2027-01-01.",
+    "source_edition": "Nacha public rule pages read 2026-09-17; Green Book edition published 2025-03; Federal Reserve Banks Operating Circular 4, effective 2026-01-05; Stripe documentation read 2026-09-17",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-currently-accepted-characters",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page read. Supports the 94 byte limit on an ACH record line and the 2027-01-01 date of the character table rule named in the last exception. The page does not describe batches, class codes or addenda."
+      },
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Paragraph 3.3(a) read. Supports the circular requiring the media the Reserve Banks prescribe and the format the applicable ACH rules prescribe, which is how the statement says the circular defers to the Nacha format. Paragraph 3.3(b) read for the SEC code exclusions in the same day case."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page read. Supports the file being fixed width with 94 characters per line, records grouped into batches, the class code sitting in the batch header, and addenda records describing a transaction further. It does not say the format is paid, or that no ISO 20022 form exists."
+      },
+      {
+        "source": "us-ach:src.stripe-ach-sec-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page read. Supports a three letter class code describing how the customer or business authorized the transaction, as the statement says."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Questions 66 and 73 read. Support the first seven of the twelve IAT addenda records being mandatory and carrying information about the parties, and the reason for payment being a three character transaction type code in the first addenda record."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "IAT entry in the class code table, pages 7 and 8, read. Supports seven mandatory addenda records for an IAT identifying the names and physical addresses of originator and receiver, the receiver account number, the receiver bank and the reason for payment."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page 7 and the transaction code table read. Support returns, dishonored returns and notifications of change travelling as coded entries and the acknowledgement entries ACK and ATX using their own transaction codes."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page 13, the class code descriptions, read. Support the three letter class code in the batch header identifying the kind of entry, and ACK and ATX being used by a company to acknowledge receipt by the RDFI of a corporate credit sent as CCD or CTX."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Chapter 4 section D read. Supports federal payments carrying Treasury specific conventions in the individual identification field, such as the claim number, which must match the original payment on a return."
+      }
+    ]
+  }
+}

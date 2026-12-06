@@ -1,0 +1,115 @@
+{
+  "uid": "uk-fps-reject:1114",
+  "id": "1114",
+  "rail": "uk-fps-reject",
+  "class": "ReasonCode",
+  "name": "Sort code and account number do not identify a known account",
+  "group": "account",
+  "summary": "The sort code and account number given for the payee do not together identify an account the receiving side knows. Both public sources agree on the meaning. The pair is what fails, so a valid sort code with a wrong account number lands here just as a mistyped sort code does.",
+  "triggers": [
+    "A digit was mistyped or dropped in the payee's account number or sort code",
+    "The account number is real but belongs at a different sort code",
+    "The payee gave details for an account that was never opened or was never reachable by Faster Payments"
+  ],
+  "actions": [
+    "Payer: check the sort code and account number with the payee before sending again, and use Confirmation of Payee where it is offered",
+    "Sending institution: tell the customer the payment failed and why, in plain words"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send a new payment once the details are corrected. [Inference] For an immediate payment nothing reached the payee, so there is nothing to return; for a forward dated, standing order or direct corporate access payment the scheme itself sends the funds back (System Principles v11 section 5.5), so wait for that before sending again."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-fps-reject:txn.faster-payment"
+    ],
+    "excludes": [],
+    "text": "a Faster Payments credit push to any account type"
+  },
+  "caveat": "Not an ISO 20022 code. Faster Payments runs on ISO 8583 and these numerics are Pay.UK's own, so never carry a meaning here from an ISO ExternalStatusReason value or from another rail's list. A rejection is also not a return: [Inference] for an immediate payment no money reached the payee, so there is nothing to send back; for a forward dated, standing order or direct corporate access payment that was received and then rejected, the central infrastructure sends a Scheme Return Payment (System Principles v11 section 5.5). Distinguish this from the agency variants in the same list: a separate code covers a sending or receiving agency's own sort code and account number being unknown, and neither of those is drafted here.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-fps-reject:exc.rejection",
+      "evidence": [
+        {
+          "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes"
+        },
+        {
+          "source": "uk-fps-reject:src.natwest-faster-payment-reject-and-reason-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-fps-reject:role.receiving-fps-institution",
+      "evidence": [
+        {
+          "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes"
+        }
+      ],
+      "note": "[Inference] LHV's page records that the central infrastructure passes participant rejection codes through to the sending institution, with one stated exception, so a code in this range is read as the receiving institution's rather than the infrastructure's. No public source read says so for this code on its own."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.respond-within-a-few-seconds"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.rejection-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.reject-means-the-payment-never-reaches-the-payee"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps:rule.rejection-and-return-code-lists-are-not-published"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:1160"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:1162"
+    }
+  ],
+  "basis": {
+    "sources": "Listed as a Faster Payments reject code, with the meaning given here in Orca's own words, by two independent public sources on different hosts, both read 2026-09-20: LHV Connect's Faster Payment Reject Codes table (family B) and NatWest's Understanding Faster Payment Rejection and Reason Codes page (family A). Pay.UK's own list, in the FPS Procedures Appendix B section 8.2, was not consulted and is not published. The rejection mechanics come from Faster Payments System Principles v11 and Pay.UK's Certainty of Fate proposed rule clarification, also read 2026-09-20. Confidence is capped at medium because the governing authority's own text was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Faster Payments [Unverified]. Pay.UK does not publish the code list; neither page this record rests on carries a usable date for its content: NatWest's shows none and its page metadata points to 2023 and 2024, and LHV's footer gives only a relative age, so how current the two pages are is [Unverified]. Both were read 2026-09-20 and the dating re-checked 2026-10-21.",
+    "source_edition": "The FPS Procedures, Appendix B, FPS Codes, were not consulted: Pay.UK makes the FPS rules and procedures available to participants' legal departments only, as its 2025 PFMI self-assessment states at key consideration 23.1. This record rests on two independent public sources on different hosts, LHV Connect's code reference tables and NatWest's support centre page, both read 2026-09-20, together with Pay.UK's own public documents for the mechanics.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "uk-fps-reject:src.lhv-connect-payment-reject-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The Faster Payment table lists 1114 as an unknown creditor sort code and account number pair, which supports the record's meaning. Its entries for sending and receiving agency pairs (1173 and 1176) support the caveat that agency variants are separate codes. The page gives only a relative last-updated age, so how current it is stays unverified. It is silent on retry and on timing."
+      },
+      {
+        "source": "uk-fps-reject:src.natwest-faster-payment-reject-and-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The table lists 1114 as a rejection for an invalid sort code and account number combination, which supports the meaning and the point that the pair is what fails. It carries no date on the page and its metadata reads 2023 and 2024, matching the record's currency note. It does not address retry or timing."
+      },
+      {
+        "source": "uk-fps-reject:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 5.5 supports the retry and caveat statements that the central infrastructure itself sends a Scheme Return Payment for a forward dated, standing order or direct corporate access payment received and then rejected. The immediate-payment reading is marked as inference in the record and the guide does not state it. The Fate of Payment row supports the sending institution telling its customer the outcome, and section 10.3 supports Confirmation of Payee as a payer-side name check. It names no individual code."
+      }
+    ]
+  }
+}

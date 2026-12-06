@@ -1,0 +1,93 @@
+{
+  "uid": "affirm-dispute:rule.us-and-canada-run-separately",
+  "id": "rule.us-and-canada-run-separately",
+  "rail": "affirm-dispute",
+  "class": "Rule",
+  "name": "Affirm runs the United States and Canada as separate countries with their own keys and dispute pages",
+  "statement": "Affirm gives the United States and Canada each their own API keys, the only two countries its Global Integration Guide lists that way, and routes a request by the country where the store is legally incorporated (USA or CAN in country_code or a country-code header, USA when nothing is sent). Each country has its own Business Hub dispute article, on its own host, and the two differ on how long a customer has to open a dispute, on when Affirm decides and on the fee. The Disputes API reference names one production host, api.affirm.com; whether Canadian disputes use it is not stated [Unverified]. Affirm's Business Hub warns that card network processes may differ from its own dispute process.",
+  "rests_on": "guidance",
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "jurisdictions": {
+      "codes": [
+        "US",
+        "CA"
+      ],
+      "text": "Affirm merchants in the United States and Canada"
+    },
+    "text": "Affirm merchants in the United States and Canada"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.affirm"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-global-integration-guide",
+      "section": "public_api_key; Country_code; Country-code Request Header"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+      "section": "Disputes Process Overview"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+      "section": "Dispute Process Overview; Resolution, territory fee table"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+      "section": "servers"
+    }
+  ],
+  "basis": {
+    "sources": "Affirm Global Integration Guide, the Business Hub US and Canada pages and the Get dispute definition, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Affirm's pages give the date each page was last updated, not when each rule took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Affirm's own developer pages and its US and Canadian Business Hub dispute pages, each opened and read that day. Scope is the United States and Canada.",
+    "source_edition": "Affirm, Global Affirm Integration Guide (Markdown copy), page updated 2026-05-14; read 2026-10-25; Affirm Business Hub (US), Dispute Resolution, process last updated 2024-07-15; text taken from a browser reading on 2026-10-25; Affirm Business Hub (Canada), Dispute Resolution, no process date shown; text taken from a browser reading on 2026-10-25; Affirm Disputes API V3, Get dispute reference (Markdown copy), OpenAPI 3.0.1, info.version 0.0.1, page updated 2026-05-01; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "affirm-dispute:src.affirm-global-integration-guide",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The public_api_key and Country_code sections support separate API keys for the United States and Canada as the only two countries listed, routing by country of incorporation with USA or CAN, and USA when none is sent; the country-code request header section supports the header form."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "US page supports its own article on its own host, with no customer deadline, a decision 15 days after evidence collection, a 15 dollar fee, and the warning that card network processes may differ."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "Canadian page supports its own article on a different host with a 60 day limit on opening, a decision 60 days after opening and a 20 dollar fee, which supports the differences the rule lists."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The servers list of the interface definition names one production host, which supports the statement about the single host; whether Canadian disputes use it is marked unverified in the record."
+      }
+    ]
+  }
+}

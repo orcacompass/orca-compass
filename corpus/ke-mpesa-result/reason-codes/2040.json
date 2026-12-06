@@ -1,0 +1,105 @@
+{
+  "uid": "ke-mpesa-result:2040",
+  "id": "2040",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Receiver is not a customer the B2C command can pay",
+  "group": "account",
+  "summary": "M-Pesa refused a B2C payment because the B2C command used cannot pay a receiver of this kind; the page explains it as the receiver not being registered on M-Pesa. Safaricom sends it in the result callback.",
+  "triggers": [
+    "B2C: the receiving customer is not registered on M-Pesa (B2C Result Codes, row 2040)",
+    "B2C BusinessPayment or PromotionPayment sent to a number that is not a registered M-Pesa customer; neither command pays unregistered numbers, and SalaryPayment no longer does (B2C request parameters, CommandID)"
+  ],
+  "actions": [
+    "Check the receiving number with the payee; pay only a registered M-Pesa customer [Inference]",
+    "Do not switch to SalaryPayment to reach an unregistered number; the page says that is no longer supported (B2C request parameters, CommandID)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend to the same number until the payee is a registered M-Pesa customer [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.business-to-customer"
+    ],
+    "excludes": [],
+    "text": "B2C payments"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. ",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.request-refused-for-setup-account-or-receiver",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2040; Request Parameter Definition, CommandID"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2040; Request Parameter Definition, CommandID"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-no-deadline-is-set-for-acting-on-a-refused-request",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2040; Request Parameter Definition, CommandID"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.participants-portal-users-and-api-roles",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2040; Request Parameter Definition, CommandID"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 2040; Request Parameter Definition, CommandID"
+        }
+      ]
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Result Codes, row 2040; Request Parameter Definition, CommandID, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row 2040, supports the code value, B2C as the only API listing it, and the meaning that the receiving customer is not registered. The request parameter table for the command type supports that the business payment and promotion commands pay registered customers only and that sending to unregistered numbers through the salary command is no longer supported. The retry rule is marked as inference and is not sourced; the page also lists no 2040 on the Reversal table. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

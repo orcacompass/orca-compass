@@ -1,0 +1,55 @@
+{
+  "uid": "bancontact:rule.remittance-information",
+  "id": "rule.remittance-information",
+  "rail": "bancontact",
+  "class": "Rule",
+  "name": "Remittance information on payouts and refunds within 140 characters",
+  "statement": "Payouts and API refunds carry remittance information within the 140 character limit set by the European Payments Council. A bulked payout's text identifies the merchant, the bulk payout, the date the bulk period began, the merchant's Bulk ID (or NONE) and a fixed bulk reconciliation marker. An individual payout carries the merchant name, the payment ID, a description, the merchant's reference and the issuing entity, or structured remittance for the invoice product. A refund names the merchant's reference, the merchant, the refund ID and a description. The texts still use the Payconiq-era name in places.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-payouts-052025",
+      "section": "Remittance Information"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.bancontact-company"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.mobile-p2m"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.pro-wero"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Payouts guide, read 2026-09-19; fields named in Orca's own order, without lengths or positions.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the guide gives no effective date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Bancontact Pro developer portal guide versioned 052025. The guide gives no effective date; the version suffix suggests May 2025 [Inference].",
+    "source_edition": "Bancontact Pro Developer Portal, Payouts, Bulking and Remittance Information, guide version 052025, read from the page data on 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.portal-payouts-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Remittance Information section and its bulked payout, individual payout and refund tables of the Payouts, Bulking and Remittance Information guide, re-read on 2026-10-21. Supports, in the record's order: payout and refund texts stay within 140 characters as set by the European Payments Council; the bulked payout text carries merchant identifier, bulk payout identifier, start date of the bulk period, merchant Bulk ID or NONE and a fixed reconciliation marker; the individual payout text carries issuer, payment identifier, merchant name, merchant reference and description, with structured remittance for the invoice product; the refund text carries issuer, refund identifier, merchant name, description and merchant reference; the samples still use the Payconiq name."
+      }
+    ]
+  }
+}

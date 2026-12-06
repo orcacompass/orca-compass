@@ -1,0 +1,83 @@
+{
+  "uid": "sepa-sdd-b2b:FF01",
+  "id": "FF01",
+  "rail": "sepa-sdd-b2b",
+  "class": "ReasonCode",
+  "name": "Invalid file format",
+  "group": "technical",
+  "summary": "The XML file failed syntax or schema (XSD) validation.",
+  "triggers": [
+    "The file was not filled out correctly",
+    "The file contains an XML syntax error",
+    "The creditor PSP, an intermediary PSP or the CSM passed the file on without checking it against the XSD"
+  ],
+  "actions": [
+    "Repair the XML file and submit the collections again in a new file",
+    "Validate every file against the XSD for the B2B implementation guidelines before it leaves the creditor [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resubmit the corrected collections in a new file (PT-04.04). A rejected collection that is corrected and presented again must keep its original sequence type: one-off stays one-off, recurrent stays recurrent (PT-04.04, PT-04.06, PT-04.08)."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD B2B"
+  },
+  "caveat": "FF01 is a reject reason only. The guidance lists the creditor, the creditor PSP and the CSM as possible root causes, which names who is at fault, not who sends the reject. The rulebook puts an operation code, sequence type or file format error among the reasons a CSM or the debtor PSP may give for a reject (EPC222-07 2025 v1.1 section 4.8.39, AT-R004), and leaves a creditor PSP's reject reasons to its agreement with the creditor. Neither text says which of these parties sends FF01 [Unverified].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.ff01-sender-not-named",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.reject-of-an-invalid-file",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.4 and 4.6.4 PT-04.04 and PT-04.06"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:AG02"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for FF01 (R-transaction types, use cases, root causes, suggested creditor action); EPC222-07 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC222-07 2025 v1.1 section 4.6.4 PT-04.04, PT-04.06, PT-04.08 (re-presented rejects keep their sequence type).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC222-07 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD B2B rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC222-07 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD B2B rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC222-07 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of EPC222-07 version 1.1 and compared word by word with version 1.2; the sections named read the same in both. Section 4.8.39 AT-R004 with 4.8.37 AT-R002: the operation code, sequence type or invalid file format reason is listed for a Reject by the CSM or the Debtor PSP, reasons for a Creditor PSP Reject are left to its agreement with the creditor, and the rulebook does not say which of these parties sends the reject, matching the caveat and its Unverified marker. PT-04.04: the Creditor PSP checks the syntax of instructions on receipt and returns faulty ones for correction, and the creditor may input the same instructions in another file, backing the resubmission in a new file. PT-04.04, PT-04.06 and the recurrent half of PT-04.08: a corrected collection presented again keeps its sequence type; the one-off sentence of PT-04.08 is cut short in the printed text, so the one-off half rests on PT-04.04 and PT-04.06. Does not cover the code meaning, use cases or root causes, which sit in the EPC guidance on SDD reason codes, EPC173-14."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of EPC173-14 version 8.1, published 30 September 2026, and compared word by word with version 8.0; the FF01 entry reads the same in both. Section 3 entry for FF01: a Reject only code, matching the reject-only statement in the caveat; the use cases (XML file not duly filled out, syntax error, no XSD check by the creditor PSP, its intermediary PSP or the CSM) match the summary and the three triggers; the possible root causes listed are the creditor, the creditor PSP and the CSM, matching the caveat; the suggested creditor action (repair the XML file) matches the first action. The guidance names no sender of the reject, as the caveat says."
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "uid": "us-ach:rule.no-reinitiation-without-new-authorization",
+  "id": "rule.no-reinitiation-without-new-authorization",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "No reinitiation of an unauthorized or revoked debit",
+  "statement": "An Originator does not send again a debit that came back because the Receiver said it was unauthorized or had revoked the authorization. A bank guide describes re-initiation as a violation for any return reason other than not sufficient or uncollected funds, or a stop payment that the payee approves re-sending. For the unauthorized and revoked reasons (R05, R07, R10), that guide tells the Originator to stop and to verify or obtain new account information and a new payment authorization from the Receiver, and to submit nothing further against the account number meanwhile; a second bank's guide says for R07 not to resubmit without a new authorization. The sources read say nothing about how or when the new authorization must be kept.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the retry guidance of us-ach:R05, us-ach:R07, us-ach:R10 and us-ach:R29 by the 2026-09 Orca Core migration; the claim was theirs and has since been narrowed to what two bank guides say. Read 2026-10-21: the Popular Bank ACH Rules Awareness Guide revised 2025-04-02 (page 3 re-initiation bullets; return table rows R05, R07, R10) and the CBS Bank ACH Return Reason Codes March 2025 (row R07). Both are secondary; the Nacha Operating Rules were not consulted.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the PDF 2026-10-21. Page 3 supports the first two sentences: re-initiating a returned debit is a violation for any reason except insufficient or uncollected funds, and a stop payment return only with payee approval. The return table on page 8, rows R05, R07 and R10, supports the third sentence: no further entries against that account number, and new account information and a new payment authorization are to be obtained from the Receiver. The word meanwhile is the record own reading of those rows. The guide is a bank summary, not the Rules."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the PDF 2026-10-21. The R07 row supports the second bank guide claim: for a revoked authorization the ODFI is told not to resubmit without a new authorization. Does not address R05 or R10 and says nothing on how a new authorization is kept."
+      }
+    ]
+  }
+}

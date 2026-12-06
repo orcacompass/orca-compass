@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Orca reason code assertion record",
+  "type": "object",
+  "required": [
+    "uid",
+    "id",
+    "rail",
+    "kind",
+    "name",
+    "group",
+    "summary",
+    "triggers",
+    "actions",
+    "retry",
+    "facts",
+    "related",
+    "basis",
+    "currency"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "uid": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*:[A-Z0-9][A-Z0-9._]{1,47}(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._]{1,47}(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+    },
+    "rail": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "reason-code"
+    },
+    "name": {
+      "type": "string"
+    },
+    "group": {
+      "enum": [
+        "funds",
+        "account",
+        "authorization",
+        "administrative",
+        "consumer-dispute",
+        "network",
+        "check-conversion",
+        "enrollment",
+        "technical"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "retry": {
+      "type": "object",
+      "required": [
+        "allowed",
+        "rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "type": "boolean"
+        },
+        "rule": {
+          "type": "string"
+        }
+      }
+    },
+    "facts": {
+      "type": "object",
+      "required": [
+        "return_windows",
+        "applies_to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "return_windows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "action",
+              "by",
+              "deadline"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string"
+              },
+              "deadline": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "wsud_required": {
+          "type": "boolean"
+        },
+        "applies_to": {
+          "type": "string"
+        },
+        "counts_toward": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "unauth",
+              "admin",
+              "overall"
+            ]
+          }
+        }
+      }
+    },
+    "caveat": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*:([A-Z0-9][A-Z0-9._]{1,47}|[a-z][a-z-]{2,23})$"
+      }
+    },
+    "basis": {
+      "type": "object",
+      "required": [
+        "sources",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      }
+    },
+    "currency": {
+      "type": "object",
+      "required": [
+        "effective_since",
+        "effective_note",
+        "source_edition",
+        "last_verified",
+        "verified_by",
+        "status",
+        "superseded_by",
+        "corroboration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "effective_since": {
+          "type": "string"
+        },
+        "effective_to": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "effective_note": {
+          "type": "string"
+        },
+        "source_edition": {
+          "type": "string"
+        },
+        "last_verified": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "verified_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "corroborated",
+            "verified",
+            "superseded"
+          ]
+        },
+        "superseded_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "primary_not_public": {
+          "type": "boolean"
+        },
+        "corroboration": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source_url",
+              "source_class",
+              "source_title",
+              "checked_on",
+              "checked_by",
+              "notes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "source_url": {
+                "type": "string"
+              },
+              "source_class": {
+                "enum": [
+                  "authoritative_primary",
+                  "public_primary",
+                  "secondary"
+                ]
+              },
+              "source_title": {
+                "type": "string"
+              },
+              "checked_on": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "checked_by": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "uid": "ca-acss:915",
+  "id": "915",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Payor says no debit agreement ever existed",
+  "group": "authorization",
+  "summary": "The payor told their institution that they never authorized this payee to debit them at all, and the institution refunded them and sent the debit back. [Inference] This is the code for the Rule H1 claim that no agreement existed, which reaches every PAD category. Rule F1 also makes it the code for a customer refusing an error correction that debits them.",
+  "triggers": [
+    "A debit from a payee the payor has never dealt with [Inference]",
+    "A payee debited the account using details the payor gave for some other purpose [Inference]",
+    "A debit processed to the wrong customer's account in error (Rule H1 s.23 covers any debit erroneously processed, not only PADs)",
+    "The customer refuses an error correction debit, Standard 005 record type E, which reverses an earlier credit (Rule F1, 'Time Limit for Error Correction Refusal')"
+  ],
+  "actions": [
+    "Claims count from the posting date on the payor's statement, 90 calendar days at most; inside that window the payor's institution refunds without delay and returns the debit (Rule H1 s.23(a) and (b))",
+    "It must take a Reimbursement Claim from the payor and keep it at least 12 months from the return (Rule H1 s.23(e) applying s.24(c); Rule F1, 'Reimbursement Claim')",
+    "The payee's sponsoring member, or the payee itself where it is a member, must honour the return and provide recourse for the amount the payor's institution reimbursed (Rule H1 s.23(e) applying s.24(e)); a payee that is not a member answers to its sponsor through its letter of undertaking, which must commit it to reimburse such claims (Appendix I item 10). If you are the payee and hold an agreement and think the claim is wrong, settle it with the payor outside the rules (Rule H1 s.27)",
+    "Interest the payor's institution reimbursed to the payor is claimed separately from the returned item, with full particulars of the PAD, and is settled under Rule J10 (Rule H1 s.23(d)). Rule J10 governs claims between direct clearers, settled by agreement, with notice of the claim due within 3 months of the transaction (J10 ss.1, 3 and 5(b)); that its $500 minimum per claim (s.4(c)) applies to these claims is [Inference]",
+    "Check how you take agreements: a consent counts as an Authorization under H1 only if the payor's identity was confirmed by commercially reasonable methods (Rule H1 s.5(a) and (e))"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not debit this payor again without a new authorization. A Personal, Business or Funds Transfer PAD must rest on a payor's PAD agreement (Rule H1 s.15(a)(i)), and a Cash Management PAD on the payee's letter of undertaking (s.15(b)(i)); and the rules allow re-presentment only after 901 or 908 (Rule F1 s.22)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT debits only: every PAD category, including Cash Management PADs and Funds Transfer PADs coded 650, and any other debit processed in error; also error correction debits (record type E) the customer refuses"
+  },
+  "caveat": "[Inference] Neither Rule H1 nor Standard 007 says that the no-agreement claim travels as 915; the pairing follows the code name. After 90 days a dispute over whether any agreement existed leaves the rules (Rule H1 s.23(c)). This window runs from the statement posting date, not from the debit date as the claims under 916 to 921 do. Rule H1 Appendix III states it from the processing date instead, a difference in the rule's own text [Unverified which governs].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.reimbursement-claim-no-agreement"
+    },
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.refuse-an-error-correction-debit"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.payor-to-their-own-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.payors-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.customer-through-their-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.no-agreement-claim-within-90-days-of-posting"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-of-a-claimed-pad-within-the-h1-limit"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.refusal-of-an-error-correction-debit-within-90-days"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:916"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:919"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:922"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:903"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 para 6 and Appendix I (category 915 to 921, debits only); Rule H1 ss.1, 5, 15, 16, 17, 20, 23 to 27, 28 to 30 and Appendix III; Rule F1 s.18 and 'Reimbursement Claim'; Rule F4 Part III exceptions for debtor-initiated returns. Payments Canada PDFs read 2026-09-18. Neither Rule H1 nor Standard 007 names the code that carries each H1 claim; the pairing in this record is an inference from the code names. Rule F1, 'Time Limit for Error Correction Refusal'; Rule F4, 'Time Limit for Refusal of an ISO AFT Payment Reversal Transaction'; Standard 007 Appendix I note 5; Standard 005 Section D, purpose of record type E. Restated 2026-10-11 under the cite-do-not-reproduce rule: action 0 followed Rule H1 s.23(a) and (b) in their order and action 4 tracked the s.5(a) definition; each was read beside the section it cites in Payments Canada Rule H1 (amendment 13, in force 2026-07-27), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. The record stays draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited 2026-10-18 (fixer) after reading Rule J10 ss.1, 3, 4(c) and 5 (amendment in force 2025-11-24), fetched that day: action 3 ended in a marker saying Rule J10 was not read; it now says what J10 covers. The record returns to draft again until a validator checks it. Edited again 2026-10-18 (fixer, V-ACSS-3 findings) after rereading Rule H1 ss.15, 23, 24(e) and Appendix I item 10: action 2 gave the s.24(e) duty to the payee when it is the sponsoring member's or member payee's, and the retry guidance said every PAD rests on a payor's PAD agreement, where a Cash Management PAD rests on the payee's letter of undertaking (s.15(b)(i)) and 915 applies to it. Rule J10 is now the RuleSource ca-acss:src.payments-canada-rule-j10.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code. The heading of the 915 to 921 range was corrected by an administrative amendment in force 2022-11-14 (Standard 007 amendment list, item 5). The Rule H1 claim windows were last reworked in the holistic review in force 2022-10-03 and the recourse clarifications in force 2025-04-28 (H1 amendment list, items 10 and 12); the date each window first applied is [Unverified].",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Appendix I lists 915 in the customer initiated returns category for debits only, and note 5 says 915 and 922 may also return a refused error correction, which supports the summary and applies-to scope. The standard does not name which Rule H1 claim travels as 915, so the pairing stays the marked inference the record already states. Does not address windows."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Section 23 supports the no-agreement claim: any customer or payor, 90 calendar days from the statement posting date, prompt refund and return of the debit, claims covering any debit processed in error, the payee side honouring the return through the cross-reference to section 24(e), the Reimbursement Claim through section 24(c), interest under Rule J10 handled separately, and later disputes going outside the rules. Section 27 supports the payee settling a disputed claim outside the rules. Sections 5(a) and 5(e) support the Authorization and commercially reasonable identity check action. Section 15(a)(i) supports the retry point that every PAD needs an agreement. Appendix III states the window from the processing date, which the caveat flags as a difference. Rule H1 never names a return reason code, as the caveat says."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "The Time Limit for Error Correction Refusal section supports that a customer refusing a type E error correction within 90 calendar days of posting has it returned as 915. Part III Exceptions to Time Limitation sends payor claims to Rule H1 time limits, supporting the claim governing rule. The Reimbursement Claim section supports the 12 month retention from the return date. Section 22 supports that re-presentment follows 901 and 908 only."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Section C describes record type E as the originator's reversal of deposit data carried in record type C, issued as a debit transaction, which supports the trigger about a refused error correction debit reversing an earlier credit."
+      }
+    ]
+  }
+}

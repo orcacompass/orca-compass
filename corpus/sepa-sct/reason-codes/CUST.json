@@ -1,0 +1,135 @@
+{
+  "uid": "sepa-sct:CUST",
+  "id": "CUST",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "Requested by customer",
+  "group": "authorization",
+  "summary": "Two uses. In a request for recall by the originator, the Originator wants its money back and gives no reason. In an answer to a recall or request for recall, the Beneficiary refuses to give the money back.",
+  "triggers": [
+    "The Originator asks to recover a settled transfer without stating a specific reason (RFRO)",
+    "The Beneficiary considers itself entitled to the funds and refuses (negative answer)"
+  ],
+  "actions": [
+    "On an RFRO: Originator PSP to confirm the 13-month limit and warn the Originator that recovery is not guaranteed",
+    "On a refusal: Originator (and the Originator PSP where the Recall was for its own error) to contact the Beneficiary directly and seek the funds outside the scheme's Recall and RFRO procedures"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "No. After the Beneficiary PSP has answered, the Originator PSP may not send another Recall or RFRO for the same transfer (EPC125-05 2025 v1.1 sections 4.3.2.3 and 4.3.2.4). Any further recovery happens outside the scheme."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "The Beneficiary's answer to an RFRO decides the matter within the scheme (section 4.3.2.4, Step 4B). The guidance also names CUST as the substitute for AM04 where data protection law bars AM04, so a CUST refusal may hide insufficient funds.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.request-for-recall-by-the-originator"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.negative-answer-to-a-recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.negative-answer-to-a-request-for-recall-by-the-originator"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.originator-psp-at-the-originators-request",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.request-for-recall-by-the-originator-13-months",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.4"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.negative-answer-to-a-recall-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.negative-answer-to-a-request-for-recall-within-15-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.4"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AM04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AC03"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:AM09"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:FOCR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:NOAS"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:LEGL"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.0 section 3, entry for CUST (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC135-18 v6.0 section 3, entry for AM04 (CUST as the data protection substitute); EPC125-05 2025 v1.1 section 4.3.2.4, Step 1 and 4.6.1 AT-R071, AT-R073 (RFRO: reasons other than the three Recall reasons; debit date within the 13 months before the Originator PSP received the request; one per transfer); EPC125-05 2025 v1.1 section 4.3.2.3, CT-02.03, CT-02.03R, CT-02-04 and 4.5.6 DS-06, 4.6.1 AT-R054 to AT-R057 (response to a Recall: Beneficiary PSP, within 15 Banking Business Days of receipt); EPC125-05 2025 v1.1 section 4.3.2.4, Steps 3, 4A, 4B and 4C and 4.5.8 DS-08, 4.6.1 AT-R074 to AT-R078 (response to an RFRO: Beneficiary PSP, within 15 Banking Business Days of receipt); EPC125-05 2025 v1.1 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out, setting 15 November 2026 as the date. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC125-05 SEPA Credit Transfer Rulebook 2025 version 1.1, read in the saved PDF and compared with version 1.2, which has the same text in the sections used. Section 4.3.2.4 (Step 1) supports the Originator PSP checking that a reason was given and the debit date is within 13 months before it received the request; Steps 3 and 4B support the 15 Banking Business Day answer and the refusal ending the matter inside the scheme. Section 4.3.2.3 (CT-02.03, CT-02.03R) supports the 15 Banking Business Day answer to a Recall, a Beneficiary refusal being a permitted negative answer, and one Recall per transfer with none after an answer. Section 4.6.1 AT-R071 lists a request with no reason specified, and AT-R057 and AT-R077 list the Beneficiary's refusal. The glossary supports a Banking Business Day being a T2 day. The rulebook names reasons, not ISO codes, so the code itself rests on the guidance note."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC135-18 version 6.1 (published 30 September 2026), section 3, entry for CUST, supports its two uses (request for recall by the Originator with no reason given; a Beneficiary refusal as a negative answer to a recall or request for recall), the two triggers, and the action on a refusal (contact the Beneficiary directly outside the Recall and RFRO procedures, the Originator PSP included where the Recall was for its own error). The entry for AM04 supports CUST being the data protection substitute for AM04. The guidance sets no window; the 13-month check and the answer window are covered by the rulebook note."
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "uid": "klarna-dispute:rule.high-risk-order-answer-within-96-hours",
+  "id": "rule.high-risk-order-answer-within-96-hours",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "PURCHASE_HIGH_RISK: Klarna's own risk flag, answered within 96 hours by cancelling or stopping delivery",
+  "statement": "Klarna raises a high-risk case itself when its internal alarms flag an order as possibly fraudulent; no customer has complained, and Klarna's V3 guide says these are not real disputes. The merchant has 96 hours to act: cancel the order if it can, or, if it has already shipped, give Klarna the shipping details for every shipment and try to stop delivery. Shipping details already sent to Klarna with the order need not be sent again.",
+  "rests_on": "guidance",
+  "parameters": {
+    "time_window": {
+      "count": 96,
+      "unit": "hour",
+      "from": "receipt",
+      "actor": "klarna-dispute:role.merchant",
+      "text": "96 hours from Klarna's request"
+    }
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "orders Klarna flags as high risk, both frameworks"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "part_of",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeReason, PURCHASE_HIGH_RISK"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+      "section": "Purchase High-risk"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V4 API reason meaning and V3 guide reason section, read 2026-10-25. Restated in Orca's order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Before you start with Dispute Management v3; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Reason meaning supports Klarna identifying the order as high risk, cancelling if possible, supplying tracking details and attempting to stop delivery if shipped, and the 96 hour response."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-dispute-management-v3-overview",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Purchase High-risk section supports the flag coming from Klarna's own alarms and not a customer, the 96 hour deadline, the expected actions, shipping details for each shipment, and no need to resend details already given."
+      }
+    ]
+  }
+}

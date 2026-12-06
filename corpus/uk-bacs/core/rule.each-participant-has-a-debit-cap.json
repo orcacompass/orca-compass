@@ -1,0 +1,67 @@
+{
+  "uid": "uk-bacs:rule.each-participant-has-a-debit-cap",
+  "id": "rule.each-participant-has-a-debit-cap",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "Each direct settling participant has a debit cap that sets its minimum collateral",
+  "statement": "Each direct participant that settles in Bacs has a cap, the largest net debit position it is allowed to run in the system. The cap doubles as a floor: the participant must keep at least that amount in its dedicated collateral account at the Bank of England (a reserves or settlement collateralisation account), so cash is already set aside against the largest net debit it may incur.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.payuk-bacs-system-principles-v18",
+      "section": "section 6.3, Debit Cap"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.payuk-pfmi-self-assessment-2025",
+      "section": "7.2"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.direct-participant"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.pay-uk"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs System Principles v18 section 6.3 (cap value as the minimum for the collateral account) and Bank of England RTGS service description of October 2017, IV.9 and IV.50 (balance never below the cap, the maximum net debit position allowed, cash set aside against it), read 2026-10-16 and 2026-10-19. The 2025 PFMI self-assessment 7.2 and System Principles 6.3 also describe monitoring, alert thresholds (with typical percentage bands) and Pay.UK's review of the cap value; only wearepay.uk documents say so, so the statement leaves those out.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "Bacs System Principles v18 (2 January 2026); Pay.UK's 2025 PFMI self-assessment (position as at end of August 2025, published November 2025)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 6.3 (Settlement and Debit Cap) supports each direct participant having a debit cap and the cap value being the minimum it must hold in its collateral account at the Bank of England. The section names three account types (reserves collateralisation, settlement collateralisation and completion or client funds); the statement lists the first two only. Version 18 of January 2026 re-read from the live address."
+      },
+      {
+        "source": "uk-bacs:src.bank-of-england-real-time-gross-settlement-service-service-d",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Paragraphs IV.9 and IV.50 support prefunding by directly settling participants in a separate collateral account at the Bank, the balance never falling below the cap, and the cap being the largest net debit position the participant may incur. Document dated October 2017; the Pay.UK System Principles give the current position."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "settlement"
+}

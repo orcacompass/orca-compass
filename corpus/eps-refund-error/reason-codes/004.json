@@ -1,0 +1,88 @@
+{
+  "uid": "eps-refund-error:004",
+  "id": "004",
+  "rail": "eps-refund-error",
+  "class": "ReasonCode",
+  "name": "Merchant authorisation failed",
+  "group": "authorization",
+  "summary": "The Scheme Operator refused the refund request at authorisation: it has no live merchant matching the request, or the request's checksum does not verify.",
+  "triggers": [
+    "Unknown, deleted or blocked merchant",
+    "SHA-256 fingerprint that does not verify, for example after a wrong merchant PIN or a changed fingerprint input [Inference: the document lists the fingerprint inputs in section 7.1.6 but names no cause for a failed check]"
+  ],
+  "actions": [
+    "Merchant: check the UserId, the PIN and the fields that go into the fingerprint, and send the request again"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "After the credentials or the fingerprint inputs are corrected."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-refund"
+    ],
+    "excludes": [],
+    "text": "an eps refund request"
+  },
+  "caveat": "Code 004 reads the same in the eps payment error list, where its explanation also mentions a signature, and the status reason list has no 004 (eps Implementation Guideline 2.7 sections 4.10 and 6.2.2.8). The refund list names only the checksum, although section 7.1.6 of the refund specification allows an XMLDsig signature in its place. Some other numbers differ between the lists (012, 015), so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.refund-refused",
+      "evidence": [
+        {
+          "source": "eps-refund-error:src.psa-eps-refundierung-1-0-1",
+          "section": "section 4.6 (error codes in epsr:EpsRefundResponse)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-refund-error:src.psa-eps-refundierung-1-0-1",
+          "section": "sections 4.6, 7.2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-answered-in-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-merchant-initiated-via-so"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Refundierung version 1.0.1, read 2026-09-19: the refund error code tables in section 4.6 and the refund response in section 7.2; the SO's checks in section 8.1; the fingerprint inputs in section 7.1.6. The caveat's comparison with the eps payment error list and status reason list reads eps Implementation Guideline 2.7 sections 4.10 and 6.2.2.8, read 2026-10-22. The source is in German; the meaning is paraphrased in English in Orca's own words, and triggers, actions and retry guidance are Orca's reading.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Refundierung version 1.0.1 (22 October 2018, file listed 2022-09-01), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-refund-error:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read in full 2026-10-22, edition 1.0.1 dated 22 October 2018, German text read in the original. Covers the record's meaning: in the section 4.6 tables, 004 is the refund authorisation failure, explained as a deleted, blocked or unfound merchant or an invalid checksum; the Scheme Operator returns it in the refund response (sections 4.6, 7.2); the UserId and the fingerprint inputs including the merchant PIN (section 7.1.6) behind the action; and that section 7.1.6 also admits an XMLDsig signature in place of the fingerprint, as the caveat says. The cause of a failed checksum is not named, which the record marks as Inference."
+      },
+      {
+        "source": "eps-refund-error:src.eps-e-payment-standard-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22, 90-page version 2.7, error handling section 4.10 and the status reason table in section 6.2.2.8. Covers the payment side of the caveat: 004 exists in the payment error list, where its explanation also names an invalid signature next to the checksum, and the status reason list holds no 004. Also supports the remark that 012 and 015 carry other meanings in the payment list than in the refund list. Does not cover the refund meaning of 004, which rests on the refund document."
+      }
+    ]
+  }
+}

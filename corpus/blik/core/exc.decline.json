@@ -1,0 +1,103 @@
+{
+  "uid": "blik:exc.decline",
+  "id": "exc.decline",
+  "rail": "blik",
+  "class": "Exception",
+  "name": "Decline or rejection",
+  "summary": "A BLIK transaction that does not go ahead: the issuer declines it at authorisation, or PSP's system turns it away in one of three ways under section 14. When the amount is above the per-transaction limit, PSP's system rejects it with an error code (14.1). When PSP's monitoring analysis indicates that the participant would refuse authorisation because fraud is sufficiently likely, PSP's system rejects the transaction (14.2); the rulebook does not say whether that rejection comes before or after the issuer is asked. When the payment is for a service on a domain in the register of illegal gambling domains, PSP's system halts processing and does not pass the authorisation message to the issuer (14.3). Paragraph 14.3 is the only one of the three that says the issuer is bypassed; whether the issuer sees the message first in the limit case (14.1) and the fraud case (14.2) is not stated, so any claim that the gambling case alone stops before the issuer is [Inference]. An unknown alias on a phone transfer comes back to the issuer as an error from the alias base (23.1 b), and a recurring set-up the bank cannot handle is covered in the recurring sections cited; neither is a section 14 case. The answer goes back to the acceptance device through the acquirer, or through Mastercard for BLIK-C. Section 14.1 has PSP's system reject with an error code, but no rulebook section says where the codes are listed. The rulebook names a Technical Specification for Participants as annex 3 without publishing it, and blik.com/dokumentacja offered no such annex on 2026-10-22; that the codes are defined there is [Inference].",
+  "money_moves": false,
+  "outcome": "No settlement order is created and no money moves. Whether the user may then try again with a new code is not stated in the rulebook's section 14 or in the BLIK FAQ and Stripe pages read 2026-10-22 [Inference]. A recurring transaction that fails for short funds or an exceeded limit may first go through the bank's 72 hour retry (see the retry rule linked).",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "initiated_by",
+      "to": "blik:role.psp"
+    },
+    {
+      "type": "decided_by",
+      "to": "blik:role.issuer"
+    },
+    {
+      "type": "decided_by",
+      "to": "blik:role.psp"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.declined-authorisation-never-settles"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.per-transaction-limit-unpublished"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.psp-fraud-and-gambling-rejection"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.issuer-decides-authorisation"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.recurring-retry-72-hours"
+    },
+    {
+      "type": "governed_by",
+      "to": "blik:rule.recurring-flags"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+      "section": "§11.3 f; §14; §23.1 b; §29.2"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook, single-session edition, §11.3 f, §14, §23.1 b and §29.2, and the recurring payments introduction page, read 2026-09-19 in the 15 April 2026 edition; §14 and §23.1 b re-read 2026-10-22 in the single-session edition approved 7 July 2026, the text now served at the source URL and the edition the linked source record describes. The summary and outcome were restated on 2026-10-22 against the 7 July text of §14 (paragraphs 1 to 4); whether the 15 April edition words §14 the same is [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "Regulamin Systemu Płatności Mobilnych BLIK, single-session edition approved by the PSP Management Board on 7 July 2026 (read 2026-10-22 for §14 and §23.1 b); first drafted 2026-09-19 from the 15 April 2026 approval of the same edition, which the source URL no longer serves",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read on 2026-10-22 in the 7 July 2026 single-session text. Section 14 paragraphs 1 to 3 give three distinct PSP-side stops: a rejection with an error code for an amount over the single-transaction limit, a rejection where PSP's monitoring analysis shows the participant would refuse for fraud likelihood, and a halt before the authorisation message reaches the issuer for a payment on a domain in the illegal gambling domain register; only the third says the issuer is bypassed and none of the first two says whether the issuer is asked first, which matches the summary. Section 23.1 b has an unknown alias on a phone transfer return an error to the issuer. Section 11.3 f has the issuer send accept or reject to PSP, which relays it to the device through the acquirer network, or through the cooperating scheme for BLIK-C. Section 29.2 puts the settlement order at the moment a positive authorisation is registered, so a declined transaction creates none. The only mention of an error code in the document is at 14.1 and no list is given; the annex list names the Technical Specification for Participants as annex 3. The text says nothing on retrying with a new code, so that statement stays marked Inference."
+      },
+      {
+        "source": "blik:src.blik-recurring-payments-introduction",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The page says a recurring transaction that cannot be authorised for short funds or an exceeded limit gets a window of 72 hours in which the bank tells the user the cause and tries to authorise again, with a denial sent if the shortfall remains; the NODELAY flag on models A and O skips that window. It also says a zero-amount set-up on a bank without recurring support is rejected by BLIK with a named error code and not forwarded to the bank. This supports the outcome line on the 72 hour retry, and the page gives nothing on retrying a declined one-time-code payment."
+      },
+      {
+        "source": "blik:src.blik-documentation-page-dokumentacja",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The page offers the multi-session and single-session rulebook PDFs, two landing pages (payments without a code, recurring payments), a logo and a privacy PDF; it offers no Technical Specification for Participants and no annex or error code list. This supports the summary statement that no such annex was offered, while whether the codes are defined in that specification stays an inference."
+      },
+      {
+        "source": "blik:src.stripe-blik",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The page lists no BLIK error or decline codes and says nothing about a retry after an issuer decline; the only new-code remark concerns the approval window timing out, which is a different event from a decline. This supports the outcome line that a new-code retry after a decline is not stated, which stays marked Inference."
+      },
+      {
+        "source": "blik:src.blik-faq",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read on 2026-10-22. The FAQ says a one-time code lasts 2 minutes and says nothing about retrying with a new code after a declined payment, which supports leaving the retry statement in the outcome as an inference."
+      }
+    ]
+  }
+}

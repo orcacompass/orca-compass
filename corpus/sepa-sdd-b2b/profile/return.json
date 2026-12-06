@@ -1,0 +1,96 @@
+{
+  "uid": "sepa-sdd-b2b:return",
+  "id": "return",
+  "rail": "sepa-sdd-b2b",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can a settled B2B collection be sent back, by whom, and by when?",
+  "statement": "Yes, by the Debtor PSP, and quickly: the Return has to settle within three Inter-PSP Business Days of the Settlement Date, two days sooner than on SEPA Direct Debit Core. The Return is the Debtor PSP's own way of sending a settled collection back, and the scheme has no refund of an authorised collection, so the D+3 deadline is doing far more work here than its Core equivalent. A Reversal started on the creditor's side can also credit the debtor, until D+5 (sections 4.3.4 and 4.4, PT-05.04). The grounds are also wider in one specific way: the Debtor PSP is obliged to check every collection against the stored mandate data, so a mismatch is a Return reason, and two reasons exist here that Core does not have, one for a consumer account and one for a mandate the debtor never confirmed.",
+  "rules": [
+    "sepa-sdd-b2b:rule.return-what-a-return-is",
+    "sepa-sdd-b2b:rule.return-the-window",
+    "sepa-sdd-b2b:rule.return-why-the-window-matters-more-here",
+    "sepa-sdd-b2b:rule.return-the-grounds",
+    "sepa-sdd-b2b:rule.return-the-debtor-psp-has-to-check-and-that-produces",
+    "sepa-sdd-b2b:rule.return-two-reasons-core-does-not-have",
+    "sepa-sdd-b2b:rule.return-how-the-money-travels-back",
+    "sepa-sdd-b2b:rule.return-who-ends-up-out-of-pocket",
+    "sepa-sdd-b2b:rule.return-late-returns-must-not-be-processed",
+    "sepa-sdd-b2b:rule.return-the-message-that-carries-it"
+  ],
+  "exceptions": [
+    "Debiting the debtor late gains no time; the Return still has to settle by D+3 Inter-PSP Business Days (section 4.3.2).",
+    "A Creditor PSP may Reject a collection from its own creditor on grounds the two of them agreed rather than a scheme list (section 4.8.39 AT-R004).",
+    "The reasons a CSM or the Debtor PSP may give for a Reject include a PSP not registered under the BIC used and a failed settlement; the rulebook does not say whether such a Reject comes before the Debtor PSP has received the collection (section 4.8.39 AT-R004).",
+    "A Debtor PSP may also Reject where it reasonably believes the collection is erroneous, a ground the Core rulebook does not give in the same terms (section 4.4).",
+    "Where national law such as data protection law forbids the precise code, the guidance allows the generic agent-generated code instead (EPC173-14 v8.0, section 3).",
+    "AG01 must not be used where a B2B collection hits a consumer account; AC13 is the code for that (EPC173-14 v8.0, section 3).",
+    "A participant adhering to B2B as Debtor PSP may apply B2B rules to Reject or Return a collection presented as a Core collection, and B2B Debtor PSPs are obliged to check the mandate status in that situation (section 2.7)."
+  ],
+  "applies_to": "post-settlement returns of SEPA Direct Debit B2B collections, initiated by the Debtor PSP",
+  "caveat": "D+3 is not a softer version of D+5. On B2B it is the last exit. A Debtor PSP that discovers a mandate problem on day four has no scheme mechanism left, only the inquiry procedure, which the Creditor PSP must answer but need not pay.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:hours"
+    }
+  ],
+  "basis": {
+    "sources": "SEPA Direct Debit B2B Scheme Rulebook EPC222-07, 2025 version 1.1, date issued 05 October 2025 (marked Public), read for this record: sections 2.7 (erroneous use), 4.2 (returns, refusals, no refund right), 4.3.2 and 4.3.4 (windows and late presentation), 4.4 (definitions of reject, refusal and return), 4.6.4 PT-04.09 to PT-04.12 (checking, returning and credit risk), 4.8.39 AT-R004 (permitted reasons), 5.9.1 (no-fault reimbursement of returns). EPC Guidance on Reason Codes for SDD R-transactions EPC173-14 version 8.0, 28 November 2024, section 3. SDD B2B Inter-PSP Implementation Guidelines EPC301-07 2025 version 1.0, sections 2.2 and 2.3.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The D+3 return window and the return process are in the 2025 version 1.1 rulebook, effective 05 October 2025, and predate it [Inference: EPC173-14 v8.0 of November 2024 covers the 2023 rulebooks and describes the same structure]. Earlier editions were not read, so first effective dates are [Unverified]. The 2026 change request consultation proposes a new SDD reject and return reason code for fraud for both schemes; it is a proposal and not adopted (EPC011-26 version 1.0, 13 March 2026, item 24). EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. Version 1.2 of EPC222-07 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD B2B rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "SDD B2B Scheme Rulebook EPC222-07, 2025 version 1.2, date issued 30 September 2026; EPC173-14 version 8.1 (2026-09-30); SDD B2B Inter-PSP Implementation Guidelines EPC301-07 2025 version 1.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rulebook text read; the cited sections of version 1.1 and version 1.2 read the same. Supports the Return as initiated by the Debtor PSP after Inter-PSP Settlement (4.4); settlement within three Inter-PSP Business Days of the Settlement Date, with returns wanted ideally by day D (4.3.4); no deadline relief for a late debit (4.3.2); no refund of an authorised collection (4.2, 4.4); the Reversal as a creditor-side credit to the debtor within five Inter-PSP Business Days (4.3.4, 4.4, 4.6.5 PT-05.01 to PT-05.04); the Debtor PSP checking each collection against stored mandate attributes and following the debtor's instructions on a mismatch (4.6.4 PT-04.09); the Return reason list including the consumer account reason and the mandate-confirmation reason (4.8.39 AT-R004); the Creditor PSP agreeing Reject grounds bilaterally and the CSM or Debtor PSP list for Rejects (4.8.39); the Debtor PSP Reject ground for a collection it reasonably believes erroneous (4.4); application of B2B rules to a collection presented as Core (2.7); and the inquiry procedure that the Creditor PSP must answer without any guarantee of settlement (Annex VI introduction and step 3)."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 3 supports the two exceptions that cite the guidance: the generic agent-generated code MS03 as the fallback where national law such as data protection bars the precise code, and AG01 not being used for a B2B collection on a consumer account, where AC13 is the code. Section 1 says the guidance covers both SDD rulebooks."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Supports the comparisons with Core: Returns settled by D+5 Inter-PSP Business Days rather than D+3 (4.3.2, 4.3.4), no Debtor PSP duty to check collections against mandates (4.6.4 PT-04.10), a Core Return reason list that has no consumer account reason and only a plain no mandate reason (4.8.39), and an exception handling paragraph without the erroneous-collection Reject ground that the B2B rulebook gives (4.4)."
+      }
+    ]
+  }
+}

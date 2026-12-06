@@ -1,0 +1,74 @@
+{
+  "uid": "eps:messages",
+  "id": "messages",
+  "rail": "eps",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages and formats does eps use?",
+  "statement": "eps is an XML standard grown from the ECBS ePI of 2002. A payment runs through a set sequence: the merchant's initiation, the bank response with a redirect URL or an error code, a vitality check proving the merchant can receive the confirmation, the bank's signed confirmation with status OK or NOK and an optional status reason, and the merchant's acknowledgement. Status and transaction details requests and a status message serve status retrieval and the eps4mobile QR and app flows, and refunds have their own request and response. The status list also has UNKNOWN, which the Scheme Operator writes when the bank is late, and VOK, whose author the guideline does not name. Redirect errors ERROR1 to ERROR3 travel as a URL parameter. The guideline maps the payment onto SCT pacs.008.",
+  "rules": [
+    "eps:rule.status-values",
+    "eps:rule.unknown-on-late-confirmation",
+    "eps:rule.redirect-error-values",
+    "eps:rule.merchant-confirms-confirmation",
+    "eps:rule.debtor-bank-signs-confirmation",
+    "eps:rule.error-in-synchronous-response",
+    "eps:rule.so-only-error-013",
+    "eps:rule.eps-fields-map-to-pacs008",
+    "eps:rule.eps4mobile-flows"
+  ],
+  "exceptions": [
+    "A code is read with its list: 012 means an invalid or expired expiration or execution time in the error list (IG section 4.10) but a creation time more than 3 hours from the current time in the refund error list (Refundierung section 4.6), and 015 means an invalid bank selection in the error list but a merchant bank not yet set up for refunds in the refund list. Code 021 reads the same in all three lists: the transaction is not completed or still ongoing.",
+    "With the Scheme Operator's central bank selection, ERROR3 also marks a bank that did not answer the initiation, not only a buyer cancel (IG section 7.2.5)."
+  ],
+  "applies_to": "eps payments (eps-Überweisung) routed through PSA's Scheme Operator under eps protocol versions 2.4 to 2.7, and eps refunds from protocol 2.6",
+  "caveat": "Merchants must support the latest schema (IG section 4.2), yet the Scheme Operator still lists endpoints for versions 2.4 to 2.7 (Beiblatt section 4.1.1); how long old versions stay open is not stated [Unverified]. XML namespaces still sit under stuzza.at; they are identifiers, not a statement of who operates eps.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:return"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:refund"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, preamble and sections 4.2, 4.10, 5, 6.2.2, 6.4 to 6.13, 7.1, 7.2, 8 and 9.1; eps Refundierung version 1.0.1, sections 4.6 and 7; Technisches Beiblatt version 1.8, section 4.1.1; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published that day. The SEPA layer is dated in the linked sepa-sct and sepa-sct-inst facts.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as the Rules cite them, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. The preamble supports the ePI origin and its 2002 publication; sections 6.4 to 6.8, 6.9 to 6.13 and 7.1 support the message sequence, the bank response, vitality check, signed confirmation and merchant acknowledgement, and the details and status requests and status message; 6.2.2.7 and 6.2.2.11 support the status values, UNKNOWN written by the Scheme Operator and VOK appearing without a named author; 7.1.15.2 supports ERROR1 to ERROR3; 4.10 supports codes 012, 015 and 021 in the bank and SO error lists; 7.2.5 supports ERROR3 also covering a bank that did not answer the initiation under central bank selection; 4.2 supports the latest schema duty and the stuzza.at namespaces; 9.1 supports the pacs.008 mapping."
+      },
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Section 7 supports the EpsRefundRequest and EpsRefundResponse pair carrying the refund flow; section 4.6 supports the refund error list, where code 012 concerns a creation time more than 3 hours from the current time, code 015 a merchant bank not yet configured for refunds, and code 021 an uncompleted underlying transaction. The foreword supports the protocol 2.6 start for refunds."
+      },
+      {
+        "source": "eps:src.psa-eservices-technisches-beiblatt-1-8",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19 (version 1.8, November 2025). Section 4.1.1 supports the Scheme Operator listing initiation endpoints for protocol versions 2.4, 2.5, 2.6 and 2.7; the document says nothing on how long older versions stay open, matching the record's unverified marker."
+      }
+    ]
+  }
+}

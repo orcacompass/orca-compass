@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orca: compare rails</title>
+<style>
+__TOKENS__*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 22px 56px}
+.brand{display:inline-flex;align-items:baseline;gap:7px;font-weight:700;font-size:14px;margin-bottom:26px;color:var(--ink);text-decoration:none}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--signal);display:block;transform:translateY(-1px)}
+h1{font-size:clamp(1.7rem,5vw,2.2rem);font-weight:600;letter-spacing:-0.025em;line-height:1.1;margin-bottom:12px}
+h2{font-size:15px;font-weight:600;letter-spacing:-0.01em;margin:30px 0 10px}
+p{max-width:66ch;margin-bottom:10px}
+a{color:var(--ink)}
+code{font-family:var(--font-mono);font-size:12.5px}
+.lede{font-size:16px;color:var(--soft);max-width:62ch;margin-bottom:18px}
+.snap{font-family:var(--font-mono);font-size:12.5px;color:var(--faint);margin-bottom:22px}
+.snap b{font-weight:600;color:var(--ink)}
+.note{font-size:13px;color:var(--faint);line-height:1.55;max-width:66ch}
+
+/* The picker. Plain checkboxes: no framework, no custom control, and it works with the keyboard. */
+.pick{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:14px 16px;margin-bottom:8px}
+.pick legend{font-size:13px;font-weight:600;padding:0 0 8px}
+.pick .grp{font-size:12px;font-weight:600;color:var(--faint);margin:10px 0 6px;text-transform:none}
+.pick .grp:first-of-type{margin-top:0}
+.pick ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 14px}
+.pick li{display:flex;align-items:baseline;gap:7px;font-size:13.5px;line-height:1.5;padding:2px 0}
+.pick input{margin:0;flex-shrink:0;transform:translateY(1px)}
+.pick label{cursor:pointer;overflow-wrap:anywhere}
+.pick label.off{color:var(--faint);cursor:default}
+.pick .rid{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px;font-size:13px;color:var(--soft)}
+.bar button{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:3px;cursor:pointer}
+.bar button:hover,.bar button:focus-visible{border-color:var(--ink);outline:none}
+.bar .url{font-family:var(--font-mono);font-size:12px;color:var(--faint);overflow-wrap:anywhere}
+
+/* One block per facet; inside it one cell per chosen rail. Four columns on a desktop, one on a
+   phone, so nothing scrolls sideways and no cell is ever read out of its row. */
+.facet{border-top:1px solid var(--rule);padding:16px 0 6px}
+.facet h3{font-size:15px;font-weight:600;letter-spacing:-0.01em;margin-bottom:2px}
+.facet .fq{font-size:13px;color:var(--faint);margin-bottom:9px;max-width:70ch}
+.cells{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:8px}
+.cl{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cl .ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.cl .cr{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.cl .cn{font-size:12px;color:var(--faint);overflow-wrap:anywhere}
+.cl .cq{font-size:12.5px;color:var(--soft);line-height:1.5;overflow-wrap:anywhere}
+.cl .ca{font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.cl .cs{font-size:12.5px;color:var(--soft);line-height:1.5;overflow-wrap:anywhere}
+.cl .cs b{font-weight:600;color:var(--ink)}
+.cl .cf{margin-top:auto;padding-top:2px;font-size:12.5px}
+.cl .cf a{color:var(--ink)}
+.cl[data-state="noprofile"],.cl[data-state="nofacet"],.cl[data-state="norail"]{border-style:dashed;border-color:var(--admin-rule);background:var(--admin-bg)}
+.cl .cnh{font-size:13.5px;line-height:1.55;color:var(--ink)}
+.cl .cnh b{color:var(--admin)}
+.cl[data-state="defer"]{border-left:4px solid var(--signal-rule)}
+.cl .cdef{font-size:13px;line-height:1.55;background:var(--signal-bg);border:1px solid var(--signal-rule);border-radius:3px;padding:8px 10px}
+.cl .cdef b{color:var(--signal)}
+.cl .cdef a,.cl .cpt a{font-family:var(--font-mono);font-size:12px;overflow-wrap:anywhere}
+.cl .cpt{font-size:12.5px;color:var(--soft);line-height:1.5}
+.cl .cmark{font-size:12.5px;color:var(--admin);line-height:1.5}
+
+/* Product columns (product view slice 4). An inherited cell is a pointer, drawn like a deferral;
+   a wholly draft product carries the lead marker in its header and in every cell. */
+.cl[data-state="inherit"]{border-left:4px solid var(--signal-rule)}
+.cl .clead{font-size:12.5px;line-height:1.5;color:var(--admin);background:var(--admin-bg);border:1px dashed var(--admin);border-radius:3px;padding:5px 8px}
+.cl .clead b{font-weight:600}
+.cl ul.prl{list-style:none;display:flex;flex-direction:column;gap:6px}
+.cl ul.prl li{font-size:13.5px;line-height:1.5;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:3px}
+.cl ul.prl a{color:var(--ink)}
+.colhead .cl{background:var(--paper)}
+
+/* PS-2 trust badges, the same classes and colours the rail pages use. */
+.tier{font-family:var(--font-sans);font-size:11px;font-weight:600;line-height:1.2;padding:3px 6px;border-radius:2px;border:1px solid var(--rule);color:var(--soft);background:var(--surface);align-self:flex-start;max-width:100%;overflow-wrap:anywhere}
+.tk-draft{border-style:dashed;border-color:var(--admin);color:var(--admin);background:var(--admin-bg)}
+.tk-weak{border-color:var(--admin-rule);color:var(--admin);background:var(--admin-bg)}
+.tk-cor{border-color:var(--rule);color:var(--ink);background:var(--surface)}
+.tk-ver{border-color:var(--go-rule);color:var(--go);background:var(--go-bg)}
+.tk-sup{border-color:var(--signal-rule);color:var(--signal);background:var(--signal-bg)}
+
+/* The row notices: what must not be read across, said before the cells are read. */
+ul.notes{list-style:none;margin:0 0 9px;display:flex;flex-direction:column;gap:4px}
+ul.notes li{font-size:13px;line-height:1.5;border-left:3px solid var(--admin-rule);background:var(--admin-bg);color:var(--ink);padding:6px 10px;border-radius:0 3px 3px 0;max-width:none;overflow-wrap:anywhere}
+ul.notes li.nc{border-left-color:var(--signal-rule);background:var(--signal-bg)}
+.empty{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:14px 16px;font-size:14px}
+
+details.more{margin:14px 0 0;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:11px 15px}
+details.more summary{cursor:pointer;font-size:13px;font-weight:600}
+details.more[open] summary{margin-bottom:8px}
+details.more p{font-size:13px;color:var(--soft);line-height:1.55}
+details.more p:last-child{margin-bottom:0}
+@media (max-width:760px){
+  .wrap{padding:30px 16px 48px}
+  .cells{grid-template-columns:1fr}
+  .pick ul{grid-template-columns:1fr}
+  p,.note,.cl .ca,.cl .cs,.cl .cnh{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="index.html"><i></i>Orca</a>
+<h1>Compare rails</h1>
+<p class="lede">The twelve rail facts, side by side, for up to four rails at once. Each cell is that rail's own answer in its own words, with its trust tier and a link to the record. A product built on a rail can take a column too: its cells are its own rules, and where it holds none the cell links the rail's answer without claiming it applies unchanged.</p>
+<p class="snap">Snapshot <b>__SNAPSHOT__</b>, built <b>__BUILT__</b>, commit <b>__COMMIT__</b>. <b>__WITH__</b> of <b>__RAILS__</b> rails have a profile; the other <b>__WITHOUT__</b> have none and say so. <b>__PRODUCTS__</b> products can be set beside them.</p>
+
+<form class="pick" id="pick" aria-labelledby="pick-h">
+<fieldset style="border:0">
+<legend id="pick-h">Pick up to __MAX__ rails or products</legend>
+__PICKER__
+</fieldset>
+</form>
+<div class="bar">
+  <button type="button" id="reset">Reset to the default four</button>
+  <button type="button" id="clear">Clear</button>
+  <span class="url" id="urlnote">__URLNOTE__</span>
+</div>
+
+<div id="table">
+__STATIC__
+</div>
+
+<details class="more">
+<summary>What a cell means, and what must not be read across one</summary>
+<p><b>The short answer</b> is the first sentence of the record's own statement, cut at 220 characters and never rewritten. Nothing on this page paraphrases, averages or normalises an answer, because two rails that sound alike here may not be alike at all. Open the record for the detail lines, each of which cites its own section.</p>
+<p><b>The trust tier</b> is the same PS-2 badge the rail pages carry, computed from the record's own sources and dates. A draft was written by an agent and checked by nobody. A corroborated record was checked by an agent, not a person, against named public sources; its badge says how many sources on how many hosts, and the class in brackets says how strong they are. Only a verified record was checked by a person against the governing text, and nothing in Orca is verified yet.</p>
+<p><b>Not held</b> means Orca has no record, and it is a gap in Orca rather than a statement about the rail. A rail with no profile at all says so in every one of the twelve cells; it is never left blank.</p>
+<p><b>Defers to another rail</b> is printed only where the record itself says so: where the record's own statement or caveat names another rail's record for this same facet, by uid, and that uid is in its <code>related</code> list. Both halves come from the record, so nothing here is read out of the prose by guesswork. The other rail's text is never copied into the cell; the cell links to it.</p>
+<p><b>Points at</b> is weaker and is not a deferral: the record answers the question itself and also links another rail's answer to the same question. It is shown so a reader can find the neighbouring rail, not because the answer is over there.</p>
+<p><b>Not like for like</b> appears above a row when the records that answer it do not talk about time on one scale, for example one in banking days and one in seconds. The two bands are told apart by the time words the records themselves use across their statement and their detail lines, which is the same test the verification queue uses on a deadline. It is a warning to read each cell, never a conversion, and it does not claim the two rails would differ if both were measured the same way.</p>
+<p><b>A product column</b> is a product built on a rail (Pix Automatico, PayTo), taken from the product view the build derives from records the corpus already holds; nothing in it is written by hand, and it has no status of its own. Where the product holds rules of its own for a question, the cell lists them by name, each with its own trust tier and a link to it on the product page. Where it holds none, the cell says the facet is inherited, links the rail's own answer by name and does not copy it, and does not assert that it applies to the product unchanged. The header above the rows gives the product's trust split; a product whose every record is a draft is marked a lead, not an answer. A product is added to the address by its uid, as in <code>?rails=pix,pix:txn.pix-automatico</code>.</p>
+<p><b>Scope</b> is each record's own <code>applies_to</code>. The scopes are rarely the same: a card network, a wallet, a scheme and a clearing house are different things, and a row that lines them up does not make them comparable. Read the scope before reading the answer across.</p>
+<p class="note">Reference material, not legal or compliance advice. The same twelve questions are available to an agent through the <code>rail_profile</code> tool and in <a href="corpus.json">corpus.json</a> under <code>facts</code>. <a href="data.html">The data files</a> and their licence.</p>
+</details>
+</div>
+
+<!-- Per-build data (every rail's twelve facts, from the same corpus.json the rest of the site is
+     built from) lives in this JSON block, never in the script below, so the script is
+     byte-identical between builds. No fetch, no network call, no external script. -->
+<script type="application/json" id="orca-compare">__DATA__</script>
+<script>
+// COMPARE-START. scripts/build.mjs runs this same block to render the default comparison into the
+// page above, so a reader with no JavaScript is served markup written by the code that writes the
+// rest. Pure functions only: no DOM, no fetch, no storage.
+const MAX_RAILS = 4;
+const FACET_STATES = ["answer", "defer", "nofacet", "noprofile", "norail", "prule", "inherit"];
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+function plural(n, one, many){ return n + " " + (n === 1 ? one : (many || one + "s")); }
+function verb(n, one, many){ return n === 1 ? one : many; }
+
+// A column is a rail id or a product uid (<rail>:<txn id>). A rail id never holds a colon and a
+// product uid always does, so one list carries both and every older rails= link reads as before.
+function isProduct(id){ return String(id).indexOf(":") > 0; }
+function productOf(data, id){ return (data.products || []).filter(p => p.u === id)[0]; }
+
+// A column list out of a URL. Unknown ids, repeats and anything past MAX_RAILS are dropped rather
+// than guessed at, and the order the reader wrote is kept, so the link round-trips. Ids are matched
+// without regard to case and written back in the corpus's own case.
+function railsFromQuery(search, data){
+  const q = String(search || "").replace(/^[?#]/, "");
+  let raw = "";
+  for(const part of q.split("&")){
+    const i = part.indexOf("=");
+    if(i > 0 && decodeURIComponent(part.slice(0, i)) === "rails") raw = decodeURIComponent(part.slice(i + 1).replace(/\+/g, " "));
+  }
+  const known = {};
+  data.rails.forEach(x => { known[x.r.toLowerCase()] = x.r; });
+  (data.products || []).forEach(p => { known[p.u.toLowerCase()] = p.u; });
+  const out = [];
+  for(const low of raw.split(/[,\s]+/).map(s => s.trim().toLowerCase()).filter(Boolean)){
+    const id = Object.prototype.hasOwnProperty.call(known, low) ? known[low] : null;
+    if(id && out.indexOf(id) < 0 && out.length < MAX_RAILS) out.push(id);
+  }
+  return out;
+}
+function queryFromRails(rails){ return rails.length ? "?rails=" + rails.map(r => encodeURIComponent(r).replace(/%3A/gi, ":")).join(",") : ""; }
+
+function cellLink(uid){
+  const i = uid.indexOf(":");
+  return '<a href="' + esc(uid.slice(0, i)) + '/index.html#fact-' + esc(uid.slice(i + 1)) + '">' + esc(uid) + "</a>";
+}
+function tierBadge(data, i){
+  const t = data.tiers[i];
+  return '<span class="tier tk-' + esc(t[0]) + '" title="' + esc(t[2]) + '">' + esc(t[1]) + "</span>";
+}
+
+// A product column's head: its name linked to its page, the rail it is built on, and, for a
+// product whose every record is draft, the lead marker. `full` is the header row's longer form.
+function trustLine(P){
+  const s = P.trust.by_status, parts = ["draft", "corroborated", "verified", "superseded"].filter(k => s[k]).map(k => s[k] + " " + (k === "corroborated" ? "corroborated by an agent" : k));
+  return plural(P.trust.members, "record") + ": " + parts.join(", ") + "; strongest source class "
+    + (P.trust.strongest_source_class ? P.trust.strongest_source_class.replace(/_/g, " ") : "none, nothing checked yet")
+    + (P.cy ? "; " + plural(P.cy, "record") + " carried over from the record" + (P.cy === 1 ? " it was" : "s they were") + " split from in the 2026-09 migration and not re-read since" : "");
+}
+function productHead(P, full){
+  return '<div class="ch"><a class="cr" href="' + esc(P.page) + '">' + esc(P.n) + '</a><span class="cn">product on ' + esc(P.r) + "</span></div>"
+    + (P.lead ? '<p class="clead"><b>A lead, not an answer.</b> ' + (full
+      ? "Every one of its " + plural(P.trust.members, "record") + " is a draft nobody has checked. Confirm it before relying on any of it."
+      : "Every record in this product is a draft.") + "</p>" : "");
+}
+
+// One product's cells: its own rules for this facet, or the rail's answer linked as inherited.
+function productCellHtml(data, id, facet){
+  const P = productOf(data, id);
+  const shell = (state, head, body) => '<div class="cl" data-rail="' + esc(id) + '" data-facet="' + esc(facet) + '" data-state="' + state + '">' + head + body + "</div>";
+  if(!P) return shell("norail", '<div class="ch"><span class="cr">' + esc(id) + "</span></div>",
+    '<p class="cnh"><b>No such product.</b> This corpus holds no product view with that uid.</p>');
+  const head = productHead(P, false);
+  const rows = P.rows[facet];
+  if(rows) return shell("prule", head,
+    '<p class="cq">' + plural(rows.length, "rule") + " specific to this product</p>"
+    + '<ul class="prl">' + rows.map(x => '<li><a href="' + esc(x[1]) + '">' + esc(x[0]) + "</a>" + tierBadge(data, x[2]) + "</li>").join("") + "</ul>"
+    + '<p class="cs">Each rule is named in its record\'s own words with its own trust tier. The product view has no status of its own.</p>'
+    + '<p class="cf"><a href="' + esc(P.page) + '#rules">Open the rules on the product page</a></p>');
+  const inh = P.inh[facet];
+  if(inh) return shell("inherit", head,
+    '<p class="cdef"><b>Inherited from the rail.</b> ' + esc(data.product_text.inherited) + " " + cellLink(inh[0]) + ", " + esc(inh[1]) + "</p>"
+    + '<p class="cs">The rail\'s answer is not copied here and is not this product\'s answer. Open it and read its scope.</p>');
+  return shell("nofacet", head, '<p class="cnh"><b>Not held.</b> ' + esc(data.product_text.none) + "</p>");
+}
+
+// One rail's answer to one facet, or the plainest possible statement that Orca does not hold it.
+function cellHtml(data, rail, facet){
+  if(isProduct(rail)) return productCellHtml(data, rail, facet);
+  const R = data.rails.filter(x => x.r === rail)[0];
+  const shell = (state, head, body) => '<div class="cl" data-rail="' + esc(rail) + '" data-facet="' + esc(facet) + '" data-state="' + state + '">' + head + body + "</div>";
+  if(!R) return shell("norail", '<div class="ch"><span class="cr">' + esc(rail) + "</span></div>",
+    '<p class="cnh"><b>No such rail.</b> This corpus holds no rail with that id.</p>');
+  const head = '<div class="ch"><a class="cr" href="' + esc(rail) + '/index.html">' + esc(rail) + '</a><span class="cn">' + esc(R.n) + "</span></div>";
+  const cells = data.cells[rail];
+  if(!cells) return shell("noprofile", head,
+    '<p class="cnh"><b>Not held.</b> ' + esc(R.n) + " has no rail profile in Orca, so none of the twelve questions is answered for it. That is a gap in Orca, not a statement that the rail has no answer.</p>"
+    + '<p class="cs">' + (R.codes ? "Orca holds " + plural(R.codes, "reason code") + " for this rail and no rail facts." : "Orca holds nothing else for this rail either.") + "</p>");
+  const c = cells[facet];
+  if(!c) return shell("nofacet", head,
+    '<p class="cnh"><b>Not held.</b> ' + esc(R.n) + " has a profile, but no current record answers this question. That is a gap in Orca, not a statement that the rail has no answer.</p>");
+  const defers = c[6] || [], points = c[7] || [];
+  const parts = [];
+  parts.push('<p class="cq">' + esc(c[0]) + "</p>");
+  parts.push(tierBadge(data, c[3]));
+  if(defers.length) parts.push('<p class="cdef"><b>Defers to another rail.</b> This record does not answer the question for ' + esc(R.n)
+    + "; it says who does, and names " + verb(defers.length, "it", "them") + ": " + defers.map(cellLink).join(", ")
+    + ". The other rail's answer is not copied here. Open it.</p>");
+  parts.push('<p class="ca">' + esc(c[1]) + "</p>");
+  if(c[5]) parts.push('<p class="cmark">The record marks part of this answer unconfirmed in its own words.</p>');
+  parts.push('<p class="cs"><b>Applies to</b> ' + esc(c[2]) + "</p>");
+  parts.push('<p class="cs"><b>Confidence</b> ' + esc(c[8]) + "</p>");
+  if(points.length) parts.push('<p class="cpt">Also points at ' + points.map(cellLink).join(", ") + " for this question.</p>");
+  parts.push('<p class="cf"><a href="' + esc(rail) + "/index.html#fact-" + esc(facet) + '">Open ' + esc(rail) + ":" + esc(facet) + "</a></p>");
+  return shell(defers.length ? "defer" : "answer", head, parts.join(""));
+}
+
+// What must not be read across this row, said before the cells are. Every notice is derived from
+// the cells themselves; none is written by hand for a particular rail.
+function facetNotes(data, cols, facet){
+  const rails = cols.filter(c => !isProduct(c)), prods = cols.filter(isProduct);
+  const held = rails.filter(r => data.cells[r] && data.cells[r][facet]);
+  const notes = [];
+  if(!cols.length) return notes;
+  if(!prods.length){
+    if(held.length !== rails.length) notes.push([0, held.length + " of " + plural(rails.length, "rail")
+      + " " + verb(held.length, "answers", "answer") + " this question. The rest are gaps in Orca, not answers, and there is nothing to compare in those cells."]);
+  } else {
+    // With a product among the columns, an inheriting product is neither an answer nor a gap: it
+    // points at its rail's answer, and the row says so by name.
+    const P = id => productOf(data, id);
+    const own = prods.filter(p => P(p) && P(p).rows[facet]);
+    const inh = prods.filter(p => P(p) && !P(p).rows[facet] && P(p).inh[facet]);
+    const answered = held.length + own.length, gaps = cols.length - answered - inh.length;
+    if(answered !== cols.length) notes.push([0, answered + " of " + plural(cols.length, "column")
+      + " " + verb(answered, "answers", "answer") + " this question with a record of " + verb(answered, "its", "their") + " own."
+      + (gaps ? " " + gaps + " " + verb(gaps, "is a gap in Orca, not an answer", "are gaps in Orca, not answers") + ", with nothing to compare." : "")]);
+    if(inh.length) notes.push([1, inh.map(p => P(p).n).join(", ") + " " + verb(inh.length, "holds", "hold")
+      + " no rule of " + verb(inh.length, "its", "their") + " own here, so " + verb(inh.length, "that cell points", "those cells point")
+      + " at the rail's answer, which is not asserted to apply unchanged. Do not read it as the product's answer."]);
+  }
+  const defers = held.filter(r => (data.cells[r][facet][6] || []).length);
+  if(defers.length) notes.push([1, defers.join(", ") + " " + verb(defers.length, "defers", "defer")
+    + " to another rail here, so " + verb(defers.length, "that cell is a pointer", "those cells are pointers")
+    + " and not an answer. Do not line " + verb(defers.length, "it", "them") + " up beside the rails that answer."]);
+  const answering = held.filter(r => !(data.cells[r][facet][6] || []).length);
+  const slow = answering.filter(r => data.cells[r][facet][4] === "days");
+  const fast = answering.filter(r => data.cells[r][facet][4] === "fast");
+  if(slow.length && fast.length) notes.push([1, "Not like for like: the " + slow.join(", ") + " "
+    + verb(slow.length, "record states its periods", "records state their periods") + " here in days or longer, and the "
+    + fast.join(", ") + " " + verb(fast.length, "record states its periods", "records state their periods")
+    + " in seconds, minutes or hours. Read each cell. Neither is the other in different units."]);
+  const unsure = answering.filter(r => data.cells[r][facet][5]);
+  if(unsure.length) notes.push([0, unsure.join(", ") + " " + verb(unsure.length, "marks", "mark")
+    + " part of this answer unconfirmed in the record's own words."]);
+  return notes;
+}
+
+function facetHtml(data, rails, facet, label, question){
+  const notes = facetNotes(data, rails, facet);
+  return '<section class="facet" id="facet-' + esc(facet) + '" data-facet="' + esc(facet) + '">'
+    + "<h3>" + esc(label) + "</h3>"
+    + '<p class="fq">' + esc(question) + "</p>"
+    + (notes.length ? '<ul class="notes">' + notes.map(n => '<li class="' + (n[0] ? "nc" : "nw") + '">' + esc(n[1]) + "</li>").join("") + "</ul>" : "")
+    + '<div class="cells" style="--cols:' + rails.length + '">' + rails.map(r => cellHtml(data, r, facet)).join("") + "</div>"
+    + "</section>";
+}
+
+// The header row, printed only when a product is among the columns, so a comparison of rails alone
+// renders exactly as it did before products could be chosen. A product's header carries its trust
+// split and says the view has no status of its own; a rail's says what its cells are.
+function headHtml(data, cols){
+  if(!cols.some(isProduct)) return "";
+  const col = id => {
+    if(isProduct(id)){
+      const P = productOf(data, id);
+      if(!P) return productCellHtml(data, id, "columns");
+      return '<div class="cl" data-rail="' + esc(id) + '" data-state="head">' + productHead(P, true)
+        + '<p class="cs"><b>Trust</b> ' + esc(trustLine(P)) + "</p>"
+        + '<p class="cs">A product built on ' + esc(P.rn) + ", derived by the build from records the corpus holds. The view has no status of its own; every badge below is one record's.</p>"
+        + (P.unf ? '<p class="cs">' + plural(P.unf, "rule") + " " + verb(P.unf, "carries", "carry") + " no facet and " + verb(P.unf, "sits", "sit") + " on no row here; the product page lists " + verb(P.unf, "it", "them") + ".</p>" : "")
+        + '<p class="cf"><a href="' + esc(P.page) + '">Open the product page</a></p></div>';
+    }
+    const R = data.rails.filter(x => x.r === id)[0];
+    return '<div class="cl" data-rail="' + esc(id) + '" data-state="head"><div class="ch"><a class="cr" href="' + esc(id) + '/index.html">' + esc(id) + '</a><span class="cn">' + esc(R ? R.n : "") + "</span></div>"
+      + '<p class="cs">' + (!R ? "No rail with that id." : data.cells[id] ? "A rail. Each cell below is one of its rail facts, in its own words." : "A rail with no profile in Orca.") + "</p></div>";
+  };
+  return '<section class="facet colhead" id="columns"><h3>Columns</h3>'
+    + '<p class="fq">What each column is. A product is built on a rail; read its trust split before its cells.</p>'
+    + '<div class="cells" style="--cols:' + cols.length + '">' + cols.map(col).join("") + "</div></section>";
+}
+
+// The whole comparison, twelve rows deep.
+function tableHtml(data, rails){
+  if(!rails.length) return '<p class="empty">No rails chosen. Tick up to ' + MAX_RAILS + " above, or share a link with the rails in it.</p>";
+  const head = headHtml(data, rails);
+  return (head ? head + "\n" : "") + data.facets.map(f => facetHtml(data, rails, f[0], f[1], f[2])).join("\n");
+}
+// COMPARE-END
+
+(function(){
+  const data = JSON.parse(document.getElementById("orca-compare").textContent);
+  const form = document.getElementById("pick");
+  const table = document.getElementById("table");
+  const urlnote = document.getElementById("urlnote");
+  const boxes = () => Array.prototype.slice.call(form.querySelectorAll("input[type=checkbox]"));
+  const DEFAULT = data.defaults.slice();
+  let current = [];
+
+  function chosen(){
+    // Columns keep the order they are already in, and a newly ticked rail joins the end, so a
+    // comparison read from a shared link does not rearrange itself the moment it is touched.
+    const ticked = boxes().filter(b => b.checked).map(b => b.value);
+    const kept = current.filter(r => ticked.indexOf(r) >= 0);
+    return kept.concat(ticked.filter(r => kept.indexOf(r) < 0));
+  }
+  function render(rails){
+    current = rails.slice();
+    table.innerHTML = tableHtml(data, rails);
+    const at = MAX_RAILS - rails.length;
+    boxes().forEach(b => {
+      b.disabled = !b.checked && at <= 0;
+      const lab = form.querySelector('label[for="' + b.id + '"]');
+      if(lab) lab.classList.toggle("off", b.disabled);
+    });
+    const q = queryFromRails(rails);
+    history.replaceState(null, "", location.pathname + q);
+    urlnote.textContent = rails.length
+      ? "This page's address now names " + rails.join(", ") + ". Copy it to share this comparison."
+      : "Tick a rail to build a shareable address.";
+  }
+  function apply(rails){
+    boxes().forEach(b => { b.checked = rails.indexOf(b.value) >= 0; });
+    render(rails);
+  }
+
+  form.addEventListener("change", function(){ render(chosen()); });
+  document.getElementById("reset").addEventListener("click", function(){ apply(DEFAULT); });
+  document.getElementById("clear").addEventListener("click", function(){ apply([]); });
+  window.addEventListener("popstate", function(){ apply(railsFromQuery(location.search, data)); });
+
+  // On load the address wins; with nothing in it the page keeps the default four already rendered
+  // above, so what a reader sees never jumps.
+  const fromUrl = railsFromQuery(location.search, data);
+  apply(fromUrl.length ? fromUrl : DEFAULT);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "uid": "sepa-sct-inst:AG09",
+  "id": "AG09",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Original payment never received",
+  "group": "technical",
+  "summary": "Used in reply to a transaction status investigation: the CSM or Beneficiary PSP never received the SCT Inst Transaction the investigation asks about.",
+  "triggers": [
+    "The status investigation went to the wrong Beneficiary PSP, through the Originator PSP's or a CSM's error",
+    "The right Beneficiary PSP never got the transaction because of a connection or processing problem"
+  ],
+  "actions": [
+    "Wrong addressee: Originator PSP or CSM sends the investigation to the correct Beneficiary PSP",
+    "Right addressee: Originator PSP investigates the actual problem and tells the Originator the transaction failed",
+    "Originator PSP: treat the transaction as rejected and inform the Originator at once (CT-03.03)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The scheme sets no limit on how often an Originator PSP repeats a status investigation (section 4.4). A new payment is a new SCT Inst Transaction; the scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The status investigation is optional and follows a transaction with no confirmation after the time-out deadline; the Originator PSP may start it after the 9th second after the Time Stamp (EPC004-16 2025 v1.1 sections 4.2.3 D, 4.4 and 4.5.7 DS-07). The Originator PSP may treat the transaction as failed only on a formal confirmation message.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-in-reply-to-a-status-investigation"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.csm-or-beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-in-reply-to-a-status-investigation",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "section 4.4"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AB05"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AB06"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:NOOR"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for AG09; EPC004-16 2025 v1.1 section 4.4 CT-03.01 to CT-03.06 and 4.5.7 DS-07 (status investigation); EPC004-16 2025 v1.1 section 4.2.3 D.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms AG09 is the status-investigation reply for a transaction never received, sent by the CSM or the Beneficiary PSP, against section 4.4 (CT-03.01 to CT-03.06); confirms the scheme sets no time limit on the investigation and no cap on repeating it. Does not address a fixed reply deadline, since the source states there is none."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 3, entry for AG09, in version 7.1 of 30 September 2026, supports the record in its order: the payment-not-received code is a reject used when a status investigation points at a transaction the Beneficiary PSP or CSM never received, the two causes are a wrong addressee or a connection or processing problem at the right Beneficiary PSP, and the actions are to re-address the investigation or to investigate and tell the Originator the transaction failed."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 1.2 of 30 September 2026. Section 4.4 (CT-03.01 to CT-03.06) supports the optional status investigation, the report of non-delivery and the Originator PSP rejecting and informing the Originator, the absence of any time limit or repetition cap, and that only a formal confirmation lets the Originator PSP fix the outcome; 4.2.3 D and 4.5.7 DS-07 support starting it after the 9th second following the Time Stamp. Does not address a fixed reply deadline, since the rulebook sets none."
+      }
+    ]
+  }
+}

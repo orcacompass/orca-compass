@@ -1,0 +1,81 @@
+{
+  "uid": "fedwire:rule.messages-value-messages-are-customer-and-bank-transfers-and-returns",
+  "id": "rule.messages-value-messages-are-customer-and-bank-transfers-and-returns",
+  "rail": "fedwire",
+  "class": "Rule",
+  "name": "Three message types move money: customer transfers, bank transfers and payment returns",
+  "statement": "A message is a value message when it makes an accounting entry on a Reserve Bank's books. The Fedwire value messages are the customer credit transfer (pacs.008), the financial institution credit transfer (pacs.009) and the payment return (pacs.004); the operator groups transfers into bank-to-bank and third-party kinds. Everything else is a nonvalue message. A drawdown request is nonvalue even though it asks for payment, because it makes no accounting entry.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.oc6-2026-01-05",
+      "section": "sections 2.16, 2.17 and 8.1.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.pfmi-disclosure-2025-12-05",
+      "section": "printed pages 6 to 7 and 15 to 16 (part III.A; Table 2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "page 3"
+    },
+    {
+      "type": "binds",
+      "to": "fedwire:role.funds-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.customer-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.bank-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.drawdown-transfer"
+    }
+  ],
+  "basis": {
+    "sources": "Operating Circular 6 (effective 2026-01-05) sections 2.16, 2.17 and 8.1.3; 2025 Fedwire Funds PFMI Disclosure (dated 2025-12-05) printed pages 6 to 7 and 15 to 16 (part III.A; Table 2); Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) page 3. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-07-14",
+    "effective_to": null,
+    "effective_note": "2025-07-14 is the date the ISO 20022 message set went live (disclosure printed page 5); the guide read is the pre-go-live revision of 2025-02-27, so the message detail may have changed since.",
+    "source_edition": "Operating Circular 6 effective 2026-01-05 (supersedes the 2025-02-18 edition); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05; Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.oc6-2026-01-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Sections 2.16, 2.17 and 8.1.3 read. Support: a nonvalue message being one that makes no accounting entry on any Reserve Bank's books, requests for payment being nonvalue, and the message family including Advice of Credit, Acknowledgment, Rejection and nonvalue messages."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Printed pages 6 to 7 and 15 to 16 (part III.A and Table 2) read. Support: the operator grouping value transfers into bank-to-bank and third-party kinds, nonvalue messages including requests to reverse a transfer or to draw down, and the table placing pacs.008, pacs.009 and pacs.004 among the cutoff-bearing messages."
+      },
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Page 3 read. Support: the guide listing the customer credit transfer (pacs.008), financial institution credit transfer (pacs.009) and payment return (pacs.004) under value messages and the drawdown request (pain.013) under nonvalue messages."
+      }
+    ]
+  },
+  "facet": "messages"
+}

@@ -1,0 +1,108 @@
+{
+  "uid": "us-ach:R69",
+  "id": "R69",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Field error(s)",
+  "group": "administrative",
+  "summary": "The ODFI dishonors a return whose identifying data does not match the original entry, and names the wrong fields in the dishonor's addenda.",
+  "triggers": [
+    "The return carried a wrong account number, original trace number, amount, individual identification number, transaction code, company identification or effective entry date",
+    "A processor reformatted the original data before the return was built",
+    "A federal agency found one of the four fields it compares (trace number, effective entry date, amount, individual identification number) different from its payment"
+  ],
+  "actions": [
+    "Read the addenda: the ODFI lists each wrong field as a two digit code from 01 to 07, separated by asterisks. 01 account number, 02 original trace number, 03 amount, 04 individual identification number, 05 transaction code, 06 company identification, 07 effective entry date",
+    "As the RDFI, contest with R74 carrying the corrected fields taken from the original entry, or with R76 if the return had none of the errors claimed"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A dishonor is the ODFI's answer to a return, not a failed payment to resend. The RDFI's next step, if it disagrees or can fix the return, is a contested dishonored return within 2 banking days."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [
+      "us-ach:txn.iat"
+    ],
+    "text": "every SEC code except IAT"
+  },
+  "caveat": "The Treasury Green Book places the field error codes in positions 59 to 79 of the dishonored return's addenda information and warns that federal payments are dishonored for any mismatch in its four fields. The full addenda layout is in the paid rulebook and was not read.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.dishonored-return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-window-5-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-codes-exclude-iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R74"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R76"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.return-returns-can-be-sent-back-again"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Commerce Bank code table (2022), Jefferson Bank Obligations of Originators (March 2022) and Bank of North Dakota ACH overview (2024), read 2026-09-19. Nacha Operating Rules, dishonored return provisions (not consulted). Treasury Green Book (2025-03), Returns chapter section D.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the dishonored-return and contested-dishonored-return sections and the R69, R74 and R76 rows. Supports the ODFI as the party using R69, the meaning (identifying data in the return does not match the original), the seven field codes 01 to 07 separated by asterisks in the addenda and what each denotes, the every-entry-except-IAT scope, the 5 banking day dishonor deadline, the 2 banking day contest deadline, R74 as the corrected return taking its data from the original entry, and R76 as the answer when no error existed."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R69 row. Supports the meaning (field requirements incorrect), the seven field codes 01 to 07 and what each denotes, consumer or non-consumer scope, and the 5 banking day dishonor deadline from the settlement date of the return."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Dishonored Returns, Contested Dishonored Returns and dishonored-return code list. Supports the ODFI as the dishonoring party, the meaning (incorrect or incomplete return data), the field codes 01 to 07 in the dishonor addenda separated by asterisks, the 5 banking day dishonor deadline, the RDFI's 2 banking day response window, R74 as the corrected-return answer and R76 as the no-errors answer."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the dishonored and contested return code lists. Supports R69 as an ODFI dishonor code requiring addenda records, the 5 banking day dishonor limit, the 2 banking day contest limit, and R74 and R76 among the contest codes."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Returns chapter, section on dishonored returns. Supports the caveat: the field error codes sit in the addenda information field of the dishonored return at positions 59 to 79 and each is a two digit code separated by asterisks; the federal disbursing office dishonors a return when any of four fields (original entry trace number, effective entry date, amount, individual ID number) differs from the original payment; and a financial institution answers by correcting the return and originating a contested return."
+      }
+    ]
+  }
+}

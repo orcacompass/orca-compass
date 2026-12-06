@@ -1,0 +1,86 @@
+{
+  "uid": "nct-inst:finality",
+  "id": "finality",
+  "rail": "nct-inst",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does an NCT Inst payment become final, and can it be reversed?",
+  "statement": "Finality on NCT Inst comes in layers. For the customer, the payment is done a few seconds after it is sent: the Beneficiary PSP gives the money to its customer once its positive confirmation is safely with its CSM. Between the banks, the central bank settlement service books the transfer when that positive answer arrives, and for DKK the central bank's terms make the order irrevocable at an earlier moment still, when the funds are reserved. After that there is no Return in the scheme. The only routes back are a Recall or a Request for Recall by the Originator, and the Beneficiary side can refuse either. Which settlement layer applies depends on the currency: SEK settles in the Riksbank's RIX-INST, DKK in Danmarks Nationalbank's TIPS service, and NOK has no instant settlement service yet.",
+  "rules": [
+    "nct-inst:rule.finality-the-seconds-that-decide-it",
+    "nct-inst:rule.finality-when-the-beneficiary-is-paid",
+    "nct-inst:rule.finality-cover-is-arranged-before-the-payment-moves",
+    "nct-inst:rule.finality-sek-settled-on-acceptance-in-rix-inst",
+    "nct-inst:rule.finality-dkk-irrevocable-once-reserved-in-tips",
+    "nct-inst:rule.finality-there-is-no-return",
+    "nct-inst:rule.finality-silence-does-not-undo-the-payment",
+    "nct-inst:rule.finality-finality-says-nothing-about-who-bears-a-loss"
+  ],
+  "exceptions": [
+    "SEK: settlement is in Sveriges Riksbank's RIX-INST on the Eurosystem TIPS platform, and every RIX-INST participant must be able to receive Standard Model payments (RIX-INST Instructions June 2026, sections 1, 3.4 and 14.2).",
+    "SEK: RIX-INST's other domestic model, the SIP Model, has no reservation and no request to the Beneficiary Participant; a payment settles once validated, because one Instructing Party approved by the Riksbank acts for both banks. RIX-INST ties NCT Inst to the Standard Model, so the timing in this record is Standard Model timing (RIX-INST Instructions June 2026, sections 1 and 14.2.2).",
+    "DKK: settlement is in Danmarks Nationalbank's TIPS DCAs, which it opened for Danish kroner when it moved krone payments to TARGET Services at Easter 2025; a TIPS DCA may not go into debit (Danmarks Nationalbank press release 2025-04-23; Terms and Conditions for Accounts in TARGET DKK, effective 2026-06-15, Part V Article 1(2)).",
+    "NOK: NOK has been a Scheme Currency since 2021, but no NOK instant settlement service exists yet. Norges Bank signed to use TIPS in November 2024 and then aimed at the first half of 2028; its June 2026 report says the adaptations are larger than assumed and the plan is being revised (NPC100-01 v1.1; Norges Bank press release 2024-11-29; Norges Bank, Financial Infrastructure 2026, published 2026-06-10). No NOK settlement layer can be stated.",
+    "Insolvency-law finality is set by the settlement system's own law, not by the rulebook. For SEK that is the Swedish Act 1999:1309 named by the Riksbank; the Act itself was not read for this record [Unverified]. The Riksbank's Terms and Conditions for RIX and Monetary Policy Instruments (June 2026, in force from 8 June 2026), Master Document chapter C section 2.5.5, apply the Act to RIX-INST: a Standard Model order counts as entered once the amount is reserved on the payer's account, an entered order cannot be recalled and so is irrevocable, and a payment is final once settled, with both accounts booked.",
+    "Shorter limits than the 5 second target and the 7 second time-out may be agreed between Participants, and then bind only them (NPC010-01 2025 v1.1, section 4.2.3 B and C).",
+    "A Reservation of the Amount may be made as an immediate debit instead of a hold, so a customer can see the money leave before the outcome is known (NPC010-01 2025 v1.1, chapter 7, defined term Reservation of the Amount)."
+  ],
+  "applies_to": "NCT Inst payments in SEK, DKK or NOK between Participants established in a country on the EPC list of SEPA scheme countries, in Greenland or in the Faroe Islands, under the NPC Instant Credit Transfer Scheme; never euro, which is SCT Inst",
+  "caveat": "A reader used to SEPA Instant should not assume the ten second release rule carries over: the NPC rulebook keeps the reservation in place until a confirmation arrives. And a record that says NCT Inst payments are final in the Nordics without naming the currency is wrong for Norway, where there is no instant settlement service yet.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "nct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "NPC010-01 NCT Inst Rulebook 2025 v1.1 (issued and effective 2025-11-21, marked Public), read for this record: sections 1.4, 1.9, 4.2.3 A to D, 4.3, 4.3.1 (CT-01.09, CT-01.10), 4.3.2 to 4.3.2.4, 4.4, 5.1, 5.8, 5.14, chapter 7. NPC017-01 Clarification Paper v3.2, section 2.16. NPC100-01 v1.1. Sveriges Riksbank RIX-INST Instructions (June 2026), sections 1, 3.4, 3.8, 14.2, 14.2.1, 14.2.2. Danmarks Nationalbank Terms and Conditions for Accounts in TARGET DKK (effective 2026-06-15), Part I Articles 3 and 18, Part V Articles 1 and 6; Danmarks Nationalbank press release 2025-04-23. Norges Bank press release 2024-11-29 and Financial Infrastructure 2026 (2026-06-10). Sveriges Riksbank Terms and Conditions for RIX and Monetary Policy Instruments (June 2026), Master Document chapter C section 2.5.5, read on 2026-10-18 (https://www.riksbank.se/globalassets/media/rix/terms-and-conditions-for-rix-and-monetary-policy-instruments.pdf). The Swedish Settlement Act, the Danish Capital Markets Act and Directive 98/26/EC were not read; they are named only as the central banks name them. Restated 2026-10-10 under the cite-do-not-reproduce rule: every detail line and exceptions 1 and 5 tracked the clause order, or listed items in the order, of NPC010-01 2025 v1.1 sections 1.4, 4.2.3, 4.3, 4.3.2 to 4.3.2.4 and 5.8 item 10, the RIX-INST Instructions (June 2026) sections 1, 14.2.1 and 14.2.2, or Danmarks Nationalbank's Terms and Conditions for Accounts in TARGET DKK Part I Article 18(1)(b) and Part V Article 6(3); they were compared with those texts, fetched and read again on 2026-10-10, and rewritten in Orca's own structure with the same meaning. The statement, the caveat and exceptions 0, 2, 3, 4 and 6 are Orca's synthesis and were left as written. Exception 4 extended 2026-10-18 (fixer) with the Riksbank terms on irrevocability and finality, no longer unread. The record stays draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "The 2025 NCT Inst rulebook took effect on 2025-10-05 (v1.0), and v1.1 was issued and took effect on 2025-11-21 with minor changes that do not touch timing or finality. The 2025 edition cut the target from 10 to 5 seconds, the time-out from 20 to 7 seconds and the no-answer point from 25 to 10 seconds (Annex IV, entries for section 4.2.3). Version 1.2 of the rulebook took effect on 2026-10-09 and changes only the unstructured address end date. The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date. NOK settlement dates are under revision by Norges Bank.",
+    "source_edition": "NPC010-01 NCT Inst Rulebook 2025 v1.1 (2025-11-21); RIX-INST Instructions (June 2026); Danmarks Nationalbank Terms and Conditions for Accounts in TARGET DKK (2026-06-15)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "V14 (Sonnet 5.5)",
+        "notes": "Read in rulebook version 1.2: 1.4, 4.2.3, 4.3.2.2 to 4.3.2.4 and the Reservation of the Amount definition in chapter 7 support the layered finality account, the absence of a Return, the reservation as an immediate debit option, shorter agreed clocks and the 2025 changes from 10 to 5, 20 to 7 and 25 to 10 seconds (Annex IV); the RIX-INST Instructions June 2026, the TARGET DKK terms of 2026-06-15 (Part I Article 18, Part V Articles 1 and 6), the Danmarks Nationalbank release of 2025-04-23, Norges Bank's 2024-11-29 release and Financial Infrastructure 2026 report support the SEK, DKK and NOK layers. The effective note's November 2026 publication claim for the 2027 rulebook was not found in any source read."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "uid": "klarna-dispute:rule.fw2026-missed-deadline-or-accepted-loss-closes-lost",
+  "id": "rule.fw2026-missed-deadline-or-accepted-loss-closes-lost",
+  "rail": "klarna-dispute",
+  "class": "Rule",
+  "name": "FRAMEWORK_2026: a missed evidence deadline, an accepted loss or a below-threshold amount closes the dispute LOST",
+  "statement": "A V4 dispute ends against the merchant without a review in three ways, each shown by the evidence request's substate: the disputed amount is under a threshold configured for the merchant, below which disputes are accepted as lost automatically (REPRESENTMENT_AUTOMATICALLY_REJECTED); the merchant chooses to accept the loss through the accept-loss operation while the dispute is INITIATED (EVIDENCE_WAIVED); or the merchant lets the deadline pass (EVIDENCE_REQUEST_EXPIRED). In each case the outcome is LOST and no further action is possible. A merchant may also accept a preliminary loss during PRE_ARBITRATION once that stage runs.",
+  "rests_on": "guidance",
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "FRAMEWORK_2026 disputes (and FRAMEWORK_2020 disputes handled through V4)"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeRepresentmentState; operation accept-loss"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "INITIATED, representment substates and transitions"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V4 API and Disputes lifecycle, read 2026-10-25. Restated; substate values as Klarna writes them.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Disputes lifecycle (V4); undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Representment substate definitions support the three routes to a lost outcome: automatic loss under the merchant's configured threshold, accepting the loss while INITIATED, and letting the deadline expire, each with no further action; the accept-loss operation supports accepting a preliminary loss in PRE_ARBITRATION."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "INITIATED section supports the same three substates and the move to CLOSED."
+      }
+    ]
+  }
+}

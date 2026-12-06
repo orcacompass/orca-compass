@@ -1,0 +1,56 @@
+{
+  "uid": "target-t2:txn.mandated-payment",
+  "id": "txn.mandated-payment",
+  "rail": "target-t2",
+  "class": "TransactionType",
+  "name": "Mandated payment (pacs.008 or pacs.009 with code word MANP)",
+  "summary": "A contingency payment that a central bank sends in the name of one of its RTGS DCA holders when that bank cannot send itself because of operational or technical trouble at its own site. The account holder asks its central bank to send it; the central bank sends a customer or interbank credit transfer carrying the code word MANP, and RTGS settles it on the account holder's RTGS DCA, forwards the payment to the payee bank, and sends any settlement notice the parties subscribed to: a status report to the central bank, a debit notification to the holder. Whether mandated payments are offered at all is each central bank's choice. Only credit transfers can be mandated: a direct debit or a payment return cannot. A central bank may also use MANP when it keys in an exceptional payment through the GUI for a holder hit by a major incident.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.1 (Table 25 and its notes), 3.5.3.1.4, 3.5.3.5.1 and 3.5.10 (Table 95) (printed pages 73 to 74, 81 to 83, 87 and 217)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirements RTGS.UR.HVP.PAYT.020.010 and RTGS.UR.HVP.PAYT.020.090 in section 1.2.3.2 (printed pages 9 to 11)"
+    }
+  ],
+  "basis": {
+    "sources": "T2 RTGS UDFS R2026.NOV: Table 25 and its notes in section 3.5.3.1 (pacs.008 and pacs.009 sent by a central bank for a direct participant via mandated payment with a code word), 3.5.3.1.4 with Table 29 (the contingency purpose, the central bank's choice, the message flow and notifications, no mandated pacs.010 or pacs.004), 3.5.3.5.1 (MANP for exceptional payments entered by the central bank) and Table 95 in 3.5.10 (MANP code). T2 RTGS URD R2026.NOV requirements RTGS.UR.HVP.PAYT.020.010 (a third party may send in the case of a mandated payment) and RTGS.UR.HVP.PAYT.020.090 (sent by a central bank in contingency; only a credit transfer). All read 2026-10-24. The Guideline sections read do not name mandated payments; the record rests on the UDFS and URD. account_types is any because a mandated pacs.008 may carry a consumer's payment.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date for T2 the sources read support. The description is cited from the R2026.NOV UDFS, whose deployment to production the ECB's milestones workbook starts on 2026-11-28.",
+    "source_edition": "T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV Table 25 and its notes (printed pages 73 to 74), 3.5.3.1.4 with Figure 24 and Table 29 (pages 81 to 83), 3.5.3.5.1 (page 87) and Table 95 in 3.5.10 (page 217). Supports, in the record order: a central bank sends a pacs.008 or pacs.009 with code word MANP for an account holder in contingency; the holder asks its central bank to do so; RTGS settles on the holder DCA, forwards to the payee bank and sends the notices subscribed to (status report to the central bank, debit notification to the holder); whether to offer it is the central bank choice; not available for pacs.010 or pacs.004; MANP is also the code a central bank uses for exceptional payments it keys in on a holder behalf; MANP is a business case code."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read RTGS URD R2026.NOV section 1.2.3.2, requirements RTGS.UR.HVP.PAYT.020.010 and 020.090 (printed pages 9 to 11). Supports: a third party may send a payment order in the mandated payment case; a mandated payment is sent by a central bank on behalf of one of its account holders in contingency and can only be a credit transfer."
+      }
+    ]
+  }
+}

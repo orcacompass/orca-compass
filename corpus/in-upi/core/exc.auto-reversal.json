@@ -1,0 +1,81 @@
+{
+  "uid": "in-upi:exc.auto-reversal",
+  "id": "exc.auto-reversal",
+  "rail": "in-upi",
+  "class": "Exception",
+  "name": "Automatic reversal of a failed UPI payment",
+  "summary": "The Reserve Bank's remedy for a UPI payment that did not complete for a reason the customer is not responsible for. The money goes back automatically, inside a deadline set by the kind of payment, and if it is late the customer is paid 100 rupees for every day of delay. Nobody has to ask for either. It is not a scheme return of a payment that worked and it is not the interbank dispute path, which is NPCI's and is not held.",
+  "money_moves": true,
+  "outcome": "The debited amount returns to the payer's account, at the latest on the day after the transaction for a transfer of funds and within five days for a payment to a merchant, and the payer's bank credits it the same day the funds come back. Delay beyond the deadline adds 100 rupees a day, credited without a complaint.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "in-upi:role.beneficiary-bank"
+    },
+    {
+      "type": "decided_by",
+      "to": "in-upi:role.beneficiary-bank"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.auto-reversal-funds-transfer-next-day"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.auto-reversal-merchant-payment-five-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.compensation-hundred-rupees-a-day"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.compensation-without-a-complaint"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.what-counts-as-a-failed-transaction"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.transaction-day-and-reversal-day"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.deadline-is-an-outer-limit"
+    },
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.rbi-tat-circular-2019",
+      "section": "Annex, rows 4(a) and 4(b) with general instructions 1 to 7"
+    }
+  ],
+  "basis": {
+    "sources": "RBI/2019-20/67 and its Annex, read 2026-09-20. decided_by names the payee's bank because that is the party the funds transfer row binds; the merchant row names nobody, which is an [Inference] recorded on the rule rather than here.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2019-10-15",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form from Reserve Bank of India material only, under the decision to publish in-upi as a regulator-only rail. Observation about Orca's access, not about NPCI: its website answered a plain automated request with HTTP 403 on 2026-09-20 and 2026-10-04. NPCI's UPI Consolidated Circular v1.0 of 18 September 2026 is public and was saved 2026-09-23, after this record was drafted, so nothing here rests on it.",
+    "source_edition": "Reserve Bank of India documents read 2026-09-20: RBI/2019-20/67 of 20 September 2019, RBI/2020-21/21 of 6 August 2020, the Integrated Ombudsman notification of 12 November 2021, the 2026 Scheme questions and answers updated 1 July 2026, the certificates of authorisation dated 8 September 2026, two payment systems overview pages, RBI/2025-26/79 of 25 September 2025, RBI/2017-18/15 of 6 July 2017 and RBI/DPSS/2026-27/396 of 21 April 2026",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.rbi-tat-circular-2019",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read RBI/2019-20/67 on the Reserve Bank site. Annex general instruction 2 supports the remedy covering a payment that failed for a reason outside the customer's control. UPI rows 4(a) and 4(b) support the deadlines: the day after the transaction for a transfer of funds, five days for a payment to a merchant, and 100 rupees per day of delay past either. General instruction 5 supports the payer's bank crediting on the day the funds return. Paragraph 5 supports compensation and reversal needing no request from the customer. The initiator and decider relations to the beneficiary bank follow row 4(a) only; row 4(b) names no party."
+      },
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read section 31 of NPCI/UPI/CC/01 version 1.0 (18 September 2026) from the copy saved 2026-09-23; Orca's plain request to the live address returned HTTP 403 on 2026-10-21. It supports the closing sentence: the interbank dispute and chargeback path for UPI is NPCI's, run by its dispute mechanism and the UPI procedural guidelines, which Orca does not hold. Section 31 also tells members to follow the Reserve Bank's failed transaction turnaround and compensation framework, which is the remedy this record describes."
+      }
+    ]
+  }
+}

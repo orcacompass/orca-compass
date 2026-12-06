@@ -1,0 +1,97 @@
+{
+  "uid": "us-ach:R85",
+  "id": "R85",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Incorrectly coded outbound international payment",
+  "group": "technical",
+  "summary": "The RDFI or Gateway is returning an entry sent under a domestic SEC code because it has identified it as an outbound international payment, and the domestic format lacks what the Gateway needs for OFAC compliance.",
+  "triggers": [
+    "A payment that leaves the US is sent as PPD, CCD or another domestic code instead of IAT"
+  ],
+  "actions": [
+    "Recode the payment as IAT with the full party information and send it through a Gateway",
+    "Review how the originator decides IAT versus domestic coding, especially under the IAT definition in force from 2026-09-18"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resend as a properly formatted IAT, not under the same domestic code [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [
+      "us-ach:txn.iat"
+    ],
+    "text": "an entry under a domestic SEC code that is really an outbound international payment"
+  },
+  "caveat": "Returned by the RDFI or the Gateway. Not in BMO's list; CBS Bank's guide and Nacha's FAQ are the sources read.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "note": "[Unverified] CBS Bank's guide gives the 2 banking day window; BMO's lists no time frame for the Gateway codes."
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-definition"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-gateway-only-return-codes"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from Nacha's public IAT FAQs (web page dated 2021-05-19, and the PDF revised 2021-03-09, questions 40 and 87), which reserve R80 to R85 for Gateways, and from two bank guides read that day: CBS Bank, Quick Reference Guide (March 2025), section on codes used by Gateways for IAT, and BMO, ACH Return Reason Codes (May 2025), section on codes used by Gateway Operators. Code names follow CBS; BMO uses older cross-border wording. The Nacha Operating Rules were not consulted.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2009-09-18",
+    "effective_to": null,
+    "effective_note": "Gateway return codes of the IAT rule in force since 2009-09-18 [Inference: BMO's older wording suggests some codes existed for the earlier cross-border codes]; no later change identified in the sources read.",
+    "source_edition": "CBS Bank guide, March 2025; BMO guide, May 2025; Nacha IAT FAQs; all read 2026-09-19. Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 4, the Gateway section of the code table, R85 row, read. Supports an entry under a domestic SEC code being returned because the RDFI or Gateway identified it as an outbound international payment and the code lacks what the Gateway needs for OFAC compliance, and the two banking day figure in the time frame column, which the record already marks as unverified. The retry guidance is marked as inference in the record and the action advice is not a sourced claim."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 5, the table of codes used by Gateway Operators, read in full. Supports the record caveat that this guide does not list R85 (its Gateway table stops at R84) and the statement that it shows no time frame for the Gateway codes (the column reads not applicable)."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 14, the IAT return reason codes, R85 line, read. Supports the Gateway identifying an entry as an outbound international payment and returning it because it lacks the IAT SEC code, which matches the trigger of a domestic code used for a payment that leaves the US. This guide names only the Gateway as the party, while the CBS Bank guide names the RDFI or the Gateway; the record states both."
+      },
+      {
+        "source": "us-ach:src.nacha-definition-of-iat-entries",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Rule page read in full. Supports the record statement that a new definition of IAT is in force from 2026-09-18 (effective date on the page), and that the definition turns on whether an entry is the US ACH part of an international payment, which is why a payment leaving the US under a domestic code can be recoded as IAT. It does not address R85 itself."
+      }
+    ]
+  }
+}

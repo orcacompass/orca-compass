@@ -1,0 +1,91 @@
+{
+  "uid": "eps-refund-error:015",
+  "id": "015",
+  "rail": "eps-refund-error",
+  "class": "ReasonCode",
+  "name": "Merchant's bank not set up for refunds",
+  "group": "administrative",
+  "summary": "The merchant's bank is not yet correctly configured for refund transactions. The code keeps the name of the payment error it shares a number with, an invalid bank selection, but in a refund it concerns the merchant's bank.",
+  "triggers": [
+    "Merchant's bank not yet configured correctly for refund transactions (section 4.6); the SO also checks that the merchant's bank supports refunds (section 8.1)"
+  ],
+  "actions": [
+    "Merchant: raise it with the merchant's bank, which contracts for refunds and authorises the merchant at the SO (section 3.2) [Inference: the document does not say who completes the bank's configuration or that the merchant must ask]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Only after the bank's refund configuration is in order. [Inference: no payment order was created, read from the bank-support check in section 8.1 coming before order creation in 8.2; the document does not say so.]"
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-refund"
+    ],
+    "excludes": [],
+    "text": "an eps refund request"
+  },
+  "caveat": "In the eps payment error list, 015 means the merchant's own pre-selection of a bank is not allowed, which is a different failure from the merchant's bank being misconfigured here; the status reason list has no 015 (eps Implementation Guideline 2.7 sections 4.10 and 6.2.2.8). Read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.refund-refused",
+      "evidence": [
+        {
+          "source": "eps-refund-error:src.psa-eps-refundierung-1-0-1",
+          "section": "section 4.6 (error codes in epsr:EpsRefundResponse)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-refund-error:src.psa-eps-refundierung-1-0-1",
+          "section": "sections 4.6, 7.2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-answered-in-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.refund-needs-bank-agreement"
+    },
+    {
+      "type": "see_also",
+      "to": "eps-error:015"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Refundierung version 1.0.1, read 2026-09-19: the refund error code tables in section 4.6 and the refund response in section 7.2; the SO's checks and order creation in sections 8.1 and 8.2; the contract and authorisation point in section 3.2. The caveat's comparison with the eps payment error list and status reason list reads eps Implementation Guideline 2.7 sections 4.10 and 6.2.2.8, read 2026-10-22. The source is in German; the meaning is paraphrased in English in Orca's own words, and triggers, actions and retry guidance are Orca's reading.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Refundierung version 1.0.1 (22 October 2018, file listed 2022-09-01), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-refund-error:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read in full 2026-10-22, edition 1.0.1 dated 22 October 2018, German text read in the original. Covers the meaning of 015 in the section 4.6 tables (merchant bank not yet correctly configured for refunds, with the bank-selection name); the Scheme Operator check that the merchant bank supports refunds (section 8.1); that the merchant bank contracts for refunds and authorises the merchant (section 3.2); and that the Scheme Operator returns the code in the refund response (sections 4.6, 7.2). The check order in 8.1 and 8.2 is the basis of the marked inference on retry; the text gives no merchant action, which the record marks as Inference."
+      },
+      {
+        "source": "eps-refund-error:src.eps-e-payment-standard-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22, 90-page version 2.7, error handling section 4.10 and the status reason table in section 6.2.2.8. Covers the payment side of the caveat: 015 in the payment error list concerns the merchant pre-selecting a bank that is not allowed, a different failure from a misconfigured merchant bank, and the status reason list holds no 015. Does not cover the refund meaning of 015, which rests on the refund document."
+      }
+    ]
+  }
+}

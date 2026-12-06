@@ -1,0 +1,68 @@
+{
+  "uid": "target-tips:refund",
+  "id": "refund",
+  "rail": "target-tips",
+  "kind": "rail-fact",
+  "facet": "refund",
+  "name": "Does TIPS give a payer a refund?",
+  "statement": "No. TIPS is a settlement platform between banks and has no refund of its own: money goes back through it only when a participant chooses to send it, either as a positive answer to a recall, which the beneficiary side may refuse, or, after a cross-currency payment failed beyond TIPS, as a Return from the Leg Exit PSP. Neither is started by a customer, and TIPS does not check either against the original payment; what is refunded is for the participants to agree. Customers sit outside TIPS entirely, so any right a payer has to get money back runs against its own bank under the SCT Inst scheme and EU payments law, not against TIPS [Inference: no TIPS source read mentions customer refund rights].",
+  "rules": [
+    "target-tips:rule.refund-no-refund-of-its-own-at-the-settlement-layer",
+    "target-tips:rule.recall-forwarded-and-answered-by-the-beneficiary-side",
+    "target-tips:rule.recall-tips-carries-the-recall-but-does-not-track-it",
+    "target-tips:rule.return-settled-at-once-without-the-receivers-consent"
+  ],
+  "exceptions": [
+    "A positive recall answer may be for less than the original amount; the UDFS mentions a fee the recall assignee may apply (TIPS UDFS R2026.NOV sections 1.5.2 Table 14 and 1.5.2.3).",
+    "Where a technical malfunction of TARGET stopped a payment settling, the participant, not its customer, may claim under the TARGET compensation scheme; see target-tips:liability.",
+    "Orca holds the customer-facing refund rules of the SCT Inst scheme and EU law on sepa-sct-inst:refund; none of them is a TIPS rule."
+  ],
+  "applies_to": "Euro instant payments settled on TIPS dedicated cash accounts and TIPS AS technical accounts under the harmonised conditions of Guideline (EU) 2022/912, Annex I, including the TIPS leg of a cross-currency payment; not Swedish krona or Danish krone settlement on the TIPS platform",
+  "caveat": "Refund here means money sent back through TIPS. A payer's claim against its own bank is outside every TIPS document read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:return"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:liability"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV (04/05/2026) sections 1.5.2 (Table 14), 1.5.2.1, 1.5.2.3, 2.3.1 and 2.3.3. Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Part I Article 21 and Appendix II; Part V Articles 4(1) and 7. All read 2026-10-10. A rail fact is never above medium while it is a draft; the closing claim on customer rights is marked as inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); it is the earliest date the sources read support. The UDFS edition cited describes release R2026.NOV; the R2026.JUN edition in production on the drafting date was not read.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 1.5.2.1 opening supports customers being outside TIPS; section 1.5.2 Table 14 and sections 1.5.2.3, 2.3.1 and 2.3.3 support refunds going back only as a positive recall answer (which the beneficiary side may refuse and may make for less) or a Return, both participant-started and independent of the original payment, and the recall assignee being able to apply a fee. The closing claim on customer rights is marked as inference and no TIPS source speaks to it."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Part V Article 4(1) lists the transactions processed on a TIPS DCA and includes no refund type; Article 7 supports the recall request being answered by the payee; Part I Article 21 and Appendix II support the compensation scheme being a claim by the participant, not the customer, for a technical malfunction."
+      }
+    ]
+  }
+}

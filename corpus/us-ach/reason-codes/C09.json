@@ -1,0 +1,88 @@
+{
+  "uid": "us-ach:C09",
+  "id": "C09",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Incorrect individual identification number or incorrect receiver identification number",
+  "group": "administrative",
+  "summary": "The identification number the Originator holds for the Receiver is wrong.",
+  "triggers": [
+    "The Receiver's identification number was captured wrongly or changed, typically on customer initiated entries that may use a PIN"
+  ],
+  "actions": [
+    "Correct the identification number in your records",
+    "Update the stored data before the next entry, within the time the linked Rule gives",
+    "Refuse the NOC through the ODFI only if the NOC itself is wrong, using a code from C61 to C69"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing to retry: the entry was handled and no money came back. Do not resend it. Send later entries to this account with the corrected data."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "CIE, IAT, MTE, POS and SHR, per CBS Bank"
+  },
+  "caveat": "The sources disagree on the corrected data: Commerce Bank puts the number in the first 22 positions, while CBS Bank says the change fields stay blank for domestic entries and gives the first 15 positions for IAT.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-originator-applies-the-change"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-rdfi-warrants-the-corrected-data"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-corrected-data-layout"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cor",
+      "note": "The code travels in a COR entry."
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), BMO NOC table (May 2025), Commerce Bank code table (2022), Jefferson Bank Obligations of Originators (March 2022) and First Hawaiian Bank NOC codes, read 2026-09-19. Nacha Operating Rules, NOC provisions and change code definitions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Notifications of Change table (C09 row) read. Supports the meaning (the individual identification number held for the Receiver is wrong), the tie to customer initiated entries that may need a PIN, the entry types CIE, IAT, MTE, POS and SHR, that change fields stay blank for domestic entries, and that IAT carries the corrected value in the first 15 positions. Does not address the 22 position layout another bank gives."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "NOC codes table (C09 row) read. Supports the meaning (the individual or receiver identification number is wrong) and that this bank puts the corrected number in the first 22 positions of the corrected data field, the layout the caveat contrasts with the blank change fields CBS Bank gives for domestic entries."
+      }
+    ]
+  }
+}

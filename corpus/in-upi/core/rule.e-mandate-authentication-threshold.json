@@ -1,0 +1,61 @@
+{
+  "uid": "in-upi:rule.e-mandate-authentication-threshold",
+  "id": "rule.e-mandate-authentication-threshold",
+  "rail": "in-upi",
+  "class": "Rule",
+  "name": "Recurring payments up to 15,000 rupees need no fresh authentication",
+  "statement": "The first charge under a mandate always needs the additional factor of authentication (paragraph 5(a)). After that, each recurring payment on a card, a prepaid instrument or UPI may go through without it up to 15,000 rupees; a larger one needs the customer to authenticate again. Paragraph 8(b) sets a higher figure for three kinds of payment (see the separate rule).",
+  "rests_on": "rule",
+  "facet": "limits",
+  "parameters": {
+    "limit": {
+      "amount": 15000,
+      "currency": "INR",
+      "per": "entry",
+      "text": "15,000 rupees per recurring transaction without an additional factor of authentication"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.rbi-e-mandate-framework-2026",
+      "section": "paragraph 8(a)"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.remitter-bank"
+    },
+    {
+      "type": "applies_to",
+      "to": "in-upi:txn.recurring"
+    }
+  ],
+  "basis": {
+    "sources": "RBI/DPSS/2026-27/396, paragraphs 2, 5(a) and 8(a), read 2026-09-20 and re-read 2026-10-18. effective_since is the date of the directions, which took effect immediately. The 15,000 rupee figure itself is older: RBI/2022-23/73 (CO.DPSS.POLC.No.S-518/02.14.003/2022-23, 16 June 2022), read 2026-10-18, raised the figure from 5,000 to 15,000 with immediate effect. The other seven circulars the 2026 directions repeal were not read.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-04-21",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form from Reserve Bank of India material only, under the decision to publish in-upi as a regulator-only rail. Observation about Orca's access, not about NPCI: its website answered a plain automated request with HTTP 403 on 2026-09-20 and 2026-10-04. NPCI's UPI Consolidated Circular v1.0 of 18 September 2026 is public and was saved 2026-09-23 and repeats this threshold in its sections 14.11 to 14.13; nothing here rests on it. Edited 2026-10-18 to add the first-charge carve-out and the date the 15,000 rupee figure began (16 June 2022).",
+    "source_edition": "RBI/DPSS/2026-27/396, RBI/CO.DPSS.POLC.No.S56/02.14.003/2026-27, dated 21 April 2026; page read 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.rbi-e-mandate-framework-2026",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-V34-sonnet-2026-10-18",
+        "notes": "Re-read live on 18 October 2026. Supports the rule: paragraph 2 applies the framework to recurring transactions on cards, prepaid instruments and UPI; paragraph 5(a) requires the additional factor on the first transaction under a mandate; paragraph 8(a) lets recurring transactions go without the factor up to 15,000 rupees each, with larger ones subject to it; paragraph 8(b) sets the separate higher figure for three categories. The directions took effect immediately on 21 April 2026, matching the effective date. The rule name reads more broadly than paragraph 5(a) allows, but the statement states the first-charge carve-out."
+      },
+      {
+        "source": "in-upi:src.rbi-circular-on-processing-of-e-mandates-for-recurring-trans",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-V34-sonnet-2026-10-18",
+        "notes": "Read in full on 18 October 2026. Supports the rule basis on when the 15,000 rupee figure began: this circular of 16 June 2022 raised the no-factor limit for subsequent recurring transactions from 5,000 to 15,000 rupees per transaction on cards, prepaid instruments and UPI, and took effect immediately. Does not cover the 2026 framework text, which the record's statement rests on."
+      }
+    ]
+  }
+}

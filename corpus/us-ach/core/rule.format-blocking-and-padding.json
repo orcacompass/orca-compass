@@ -1,0 +1,76 @@
+{
+  "uid": "us-ach:rule.format-blocking-and-padding",
+  "id": "rule.format-blocking-and-padding",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Files are built in blocks of ten records",
+  "statement": "The file header declares a record size of 94 and a blocking factor of 10, and the file control counts blocks. When the number of records is not a multiple of ten, the last block is filled out with records made entirely of the digit 9; a file that already ends on a multiple of ten needs none. Nacha's developer guide describes the padding as part of the format and First Citizens Bank asks its originators to check it before sending, while the moov-io/ach documentation calls the padding optional; an originator should follow what its ODFI accepts.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-overview",
+      "section": "Record Overview, blocking factor paragraph; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ach-developer-guide-file-details",
+      "section": "File Header record, record size and blocking factor fields; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.first-citizens-nacha-file-specifications-2024-02",
+      "section": "Best Practices, page 12; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-file-structure",
+      "section": "Sequence of records, note on padding; read 2026-09-19"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha's public developer guide, one bank's file specification and the moov-io/ach documentation, read 2026-09-19. The sources disagree on whether padding is required; the Nacha Operating Rules, which would settle it, were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "Nacha's public ACH Guide for Developers read 2026-09-19; First Citizens Bank specification Rev 02/2024; moov-io/ach documentation read 2026-09-19; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Record Overview section. Supports: every record is 94 characters; the file has a blocking factor of 10; lines of 9s pad the file until the line count is a multiple of ten; no padding is needed when the count already divides by ten."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-developer-guide-file-details",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the ACH File Header and Trailer tables. Supports: the file header record size field is always 094 and the blocking factor field is always 10; the file control record carries a count of blocks of ten rows."
+      },
+      {
+        "source": "us-ach:src.first-citizens-nacha-file-specifications-2024-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the File Header and File Control layouts and the Best Practices list on page 12. Supports: the bank layout fixes record size 094 and blocking factor 10; its file control block count is the record total rounded up to a multiple of ten divided by ten; its practices list tells the sender to confirm the file is padded with 9s to a block of ten after the file control record."
+      },
+      {
+        "source": "us-ach:src.moov-ach-file-structure",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the sequence of records paragraph. Supports: the library documentation calls the closing padding with 9 records optional, which differs from the Nacha guide and the bank specification that treat it as part of the format; it also says the file control record counts blocks."
+      }
+    ]
+  }
+}

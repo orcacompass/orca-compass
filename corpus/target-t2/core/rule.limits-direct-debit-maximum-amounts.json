@@ -1,0 +1,77 @@
+{
+  "uid": "target-t2:rule.limits-direct-debit-maximum-amounts",
+  "id": "rule.limits-direct-debit-maximum-amounts",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Direct debits on an RTGS DCA need a recorded mandate and can be capped per mandate and per business day",
+  "statement": "A T2 direct debit (pacs.010) is a wholesale, interbank tool, used for example for cash management within a banking group. No one can debit an RTGS DCA this way without the account holder's leave: the payer agrees it with the payee, gives its central bank a prior authorisation, and the central bank records it as a direct debit mandate in the shared reference data; RTGS checks for that mandate before it settles each direct debit. Caps are optional: the mandate can carry maximum amounts, and the payer's account can carry a maximum total of direct debits per business day, and RTGS counts every settled direct debit against both. A zero in any of these amount fields means no cap at all, because RTGS cannot tell a zero from an empty field. Creating, changing or deleting a mandate takes effect from the next business day. One mandate is implied rather than given: an RTGS DCA holder that asks to join an ancillary system's settlement bank account group is treated as having authorised that system's direct debits on its DCA and sub-account.",
+  "rests_on": "rule",
+  "facet": "limits",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Article 18"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.3.2.3, direct debit mandate, and 3.5.3.1.3 (printed pages 31, 35 and 79)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirement RTGS.UR.HVP.PAYT.070.065 in section 1.2.3.7 (printed page 19)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-direct-debit"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.responsible-central-bank"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 18(1) to (4) (authorisation by the payer; prior authorisation to the central bank; payee may then debit; settlement bank account group membership deemed an authorisation for the AS). T2 RTGS UDFS R2026.NOV section 3.3.2.3, direct debit mandate (set up by central banks; maximum amount at account level; zero treated as no limit; changes from the next business day), with the opening of section 3.3.2 (printed page 31, mandates maintained by central banks), and section 3.5.3.1.3 (wholesale and interbank only; group cash management as an example; RTGS verifies the mandate). T2 RTGS URD R2026.NOV requirement RTGS.UR.HVP.PAYT.070.065 (used amounts updated against the mandate maximums and the per business day account maximum). All read 2026-10-24. The mandate's attribute list in the CRDM UDFS was not read.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); Article 18 is in the original wording. The caps and the zero convention are cited from the R2026.NOV UDFS and URD (September 2026); earlier releases were not read.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part III Article 18(1) to 18(4), read in the consolidated text for CELEX 02022O0912-20260615 as served by the Publications Office resolver. Supports the record on: the payer authorising the payee, the payer giving its central bank a prior authorisation to debit its RTGS DCA on a valid direct debit instruction, the payee then being able to submit instructions, and an RTGS DCA holder asking to join an ancillary system settlement bank account group being treated as having authorised that system direct debits on its DCA and sub-account. The wholesale nature, the mandate record, the optional maximum amounts, the zero convention and the next-business-day effect rest on the RTGS UDFS and RTGS URD sources. One authority text on one host."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 3.3.2.3 direct debit mandate (printed page 35), the opening of 3.3.2 on mandates being maintained by central banks (page 31) and 3.5.3.1.3 instructing direct debits (page 79). Supports: direct debit orders being for wholesale interbank use only, with group cash management as an example; the payer agreeing terms with the payee and having its central bank record the mandate in the common reference data; RTGS checking that the payer authorised the payee before processing; maximum amounts available both in the mandate and at account level; a zero being read as no amount defined and so no cap because RTGS cannot tell zero from undefined; and setting up, changing or deleting a mandate taking effect from the next business day. Does not state the per-business-day counting, which rests on the RTGS URD source."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1.2.3.7 requirement RTGS.UR.HVP.PAYT.070.065 (printed page 19). Supports the record on RTGS adding each direct debit to the used amount held against the maximum amounts of the direct debit mandate and against the maximum amount of direct debits allowed from the account per business day, so that both caps are counted. Public primary level, one authority; the mandate set-up and zero convention rest on the RTGS UDFS source."
+      }
+    ]
+  }
+}

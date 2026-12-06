@@ -1,0 +1,111 @@
+{
+  "uid": "us-ach:R53",
+  "id": "R53",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Item and RCK entry presented for payment",
+  "group": "check-conversion",
+  "summary": "One check reached the paying bank by two routes: your re-presented check entry (RCK) came through the ACH network, and the underlying check was also presented for payment. The CBS Bank guide does not say in what form the check came or whether the second presentment was paid.",
+  "triggers": [
+    "The returned check was re-deposited through check channels and also sent as RCK [Unverified: no source read says how the double presentment arises]",
+    "A collection agency or service provider re-presented the check while you, or another provider, sent the RCK entry [Unverified: no source read says how the double presentment arises]",
+    "The returned item was not retained or marked after the RCK entry was created [Inference]"
+  ],
+  "actions": [
+    "Confirm whether the check itself was paid on the second presentment. [Inference] If so, the RCK debit was a duplicate and the debt is settled; no source read says so",
+    "Do not collect again, and reconcile which presentment actually paid",
+    "Put one owner on each returned check. Re-presentment by paper and by RCK must be mutually exclusive"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the RCK entry. The check has been presented through another channel."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "consumer",
+    "transaction_types": [
+      "us-ach:txn.rck"
+    ],
+    "excludes": [],
+    "text": "RCK debit to a consumer account (CBS Bank lists R53 as consumer)"
+  },
+  "caveat": "R53 is to RCK what R37 is to ARC, BOC, and POP: a double presentment claimed on the extended window. CBS Bank's table calls for a written statement for R53; Nacha's own text was not consulted. R53 is not among the codes Nacha lists for the unauthorized return rate. Nacha's overall return rate level covers debit entries excluding RCK entries, so an R53 on an RCK entry is outside it. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.written-statement-of-unauthorized-debit",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.rck"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R37"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R52"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R50"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted mostly from general knowledge. Nacha Operating Rules, RCK rules, return reason code definitions, and WSUD requirements (not consulted). BMO ACH Return Reason Codes guide, May 2025 (secondary), for R53 as an RCK-only extended return. Modern Treasury return code reference (secondary) for the 60 calendar day window. Nacha, How to Calculate Unauthorized Return Rate (https://www.nacha.org/system/files/2024-01/Calculate_Unauthorized_Return_Rate.pdf), for R53 falling outside the unauthorized code list.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 4 R53 row and page 3 R37 row read 2026-10-22. Supports the meaning as an item also presented for payment beside the RCK entry, consumer scope, the 60 calendar day window, the written statement requirement, and the comparison with R37 as the same double presentment for ARC, BOC and POP. The guide does not say in what form the item was presented or whether it was paid, which the record states."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "R53 row read 2026-10-22 on a different host from the first source. Supports the meaning as an item also presented for payment beside the RCK entry, consumer scope and the 60 calendar day window. It does not address the written statement or the form of the second presentment."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22. Supports R53 being absent from the unauthorized debit return codes counted toward the unauthorized return rate, and the overall level covering debit returns with RCK entries excluded. A newer Nacha rate calculation sheet says RCK entries and returns may be excluded from the overall rate, a softer wording than this checklist; the record marks the overall rate sentence Unverified."
+      }
+    ]
+  }
+}

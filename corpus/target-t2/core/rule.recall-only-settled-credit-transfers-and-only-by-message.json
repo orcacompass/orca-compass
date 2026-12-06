@@ -1,0 +1,82 @@
+{
+  "uid": "target-t2:rule.recall-only-settled-credit-transfers-and-only-by-message",
+  "id": "rule.recall-only-settled-credit-transfers-and-only-by-message",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Only a settled customer or interbank credit transfer can be recalled, one payment per request, and only by A2A message",
+  "statement": "Recall reaches two order types and no others: customer credit transfers (pacs.008) and interbank credit transfers, CORE or COV (pacs.009). A request about a settled interbank direct debit (pacs.010) or a settled payment return (pacs.004) stops at RTGS: the requester gets a rejection in a camt.029 explaining that the order is final, and the other bank never sees it. One message, the camt.056, serves both purposes: RTGS looks up the original order and treats the request as a revocation if the order is still waiting and as a recall if it has settled. Each camt.056 names one original payment only, identified by references copied from it, chiefly its UETR, end-to-end identification, amount and settlement date, and the cancellation reason it carries travels on with it to the payee. A recall can travel only as an A2A message; the GUI can revoke a waiting order but cannot send a recall. Besides the account holder itself, a multi-addressee and a central bank acting for its participant may send one.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.8, 4.1.4.1 and 5.3.2.22.1 to 5.3.2.22.3 (Table 319) (printed pages 93, 240 to 243 and 655 to 658)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "section 1.4.2 (printed page 27)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-direct-debit"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.multi-addressee"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.responsible-central-bank"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:rule.finality-only-unsettled-orders-can-be-revoked"
+    }
+  ],
+  "basis": {
+    "sources": "T2 RTGS UDFS R2026.NOV: section 3.5.3.8 (camt.056 for revocation and recall; recall of pacs.008 and pacs.009 only; settled pacs.010 or pacs.004 not forwarded and the submitter told the order is final; GUI for revocation only, printed page 93); 4.1.4.1 (rejection notification by camt.029 for a pacs.010 or pacs.004 recall, pages 240 to 243); 5.3.2.22.1 (senders: RTGS Account Holder, multi-addressee, CB; one original payment per message; camt.029 with error codes for a revocation of a settled pacs.004 or pacs.010, page 655); 5.3.2.22.2 and 5.3.2.22.3 with Table 319 (underlying block of original references; cancellation reason forwarded if the original pacs.008 or pacs.009 is settled, pages 656 to 658). T2 RTGS URD R2026.NOV section 1.4.2 (revocation via U2A only for queued orders, page 27). All read 2026-10-24. Which original references are mandatory is in the customised schema, which was not opened; the record names the ones the UDFS table describes.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The detail is cited from the R2026.NOV UDFS (11 September 2026) and URD (10/09/2026); earlier releases were not read.",
+    "source_edition": "T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.3.8 (printed page 93), 4.1.4.1 with its validation steps (pages 240 to 243) and 5.3.2.22.1 to 5.3.2.22.3 with Table 319 (pages 655 to 658). Supports, in the record order: recall allowed only for pacs.008 and pacs.009 (CORE and COV); a settled pacs.010 or pacs.004 not being forwarded and the sender getting a camt.029 rejection, with the other bank never seeing it; one camt.056 serving revocation of a waiting order and recall of a settled one; one original payment per message identified by references copied from it (UETR, end-to-end identification, amount, settlement date among them); the cancellation reason forwarded with a recall of a settled pacs.008 or pacs.009; the GUI revoking waiting orders but not sending recalls; and the senders being the RTGS account holder, a multi-addressee or a central bank."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1.4.2 process overview and triggers (printed page 27). Supports: a request about a settled direct debit or payment return not being forwarded; a settled or unfound original being forwarded as a recall to the receiver named in the request; and revocation through the U2A interface being possible for orders in the queue only. Public primary level."
+      }
+    ]
+  }
+}

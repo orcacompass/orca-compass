@@ -1,0 +1,67 @@
+{
+  "uid": "fedwire:txn.customer-transfer",
+  "id": "txn.customer-transfer",
+  "rail": "fedwire",
+  "class": "TransactionType",
+  "name": "Customer transfer (pacs.008: CTRC and CTRS)",
+  "summary": "The pacs.008 customer credit transfer, with local instrument code CTRC (core) or CTRS (special account), which replaced the old CTR and CTP business function codes (guide pages 3 and 8). Separately, the disclosure uses the label third-party transfer for a payment where at least one end party is outside the participant group, and gives loan closings and tax payments among its uses (printed page 6). No source read ties that name to this message type [Inference: the two overlap, because a customer's payment rides in a customer credit transfer, but the disclosure does not say so and does not name message types there]. The special-account version stops earlier, at 5:00 p.m. ET against 6:45 p.m. ET. It settles gross and the Reserve Bank's payment is final to the receiving bank at the credit or the sending. A return of it is a pacs.004 that carries the code of the payment returned.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "Fedwire Funds Service schedule, processing times table"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.pfmi-disclosure-2025-12-05",
+      "section": "printed pages 6 and 15 to 16 (part III.A and Table 2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "pages 3 and 8 to 9"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service operating hours page (live page) Fedwire Funds Service schedule, processing times table; 2025 Fedwire Funds PFMI Disclosure (dated 2025-12-05) printed pages 6 and 15 to 16 (part III.A and Table 2); Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) pages 3 and 8 to 9. All read 2026-10-16. account_types follows who the parties are: bank-to-bank types are non_consumer, the others any. sec_code is null because it is a Nacha field; the local instrument codes are named in the summary.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-07-14",
+    "effective_to": null,
+    "effective_note": "2025-07-14 is the go-live date of the ISO 20022 message set that carries these local instrument codes (disclosure printed page 5); the codes were set out in the guide before that date. The kinds of payment are older: the guide says the codes replace the proprietary format's business function codes.",
+    "source_edition": "Operating hours page as live on 2026-10-16 (no effective date printed); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05; Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17 as served live. The processing times table supports pacs.008 with local instrument CTRC stopping at 6:45 p.m. ET, CTRS (special account) stopping at 5:00 p.m. ET, and a pacs.004 return carrying the code of the payment returned."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17, document dated 2025-12-05. Printed page 6 supports orders being processed and settled individually in real time, the Reserve Bank payment to the receiving participant being final at the earlier of credit or sending, and the third-party transfer label and its stated range of uses; the record correctly marks as an inference the link between that label and the pacs.008 message. Printed pages 15 and 16 support the cutoff table pairings."
+      },
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, third round)",
+        "notes": "Read 2026-10-17 from the copy on a participant bank host, last revised 2025-02-27. Pages 3 and 8 support the pacs.008 customer credit transfer, the CTRC and CTRS codes replacing the former CTR and CTP business function codes, and the pacs.004 return carrying the local instrument code of the message returned (page 9 footnote)."
+      }
+    ]
+  }
+}

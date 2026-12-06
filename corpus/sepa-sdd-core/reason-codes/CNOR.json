@@ -1,0 +1,84 @@
+{
+  "uid": "sepa-sdd-core:CNOR",
+  "id": "CNOR",
+  "rail": "sepa-sdd-core",
+  "class": "ReasonCode",
+  "name": "Creditor PSP not registered under this BIC in the CSM",
+  "group": "network",
+  "summary": "The CSM does not hold the creditor PSP as an SDD scheme participant under the BIC used.",
+  "triggers": [
+    "The creditor PSP is not, or is no longer, a direct or indirect participant of this CSM"
+  ],
+  "actions": [
+    "Contact the creditor PSP; the fix lies between it and the CSM"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend through the same route until the creditor PSP confirms its registration with the CSM [Inference]."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD Core"
+  },
+  "caveat": "The rulebook lists this reason among those a CSM or the debtor PSP may give for a reject (EPC016-06 2025 v1.2 section 4.8.39, AT-R004) and attributes a reject to the CSM, the debtor PSP or the creditor PSP in AT-R002 (section 4.8.37). The guidance names the CSM as the place the registration is missing (EPC173-14 v8.1 section 3) but neither text says which of the two sends this reject; the CSM is the likelier sender [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.csm-or-debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.reject-by-the-csm-before-settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:DNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:RC01"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for CNOR (R-transaction types, use cases, root causes, suggested creditor action); EPC016-06 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC016-06 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD Core rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC016-06 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD Core rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC016-06 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-0-sdd-reason-codes",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the code name and meaning and the R-transaction types reject only for SDD Core per EPC173-14 v8.0 section 3. Confirms each return_windows entry against EPC016-06 2025 v1.1: reject before inter-PSP settlement, on receipt or on the later days the CSM's own rules allow. Does not state in words whether the CSM or the debtor PSP sends the reject for this code; the record's 'CSM' attribution is its own inference, unconfirmed by either text."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Section 3 entry supports the name and meaning, reject only, the creditor PSP not or no longer declared to the CSM as the cause, and contact-the-creditor-PSP as the action. It names no sender."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "AT-R002 and AT-R004 with section 4.4 support the caveat: the CSM, debtor PSP or creditor PSP can appear as a rejecting party, this reason is among those a CSM or debtor PSP may give, and a reject falls before inter-PSP settlement. No text says which of the two sends it, so the record rightly marks the CSM as inference."
+      }
+    ]
+  }
+}

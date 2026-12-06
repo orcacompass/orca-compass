@@ -1,0 +1,161 @@
+{
+  "uid": "rtp-reject:AC03",
+  "id": "AC03",
+  "rail": "rtp-reject",
+  "class": "ReasonCode",
+  "name": "Receiver's account number wrong or missing",
+  "group": "account",
+  "summary": "The account number given for the receiver (the creditor, in ISO terms) is invalid or missing. An ISO 20022 status reason code (ExternalStatusReason1Code). The meaning given is the one the public bank and processor pages agree on for RTP; ISO's generic definition is a fallback only where they say nothing more. The receiving participant sends it in its reject response [Inference: the Oracle page marks it as used by the FI only, and Rule V.C lets the receiving participant reject for reasons tied to the receiver's account].",
+  "triggers": [
+    "A digit was mistyped or dropped in the receiver's account number [Inference]",
+    "An alias or directory lookup returned stale account details [Inference]"
+  ],
+  "actions": [
+    "Sender: confirm the account number with the receiver before sending again",
+    "Sending participant: if the number came from a directory keyed on email, phone or another alias, check that entry, since Rule III.F expects risk management over such directories"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send a new payment message once the fault is fixed; the rejected payment never settled, so there is nothing to reverse or return."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "rtp-reject:txn.credit-transfer"
+    ],
+    "excludes": [],
+    "text": "an RTP credit transfer"
+  },
+  "caveat": "Do not use payment messages to test whether account numbers are valid: the Operating Rules allow that only for a number the intended receiver gave the sender (II.E.1). Same code, different rail: FedNow, SEPA and other ISO 20022 rails use their own lists and meanings, so never carry a meaning over from them.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp-reject:exc.reject",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.crossriver-instant-request-response-codes"
+        },
+        {
+          "source": "rtp-reject:src.trice-rtp-system-codes"
+        },
+        {
+          "source": "rtp-reject:src.cuanswers-rtp-return-codes"
+        },
+        {
+          "source": "rtp-reject:src.oracle-us-rtp-reason-code-mapping"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.receiving-participant",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.oracle-us-rtp-reason-code-mapping"
+        }
+      ],
+      "note": "[Inference] The Oracle page marks this code as used by the FI and not the CI, read here as the receiving bank and not the RTP System."
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reason-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.receiver-reject-grounds"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-response-timeout"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AC04"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AC07"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AC14"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:BE06"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:AC02"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+      "note": "The ISO code set that lists this code, for its generic meaning only; v0 has no typed link from a code to the code set it comes from."
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an RTP reject code by the Cross River Bank request and response codes page (family A); the Trice RTP system codes page (family B); the CU*Answers RTP Return Codes PDF, Appendix B (family C); the Oracle US RTP reason code mapping page (family D), all read 2026-09-19; the families agree on the meaning. ISO 20022 External Code Sets 2Q2026: in ExternalStatusReason1Code. Reject mechanics from the TCH RTP Operating Rules effective 2026-06-01, Rules IV.A, V.C and V.E.3. No TCH code list was consulted: the permitted list sits in the RTP Technical Specifications, under terms Orca has not accepted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source dates it",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on RTP [Unverified]. The pages it rests on were published or updated between 2023 and 2026.",
+    "source_edition": "RTP Message Specifications not consulted (terms not accepted); the record rests on public bank and processor pages read 2026-09-19, and on the RTP Operating Rules effective 2026-06-01 for how a reject works",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "rtp-reject:src.trice-rtp-system-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "RTP list on the system codes page, headed as the codes that can come back when an RTP transfer or request for payment is sent, read 2026-10-19. Lists AC03 with the meaning: creditor account number invalid or missing, with no note or party. Supports the record's summary meaning. It gives no sender, timing or action."
+      },
+      {
+        "source": "rtp-reject:src.cuanswers-rtp-return-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Appendix B, the common message codes for a rejected credit transfer, read 2026-10-19. Lists AC03 as a creditor invalid account. Supports the record's meaning on the creditor account side; the missing-number part rests on the other pages. It gives no sender, timing or action. Appendix A lists AC03 for a request for return, a different message, and was not used."
+      },
+      {
+        "source": "rtp-reject:src.crossriver-instant-request-response-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Reject and reason code table of the result code field, read 2026-10-19. Lists AC03 as an invalid creditor account. Supports the record's meaning and that the code appears among the RTP result codes; the page gives no word for a missing number and does not say who sends the code. The same page also lists AC03 for a return request and a request for payment cancellation, which this record does not claim."
+      },
+      {
+        "source": "rtp-reject:src.oracle-us-rtp-reason-code-mapping",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "System error code mapping table, read 2026-10-19. AC03 is an ISO-type code with the meaning creditor account number invalid or missing, flagged as used by the financial institution side and not by the clearing side. Supports the record's meaning and, as an inference only, its reading that the receiving participant sends it. The page does not describe an RTP reject response, so it does not settle who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "ExternalStatusReason1Code definition in the 2Q2026 external code sets file, read 2026-10-19. AC03 is a member, with the generic ISO meaning: creditor account number invalid or missing. Supports the record's statement that it is an ISO 20022 status reason code and its generic fallback meaning. It says nothing about RTP use or about who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Rules II.E.1, III.F, IV.A, V.C and V.E.3 read 2026-10-19 in the June 1, 2026 edition. Covers how a reject works on RTP, not this code, which no part of the rules lists. Supports: the caveat on testing account numbers (II.E.1); the action on risk management over alias directories (III.F); the receiving participant's grounds for declining that include an invalid receiver account (V.C.1, the basis for the sender inference); a reject needs a valid, fitting reason code and a rejected payment is not settled (V.E.3), which backs the retry guidance. It does not say who sends AC03."
+      },
+      {
+        "source": "rtp-reject:src.rtp-operating-rules-effective-october-4-2026",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Rules II.E.1, III.F, V.C and V.E.3 read 2026-10-19 in the October 4, 2026 edition, now in force. The same points hold there as in the June 1 edition: the account-number testing limit, risk management over alias directories, an invalid receiver account as a ground to decline, a reject needing a valid fitting reason code and a rejected payment not settling. It does not list this code or say who sends it."
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "uid": "pix:rule.cobranca-a-due-date-charge-rolls-to-the-payers-next-business-day",
+  "id": "rule.cobranca-a-due-date-charge-rolls-to-the-payers-next-business-day",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Cobranca: due date, grace period and the payer's holidays",
+  "statement": "A due date charge must carry its due date, payable at any hour of that day. It also carries a number of calendar days after the due date during which it can still be paid late; that field is mandatory in the payload the payer's app fetches, but optional when the payee creates the charge. If the due date or the end of the grace period falls on a weekend or on a holiday for the payer, it moves to the next business day, and so do the other dates built on the due date (the discount deadlines, and when interest and the fine start). The manual does not restrict this to one level of holiday. Separately, when the payer's app fetches the charge it sends the payer's IBGE municipality code and the date the payer means to pay, so that the payee's bank can price the charge allowing for state and municipal holidays; the code may be left out only where the payer's bank does not hold it because of rules on the type of account. If the municipality is not sent the payee's bank assumes no state or municipal holiday applies; if the intended date is not sent it assumes the due date, or the day of the query once the charge is overdue. The manual names no list of holidays to consult.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "section 2.7.1.2 with footnotes 41, 44 and 45, and Annex III section 3"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.receiver-psp"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-cobranca"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 section 2.7.1.2 and Annex III section 3, read 2026-09-22. The table in 2.7.1.2 marks the grace period mandatory and Annex III marks it optional on creation; both are cited as found, and the statement now says which applies where. Reread 2026-10-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the provisions predate version 2.10.0 and their dates were not traced",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. Pix Cobranca entered the Regulamento on 2020-11-03 (Resolucao BCB n. 30/2020); the manual details read are those of version 2.10.0.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 2.7.1.2 supports the municipality and intended payment date inputs, their defaults when omitted, the account-type exception for the municipality, the mandatory grace field in the fetched payload, and footnotes 44 and 45 on rolling a due date or grace end to the payer's next business day. Annex III section 3 supports the optional grace field at creation, payment at any hour of the due date, and the discount, interest and fine dates moving with the due date. A text search of the whole manual finds no list of holidays, matching the closing sentence. Read in version 2.10.0."
+      }
+    ]
+  }
+}

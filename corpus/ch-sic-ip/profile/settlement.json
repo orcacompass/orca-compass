@@ -1,0 +1,85 @@
+{
+  "uid": "ch-sic-ip:settlement",
+  "id": "settlement",
+  "rail": "ch-sic-ip",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and in what money does the SIC IP service settle instant payments, and how is it funded?",
+  "statement": "The SIC IP service settles each instant payment individually in central bank money, on a separate IP settlement account each participant holds alongside its RTGS account. Participants fund that account by transferring liquidity from RTGS while RTGS is open; balances stay on it overnight and at weekends, and a payment the account cannot cover is cancelled, not queued.",
+  "rules": [
+    "ch-sic-ip:rule.settlement-money-and-accounts",
+    "ch-sic-ip:rule.settlement-funding-the-account",
+    "ch-sic-ip:rule.settlement-reserve-then-settle",
+    "ch-sic-ip:rule.settlement-across-the-clearing-day-change",
+    "ch-sic-ip:rule.settlement-watching-the-balance"
+  ],
+  "exceptions": [
+    "Outside RTGS hours a participant cannot top up its IP account from RTGS, so its capacity to send overnight or at a weekend is whatever it left there, plus incoming instant payments (SNB Report and Disclosure Report 2025, chapter 6 'Clearing day process'). [Inference: the SNB names the lack of an always-available liquidity facility as the reason for its planned Payment System Support Facility, due from the end of 2027.]",
+    "The IP service runs permanently in both data centres, unlike the RTGS service, whose second instance is a cold standby (SNB Report and Disclosure Report 2025, Disclosure Report principle 17).",
+    "The SNB's system manager can distribute liquidity in the IP service with its own message (pacs.009 IP liquidity distribution) and set emergency limits (camt.011), under guidelines for the system manager only (SIX Interbank Clearing, Base Document v2.5, section 2.5.4)."
+  ],
+  "applies_to": "settlement of Swiss franc instant customer payments and IP returns in the SIC IP service between participants holding IP settlement accounts",
+  "caveat": "The SNB report describes these rules and the SIC IP Service Handbook holds the operating detail; the Handbook is participant-only and was not read. The per-payment limit set with camt.011 is the participant's own control and is separate from the CHF 20,000 limit the SNB reports.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:liability"
+    }
+  ],
+  "basis": {
+    "sources": "SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapters 2, 3 and 6 and Disclosure Report principles 7, 9 and 17. SIX Interbank Clearing Implementation Guidelines, release 5.2 (in force from 21 November 2025): Base Document v2.5 sections 2.5.3 and 2.5.4; SIC IP Limit Management (camt.011) v2.1 sections 3.2 and 3.3. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail line Across the clearing day change tracked the source's wording or clause order and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence drops from high to medium: a draft at high needs an authoritative source cited by section (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when the release 5.2 guidelines cited took effect; camt.011 v2.1 carries over unchanged into release 5.3 on 2026-11-13. The Payment System Support Facility is announced by the SNB from the end of 2027.",
+    "source_edition": "SNB Report on the SIC System and Disclosure Report 2025 (May 2026); SIX Implementation Guidelines release 5.2 (Base Document v2.5; SIC IP camt.011 v2.1)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Chapter 2 and Disclosure Report principle 9 support settlement in central bank money on sight deposit balances. Chapter 3 supports the separate IP settlement account per participant. Chapter 6 (clearing day process, settlement algorithm) supports the restated Across the clearing day change line and the rest: replenishing the IP account from RTGS during RTGS operating hours and moving liquidity back, balances staying on the IP accounts during the change of clearing day so settlement is uninterrupted, no clearing stops in the IP service, the day change following RTGS day-end processing so both services share a clearing day, the IP account balances counting as part of the sight deposit balances the SNB reports, reservation of the amount on a new payment, settlement after the receiving bank's positive answer in submission order with cancellation where cover is lacking, and the planned Payment System Support Facility from the end of 2027. Principle 17 supports the instant service running in both data centres while the RTGS second instance is a cold standby."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "IP Limit Management (camt.011) v2.1 sections 3.2, 3.3.1 and 3.3.2 support the Watching the balance line: upper and lower thresholds on the available IP balance trigger a camt.004 balance notification, and separate per-payment limits can be set for outgoing and incoming instant customer payments."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-cross-service-release-5-3",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "IP Transfer Payments (pacs.009) v2.3 of 27 February 2026, valid from 13 November 2026, chapter 2 and section 3.1 support the Funding the account line: participants add liquidity to their IP settlement account at the expense of their RTGS account, or take it back, with a pacs.009 submitted to the service the liquidity leaves from, and the message is then delivered to the system manager. Only the release 5.3 edition was read; the edition in force today was not compared."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Version 2.5 of 28 February 2025. Section 2.5.3 lists the cross-service transfer payment guideline for participants in both services, its table carrying the message label pacs.002 where the document is a pacs.009 guideline, which the Funding line notes. Section 2.5.4 supports the second exception: the System Manager set holds a pacs.009 IP liquidity distribution guideline and a camt.011 IP emergency limit guideline for the SIC IP service."
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "uid": "affirm-dispute:rule.outcome-decides-who-bears-the-amount",
+  "id": "rule.outcome-decides-who-bears-the-amount",
+  "rail": "affirm-dispute",
+  "class": "Rule",
+  "name": "The outcome decides who is responsible for repaying the loan: the merchant reimburses Affirm if the customer wins, and owes no principal or interest on the transaction if the merchant wins",
+  "statement": "Affirm's decision settles whether the merchant or the customer is responsible for repaying the loan that funded the purchase. When Affirm decides for the customer, it refunds the disputed amount to the customer, the merchant reimburses Affirm that amount, and the merchant pays Affirm's dispute fee. When it decides for the merchant, the merchant owes no principal or interest on the disputed transaction and the funds held from it are released; that the customer then remains responsible for the loan follows from how the pages frame the decision, which they do not spell out [Inference]. Affirm's interface has a status closed_customer_partial_favor and a customer_won_amount field for a partial result, but no page read says what the merchant reimburses in that case or whether the dispute fee applies [Unverified]. A refund once processed cannot be reversed.",
+  "rests_on": "guidance",
+  "facet": "liability",
+  "parameters": {
+    "liability_holder": {
+      "role": "affirm-dispute:role.merchant",
+      "condition": "Affirm decides the dispute for the customer",
+      "text": "the merchant reimburses Affirm for the amount refunded to the customer"
+    }
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "jurisdictions": {
+      "codes": [
+        "US",
+        "CA"
+      ],
+      "text": "Affirm merchants in the United States and Canada"
+    },
+    "text": "Affirm merchants in the United States and Canada"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.affirm"
+    },
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.customer"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+      "section": "Resolution; FAQs"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+      "section": "Resolution; FAQs"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+      "section": "Dispute.status"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-about-disputes-api-v3",
+      "section": "purchase_dispute_resolved, customer_won_amount"
+    }
+  ],
+  "basis": {
+    "sources": "Affirm Business Hub US and Canada pages, Get dispute and About Disputes API V3, read 2026-10-25. Restated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Affirm's pages give the date each page was last updated, not when each rule took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Affirm's own developer pages and its US and Canadian Business Hub dispute pages, each opened and read that day. Scope is the United States and Canada.",
+    "source_edition": "Affirm Business Hub (US), Dispute Resolution, process last updated 2024-07-15; text taken from a browser reading on 2026-10-25; Affirm Business Hub (Canada), Dispute Resolution, no process date shown; text taken from a browser reading on 2026-10-25; Affirm Disputes API V3, Get dispute reference (Markdown copy), OpenAPI 3.0.1, info.version 0.0.1, page updated 2026-05-01; read 2026-10-25; Affirm, About Disputes API V3 (Markdown copy), page updated 2026-07-13; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31 through the Help Center JSON. Supports who repays the underlying instrument, the customer-win refund with merchant reimbursement and dispute fee, release of funds with nothing owed on a merchant win, and processed refunds not being reversible. It does not say what a partial result costs the merchant; the record marks that unverified."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31 through the Help Center JSON. Supports the same outcome points for Canada. It does not say what a partial result costs the merchant; the record marks that unverified."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31. Lists the five dispute statuses including the partial customer favor one."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-about-disputes-api-v3",
+        "checked_on": "2026-10-31",
+        "checked_by": "validator Sonnet 5.5 (not the fixer)",
+        "notes": "Re-read 2026-10-31. Supports the customer won amount field staying empty until the dispute closes."
+      }
+    ]
+  }
+}

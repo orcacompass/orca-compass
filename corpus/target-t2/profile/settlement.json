@@ -1,0 +1,96 @@
+{
+  "uid": "target-t2:settlement",
+  "id": "settlement",
+  "rail": "target-t2",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How, and in what money, does T2 settle a payment?",
+  "statement": "T2 settles each order gross and in real time, in euro central bank money. Payments between banks move on their RTGS dedicated cash accounts, with debit and credit posted together; each bank's main cash accounts in CLM are the source from which the other accounts are funded, and the primary one carries any central bank credit line. An RTGS DCA cannot go below zero, so a bank keeps it supplied from its MCA by liquidity transfers, sent by hand or made automatically by standing orders and floor or ceiling rules. A payment that cannot be covered at once is not refused: it waits in a queue by priority (urgent, high, normal) while RTGS keeps trying to settle it with incoming funds, offsetting and optimisation runs, and an order that does not settle leaves the queue by its sender revoking it or by being rejected, which happens when a reject time the order carries passes, when the cut-off for its type arrives, or when its holder's participation is terminated. Liquidity transfers do not wait; they settle in full, in part or not at all. When a central bank operation cannot be paid from the MCA, CLM pulls the shortfall from the linked RTGS DCA ahead of every other payment there.",
+  "rules": [
+    "target-t2:rule.settlement-gross-in-central-bank-money",
+    "target-t2:rule.settlement-no-overdraft-on-an-rtgs-dca",
+    "target-t2:rule.settlement-three-priorities",
+    "target-t2:rule.settlement-queue-offsetting-and-optimisation",
+    "target-t2:rule.settlement-liquidity-transfers-are-not-queued",
+    "target-t2:rule.settlement-automated-liquidity-transfer-for-central-bank-operations",
+    "target-t2:rule.settlement-floor-ceiling-and-standing-orders",
+    "target-t2:rule.settlement-mca-queue-is-fifo-without-priorities",
+    "target-t2:rule.settlement-intraday-credit-on-the-primary-mca"
+  ],
+  "exceptions": [
+    "Ancillary systems settle through RTGS settlement procedures of their own on technical accounts, guarantee fund accounts and sub-accounts, which these records do not describe (Guideline (EU) 2022/912 Annex I Part VI; T2 RTGS UDFS R2026.NOV section 3.5.4).",
+    "On a main cash account there are no priorities and no offsetting: orders queue first in, first out, and some kinds are refused instead of queued (Guideline (EU) 2022/912 Annex I Part II Article 7; T2 CLM UDFS R2026.NOV section 3.5.3).",
+    "Central banks' own accounts in RTGS may run a negative balance (T2 RTGS UDFS R2026.NOV sections 3.3.2.1 and 3.5.5.1).",
+    "Danish krone also settles on the T2 platform, on DKK accounts with a schedule of its own and a period in which only the Danish central bank moves liquidity; it is outside these records (T2 RTGS UDFS R2026.NOV sections 3.4.1 and 3.4.4.4.6)."
+  ],
+  "applies_to": "Euro cash transfer orders settled on RTGS dedicated cash accounts and main cash accounts in T2 (RTGS and CLM) under the harmonised conditions of Guideline (EU) 2022/912, Annex I Parts I to III; not the RTGS ancillary system settlement procedures, T2S, TIPS or Danish krone",
+  "caveat": "T2 settles the interbank leg in central bank money. It is not a payment scheme: how a customer's payment reaches a bank's RTGS DCA, and how an SCT or SCT Inst clearing house settles its positions in T2, are not described in these sources.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "target-t2:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sa-sarie:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Part I Articles 3, 15 and 18; Part II Articles 1, 4 to 8 and 10 to 13; Part III Articles 1, 5 to 11 and 15; Appendix I paragraphs 8 and 9. Guideline (EU) 2025/1889 and Guideline (EU) 2026/1473 for the present wording of Part II Articles 1 and 11 and Part I Article 15(2). T2 RTGS UDFS R2026.NOV sections 3.1, 3.3.2.1, 3.3.2.3, 3.5.3.2, 3.5.3.3 (Table 33), 3.5.3.6, 3.5.3.9 and 3.5.5.1 to 3.5.5.2.2. Guideline Part III Articles 14(1) and 16(1) for rejection on termination and at a reject time. T2 CLM UDFS R2026.NOV sections 3.1, 3.5.3 and 3.5.4.1. T2 RTGS URD R2026.NOV sections 1.2.2 to 1.2.3.7. All read 2026-10-24. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. Some provisions behind the Rules carry later wording (from 2025-10-06 and 2026-06-15), as each Rule says. The UDFS edition cited describes release R2026.NOV (11 September 2026).",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; Guideline (EU) 2025/1889; Guideline (EU) 2026/1473; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 CLM UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read Annex I Part II Articles 4, 7 and 8, Part III Articles 1(3) and (5), 8, 9, 10, 14(1) and 16(1) and Appendix I paragraphs 8 and 9 of consolidated text 02022O0912-20260615 (read from the Publications Office resolver for the same CELEX number; the EUR-Lex address itself answers with a bot challenge). Supports: no debit balance on an RTGS DCA; an RTGS DCA designated to feed the MCA through automated transfers; payment orders settle on acceptance when liquidity, queue position and limits allow and otherwise queue by priority with offsetting and optimisation; queued orders are rejected at the cut-off for their message type, on termination of the holder participation, and after the latest debit time the holder set; liquidity transfers settle in full, in part or are rejected, with the automated transfer continued as funds arrive; on an MCA, queueing is first in, first out with some kinds refused. The record euro and gross real-time framing rests on the UDFS sections below."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read RTGS UDFS R2026.NOV sections 3.3.2.1 (CB accounts may run negative), 3.4.4.4.6 (Danish krone central bank period), 3.5.3.2, 3.5.3.3 with Table 33, 3.5.3.6, 3.5.3.9.1 to 3.5.3.9.3 and 3.5.5.2.1 to 3.5.5.2.2. Supports: gross settlement in central bank money with immediate irrevocable posting and debit and credit settled together; queueing by urgent, high and normal queue when an order cannot settle, with continuous attempts, offsetting and optimisation; an order leaves a queue by revocation by its sending actor or rejection at a reject time, at the cut-off after the last attempt, or at the end of the settlement window; liquidity transfers never queue except the remainder of an automated transfer from CLM, which sits on top of the urgent queue and settles before any other payment; central bank accounts may carry a negative balance; Danish krone has its own period in which only the Danish central bank moves liquidity."
+      },
+      {
+        "source": "target-t2:src.t2-clm-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Read CLM UDFS R2026.NOV section 3.3.2.1 (page 28), section 3.5.3.8 (pages 90 to 99) and sections 3.5.4.2.1 to 3.5.4.2.2 (pages 104 to 108). Supports: the MCA settles central bank operations and liquidity transfers and carries the credit line, which sits on the default MCA of the account holder; the MCA is the liquidity source for RTGS, T2S and TIPS accounts; when a central bank operation is queued or pending and the MCA lacks funds, CLM sends an automated transfer to pull the shortfall from the linked RTGS DCA; on an MCA all orders share one priority, no offsetting exists and regular payments queue first in, first out while immediate transfers and connected payments are rejected on a shortfall. The record says primary where the UDFS says default MCA; the Guideline uses primary."
+      }
+    ]
+  }
+}

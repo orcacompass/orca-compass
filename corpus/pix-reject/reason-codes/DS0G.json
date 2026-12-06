@@ -1,0 +1,77 @@
+{
+  "uid": "pix-reject:DS0G",
+  "id": "DS0G",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Not Allowed Payment",
+  "group": "network",
+  "summary": "The SPI refuses a message signed by a participant without authority over the Conta PI the message would debit. The BCB's comment draws the line by role: if the signer is not the account's holder and is not the payer's participant's settling participant in the SPI, this code follows. The SPI raises it.",
+  "triggers": [
+    "The signing participant is someone other than the holder of the Conta PI to be debited and other than the settling participant of the payer's participant"
+  ],
+  "actions": [
+    "Sending participant: sign with the certificate of the Conta PI holder or of the settling participant",
+    "Indirect participant: send through its settling participant [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed once the cause is fixed. The rejected order itself is final. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) and returns (devolução, pacs.004) settled in the SPI"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-spi-during-processing"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AGNT"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AM04"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DS27"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry DS0G (ISO name and definition, BCB comment, raising participant). Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary and the trigger tracked the BCB comment's two sentences and their neither-nor clause and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Since the 2020 catalogs",
+    "effective_to": null,
+    "effective_note": "The code is in the pacs.002 domain table from the pre-launch catalogs of 2020; the cumulative release notes record no later addition. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-09-21",
+        "checked_by": "validator-sonnet-2026-09-21",
+        "notes": "Confirms code DS0G, ISO name NotAllowedPayment, and the BCB comment naming a signer that holds neither the debited Conta PI nor the settling role in the SPI for the payer participant, raised by the SPI."
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "uid": "ca-acss:900",
+  "id": "900",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Rejected at the item edit, before posting",
+  "group": "technical",
+  "summary": "Not a decision about the account or the customer. The receiving direct clearer's edit of the individual transaction found data that fails one of the references it is checked against (the Financial Institutions File, the Standard 005 format or, for an ISO item, the usage guidelines), so the item goes back unposted. Standard 007 keeps this code for edit rejects and for nothing else.",
+  "triggers": [
+    "An institution and branch number the edit cannot match to the Financial Institutions File (Rule F1, definition of Transaction Edit)",
+    "An account number that fails the account format and validation criteria the receiving institution has published (Rule F1, 'Transaction Edit, Account Validation and Rejected Transactions' (b))",
+    "A due date out of range for the file. On a stale debit Payments Canada's two texts disagree: where the due date is more than 173 calendar days before the file creation date, Rule F1 (same heading, (d)(ii)) leaves the reject to the receiving direct clearer, while Standard 005 Section D, Due Date entry, makes it automatic for record types D and F. Neither text says which one governs [Unverified which governs]. Standard 005 also allows a reject at the other end, when a debit's due date is more than 2 business days after the file was exchanged. A stale credit is simpler: more than 30 calendar days back, it is always rejected (Rule F1 (d)(i); Standard 005 agrees for record types C and E)",
+    "A field that must hold zeros on first presentation, such as the invalid data element or stored transaction type, carries data (Standard 005, Section D data element dictionary)"
+  ],
+  "actions": [
+    "Read the invalid data element field on the rejected record: it holds up to five two-digit markers naming the fields that failed, plus an overflow flag (Standard 005, 'Invalid Data Element Identification')",
+    "Fix the data and send the payment again as a new transaction. A rejected item cannot be resent as itself (Rule F1, 'Resubmission of Rejected Transactions')",
+    "Expect a warning when many items fail: once a file has 50 or more rejects the receiving direct clearer must tell the sender at once (Rule F1, 'Transaction Edit, Account Validation and Rejected Transactions' (c)(ii))",
+    "If the reject was on account format, compare the number against the receiving institution's entry in Payments Canada's list of account number formats and validation criteria [Inference: the list itself was not read]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Only as a new transaction with the data corrected (Rule F1, 'Resubmission of Rejected Transactions'). The one-time, 30 day limit on re-presenting 901 and 908 does not apply, because nothing was dishonoured. A rejected return item or a rejected error correction is a different case: neither may be resubmitted (Rule F1, 'Re-presentment and Rejected Returned Transactions' and 'Rejected Error Correction Transactions')."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any AFT credit or debit, return or error correction that fails the transaction edit"
+  },
+  "caveat": "900 is a reject, not a return: Standard 005 carries returns under codes above 900 and keeps 900 for edit rejects. A whole file that fails the initial file edit is a different event. It is not settled at all, and the sender hears within an hour of the exchange deadline (or before the next morning's first deadline for the evening period), with no per-item code (Rule F1, 'AFT Initial File Edit and Rejected Files'; s.40(b)). Rejected items, by contrast, are settled like any other item (Rule F1 s.40(c)).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.reject"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.receiving-direct-clearer-after-its-transaction-edit",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.reject-by-the-next-business-day-after-the-edit",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "Part II, 'Transaction Edit, Account Validation and Rejected Transactions' (a)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:912"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:902"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 para 5 (code 900 for edit rejects only), para 6 and Appendix I; Rule F1 Part II, headings 'AFT Initial File Edit and Rejected Files', 'Transaction Edit, Account Validation and Rejected Transactions' and 'Resubmission of Rejected Transactions', and Part V s.40(b) and (c); Rule F1 definitions of Transaction Edit and Rejected Transaction; Standard 005 Section D data element dictionary entries Transaction Type, Invalid Data Element Identification and Stored Transaction Type. Payments Canada PDFs read 2026-09-18. Restated 2026-10-11 under the cite-do-not-reproduce rule: the summary listed the references of the Rule F1 Transaction Edit definition in its order and trigger 2 followed 'Transaction Edit, Account Validation and Rejected Transactions' (d)(i) and (ii) clause by clause; each was read beside the section it cites in Payments Canada Rule F1 (latest amendment in force 2026-07-27), Standard 007 (amendment 10, in force 2026-07-03) and Standard 005 (amendment 23, in force 2024-07-22), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. Trigger 2 restated 2026-10-11 (F45) after rereading Rule F1 Part II (d)(i) and (ii) and the Standard 005 Section D Date Funds to be Available and Due Date entries: it now states that the two texts differ on the 173 day debit limit and adds the Standard 005 reject for a debit dated more than 2 business days after exchange. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-11",
+        "checked_by": "V22 (Sonnet 5.5)",
+        "notes": "Paragraph 5 and Appendix I re-read 2026-10-11 support the summary and caveat: 900 is the code kept for edit rejects only, sits in the 900 to 914 group of institution-dishonoured items, and is a reject rather than one of the returns above it. Does not address the return window, which comes from Rule F1."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V22 (Sonnet 5.5)",
+        "notes": "Read in full 2026-10-11. Part II, Transaction Edit, Account Validation and Rejected Transactions (a) to (d), supports the edit-reject meaning, the account format and institution-number triggers, the next-business-day return, the 900 type with an invalid data element marker, the notice duty at 50 or more rejects, and the two age limits on a due date: a credit past 30 days must be rejected while a debit past 173 days may be rejected. It sets no precedence against the Standard 005 wording that makes the debit case mandatory. Resubmission of Rejected Transactions, the rejected returns and error corrections that cannot be resent, and Part V s.40(b) and (c) on rejected files and rejected items support the retry and caveat. The 30 day re-presentment of 901 and 908 in Part III supports the retry contrast."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-11",
+        "checked_by": "V22 (Sonnet 5.5)",
+        "notes": "Section D data element dictionary read 2026-10-11 against trigger 2 and trigger 3 and action 0. The Due Date entry for record types D and F supports both the forward reject for a debit dated beyond two business days after exchange and the automatic reject past 173 days, which differs from the optional wording in Rule F1; neither document names which prevails. The Date Funds to be Available entry for record types C and E supports the 30 day rejection of an old credit. The Invalid Data Element Identification and Stored Transaction Type entries support the zeros-on-first-presentation trigger and the five marker slots with an overflow flag. Does not address the return window."
+      }
+    ]
+  }
+}

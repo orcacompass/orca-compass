@@ -1,0 +1,80 @@
+{
+  "uid": "target-t2:exc.business-validation-rejection",
+  "id": "exc.business-validation-rejection",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Rejection at business validation (pacs.002 or camt.025)",
+  "summary": "An order that is well formed can still be refused before it reaches settlement, because what it asks for is not allowed. The checks fall into four groups. Who: the sender must be entitled to use the account to be debited (the holder, a multi-addressee, the payee under a direct debit mandate, or a central bank acting for the holder), and a back-up payment is accepted only where the central bank switched the function on. What: the parties and accounts must exist and be in the order's currency, codes must be valid, a direct debit needs a mandate and must stay within its maximum amounts, and an order may not carry both a reject time and a till time. When: the value date must be the current business day unless the central bank has allowed back-dated orders for that holder, a warehoused order may be dated at most ten calendar days ahead, and the order must arrive in a business day phase that accepts it. Once only: the double-entry check refuses an order already submitted. RTGS runs all applicable checks rather than stopping at the first failure, so one rejection can carry several error codes. A rejected payment order is answered with a payment status report (pacs.002) and a rejected liquidity transfer with a receipt (camt.025); both are always sent, whatever the sender has subscribed to. The codes are T2's own (section 6.1.1 and the validation workbook), not ISO 20022 external codes.",
+  "money_moves": false,
+  "outcome": "Nothing is queued or settled and the payee never sees the order. The sender reads the T2 error codes in the pacs.002 or camt.025, fixes the cause and, if it still wants to pay, sends a new order [Inference: no source read says so in terms].",
+  "relations": [
+    {
+      "type": "decided_by",
+      "to": "target-t2:role.responsible-central-bank"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 17; Appendix I paragraphs 5 and 6"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.1.3, 3.5.3.1 (Table 25), 3.5.3.3, 3.5.3.5.2.2, 3.5.3.6 and 6.1.1 (Table 406; rules VR00040 and VR00190) (printed pages 71, 73 to 74, 86, 89, 90 and 834 to 835)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirements RTGS.UR.HVP.PAYT.020.005 to 020.100 in section 1.2.3.2 (printed pages 9 to 11)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-business-validation-rules-r2026-nov",
+      "section": "sheet Business validation rules"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:exc.reject-by-tips"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 17 (acceptance conditions; immediate rejection); Appendix I paragraph 5 (double-entry check) and 6 (HVPS+ and TARGET-specific validations, codes in the UDFS). T2 RTGS UDFS R2026.NOV: Table 25 in 3.5.3.1 (who may submit which order, including a multi-addressee), 3.5.1.3 (validation continues after the first error; several codes in one pacs.002; camt.025 for camt.050, mandatory), 3.5.3.3 (both reject and till time rejected at once), 3.5.3.5.2.2 (settlement date check lifted by the central bank), 3.5.3.6 (rejection notices are mandatory), and 6.1.1 with Table 406 (T2, HVPS+ and ISO rule families) and rules VR00040 (duplicate) and VR00190 (outside the acceptance time frame). T2 RTGS URD R2026.NOV requirements RTGS.UR.HVP.PAYT.020.005 (duplicate control), 020.010 (authorised senders), 020.020 and 020.025 (value date, ten-day warehouse limit), 020.050 (field, cross-field and database checks), 020.070 (direct debit mandate and maximum amounts), 020.080 (back-up payments) and 020.100 (account identification). The validation workbook (counted in full). All read 2026-10-24. Grouped by who, what, when and once only, which is Orca's grouping, not the order of any source.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The validation detail is cited from the R2026.NOV UDFS and workbook, whose release the ECB's milestones workbook starts deploying to production on 2026-11-28; validation rules change with each release.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026); T2 UDFS R2026.NOV Business Validation Rules. All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part I Article 17 and Appendix I paragraphs 5 and 6 support the double-entry check refusing a duplicated order, the immediate rejection of an order failing the acceptance conditions with the participant told, and the pointer to the HVPS+ and TARGET-specific validation rules and error codes in the UDFS. Appendix I still points to an older chapter number; the codes now sit in section 6.1.1 of the UDFS. Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.1.3 (printed page 71), 3.5.3.1 Table 25 (pages 73 to 74), 3.5.3.3 (page 86), 3.5.3.5.2.2 (page 89), 3.5.3.6 (page 90) and 6.1.1 Table 406 with rules VR00040 and VR00190 (pages 834 to 835) support, in the record's order: who may submit which order type and for which account; the existence, currency and code checks; both a reject time and a till time on one order being refused; the settlement date check and its lifting by the central bank for back-dated orders; the business day phase check; the duplicate check; validation continuing past the first error so one pacs.002 can carry several codes; camt.025 for a rejected camt.050 in A2A; mandatory rejection notices; and the code families being T2's own, not ISO external codes. The outcome sentence marked as inference is not tested."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 1.2.3.2 requirements RTGS.UR.HVP.PAYT.020.005 to 020.100 (printed pages 9 to 11) support the duplicate control, the authorised senders, the value date rules including the ten calendar day warehousing limit, the field and reference data checks, the direct debit mandate and maximum amount checks, back-up payments accepted only where the central bank activated the feature, and account identification from the BIC."
+      },
+      {
+        "source": "target-t2:src.t2-business-validation-rules-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sheet Business validation rules, read in full, supports the T2-own code families and the answer by pacs.002 or camt.025 with one or more codes; none of the codes is an ISO external reason code. The workbook has 762 rows and 428 distinct codes."
+      }
+    ]
+  }
+}

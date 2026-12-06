@@ -1,0 +1,45 @@
+{
+  "uid": "ke-mpesa:txn.ratiba-standing-order-payment",
+  "id": "txn.ratiba-standing-order-payment",
+  "rail": "ke-mpesa",
+  "class": "TransactionType",
+  "name": "M-Pesa Ratiba standing order payment",
+  "summary": "A payment taken from a customer's M-Pesa balance to a Paybill or a Till each time an M-Pesa Ratiba standing order falls due, in whole shillings, between the order's start and end dates at the frequency it names (Ratiba request parameters, Amount, StartDate, EndDate, Frequency, TransactionType). The organisation creates the order through the API after signing a commercial agreement with Safaricom, and the customer gives a PIN on a prompt when the order is created (Ratiba Prerequisites and How It Works; see ke-mpesa:mandate.ratiba-standing-order). A deduction goes through only if the customer's wallet holds enough money (Ratiba FAQ 5). Whether the PIN given at creation covers every later deduction (How It Works step 2 calls it consent to all later operations) or each deduction needs its own PIN authorisation (FAQ 5 says the customer must have authorised the payment by PIN on an M-Pesa prompt) is an unresolved ambiguity on the Ratiba page, and Orca does not choose between the readings. Daraja names the Paybill form Standing Order Pay Bill External Third Party and the Till form Standing Order Pay Merchant External Third Party (Ratiba request parameters, TransactionType).",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-ratiba",
+      "section": "Overview; Prerequisites; How It Works; Request Parameter Definition; FAQ 5"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja M-Pesa Ratiba page, Overview; Prerequisites; How It Works; Request Parameter Definition; FAQ 5, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The request parameters support the whole-shilling amount deducted each time, the start and end dates, the frequency and the two TransactionType values for Paybill and Till; Prerequisites and How It Works support the signed agreement and the PIN given on a creation prompt; FAQ 5 supports the balance test on a deduction. How It Works step 2 and FAQ 5 differ on whether the creation PIN covers later deductions, and the record states that as unresolved."
+      }
+    ]
+  }
+}

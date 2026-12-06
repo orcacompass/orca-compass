@@ -1,0 +1,63 @@
+{
+  "uid": "mx-spei:liability",
+  "id": "liability",
+  "rail": "mx-spei",
+  "kind": "rail-fact",
+  "facet": "liability",
+  "name": "Who bears a loss when a SPEI deadline is missed?",
+  "statement": "Regla 22a releases the Administrador (Banco de México) from all liability to participants and their customers, but only for the actions SPEI performs under the Reglas and as the Manual directs, automated ones included; Orca read no wider release. Between the participants the Reglas impose a paid sum for a missed deadline, called compensación (Regla 86a); whether it is meant to be the whole of the remedy, in place of damages, is not stated in Regla 86a [Inference]. A sending participant that misses the sending deadline in Regla 17a or either return crediting deadline in Reglas 27a and 31a pays its own paying customer; a receiving participant that misses the crediting deadline in Regla 19a pays its own beneficiary customer; and a receiving participant that misses a return deadline in Reglas 25a or 30a pays the sending participant by adding the amount to the extemporánea return itself. Regla 87a computes the amount from the Tasa Ponderada de Fondeo Bancario of the previous banking day, the transfer amount and the seconds of delay divided by 31,104,000, and where the breach runs into the next operating day Regla 86a makes the sum payable the greater of that doubled and a floor of 3.5 times the daily UMA. For participants processing CoDi orders, the last paragraph of Regla 86a applies a different floor from the breach itself, with no next-operating-day condition: the greater of one daily UMA and the doubled reference amount. A participant whose own infrastructure fails, or whose ordinary SPEI operation is affected, must tell affected customers within sixty seconds of the event, provided the failure has not hit the channels it needs for the notice, in which case the notice is due as soon as they are restored (the same applies to the notice an indirect participant gives its own customers, Regla 89a); and it must stop letting customers submit send requests, CoDi included, for as long as it cannot operate normally, except that it may keep accepting scheduled send requests as Regla 10a paragraphs two and three and Regla 14a fracción III allow (Regla 89a).",
+  "rules": [
+    "mx-spei:rule.el-administrador-queda-liberado",
+    "mx-spei:rule.compensacion-por-demora-al-cliente",
+    "mx-spei:rule.compensacion-por-demora-entre-participantes",
+    "mx-spei:rule.calculo-de-la-compensacion-por-demora",
+    "mx-spei:rule.devolucion-extemporanea-lleva-la-compensacion",
+    "mx-spei:rule.ultimos-cinco-minutos-sin-compensacion",
+    "mx-spei:rule.aviso-de-falla-en-sesenta-segundos",
+    "mx-spei:rule.suspension-de-solicitudes-durante-una-falla"
+  ],
+  "exceptions": [
+    "Orders received in the last five consecutive minutes of the operating day that need returning may be returned in the first five minutes of the next one with no compensation owed.",
+    "Where an indirect participant is in the chain, the participant that serves it does not pay itself but must verify, under the Contrato de Servicios de Participación Indirecta, that the indirect participant pays. Who is paid depends on the missed deadline. For a missed sending-side return deadline (Reglas 27a or 31a) or a missed crediting deadline (Regla 19a), the indirect participant pays its own customer (Regla 86a fracciones I Bis and II). For a missed return deadline of Regla 25a or 30a by the beneficiary customer acting as an indirect participant, it pays the sending participant of the order being returned, not its own customer (Regla 86a fracción III Bis)."
+  ],
+  "applies_to": "SPEI in Mexico, in Mexican pesos: ordinary customer to customer transfer orders, low value orders, CoDi orders, Pagos Programados and the four return types, among the 94 direct participants Banco de México lists and the indirect participants they serve",
+  "caveat": "The Reglas settle who pays for a missed deadline (compensación, Reglas 86a and 87a) but do not settle every loss. For an order SPEI accepted that the paying customer never requested, Regla 68a obliges each participant to hold its own resources (a trust, its capital and reserves, or insurance, in any mix that adds up to the amount computed under Anexo I) so it can cover the customer's loss, but only where the loss is determined to be that participant's responsibility; some participant types are exempt, and under Regla 69a the Administrador may authorise a smaller amount on request. Who is responsible between participants is left to the Convenio de Colaboración (Regla 43a fracción VIII), and between a participant and an indirect participant to the Contrato de Servicios de Participación Indirecta (Regla 9a Bis 4 fracción XIX). Orca found no Regla that names who bears loss from a mistaken instruction or from an insolvent counterparty [Inference: absence in the passages read, not a search of all 296 pages]. Orca has not read the Convenio, whose publication is not established, nor how a loss is determined to be a participant's responsibility, nor the Anexo I amounts [Unverified] (mx-spei:refund).",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "mx-spei:return"
+    }
+  ],
+  "basis": {
+    "sources": "Reglas del SPEI 17a, 19a, 22a, 25a, 26a, 27a, 30a, 31a, 86a, 87a and 89a, read 2026-09-20; Reglas 86a and 89a re-read 2026-10-04 for the claim edit, and 22a, 86a and 89a again 2026-10-05 (F7); Reglas 43a fracción VIII, 68a, 69a and 9a Bis 4 fracción XIX read 2026-10-05 (F10) for the caveat; Regla 86a fracciones I Bis, II and III Bis re-read 2026-10-05 (F12) for the second exception; the figure of 94 direct participants in applies_to comes from the public Banxico participant list dated 2026-09-23, and no corroboration source on this record covers it (the contents of Regla 10a paragraphs two and three were not opened and are cited only as Regla 89a names them).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-03-23",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form. The date is the day the Diario Oficial de la Federación published Circular 1/2022, which last set Reglas 86a and 87a and added the CoDi floor. Each Rule listed here carries its own date.",
+    "source_edition": "Circular 14/2017, Reglas del Sistema de Pagos Electrónicos Interbancarios, texto compilado, published in the Diario Oficial de la Federación on 2017-07-04 and including the amendments made by Circulares 5/2018, 11/2018, 18/2018, 3/2019, 8/2019, 1/2022, 15/2022, 16/2022, 12/2023, 2/2025 and 9/2026, the last of them published in the DOF on 2026-06-17; PDF of 296 pages read in Spanish on 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mx-spei:src.reglas-spei",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V18-sonnet-2026-10-05",
+        "notes": "Read in Spanish in the compiled text through Circular 9/2026 (296 pages). Confirms the Administrador release of Regla 22a and its limit to actions SPEI performs under the Reglas and the Manual; who pays delay compensation to whom under Regla 86a fracciones I, I Bis, II, III and III Bis, including the indirect participant routes and the sending participant as payee for missed Regla 25a and 30a deadlines; the deadlines named in Reglas 17a, 19a, 25a, 26a, 27a, 30a and 31a; the Regla 87a reference amount and its 31,104,000 divisor; the next operating day floor of 3.5 daily UMA and the CoDi floor of one daily UMA with no next day condition; the last five minutes exception; the sixty second failure notice of Regla 89a with its restored channels carve-out, the paragraph for indirect participants, and the duty to stop accepting send requests with its scheduled request exception under Reglas 10a and 14a fraccion III. Also confirms the caveat: Regla 68a own resources by trust, capital or insurance for unrequested accepted orders where the loss is the participant responsibility and its exempt participant types, Regla 69a reduction on request, Regla 43a fraccion VIII leaving responsibility between participants to the Convenio de Colaboracion, and Regla 9a Bis 4 fraccion XIX for failures between a participant and an indirect participant. Does not cover the Anexo I amounts, the content of the Convenio or the Manual, which are not read."
+      },
+      {
+        "source": "mx-spei:src.participantes-directos",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V18-sonnet-2026-10-05",
+        "notes": "Banco de Mexico public list of direct SPEI participants, six pages marked Uso Publico, fetched 2026-10-05 and dated by the document 2026-09-23. Confirms only the count of 94 direct participants used in the applies_to scope. Says nothing about deadlines, compensation, liability or indirect participants, which rest on the Reglas del SPEI."
+      }
+    ]
+  }
+}

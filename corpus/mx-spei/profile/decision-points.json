@@ -1,0 +1,59 @@
+{
+  "uid": "mx-spei:decision-points",
+  "id": "decision-points",
+  "rail": "mx-spei",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Where do the SPEI rules leave a decision to a bank or a person?",
+  "statement": "In nine places across four actors (two for the sending participant, three for the receiving participant, one for the beneficiary and three for the Administrador), each of which changes what happens to a payment. The sending participant decides whether to accept the customer's Solicitud de Envío at all, after the identification, authentication and verification steps of Regla 13a, and must tell the customer the fact and the cause if it refuses (Regla 7a, step II); and it decides whether to instruct cancellation of an order that has not yet settled, which can be longer than seconds where the order waits on balance (Regla 17a). The receiving participant decides whether to accept optional transfer order types, and an order of a type it told the Administrador it will not receive becomes a mandatory return (Regla 23a fracción V); whether, for a transfer of six thousand UDIS or more, or transfers to one beneficiary account that reach that sum in one operating day, to run validations beyond the Reglas and ask the Administrador for an authorisation of up to six months to credit later than the usual time limits (Regla 19a fracción I; for credits to the accounts that Regla 58a fracción V, last paragraph, covers, the same Regla's later paragraph requires extra validations and, until the Administrador authorises a period, the credits are to be made from twenty-four hours after the Aviso de Liquidación); and whether to accept or reject a support request under the Convenio (Regla 43a). The beneficiary decides whether to instruct the return of a payment credited to its account that it does not recognise (Regla 28a); [Unverified] whether that is the only return a customer can start was not established. And the Administrador decides whether to extend the operating hours or suspend the service for a fortuitous event or force majeure (Regla 36a), whether to grant a participant's extension request (Reglas 37a to 39a), and when to eliminate an order it cannot settle (Regla 17a).",
+  "rules": [
+    "mx-spei:rule.el-emisor-verifica-y-decide-aceptar-la-solicitud",
+    "mx-spei:rule.cancelacion-solo-antes-de-la-liquidacion",
+    "mx-spei:rule.el-receptor-puede-rechazar-tipos-opcionales",
+    "mx-spei:rule.umbral-de-seis-mil-udis-validaciones-adicionales",
+    "mx-spei:rule.convenio-de-colaboracion-obligatorio",
+    "mx-spei:rule.devolucion-de-transferencia-acreditada",
+    "mx-spei:rule.ampliacion-o-suspension-del-horario",
+    "mx-spei:rule.eliminacion-de-ordenes-no-liquidadas"
+  ],
+  "exceptions": [
+    "Which transfer order types are optional is in section 9 of the Manual, so Orca cannot say what a receiving participant is choosing between.",
+    "The criteria for accepting or rejecting a support request are in the Convenio de Colaboración, which Orca has not read and whether it is published is not established [Unverified]."
+  ],
+  "applies_to": "SPEI in Mexico, in Mexican pesos: ordinary customer to customer transfer orders, low value orders, CoDi orders, Pagos Programados and the four return types, among the 94 direct participants Banco de México lists and the indirect participants they serve",
+  "caveat": "Most of the discretion on this rail points at documents Orca does not hold. The Reglas name the decision and leave the criteria to the Manual, to the Convenio, or to the participant's own internal processes.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "Reglas del SPEI 7a, 13a, 17a, 19a fracción I, 23a fracción V, 28a, 36a, 37a and 43a fracción III, read 2026-09-20; 7a, 13a, 17a, 19a fracción I, 23a, 28a, 36a to 39a and 43a re-read 2026-10-04 for the claim edit; 19a fracción I re-read again 2026-10-05 (F7) for the count and the placement of the twenty-four hour fallback.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-03-23",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form. The date is the day the Diario Oficial de la Federación published Circular 1/2022, which last set most of the provisions this fact rests on. Each Rule listed here carries its own date.",
+    "source_edition": "Circular 14/2017, Reglas del Sistema de Pagos Electrónicos Interbancarios, texto compilado, published in the Diario Oficial de la Federación on 2017-07-04 and including the amendments made by Circulares 5/2018, 11/2018, 18/2018, 3/2019, 8/2019, 1/2022, 15/2022, 16/2022, 12/2023, 2/2025 and 9/2026, the last of them published in the DOF on 2026-06-17; PDF of 296 pages read in Spanish on 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mx-spei:src.reglas-spei",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V14-sonnet-2026-10-05",
+        "notes": "Re-read in Spanish, compiled text through Circular 9/2026. Confirms the nine decisions across four actors. Sending participant: Reglas 7a II and 13a (accepts or refuses a send request after identification, authentication and verification, and tells the customer the fact and the cause of a refusal within five seconds under 14a II); Regla 17a (cancellation only before settlement, orders can wait across compensation cycles, so a cancellation can come well after the send step). Receiving participant: Reglas 8a and 23a V (an order of an optional type it notified the Administrador it will not receive must be returned, optional types being listed in Manual section 9); Regla 19a fraccion I (extra validations for transfers of six thousand UDIS or more or same-day sums reaching it, authorisation request of up to six months; for accounts under Regla 58a V last paragraph extra validations are required and, until authorised, credits are due from twenty-four hours after the Aviso de Liquidacion); Regla 43a III (the Convenio sets criteria and times for accepting or rejecting a support request). Beneficiary: Regla 28a. Administrador: Regla 36a (extension or suspension for fortuitous event or force majeure), Reglas 37a to 39a (request and decision on an extension), Regla 17a (elimination of unsettled orders). Does not cover the Manual section 9 list or the Convenio itself, neither read; whether either is published; the figure of 94 direct participants in the scope line, which this document does not state."
+      },
+      {
+        "source": "mx-spei:src.participantes-directos",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V14-sonnet-2026-10-05",
+        "notes": "Covers only the count of direct participants in the scope line: the public list as updated to 2026-09-23 still carries 94 direct participants, the figure that scope line gives. Says nothing about any decision, deadline or rule in the statement, which rest on the Reglas del SPEI."
+      }
+    ]
+  }
+}

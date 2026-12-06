@@ -1,0 +1,67 @@
+{
+  "uid": "bancontact:limits",
+  "id": "limits",
+  "rail": "bancontact",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What amount limits apply to a Bancontact payment?",
+  "statement": "App payments are held to the card's own limits and to separate app-level limits that Bancontact Company publishes on its FAQ and may change at will; the lower applies, and the app disables a card that has hit its limit. The operator's consumer card page, read on 2026-10-22, tells cardholders that a contactless tap needs no PIN up to 50 euro. A Bancontact Pro merchant may not indicate a minimum or maximum amount for accepting payment other than those the payment schemes impose, and Bancontact Company may refuse merchants in restricted lines of business. A refund is declined if it would take the running balance for the current bulking period below zero; that period is the 24 hours after the closing time the merchant sets, and the terms let a Bulk ID on each payment change how payments are grouped without saying whether groups carry separate balances. Wero is defined in the Merchant T&C as built on SEPA instant credit transfer, so SEPA Instant limits may apply to that leg [Inference]; no source read gives a Wero limit or says Wero adds none.",
+  "rules": [
+    "bancontact:rule.app-limits-over-card-limits",
+    "bancontact:rule.contactless-no-pin-50-eur",
+    "bancontact:rule.no-merchant-minimum-or-maximum",
+    "bancontact:rule.restricted-activities",
+    "bancontact:rule.refund-netted-from-payout",
+    "bancontact:rule.wero-leg-sepa-instant"
+  ],
+  "exceptions": [
+    "The operator's consumer card page (read 2026-10-22) says a Bancontact card in Apple Pay, confirmed with Face ID or Touch ID, is not held to the usual contactless limits; it names no figure for that case.",
+    "The card-level limits are set by each issuer [Inference]."
+  ],
+  "applies_to": "Bancontact in Belgium, in euro: Bancontact card payments at terminals and online, Mobile Bancontact Transactions in the Bancontact Pay app (person to merchant and person to person), and Bancontact Pro payments settled by Bancontact or by Wero",
+  "caveat": "The app-level figures were not read: the FAQ page fetched on 2026-10-22 listed limit questions but carried no answers in its text. The 50 euro figure and the Apple Pay line rest on the operator's consumer card page alone, which returned HTTP 403 to plain automated fetches on 2026-10-21 and loaded on 2026-10-22 with a browser user agent [Unverified]. Any Wero limit is inferred from its definition and not read in a source [Inference].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "App T&C article 6.2.3; Merchant T&C articles 6.2, 6.6, 7.4 and 9.3.2; read 2026-09-19. Bancontact card page, re-read 2026-10-22.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "The date is the version date of the Merchant T&C and the start of App T&C version 8.0; the 50 euro contactless figure is undated. When any limit first applied was not traced [Unverified].",
+    "source_edition": "Merchant T&C version date 2026-03-01; Bancontact Pay App T&C version 8.0; the scheme's May 2014 SEPA compliance answer; bancontact.com pages; Bancontact Pro developer guides versioned 052025; Stripe and Adyen Bancontact pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.app-terms-8-0",
+        "checked_on": "2026-09-19",
+        "checked_by": "bancontact-boleto-validator",
+        "notes": "Confirms app-level limits apply on top of card limits with the lower prevailing, article 6.2.3."
+      },
+      {
+        "source": "bancontact:src.bancontact-card-page",
+        "checked_on": "2026-09-19",
+        "checked_by": "bancontact-boleto-validator",
+        "notes": "Confirms the operator's own statement that contactless needs no PIN up to 50 euro, flagged in the record as resting on this one source."
+      },
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-09-19",
+        "checked_by": "bancontact-boleto-validator",
+        "notes": "Confirms the merchant minimum and maximum restriction, restricted business activities, and the negative-balance refund refusal, articles 6.2, 6.6 and 9.3.2."
+      }
+    ]
+  }
+}

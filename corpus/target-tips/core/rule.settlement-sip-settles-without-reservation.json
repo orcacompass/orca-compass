@@ -1,0 +1,47 @@
+{
+  "uid": "target-tips:rule.settlement-sip-settles-without-reservation",
+  "id": "rule.settlement-sip-settles-without-reservation",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "In the SIP model TIPS settles at once, with no reservation and no beneficiary answer",
+  "statement": "Where one instructing party acts for both participants, holds the dedicated SIP access right and submits a payment both have already accepted, TIPS does not reserve funds or wait for a reply. It checks the right and the message and, if the account to be debited holds enough, settles the full amount straight away; otherwise the payment fails. Only that instructing party is told the outcome, and it passes it on to both participants. A SIP payment can still expire if it reaches TIPS with a timestamp already past the time-out.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.4.1 (Table 8), 1.5.2 (Table 14 and footnote 13) and 1.5.2.2 (Figures 7 and 8)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.single-instructing-party"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV sections 1.4.1 (Table 8, SIP statuses), 1.5.2 (Table 14 and footnote 13) and 1.5.2.2 with Figures 7 and 8. Read 2026-10-10. The Guideline's irrevocability rule speaks of reserved funds; how it applies to a payment settled without a reservation is not stated in the parts read [Unverified].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the SIP model; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes the release due in production in late November 2026 [Inference: the SIP settlement steps are not among the changes the release note lists].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V1 (Sonnet 5.5)",
+        "notes": "Sections 1.4.1 (Table 8), 1.5.2 (Table 14 and footnote 13) and 1.5.2.2 with Figures 7 and 8 support every step of the rule: the dedicated privilege and same-party check, no reservation or beneficiary reply, immediate settlement of the full amount when the debited account has the funds, failure otherwise, the outcome going to the single instructing party only, and expiry when the timestamp is already past the time-out. Section 3.3.2.1.1 (pacs.002 use for the model) confirms the settled, rejected and timed-out outcomes. How the Guideline irrevocability moment applies to this model is not stated in any source read, as the record says; no claim here depends on it."
+      }
+    ]
+  }
+}

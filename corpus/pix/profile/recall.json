@@ -1,0 +1,71 @@
+{
+  "uid": "pix:recall",
+  "id": "recall",
+  "rail": "pix",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can the payer's side pull a Pix back, and what does asking actually do?",
+  "statement": "There is no recall message on Pix. The catalog has no camt.056 and nothing equivalent, and a settled credit order is irrevocable. What the payer's PSP has instead is the Mecanismo Especial de Devolucao, worked through the DICT REST interface rather than through ISO messages, and it opens only on three grounds: well founded suspicion of fraud, an operational failure in a participant's own systems, or a faulty Pix Automatico payment. Fraud cases run as a Recuperacao de Valores, which the DICT itself instruments: it traces where the money went across several hops, picks a path, raises infraction notices, and the receiving banks must freeze immediately. A dispute about the goods or service is not a ground, and money that reached a good faith third party is out of scope.",
+  "rules": [
+    "pix:rule.recall-no-cancellation-no-recall-message",
+    "pix:rule.recall-what-the-special-mechanism-is-for",
+    "pix:rule.recall-two-grounds-it-never-covers",
+    "pix:rule.recall-who-actually-sends-the-money-back",
+    "pix:rule.recall-the-request-goes-over-dict-not-over-iso",
+    "pix:rule.recall-for-fraud-the-dict-drives-the-whole-thing",
+    "pix:rule.recall-the-window-to-ask-is-80-days",
+    "pix:rule.recall-asking-freezes-money-immediately",
+    "pix:rule.recall-the-recovering-bank-must-police-its-own-request",
+    "pix:rule.recall-fraud-marking-is-a-separate-thing-from-asking"
+  ],
+  "exceptions": [
+    "The MED does not apply to a Pix with the purpose of withdrawal, nor to the cash portion of a Pix with the purpose of change (Regulamento Pix art. 41-B par. 2).",
+    "No Recuperacao de Valores may be opened for a pacs.008 carrying purpose IPRT, because such a payment is itself a return made during the tracing stage and its receiver never contested anything (Manual Operacional do DICT 8.5, section 20.1.1 and its footnote).",
+    "A return made for an operational failure cannot be contested (Manual Operacional do DICT 8.5, section 20.1.9).",
+    "Payments settled outside the SPI can be recovered only where they meet the minimum traceability criteria the BCB sets. Where they do not, the participant must run the return outside the DICT, in line with MED rules: inside one participant it handles the block, the analysis and the return itself; between two participants under one settling participant, the settling participant intermediates (Manual Operacional do DICT 8.5, section 20.1.8).",
+    "Operational failure and Pix Automatico requests do not need a prior infraction notice at all; only fraud requests do (Manual Operacional do DICT 8.5, section 17.1 footnote 23)."
+  ],
+  "applies_to": "a request by the payer's PSP to get a settled Pix back, through the Mecanismo Especial de Devolucao and the DICT, as distinct from an ordinary return started by the receiving user",
+  "caveat": "Asking is not a message and it is not free. Opening a Recuperacao de Valores freezes money in accounts the payer's bank has never seen, across hops the DICT chooses, and marks users as fraud suspects when notices are accepted whether or not any money comes back. The recovering bank carries the duty to cancel a case it should not have opened, and it cannot open a second one on the same transaction.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:return"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "Regulamento Pix, annex to Resolucao BCB n. 1/2020, consolidated version 41, read for this record from the BCB normativos data endpoint: Chapter XI Section II in full, arts. 41-B to 41-I, with art. 78-F on infraction notices and art. 78-N on the funds recovery function. Regulamento do SPI, annex to Resolucao BCB n. 195/2022, art. 40. Manual Operacional do DICT, version 8.5 (effective 2026-09-01 and 2026-10-26), read for this record: section 10 and 10.1 and 10.2, section 17 with 17.1, 17.2 and 17.3, section 20 with 20.1 and its subsections 20.1.1 to 20.1.11. Manual Operacional do DICT version 8.4 was read alongside it for the change in the contestation window. Catalogo de Servicos do SFN, Volume VI, version 5.12, message chapter, for the absence of a recall message. No secondary source was used.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-01",
+    "effective_to": null,
+    "effective_note": "The MED itself dates from Resolucao BCB n. 103 de 8/6/2021, in force from 2021-11-01 with effects from 2021-11-16, and was reshaped into the Recuperacao de Valores by Resolucao BCB n. 493 de 28/8/2025 with art. 78-N. The 80 day window for contesting a return took effect 2026-09-01 with Manual Operacional do DICT 8.5; version 8.4, still at the manual's main URL, says 30 days. A further tranche of 8.5 takes effect 2026-10-26, adding the graph depth attribute to the infraction notice. Art. 41-D par. 1 gains a new wording on 2026-07-01 under Resolucao BCB n. 559/2026 and art. 41-G is revoked on the same date. From 2027-03-01, version 7.4 (September 2026) of the BCB's Requisitos Minimos para a Experiencia do Usuario, adopted as part of the Regulamento, reshapes how the payer asks: the app screens out cases beyond the MED, such as a dispute with a seller, and may hand them to another channel of the PSP's own, and the payer's PSP must collect an account of the fraud and judge eligibility before opening a recovery instead of opening at once on the payer's fraud answer (chapter 16, items 6, 11, 15 and 16). The grounds and exclusions stated here come from the Regulamento and the DICT manual, which that version does not amend (2026-10-24).",
+    "source_edition": "Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41; Manual Operacional do DICT version 8.5, published under the versoes_futuras path with effect from 2026-09-01 and 2026-10-26; Manual Operacional do DICT version 8.4 dated 2026-07-01 for comparison; SPI catalog 5.12 dated 2026-03-27",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

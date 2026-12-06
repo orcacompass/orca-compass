@@ -1,0 +1,111 @@
+{
+  "uid": "rtp-reject:DS24",
+  "id": "DS24",
+  "rail": "rtp-reject",
+  "class": "ReasonCode",
+  "name": "Payment timed out before it completed",
+  "group": "network",
+  "summary": "The payment was not completed in time and was undone; Trice calls it the TCH time-out. An ISO 20022 status reason code (ExternalStatusReason1Code). The meaning given is the one the public bank and processor pages agree on for RTP; ISO's generic definition (waiting time expired because the order was incomplete) is a fallback only where they say nothing more. The RTP System reports it when TCH cancels a payment the receiving participant did not answer in time [Inference from the Trice and CU*Answers wording].",
+  "triggers": [
+    "The receiving participant did not answer the payment message within the response time the technical specifications set"
+  ],
+  "actions": [
+    "Sending participant: treat the payment as not made; a cancelled payment never settles (Operating Rules VI.E.5)",
+    "Send it again only as a new payment message (Operating Rules IV.A.4)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Only as a new payment message that meets the requirements for new messages (Operating Rules IV.A.4)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "rtp-reject:txn.credit-transfer"
+    ],
+    "excludes": [],
+    "text": "an RTP credit transfer"
+  },
+  "caveat": "Under the Operating Rules a time-out is a cancellation by TCH (IV.A.4), not a reject by the receiving participant, so the record raises it in the time-out cancellation. Both editions of the Operating Rules (effective 2026-06-01 and 2026-10-04, read 2026-10-21) give no figure for the time limit and point to the RTP Technical Specifications (IV.A.4.a); whether any public source states one is not settled here [Unverified]. Same code, different rail: FedNow, SEPA and other ISO 20022 rails use their own lists and meanings, so never carry a meaning over from them.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "rtp-reject:exc.time-out-cancellation",
+      "evidence": [
+        {
+          "source": "rtp-reject:src.crossriver-instant-request-response-codes"
+        },
+        {
+          "source": "rtp-reject:src.trice-rtp-system-codes"
+        },
+        {
+          "source": "rtp-reject:src.cuanswers-rtp-return-codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "rtp-reject:role.rtp-system"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-before-settlement"
+    },
+    {
+      "type": "governed_by",
+      "to": "rtp-reject:rule.reject-response-timeout"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+      "note": "The ISO code set that lists this code, for its generic meaning only; v0 has no typed link from a code to the code set it comes from."
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an RTP reject code by the Cross River Bank request and response codes page (family A); the Trice RTP system codes page (family B); the CU*Answers RTP Return Codes PDF, Appendix B (family C), all read 2026-09-19; the families agree it reports a time-out; Cross River Bank's mixed FedNow and RTP summary table words it differently and is not used. ISO 20022 External Code Sets 2Q2026: in ExternalStatusReason1Code. Reject mechanics from the TCH RTP Operating Rules effective 2026-06-01, Rules IV.A, V.C and V.E.3. No TCH code list was consulted: the permitted list sits in the RTP Technical Specifications, under terms Orca has not accepted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source dates it",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on RTP [Unverified]. The pages it rests on were published or updated between 2023 and 2026.",
+    "source_edition": "RTP Message Specifications not consulted (terms not accepted); the record rests on public bank and processor pages read 2026-09-19, and on the RTP Operating Rules effective 2026-06-01 for how a reject works",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "rtp-reject:src.trice-rtp-system-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "RTP list on the system codes page, a list headed as the errors that can be reported when an RTP transfer or request for payment is sent, read 2026-10-21. Lists DS24 as a TCH time-out, which supports the record's meaning that the payment timed out and that the clearing house is the party behind it. The page has a separate FedNow list with its own DS24 line, which was not used. It gives no time limit and no action."
+      },
+      {
+        "source": "rtp-reject:src.cuanswers-rtp-return-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Appendix B, the common message codes for a rejected credit transfer, read 2026-10-21. Lists DS24 as a time-out that results in the request being undone, which supports the record's meaning that the payment was not completed in time and was undone. It gives no time limit, no sender of the code and no action; Appendix A (recommended notifications for camt.056 messages) was not used."
+      },
+      {
+        "source": "rtp-reject:src.iso20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "ExternalStatusReason1Code in the 2Q2026 external code sets file, read 2026-10-21. DS24 is a member, with a generic meaning of a waiting time that expired because the order was incomplete. Supports the record's statement that it is an ISO 20022 status reason code and the generic fallback meaning it gives. It says nothing about RTP use, the time limit or who sends the code."
+      },
+      {
+        "source": "rtp-reject:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rules IV.A.4.a, III.E, VI.E.2 and VI.E.5 in the June 1, 2026 edition, read 2026-10-21. Covers the RTP time-out, not this code by name. IV.A.4.a: when a receiving participant does not respond within the timeframe in the Technical Specifications, TCH cancels the payment message and tells both participants; the rule gives no figure for the time limit. A cancelled message can be sent again only as a new payment message meeting the requirements for new messages. III.E: the sender cannot cancel or amend, but the system can cancel on a time-out. VI.E.2 and VI.E.5: a cancelled payment releases the sender's reserved amount and changes no receiving position, which backs the statement that it never settles. It does not name DS24 or any reason code for the time-out, so the tie from DS24 to this cancellation rests on the Trice and CU*Answers wording and is the record's own inference."
+      },
+      {
+        "source": "rtp-reject:src.rtp-operating-rules-effective-october-4-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rules IV.A.4.a, III.E, VI.E.2 and VI.E.5 in the October 4, 2026 edition, read 2026-10-21, and found to say the same as the June 1, 2026 edition on every point used. Covers the RTP time-out, not this code by name. TCH cancels the payment message when the receiving participant misses the timeframe in the Technical Specifications; no figure is given in the Rules. A cancelled message can be sent again only as a new payment message, and a cancelled payment changes no receiving position. It does not name DS24, so the tie from DS24 to this cancellation rests on the Trice and CU*Answers wording and is the record's own inference."
+      }
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "uid": "sepa-sdd-core:messages",
+  "id": "messages",
+  "rail": "sepa-sdd-core",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which messages carry a Core direct debit, and who pins their versions?",
+  "statement": "The rulebook itself names no message. It describes datasets, DS-01 through DS-11, and the attributes inside them, and leaves the wire format to the Implementation Guidelines published alongside it. Those pin ISO 20022 at the 2019 message version. Between PSPs there are four: the collection, the pre-settlement reject, the return or refund, and the reversal. Between a creditor and its own PSP there are three more in the pain family. The odd ones out are the claim for an unauthorised refund and the request for a mandate copy, which the rulebook routes over a SWIFT message it does not identify, or over formatted email or fax templates. Those two have no ISO 20022 message and no XML schema.",
+  "rules": [
+    "sepa-sdd-core:rule.messages-the-rulebook-speaks-in-datasets-not-messages",
+    "sepa-sdd-core:rule.messages-which-iso-20022-version-is-pinned",
+    "sepa-sdd-core:rule.messages-the-collection-psp-to-psp",
+    "sepa-sdd-core:rule.messages-the-return-or-refund",
+    "sepa-sdd-core:rule.messages-the-reject",
+    "sepa-sdd-core:rule.messages-the-reversal",
+    "sepa-sdd-core:rule.messages-creditor-to-its-own-psp",
+    "sepa-sdd-core:rule.messages-the-two-flows-with-no-iso-message",
+    "sepa-sdd-core:rule.messages-mandate-data-rides-on-every-collection",
+    "sepa-sdd-core:rule.messages-account-identification",
+    "sepa-sdd-core:rule.messages-where-the-reason-code-values-come-from",
+    "sepa-sdd-core:rule.messages-a-dated-change-that-moved-then-went-away",
+    "sepa-sdd-core:rule.messages-what-the-guidelines-still-say-about-the-date"
+  ],
+  "exceptions": [
+    "The rulebook does not name the SWIFT message used for refund claims and mandate copy requests, and the Implementation Guidelines cover only the four pacs messages, so the identifier of that message is [Unverified].",
+    "The e-mandate service has its own implementation guidelines, EPC002-09 and EPC114-08, which were not read for this record, so the messages an e-mandate uses are not stated here.",
+    "Additional Optional Services may add data elements inside the ISO 20022 standards, and community usage rules sit outside the rulebook, so a real message may carry more than the guidelines describe (rulebook section 2.4).",
+    "The guidelines refer to the extended character set specification EPC217-08 and to a clarification paper on slashes, EPC230-15, which were not read; the address guidance they refer to, EPC153-22, was read in version 2.2.",
+    "The guidelines' cover page reads 2025 version 1.0 while the abstract states that they implement rulebook 2025 version 1.1; this record cites the files as republished on 30 September 2026 with a front note, and whether anything else in them changed in that republication is [Unverified], because the October 2025 files were not kept.",
+    "The Customer-to-PSP guidelines list three messages in their contents (the collection, the reversal and the reject); the mandate itself and the e-mandate messages are outside them (EPC130-08 section 1, and the inter-PSP guidelines' table, which sends e-mandates to a separate guideline)."
+  ],
+  "applies_to": "the messages that carry SEPA Direct Debit Core collections and their R-transactions, between PSPs and between a creditor and its own PSP",
+  "caveat": "Two of the flows a payments team will actually have to build, the unauthorised refund claim and the mandate copy request, are the ones with no XML schema and no named message. Teams that plan SDD Core as an all-ISO 20022 build discover the SWIFT, email and fax leg late.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "SDD Core Inter-PSP Implementation Guidelines EPC114-06 2025 version 1.0 (issued 2024-11-28, effective 2025-10-05, republished 2026-09-30 with a front note), read from the copy saved on 2026-10-02: front note, abstract, sections 0.1, 0.2, 1, 1.7 and 3, and the section headings and message identifiers at 2.1 to 2.4. SDD Core Customer-to-PSP Implementation Guidelines EPC130-08 2025 version 1.0 (same dates and front note), read from the copy saved on 2026-10-02: front note, abstract, sections 0.1, 1, 1.7 and the headings and message identifiers at 2.1 to 2.3. SEPA Direct Debit Core Scheme Rulebook EPC016-06, 2025 version 1.2, date issued 30 September 2026, compared word by word with version 1.1: sections 0.2, 0.5.1, 2.4, 4.1, 4.5, 4.7.1 to 4.7.12, 4.6.4 PT-04.21, 4.8.14 AT-E004, 4.8.15 AT-E005, 4.8.20 AT-P005, 4.8.39 AT-R004 and Annex IV. EPC153-22 v2.2 (2026-09-30), sections 0, 2 and 6. EPC Guidance on Reason Codes for SDD R-transactions EPC173-14 version 8.1 (2026-09-30), sections 1 to 3. ISO 20022 External Code Sets, 2Q2026 edition, the JSON file published by ISO. Regulation (EU) No 260/2012, Article 5(1)(a) and 5(7), read in the consolidated text of 2024-04-08 from the Publications Office PDF saved on 2026-09-24, whose public address is https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02012R0260-20240408. The e-mandate guidelines and the ISO 20022 message definitions themselves were not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The Implementation Guidelines cited were issued on 28 November 2024 and took effect on 05 October 2025, the same day as the 2025 rulebook, and describe themselves as implementing rulebook version 1.1; the EPC republished them on 30 September 2026 with a front note on the address end date, though their body text still names 22 November 2026. They pin the 2019 message version of ISO 20022, which the 2023 edition already did: the 2023 rulebook's entry into force moved to 17 March 2024 with the migration to the 2019 version (EPC153-22 v2.2, section 0). Rulebook version 1.2, issued and in force on 2026-09-30, removes the 15 November 2026 end date for unstructured addresses after the EPC decided on 9 September 2026 to postpone it for all five of its rulebooks and set no new date in its notice of 10 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline); EPC153-22 v2.2 says the same. Message versions otherwise move only when a new edition of the guidelines says so [Inference], so the next opportunity is the November 2026 publication for the 2027 rulebooks.",
+    "source_edition": "SDD Core Inter-PSP Implementation Guidelines EPC114-06 2025 version 1.0 (republished 2026-09-30); SDD Core Customer-to-PSP Implementation Guidelines EPC130-08 2025 version 1.0 (republished 2026-09-30); SDD Core Scheme Rulebook EPC016-06, 2025 version 1.2, date issued 30 September 2026; EPC153-22 v2.2 (2026-09-30); EPC173-14 version 8.1 (2026-09-30); Regulation (EU) No 260/2012 consolidated to 08 April 2024",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the rulebook speaks in datasets not messages and pushes the ISO mapping to the Implementation Guidelines (4.5, 4.7, 4.8, section 0.5), and confirms all four inter-PSP message identifiers directly from EPC114-06's table of contents and body: pacs.003.001.08 for the collection at 2.1.1, pacs.004.001.09 for the return/refund at 2.2.1, pacs.002.001.10 for the pre-settlement reject at 2.3.1, and pacs.007.001.09 for the reversal at 2.4.1. Confirms the three customer-to-PSP pain messages from EPC130-08's table of contents: pain.008.001.08 at 2.1.1, pain.007.001.09 at 2.2.1, and pain.002.001.10 at 2.3.1. Confirms the 2019 message version and the abstract's 'implementing Version 1.0 of the 2025 SDD Core Scheme Rulebook' wording, which does not itself say rulebook version 1.1 as the record's exception already flags. Confirms the 36 month mandate rule and reason code attribute AT-R004 already checked for the limits fact. Does not independently confirm Regulation 260/2012 Article 5(1)(a) or 5(7); EUR-Lex remains unreachable. Did not verify EPC002-09, EPC114-08, EPC217-08 or the address clarification papers, which were not read."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of 2025 version 1.2 (issued 30 September 2026). Supports, in the record order: the rulebook defines business content as datasets DS-01 to DS-11 with attributes and names no ISO 20022 message, leaving the wire format to two binding implementation guidelines, the customer-to-PSP one owed only by a Creditor PSP that offers bundled electronic collections (0.5.1, 4.5, 4.7.1, 4.7.4, 5.2); mandate data travels with each collection through the CSM (4.1); a claim to refund an unauthorised transaction and a request for a mandate copy go by the suitable SWIFT message as default, which the rulebook does not identify, or by formatted email or fax template, or other agreed means (PT-04.21, PT-06.01, 4.7.9 to 4.7.12); participants may add data elements within the ISO 20022 standards and community usage rules sit outside the rulebook (2.4); the e-mandate implementation guidelines are separate documents (0.1 reference list); the version 1.2 removal of the 15 November 2026 end date, with no new one. Does not name the SWIFT message and does not set any message version."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc114-06-sdd-core-inter-psp-ig-2025-v1-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy labelled 2025 version 1.0 (issued 28 November 2024, effective 5 October 2025, republished 30 September 2026), cover and abstract, section 0.1, section 1 table and chapter 2 headings. Supports, in the record order: the guidelines are built on the 2019 message version of ISO 20022 and are mandatory; the abstract names rulebook version 1.1 while the label says 1.0; DS-04 is pacs.003.001.08, DS-05 for a Return or Refund is pacs.004.001.09, DS-05 for a Reject is pacs.002.001.10 and DS-07 is pacs.007.001.09, so four PSP-to-PSP messages; DS-08 and DS-10 have no specific XML message (DS-10 marked as not yet available) and DS-09 and DS-11 are paper based; e-mandates and statements fall under other guidelines; the extended character set paper EPC217-08, the slash paper EPC230-15 and the address guidance EPC153-22 are referenced; the front note of 30 September 2026 delays the unstructured address end date to a date to be set while body text still names 22 November 2026. Does not cover e-mandate messages."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc130-08-sdd-core-c2psp-ig-2025-v1-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy labelled 2025 version 1.0 (issued 28 November 2024, effective 5 October 2025, republished 30 September 2026), cover and abstract, section 1 table, chapter 2 headings. Supports, in the record order: the customer-to-PSP messages are pain.008.001.08 for the collection (DS-03), pain.007.001.09 for the Creditor reversal and pain.002.001.10 for the reject sent back to the Creditor, three messages in the pain family on the 2019 message version; a Creditor PSP must accept them only when it offers bundled electronic collections; the mandate itself and e-mandate messages are outside these guidelines; the front note of 30 September 2026 on the address end date. Does not read element-level rules."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-02",
+        "checked_by": "validator-sonnet-2026-10-02-v12",
+        "notes": "Read from the locally saved copy of EPC173-14 v8.1, published 30 September 2026, on 2026-10-02. Confirms that section 3 sets each reason code beside its ISO definition and the reason specified in the rulebook, and that section 2 reminds participants to use the codes the SDD rulebooks describe. Does not name any body that maintains the ISO code values."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc153-22-v2-2-provision-of-addresses",
+        "checked_on": "2026-10-02",
+        "checked_by": "validator-sonnet-2026-10-02-v12",
+        "notes": "Read from the locally saved copy of EPC153-22 v2.2, issued and effective 30 September 2026, on 2026-10-02. Confirms that no end date is set for the unstructured address format under the EPC schemes, that unstructured addresses stay allowed until one is set and only structured and hybrid ones after it, and that an unstructured address will then lead to a reject (sections 0, 2, 6.2 and 6.3); that the end date once given was 22 November 2026 and was changed to 15 November 2026 in version 2.1 to align with the Swift MX release of November 2026 (section 0); that the EPC recommends starting the move to structured addresses now (section 6.5); and that the Debtor address is required only when a PSP is in a non-EEA SEPA country, with the Creditor address optional (sections 7.1 and 7.2.2). Does not address the message identifiers, the customer-side datasets or the reason code values."
+      },
+      {
+        "source": "sepa-sdd-core:src.regulation-260-2012-consolidated-2024-04-08",
+        "checked_on": "2026-10-02",
+        "checked_by": "validator-sonnet-2026-10-02-v12",
+        "notes": "The copy read was the Publications Office PDF of the consolidated text, saved 2026-09-24. Confirms Article 5(1)(a) and (b): PSPs must use the payment account identifier of Annex point (1)(a) and the message formats of Annex point (1)(b) when transmitting payment transactions to another PSP or through a retail payment system; Article 5(1)(d) and its second subparagraph: the Annex message formats are required for bundled transfers of a payment service user that is neither a consumer nor a microenterprise, and on a payment service user specific request; Annex points (1)(a) and (1)(b): the identifier is IBAN and the message format standard is ISO 20022 XML; Annex points (1)(c) and (1)(d): the remittance field allows 140 characters and remittance and other data pass in full and unaltered between PSPs; and Article 5(7): after 1 February 2014 for national and 1 February 2016 for cross-border payment transactions PSPs may not require payment service users to indicate the BIC of the payer or payee PSP."
+      },
+      {
+        "source": "sepa-sdd-core:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-02",
+        "checked_by": "validator-sonnet-2026-10-02-v12",
+        "notes": "Read from the ExternalCodeSets_JSON.zip file published by ISO (2Q2026 edition), downloaded on 2026-10-02 from iso20022.org. Confirms that ISO publishes the four-letter reason code values with ISO definitions in its external code sets, for example AC01, AM04, BE04, MD01, MS03 and RR04. Does not state which body maintains the code values, and the record makes no claim about that."
+      }
+    ]
+  }
+}

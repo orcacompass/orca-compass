@@ -1,0 +1,44 @@
+{
+  "uid": "pix:state.recurrence-rejected",
+  "id": "state.recurrence-rejected",
+  "rail": "pix",
+  "class": "LifecycleState",
+  "name": "Pix Automatico recurrence: rejected",
+  "summary": "The payer refused the recurrence when asked in journey 1, or the business tried to request a recurrence from a bank that does not offer Pix Automatico. It happens only in journey 1: the QR code journeys return a confirmation when there is one and no refusal message. A refusal by the payer's bank for an error such as a missing account is recorded on the confirmation request (SolicRec), not on the recurrence. The manual gives no way back from this state; a business that still wants the authorisation creates a new recurrence [Inference].",
+  "terminal": true,
+  "money_moved": "no",
+  "visible_as": "API Pix recurrence status REJEITADA, with the reason under encerramento.rejeicao",
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-a-pending-request-lapses-after-30-days"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "Annex I section 5.1 items VII(c) and VIII(d), and Annex IV sections 2.1.4, 2.1.6, 3.1 and 3.2"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 Annex I section 5.1 item VII and Annex IV section 2.1, read 2026-09-22. The message statuses that match (PDNG, CFDB, CCLD) are in the pain.012 domain table of spi.5.12.1.zip, read the same day. terminal is [Inference]: the manual defines no transition out of it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The states are the API Pix states the Manual de Padroes para Iniciacao do Pix defines for the recurrence object.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19; SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read version 2.10.0 in full for these parts. Annex I section 5.1 item VII lists a rejected recurrence as one the payer refused, in journey 1 only. Item VIII separates the confirmation request, whose rejected status covers a refusal by the payer's bank for an error such as a missing account as well as a payer refusal, so the missing-account example sits on that object and not the recurrence. Annex IV section 2.1.6 says a rejection happens only in journey 1, at the authorisation request, when the payer refuses or when a request is made to a participant that does not offer Pix Automatico, and puts the details under the rejection part of the closing attribute. Annex IV section 3.1 repeats the journey 1 limit, says QR code journeys return no refusal message, and its state diagram draws no arrow out of the rejected state; the statement that a new recurrence is created afterwards is marked as an inference in the record and is not in the manual."
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "uid": "pix:rule.automatico-cancelling-one-scheduled-payment",
+  "id": "rule.automatico-cancelling-one-scheduled-payment",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: calling off one scheduled payment",
+  "statement": "A single scheduled collection can be stopped without touching the authorisation. The payer's bank must cancel it when its customer asks by 23:59 on the day before the settlement date, or when the payee's bank asks by 22:00 on that day before. After those cut-offs the payment runs. On the business's side a recurring charge can be cancelled only up to the day before its first settlement attempt; after that it can only expire. A business that needs to correct a charge cancels it and issues a new one with a new transaction identifier, inside the permitted scheduling window.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "22:00",
+        "23:59"
+      ],
+      "timezone": "America/Sao_Paulo",
+      "on": "calendar_day",
+      "actor": "pix:role.payer-psp",
+      "text": "on the day before the settlement date: 22:00 for a request from the payee's bank, 23:59 for the payer's own request"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "art. 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+      "section": "chapter 15 items 32 and 34"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "Annex IV section 4.3.2"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.receiver-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:rule.messages-pix-automatico-instruction-messages"
+    }
+  ],
+  "basis": {
+    "sources": "IN BCB n. 513/2024 art. 8, the Requisitos Minimos 7.3 chapter 15 items 32 and 34, and the Manual de Padroes para Iniciacao do Pix 2.10.0 Annex IV section 4.3.2, read 2026-09-22. The camt.055 and camt.029 that carry the cancellation are held by pix:rule.messages-pix-automatico-instruction-messages.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024, and IN BCB n. 513/2024 art. 17 II puts the Pix Automatico procedures in force on 2025-06-16, which is used here as the date the product's rules began to bind.",
+    "source_edition": "Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place; Requisitos Minimos para a Experiencia do Usuario version 7.3 of December 2025; its cover announces version 7.4 in force from 2027-03-01; Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read art. 8 of Instrucao Normativa BCB 513 in the text served on 2026-10-19. Supports the first three sentences of the record: a single scheduled payment can be called off without ending the authorisation; the payer's bank must cancel it when its customer asks by 23:59 on the day before the settlement date or when the payee's bank asks by 22:00 on that day before; and the cut-offs are the limits of that duty. The article names no time zone, so the typed America/Sao_Paulo zone is not covered by this source."
+      },
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read Annex IV sections 3.3.6 and 4.3.2 of the Manual de Padroes para Iniciacao do Pix 2.10.0 on 2026-10-19. Supports the business-side half of the record: the business can cancel a recurring charge only up to the day before its first settlement attempt and not after that, even while retries are open, so a charge past that point can only expire; and correcting a charge means cancelling it and issuing a new one with a new transaction identifier, inside the permitted scheduling window."
+      },
+      {
+        "source": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read chapter 15 of the Requisitos Minimos 7.3 on 2026-10-19, the scheduled-payments items. Supports the payer-side cut-off in the record: the payer's app must let the payer list and cancel scheduled Pix Automatico payments, and a cancellation can be made up to 23:59 on the day before the scheduled date."
+      }
+    ]
+  }
+}

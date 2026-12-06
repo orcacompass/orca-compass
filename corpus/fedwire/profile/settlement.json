@@ -1,0 +1,74 @@
+{
+  "uid": "fedwire:settlement",
+  "id": "settlement",
+  "rail": "fedwire",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does a Fedwire payment settle, and in what money?",
+  "statement": "Fedwire settles gross, one order at a time and in real time, in central bank money. A sender's order goes to its Administrative Reserve Bank, and once that bank accepts it the Reserve Banks debit the sender's master account, credit the master account of the receiver the sender named, and send the receiver an Advice of Credit. The standing authority for both entries comes from the sender and the receiver keeping or using accounts at the Reserve Banks. Value is same-day: the business day can begin the evening before, and a later execution or payment date needs a written agreement. The Reserve Banks' own records decide when an order was accepted and paid.",
+  "rules": [
+    "fedwire:rule.settlement-debit-the-sender-credit-the-receiver",
+    "fedwire:rule.settlement-gross-real-time-in-central-bank-money",
+    "fedwire:rule.settlement-administrative-reserve-bank-is-the-counterparty",
+    "fedwire:rule.settlement-orders-are-for-same-day-value",
+    "fedwire:rule.settlement-the-reserve-banks-records-decide-timing",
+    "fedwire:rule.settlement-fedpayments-manager-delivery-caps-acceptance-time",
+    "fedwire:rule.settlement-advice-of-credit-tells-the-receiver-it-was-paid"
+  ],
+  "exceptions": [
+    "In a declared Protracted Outage, orders are Critical Payment Orders handled by hand and payment occurs on oral confirmation, not on an account entry (Operating Circular 6 Appendix B sections 4.4, 5.1 and 5.2).",
+    "Settlement between two Reserve Banks is not covered by Regulation J's rule on payment to a receiving bank and is done by other means (Regulation J commentary to section 210.31(a)(2)).",
+    "A participant that cannot send electronically may use the Import Contingency Feature, whose orders are Offline Messages processed under Reserve Bank procedures (Operating Circular 6 sections 8.3.1 and 8.3.2); the disclosure names a FedPayments Manager Funds Contingency Service that the circular does not (disclosure printed page 5).",
+    "A participant that takes delivery in FedPayments Manager is treated as receiving a message when it is made available there, and acceptance comes no later than delivery of the Advice of Credit (Operating Circular 6 Appendix D sections 4.1 and 4.2)."
+  ],
+  "applies_to": "US dollar payment orders and related messages sent through the Fedwire Funds Service among funds participants, settled on Reserve Bank master accounts; not FedNow (Regulation J subpart C, Operating Circular 8), FedACH (Operating Circular 4), CHIPS, the Fedwire Securities Service (Operating Circular 7) or the National Settlement Service (Operating Circular 12)",
+  "caveat": "This is settlement between banks on Reserve Bank books. What the originator and the beneficiary can claim of their own banks sits in Article 4A, which Orca has not read as such.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:hours"
+    }
+  ],
+  "basis": {
+    "sources": "Operating Circular 6 (effective 2026-01-05) sections 4.2, 4.3, 5.1 to 5.4, 8.2.4, 8.2.6, 8.2.7, 8.4 and 10.2 and Appendices B and D; Regulation J subpart B (eCFR text of 2026-10-01) sections 210.28, 210.29 and 210.30 with the commentary; 2025 Fedwire Funds PFMI Disclosure (2025-12-05) printed pages 6, 12, 51 and 53. All read 2026-10-16. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-01-05",
+    "effective_to": null,
+    "effective_note": "2026-01-05 is the effective date of the Operating Circular 6 edition read; the Regulation J amendments took effect 2022-10-01 (eCFR latest amendment date 2022-10-12) and the disclosure is dated 2025-12-05.",
+    "source_edition": "Operating Circular 6 effective 2026-01-05 (supersedes the 2025-02-18 edition); 12 CFR part 210 subpart B, eCFR text as of 2026-10-01, amendments effective 2022-10-01 (published 2022-06-06; eCFR latest amendment date 2022-10-12, subpart text re-checked 2026-10-17); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05. Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.oc6-2026-01-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Sections 4.2, 4.3, 5.1 to 5.4, 8.2.4, 8.2.6, 8.2.7, 8.3, 8.4 and 10.2 and Appendices B and D read. Support: orders going to the Administrative Reserve Bank, settlement as a debit to the sender's master account and credit to the named receiver's with an Advice of Credit, same-day value with the business day able to begin the evening before, the Reserve Banks' records deciding timing, and the exceptions for a Protracted Outage, the Import Contingency Feature and FedPayments Manager delivery."
+      },
+      {
+        "source": "fedwire:src.reg-j-subpart-b",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Sections 210.28, 210.29 and 210.30 with the commentary read, and the commentary to 210.31(a)(2). Support: the standing authority for the debit and credit, the written-agreement rule for a later execution or payment date, and settlement between Reserve Banks being done by other means."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Printed pages 5, 6, 12, 51 and 53 read. Support: gross real-time settlement in central bank money on Reserve Bank books, and the contingency service the disclosure names that the circular does not. The operator describing its own service, not rule text."
+      }
+    ]
+  }
+}

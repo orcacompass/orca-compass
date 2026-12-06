@@ -1,0 +1,92 @@
+{
+  "uid": "uk-open-banking:exc.consent-rejected",
+  "id": "exc.consent-rejected",
+  "rail": "uk-open-banking",
+  "class": "Exception",
+  "name": "Consent rejected before it could be used",
+  "summary": "A payment or VRP consent fails before the PISP can pay on it. The payer refuses it at the bank, abandons the authorisation, or fails to authenticate; or the bank finds a problem after accepting the request, such as a named debit account that is not the payer's; or, for a single payment at a bank that refuses late orders, the cut-off passes before the payer authorises. The consent's status becomes RJCT, and where the failure happened in the authorisation flow the payer is sent back to the PISP with an error in the redirect.",
+  "money_moves": false,
+  "outcome": "No access token is issued for the consent and no payment can be made on it; the RJCT status cannot change again. The bank should give a reason in the consent's status reason, and may put a code from OBL's status reason list in the redirect's error description. The PISP can only start over with a new consent [Inference].",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-open-banking:role.payer"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "enters",
+      "to": "uk-open-banking:state.vrp-consent-rejected"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.decision-points-the-payer-authorises-a-consent-whole-at-the-bank"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.a-vrp-consent-moves-through-five-statuses"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Errors, Redirect errors; Error Condition; Changes to an Intent's Authorized State"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Error Condition"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "Error Condition; Reject the Payment-Order"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+      "section": "GET Status; Notes on OBDomestic2"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Read/Write Data API Profile v4.0.1 (Redirect errors, Error Condition, Changes to an Intent's Authorized State); VRP API Profile v4.0.1 (Error Condition); Payment Initiation API Profile v4.0.1 (Error Condition, Reject the Payment-Order); Domestic Payment Consents resource page v4.0.1 (status and OBDomestic2 notes). All read 2026-10-25. The PIS profile says the bank must update the status reason; the R/W profile makes the redirect code optional.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: R/W Data API, VRP and PIS profiles and the domestic-payment-consents page, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Redirect errors, Error Condition and Changes to an Intent's Authorized State support RJCT on incomplete authorisation, an error returned on the redirect with an optional status reason code, no further changes, and no authorisation grant on such a consent."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Error Condition supports the redirect error response."
+      },
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Error Condition and Reject the Payment-Order support the status reason update and RJCT with no token when the cut-off has passed."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Status and OBDomestic2 notes support a named debit account not valid for the payer ending in RJCT after authentication. Starting over with a new consent is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

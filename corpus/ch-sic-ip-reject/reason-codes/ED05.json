@@ -1,0 +1,106 @@
+{
+  "uid": "ch-sic-ip-reject:ED05",
+  "id": "ED05",
+  "rail": "ch-sic-ip-reject",
+  "class": "ReasonCode",
+  "name": "SIC IP cancelled: settlement failed",
+  "group": "network",
+  "summary": "The SIC IP service cancels an IP customer payment because settlement could not be completed, and tells the participant with a CNC002 carrying ED05. It can come after the receiving participant has already accepted the payment.",
+  "triggers": [
+    "Settlement in the SIC IP service fails for the payment [IP-pacs.002 v2.4 section 4.3]",
+    "The case can follow a positive feedback: an earlier definition tied ED05 to failure despite a positive IP feedback, and v2.2 widened it to cover several situations (IP-pacs.002 v2.4 change history, versions 1.1 and 2.2)",
+    "Which situations count as failed settlement is not listed publicly; the detail is in the participant-only SIC Handbook [Unverified]"
+  ],
+  "actions": [
+    "Sending participant: treat the payment as not executed, free any reserved amount, and tell the payer at once (SNB-R 2025 ch. 6 footnote 16) [Inference]",
+    "Receiving participant: a positive feedback confirms the funds were made available to the payee (IP-pacs.002 v2.4 section 3.1.3), so after ED05 it must deal with a credit given without settlement under its own terms [Inference: whether the receiving participant also gets the CNC002, and how the credit is reversed, is not in the public guidelines]",
+    "Both participants: reconcile against the IP Execution Confirmation (EXC002); a payment with ED05 has none [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The cancelled payment stays cancelled and cannot be revived. A new IP customer payment, with a new transaction reference, may be sent later, or the transfer can go through the SIC RTGS service instead [Inference]. The public guidelines set no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SIC IP service: the IP Cancellation Information (pacs.002 of type CNC002, status CANC) that the service itself sends when it cancels an IP customer payment (pacs.008)."
+  },
+  "caveat": "The SNB says IP payments settle only if the sending participant's IP settlement account has enough cover (SNB-R 2025 ch. 6); whether lack of cover is one of the ED05 cases is not stated [Unverified]. ED05 in Pix and SEPA is a different scheme's code with its own meaning.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.cancel-for-failed-settlement-ed05"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.sic-ip-service-with-the-sic-iid-of-sic-ltd",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.cancellation-for-failed-settlement-ed05",
+      "evidence": [
+        {
+          "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+          "section": "IP Status Report (pacs.002) v2.4, sections 3.1.6 and 4.3"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:TM01"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:AB09"
+    }
+  ],
+  "basis": {
+    "sources": "IP-pacs.002 v2.4 (2026-02-27, valid from 2026-11-13) sections 3.1.3, 3.1.6 and 4.3 (elements TxSts, StsRsnInf/Orgtr/Id, Rsn/Cd for CNC002) and change history for versions 1.1 and 2.2; IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21), same sections; IP-pacs.008 v2.3 (2026-02-27) element AccptncDtTm; IP-pacs.028 v2.3 (2025-02-28) section 3.1.1; SNB Report on the SIC System and Disclosure Report 2025 ch. 6 and footnote 16.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Since IP-pacs.002 v2.0 (first production edition)",
+    "effective_to": null,
+    "effective_note": "The code is a CNC002 reason in IP-pacs.002 v2.3, in force since 2025-11-21 with SIC platform release 5.2, and unchanged in v2.4, valid from 2026-11-13 with release 5.3. The v1.1 change history (2022-05-20) already revises its definition, so it predates the first production edition. SIX plans to move all SIC IP messages to ISO 20022 2024/2025 versions in November 2027 (SIC Platform Release Notes 2026, CR2026-SIC-0002) [Speculation whether this code changes].",
+    "source_edition": "IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21) and v2.4 (2026-02-27, valid from 2026-11-13)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "IP Status Report guide v2.4 (27 Feb 2026, valid from 2026-11-13). Section 4.3, Reason code rule for the cancellation notice: ED05 is the code the service itself uses when it cancels because settlement failed, with TM01 kept for its hard time-out; section 3.1.6 and the originator rule in 4.3: that notice names SIC Ltd (SIC IID 099990) as originator unless a negative feedback caused the cancellation, which supports the applies-to text. Section 3.1.3: a positive feedback means the payment was accepted and funds provided to the payee, which supports the receiving participant action. Change history: v1.1 revised the ED05 definition (from missing or late positive feedback to failure despite a positive feedback) and v2.2 generalised it because several situations are covered, which supports the second trigger and the summary line that ED05 can follow acceptance; the current table gives no definition of its own. Neither this guide nor the IP customer payments guide v2.3 lists what counts as failed settlement or sets a time for it; operational detail is left to the SIC Handbook (status guide section 3.1)."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "External code sets 2Q2026, JSON v3, the ExternalStatusReason1Code list: ED05 is the generic code for a transaction whose settlement failed. This is consistent with the summary and first trigger. The set is generic across schemes and says nothing about how SIC IP decides that settlement has failed, which the record already marks as unlisted."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.snb-report-on-the-sic-system-and-disclosure-report-2025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Report on the SIC system, chapter 6, IP service passage on page 14 with footnote 16: an instant payment settles only if the sending participant's IP settlement account has enough cover, and the sending bank must tell the payer at once about an unsuccessful payment and, within legal limits, the reason. This supports the first action line and the cover remark in the caveat. The report does not say that lack of cover is one of the ED05 cases, as the record notes, and the freeing of any reserved amount is the record's labelled inference."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "IP Status Report guide v2.3 (28 Feb 2025, valid from 2025-11-21, SIC platform release 5.2): section 4.3 lists ED05 as the service's own cancellation code for failed settlement, and the change history records the v1.1 revision and the v2.2 generalisation of its definition. This supports the effective note: the code is in force with release 5.2 and its definition work predates the first production edition (valid from November 2023). The edition shows the code in force; it does not date its first listing."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-sic-platform-release-notes-2026-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Release Notes 2026 v1.3 of 2026-09-21, section 1.2 with Table 3, and the timeline in section 1.3: release 5.3 goes live on 2026-11-13, and change request CR2026-SIC-0002 upgrades every SIC IP message to the ISO 20022 2024/2025 message versions from November 2027. This supports the currency note's reference to that change request; whether the code changes is not stated, so that point remains the record's labelled speculation."
+      }
+    ]
+  }
+}

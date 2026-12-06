@@ -1,0 +1,99 @@
+{
+  "uid": "ch-sic-ip-reject:TM01",
+  "id": "TM01",
+  "rail": "ch-sic-ip-reject",
+  "class": "ReasonCode",
+  "name": "SIC IP cancelled: hard time-out",
+  "group": "network",
+  "summary": "The SIC IP service itself cancels an IP customer payment because it ran past the service's hard time-out, and tells the participant with a CNC002 carrying TM01. Nothing settles.",
+  "triggers": [
+    "No answer from the receiving participant reached the service before the hard time-out [Inference: SIX names the case only as a hard time-out]",
+    "Where the time limit starts: the acceptance time the sending participant writes into the pacs.008, from which the maximum end-to-end time is counted for every participant involved (IP-pacs.008 v2.3, element AccptncDtTm)"
+  ],
+  "actions": [
+    "Sending participant: treat the payment as not executed, free the reserved amount, and tell the payer at once with the reason (SNB-R 2025 ch. 6 footnote 16) [Inference: freeing the reservation follows from the cancellation]",
+    "Sending participant: a status request (pacs.028) is the tool once the overall execution time is over and no answer of either kind has come; it reaches back only to payments of the current clearing day or the one before (IP-pacs.028 v2.3 section 3.1.1)",
+    "Receiving participant: find out why its feedback was late; whether a late positive feedback has any effect is not stated publicly [Unverified]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The cancelled payment stays cancelled and cannot be revived. A new IP customer payment, with a new transaction reference, may be sent later, or the transfer can go through the SIC RTGS service instead [Inference]. The public guidelines set no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SIC IP service: the IP Cancellation Information (pacs.002 of type CNC002, status CANC) that the service itself sends when it cancels an IP customer payment (pacs.008)."
+  },
+  "caveat": "TM01 is raised by the service, not by a bank. AB05 is the receiving participant reporting its own time-out in a NEG002; TM01 means no usable answer came in time. In SEPA Instant the same letters sit on a different leg, so do not map one scheme's TM01 onto the other.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.cancel-on-hard-time-out-tm01"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.sic-ip-service-with-the-sic-iid-of-sic-ltd",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.cancellation-on-hard-time-out-tm01"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:AB05"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:ED05"
+    }
+  ],
+  "basis": {
+    "sources": "IP-pacs.002 v2.4 (2026-02-27, valid from 2026-11-13) sections 3.1.3, 3.1.6 and 4.3 (elements TxSts, StsRsnInf/Orgtr/Id, Rsn/Cd for CNC002) and change history for version 2.2; IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21), same sections; IP-pacs.008 v2.3 (2026-02-27) element AccptncDtTm; IP-pacs.028 v2.3 (2025-02-28) section 3.1.1; SNB Report on the SIC System and Disclosure Report 2025 ch. 6 and footnote 16. Restated 2026-10-08 under the cite-do-not-reproduce rule: the lines triggers[1] and actions[1] tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record was already draft and stays so.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Since IP-pacs.002 v2.0 (first production edition)",
+    "effective_to": null,
+    "effective_note": "The code is a CNC002 reason in IP-pacs.002 v2.3, in force since 2025-11-21 with SIC platform release 5.2, and unchanged in v2.4, valid from 2026-11-13 with release 5.3. The edition that first listed TM01 has not been established [Unverified]. SIX plans to move all SIC IP messages to ISO 20022 2024/2025 versions in November 2027 (SIC Platform Release Notes 2026, CR2026-SIC-0002) [Speculation whether this code changes].",
+    "source_edition": "IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21) and v2.4 (2026-02-27, valid from 2026-11-13)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "IP Status Report (pacs.002) v2.4 supports the code and its use: the cancellation information (CNC002, status CANC) is created by the SIC IP service, and its reason element carries TM01 for a cancellation by the service because of the hard time-out, ED05 for failed settlement, and the receiving participant's own code when the cancellation follows a negative feedback; the originator is SIC Ltd's SIC IID except in that last case. AB05 is the creditor agent time-out reason inside a negative feedback. IP Customer Payments (pacs.008) v2.3 supports the restated trigger line: the acceptance date time is mandatory, is set by the sending participant, and is the start of the maximum end-to-end execution time that applies to every participant, with a 100 millisecond tolerance against the service's reference time. The code is the same in v2.3 and v2.4, as the effective note says. That the case is a missing usable answer is the record's marked inference."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "IP Status Request (pacs.028) v2.3 section 3.1.1 supports the restated second action: a participant may request the status of an IP customer payment when it has received neither a positive nor a negative confirmation after the overall execution time has expired, and the request works for payments of the current and the previous clearing day, an older one being refused with an error. IP Status Report (pacs.002) v2.3 section 3.1.6 and the reason element support the same code and its use as in the later edition. The in-force status of the code in v2.3 matches the effective note. The first edition that listed TM01 was not established, which the record states; its effective since field reads as if the code dates from the first production edition, a non-blocking mismatch with that note."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.snb-report-on-the-sic-system-and-disclosure-report-2025",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Chapter 6 (IP service) and footnote 16 support the first action: instant payments are in principle settled within ten seconds and a payment that runs over a certain time is cancelled, and on an unsuccessful payment the sending bank informs the customer immediately and, in line with legal requirements, of the reason. That the sender also frees the amount reserved on the payment follows from the report's reserve-then-settle description and is marked as an inference by the record."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.epc-guidance-reason-codes-sct-inst-r-transactions-v7-1",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Version 7.1 of September 2026, read from a saved copy. The entry for TM01 supports the caveat's SEPA Instant sentence: in that scheme the code relates to a time-out between the Beneficiary PSP and its CSM, and the guidance does not allow it in a negative confirmation to the Originator PSP, pointing to AB05 or AB06 instead. So the same four characters sit on a different leg there. This document supports nothing else in the record."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-sic-platform-release-notes-2026-release-5-3",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Version 1.3 of 21 September 2026, section 1.2 supports the effective note's remark that SIX plans to move all ISO 20022 messages of the SIC IP and RTGS services to the 2024/2025 versions from November 2027 under CR2026-SIC-0002, with no day stated. Whether the code changes with that move is the record's own marked speculation."
+      }
+    ]
+  }
+}

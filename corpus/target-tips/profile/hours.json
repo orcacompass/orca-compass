@@ -1,0 +1,69 @@
+{
+  "uid": "target-tips:hours",
+  "id": "hours",
+  "rail": "target-tips",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When can a TIPS payment be made, and how fast must it complete?",
+  "statement": "Always. TIPS accounts operate on every calendar day, around the clock, with no scheduled downtime, so instant payments, recalls and blocks are processed at any hour, weekends and TARGET holidays included. What follows the T2 business day is liquidity: moving funds between a TIPS DCA and other TARGET accounts stops at 18:00 (17:45 for T2S) local time at the ECB's seat, resumes in the evening (from 19:30 for main cash accounts and RTGS DCAs, from 20:00 for the other accounts, Appendix V point 6), and pauses again for T2's maintenance windows and on days T2 is closed, so a participant has to fund its TIPS account ahead of those gaps [Inference]. Speed is measured from the payment's own timestamp: by default TIPS rejects a euro payment that gets no beneficiary answer within 7 seconds (20 for a cross-currency payment), a platform setting the TIPS Operator configures.",
+  "rules": [
+    "target-tips:rule.hours-instant-payments-every-day-every-hour",
+    "target-tips:rule.hours-liquidity-to-and-from-t2-follows-the-target-day",
+    "target-tips:rule.hours-the-time-out-clock"
+  ],
+  "exceptions": [
+    "Payments carry a value date taken from the business date of the RTGS system, which changes shortly after 18:00 when T2 tells TIPS it has closed the day, so a Saturday payment carries the value date of the next TARGET business day [Inference from the value date attribute and the business date the RTGS system sends; no source read gives this example] (TIPS UDFS R2026.NOV sections 1.4.1, 1.4.6 and 1.6.1.3; Guideline (EU) 2022/912 Annex I Appendix V).",
+    "The operating hours may change if business continuity measures are adopted, and the advanced payment and liquidity transfer status queries may have a less strict service level than 24/7 (Guideline (EU) 2022/912 Annex I Appendix V; TIPS UDFS R2026.NOV section 1.2.5).",
+    "The time-out, offset and sweep values are system parameters the TIPS Operator can change (TIPS UDFS R2026.NOV section 1.7.1); the scheme's own execution deadline is held in sepa-sct-inst:hours, and the UDFS does not compare the two."
+  ],
+  "applies_to": "Euro instant payments and liquidity transfers settled on TIPS dedicated cash accounts and TIPS AS technical accounts under the harmonised conditions of Guideline (EU) 2022/912, Annex I, among TARGET participants, the reachable parties they designate and ancillary systems; not Swedish krona or Danish krone settlement on the TIPS platform",
+  "caveat": "The 7 second figure is TIPS's default parameter; the UDFS calls it the time-out window of the SCT Inst scheme but does not set it against the scheme's maximum execution time, which sits in the SCT Inst rulebook (sepa-sct-inst:hours). It covers only the leg between the two banks that TIPS sees, not the customer's whole experience [Inference].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:finality"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Appendix V paragraphs 1 to 6 and the operating table; the Annex III definition of instant payment order. TIPS UDFS R2026.NOV (04/05/2026) sections 1.1, 1.2.5, 1.4.1, 1.4.6, 1.5.1, 1.5.2.1, 1.6.1.1 to 1.6.1.3, 1.7.1 (Table 19) and 2.2.1.1. All read 2026-10-10. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); Guideline (EU) 2022/2250, Article 1, set that date in place of the 21 November 2022 the original act had named. The operating table cited is the one Guideline (EU) 2024/2616 (Annex point 1(c), Article 2(2)) put in place of Appendix V point 6 from 2024-12-01; for TIPS accounts it kept the liquidity times of the 2022 table and changed only wording (start of day approximately 18:45, an added 18:15 row, the optional maintenance window tied to TARGET business days). The UDFS edition cited describes release R2026.NOV, due in production in late November 2026 [Inference: none of the provisions cited here is among the changes its release note lists].",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; TIPS UDFS R2026.NOV (04/05/2026). Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Appendix V points 2 to 6 support TIPS accounts running on every day while other accounts stop at weekends and closing days, instant payment processing in every phase of the TIPS DCA column, the liquidity transfer stops and restarts, and that business continuity measures can change the hours. The Annex III entry for instant payment order supports execution at any hour of any day. Article 25(2) and (3) support the effective date. The fact says liquidity restarts from 19:30, which is the main cash account and RTGS DCA time, with other accounts following at 20:00 as the Rule records."
+      },
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Section 1.1 and 1.5.1 support round-the-clock processing without scheduled downtime. Section 1.2.5 supports that every on-screen function is available at all hours except the two advanced status queries. Sections 1.6.1.1 to 1.6.1.3 support the liquidity transfer checks against the RTGS system status and the change of business date, and section 1.4.1 the value date taken from the RTGS system. Table 19 in section 1.7.1 and section 2.2.1.1 support the 7,000 and 20,000 millisecond defaults, measured from the payment's own timestamp, and the operator's control of them. The UDFS gives no comparison with the scheme's execution deadline, as the record says."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2024-2616",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Annex point 1(c) puts in place the Appendix V operating table the fact cites and Article 2(2) applies it from 1 December 2024. A row by row comparison of its TIPS DCA column with the first-adopted table of the original act shows the same liquidity transfer cut-offs and restarts, with only wording changes in the TIPS column as the fact's note describes."
+      }
+    ]
+  }
+}

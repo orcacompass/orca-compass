@@ -1,0 +1,107 @@
+{
+  "uid": "sepa-sdd-b2b:AC13",
+  "id": "AC13",
+  "rail": "sepa-sdd-b2b",
+  "class": "ReasonCode",
+  "name": "Debtor account is a consumer account",
+  "group": "account",
+  "summary": "A B2B collection reached an account held by a consumer, or an account type meant only for consumers. SDD B2B is closed to consumer debtors.",
+  "triggers": [
+    "The debtor is a consumer and did not know a B2B mandate is only for non-consumers",
+    "The account type does not accept SDD B2B collections",
+    "The debtor gave the details of the wrong payment account"
+  ],
+  "actions": [
+    "Contact the debtor to clarify and agree another means of payment",
+    "Sign an SDD Core mandate with the debtor and collect under the Core scheme",
+    "Check at onboarding that a B2B debtor is a business, and ask which account it will use [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not present B2B collections to this account again. Move the debtor to an SDD Core mandate or another payment method (EPC173-14 v8.0 section 3)."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD B2B"
+  },
+  "caveat": "The debtor PSP must make sure the debtor is not a consumer before debiting, and that national law lets the debtor opt out of the refund right for authorised payments; some national laws treat micro-enterprises like consumers (EPC222-07 2025 v1.1 sections 2.2, 2.7, 4.6.4 PT-04.09 and 5.8 item 4). If a consumer account is debited in error, the debtor PSP has no scheme right to get the money back, while the debtor keeps its Payment Services Directive rights against the debtor PSP (sections 2.7 and PT-04.09). The guidance bars AG01 for this case. AC13 is used in SDD B2B only. The rulebook lists this reason among those a CSM or the debtor PSP may give for a reject, without saying which of the two uses it (section 4.8.39, AT-R004); the guidance names no sender. In practice the debtor PSP is the likely sender, since only it knows the account type [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.csm-or-debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.reject-before-settlement-on-the-due-date-csm-first",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.4 and 4.6.4 PT-04.06 and PT-04.08, with section 4.8.37 AT-R002"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.return-settled-within-3-inter-psp-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.2, 4.3.2, 4.3.4 and 4.6.4 PT-04.09 and PT-04.10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:AG01"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:MD01"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for AC13 (R-transaction types, use cases, root causes, suggested creditor action); EPC222-07 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC222-07 2025 v1.1 sections 4.2, 4.3.2, 4.3.4, 4.6.4 PT-04.09 and PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+3 Inter-PSP Business Days); EPC222-07 2025 v1.1 sections 2.2 and 2.7 (scheme closed to consumers; no scheme recovery after debiting a consumer in error); EPC222-07 2025 v1.1 section 4.6.4 PT-04.09 and section 5.8 item 4 (debtor PSP must check non-consumer status).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC222-07 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD B2B rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC222-07 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD B2B rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC222-07 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of EPC222-07 version 1.1 and compared word by word with version 1.2; the sections named read the same in both. Section 1.1 and 2.2: only non-consumers have access as payers and a Debtor PSP cannot offer the scheme to a consumer debtor, backing the summary line that SDD B2B is closed to consumer debtors. Section 2.7 and PT-04.09: the Debtor PSP must make sure before debiting that the debtor is not a consumer, has no scheme refund right if a consumer account is debited in error, and the debtor keeps its Payment Services Directive rights against the Debtor PSP. Section 5.8 items 1 and 4: the Debtor PSP must make sure the debtor is not a consumer and may lawfully opt out of the refund right, and some national laws treat micro-enterprises like consumers. Section 4.8.39 AT-R004 with 4.8.37 AT-R002: the consumer account reason is listed for a Reject by the CSM or the Debtor PSP and for a Return by the Debtor PSP, and the rulebook does not say which of the CSM or the Debtor PSP sends the Reject, as the caveat states; the sender inference in the record is its own reading. PT-04.08, PT-04.09 and PT-04.10 with 4.3.4: Reject before Inter-PSP Settlement and Return settled no later than D+3 Inter-PSP Business Days. Does not cover the definition, use cases or the AG01 exclusion, which sit in the EPC guidance on SDD reason codes, EPC173-14."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of EPC173-14 version 8.1, published 30 September 2026, and compared word by word with version 8.0; the AC13 and AG01 entries read the same in both. Section 3 entry for AC13: a Reject and Return code for SDD B2B collections only, matching the code scope in the caveat. The use case is a B2B collection presented to an account whose holder is a consumer or whose account type is designed for consumers only, matching the summary. The root causes (consumer unaware that a B2B mandate is for non-consumers, account type that cannot be debited by B2B collections, wrong account given) match the three triggers. The suggested creditor actions (contact the debtor to clarify and agree another means of payment, conclude an SDD Core mandate) match the first two actions. The AG01 entry carries a note that AG01 is not to be used for a B2B collection to a consumer account and that AC13 applies, matching the caveat. The guidance names no sender for AC13, as the caveat says."
+      }
+    ]
+  }
+}

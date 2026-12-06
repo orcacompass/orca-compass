@@ -1,0 +1,77 @@
+{
+  "uid": "eps-status-reason:120",
+  "id": "120",
+  "rail": "eps-status-reason",
+  "class": "ReasonCode",
+  "name": "Technical error at the bank",
+  "group": "technical",
+  "summary": "A technical fault on the debtor bank's side ended the payment.",
+  "triggers": [
+    "System fault at the debtor bank or its online banking"
+  ],
+  "actions": [
+    "Merchant: offer a new eps payment later or another method"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Later; with NOK nothing was debited."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.not-completed",
+      "evidence": [
+        {
+          "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 6.2.2.8 (eps:StatusReason ReasonCode table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank",
+      "note": "[Inference] The guideline does not say who writes this reason; both the debtor bank, which writes every NOK, and the Scheme Operator could, so both are linked."
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "note": "[Inference] The guideline does not say who writes this reason; both the debtor bank, which writes every NOK, and the Scheme Operator could, so both are linked."
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.expiration-window"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the ReasonCode table in section 6.2.2.8, which ties a StatusReason to a declined payment; the status rules in sections 6.2.2.7, 6.2.2.11 and 7.1. Meaning in Orca's own words. The guideline does not say which party writes each reason or which status each accompanies; those links are Orca's reading and are marked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-status-reason:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 (version 2.7, cover March 2025, PDF unchanged since 2026-09-19). Section 6.2.2.8 supports the meaning of 120 as a technical error on the bank side and its place among reasons for a declined payment. Sections 6.2.2.7, 7.1.7 and 7.1.12 support the record's point that a NOK payment is not executed, so nothing was debited. The guideline does not name the party that writes this reason, which the record's relation notes mark as an inference; retry timing is the record's own guidance and no section addresses it."
+      }
+    ]
+  }
+}

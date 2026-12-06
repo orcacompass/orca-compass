@@ -1,0 +1,69 @@
+{
+  "uid": "ar-transferencias:mandate.debin-recurrente-adhesion",
+  "id": "mandate.debin-recurrente-adhesion",
+  "rail": "ar-transferencias",
+  "class": "Mandate",
+  "name": "Adhesion to recurrent DEBIN for one payee's service",
+  "summary": "The standing authorisation behind recurrent DEBIN: by adhering to a payee's service, the payer lets that payee's DEBIN requests be debited without being asked each time. The payer can withdraw it through the payee or through the provider that received the DEBIN, as it prefers. Each debit under it may be disowned within 30 days, with the money back within 72 business hours and an automatic chargeback. Closest comparator in Orca: the Pix Automatico authorisation, also given once at the payer's own bank, but there each collection is a credit push the payer's bank sends, not a debit the payee requests [Inference].",
+  "form": "The payer asks to adhere each service it wants, either through the payee or at its own bank or payment account provider, giving at least its name and the CBU, CVU or alias to be debited. Adhesion made at its own provider takes effect at once. Adhesion asked through the payee takes effect when the payer expressly authorises it at its own provider, before the first DEBIN from that payee is processed, and the first recurrent DEBIN's notice carries a prominent warning the rules prescribe. The administration module validates each adhesion and withdrawal and records it in its register.",
+  "scope": [
+    "recurring or frequent DEBIN from one payee for one adhered service",
+    "debited without approval of each debit",
+    "never for anything tied to a loan",
+    "each debit disownable within 30 days"
+  ],
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "ar-transferencias:role.cliente-receptor"
+    },
+    {
+      "type": "given_to",
+      "to": "ar-transferencias:role.cliente-ordenante",
+      "note": "In DEBIN the cliente ordenante is the payee requesting the debit (DEBIN TO 2.2)."
+    },
+    {
+      "type": "authorises",
+      "to": "ar-transferencias:txn.debin-recurrente"
+    },
+    {
+      "type": "disputed_via",
+      "to": "ar-transferencias:exc.desconocimiento-debin-recurrente"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.bcra-to-debito-inmediato",
+      "section": "1.1.1, 1.1.3.1, 2.6, 2.7, 3.1, 3.5.1.3"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:mandate.pix-automatico-authorisation"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:txn.pix-automatico"
+    }
+  ],
+  "basis": {
+    "sources": "DEBIN TO 1.1.1, 1.1.3.1, 2.6, 2.7, 3.1 and 3.5.1.3; read in Spanish on 2026-10-25. The Pix comparison rests on the Orca records pix:mandate.pix-automatico-authorisation and pix:txn.pix-automatico, not on a fresh reading of BCB texts.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-09-09",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form for ar-transferencias batch 1, from the documents named in basis, read in Spanish and restated in Orca's own words. The date is the in-force date (vigencia) printed on the newest sheet cited; a sheet carries the date its current wording took effect, so a provision may be older than it.",
+    "source_edition": "Texto ordenado Sistema Nacional de Pagos - Debito inmediato, al 08/09/2025, last communication incorporated A 8321, with erratum C 102082; sheets in force 31/12/2024 (A 8172) or 09/09/2025 (A 8321); PDF of 22 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ar-transferencias:src.bcra-to-debito-inmediato",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ar-transferencias batch 1)",
+        "notes": "DEBIN texto ordenado 1.1.1, 1.1.3.1, 2.6, 2.7, 3.1 and 3.5.1.3 support adhesion per payee service made through the payee or the payer's own provider, the timing of its effect on each route, withdrawal through either route, the administration module recording each adhesion and withdrawal, the loan ban and the 30-day disown right with repayment within 72 business hours and an automatic chargeback. The record holds none of the notice wording. The Pix comparison is marked as an inference resting on Orca's own pix records, and was not checked against Banco Central do Brasil texts."
+      }
+    ]
+  }
+}

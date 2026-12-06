@@ -1,0 +1,151 @@
+{
+  "uid": "target-tips-reject:AM23",
+  "id": "AM23",
+  "rail": "target-tips-reject",
+  "class": "ReasonCode",
+  "name": "Not enough money or headroom, or above the TIPS maximum",
+  "group": "funds",
+  "summary": "TIPS refuses a payment, a positive recall answer or a cross-currency return because the amount cannot be covered. Most often the paying TIPS account lacks the available balance, or the credit memorandum balance the payer settles under has too little headroom left. The same code also answers an amount above the TIPS maximum for the currency, a parameter that is unlimited for the euro by default. The code alone does not say which of these applied. Nothing is reserved or settled.",
+  "triggers": [
+    "The amount exceeds the available balance of the account to be debited, or, where the payer uses a credit memorandum balance, its remaining headroom (UDFS section 4.1, check 000008)",
+    "The amount exceeds the Maximum Amount parameter for the currency (UDFS section 4.1, check 010005; default unlimited for EUR, section 1.7.1, Table 19)",
+    "In a positive recall answer, the returned amount exceeds the Maximum Amount parameter (UDFS section 4.1, check 020001)"
+  ],
+  "actions": [
+    "Originator side, for a payment: fund the TIPS account by a liquidity transfer from T2, or raise the credit memorandum balance limit if it is the holder's own setting, then send a new payment [Inference]",
+    "Account holder whose reachable party hit its CMB: decide whether to raise the limit; the holder sets it (Guideline Annex III, definition of credit memorandum balance)",
+    "Recall assignee, for a positive recall answer: fund the account or adjust the amount, then send a new answer to close the recall case (UDFS section 2.3.1, Table 34)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Once funds or headroom are in place, a new payment can be sent; the refused one settled nothing and reserved nothing [Inference: a payment can be resent as a new order]. Liquidity reaches a TIPS account by liquidity transfer, which depends on T2 being open; TIPS itself settles every hour of every day."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "payments, positive recall answers and cross-currency returns debiting a TIPS DCA or TIPS AS technical account in euro"
+  },
+  "caveat": "Orca's sepa-sct-inst:AM23 records the scheme use, an Originator PSP without enough pre-funded cover at its CSM; on TIPS the code covers the account balance, the CMB headroom and the platform maximum alike. The Guideline separately makes the central bank reject an order the TIPS DCA cannot fund or one above an applicable CMB.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.reject-by-tips",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 000008 and 010005; section 2.2.1, Table 22 steps 2, 7 and 7e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.positive-recall-answer",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 000008 and 020001; section 2.3.1, Table 34 steps 6p, 12p and 12e"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "target-tips:exc.cross-currency-return",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, check 000008; section 2.3.3, Table 36 step 2"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "target-tips:role.responsible-central-bank",
+      "note": "TIPS applies the check and sends the code automatically; the Guideline makes the participant's central bank the party that rejects (Annex I Part I Article 17(2); Part V Article 6(3)(a), (5) and (8))."
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.refused-on-arrival-and-reported-at-once"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.settlement-no-overdraft-on-a-tips-account"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.limits-credit-memorandum-balance-caps-a-reachable-party"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.limits-no-tips-maximum-per-payment"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.one-code-can-stand-for-several-checks",
+      "evidence": [
+        {
+          "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+          "section": "section 4.1, checks 000008, 010005 and 020001"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips-reject:rule.first-failed-check-decides-the-code"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AM23",
+      "note": "Same ISO code in the SCT Inst scheme, used there for missing pre-funded cover at a CSM; on TIPS it covers balance, CMB headroom and the platform maximum. Compare, do not carry the meaning over."
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 4.1, checks 000008 (available balance and CMB headroom), 010005 (Maximum Amount) and 020001 (returned amount against Maximum Amount), each naming AM23; section 4.2.1, row AM23; section 1.7.1, Table 19 (Maximum Amount unlimited for EUR by default); section 2.2.1, Table 22; section 2.3.1, Table 34 (a new recall answer may be sent); section 2.3.3, Table 36. Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part V Article 6(3)(a), 6(5), 6(7) and 6(8) and the Annex III definition of credit memorandum balance. All read 2026-10-10. The name is Orca's label; restated in Orca's own words; no table text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the code; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10 from the UDFS edition describing release R2026.NOV. The R2026.JUN edition, in production on that date, was not read, so whether this code or its checks differ there is [Unverified]. The Guideline provisions cited apply from 2023-03-20.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), sections 1.7.1, 2.2.1, 2.3.1, 2.3.3, 4.1 and 4.2.1; Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips-reject:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 4.1 checks 000008 (available balance and credit memorandum headroom), 010005 (maximum amount) and 020001 (returned amount against the maximum) are the checks naming AM23; section 1.7.1 Table 19 supports the maximum being unlimited for the euro by default; Table 22, Table 34 (a new recall answer may follow a refusal) and Table 36 support the flows; section 4.2.1 lists the code. The SEPA comparison matches Orca own SCT Inst AM23 record, a CSM cover shortfall."
+      },
+      {
+        "source": "target-tips-reject:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Part V Article 6(3)(a) supports rejection for insufficient funds, Article 6(5) and 6(8) rejection above an applicable credit memorandum balance for a payment and a positive recall answer, Article 6(7) rejection of a positive recall answer without funds; the Annex III definition of credit memorandum balance supports the holder setting it; Part I Article 17(2) the central bank rejecting."
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "uid": "us-ach:R23",
+  "id": "R23",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Credit entry refused by receiver",
+  "group": "authorization",
+  "summary": "The receiver told its institution that it will not accept a credit you sent, and the institution sent the credit back. The funds return to you. Nothing is necessarily wrong with the account.",
+  "triggers": [
+    "The amount is not what the receiver requires: below a minimum, not the exact amount due, or an overpayment",
+    "The receiver does not know the originator, or never agreed to receive this credit to this account",
+    "The account is subject to litigation and the receiver will not accept the payment",
+    "The receiver suspects the credit is tied to a scam or to funds it does not want to handle [Inference]"
+  ],
+  "actions": [
+    "Contact the receiver and find out why they refused before sending anything else",
+    "If the amount was the problem, agree the correct amount in writing and send a new entry",
+    "If the receiver does not know you, confirm the account details. A refused credit can mean the account belongs to someone other than your payee [Inference]",
+    "For payouts, check whether the payee's bank details changed recently. A credit refused by an account holder who did not expect it can point to payee record tampering [Inference]",
+    "Reconcile the returned funds so the obligation shows as unpaid, not paid"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the same entry. The receiver has refused it. Send a new credit only after the receiver agrees to accept it and the amount and account are confirmed."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "credit entries, consumer or non-consumer"
+  },
+  "caveat": "The R23 clock runs from when the receiving institution learns of the refusal, not from settlement of the original credit, so an R23 can arrive well after the payment date. Whether any outer limit applies is [Unverified]. R23 applies to credits only, so it feeds none of the return rates, which measure debit returns. [Inference] Nacha's public tax refund guidance (May 2024) asks institutions to avoid R23 and R03 for suspicious tax refund credits and to use R17 instead.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-refused-credit"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R17"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R06"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions and return timeframes (not consulted). CBS Bank, Quick Reference Guide: ACH Return Reason Codes and Time Frames (https://www.cbsbank.com/wp-content/uploads/2025/03/ACH-Return-Reason-Codes.pdf, secondary), for the example refusal reasons and the timeframe running from notice of refusal. Nacha, Reminder: IRS and State Tax Refund Return Opt-In Programs Open 12 Months a Year (https://www.nacha.org/news/reminder-irs-and-state-tax-refund-return-opt-programs-open-12-months-year, May 2024, public_primary), for the R17 preference. Group is authorization because the return rests on the receiver's decision not to accept the credit, not on funds, account status, or data. counts_toward is empty by inference from the rates measuring debit returns.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R23 row on page 3 and the R23 note on page 1. Supports the meaning (a credit the receiver declines is returned by the RDFI), the credit-only and consumer-or-non-consumer scope, the refusal reasons behind triggers one to three (amount floor, exact amount, overpayment, litigation, originator unknown, credit not authorized to the account), and the window: 2 banking days counted from the RDFI's receipt of the receiver's refusal rather than from settlement of the original credit. Silent on any outer limit."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R23 row. Supports the credit-only meaning, consumer or non-consumer scope, and the window running 2 banking days from the RDFI's receipt of the receiver's notice of refusal."
+      },
+      {
+        "source": "us-ach:src.nacha-reminder-irs-and-state-tax-refund-return-opt-in-progra",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the section on proper return reason code usage. Supports the caveat sentence: for suspicious tax refund credits Nacha asks institutions to avoid R23 and R03 where possible and to use R17 through the opt-in programs, because an R03 or R23 return can send the refund out again unflagged."
+      }
+    ]
+  }
+}

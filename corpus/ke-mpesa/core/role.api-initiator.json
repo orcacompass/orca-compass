@@ -1,0 +1,82 @@
+{
+  "uid": "ke-mpesa:role.api-initiator",
+  "id": "role.api-initiator",
+  "rail": "ke-mpesa",
+  "class": "Role",
+  "name": "API initiator (organisation's API operator user)",
+  "summary": "The M-Pesa portal user, created with the API access channel, whose username and encrypted password the organisation puts in every B2C, Reversal, Transaction Status and Business Pay Bill request (B2C Prerequisites 5 to 7; Reversal, Transaction Status and Business Pay Bill request parameters). Each API needs its own role on this user, such as ORG B2C API Initiator for B2C, Org Reversals Initiator for reversals and Transaction Status query ORG API for status queries (B2C How To, API roles). The Business Administrator creates the user and a portal user holding the Set Restricted ORG API PASSWORD role sets its password, after which it becomes active (B2C FAQs 11 and 20). Repeated wrong passwords lock it until the Business Administrator unlocks it (B2C FAQ 13). M-Pesa Express does not use it: that API authenticates with the short code, a passkey and a timestamp (Express request parameters, Password).",
+  "kind": "party",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "Prerequisites 5 to 7; How To, API user creation and API roles; FAQs 11, 13 and 20"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-reversal",
+      "section": "Request Parameter Definition"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-transaction-status",
+      "section": "Request Parameter Definition"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-business-pay-bill",
+      "section": "Request Parameter Definition, Initiator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-express",
+      "section": "Request Parameter Definition, Password"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Prerequisites 5 to 7; How To, API user creation and API roles; FAQs 11, 13 and 20; Daraja Reversals page, Request Parameter Definition; Daraja Transaction Status page, Request Parameter Definition; Daraja Business Pay Bill page, Request Parameter Definition, Initiator; Daraja M-Pesa Express page, Request Parameter Definition, Password, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); Daraja Transaction Status page (undated, unversioned; page text SHA-256 6f06deb84d42ed08fc849d39e44d76bc62c39fd14b7f90c69bcced6d4b649417, the same text first read on 2026-10-24); Daraja Business Pay Bill page (undated, unversioned); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Prerequisites 5 to 7 support the username, encrypted password and certificate points. How To (API user creation and the API roles table) supports the API access channel, one role per API, creation by the Business Administrator and password setting by a user holding the password role. FAQs 11, 13 and 20 support activation after the password is set, locking after repeated failures and unlocking by the Business Administrator."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Request parameters support the initiator name and encrypted credential in a reversal request, and the FAQs support the Org Reversals Initiator role."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-transaction-status",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Request parameters support the initiator name and security credential in a status query."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-business-pay-bill",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Request parameters support the initiator user and the Business Paybill Org API initiator role."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Request parameters support that Express authenticates with the short code, a passkey and a timestamp carried in the password field, not with an API operator user."
+      }
+    ]
+  }
+}

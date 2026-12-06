@@ -1,0 +1,71 @@
+{
+  "uid": "target-tips:recall",
+  "id": "recall",
+  "rail": "target-tips",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a settled TIPS payment be recalled, and who decides?",
+  "statement": "A settled TIPS payment can be asked back but never pulled back. The originator side sends a recall through TIPS, which checks the sender's rights and account and that the beneficiary side can be reached, then passes it on. The decision is the beneficiary side's alone: it refuses, or it agrees by sending money back, the original amount or less. That yes is itself a payment in the other direction; it settles at once if the account it debits has the funds and no block or credit memorandum balance stands in the way, and if TIPS refuses it the beneficiary side may answer again. TIPS sets no deadline on the answer and keeps no record of the recall itself. When no answer comes, the one step the UDFS gives the recalling side is a request for a status update on the recall [Inference: absence; a text search of the UDFS R2026.NOV and the Guideline's consolidated text for status-update and recall provisions, and a reading of UDFS 1.5.2.3, 1.5.2 Table 14 and 2.3.1, found no other step for the recalling side, but no passage says there is none]. For a cross-currency payment a recall reverses only the leg TIPS settled.",
+  "rules": [
+    "target-tips:rule.recall-forwarded-and-answered-by-the-beneficiary-side",
+    "target-tips:rule.recall-tips-carries-the-recall-but-does-not-track-it",
+    "target-tips:rule.recall-a-refused-positive-answer-can-be-sent-again",
+    "target-tips:rule.recall-no-deadline-in-tips-and-the-status-update-request",
+    "target-tips:rule.recall-cross-currency-one-leg-per-recall",
+    "target-tips:rule.recall-r-only-bic-keeps-recalls-working"
+  ],
+  "exceptions": [
+    "The grounds on which a recall may be made, and the time limits for making and answering it, are not set by TIPS; Orca holds the SCT Inst scheme's on sepa-sct-inst:recall (TIPS UDFS R2026.NOV section 1.5.2.3 leaves recall time rules to the participants).",
+    "A BIC that its account holder has set to R-only can no longer send or receive new payments but still takes part in recalls and investigations on its past ones (TIPS UDFS R2026.NOV sections 1.3.2.1 and 1.3.2.2).",
+    "After an outgoing cross-currency payment fails beyond TIPS, the Leg Exit PSP can send the money back by a Return without any recall being made (TIPS UDFS R2026.NOV section 2.3.3); see target-tips:return.",
+    "Ancillary systems recall, and answer recalls, on their TIPS AS technical accounts under parallel terms (Guideline (EU) 2022/912 Annex I Part VII Articles 4 and 5)."
+  ],
+  "applies_to": "Recalls of euro instant payments settled on TIPS dedicated cash accounts and TIPS AS technical accounts under the harmonised conditions of Guideline (EU) 2022/912, Annex I, including one leg of a cross-currency payment; not Swedish krona or Danish krone settlement on the TIPS platform",
+  "caveat": "This is the settlement platform's view between banks. Whether a payer can make its bank recall a payment, and on what grounds, is a scheme and customer-contract question that TIPS does not decide.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:return"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:refund"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Part V Articles 4(1)(b), 6(7), 6(8) and 7; Part VII Articles 4 and 5; Annex III definitions of recall request and positive recall answer. TIPS UDFS R2026.NOV (04/05/2026) sections 1.3.2.1, 1.3.2.2, 1.5.2 (Table 14), 1.5.2.3, 2.3.1 (Table 34), 2.3.2, 2.3.3 and 4.1. All read 2026-10-10. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); it is the earliest date the sources read support. The UDFS edition cited describes release R2026.NOV; the R2026.JUN edition in production on the drafting date was not read, and the R-only setting is listed among the R2026.NOV changes.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; TIPS UDFS R2026.NOV (04/05/2026). Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "V9",
+        "notes": "Sections 1.3.2.1, 1.3.2.2, 1.5.1, 1.5.2.3, 2.3.1 Table 34 and 2.3.2 reread. Supports: recalls are forwarded by TIPS after rights, account and reachability checks; the beneficiary side alone answers, refusing or returning the original amount or less; the returning payment settles only if funds exist and no block or credit memorandum balance stops it, and a refused positive answer can be resubmitted; TIPS enforces no answer deadline and stores nothing about the recall itself; a status update request is the step the document gives a recalling side when no answer comes, with the absence marked as an inference in the record; cross-currency recall reverses one leg; the R-only BIC and ancillary-system exceptions. Does not address customer-level recall grounds, which the record leaves to the scheme."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "V9",
+        "notes": "Read through the Publications Office XHTML of the consolidated text of 15 June 2026. Annex I Part V Articles 4(1)(b), 6(7), 6(8) and 7 support: a TIPS DCA holder may submit a recall request, the payee may answer positively or negatively, a positive answer is checked for funds and for any applicable credit memorandum balance and then settled at once. Part VII Articles 4 and 5 support the ancillary-system parallel. A search of the whole text for status update and recall wording found no further recalling-side step, which backs the marked absence inference. Says nothing on cross-currency legs or answer deadlines."
+      }
+    ]
+  }
+}

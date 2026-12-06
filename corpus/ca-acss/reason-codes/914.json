@@ -1,0 +1,104 @@
+{
+  "uid": "ca-acss:914",
+  "id": "914",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Name does not match the account holder",
+  "group": "account",
+  "summary": "The institution returned the item because the payor or payee name on it does not match the holder of the account it names.",
+  "triggers": [
+    "The payment was addressed to the right account number under someone else's name [Inference]",
+    "A business payee's legal name differs from the name the payor gave [Inference]"
+  ],
+  "actions": [
+    "Confirm the account holder's name and number together before sending again [Inference]",
+    "Do not re-present: only 901 and 908 allow that (Rule F1 s.22)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The rules allow re-presentment only after 901 or 908 (Rule F1 s.22; Rule F4, 'Re-presentment and Rejected Returned ISO Transactions'). [Inference] Once the underlying problem is fixed, a fresh item goes as a new transaction, and for a PAD it still needs a valid agreement and any Pre-notification that agreement requires."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT credits and debits"
+  },
+  "caveat": "In the current Standard 005 Payee Name and Payor Name entries, the processing clearer relies on the account number alone and the name is given for reference. [Inference] So a name check is the receiving institution's own choice, and a mismatched name will often post without any return. The name is not free of rules: a blank one is rejected, and an error correction (record type E or F) may be rejected when its name differs from the original item's.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.institution-the-item-was-addressed-to",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-by-the-receiving-institution-next-business-day",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "Part III, 'Time Limitation for Return'"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:902"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:912"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 paras 5 and 6 and Appendix I (return reason code list, category 900 to 914); Rule F1 Part III, 'Time Limitation for Return' and 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee', and s.22 on re-presentment; Rule F4 Part III, same headings; Rule H1 s.22(a) and (c). Payments Canada PDFs read 2026-09-18. Standard 005 Section D, Payee Name and Payor Name entries (as amended in force 2024-07-22), read again 2026-10-11 (F47). Standard 005 amendment list item 9 (effective 2008-08-18) first made the name field informational; the caveat now rests on the current entries, not on that item. Edited 2026-10-11 (F47): the caveat is restated, so the record returns to draft; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v23-2026-10-11",
+        "notes": "Read Standard 007 with amendment 10, paragraphs 5 and 6 and Appendix I. Supports that 914 is a return reason code named for an incorrect payor or payee name, in the 900 to 914 category for items the institution dishonours. Does not address the return window."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v23-2026-10-11",
+        "notes": "Read Rule F1 as amended in force 2026-07-27, Parts II and III. Supports the general return window of the Business Day after receipt by the first unit able to act, the duty to use a Standard 007 return reason code for a dishonoured item, and the re-presentment limit: the only re-presentment provision names debits returned as 901 or 908, once, within 30 calendar days (section 22). A rejected transaction, as opposed to a return, may only go again as a new transaction. Does not address how a name mismatch is judged; that rests on Standard 005."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v23-2026-10-11",
+        "notes": "Read Section D Appendix 1 Payee Name and Payor Name entries as amended in force 2024-07-22 and the Payee and Payor Account Number entries. Supports the caveat: the processing clearer relies on the account number alone for posting, the name is held for reference, a blank name is rejected, and an error correction of record type E or F may be rejected when its name differs from the original item. Does not address the return window, nor how often a mismatched name posts, which the record marks as inference."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v23-2026-10-11",
+        "notes": "Read Rule H1 as amended in force 2026-07-27, section 22. Supports that a dishonoured PAD is returned by the Business Day after receipt by the first unit able to act, and that a dishonoured PAD may be re-presented only as Rule F1 or F4 allows, for the same amount as the original. Does not address name matching."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f4",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v23-2026-10-11",
+        "notes": "Read Rule F4 as amended in force 2026-07-27, the re-presentment section for ISO transactions. Supports the retry guidance for ISO format items: only debits returned as 901 or 908 may be re-presented, once, within 30 calendar days. Does not address name matching."
+      }
+    ]
+  }
+}

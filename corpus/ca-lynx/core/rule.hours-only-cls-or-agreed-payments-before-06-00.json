@@ -1,0 +1,89 @@
+{
+  "uid": "ca-lynx:rule.hours-only-cls-or-agreed-payments-before-06-00",
+  "id": "rule.hours-only-cls-or-agreed-payments-before-06-00",
+  "rail": "ca-lynx",
+  "class": "Rule",
+  "name": "Before 06:00 only CLS-related or bilaterally agreed payments may be sent",
+  "statement": "Settlement Window 1 opens at 00:30, but between 00:30 and 06:00 Eastern Time a participant may send only payments related to CLS or other payments it has agreed bilaterally with the receiving participant. Participants that do not process from 00:30 have until 08:00 to come online.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "00:30",
+        "06:00"
+      ],
+      "timezone": "America/Toronto",
+      "on": "business_day",
+      "text": "00:30 to 06:00 Eastern Time: CLS-related or bilaterally agreed payments only"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-6-payment-transmission",
+      "section": "s.3(c)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+      "section": "s.13(a)"
+    },
+    {
+      "type": "binds",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.fi-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-lynx:txn.cover-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Lynx Rule 6 s.3(c); Lynx Rule 8 s.13(a), read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Lynx Rule 6, Payment Transmission, implemented 2021-08-29, four amendments, the last effective 2025-11-24; Lynx Rule 8, Management of Settlement Mechanisms, implemented 2021-08-29, three amendments, the last effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-rule-6-payment-transmission",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 3(c) supports the restriction between 00:30 and 06:00 to CLS-related payments and bilaterally agreed non-CLS payments. Edition 2025, four amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-8-management-of-settlement-mechanisms",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 13(a) supports the 00:30 online deadline for a participant processing from then and the 08:00 outer limit for one that is not. Edition 2025, three amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-2-general",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 2 supports Settlement Window 1 opening at 00:30 on the operating schedule. The Eastern Time reading rests on the Rule 1 interpretation clause on times, not on this Rule. Edition 2025, five amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-1-interpretation",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 4 supports reading all clock times in the Lynx rules as Eastern Time, standard or daylight according to the time in Ottawa. Edition 2025, seven amendments, latest effective 2025-11-24."
+      }
+    ]
+  }
+}

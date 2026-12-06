@@ -1,0 +1,65 @@
+{
+  "uid": "ca-rtr:exc.exchange-reject",
+  "id": "exc.exchange-reject",
+  "rail": "ca-rtr",
+  "class": "Exception",
+  "name": "Rejected by the RTR Exchange on validation",
+  "summary": "The RTR Exchange refuses an RTR payment message that fails its checks: an obligation over $100,000 or not in Canadian dollars, a UETR already carried by another message sent to the Exchange within the previous 90 calendar days, or a message that is not built to the RTR ISO 20022 specifications and the Exchange API or lacks required content. The By-law also makes acceptance depend on neither participant being suspended or under an emergency direction [Inference: such a message is refused too, though Rule 6 s.3 does not list that test]. A message sent to a settlement-only direct settlement participant during its approved period is also rejected, as an error. The Exchange's own error codes for these checks are not in the By-law or the RTR Rules.",
+  "money_moves": false,
+  "outcome": "The message is not accepted, so no settlement instructions are generated and nothing is reserved or settled [Inference: By-law s.32 generates instructions only after acceptance].",
+  "relations": [
+    {
+      "type": "decided_by",
+      "to": "ca-rtr:role.rtr-exchange"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+      "section": "ss.3 to 9"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+      "section": "s.31"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-15-settlement-only-direct-settlement-participant",
+      "section": "ss.24 and 25"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 ss.3 to 9, By-law No. 10 ss.31 and 32 and RTR Rule 15 ss.24 and 25, read 2026-10-10. Restated in Orca's words and order. Rule 6 s.3 also lists s.8 (response times for non-financial messages) among the tests; how the Exchange applies it to a payment message is not stated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24; RTR Rule 15, Settlement-Only Direct Settlement Participant, implemented 2026-08-24, amendments list blank (TBD)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Sections 3 to 9 support the validation list: s.4 format to the ISO 20022 specifications and API, s.5 required content, s.6 Canadian dollars only, s.7 $100,000 limit, s.9(b) 90 calendar day UETR duplicate rejection. Section 3 also lists s.8 among the tests and nothing says how it applies to a payment message, matching the basis."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Section 31 makes acceptance depend on no suspension and no s.48(b) direction (the marked inference that such messages are refused too); s.32 generates instructions only after acceptance, supporting the marked outcome inference."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-15-settlement-only-direct-settlement-participant",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Sections 24 and 25 set an approved settlement-only direct participant inactive in the Exchange and reject messages sent to it as an error. No Exchange error codes appear in the By-law or Rules read."
+      }
+    ]
+  }
+}

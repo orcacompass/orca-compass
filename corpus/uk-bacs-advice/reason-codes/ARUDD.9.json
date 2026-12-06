@@ -1,0 +1,157 @@
+{
+  "uid": "uk-bacs-advice:ARUDD.9",
+  "id": "ARUDD.9",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Presentation overdue",
+  "group": "administrative",
+  "summary": "The collection was presented later than the scheme allows after the date the payer was told: more than three working days after it. Access also says a re-presentation made more than one month after the first processing day falls in the same code; Acquired does not mention re-presentation.",
+  "triggers": [
+    "The collection date was more than three working days after the notified date",
+    "A re-presentation came more than a month after the original [one family only]"
+  ],
+  "actions": [
+    "Service user: collect the ARUDD report and act on it at once; Pay.UK's guide says these reports should be actioned immediately and gives no three working day limit for them.",
+    "Service user: give the payer fresh advance notice before collecting again"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Present again only after new advance notice has been given."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a Direct Debit collection that the paying PSP returned unpaid, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. The three working day tolerance is in Pay.UK's glossary entry for on or immediately after; the one month re-presentation limit is in Pay.UK's Direct Debit introduction (2015 vintage). Which of the two the code applies to is a vendor reading, not a Pay.UK statement.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.returned-unpaid",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "ARUDD reason code 9"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "ARUDD reason code 9"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-arudd-reason-codes",
+          "section": "ARUDD reason code 9"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-arudd",
+          "section": "ARUDD reason code 9"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-codes-guide-2021",
+          "section": "ARUDD reason code 9"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Return of Unpaid Direct Debits; Unpaid Direct Debit reason codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Return of Unpaid Direct Debits; Unpaid Direct Debit reason codes"
+        }
+      ],
+      "note": "[Inference] the Pay.UK glossary entries for ARUDD and unpaid Direct Debit reason codes has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any ARUDD code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unpaid-direct-debit-returns-through-arudd"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.arudd-and-arucs-reports-one-to-two-working-days-after-payment-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.reports-should-be-actioned-immediately"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.collection-on-or-within-three-working-days-of-notified-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unpaid-debit-may-be-re-presented-within-a-month"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.advance-notice-default-ten-working-days"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ARUDD.8"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ARUDD reason codes guide (posted 28 September 2022); Access PaySuite's help centre ARUDD report article; Access PaySuite's 2021 Bacs reporting and codes PDF. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ARUDD reason codes guide (posted 28 September 2022); Access PaySuite's help centre ARUDD report article; Access PaySuite's 2021 Bacs reporting and codes PDF. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The ARUDD table on Acquired's Bacs Reason Codes page lists code 9 with a meaning that matches the record: the collection was presented more than three working days after the date the payer was notified. Its circumstance states the three working day tolerance and its note supports giving further advance notice before collecting again. It does not mention re-presentation, as the record says."
+      },
+      {
+        "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Numeral's Bacs reason codes table lists code 9 under ARUDD with a label that matches the record's meaning (the collection was presented more than three working days after the date the payer was notified). The row gives a label only, so it supports the meaning and group but not the circumstances, handling or retry guidance."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-arudd-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Access PaySuite's ARUDD reason codes guide lists code 9 with a meaning that matches the record: the collection was presented more than three working days after the date the payer was notified. The guide states the same tolerance and adds a re-presentation limb (more than a month after the original processing day), which the record attributes to Access alone and labels as one family only."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-glossary",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The glossary entry for on or immediately after supports the window: a collection is on time if taken on or within three bank working days of the payment date in the advance notice."
+      },
+      {
+        "source": "uk-bacs-advice:src.the-little-bacs-book-version-2-july-2024",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Page 12 of The Little Bacs Book (version 2, July 2024) supports the action line: ARUDD reports should be actioned immediately, and its checklist gives the three working day limit for ADDACS and AWACS advices only, not for ARUDD."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

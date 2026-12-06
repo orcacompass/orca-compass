@@ -1,0 +1,87 @@
+{
+  "uid": "fedwire:return",
+  "id": "return",
+  "rail": "fedwire",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "How does a Fedwire payment come back, and by when?",
+  "statement": "A payment comes back by a payment return (pacs.004), a value message the receiving participant sends as a payment of its own. It takes the cutoff of the payment it returns and carries that payment's local instrument code. For an original exchanged in the legacy FAIM format the guide fills the return's references to it from the old tags (IMAD, message name, creation time, UETR); how a return refers to an original sent in ISO 20022 is not shown in the guide pages read [Unverified]. The documents read give no deadline for returning, no duty to return and no list of return reasons: Operating Circular 6 and Regulation J, read in full, are silent, and Article 4A and the usage guidelines were not read. An optional Originator element can say who assigned a reason. The probable vocabulary is the ISO 20022 external return reason codes [Inference]; Orca drafts no Fedwire ReasonCode records.",
+  "rules": [
+    "fedwire:rule.return-a-payment-return-is-a-value-message",
+    "fedwire:rule.return-no-deadline-duty-or-reason-list-in-the-documents-read",
+    "fedwire:rule.return-reason-travels-in-iso-elements-with-an-optional-originator",
+    "fedwire:rule.return-identifies-the-original-payment-by-its-identifiers"
+  ],
+  "exceptions": [
+    "Absence only: nothing in Operating Circular 6, Regulation J subpart B, the disclosure or the guide as read states a return window, a duty or a reason set; that is a statement about what was read, not about the rule (Operating Circular 6 sections 8.1 to 8.6; Regulation J sections 210.25 to 210.32).",
+    "In a Protracted Outage only designated participants can send or receive messages, so the ordinary return message is not open to the others (Operating Circular 6 Appendix B sections 2.1 and 4.2).",
+    "A remittance transfer keeps section 919 cancellation and refund rights even where the sending bank cannot reverse its order (Regulation J commentary to section 210.25(b)(5)).",
+    "How a receiver treats a return request is its own decision and no grounds are stated in anything read (Operating Circular 6 section 8.1.3; guide page 3, footnote 3)."
+  ],
+  "applies_to": "US dollar payment orders and related messages sent through the Fedwire Funds Service among funds participants, settled on Reserve Bank master accounts; not FedNow (Regulation J subpart C, Operating Circular 8), FedACH (Operating Circular 4), CHIPS, the Fedwire Securities Service (Operating Circular 7) or the National Settlement Service (Operating Circular 12)",
+  "caveat": "Low confidence on purpose. The two things a user most often asks about, return timing and return reasons, are the least documented in public text, and this fact says so rather than filling the gap from a vendor page.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:return"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:return"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire ISO 20022 Quick Reference Guide (revised 2025-02-27, read on bankers-bank.com) pages 3, 9, 19 and 30 to 31; 2025 Fedwire Funds PFMI Disclosure (2025-12-05) printed pages 15 to 16; Fedwire operating hours page (live 2026-10-16) processing times table; Operating Circular 6 (effective 2026-01-05) sections 8.1 to 8.6 and Appendix B; Regulation J subpart B (eCFR text of 2026-10-01) sections 210.25 to 210.32. All read 2026-10-16. A rail fact is never above medium while it is a draft.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2025-07-14",
+    "effective_to": null,
+    "effective_note": "2025-07-14 is the date the ISO 20022 message set went live; the guide read is the pre-go-live revision of 2025-02-27.",
+    "source_edition": "Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05; Operating hours page as live on 2026-10-16 (no effective date printed); Operating Circular 6 effective 2026-01-05 (supersedes the 2025-02-18 edition); 12 CFR part 210 subpart B, eCFR text as of 2026-10-01, amendments effective 2022-10-01 (published 2022-06-06; eCFR latest amendment date 2022-10-12, subpart text re-checked 2026-10-17). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, second round)",
+        "notes": "Read 2026-10-17 from the participant bank's copy, revised 2025-02-27, structure only. Pages 3, 8 and 9 support the payment return (pacs.004) as a value message carrying the local instrument code of the payment it returns; page 19 supports the optional Originator element naming who assigned a reason; pages 30 and 31 support the references filled from the legacy tags for an original exchanged in the old format, and show no equivalent table for an original sent in ISO 20022, matching the record's unverified mark. A search of the guide found no return reason list or return deadline."
+      },
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, second round)",
+        "notes": "Live page re-fetched 2026-10-17. The processing times table supports a payment return sharing the cutoff of the kind of payment it returns, with its local instrument code, and the page stating no return deadline or reason set."
+      },
+      {
+        "source": "fedwire:src.oc6-2026-01-05",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, second round)",
+        "notes": "Read 2026-10-17 in the January 2026 edition, whole text searched. Sections 8.1 to 8.6 and Appendix B support the absence of any return deadline, duty to return or return reason list; Appendix B sections 2.1 and 4.2 support only designated participants sending or receiving in a Protracted Outage; section 8.1.3 supports no duty on a participant to answer a nonvalue message."
+      },
+      {
+        "source": "fedwire:src.reg-j-subpart-b",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, second round)",
+        "notes": "Read the eCFR text as of 2026-10-01 re-fetched 2026-10-17, sections and commentary read through. Supports the absence of any return deadline, duty to return or reason list in sections 210.25 to 210.32, and the commentary to 210.25(b)(5) supports a remittance transfer keeping its section 919 cancellation and refund rights even where the sending bank cannot reverse its order."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-17",
+        "checked_by": "Sonnet 5.5 validator (fedwire, second round)",
+        "notes": "Read 2026-10-17, document dated 2025-12-05, whole file searched for return wording. Printed pages 15 and 16 (Table 2) support the payment return having the cutoff of the payment it returns and the return request being a separate nonvalue message; the file states no return deadline, duty or reason list."
+      }
+    ]
+  }
+}

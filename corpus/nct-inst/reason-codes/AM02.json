@@ -1,0 +1,76 @@
+{
+  "uid": "nct-inst:AM02",
+  "id": "AM02",
+  "rail": "nct-inst",
+  "class": "ReasonCode",
+  "name": "Amount above the NCT Inst maximum",
+  "group": "administrative",
+  "summary": "The amount is above the scheme maximum for the currency, or above a higher limit the PSPs agreed between themselves. The maximum differs by Scheme Currency: DKK 500,000 (must reject), SEK 1,000,000 (may reject unless agreed otherwise), NOK none for now.",
+  "triggers": [
+    "The amount exceeds the scheme maximum for its currency and the PSPs have no agreement on a higher one",
+    "The amount exceeds a higher limit that the Originator PSP and the Beneficiary PSP did agree"
+  ],
+  "actions": [
+    "Originator PSP: suggest splitting the payment into amounts under the applicable maximum",
+    "Originator PSP: suggest the non-instant NCT scheme instead"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "As smaller payments under the maximum, or by another instrument. Nothing settled, so nothing is re-presented. The Originator may start a new NCT Inst instruction once the cause is dealt with. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "NCT Inst, in any NPC Scheme Currency"
+  },
+  "caveat": "The maximum sits in NPC014-01 v2.0, a binding supplement that can change outside the rulebook cycle with at least 90 calendar days' notice, or at once in an emergency (sections 3 and 4). DKK is a hard limit every participant must enforce; SEK is a ceiling participants may enforce unless they agreed otherwise; for NOK the document sets no scheme maximum until Bits says otherwise. An Originator PSP may set lower limits for its own customers. The Originator PSP may also refuse an over-limit instruction before it is sent (NPC010-01 2025 v1.1 section 4.6.1 AT-R004). The guidance's option to use NCT assumes NCT is live; in October 2025 the NPC reported no participants yet in the NCT scheme and expected the first in 2027 (NPC presentation to the ECB TIPS Consultative Group, 2025-10-21, slide 6, read 2026-10-18); whether that has changed since is not established.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.csm-or-beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.reject-by-a-csm-or-the-beneficiary-psp"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AM23"
+    }
+  ],
+  "basis": {
+    "sources": "NPC020-01 v3.1 section 3, AM02; NPC014-01 v2.0 sections 2.1 to 2.3, 3 and 4; NPC012-01 2025 v1.1 section 2.2.2 (pacs.002 reject reason codes); NPC010-01 2025 v1.1 sections 4.2.3 B to D (5-second target, 7-second time-out, 9th-second relay, no unilateral reject by the Originator side) and 4.3.2.1 (CT-01.05R, CT-01.06R, CT-01.08R); NPC010-01 2025 v1.1 section 4.6.1 AT-R002 and AT-R004 (who may reject, and the reasons open to each). Caveat reworded 2026-10-18 (fixer): the claim that the NPC reported no NCT participants was marked Unverified; the ECB-hosted NPC presentation of 2025-10-21 (slide 6) was read and supports it as of that date. NPC014-01 v2.0 was re-read the same day and matches the caveat's figures. The record returns to draft until a validator that did not write the wording checks it; its earlier checks are kept. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "NPC010-01 2025 v1.1 and NPC012-01 2025 v1.1 were issued and took effect on 2025-11-21; the 2025 rulebook first took effect on 2025-10-05 as v1.0. NPC020-01 v3.1 was published and took effect on 2026-07-03 as a clarification and correction release. Version 1.2 of the rulebook and the Inter-PSP IG, and version 3.2 of NPC020-01, took effect on 2026-10-09 and change only the unstructured address end date and, in the guidance, the sentence tying it to the rulebook effective 5 October 2025 (version histories; the two guidance texts compared 2026-10-18); this record's wording, written from the earlier editions, is unaffected. The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date.",
+    "source_edition": "NPC020-01 v3.1; NPC010-01 2025 v1.1; NPC012-01 2025 v1.1",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc020-01-nct-inst-reason-codes-v3-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the name, meaning and reject classification, an amount above the scheme or a bilaterally agreed maximum, against NPC020-01 v3.1 section 3, AM02. Confirms the DKK 500,000 must-reject limit, the SEK 1,000,000 may-reject limit unless otherwise agreed, and the absence of a scheme maximum for NOK until Bits says otherwise, against NPC014-01 v2.0 sections 2.1 to 2.3, and the at-least-90-calendar-day or emergency notice period against sections 3 and 4. Confirms the CSM and Beneficiary PSP as inter-PSP senders, and a separate Originator PSP pre-send refusal, against the rulebook reject reason table in section 4.6.1 AT-R004."
+      },
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "V14 (Sonnet 5.5)",
+        "notes": "Read in rulebook version 1.2 (word-compared with 1.1, unchanged on these points): 4.2.3 B and C support the reject window of the deadline row; AT-R004 in 4.6 lists an amount above the maximum authorised for NCT Inst as a reject reason for the Originator PSP, a CSM and the Beneficiary PSP; 2.5 points to the maximum amount paper NPC014-01 version 2.0, whose limits the record cites. Reason code guidance 3.2 row for AM02 is unchanged from 3.1."
+      }
+    ]
+  }
+}

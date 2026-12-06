@@ -1,0 +1,82 @@
+{
+  "uid": "sg-fast:messages",
+  "id": "messages",
+  "rail": "sg-fast",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "How is a FAST or PayNow payment addressed, and what does the payer see?",
+  "statement": "A FAST transfer is addressed by the recipient's account number; the name the payer types is for reference only. PayNow replaces the number with one of four proxies (mobile number, NRIC/FIN, UEN or VPA), or with a PayNow QR code inside SGQR. ABS says the first three are information the bank collected when the account was set up; it does not say that of the VPA. Before confirming, the payer is shown the recipient's name: since 2026-06-06 an individual's registered name appears only in part, while an entity's appears in full. Outcomes reach the payer through its institution's channels, and for protected accounts MAS expects a real-time alert for outgoing payments. Each cross-border link uses the destination system's own proxy. Orca found no interbank message specification for FAST or PayNow in the sources read on 2026-10-25 [Unverified that none is published].",
+  "rules": [
+    "sg-fast:rule.messages-fast-needs-the-account-number",
+    "sg-fast:rule.messages-four-paynow-proxies",
+    "sg-fast:rule.messages-proxies-rest-on-data-the-bank-already-holds",
+    "sg-fast:rule.messages-payer-sees-the-recipient-before-confirming",
+    "sg-fast:rule.messages-retail-payee-names-masked-from-2026-06-06",
+    "sg-fast:rule.messages-transfer-status-and-alerts",
+    "sg-fast:rule.messages-paynow-qr-is-part-of-sgqr",
+    "sg-fast:rule.messages-cross-border-addressing"
+  ],
+  "exceptions": [
+    "On the cross-border links a payee's name is shown with an asterisk replacing letters, a practice that predates the 2026 domestic change (ABS nickname FAQ, Cross-Border q1).",
+    "The account holder of a protected account may ask for fewer alerts than MAS's default, for example only above a chosen amount (EUPG 4.11).",
+    "No FAST or PayNow interbank message format, field list or reason code list was found published on 2026-10-25; the rail's known gaps say why no record states one."
+  ],
+  "applies_to": "FAST and PayNow transfers in Singapore and the three PayNow cross-border links",
+  "caveat": "Older pages still describe the PayNow nickname; it was withdrawn on 2026-06-06. Compare au-npp:messages for PayID, another proxy scheme that shows the payee's name before payment.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "au-npp:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "my-duitnow:messages"
+    }
+  ],
+  "basis": {
+    "sources": "ABS FAST FAQ (23 July 2026), questions 11, 12 and 15; ABS PayNow Fact Sheet (June 2026), pages 1 to 4; ABS nickname release and FAQ (29 April 2026), release paragraphs 1, 4 and 6; FAQ; MAS E-Payments User Protection Guidelines (effective 16 December 2024), paragraphs 4.10, 4.11, 4.17 and 4.18; ABS PayNow page, VPA; PayNow QR; the three linkage sections, read 2026-10-25.  Every detail line is a Rule citing its own sections. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-06",
+    "effective_to": null,
+    "effective_note": "The masked display name took effect on 2026-06-06; other parts are as of the ABS documents of June and July 2026.",
+    "source_edition": "ABS, Fast And Secure Transfers FAQ, updated 23 July 2026 (4 pages, 19 questions); ABS, PayNow Fact Sheet, June 2026 (4 pages); ABS media release with FAQ, PayNow nickname feature to cease from 6 June 2026, 29 April 2026 (8 pages); MAS E-Payments User Protection Guidelines, issued 28 September 2018, effective 16 December 2024 as amended 24 October 2024 (paragraphs 4.21, 6.4, 6.5 and Section 8 from 16 June 2025); copy saved outside the repository on 2026-10-25; ABS PayNow web page, live, media releases listed to 25 June 2026, read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sg-fast:src.abs-fast-faq-2026-07-23",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (sg-fast batch 1 round 2)",
+        "notes": "Answers 11, 12 and 15 support FAST addressing by account number with the typed name for reference only and the outcome shown through the institution's own channels."
+      },
+      {
+        "source": "sg-fast:src.abs-paynow-fact-sheet-2026-06",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (sg-fast batch 1 round 2)",
+        "notes": "Pages 1 to 4 support the four PayNow proxies, the PayNow QR code inside SGQR, the first three proxies being information the bank collected at account set-up (Security point 2, with no such statement about the VPA), the payer verifying the recipient name before confirming, and the status shown in the institution's app."
+      },
+      {
+        "source": "sg-fast:src.abs-paynow-nickname-release-2026-04-29",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (sg-fast batch 1 round 2)",
+        "notes": "Release paragraphs 1, 4 and 6 and the FAQ support the partial display of a retail payee's registered name from 6 June 2026, the full name for entities, and the unchanged asterisk display on cross-border links."
+      },
+      {
+        "source": "sg-fast:src.mas-eupg-2024-12-16",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (sg-fast batch 1 round 2)",
+        "notes": "Paragraphs 4.10 and 4.11 support a real-time alert for outgoing payments from protected accounts and the holder's choice of a lower alert level; paragraphs 4.17 and 4.18 support the on-screen recipient confirmation."
+      },
+      {
+        "source": "sg-fast:src.abs-paynow-page",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (sg-fast batch 1 round 2)",
+        "notes": "The VPA, PayNow QR and linkage sections support the VPA, the QR code and the destination system's own proxy on each cross-border link. The statement that no interbank message specification was found is a dated observation about the sources read, and nothing here contradicts it."
+      }
+    ]
+  }
+}

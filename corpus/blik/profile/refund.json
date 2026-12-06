@@ -1,0 +1,69 @@
+{
+  "uid": "blik:refund",
+  "id": "refund",
+  "rail": "blik",
+  "kind": "rail-fact",
+  "facet": "refund",
+  "name": "How does a merchant refund a BLIK payment?",
+  "statement": "By sending a refund: a separate credit transaction to the user's account through the merchant's acquirer, or through Mastercard for BLIK-C, started in the app or with the original transaction's identifier. Full and partial refunds are possible per processors. Disputes over the goods themselves stay between user and merchant; PSP and the banks answer only for their own processing, and users take complaints to their own bank.",
+  "rules": [
+    "blik:rule.refund-to-user",
+    "blik:rule.disputes-over-goods-outside-scheme",
+    "blik:rule.user-complains-to-own-bank"
+  ],
+  "exceptions": [
+    "A BLIK-C refund joins BLIK clearing only after Mastercard reports it."
+  ],
+  "applies_to": "BLIK in Poland, in PLN: code payments, cash, refunds to the user, contactless BLIK-C, phone transfers and transfer requests, and recurring payments, among PSP's participants",
+  "caveat": "A refund is a new transaction the merchant chooses to make; nothing in the rulebook obliges a merchant to refund.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mastercard:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "blik:return"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook §2, §8.1, §9.9, §12.2 and §29.13; BLIK FAQ; Stripe and Adyen pages; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form from the BLIK rulebook editions approved on 15 April 2026 and PSP's public pages. The rulebook prints no effective date, so when each provision first applied is [Unverified].",
+    "source_edition": "BLIK rulebook single-session and multi-session editions approved 15 April 2026; BLIK FAQ and recurring payments pages; Express Elixir rulebook 1.91; Stripe and Adyen BLIK pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Rulebook text approved 7 July 2026, read in full on 2026-10-19 apart from the personal-data chapter (the URL no longer serves the 15 April 2026 text; the sections cited here are numbered the same). Supports, in the record's order: a refund as its own credit transfer to the user through the merchant acquirer or, for contactless, the Cooperating Scheme, started in the app or with the identifier of the original transaction (section 2, definition of mobile transaction, item c); goods disputes staying between user and merchant with PSP and participants answering for their own performance (8.1, 9.9); a contactless refund joining BLIK clearing only after Mastercard reports it (29.13); and the caveat that no clause obliges a merchant to refund."
+      },
+      {
+        "source": "blik:src.blik-faq",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "FAQ page read on 2026-10-19. Supports users taking complaints to the bank whose app was used, and a contactless purchase being refunded in a shop mostly by tapping the same phone at the terminal."
+      },
+      {
+        "source": "blik:src.stripe-blik",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Stripe page read on 2026-10-19. Supports BLIK refunds being available both in full and in part through Stripe."
+      },
+      {
+        "source": "blik:src.adyen-blik",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Adyen page read on 2026-10-19. Its feature table, read from the page markup, marks refunds, partial refunds and multiple partial refunds as supported for BLIK."
+      }
+    ]
+  }
+}

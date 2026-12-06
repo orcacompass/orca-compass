@@ -1,0 +1,47 @@
+{
+  "uid": "google-pay:rule.payload-verification-steps",
+  "id": "rule.payload-verification-steps",
+  "rail": "google-pay",
+  "class": "Rule",
+  "name": "The steps a merchant runs before it charges the payment method",
+  "statement": "To consume a version 2 payment method token an integrator fetches Google's root signing keys; verifies that the signature of the intermediate signing key is valid under one of the non-expired root signing keys; verifies that the intermediate signing key has not expired; verifies that the payload's signature is valid under that intermediate key; decrypts the payload only after the signature has been verified; verifies that the message has not expired, by checking that the current time is earlier than messageExpiration; and only then uses the payment method in the decrypted contents and charges it. Google strongly recommends its Tink library, which performs the first six steps.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.payment-data-cryptography",
+      "section": "steps for consuming the payload"
+    },
+    {
+      "type": "binds",
+      "to": "google-pay:role.merchant"
+    },
+    {
+      "type": "part_of",
+      "to": "google-pay:exc.payload-rejected"
+    }
+  ],
+  "basis": {
+    "sources": "Payment data cryptography, read in full 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-02-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the rule; the field or behaviour may be older [Unverified].",
+    "source_edition": "Payment data cryptography for merchants, last updated 2026-02-20 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page now shows last updated 2026-10-16), the numbered list of what an integrator does with an ECv2 token and the note after it. Supports in the record's order: the sequence runs fetch Google's root signing keys, check the intermediate key's signature against a non-expired root key, check the intermediate key is unexpired, check the payload signature against that key, decrypt only after the signature passes, check the current time is before messageExpiration, then use and charge the payment method; the page says the Tink sample code covers the first six steps and strongly recommends Tink. The page scopes the guide to protocolVersion ECv2, matching the record's version 2. The record's edition label (last updated 2026-02-20) is out of date; the steps are unchanged."
+      }
+    ]
+  }
+}

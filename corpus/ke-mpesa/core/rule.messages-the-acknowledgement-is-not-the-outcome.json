@@ -1,0 +1,121 @@
+{
+  "uid": "ke-mpesa:rule.messages-the-acknowledgement-is-not-the-outcome",
+  "id": "rule.messages-the-acknowledgement-is-not-the-outcome",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "On the result-URL APIs, ResponseCode 0 only accepts the request; the callback's ResultCode is the outcome",
+  "statement": "Four Daraja payment APIs, B2C, Business Pay Bill, M-Pesa Express and Reversal, answer twice. The immediate response carries a ResponseCode, where 0 means M-Pesa accepted the request for processing and nothing more; the outcome arrives later at the organisation's callback or result URL with a ResultCode, where 0 means the transaction succeeded and any other value means it failed (B2C FAQ 4 and parameter tables; Business Pay Bill response and result parameters; Express response and callback parameters; Reversal FAQ). The callback also carries a ResultType, 0 for completed and 1 for waiting for further messages (Transaction Status result parameters). An integrator who reads ResponseCode 0 as a completed payment on these APIs is wrong. Two other APIs do not follow the pattern and must not be read through it. M-Pesa Ratiba answers with an HTTP style responseCode (200 for an accepted request, 401 or 500 otherwise), and its callback samples report the order's outcome in a responseCode of their own (0 when the order is created, 1037 in the failure sample), while its parameter tables also describe a ResultCode pair inside the response data; the page does not reconcile the samples with the tables, so the two-step ResponseCode and ResultCode reading cannot be assumed for it (Ratiba response and callback parameters). C2B reports each customer payment by posting to the organisation's confirmation URL once M-Pesa completes it, and its ResponseCode only answers a Register URL or simulate request; the ResultCode in C2B is the answer the organisation sends back to reject or accept a payment at validation (C2B response parameters and Response Codes). When a callback never arrives, the Transaction Status API is the way to find the outcome (ke-mpesa:rule.messages-a-status-query-settles-a-missing-callback).",
+  "rests_on": "guidance",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "Response Parameter Definition; Results Parameter Definition; FAQ 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-express",
+      "section": "Response and Callback Parameter Definitions"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-reversal",
+      "section": "FAQs, how to determine success"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-transaction-status",
+      "section": "Results Parameter Definition, ResultType"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-business-pay-bill",
+      "section": "Response Parameter Definition; Successful and Unsuccessful Result Body"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-ratiba",
+      "section": "Response Parameter Definition; Callback Payload; Unsuccessful Callback Payload"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-c2b",
+      "section": "Response Parameter Definition; Callback Payload; Response Codes"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.mpesa-express-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-pay-bill"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Response Parameter Definition; Results Parameter Definition; FAQ 4; Daraja Business Pay Bill page, Response Parameter Definition; Successful and Unsuccessful Result Body; Daraja M-Pesa Express page, Response and Callback Parameter Definitions; Daraja Reversals page, FAQs, how to determine success; Daraja Transaction Status page, Results Parameter Definition, ResultType; Daraja M-Pesa Ratiba page, Response Parameter Definition, Callback Payload and Unsuccessful Callback Payload; Daraja C2B page, Response Parameter Definition, Callback Payload and Response Codes, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); Daraja Transaction Status page (undated, unversioned; page text SHA-256 6f06deb84d42ed08fc849d39e44d76bc62c39fd14b7f90c69bcced6d4b649417, the same text first read on 2026-10-24); Daraja Business Pay Bill page (undated, unversioned; served as ten HTML fragments; SHA-256 of Orca's tag-stripped text 31fdd8e7ecf43410429343b2c5307aedc0611bb29b58df1e375f77b1e7f13250); Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); Daraja Customer To Business (C2B) page (undated, unversioned; page text SHA-256 6d4ef7137a573c787d23d0cd1fe85c3545d46160c4336e11ea220d2dd8c669cc, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The response parameters and sample support an immediate acceptance response with ResponseCode 0, and FAQ 4 supports the result arriving later at the result URL with ResultCode 0 for success. The result parameter table supports any other ResultCode as failure."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-business-pay-bill",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The response body and parameter table support ResponseCode 0 as acceptance of the submission, and the successful and unsuccessful result bodies support the later ResultCode with 0 for success and a failure code such as 2001 otherwise."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The response parameters support ResponseCode 0 as successful submission only, and the callback parameters support ResultCode 0 as success with any other value a failure. The results parameter table supports ResultType 0 as completed and 1 as waiting for further messages."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The response parameters and the FAQ on how to tell a reversal succeeded support an acknowledgement first, the result later at the result URL, and ResultCode 0 as success."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-transaction-status",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The overview supports the status query as the fallback when callbacks are not received, and the results parameter table supports ResultType 0 as completed and 1 as waiting for further messages."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The response parameters support an HTTP style responseCode of 200, 401 or 500 on the immediate answer. The callback samples support an outcome carried in a responseCode of 0 on creation and 1037 on failure, and the callback parameter tables describe a ResultCode pair in the response data, so the samples and tables differ as the record says."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-c2b",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 (ke-mpesa round 2, same session fixed and validated)",
+        "notes": "The Overview and How It Works support payments being reported to the confirmation URL after completion, the response parameters support ResponseCode answering only the Register URL and simulate requests, and Response Codes supports ResultCode as the answer the organisation returns at validation, 0 to accept and another value to reject."
+      }
+    ]
+  }
+}

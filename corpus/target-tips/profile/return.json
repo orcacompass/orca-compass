@@ -1,0 +1,69 @@
+{
+  "uid": "target-tips:return",
+  "id": "return",
+  "rail": "target-tips",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can a TIPS payment be returned?",
+  "statement": "Only in one narrow case. An ordinary euro instant payment between two TIPS accounts has no return at the TIPS layer: once settled, it comes back only if the beneficiary side accepts a recall [Inference: no source read says so in terms; the UDFS lists the Return for the cross-currency flow alone]. TIPS's one Return belongs to outgoing cross-currency payments that settled in TIPS but failed in the destination leg. The Leg Exit PSP sends it, TIPS checks the sender, both accounts and duplicates, and then settles it at once without asking the originator side, which is simply told. Before settlement, a payment that cannot go through is rejected rather than returned, and the reserved funds are released.",
+  "rules": [
+    "target-tips:rule.return-only-after-a-failed-cross-currency-far-leg",
+    "target-tips:rule.return-settled-at-once-without-the-receivers-consent",
+    "target-tips:rule.return-returnaccount-is-a-balance-notice",
+    "target-tips:rule.finality-settles-only-on-the-beneficiary-sides-yes"
+  ],
+  "exceptions": [
+    "A message called ReturnAccount is not a return: it is TIPS's balance notice when a floor or ceiling the holder set is crossed (TIPS UDFS R2026.NOV section 2.2.1, Table 22 steps 18p and 19p).",
+    "The Return is defined for the EPC OCT Inst scheme, whose rulebook Orca has not read; the TIPS records describe only how the platform processes it (TIPS UDFS R2026.NOV section 2.3.3).",
+    "The same message type that carries a Return (PaymentReturn) also carries a positive recall answer, which is a different flow (TIPS UDFS R2026.NOV section 2.3.1).",
+    "Which legal category of cash transfer order a TIPS Return falls under is not stated in the Guideline parts read: Part V Article 4(1) lists instant payment orders, one-leg out orders and positive recall answers, not returns [Unverified]."
+  ],
+  "applies_to": "Euro instant payments settled on TIPS dedicated cash accounts and TIPS AS technical accounts under the harmonised conditions of Guideline (EU) 2022/912, Annex I, and the TIPS leg of outgoing cross-currency (OCT Inst) payments; not Swedish krona or Danish krone settlement on the TIPS platform",
+  "caveat": "Orca holds no list of return reasons for TIPS: neither code list in UDFS section 4.2 is one, and the OCT Inst rulebook was not read. A rejected payment before settlement is a reject, held in target-tips-reject.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:refund"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV (04/05/2026) sections 1.5.2 (Table 14), 1.5.2.1, 1.5.2.3, 2.2.1 (Table 22), 2.3.1 and 2.3.3 (Table 36), and 4.1 check 020003. Guideline (EU) 2022/912 (ECB/2022/8), consolidated text of 15 June 2026: Annex I Part V Articles 4(1), 6(3) and 7a. All read 2026-10-10. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the Return; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition cited describes release R2026.NOV; the R2026.JUN edition in production on that date was not read. How the Guideline classes one-leg out payments, and from when, is held on target-tips:txn.cross-currency-instant-payment.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Section 1.5.2 Table 14 and section 1.5.2.3 support the Return being a Leg Exit PSP message that refunds the originator side after an outgoing cross-currency payment settled in the source leg and failed in the destination leg, tied to the OCT Inst model only. Section 2.3.3 and Table 36 support the checks on sender, accounts and duplicates, immediate settlement without confirmation from the receiving side, and forwarding to the originator side. Section 1.5.2.1 and Table 22 support a rejected payment releasing its reservation. Table 22 steps 18p and 19p and section 2.3.3 support the ReturnAccount exception, and section 2.3.1 the same message type also carrying a positive recall answer. Section 4.2 supports that neither code list is a list of return reasons. The ordinary euro payment coming back only through an accepted recall is the marked inference."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Part V Article 4(1) lists instant payment orders, one-leg out orders, positive recall answers and liquidity transfers on a TIPS DCA and names no return, matching the unverified marker on how a Return is classed; Article 6(3) supports reserve and release for a payment that cannot go through; Article 7a supports the floor and ceiling settings behind ReturnAccount."
+      }
+    ]
+  }
+}

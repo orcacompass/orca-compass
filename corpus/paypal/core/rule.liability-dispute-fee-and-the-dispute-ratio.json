@@ -1,0 +1,52 @@
+{
+  "uid": "paypal:rule.liability-dispute-fee-and-the-dispute-ratio",
+  "id": "rule.liability-dispute-fee-and-the-dispute-ratio",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "Dispute fee and the dispute ratio",
+  "statement": "Fee amounts are on PayPal's fee pages, which Orca has not read; the agreement itself sets when a dispute fee applies and at which rate. It applies to payments made through a buyer's PayPal account or PayPal Guest Checkout, is taken after the case is decided, and is owed whether the buyer went to PayPal, to the card issuer or to the bank. The rate is High Volume if, over the three calendar months before, the seller had more than 100 sales and a dispute ratio of 1.5 percent or more, and Standard if not. Only Item Not Received and Significantly Not as Described cases count towards that ratio, from all three routes; unauthorised claims do not. No Standard fee is charged on, among others, inquiries never escalated, cases the seller settles with the buyer directly, unauthorised claims brought to PayPal, and cases the seller wins.",
+  "rests_on": "rule",
+  "facet": "liability",
+  "parameters": {
+    "limit": {
+      "rate": 1.5,
+      "unit": "percent",
+      "measured_over": "the previous three calendar months",
+      "kind": "threshold",
+      "text": "a dispute ratio of 1.5 percent or more"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-user-agreement-us-2026-09-14",
+      "section": "Dispute fees"
+    },
+    {
+      "type": "binds",
+      "to": "paypal:role.seller"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of paypal:liability by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to PayPal User Agreement (US), 2026-09-14, Dispute fees. Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: typed parameters and the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Split out of paypal:liability by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "PayPal User Agreement (US) 2026-09-14; Seller Protection (US) 2026-01-26; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Dispute fees supports when the fee applies (buyer PayPal account or Guest Checkout payments, taken after the decision, whichever route the buyer uses), the High Volume rate test (ratio of 1.5 percent or more with more than 100 sales over the previous three full calendar months, otherwise Standard), the claims that count toward the ratio, and the cases exempt from the Standard fee. The Rule's statement that fee amounts sit on fee pages is Orca's own scope note and was not tested."
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "uid": "ch-sic:messages",
+  "id": "messages",
+  "rail": "ch-sic",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which messages does the SIC RTGS service use, and on which standard?",
+  "statement": "The SIC RTGS service runs on ISO 20022, using Swiss schemas restricted from the 2019 message versions, and SIX's interbank implementation guidelines for them bind every participant. Customer payments travel as pacs.008, bank and third-party system payments as pacs.009, returns as pacs.004, and every payment message is acknowledged with pacs.002; a set of camt and acmt messages covers return requests, queue management, liquidity and reporting.",
+  "rules": [
+    "ch-sic:rule.messages-binding-guidelines",
+    "ch-sic:rule.messages-payment-messages-and-their-versions",
+    "ch-sic:rule.messages-acknowledgements",
+    "ch-sic:rule.messages-investigations-and-queue-control",
+    "ch-sic:rule.messages-identifying-participants",
+    "ch-sic:rule.messages-access-networks",
+    "ch-sic:rule.messages-character-set-and-formats"
+  ],
+  "exceptions": [
+    "A message that cannot be read at all, or breaks the schema, is rejected with generic SIC error codes (118 and 221) rather than a specific reason (Payment Receipts (pacs.002) v2.3, section 3.2).",
+    "Some messages in the RTGS set, such as camt.027 and camt.087, are used only for SEPA traffic in euroSIC, not in the Swiss franc RTGS service (Base Document v2.5, section 2.5.1 table 4 note).",
+    "All SIC RTGS and SIC IP messages are to move to the ISO 20022 2024/2025 message versions in November 2027 under change request CR2026-SIC-0002 (SIX Interbank Clearing, SIC Platform Release Notes 2026 v1.3, dated 21 September 2026, section 1.2).",
+    "Release 5.3 on 2026-11-13 keeps the same message versions and schemas (Base Document v2.7, 20 May 2026, section 2.6 table 8), but its planned discontinuation of unstructured addresses was withdrawn by SIC circular A27/2026 of 1 September 2026 (Release Notes 2026 v1.3, change history and section 1.1)."
+  ],
+  "applies_to": "ISO 20022 interbank messages exchanged between participants and the SIC RTGS service for Swiss franc payments",
+  "caveat": "The guidelines are the public, binding message layer; the three-digit error codes, test cases and message flow detail beyond what the base document shows are in the participant-only SIC Handbook and on the SIC extranet. SIX reserves copyright in the guidelines; nothing here reproduces their tables.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:messages"
+    }
+  ],
+  "basis": {
+    "sources": "SIX Interbank Clearing Implementation Guidelines release 4.12 (in force from 21 November 2025): Base Document v2.5, sections 2.1, 2.2, 2.5.1, 2.6, 3.2, 3.3, 3.8, 4.3.2, 4.4, 4.5 and 4.7.1; SIC RTGS Payment Receipts (pacs.002) v2.3 sections 3.1, 3.2, 3.5 and 3.6; Cancellation (camt.008) v2.1 section 3.3.1. Release 5.3: Base Document v2.7 section 2.6; SIC Platform Release Notes 2026 v1.3 sections 1.1 and 1.2. SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapter 6 and Disclosure Report principle 22. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail lines Binding guidelines, Access networks and Character set and formats tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence drops from high to medium: a draft at high needs an authoritative source cited by section (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when release 4.12 of the interbank guidelines took effect. Release 5.3 takes effect on 2026-11-13 with the same ISO message versions. A move to the ISO 20022 2024/2025 versions is announced for November 2027; the exact date is not yet published.",
+    "source_edition": "SIX Implementation Guidelines release 4.12 (Base Document v2.5; pacs.002 v2.3; camt.008 v2.1); Base Document v2.7 (release 5.3); SIC Platform Release Notes 2026 v1.3 (dated 2026-09-21); SNB Report on the SIC System and Disclosure Report 2025 (May 2026)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Version 2.5 of 28 February 2025. Sections 2.1 and 2.2 support the Binding guidelines line: the message definitions are binding for all participants, the published Swiss schemas carry their own namespace and derive from the ISO 20022 schemas, and the services use them to check incoming messages. Section 2.5.1 and section 2.6 table 8 support the message set and the versions (pacs.008.001.08, pacs.009.001.08, pacs.004.001.09, pacs.002.001.10, camt.056, camt.029, camt.007, camt.008, camt.048, camt.025), the 2019 ISO base in section 1.4, and the camt.027 and camt.087 note limiting them to euroSIC. Section 4.7.1 supports the payment type codes CSTPMT and CSTRTN. Section 3.2 supports every payment message being answered with a pacs.002, and section 3.3 and 3.8 the return request and modification flows with camt.025 receipts. Section 4.4 supports the permitted characters, the euro sign and the four extra letters, UTF-8 without a byte order mark. Section 4.3.2 supports the UTC or offset time forms with milliseconds. Section 4.5 supports published BICs only and the check of the first eight characters for the three previous instructing agents."
+      },
+      {
+        "source": "ch-sic:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Chapter 6 (communication and messaging standards) and Disclosure Report principle 22 support the Access networks line: a participant chooses between SIX's messaging gateway over the closed Secure Swiss Finance Network and Swift as its standard route; ISO 20022 is the message standard; a web portal serves tasks such as checking settlement account balances and changing a waiting payment's priority; data carriers and the SIX file transfer service are emergency routes into the RTGS service; the SIX Advanced Security Server protects message integrity. The report reads as a choice between the two routes; that each participant uses one of them only is the record's reading."
+      },
+      {
+        "source": "ch-sic:src.six-ig-sic-rtgs-release-4-12",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Payment Receipts (pacs.002) v2.3 sections 3.1, 3.2, 3.5 and 3.6 support the Acknowledgements and Identifying participants lines: all pacs messages are acknowledged with a pacs.002 in both directions, a message that cannot be validated gets generic error code 118 and a schema violation 221, rejections use three-digit SIC error codes taken from the Handbooks, and participants are identified by BIC or a six-digit SIC IID with the clearing system code CHSIC. Cancellation (camt.008) v2.1 section 3.3.1 supports addressing by SIC IID or BIC. Payment Returns (pacs.004) v2.4 section 3.2 supports the CSTRTN return type."
+      },
+      {
+        "source": "ch-sic:src.six-ig-base-document-v2-7",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Version 2.7 of 20 May 2026, valid from 13 November 2026. Section 2.6 table 8 lists the same message versions and schema versions as version 2.5 for the messages the record names, which supports the third exception that release 5.3 keeps the same message versions and schemas."
+      },
+      {
+        "source": "ch-sic:src.six-sic-platform-release-notes-2026-release-5-3",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Version 1.3 of 21 September 2026, release 5.3 valid from 13 November 2026. Section 1.2 supports the second exception: all ISO 20022 messages in the SIC RTGS and SIC IP services are to move to the 2024/2025 message versions as of November 2027 under CR2026-SIC-0002, with no day given. The change history and section 1.1 support the third exception: circular A27/2026 of 1 September 2026 withdrew the planned discontinuation of the unstructured address representation, so CR2026-SIC-0001 does not enter into force with release 5.3."
+      }
+    ]
+  }
+}

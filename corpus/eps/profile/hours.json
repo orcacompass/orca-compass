@@ -1,0 +1,70 @@
+{
+  "uid": "eps:hours",
+  "id": "hours",
+  "rail": "eps",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When can an eps payment be made, and what clocks run on it?",
+  "statement": "The eps documents set no operating hours; the clocks that matter run per payment. The merchant may give an initiation an expiration time from 5 to 60 minutes out, and 60 applies if it sets none; after that the debtor bank may not send OK and must send NOK. Every connection to the Scheme Operator gives up after 20 seconds to connect and 20 seconds without data. The SO rejects an initiation whose creation time is more than 3 minutes off its clock, and a refund request more than 3 hours off. From protocol 2.6 a merchant can ask for a payment's status for 42 days after processing.",
+  "rules": [
+    "eps:rule.expiration-window",
+    "eps:rule.so-timeouts-20-seconds",
+    "eps:rule.initiation-clock-skew-3-minutes",
+    "eps:rule.refund-request-time-3-hours",
+    "eps:rule.status-request-42-days"
+  ],
+  "exceptions": [
+    "The expiration time is checked when the buyer authorises, not when the initiation arrives (IG section 6.3.5).",
+    "Up to protocol 2.5 there is no status request; the confirmation is only pushed to the merchant (Beiblatt section 6.2.1)."
+  ],
+  "applies_to": "eps payments (eps-Überweisung) routed through PSA's Scheme Operator under eps protocol versions 2.4 to 2.7, and eps refunds from protocol 2.6",
+  "caveat": "Operating hours for the Scheme Operator and for each bank's online banking are not stated in the documents read [Unverified]; error 014 shows a bank can be out of reach during maintenance. The transfer itself runs on the SCT or SCT Inst clock.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "eps:refund"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, sections 4.5, 6.3.5, 6.12 and 7.1; Technisches Beiblatt version 1.8, sections 3.1, 5.2, 6.1 and 6.2.1; eps Refundierung version 1.0.1, section 7.1.1; read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published that day. The SEPA layer is dated in the linked sepa-sct and sepa-sct-inst facts.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as the Rules cite them, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 4.5, 4.10, 6.3.5, 6.12 and 7.1 of version 2.7 support the claims in order: no operating hours appear anywhere in the guideline; the expiration time is 5 to 60 minutes with a 60 minute default, checked by the bank at authorisation, and OK is barred afterwards with NOK sent; error 014 shows a bank can be unreachable for maintenance. The 20 second timeouts, the 3 minute and 3 hour clock limits and the 42 day status window are not in this document and rest on the other two sources."
+      },
+      {
+        "source": "eps:src.psa-eservices-technisches-beiblatt-1-8",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 1.8 (November 2025) supports the timing claims: section 3.1 gives the 3 minute initiation clock limit, section 5.2 gives uniform 20 second connection and read timeouts for all services, section 6.1 gives the 5 to 60 minute expiration span, and section 6.2.1 gives the 42 day status request window from protocol 2.6 with no status request up to 2.5."
+      },
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Sections 4.6 and 7.1.1 of version 1.0.1 support the refund clock claim: a refund request whose creation time deviates from the Scheme Operator's server time by more than 3 hours is refused with error 012."
+      }
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "uid": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_RECEIVED",
+  "id": "MERCHANDISE_OR_SERVICE_NOT_RECEIVED",
+  "rail": "paypal-dispute",
+  "class": "ReasonCode",
+  "name": "Merchandise or service not received",
+  "group": "consumer-dispute",
+  "summary": "The buyer says the goods or service paid for never arrived. Filed with PayPal (channel INTERNAL) this is an Item Not Received case under PayPal's buyer protection program: it starts as an inquiry between buyer and seller, can be escalated to a claim, and PayPal decides it. The same value also labels a chargeback or bank reversal the buyer took to the card issuer or bank (channel EXTERNAL), which the issuer or bank decides under its own rules; PayPal only relays evidence. It is the one buyer claim type, with Unauthorized Transaction, that Seller Protection can cover.",
+  "triggers": [
+    "No delivery of a physical item the buyer paid for from their PayPal account, or no performance of a paid service",
+    "Seller cannot show tracking with a delivered status at the address on the transaction",
+    "Buyer asked the card issuer to charge back a card-funded PayPal payment for non-receipt (arrives as EXTERNAL)"
+  ],
+  "actions": [
+    "Check dispute_channel first: INTERNAL follows PayPal's rules and deadlines, EXTERNAL follows the card network's for a chargeback [Unverified for a bank reversal: no source read states whose rules or timing govern it]",
+    "Answer in the inquiry stage: message the buyer, send tracking, or offer a refund before the case is escalated",
+    "If the item was delivered, give proof of fulfilment (carrier name and tracking number, or a delivery signature or receipt) as PROOF_OF_FULFILLMENT evidence; if already refunded, give the refund identifier as PROOF_OF_REFUND",
+    "For Seller Protection, the seller must have a US primary address, have shipped to the address on the transaction, and hold proof of delivery; an item picked up in person, or a claim the buyer took to the card issuer, is not covered",
+    "Answer by the seller_response_due_date; a seller that misses it loses the case to the buyer"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "INTERNAL: a seller that loses PayPal's decision may appeal it, first in the PRE_ARBITRATION stage and then in ARBITRATION, each within the appeal period PayPal sets; unappealed cases close. A buyer who loses may still dispute a card-funded payment with the card issuer. EXTERNAL: the seller answers through PayPal, which forwards a chargeback response through the card network to the card issuer for its decision; whether the seller gets a further round, and how a bank reversal is answered, are [Unverified: no source read states them]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "PayPal accounts under the US User Agreement; channel INTERNAL (Purchase Protection, Item Not Received) and EXTERNAL (card chargeback or bank reversal)"
+  },
+  "caveat": "PayPal's own lifecycle stage named CHARGEBACK is its claim stage for INTERNAL cases, not a card chargeback. No Item Not Received claim lies for items collected in person (other than in-store PayPal QR code payments), friends and family payments, or excluded categories. UK and Irish buyers have the same 180-day and 20-day figures under their Buyer Protection pages (PayPal's Buyer Protection Program (UK), 2026-09-07; (Ireland), 2024-05-28).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.buyer-opens-a-dispute-with-paypal-internal"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.escalate-the-dispute-to-a-claim"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.seller-responds-to-the-claim"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.buyer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.buyer-seller-or-paypal",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.seller",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.card-issuer-or-buyers-bank",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.open-inr-180-days-from-payment",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-purchase-protection-us-2026-01-26",
+          "section": "Opening Disputes: Timeframes"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.escalate-within-20-days-with-the-7-day-wait",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-purchase-protection-us-2026-01-26",
+          "section": "Online Dispute Resolution Process, Step 2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.seller-responds-to-the-claim-by-the-due-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.external-window-set-by-the-card-or-bank-rail"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:UNAUTHORISED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:13.1"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0), schemas dispute_reason, dispute_channel, dispute_lifecycle_stage, dispute (seller_response_due_date); PayPal's Purchase Protection Program (US), last updated 2026-01-26 (https://www.paypal.com/us/legalhub/paypal/buyer-protection), Item Not Received Claims, Ineligible Items and Transactions, Online Dispute Resolution Process, Opening Disputes: Timeframes, Dispute with PayPal or Your Card Issuer; PayPal's Seller Protection Program (US), last updated 2026-01-26, What's Eligible, Basic Requirements, Item Not Received Additional Requirement; PayPal User Agreement (US), last updated 2026-09-14, Payments that are invalidated and reversed; PayPal developer guide, Dispute reasons and evidence and Disputes Overview (undated); PayPal Business Resource Center article on dispute transactions (2026-07-17), for the 10-day response only; UK and Ireland Buyer Protection pages. Nothing is quoted. High because the value, windows and deciders come from PayPal's own specification and agreements; the 10-day line is marked guidance. Restated 2026-10-07 under the cite-do-not-reproduce rule: the deadline of the row escalate the dispute to a claim tracked the source's wording or clause order and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-01-26",
+    "effective_to": null,
+    "effective_note": "Windows dated from the US Purchase Protection and Seller Protection pages (last updated 2026-01-26); reversal rules from the US User Agreement (last updated 2026-09-14). The value is in Disputes 1.11 (repository last pushed 2026-04-07) and unchanged in the served 1.12. The date the value first took effect is unknown. The US Policy Updates page (last updated 2026-08-06) listed no notice touching buyer disputes on 2026-09-19.",
+    "source_edition": "Disputes 1.11 (1.12 served); Purchase Protection and Seller Protection (US) 2026-01-26; PayPal User Agreement (US) 2026-09-14",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal-dispute:src.paypal-purchase-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Read against every field. Item Not Received Claims and Ineligible Items and Transactions support the meaning, the proof of delivery exclusion, the in-person collection carve-out with its QR code exception, and the friends and family and excluded category carve-outs in the caveat. Online Dispute Resolution Process and Opening Disputes: Timeframes support the inquiry then claim path, the 20 day escalation step and the 180 day opening window on the linked Rules. Dispute with PayPal or Your Card Issuer supports a buyer who loses with PayPal still being able to go to the card issuer, and the issuer route being separate from PayPal's claim."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-seller-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "What's Eligible, Basic Requirements and Item Not Received Additional Requirement support the fourth action: a US primary address, shipment to the address on the transaction, and proof of delivery. Ineligible Items and Transactions supports the exclusion of an item delivered in person and of a claim the buyer files with the card issuer. The summary line that Seller Protection can cover this claim type holds."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Supports the summary and the rewritten EXTERNAL parts: an internal dispute starts as an inquiry and can be escalated to a claim that PayPal decides; for an external dispute the bank or card issuer adjudicates, PayPal acts as an intermediary, the card network sets dispute rules and timelines, and PayPal forwards the merchant's response through the card network to the issuer. The guide says nothing about a further round or about how a bank reversal is answered or timed, so the Unverified markers on those points are honest."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-lifecycle",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Inquiry stage and Claim stage support the second action (message, offer or send tracking in the inquiry before escalation) and the INTERNAL retry guidance on appeals through PRE_ARBITRATION then ARBITRATION within an appeal period, with an unappealed case resolved. They also support the caveat that the CHARGEBACK lifecycle stage is PayPal's own claim stage and not a card chargeback."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-dispute-reasons-and-evidence-2026-06-05",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The section for the reason supports the evidence in the third action: fulfilment proof by carrier name and tracking number or by a delivery signature or receipt, and proof of refund by refund identifier."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The reason enumeration supports the value, the channel enumeration the INTERNAL and EXTERNAL split, and the seller response due date field the last action: a merchant that does not answer by that date has the dispute closed in the customer's favour. The lifecycle stage enumeration supports the caveat on the CHARGEBACK stage name."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-buyer-protection-uk-2026-09-07",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Opening Disputes: Timeframes and the claim escalation step support the UK half of the caveat: 180 days from the payment to open an Item Not Received dispute and 20 days to escalate it."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-buyer-protection-ireland-2024-05-28",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Opening Disputes: Timeframes and the claim escalation step support the Irish half of the caveat: the same 180 day opening window and 20 day escalation, on the edition dated 2024-05-28."
+      }
+    ]
+  }
+}

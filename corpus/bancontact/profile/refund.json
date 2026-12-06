@@ -1,0 +1,71 @@
+{
+  "uid": "bancontact:refund",
+  "id": "refund",
+  "rail": "bancontact",
+  "kind": "rail-fact",
+  "facet": "refund",
+  "name": "How does a merchant refund a Bancontact Pro payment?",
+  "statement": "Through the Refund API, fully or partly and for any reason, for a SUCCEEDED, bulked payment created within the last year, once JSON Web Signatures are in place and the endpoint is activated. Refunds are netted from the day's payout and declined if they would make the bulking period's balance negative. The API can look up the payer's IBAN, except for person to person payments. Merchants that restrict refunds must say so before payment.",
+  "rules": [
+    "bancontact:rule.refund-api-conditions",
+    "bancontact:rule.refund-netted-from-payout",
+    "bancontact:rule.refund-iban-lookup",
+    "bancontact:rule.refund-policy-disclosure"
+  ],
+  "exceptions": [
+    "A payment older than one year cannot be refunded through the API.",
+    "Individual payout merchants and non-bulked payments cannot use the Refund API under the terms."
+  ],
+  "applies_to": "Bancontact in Belgium, in euro: Bancontact card payments at terminals and online, Mobile Bancontact Transactions in the Bancontact Pay app (person to merchant and person to person), and Bancontact Pro payments settled by Bancontact or by Wero",
+  "caveat": "A processor such as Stripe may allow a different refund window for Bancontact payments it acquires; that is the processor's term, not the operator's.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "bancontact:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:refund"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C articles 1, 6.7 and 9.3; refunds guide; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the version date of the Merchant T&C and the start date of App T&C version 8.0; lines from the 2014 scheme answer, the developer guides and processors carry their own dates in their Rules.",
+    "source_edition": "Merchant T&C version date 2026-03-01; Bancontact Pay App T&C version 8.0; the scheme's May 2014 SEPA compliance answer; bancontact.com pages; Bancontact Pro developer guides versioned 052025; Stripe and Adyen Bancontact pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 1 (Refund definition), articles 6.7, 9.3.1, 9.3.2 and 9.3.3 of the 2026-03-01 edition. Supports, in the record's order: refunds go through the Refund API, in full or in part and for any reason, for bulked payments with Succeeded status that are at most one year old, once digital signatures are implemented; the refund comes out of the day's payments and is declined if the bulking period's balance would go negative; a merchant that restricts returns, refunds or cancellations must disclose this before the payment starts. Both exceptions follow from the same articles. The IBAN lookup is not in this document."
+      },
+      {
+        "source": "bancontact:src.portal-refunds-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Introduction and Get Refund IBAN sections of the refunds guide (version 052025). Supports, in the record's order: the create refund call needs a JSON Web Signature and activation by support, and works only for Succeeded payments; refunds are deducted from the ongoing bulk payout and refused when funds are short; the payer's IBAN can be looked up for refund purposes, and the lookup returns an error when the payment is person to person or the payer's details are unavailable."
+      },
+      {
+        "source": "bancontact:src.portal-payouts-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Payouts section of the payouts guide (version 052025). Supports the individual-payout exception: merchants can be set up with individual payouts, where each succeeded payment is credited on its own and not in a bulk, while bulked payouts are the default; the Refund API conditions in the terms require bulked payments."
+      },
+      {
+        "source": "bancontact:src.stripe-bancontact",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Refunds section of the Stripe Bancontact page, read 2026-10-21. Supports the caveat: Stripe lets its merchants refund a Bancontact payment within a longer submission window than the operator's one year API limit, which is the processor's own term. It does not describe the operator's Refund API."
+      }
+    ]
+  }
+}

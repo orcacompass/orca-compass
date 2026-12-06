@@ -1,0 +1,59 @@
+{
+  "uid": "paypal:rule.liability-buyers-unauthorised-activity",
+  "id": "rule.liability-buyers-unauthorised-activity",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "Buyer's unauthorised activity",
+  "statement": "Unauthorised activity in a PayPal account is PayPal's loss, in full, provided the user works with PayPal and keeps to the reporting procedure. Two limits: activity by a person the user gave their login details to is not an Unauthorized Transaction, and a report made more than 60 days after the statement that shows the transfer can leave the user carrying later losses that a timely report would have let PayPal stop.",
+  "rests_on": "rule",
+  "facet": "liability",
+  "parameters": {
+    "time_window": {
+      "count": 60,
+      "unit": "calendar_day",
+      "from": "statement",
+      "text": "more than 60 days after the statement that shows the transfer"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-user-agreement-us-2026-09-14",
+      "section": "Liability for Unauthorized Transactions and Other Errors (Protection from Unauthorized Transactions; What is not considered an Unauthorized Transaction; Reporting an Unauthorized Transaction)"
+    },
+    {
+      "type": "part_of",
+      "to": "paypal:exc.payer-reports-an-unauthorised-transfer-to-paypal-internal"
+    },
+    {
+      "type": "binds",
+      "to": "paypal:role.account-holder"
+    },
+    {
+      "type": "binds",
+      "to": "paypal:role.paypal"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of paypal:liability by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to PayPal User Agreement (US), 2026-09-14, Liability for Unauthorized Transactions and Other Errors (Protection from Unauthorized Transactions; What is not considered an Unauthorized Transaction; Reporting an Unauthorized Transaction). Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: typed parameters and the links other than sourced_from. Statement corrected 2026-10-07 after the independent review of the rule 3 restatement, which found the restated wording had drifted from the source's meaning; still in Orca's own structure, still draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Split out of paypal:liability by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "PayPal User Agreement (US) 2026-09-14; Seller Protection (US) 2026-01-26; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Protection from Unauthorized Transactions supports full cover when the user cooperates and follows the procedure; What is not considered an Unauthorized Transaction supports the carve-out for someone the user gave login details to; Reporting an Unauthorized Transaction supports the 60 day statement-based limit on later losses."
+      }
+    ]
+  }
+}

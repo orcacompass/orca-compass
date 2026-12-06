@@ -1,0 +1,85 @@
+{
+  "uid": "us-ach:exc.contested-dishonored-return",
+  "id": "exc.contested-dishonored-return",
+  "rail": "us-ach",
+  "class": "Exception",
+  "name": "Contested dishonored return",
+  "summary": "The RDFI answers a dishonored return, either disputing it (the original return was on time, was not a duplicate, had no errors, or the dishonor itself was late or misrouted) or correcting the fields the ODFI said were wrong. It carries a code from R71 to R77.",
+  "money_moves": true,
+  "outcome": "A contest sent on time and without errors ends the matter inside the network: the ODFI must take it, and any further disagreement is settled outside the ACH Network.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "decided_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "follows",
+      "to": "us-ach:exc.dishonored-return"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contest-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contested-dishonor-ends-the-network-dispute"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "codes to be used by RDFIs for contested dishonored return entries"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+      "section": "contested dishonored returns, page 11"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+      "section": "ACH contested/corrected dishonored return reason codes"
+    },
+    {
+      "type": "enters",
+      "to": "us-ach:state.dishonor-contested"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Jefferson Bank Obligations of Originators (March 2022) and Bank of North Dakota ACH overview (2024), read 2026-09-19. The Nacha Operating Rules were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 5 and the top of page 6, the contested dishonored return section with its lead-in sentence and the R71 to R77 rows, read. Supports the RDFI answering a dishonored return either by disputing it (original return on time, not a duplicate, free of the errors named, or the dishonor itself late or misrouted) or by correcting the fields the ODFI named, the code range R71 to R77, and the two banking day window counted from the settlement date of the dishonored return. Does not state what a proper contest does to the dispute."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 11 contested dishonored returns text and the page 15 code list read. Supports the two routes open to the RDFI (contest on timeliness, or correct the return information), the two banking day response window from the settlement date of the dishonored return, and the outcome that a contest made on time and without error obliges the ODFI to accept it and take any further dispute outside the ACH Network."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 11, the list of contested and corrected dishonored return codes with its lead-in sentence, read. Supports the code range R71 to R77, contests running within two banking days, and the two purposes of a contest (dispute the timeliness of the original return, or correct it). It does not state which date the two days count from or the outcome of a contest; those rest on the CBS Bank and Jefferson Bank guides."
+      }
+    ]
+  }
+}

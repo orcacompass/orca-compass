@@ -1,0 +1,157 @@
+{
+  "uid": "uk-bacs-advice:ARUDD.3",
+  "id": "ARUDD.3",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Account transferred to a new PSP",
+  "group": "account",
+  "summary": "The payer moved their account to another PSP and the collection was addressed to the old one. Pay.UK's FAQ confirms the code: a collection that was not centrally redirected, for example after the payment transfer service rather than a full switch, is returned with this code.",
+  "triggers": [
+    "The payer switched accounts and the collection was not redirected",
+    "The payer used the payment transfer service, which has no redirection"
+  ],
+  "actions": [
+    "Service user: collect the ARUDD report and act on it at once; Pay.UK's guide says these reports should be actioned immediately and gives no three working day limit for them.",
+    "Service user: obtain the payer's new account details and lodge a new DDI before collecting again"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Present again only after a DDI on the new account has been lodged."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a Direct Debit collection that the paying PSP returned unpaid, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.returned-unpaid",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "ARUDD reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "ARUDD reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-arudd-reason-codes",
+          "section": "ARUDD reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-arudd",
+          "section": "ARUDD reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-codes-guide-2021",
+          "section": "ARUDD reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-faqs",
+          "section": "ARUDD reason code 3"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Return of Unpaid Direct Debits; Unpaid Direct Debit reason codes"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Return of Unpaid Direct Debits; Unpaid Direct Debit reason codes"
+        }
+      ],
+      "note": "[Inference] the Pay.UK glossary entries for ARUDD and unpaid Direct Debit reason codes has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any ARUDD code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.unpaid-direct-debit-returns-through-arudd"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.arudd-and-arucs-reports-one-to-two-working-days-after-payment-date"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.reports-should-be-actioned-immediately"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.central-redirection-covers-full-switches-only"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ADDACS.3"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:AUDDIS.3"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite, and Pay.UK's FAQ confirms the meaning in its answer about collections not redirected after the payment transfer service. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ARUDD reason codes guide (posted 28 September 2022); Access PaySuite's help centre ARUDD report article; Access PaySuite's 2021 Bacs reporting and codes PDF; Pay.UK's bacs.co.uk FAQs. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ARUDD reason codes guide (posted 28 September 2022); Access PaySuite's help centre ARUDD report article; Access PaySuite's 2021 Bacs reporting and codes PDF; Pay.UK's bacs.co.uk FAQs. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The ARUDD table on Acquired's Bacs Reason Codes page lists code 3 with a meaning that matches the record: the payer moved to a different PSP and the collection was addressed to the old one. Its handling note matches: obtain new details or a new DDI if none arrived."
+      },
+      {
+        "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Numeral's Bacs reason codes table lists code 3 under ARUDD with a label that matches the record's meaning (the payer moved to a different PSP and the collection was addressed to the old one). The row gives a label only, so it supports the meaning and group but not the circumstances, handling or retry guidance."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-arudd-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Access PaySuite's ARUDD reason codes guide lists code 3 with a meaning that matches the record: the payer moved to a different PSP and the collection was addressed to the old one. Its handling note agrees: check for new bank details, otherwise contact the payer and set up a fresh DDI."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-faqs",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The Direct Debit answers on the Current Account Switch Service in the Bacs FAQs support the record directly: central redirection covers full account switches only, and a collection not redirected, as with the payment transfer service, is returned unpaid with reason code 3."
+      },
+      {
+        "source": "uk-bacs-advice:src.the-little-bacs-book-version-2-july-2024",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Page 12 of The Little Bacs Book (version 2, July 2024) supports the action line: ARUDD reports should be actioned immediately, and its checklist gives the three working day limit for ADDACS and AWACS advices only, not for ARUDD."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

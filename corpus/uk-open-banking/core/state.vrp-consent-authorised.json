@@ -1,0 +1,88 @@
+{
+  "uid": "uk-open-banking:state.vrp-consent-authorised",
+  "id": "state.vrp-consent-authorised",
+  "rail": "uk-open-banking",
+  "class": "LifecycleState",
+  "name": "VRP consent: authorised (AUTH)",
+  "summary": "The payer has confirmed the consent at the bank, and the PISP holds an access token for it. This is the only state in which the PISP may confirm funds or create VRP payments, each of which the bank checks against the consent's limits; payments made in this state do not use the consent up. The payer may re-authenticate it at any time. It leaves this state if access is withdrawn at the bank or cut off by the bank (CANC), or when its end date passes (EXPD); if the PISP deletes it at the payer's request, the resource is gone and later reads return a 400.",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": "Status AUTH in the domestic-vrp-consents resource",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "uk-open-banking:state.vrp-consent-cancelled"
+    },
+    {
+      "type": "precedes",
+      "to": "uk-open-banking:state.vrp-consent-expired"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.a-vrp-consent-moves-through-five-statuses"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.a-vrp-payment-needs-an-authorised-consent"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.recall-withdrawing-a-vrp-consent-stops-only-future-payments"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "State Model - VRP consents; funds-confirmation"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+      "section": "POST /domestic-vrps, Status"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Changes to an Intent's Authorized State; Consent Re-authentication"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic VRP Consents resource page v4.0.1 (state model, funds confirmation); Domestic VRPs resource page v4.0.1 (POST status precondition); Read/Write Data API Profile v4.0.1 (deletion and re-authentication). All read 2026-10-25. That payments do not use the consent up is [Inference] from the absence of COND for VRP consents.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: domestic-vrp-consents, domestic-vrps and R/W Data API profile pages, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "State Model and the funds-confirmation endpoint support AUTH as the successful authorisation state and the only state in which funds confirmation is answered."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST /domestic-vrps and its Status section support payments only while the consent is AUTH."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Changes to an Intent's Authorized State and Consent Re-authentication support deletion leaving later reads with a 400 and re-authentication of an authorised consent at any time."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Revocation and Consent Re-authentication support exits to CANC and the token lasting as long as the consent. The point that payments do not use the consent up is a marked inference in the record, backed only by the state model having no consumed status. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

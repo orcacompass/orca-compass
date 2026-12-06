@@ -1,0 +1,62 @@
+{
+  "uid": "boleto:exc.payer-claim",
+  "id": "exc.payer-claim",
+  "rail": "boleto",
+  "class": "Exception",
+  "name": "Payer claim (alegação do pagador)",
+  "summary": "A payer who disputes a title tells the beneficiary's bank, on paper at a branch or electronically if the payer is that bank's client; the bank passes the claim to the beneficiary, who decides whether to accept it. The standard attaches no reversal of the payment to a claim, so it works differently from a chargeback [Inference]. A payment taken out of conformity with the convention runs on a separate path: the payer goes to the receiving institution, and the destination institution that received the settlement is the party responsible for returning the funds (2021 convention art. 34 and §1).",
+  "money_moves": false,
+  "outcome": "The beneficiary accepts or rejects the claim and instructs its bank accordingly; the standard names a refusal movement (field C004 code 30) for the case where it does not accept. Which instructions follow an accepted claim (for example a rebate or a write-off) is not stated in the standard [Inference]. Whether any money goes back to the payer, and how, is also not stated; if it does, it would be settled between beneficiary and payer rather than by the arrangement [Inference].",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "boleto:role.payer"
+    },
+    {
+      "type": "decided_by",
+      "to": "boleto:role.beneficiary"
+    },
+    {
+      "type": "governed_by",
+      "to": "boleto:rule.payer-claim"
+    },
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.febraban-cnab240-v11-0",
+      "section": "3.2.1, information flow (p. 65) and payer claim events (p. 67); C004"
+    },
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.convencao-cobranca-2021",
+      "section": "art. 34, I, II and §1"
+    }
+  ],
+  "basis": {
+    "sources": "CNAB240 v11.0 3.2.1, read 2026-09-19; the refusal movement (C004 code 30) was re-read in the same edition on 2026-10-22. The separate non-conformity path is from 2021 convention art. 34 (I, II, §1) and annex VI items I and II, read 2026-10-22 by the fixer, not yet checked by a validator.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-11",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from CNAB240 version 11.0, which Febraban marks preliminary (5.2). The date is that edition's date; the fields and codes cited are older, and when each first appeared was not traced.",
+    "source_edition": "Layout Padrão Febraban 240 posições, version 11.0 of 2026-09-11, marked preliminary; PDF of 260 pages, relevant sections read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.febraban-cnab240-v11-0",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Confirms the claim route in section 3.2.1 (p. 65): a payer who disagrees with a payment files a claim with the beneficiary's bank, on paper at a branch or electronically if the payer is that bank's client under a claim agreement, and the bank passes it to the beneficiary, who commands what follows according to whether the claim is accepted. The events table (p. 67) lists the claim going out and a positive or negative response coming back. Field C004 code 30 is the remittance movement for refusing a payer claim. The standard states nothing further about what follows an accepted claim; the record marks that as an inference. File checked byte-identical to the recorded hash."
+      },
+      {
+        "source": "boleto:src.convencao-cobranca-2021",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Confirms art. 34 items I and II: for a payment received out of conformity, the payer is directed to the receiving institution, which contacts the destination institution to try a reversal, and a possible reversal flows from the destination to the receiving institution and then to the payer. Art. 34 par. 1 puts responsibility for returning the funds on the destination institution that received the settlement, whatever the form of presentation or settlement system. Annex VI items I and II name a boleto paid twice and a non-conforming payment as cases the destination institution sends back through the original settlement system. File checked byte-identical to the recorded hash."
+      }
+    ]
+  }
+}

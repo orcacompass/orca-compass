@@ -1,0 +1,104 @@
+{
+  "uid": "sepa-sdd-b2b:AG01",
+  "id": "AG01",
+  "rail": "sepa-sdd-b2b",
+  "class": "ReasonCode",
+  "name": "Direct debit forbidden on this account for regulatory reasons",
+  "group": "account",
+  "summary": "Regulation does not allow direct debits from this type of account, for example a savings account.",
+  "triggers": [
+    "The debtor gave a savings account or another account type that cannot be debited by direct debit"
+  ],
+  "actions": [
+    "Contact the debtor to agree a payment account that accepts direct debits, or another payment method",
+    "Record the new account as a mandate amendment before collecting again, and have the debtor confirm it with its debtor PSP (EPC222-07 2025 v1.1 section 4.6.2 PT-02.03)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not present again to this account. The account type, not the collection, is the problem."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD B2B"
+  },
+  "caveat": "The guidance bars AG01 when a B2B collection reaches a consumer account; the debtor PSP must use AC13 for that case (EPC173-14 v8.0 section 3).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-b2b:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.debtor-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-b2b:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.reject-before-settlement-on-the-due-date",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.4 and 4.6.4 PT-04.06 and PT-04.08, with section 4.8.37 AT-R002"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-b2b:rule.return-settled-within-3-inter-psp-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+          "section": "sections 4.2, 4.3.2, 4.3.4 and 4.6.4 PT-04.09 and PT-04.10"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:AC06"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-b2b:AC13"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for AG01 (R-transaction types, use cases, root causes, suggested creditor action); EPC222-07 2025 v1.1 sections 4.4, 4.6.4 PT-04.06 and PT-04.08, 4.8.37 AT-R002 and 4.8.39 AT-R004 (reject: who may reject, before settlement); EPC222-07 2025 v1.1 sections 4.2, 4.3.2, 4.3.4, 4.6.4 PT-04.09 and PT-04.10 and 4.8.39 AT-R004 (return: Debtor PSP, settled by D+3 Inter-PSP Business Days); EPC222-07 2025 v1.1 section 4.6.2 PT-02.03.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC222-07 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD B2B rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC222-07 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD B2B rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC222-07 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-b2b:src.epc222-07-sdd-b2b-rulebook-2025-v1-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of EPC222-07 version 1.1 and compared word by word with version 1.2; the sections named read the same in both. Section 4.8.39 AT-R004 with 4.8.37 AT-R002: the regulatory prohibition reason is listed for a Reject by the CSM or the Debtor PSP and for a Return by the Debtor PSP. Sections 4.4 and 4.2 and PT-04.08: a Reject comes before Inter-PSP Settlement and may rest on an account that does not accept direct debits. Section 4.6.2 PT-02.02, PT-02.03 and AT-M007 in 4.8.8: a new debtor account is a mandate amendment sent with the next collection and reported by the debtor to the Debtor PSP, backing the second action. PT-04.09 and PT-04.10 with 4.3.4: a Return must settle no later than D+3 Inter-PSP Business Days. Does not cover the code meaning, the savings account example or the AC13 exclusion, which sit in the EPC guidance on SDD reason codes, EPC173-14."
+      },
+      {
+        "source": "sepa-sdd-b2b:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read from the saved copy of EPC173-14 version 8.1, published 30 September 2026, and compared word by word with version 8.0; the AG01 entry reads the same in both. Section 3 entry for AG01: a Reject and Return code; the use case is a collection that cannot be booked from an account type that regulation does not allow for direct debit, with a savings account as the example, matching the summary. The root cause (debtor gave an account from which collections cannot be booked) matches the single trigger. The suggested creditor action (agree another payment account or another instrument with the debtor) matches the first action. The important note that AG01 cannot be used for a B2B collection to a consumer account, where AC13 applies, matches the caveat."
+      }
+    ]
+  }
+}

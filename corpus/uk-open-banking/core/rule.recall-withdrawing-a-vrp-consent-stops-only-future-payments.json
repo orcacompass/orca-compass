@@ -1,0 +1,81 @@
+{
+  "uid": "uk-open-banking:rule.recall-withdrawing-a-vrp-consent-stops-only-future-payments",
+  "id": "rule.recall-withdrawing-a-vrp-consent-stops-only-future-payments",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "Withdrawing a VRP consent stops later payments; it does not pull back one already made",
+  "statement": "A payer may withdraw a VRP consent whenever it likes, and the effect looks forward only: no further payment orders or funds checks may be made under it. The payer can do this in two places. Through the PISP: the PISP must stop using the consent and tell the bank by deleting the consent resource, after which the bank answers any read of it with a 400 and allows no further change. Through the bank's own online channel: the bank must refuse any later payment order on that consent, cut off the PISP's access (for example by revoking its token), publish a consent-access-revoked event for the PISP, set the consent to CANC with a reason, and still allow the payer to re-authenticate the same consent, after which it returns to AUTH. Neither route touches a payment already sent: the API standard has no message that recalls or reverses a payment [Inference: none appears in the VRP or payment initiation pages read], so getting money back is a matter for the scheme the payment ran on and for the payer's rights against its bank.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Consent Revocation; Event notifications for cancellation of a VRP Consent"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Changes to an Intent's Authorized State"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "DELETE /domestic-vrp-consents/{ConsentId}"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.pisp"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-open-banking:exc.vrp-consent-withdrawn"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:rule.no-recall-and-no-cancellation-once-submitted"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:recall"
+    }
+  ],
+  "basis": {
+    "sources": "OBL VRP API Profile v4.0.1, Consent Revocation and the event notification for cancellation of a VRP Consent; Read/Write Data API Profile v4.0.1, Changes to an Intent's Authorized State (the DELETE, the 400 on later reads, the terminal state); Domestic VRP Consents resource page v4.0.1, DELETE. All read 2026-10-25. The Read/Write profile's general section says a long-lived consent other than a funds confirmation consent is withdrawn through the TPP, while the VRP profile also provides withdrawal at the bank; this Rule follows the VRP profile, the more specific text.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). The payer's statutory right to withdraw consent to a series of payments (Payment Services Regulations 2017, regulation 67(4), as OBL's sweeping guideline cites it) was not read and is not stated here.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: VRP profile, R/W Data API profile and domestic-vrp-consents pages as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Revocation and the cancellation event section support withdrawal at any time, the PISP's duty to stop and delete, and the bank's duties on withdrawal in its channel including refusing later orders, revoking access, a revocation event, CANC and re-authentication back to AUTH."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Changes to an Intent's Authorized State supports deletion leaving later reads with a 400 and no further change."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "DELETE section supports the PISP deleting the consent. The standard having no recall message is a marked inference; no recall or reversal operation appears in the two OpenAPI files, which supports it. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

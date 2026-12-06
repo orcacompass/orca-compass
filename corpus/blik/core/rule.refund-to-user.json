@@ -1,0 +1,88 @@
+{
+  "uid": "blik:rule.refund-to-user",
+  "id": "rule.refund-to-user",
+  "rail": "blik",
+  "class": "Rule",
+  "name": "Merchant refunds are new credit transactions",
+  "statement": "A merchant returns money by starting a refund to the user, a transaction type of its own that credits the user's account through the merchant's acquirer (or through Mastercard for BLIK-C), started in the app or with the original transaction's unique identifier. The acquirer owes the issuer the refunded amount through BLIK clearing. Stripe and Adyen say full and partial refunds are supported, Adyen also several partial refunds; Stripe says the bank posts them at once or within a few hours. For a contactless purchase returned in store, PSP's FAQ says the refund is usually made by tapping the same phone on the terminal.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+      "section": "§2 (definition of Transakcja Mobilna c); §12.2; §29.13"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.stripe-blik",
+      "section": "refunds"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.adyen-blik",
+      "section": "feature table"
+    },
+    {
+      "type": "sourced_from",
+      "to": "blik:src.blik-faq",
+      "section": "returning goods paid with contactless BLIK"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.acquirer"
+    },
+    {
+      "type": "binds",
+      "to": "blik:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "blik:txn.refund-to-user"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:refund"
+    }
+  ],
+  "basis": {
+    "sources": "BLIK rulebook, single-session edition approved 15 April 2026, read in Polish 2026-09-19 and stated in Orca's own words and order, §2, §12.2 and §29.13; Stripe, Adyen and BLIK FAQ pages, read 2026-09-19.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook edition read does not say when each provision took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the BLIK rulebook editions approved on 15 April 2026. The rulebook prints no effective date and PSP publishes no rule change notices that were found, so when this provision first applied is [Unverified].",
+    "source_edition": "Regulamin Systemu Płatności Mobilnych BLIK, single-session edition approved by the PSP Management Board on 15 April 2026, read 2026-09-19; the multi-session edition of the same date was compared by text and matches for the sections cited unless the record says otherwise",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "blik:src.psp-blik-rulebook-single-session-2026-04-15",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Single-session rulebook text approved 7 July 2026, read on 2026-10-19. Supports, in the record's order: a refund is its own kind of mobile transaction, a transfer to the user's account through the acquirer serving the merchant or through the cooperating scheme, started in the user's app or with the original transaction's unique identifier (section 2, definition of mobile transaction, limb c); the acquirer owes the issuer the refunded amount through BLIK clearing (12.2)."
+      },
+      {
+        "source": "blik:src.stripe-blik",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Stripe BLIK page read on 2026-10-19, refunds section and properties table. Supports that BLIK takes full and partial refunds and that, depending on the bank, refunds are processed immediately or within a couple of hours."
+      },
+      {
+        "source": "blik:src.adyen-blik",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Adyen BLIK page read on 2026-10-19, feature table. Supports that refunds, partial refunds and multiple partial refunds are all marked as supported for BLIK."
+      },
+      {
+        "source": "blik:src.blik-faq",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "FAQ page read on 2026-10-19, answer on returning goods paid with contactless BLIK. Supports that the shopper needs the phone with the bank app used for the payment, and that in most cases the refund is made by tapping that phone on the terminal with contactless BLIK active."
+      }
+    ]
+  }
+}

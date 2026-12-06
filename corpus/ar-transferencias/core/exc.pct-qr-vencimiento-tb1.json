@@ -1,0 +1,47 @@
+{
+  "uid": "ar-transferencias:exc.pct-qr-vencimiento-tb1",
+  "id": "exc.pct-qr-vencimiento-tb1",
+  "rail": "ar-transferencias",
+  "class": "Exception",
+  "name": "QR payment between schemes: payment instruction timer runs out (TB1)",
+  "summary": "After answering the merchant lookup, Operator B (the acceptor's administrator) waits at most 10 seconds for Operator A (the payer's operator) to send the payment instruction. If that timer runs out, Operator B tells Operator A and the acceptor that the payment is cancelled and refuses the late instruction. If Operator A had not yet debited the payer, nothing moves; if it had already debited the payer and credited its bridge account, it reverses both and tells the payer's wallet. This is a CIMPRA agreement among scheme operators (Version 2021), not a BCRA rule.",
+  "money_moves": true,
+  "outcome": "Cancelled for both schemes and resolved online; any debit already made is reversed.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ar-transferencias:role.administrador-de-esquema"
+    },
+    {
+      "type": "decided_by",
+      "to": "ar-transferencias:role.administrador-de-esquema"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.cimpra-pct-interoperabilidad-administradores",
+      "section": "pp.3 to 4, unsuccessful path and discrepancy table row TB1"
+    }
+  ],
+  "basis": {
+    "sources": "The CIMPRA interoperability document, printed pp.3 to 4; read in Spanish on 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Version 2021 of the CIMPRA agreement; no in-force date stated",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form for ar-transferencias batch 1. The CIMPRA interoperability document states no in-force date; its cover says Version 2021 and the brief records a PDF produced in 2024. It is an agreement among scheme operators that the BCRA hosts, not a BCRA rule, and its timers were starting values meant to be tuned.",
+    "source_edition": "CIMPRA technical document, Transferencias 3.0, Pago con transferencia, Interoperabilidad entre los esquemas de Newpay y Red Link con COELSA, cover label Version 2021; PDF of 21 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ar-transferencias:src.cimpra-pct-interoperabilidad-administradores",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ar-transferencias batch 1)",
+        "notes": "The CIMPRA interoperability agreement among scheme operators (Version 2021), printed pp.3 to 4 and its discrepancy table, supports the 10-second limit for the acceptor's operator awaiting the payment instruction, the cancellation notices to the other operator and the acceptor, refusing the late instruction, and the reversals where the payer had already been debited. It is a CIMPRA agreement, not a BCRA rule."
+      }
+    ]
+  }
+}

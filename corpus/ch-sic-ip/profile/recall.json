@@ -1,0 +1,102 @@
+{
+  "uid": "ch-sic-ip:recall",
+  "id": "recall",
+  "rail": "ch-sic-ip",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can the sending bank stop or recall a SIC instant payment?",
+  "statement": "Not before settlement: the SIC IP service has no cancel message for a sender, [Inference: because a payment settles or is cancelled by the system within seconds]. After settlement the sending bank can send an IP return request, using a short list of reasons that the service checks. The receiving bank then either sends the money back as an IP return or rejects the request with one of a fixed set of reasons.",
+  "rules": [
+    "ch-sic-ip:rule.recall-no-sender-cancellation",
+    "ch-sic-ip:rule.recall-the-return-request",
+    "ch-sic-ip:rule.recall-reasons-on-the-request",
+    "ch-sic-ip:rule.recall-the-creditors-bank-answers",
+    "ch-sic-ip:rule.recall-following-up",
+    "ch-sic-ip:rule.recall-deadlines-and-obligation"
+  ],
+  "exceptions": [
+    "The receiving bank's negative feedback before settlement (NEG002) is not a recall; it is the receiver declining, and the payment is cancelled before it settles (SIX Interbank Clearing, Implementation Guidelines SIC IP Service, IP Status Report (pacs.002) v2.3, section 3.1.4).",
+    "[Inference: a customer who wants a settled instant payment back has no claim against SIC, since the sources describe agreements only among participants, the SNB and SIC Ltd.] Between customer and bank the instruction is irrevocable once the account is debited, unless system rules say otherwise, and a claim against the recipient runs in unjust enrichment (Code of Obligations (SR 220), arts. 470 para. 2bis and 62, consolidated status 1 January 2026, unofficial English translation).",
+    "The RTGS service uses the same messages for return requests but does not check the reason codes, and there a sender can cancel a waiting payment until 17.00 (SIX Interbank Clearing, Implementation Guidelines SIC RTGS, Return Request (camt.056) v2.4, reason code element; SNB, Report on the SIC System and Disclosure Report 2025, published May 2026, chapter 6)."
+  ],
+  "applies_to": "stopping and recalling Swiss franc instant customer payments between participants in the SIC IP service",
+  "caveat": "Once an instant payment is out, a recall depends entirely on the receiving bank. The IP code lists are closed and checked by the service, which makes the answer machine-readable, but they give the sender no right to the money.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:messages"
+    }
+  ],
+  "basis": {
+    "sources": "SIX Interbank Clearing Implementation Guidelines release 5.2 (in force from 21 November 2025): Base Document v2.5 sections 2.5.2 and 2.6; SIC IP Service IP Return Request (camt.056) v2.3 section 3.1 and reason element; IP Return Request Rejection (camt.029) v2.3 section 3.1 and reason element; IP Returns (pacs.004) v2.3 reason element; IP Status Request (pacs.028) v2.3 chapter 2; IP Status Report (pacs.002) v2.3 section 3.1.4. SIC RTGS Return Request (camt.056) v2.4 section 3.1 for comparison. SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapter 6. Code of Obligations arts. 62 and 470, unofficial English consolidation of 1 January 2026. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail line The return request tracked the source's wording or clause order and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when the release 5.2 guidelines cited took effect. The IP return request and rejection guidelines (camt.056 v2.3, camt.029 v2.3) carry over unchanged into release 5.3 on 2026-11-13.",
+    "source_edition": "SIX Implementation Guidelines release 5.2 (Base Document v2.5; SIC IP camt.056 v2.3, camt.029 v2.3, pacs.004 v2.3, pacs.028 v2.3, pacs.002 v2.3); SIC RTGS camt.056 v2.4; SNB Report on the SIC System and Disclosure Report 2025 (May 2026); Code of Obligations status 2026-01-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Re-read from the release 5.2 archive. IP Status Request (pacs.028) v2.3, section 3.1.1, supports a status request on an instant payment only when neither a positive nor a negative answer has arrived after the overall execution time; section 3.1.2 supports the instructed participant being obliged to answer a return request, or its status request, with an IP return or a camt.029 rejection. IP Return Request (camt.056) v2.3, section 3.1, supports format validation with a receipt, immediate delivery, a receipt from the creditor's bank, no check that the referenced payment was processed, and, by saying nothing of an answering duty, the record's statement that this guideline does not itself state it; its reason code element supports six codes verified by the service, grouped by variant without the service policing the grouping. IP Return Request Rejection (camt.029) v2.3 supports status RJCR and seven checked reasons including customer decision, closed account and already returned, and IP Returns (pacs.004) v2.3 supports the reason FOCR carrying the request's identification. IP Status Report (pacs.002) v2.3, sections 3.1.4 and 3.1.6, supports negative feedback before settlement leading to cancellation. No answering time or latest date for asking appears in these guidelines."
+      },
+      {
+        "source": "ch-sic-ip:src.swiss-code-of-obligations-sr-220",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Fedlex English text, status 1 January 2026, re-read. Article 470 paragraph 2bis supports a payment instruction becoming irrevocable once the customer's account is debited unless the system's rules say otherwise; article 62 supports a restitution claim in unjust enrichment against a recipient. The text names no payment system, so the customer having no claim against SIC is the record's own marked inference. Unofficial translation with no legal force."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Version 2.5, valid from 21 November 2025. Section 2.5.2 lists the instant payments module documents and includes no cancellation or modification message, while section 2.5.1 and section 3.8 show the RTGS service has camt.008 and camt.007; that supports the marked inference that the instant payments service gives a sender no cancel message. Section 3.1 names a separate SIC IP Service Handbook for instant payments message flows."
+      },
+      {
+        "source": "ch-sic-ip:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Read in full. Chapter 6, settlement algorithm, supports an instant payment settling within about ten seconds and being cancelled when it runs past its time limit, a negative answer from the receiving bank cancelling the payment (footnote 15), and, for the RTGS service, a sender cancelling a waiting payment up to the 17.00 stop without the recipient's consent. Chapter 5 and Disclosure Report principle 1 describe agreements among participants, the SNB and SIC Ltd, the basis of the marked inference on a customer's claim against SIC. The report does not explain why the instant service has no sender cancel message, which the record marks as inference."
+      },
+      {
+        "source": "ch-sic-ip:src.six-sic-rtgs-module-documents-4-12",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Return Request (camt.056) v2.4, valid from 21 November 2025, reason code element, supports the RTGS contrast in the last exception: the RTGS service does not verify the cancellation reason codes. Cancellation (camt.008) v2.1, chapter 2, supports a sender cancelling a payment waiting for cover in the RTGS service."
+      },
+      {
+        "source": "ch-sic-ip:src.six-sic-platform-release-notes-5-3",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Version 1.3 of 21 September 2026, section 5.2.3, read for the effective note: the updated instant payments guidelines for release 5.3 are the status report, returns, customer payments, message query and recapitulations documents, so the return request (camt.056) and rejection (camt.029) guidelines are not changed and stay at v2.3."
+      }
+    ]
+  }
+}

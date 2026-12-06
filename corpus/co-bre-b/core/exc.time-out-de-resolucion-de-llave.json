@@ -1,0 +1,55 @@
+{
+  "uid": "co-bre-b:exc.time-out-de-resolucion-de-llave",
+  "id": "exc.time-out-de-resolucion-de-llave",
+  "rail": "co-bre-b",
+  "class": "Exception",
+  "name": "Key lookup time-out at 10 seconds",
+  "summary": "Before an order exists, the payee's key must be resolved to a deposit product. That lookup has a target of 5 seconds for 99.5% of requests and a hard time-out of 10 seconds, both counted from the moment the payer's institution receives the payer's lookup request. The time-out ends when the institution receives the answer from its system's federated directory, so it also covers a lookup the federated directory passes on to the central directory [Inference from the timestamp tables of Anexo 5 numeral 1.4.5.3]. The administering entity and the participant both control it, under technical rules DSP-465 assigns to DSP-470, whose public text gives none [Inference: they would sit in the DICE technical document].",
+  "money_moves": false,
+  "outcome": "No order reaches clearing. The payer's institution must tell the payer at once, at minimum that the payment could not be processed.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "co-bre-b:role.participante-originador",
+      "note": "The payer's institution measures the time-out from its receipt of the request (DSP-465 Anexo 5 numeral 1.4.5.2)."
+    },
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-465",
+      "section": "Anexo 5 numerals 1.4.5.1 to 1.4.5.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-470",
+      "section": "sections 8 and 11.1"
+    }
+  ],
+  "basis": {
+    "sources": "DSP-465 Anexo 5 numerals 1.4.5.1 to 1.4.5.3; DSP-470 sections 8 and 11.1; read 2026-10-25.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-31",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form. The date is that of the circular sheets cited, all dated 2026-03-31; the in-force clause of the 2026-03-31 issues is not reproduced in the compendia, so the operative date is [Unverified].",
+    "source_edition": "Compendium of Circular Reglamentaria Externa DSP-465, text of 2026-03-31 (Document OT/PF/MAR/2026/128045) with sheets 18-A5-15 and 18-A5-16 of 2026-08-06 (Document OT/PF/AUG/2026/148649); PDF of 102 pages read in Spanish on 2026-10-25; Circular Externa Operativa y de Servicios DSP-470 of 2026-03-31 (Document OT/PF/MAR/2026/128135); PDF of 35 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "co-bre-b:src.dsp-465",
+        "checked_on": "2026-10-25",
+        "checked_by": "co-bre-b validator, Claude Sonnet 5.5",
+        "notes": "Anexo 5 numerals 1.4.5.1 to 1.4.5.3 (Hojas 18-A5-10 to 18-A5-12) support the 5-second figure for 99.5% of lookups, the separate 10-second time-out, both measured from the participant's receipt of the payer's request, the time-out ending when the federated directory's answer reaches the participant, the control by the system and the participant under DSP-470, the immediate notice at minimum saying the order could not be processed, and the timestamp tables showing the central lookup inside that window."
+      },
+      {
+        "source": "co-bre-b:src.dsp-470",
+        "checked_on": "2026-10-25",
+        "checked_by": "co-bre-b validator, Claude Sonnet 5.5",
+        "notes": "Sections 8 and 11.1 (Hoja 19-6 and 19-7) support the technical specifications being outside the public text and the DICE timestamps C310 and C320; no time-out rule is given there, as the record states."
+      }
+    ]
+  }
+}

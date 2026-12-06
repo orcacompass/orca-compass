@@ -1,0 +1,96 @@
+{
+  "uid": "us-ach:R84",
+  "id": "R84",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Entry not processed by Gateway",
+  "group": "administrative",
+  "summary": "The Gateway chose not to process an outbound IAT, either because it would expose the Gateway to excessive risk or because the foreign payment system cannot perform the function needed.",
+  "triggers": [
+    "The Gateway judges the entry too risky to carry",
+    "The foreign system does not support the function, for example a debit, a prenote or a reversal where the country has none [Inference]"
+  ],
+  "actions": [
+    "Ask the Gateway which ground applied",
+    "Use another method or another Gateway where the foreign system cannot carry the payment"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the same entry through the same Gateway; the Gateway declined it at its discretion."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.iat"
+    ],
+    "excludes": [],
+    "text": "outbound IAT, returned by the Gateway"
+  },
+  "caveat": "For Gateway use on outbound IAT only. BMO's guide gives only the excessive risk ground.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "note": "[Unverified] CBS Bank's guide gives the 2 banking day window; BMO's lists no time frame for the Gateway codes."
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-prenotes"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-reversal-best-effort"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-gateway-only-return-codes"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from Nacha's public IAT FAQs (web page dated 2021-05-19, and the PDF revised 2021-03-09, questions 40 and 87), which reserve R80 to R85 for Gateways, and from two bank guides read that day: CBS Bank, Quick Reference Guide (March 2025), section on codes used by Gateways for IAT, and BMO, ACH Return Reason Codes (May 2025), section on codes used by Gateway Operators. Code names follow CBS; BMO uses older cross-border wording. The Nacha Operating Rules were not consulted.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2009-09-18",
+    "effective_to": null,
+    "effective_note": "Gateway return codes of the IAT rule in force since 2009-09-18 [Inference: BMO's older wording suggests some codes existed for the earlier cross-border codes]; no later change identified in the sources read.",
+    "source_edition": "CBS Bank guide, March 2025; BMO guide, May 2025; Nacha IAT FAQs; all read 2026-09-19. Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 4, the Gateway section of the code table, R84 row, read. Supports the Gateway declining to process an outbound IAT at its own discretion on either of two grounds (excessive risk to the Gateway, or a foreign payment system that cannot perform a needed function), Gateway use with outbound IAT only, and the two banking day figure in the time frame column, which the record already marks as unverified. The second trigger example is marked as inference in the record and the action advice is not a sourced claim."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Questions 40 and 87 read. Supports R84 being one of the return codes reserved for Gateways. Question 46 says the return timeframe for outgoing IAT entries is set by the receiving country, so this FAQ does not confirm the two banking day figure; the record marks that window unverified. The FAQ does not address the grounds for R84, which rest on the CBS Bank guide."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 5, the table of codes used by Gateway Operators, R84 row, read. Supports the Gateway declining an outbound IAT for possible excessive risk and no other ground, which is the record caveat about this guide, and its time frame column showing not applicable, which fits the unverified window note."
+      }
+    ]
+  }
+}

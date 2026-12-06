@@ -1,0 +1,128 @@
+{
+  "uid": "sepa-sct:NOOR",
+  "id": "NOOR",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "Original transfer never received",
+  "group": "administrative",
+  "summary": "The Beneficiary PSP, or the Beneficiary, says it never received the transfer that a recall, request for recall or claim of non-receipt refers to.",
+  "triggers": [
+    "A Recall or RFRO went to the wrong Beneficiary PSP or Beneficiary",
+    "The Beneficiary PSP has no record of receiving the transfer (claim of non-receipt)"
+  ],
+  "actions": [
+    "Originator PSP to send the Recall, RFRO or inquiry to the correct Beneficiary PSP or Beneficiary",
+    "On a claim of non-receipt, trace the transfer through the Originator PSP and the CSM [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The guidance suggests addressing the request to the correct Beneficiary PSP. The rulebook allows one Recall or RFRO per transfer; how that limit applies when the first went to the wrong PSP is not stated [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "On a claim of non-receipt, NOOR sits inside a negative answer that carries RJNR. The rulebook covers this answer through AT-Q004.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.negative-answer-to-a-recall"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.negative-answer-to-a-request-for-recall-by-the-originator"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.negative-answer-to-an-inquiry-claim-of-non-receipt"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.negative-answer-to-a-recall-within-15-banking-business-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.negative-answer-to-a-request-for-recall-within-15-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.4"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.negative-answer-to-a-non-receipt-inquiry-within-10-days",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.4.2"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:RJNR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:ARJT"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:ARDT"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:RNPR"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.0 section 3, entry for NOOR (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC125-05 2025 v1.1 section 4.3.2.3, CT-02.03, CT-02.03R, CT-02-04 and 4.5.6 DS-06, 4.6.1 AT-R054 to AT-R057 (response to a Recall: Beneficiary PSP, within 15 Banking Business Days of receipt); EPC125-05 2025 v1.1 section 4.3.2.4, Steps 3, 4A, 4B and 4C and 4.5.8 DS-08, 4.6.1 AT-R074 to AT-R078 (response to an RFRO: Beneficiary PSP, within 15 Banking Business Days of receipt); EPC125-05 2025 v1.1 sections 4.4.1 and 4.4.2 and 4.5.10 DS-10 (SCT inquiry: debit date within 13 months before the Originator submits it; Beneficiary PSP answers within 10 Banking Business Days); EPC125-05 2025 v1.1 section 4.6.1 AT-Q004; EPC125-05 2025 v1.1 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out, setting 15 November 2026 as the date. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Sections 4.3.2.3 (CT-02.03R, with AT-R057) and 4.3.2.4 (with AT-R077) support never-received being a permitted reason in a negative answer to a Recall and to a request for recall, both given by the Beneficiary PSP within 15 Banking Business Days of receipt, and support one Recall and one request per transfer with no second after an answer. Section 4.4.2 supports the 10 Banking Business Day answer to a claim of non-receipt inquiry, and AT-Q004 supports the Beneficiary PSP reporting that it did not receive the original transfer. The rulebook names only the Beneficiary PSP as the answering party and does not carry the code NOOR itself, so the Beneficiary alternative in the summary and the code rest on the guidance. Chapter 7 supports a Banking Business Day being a T2 day. Version 1.2 was compared and reads the same in these sections. No section says how the one-Recall limit applies after a misaddressed first request, which matches the record unverified marker."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 3, entry for NOOR, supports the meaning (original transfer never received), its use in a negative answer to a Recall, a request for recall or a claim of non-receipt inquiry, the denial being by the Beneficiary PSP or the Beneficiary, both triggers (a Recall or request sent to the wrong Beneficiary PSP or Beneficiary; the Beneficiary PSP never having received the transfer) and the action of the Originator PSP re-addressing to the right party. The entry for RJNR supports NOOR being one of five codes that must accompany the negative answer to a claim of non-receipt inquiry. Section 1 supports the 15 and 10 Banking Business Day answer deadlines as breach points. The guidance sets no retry rule beyond re-addressing."
+      },
+      {
+        "source": "sepa-sct:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The 2Q2026 JSON file lists NOOR with the ISO meaning of an original credit transfer never received, in the set of five reasons for rejecting a claim of non-receipt alongside RNPR, ARJT, ARDT and RR04. This supports the meaning and the five-code set carried in RJNR. The file says nothing about who may use the code, which window applies or how the scheme uses it."
+      }
+    ]
+  }
+}

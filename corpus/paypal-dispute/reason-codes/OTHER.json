@@ -1,0 +1,134 @@
+{
+  "uid": "paypal-dispute:OTHER",
+  "id": "OTHER",
+  "rail": "paypal-dispute",
+  "class": "ReasonCode",
+  "name": "Other",
+  "group": "consumer-dispute",
+  "summary": "The catch-all among PayPal's ten dispute reasons, used when the buyer's complaint fits none of the named ones. PayPal gives it no meaning beyond that. Filed with PayPal (channel INTERNAL) PayPal decides it; the value can also label a card chargeback or bank reversal whose reason PayPal does not map to a named value (channel EXTERNAL), decided by the issuer or bank [Inference: PayPal does not say how it maps issuer reasons]. For a card case, the issuer's own code, where PayPal passes it, is in external_reason_code.",
+  "triggers": [
+    "A buyer complaint that matches no named reason [Inference: PayPal gives no examples]",
+    "A card chargeback whose issuer reason has no PayPal equivalent (arrives as EXTERNAL) [Inference]"
+  ],
+  "actions": [
+    "Check dispute_channel first: INTERNAL is decided by PayPal, EXTERNAL by the card issuer or bank",
+    "On a card case, read external_reason_code for the issuer's own reason, available only for unbranded card transactions",
+    "If already refunded, give the refund identifier as PROOF_OF_REFUND evidence; otherwise answer with notes and documents as OTHER evidence",
+    "Answer by the seller_response_due_date; a seller that misses it loses the case to the buyer"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "INTERNAL: a seller that loses PayPal's decision may appeal through PRE_ARBITRATION and then ARBITRATION within the appeal period PayPal sets. EXTERNAL: PayPal forwards the seller's response to a chargeback through the card network to the card issuer for its decision (PayPal developer guide, Disputes Overview, External disputes); whether the seller gets a further round, and how a bank reversal is answered, are [Unverified: no source read states them]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "PayPal accounts under the US User Agreement; channel INTERNAL and EXTERNAL"
+  },
+  "caveat": "The consumer-dispute group is an inference: PayPal does not say who uses this value or for what. A buyer may change the reason on an open dispute, so a case filed as OTHER can later carry a named reason (PayPal developer guide, Disputes lifecycle stages reference).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.buyer-opens-a-dispute-with-paypal-internal"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.seller-responds"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.buyer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.seller",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.card-issuer-or-buyers-bank",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.open-a-dispute-no-window-stated-for-this-reason"
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.seller-responds-by-the-response-due-date",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+          "section": "schema dispute, property seller_response_due_date"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.external-window-set-by-the-card-or-bank-rail"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:PROBLEM_WITH_REMITTANCE"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:liability"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0), schemas dispute_reason, dispute_channel, dispute (external_reason_code, seller_response_due_date); PayPal developer guide, Dispute reasons and evidence, Disputes lifecycle stages reference and Disputes Overview (https://developer.paypal.com/disputes/reasons-evidence.md, /disputes/disputes-lifecycle.md and /disputes/overview.md, undated). Nothing is quoted. Medium because PayPal defines the value only as a catch-all and its use is inferred.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-07",
+    "effective_to": null,
+    "effective_note": "Dated from the last push to PayPal's specification repository (2026-04-07), which holds Disputes 1.11; the served 1.12 has the same value. The date the value first took effect is unknown.",
+    "source_edition": "Disputes 1.11 (1.12 served); developer guide as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The reason enumeration supports the value as the catch-all with no further meaning than other. The channel enumeration supports the INTERNAL and EXTERNAL split, the external reason code field supports the second action (the issuer's own code for a card chargeback, available only for unbranded transactions), the seller response due date field supports the last action, and the lifecycle stages support the appeal stages in the retry guidance."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-lifecycle",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Settlement stage lists a change reason action available to the buyer on an open dispute, which supports the caveat that a case filed as this value can later carry a named reason. Claim stage supports the INTERNAL retry guidance: a merchant can appeal first in PRE_ARBITRATION and then in ARBITRATION, each within an appeal period."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "Supports the INTERNAL versus EXTERNAL decider statements and the rewritten EXTERNAL sentence of the retry guidance: the bank or card issuer adjudicates an external case while PayPal forwards the merchant's response through the card network to the issuer. The guide says nothing about a further round or how a bank reversal is answered, so those Unverified markers are honest. How PayPal maps issuer reasons to this value is not in the guide, and the record marks it as an inference."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-dispute-reasons-and-evidence-2026-06-05",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V24",
+        "notes": "The section for this value supports the evidence action: proof of refund by refund identifier, and other notes or documents."
+      }
+    ]
+  }
+}

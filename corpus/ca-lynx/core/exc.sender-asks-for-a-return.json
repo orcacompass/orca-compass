@@ -1,0 +1,89 @@
+{
+  "uid": "ca-lynx:exc.sender-asks-for-a-return",
+  "id": "exc.sender-asks-for-a-return",
+  "rail": "ca-lynx",
+  "class": "Exception",
+  "name": "Sending participant asks the receiver to return an erroneous payment",
+  "summary": "After settlement, the sending participant finds that its own payment message was wrong in one of the ways Rule 10 s.2(a) recognises and asks the receiving participant to send the amount back, possibly offering an indemnity. The request and any indemnity travel over Swift, outside the four Lynx payment messages [Inference: Rule 10 s.5 says the indemnity is received via Swift, and Rule 6 s.3 admits only the four payment message types to Lynx].",
+  "money_moves": true,
+  "outcome": "If the payee has not yet been paid, the receiving participant is free to send the money back by pacs.004, against an indemnity if it asked for one. If it declines, or the payee already has the money, the payment stands and any recovery lies outside Lynx [Inference: no Lynx text read provides another route]. Back valuation under Rule 14 s.9 is a different request: it changes the value date of the payee's credit, not who holds the money.",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-10-finality-and-return",
+      "section": "ss.2(a), 5, 14(b)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-6-payment-transmission",
+      "section": "s.3(a)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-14-claims-and-compensation",
+      "section": "s.9"
+    },
+    {
+      "type": "initiated_by",
+      "to": "ca-lynx:role.sending-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "ca-lynx:role.receiving-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-lynx:rule.recall-the-sender-may-ask-for-an-erroneous-payment-back"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-lynx:rule.recall-once-the-payee-has-the-money-lynx-has-no-route-back"
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-lynx:rule.return-a-return-is-a-new-pacs004-payment-from-the-receiver"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-lynx:exc.payment-return"
+    }
+  ],
+  "basis": {
+    "sources": "Lynx Rule 10 ss.2(a), 5, 14(b); Lynx Rule 6 s.3(a); Lynx Rule 14 s.9, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-07-27",
+    "effective_to": null,
+    "effective_note": "2026-07-27 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed. Rule 10 amendment 8, effective 2026-07-27, added email as a way to give the notice required before a return of more than $25,000,000.",
+    "source_edition": "Lynx Rule 10, Finality and Return, implemented 2021-08-29, eight amendments, the last (email added as a way to give notice of returns over $25 million) approved by the Board 2026-05-28 and effective 2026-07-27; Lynx Rule 6, Payment Transmission, implemented 2021-08-29, four amendments, the last effective 2025-11-24; Lynx Rule 14, Claims and Compensation, implemented 2021-08-29, five amendments, the last two effective 2025-11-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-rule-10-finality-and-return",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 10 (2026 edition) section 2(a) supports the kinds of error in the sender own message that the request can rest on. Section 5 supports the sender asking for the amount back, the receiver returning only if the payee has not yet been paid, and an optional indemnity requested by the receiver and received via Swift. Section 14(b) supports the return of an amount the sender originated being a pacs.004. The record marks as inferences that the request travels outside the four payment messages and that no other route exists once the payee has the money."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-6-payment-transmission",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 6 (2025 edition) section 3(a) supports only pacs.008, pacs.009 core, pacs.009 cov and pacs.004 being accepted for settlement, none of them a request to return, which is the basis for the marked inference."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-14-claims-and-compensation",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 14 (2025 edition) section 9 supports back valuation being a separate request, subject to compensation and agreement, to value the payee credit at an earlier date."
+      }
+    ]
+  }
+}

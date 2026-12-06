@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Orca Core v1",
+  "description": "One envelope every Core record shares, the fourteen classes that fill it, the rail fact view (finding F1), and the table of typed relations. Design: an unpublished project note, approved by the maintainer in writing on 2026-09-19, and an unpublished project note, approved 2026-09-20 (six more classes, the typed carriers that are not classes, and the scheme rule for a rail split over several directories). scripts/build.mjs composes each class schema as the envelope plus the class's own fields, and refuses a relation whose type, source class or target class is not in the relations table. A class with no records yet costs nothing: the build, the projection, the pages and the MCP server all work on a corpus that holds none of it.",
+  "$defs": {
+    "anyUid": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*:([A-Z0-9][A-Z0-9._]{1,47}|[a-z][a-z-]{2,23}|(role|txn|exc|rule|src|mandate|rail|state|cal|msg|field|codeset|instr)\\.[a-z0-9][a-z0-9-]*)(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+    },
+    "uidOrNull": {
+      "anyOf": [ { "$ref": "#/$defs/anyUid" }, { "type": "null" } ]
+    },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "basis": {
+      "type": "object",
+      "required": ["sources", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "sources": { "type": "string" },
+        "confidence": { "enum": ["high", "medium", "low"] }
+      }
+    },
+    "corroboration": {
+      "type": "object",
+      "required": ["source", "checked_on", "checked_by", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "$ref": "#/$defs/anyUid" },
+        "checked_on": { "$ref": "#/$defs/isoDate" },
+        "checked_by": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "currency": {
+      "type": "object",
+      "required": ["effective_since", "effective_to", "effective_note", "source_edition", "last_verified", "verified_by", "status", "superseded_by", "corroboration"],
+      "additionalProperties": false,
+      "properties": {
+        "effective_since": { "type": "string" },
+        "effective_to": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "effective_note": { "type": "string" },
+        "source_edition": { "type": "string" },
+        "last_verified": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "verified_by": { "type": ["string", "null"] },
+        "status": { "enum": ["draft", "corroborated", "verified", "superseded"] },
+        "superseded_by": { "type": ["string", "null"] },
+        "primary_not_public": { "type": "boolean" },
+        "corroboration": { "type": "array", "items": { "$ref": "#/$defs/corroboration" } }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "$ref": "#/$defs/anyUid" },
+        "section": { "type": "string" }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "required": ["type", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string" },
+        "to": { "$ref": "#/$defs/anyUid" },
+        "section": { "type": "string" },
+        "condition": { "type": "string" },
+        "facet": { "type": "string" },
+        "effective_since": { "$ref": "#/$defs/isoDate" },
+        "effective_to": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+        "note": { "type": "string" }
+      }
+    },
+    "relations": { "type": "array", "items": { "$ref": "#/$defs/relation" } },
+    "jurisdictions": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "codes": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+        "regions": { "type": "array", "items": { "type": "string" } },
+        "text": { "type": "string" }
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "required": ["direction", "account_type", "transaction_types", "excludes", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "direction": { "enum": ["debit", "credit", "any"] },
+        "account_type": { "enum": ["consumer", "non_consumer", "any"] },
+        "transaction_types": { "type": "array", "items": { "$ref": "#/$defs/anyUid" } },
+        "excludes": { "type": "array", "items": { "$ref": "#/$defs/anyUid" } },
+        "jurisdictions": { "$ref": "#/$defs/jurisdictions" },
+        "text": { "type": "string" }
+      }
+    },
+    "time_window": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["count", "unit", "from", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "count": { "type": "number" },
+            "unit": { "enum": ["second", "minute", "hour", "banking_day", "calendar_day", "business_day", "month"] },
+            "from": { "enum": ["settlement_date", "processing_date", "receipt", "notice_of_refusal", "determination", "discovery", "statement"] },
+            "actor": { "$ref": "#/$defs/anyUid" },
+            "text": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["times", "timezone", "on", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "times": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" } },
+            "timezone": { "type": "string" },
+            "on": { "enum": ["banking_day", "calendar_day", "business_day"] },
+            "actor": { "$ref": "#/$defs/anyUid" },
+            "text": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "limit": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["amount", "currency", "per", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "type": "number" },
+            "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+            "per": { "enum": ["entry", "batch", "file", "day"] },
+            "kind": { "enum": ["cap", "floor", "threshold", "formula"] },
+            "text": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["rate", "unit", "measured_over", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "rate": { "type": "number" },
+            "unit": { "const": "percent" },
+            "measured_over": { "type": "string" },
+            "kind": { "enum": ["cap", "floor", "threshold", "formula"] },
+            "text": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "fee": {
+      "type": "object",
+      "required": ["amount", "currency", "per", "paid_by", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "per": { "enum": ["entry", "batch", "file", "day", "month"] },
+        "paid_by": { "$ref": "#/$defs/anyUid" },
+        "received_by": { "$ref": "#/$defs/anyUid" },
+        "text": { "type": "string" }
+      }
+    },
+    "mandate_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount_range": {
+          "type": "object",
+          "required": ["currency", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": ["number", "null"] },
+            "max": { "type": ["number", "null"] },
+            "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+            "text": { "type": "string" }
+          }
+        },
+        "budget": {
+          "type": "object",
+          "required": ["amount", "currency", "period", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "type": "number" },
+            "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+            "period": { "enum": ["day", "week", "month", "quarter", "year", "mandate"] },
+            "text": { "type": "string" }
+          }
+        },
+        "recurrence": {
+          "type": "object",
+          "required": ["text"],
+          "additionalProperties": false,
+          "properties": {
+            "max_occurrences": { "type": ["number", "null"] },
+            "every": { "enum": ["day", "week", "month", "quarter", "year"] },
+            "text": { "type": "string" }
+          }
+        },
+        "execution_window": {
+          "type": "object",
+          "required": ["from", "to", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "from": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-2][0-9]:[0-5][0-9](:[0-5][0-9])?(Z|[+-][0-2][0-9]:[0-5][0-9]))?$" },
+            "to": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-2][0-9]:[0-5][0-9](:[0-5][0-9])?(Z|[+-][0-2][0-9]:[0-5][0-9]))?$" },
+            "text": { "type": "string" }
+          }
+        },
+        "counterparties": {
+          "type": "object",
+          "required": ["text"],
+          "additionalProperties": false,
+          "properties": {
+            "text": { "type": "string" }
+          }
+        }
+      }
+    },
+    "liability_holder": {
+      "type": "object",
+      "required": ["role", "condition", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "role": { "$ref": "#/$defs/anyUid" },
+        "condition": { "type": "string" },
+        "text": { "type": "string" }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time_window": { "$ref": "#/$defs/time_window" },
+        "limit": { "$ref": "#/$defs/limit" },
+        "fee": { "$ref": "#/$defs/fee" },
+        "eligibility": { "$ref": "#/$defs/eligibility" },
+        "liability_holder": { "$ref": "#/$defs/liability_holder" }
+      }
+    }
+  },
+  "envelope": {
+    "required": ["uid", "id", "rail", "class", "name", "relations", "basis", "currency"],
+    "properties": {
+      "uid": { "type": "string" },
+      "id": { "type": "string" },
+      "rail": { "type": "string" },
+      "class": { "type": "string" },
+      "name": { "type": "string" },
+      "summary": { "type": "string" },
+      "relations": { "$ref": "#/$defs/relations" },
+      "basis": { "$ref": "#/$defs/basis" },
+      "currency": { "$ref": "#/$defs/currency" }
+    }
+  },
+  "classes": {
+    "Rail": {
+      "prefix": "rail",
+      "file": "corpus/<rail>/meta.json",
+      "envelope": false,
+      "schema": {
+        "type": "object",
+        "required": ["uid", "id", "class", "rail", "name", "governing_authority", "snapshot"],
+        "additionalProperties": false,
+        "properties": {
+          "uid": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*:rail\\.[a-z0-9][a-z0-9-]*$" },
+          "id": { "type": "string", "pattern": "^rail\\.[a-z0-9][a-z0-9-]*$" },
+          "class": { "const": "Rail" },
+          "rail": { "type": "string" },
+          "name": { "type": "string" },
+          "governing_authority": { "type": "string" },
+          "country": { "type": "string" },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "operators": { "type": "array", "items": { "type": "string" } },
+          "record_label": { "type": "string" },
+          "brief": { "type": "string" },
+          "scheme": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*:rail\\.[a-z0-9][a-z0-9-]*$" },
+          "snapshot": { "$ref": "#/$defs/isoDate" },
+          "rates": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "watch": { "type": "object" },
+          "known_gaps": { "type": "array", "items": { "type": "string" } },
+          "relations": { "$ref": "#/$defs/relations" }
+        }
+      },
+      "rate": {
+        "type": "object",
+        "required": ["level", "kind", "rule"],
+        "additionalProperties": false,
+        "properties": {
+          "level": { "type": "string" },
+          "kind": { "type": "string" },
+          "rule": { "$ref": "#/$defs/anyUid" },
+          "codes": { "type": "string" }
+        }
+      }
+    },
+    "Role": {
+      "prefix": "role",
+      "file": "corpus/<rail>/core/role.<slug>.json",
+      "required": ["summary", "kind"],
+      "properties": {
+        "class": { "const": "Role" },
+        "kind": { "enum": ["party", "institution", "operator", "service_provider", "authority", "agent"] }
+      }
+    },
+    "TransactionType": {
+      "prefix": "txn",
+      "file": "corpus/<rail>/core/txn.<slug>.json",
+      "required": ["summary", "sec_code", "directions", "account_types", "value"],
+      "properties": {
+        "class": { "const": "TransactionType" },
+        "sec_code": { "type": ["string", "null"] },
+        "directions": { "type": "array", "minItems": 1, "items": { "enum": ["debit", "credit"] } },
+        "account_types": { "type": "array", "minItems": 1, "items": { "enum": ["consumer", "non_consumer", "any"] } },
+        "value": { "type": "boolean" }
+      }
+    },
+    "Exception": {
+      "prefix": "exc",
+      "file": "corpus/<rail>/core/exc.<slug>.json",
+      "required": ["summary", "money_moves", "outcome"],
+      "properties": {
+        "class": { "const": "Exception" },
+        "money_moves": { "type": "boolean" },
+        "outcome": { "type": "string" }
+      }
+    },
+    "ReasonCode": {
+      "prefix": null,
+      "file": "corpus/<rail>/reason-codes/<CODE>.json",
+      "required": ["summary", "group", "triggers", "actions", "retry", "applies_to"],
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*:[A-Z0-9][A-Z0-9._]{1,47}(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$" },
+        "id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9._]{1,47}(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$" },
+        "class": { "const": "ReasonCode" },
+        "group": { "enum": ["funds", "account", "authorization", "administrative", "consumer-dispute", "network", "check-conversion", "enrollment", "technical"] },
+        "triggers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "actions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "retry": {
+          "type": "object",
+          "required": ["allowed", "guidance"],
+          "additionalProperties": false,
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "guidance": { "type": "string" }
+          }
+        },
+        "applies_to": { "$ref": "#/$defs/eligibility" },
+        "caveat": { "type": ["string", "null"] }
+      }
+    },
+    "Rule": {
+      "prefix": "rule",
+      "file": "corpus/<rail>/core/rule.<slug>.json",
+      "required": ["statement", "rests_on"],
+      "properties": {
+        "class": { "const": "Rule" },
+        "statement": { "type": "string" },
+        "rests_on": { "enum": ["rule", "law", "guidance", "practice"] },
+        "facet": { "enum": ["finality", "settlement", "hours", "limits", "return", "recall", "refund", "liability", "consumer-law", "messages", "participants", "decision-points"] },
+        "parameters": { "$ref": "#/$defs/parameters" },
+        "applies_to": { "$ref": "#/$defs/eligibility" }
+      }
+    },
+    "RuleSource": {
+      "prefix": "src",
+      "file": "corpus/<rail>/core/src.<slug>.json",
+      "required": ["summary", "publisher", "url", "source_class", "kind", "edition", "access", "consulted_on"],
+      "properties": {
+        "class": { "const": "RuleSource" },
+        "publisher": { "type": "string" },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "source_class": { "enum": ["authoritative_primary", "public_primary", "secondary"] },
+        "kind": { "type": "string" },
+        "edition": { "type": "string" },
+        "access": { "enum": ["open", "paid", "participant_only", "terms"] },
+        "family": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "consulted_on": { "$ref": "#/$defs/isoDate" }
+      }
+    },
+    "Mandate": {
+      "prefix": "mandate",
+      "file": "corpus/<rail>/core/mandate.<slug>.json",
+      "required": ["summary", "form", "scope"],
+      "properties": {
+        "class": { "const": "Mandate" },
+        "form": { "type": "string" },
+        "scope": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "constraints": { "$ref": "#/$defs/mandate_constraints" }
+      }
+    },
+    "LifecycleState": {
+      "prefix": "state",
+      "file": "corpus/<rail>/core/state.<slug>.json",
+      "required": ["summary", "terminal", "money_moved"],
+      "properties": {
+        "class": { "const": "LifecycleState" },
+        "terminal": { "type": "boolean" },
+        "money_moved": { "enum": ["yes", "no", "unknown"] },
+        "visible_as": { "type": ["string", "null"] }
+      }
+    },
+    "Calendar": {
+      "prefix": "cal",
+      "file": "corpus/<rail>/core/cal.<slug>.json",
+      "required": ["summary", "timezone", "business_days", "holidays", "year_range"],
+      "properties": {
+        "class": { "const": "Calendar" },
+        "timezone": { "type": "string", "pattern": "^(UTC|[A-Za-z]+(/[A-Za-z0-9+_-]+)+)$" },
+        "business_days": { "type": "array", "minItems": 1, "items": { "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] } },
+        "holidays": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["date", "name"],
+            "additionalProperties": false,
+            "properties": { "date": { "$ref": "#/$defs/isoDate" }, "name": { "type": "string" } }
+          }
+        },
+        "observed": { "type": ["string", "null"] },
+        "year_range": { "type": "string" }
+      }
+    },
+    "Message": {
+      "prefix": "msg",
+      "file": "corpus/<rail>/core/msg.<slug>.json",
+      "required": ["summary", "standard", "identifier", "direction", "carries_value"],
+      "properties": {
+        "class": { "const": "Message" },
+        "standard": { "enum": ["iso20022", "iso8583", "nacha", "rest_api", "proprietary"] },
+        "identifier": { "type": "string" },
+        "direction": { "type": "string" },
+        "carries_value": { "type": "boolean" }
+      }
+    },
+    "Field": {
+      "prefix": "field",
+      "file": "corpus/<rail>/core/field.<slug>.json",
+      "required": ["summary", "message", "kind", "position", "length", "inclusion"],
+      "properties": {
+        "class": { "const": "Field" },
+        "message": { "$ref": "#/$defs/anyUid" },
+        "kind": { "enum": ["identifier", "amount", "code", "date", "text", "indicator"] },
+        "position": { "type": ["number", "null"] },
+        "length": { "type": ["number", "null"] },
+        "position_note": { "type": "string" },
+        "inclusion": { "type": ["string", "null"], "enum": ["mandatory", "required", "optional", null] },
+        "format": { "type": ["string", "null"] }
+      }
+    },
+    "CodeSet": {
+      "prefix": "codeset",
+      "file": "corpus/<rail>/core/codeset.<slug>.json",
+      "required": ["summary", "values", "owner", "complete"],
+      "properties": {
+        "class": { "const": "CodeSet" },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["code", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "code": { "type": "string" },
+              "name": { "type": "string" },
+              "terminal": { "type": "boolean" },
+              "signals": { "$ref": "#/$defs/anyUid" }
+            }
+          }
+        },
+        "owner": { "type": "string" },
+        "complete": { "type": "boolean" }
+      }
+    },
+    "Instrument": {
+      "prefix": "instr",
+      "file": "corpus/<rail>/core/instr.<slug>.json",
+      "required": ["summary", "kind", "account_type"],
+      "properties": {
+        "class": { "const": "Instrument" },
+        "kind": { "enum": ["account", "card", "token", "stored_credential", "wallet_balance", "alias"] },
+        "account_type": { "enum": ["consumer", "non_consumer", "any"] },
+        "derived_from": { "$ref": "#/$defs/uidOrNull" },
+        "issued_by": { "$ref": "#/$defs/uidOrNull" }
+      }
+    }
+  },
+  "views": {
+    "rail-fact": {
+      "description": "Finding F1: a rail fact is a synthesis over Rules, not a class. It keeps kind rail-fact and its own status, and lists its Rules in order; the build rebuilds today's details[] from them.",
+      "file": "corpus/<rail>/profile/<facet>.json",
+      "schema": {
+        "type": "object",
+        "required": ["uid", "id", "rail", "kind", "facet", "name", "statement", "rules", "exceptions", "applies_to", "relations", "basis", "currency"],
+        "additionalProperties": false,
+        "properties": {
+          "uid": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*:[a-z][a-z-]{2,23}(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$" },
+          "id": { "type": "string", "pattern": "^[a-z][a-z-]{2,23}(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$" },
+          "rail": { "type": "string" },
+          "kind": { "const": "rail-fact" },
+          "facet": { "enum": ["finality", "settlement", "hours", "limits", "return", "recall", "refund", "liability", "consumer-law", "messages", "participants", "decision-points"] },
+          "name": { "type": "string" },
+          "statement": { "type": "string" },
+          "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/anyUid" } },
+          "exceptions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "applies_to": { "type": "string" },
+          "caveat": { "type": ["string", "null"] },
+          "relations": { "$ref": "#/$defs/relations" },
+          "basis": { "$ref": "#/$defs/basis" },
+          "currency": { "$ref": "#/$defs/currency" }
+        }
+      }
+    }
+  },
+  "relations": {
+    "raised_in": [ { "from": ["ReasonCode"], "to": ["Exception"] } ],
+    "returned_by": [ { "from": ["ReasonCode"], "to": ["Role"] } ],
+    "governed_by": [
+      { "from": ["ReasonCode"], "to": ["Rule"] },
+      { "from": ["Exception"], "to": ["Rule"] },
+      { "from": ["Mandate"], "to": ["Rule"] },
+      { "from": ["LifecycleState"], "to": ["Rule"] }
+    ],
+    "counts_toward": [ { "from": ["ReasonCode"], "to": ["Rule"] } ],
+    "applies_to": [
+      { "from": ["ReasonCode"], "to": ["TransactionType"] },
+      { "from": ["Rule"], "to": ["TransactionType"] },
+      { "from": ["Rule"], "to": ["Instrument"] },
+      { "from": ["Field"], "to": ["TransactionType"] }
+    ],
+    "concerns": [ { "from": ["ReasonCode"], "to": ["Mandate"] } ],
+    "sourced_from": [ { "from": ["Rule", "Role", "TransactionType", "Exception", "Rail", "Mandate", "LifecycleState", "Calendar", "Message", "Field", "CodeSet", "Instrument"], "to": ["RuleSource"] } ],
+    "binds": [ { "from": ["Rule"], "to": ["Role"] } ],
+    "part_of": [
+      { "from": ["Rule"], "to": ["Exception"] },
+      { "from": ["Message"], "to": ["Message"] }
+    ],
+    "supersedes": [ { "from": ["Rule"], "to": ["Rule"] }, { "from": ["CodeSet"], "to": ["CodeSet"] } ],
+    "initiated_by": [ { "from": ["Exception"], "to": ["Role"] } ],
+    "decided_by": [ { "from": ["Exception"], "to": ["Role"] } ],
+    "follows": [ { "from": ["Exception"], "to": ["Exception"] } ],
+    "enters": [ { "from": ["Exception"], "to": ["LifecycleState"] } ],
+    "precedes": [ { "from": ["LifecycleState"], "to": ["LifecycleState"] } ],
+    "counted_on": [ { "from": ["Rule"], "to": ["Calendar"] } ],
+    "about": [ { "from": ["Rule"], "to": ["Message", "Field"] } ],
+    "takes_values": [ { "from": ["Field"], "to": ["CodeSet"] } ],
+    "uses": [ { "from": ["TransactionType"], "to": ["Instrument"] } ],
+    "given_by": [ { "from": ["Mandate"], "to": ["Role"] } ],
+    "given_to": [ { "from": ["Mandate"], "to": ["Role"] } ],
+    "authorises": [ { "from": ["Mandate"], "to": ["TransactionType", "Instrument"] } ],
+    "derived_from": [ { "from": ["Mandate"], "to": ["Mandate"] } ],
+    "revoked_via": [ { "from": ["Mandate"], "to": ["Rule"] } ],
+    "evidenced_by": [ { "from": ["Mandate"], "to": ["Rule"] } ],
+    "disputed_via": [ { "from": ["Mandate"], "to": ["Exception"] } ],
+    "defers_to": [ { "from": ["any"], "to": ["rail-fact", "Rule", "Rail"] } ],
+    "see_also": [ { "from": ["any"], "to": ["any"] } ]
+  },
+  "link_attributes": {
+    "section": { "only_on": ["sourced_from"], "note": "Every other link cites a section through evidence." },
+    "condition": { "only_on": ["follows", "governed_by"], "note": "Finding 8 and the Visa bend: an Exception follows another only under a stated condition. Decision 7 of the decision envelope (an unpublished project note) reads a governed_by condition as the fact the Rule's application turns on." },
+    "facet": { "only_on": ["defers_to"], "required_on": ["defers_to"], "note": "A deferral is always about one facet, and the facet is the link's, not the record's." }
+  },
+  "scheme": {
+    "note": "One scheme, one home. A scheme split over several rail directories names its home directory in meta.json: scheme is the home rail's Rail uid, and the home declares none of its own. A member directory holds no Role, Exception, LifecycleState, Calendar, Message, Field, CodeSet or Instrument of its own for a subject the home already holds; it points at the home's record by uid, which the build resolves corpus-wide. RuleSource copies stay per directory, because a corroboration names a RuleSource in the record's own rail (an unpublished project note section 19). The build refuses a structural link across rail directories that are not in one scheme, and refuses a corroboration, an evidence source or a sourced_from target in another rail.",
+    "cross_rail_relations": ["see_also", "defers_to"]
+  }
+}

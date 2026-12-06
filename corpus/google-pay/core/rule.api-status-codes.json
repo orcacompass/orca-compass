@@ -1,0 +1,57 @@
+{
+  "uid": "google-pay:rule.api-status-codes",
+  "id": "rule.api-status-codes",
+  "rail": "google-pay",
+  "class": "Rule",
+  "name": "The four status codes a rejected API call returns",
+  "statement": "A Google Pay API method that rejects returns a PaymentsError carrying a statusCode, a short code for the type of error, and a statusMessage, a developer-facing description of the error and what might fix it. There are four status codes. BUYER_ACCOUNT_ERROR says the current Google user cannot supply payment information. DEVELOPER_ERROR says a passed parameter is badly formatted, and an error message may show in the browser console for every configured environment. MERCHANT_ACCOUNT_ERROR says the site calling the API lacks the right permission, which can be a wrong configuration or a wrong merchant identifier in the request, with the status message giving the detail. INTERNAL_ERROR is a general server error. These describe the API call, not the fate of a payment: there is no reason code list on this rail, and nothing here is a decline, a return or a dispute reason.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.web-error-objects",
+      "section": "PaymentsError; status codes"
+    },
+    {
+      "type": "binds",
+      "to": "google-pay:role.google"
+    },
+    {
+      "type": "part_of",
+      "to": "google-pay:exc.api-call-rejected"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:messages",
+      "note": "A decline of the payment itself carries a network code, not one of these."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages",
+      "note": "A decline of the payment itself carries a network code, not one of these."
+    }
+  ],
+  "basis": {
+    "sources": "Error objects reference, read in full 2026-09-20.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-02-10",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the values; they may be older [Unverified].",
+    "source_edition": "Google Pay API for web, error objects reference, last updated 2025-02-10 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.web-error-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page last updated 2025-02-10), PaymentsError and the common errors table. Supports: a rejected client method returns a PaymentsError holding a short statusCode and a developer-facing statusMessage; exactly four codes are listed, namely buyer account (current Google user cannot supply payment information), developer error (malformed parameter, with a console message possible in every configured environment), merchant account (site lacks permission, through misconfiguration or a wrong merchant identifier, detail in statusMessage) and internal error (general server fault). The page lists nothing about payment declines, returns or disputes, which supports the no-reason-code-list reading."
+      }
+    ]
+  }
+}

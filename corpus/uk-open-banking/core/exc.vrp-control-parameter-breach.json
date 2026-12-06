@@ -1,0 +1,78 @@
+{
+  "uid": "uk-open-banking:exc.vrp-control-parameter-breach",
+  "id": "exc.vrp-control-parameter-breach",
+  "rail": "uk-open-banking",
+  "class": "Exception",
+  "name": "VRP refused for breaching the consent's limits (U014)",
+  "summary": "The PISP submits a VRP payment order that would take the payer past a limit in the consent: more than the per-payment cap, more than a period's cap once earlier payments in that period are counted, or outside the consent's dates or types. The bank must catch this on every payment and refuse it with error code U014, naming the parameter that was breached. It is the API's guard on a long-lived consent, and for sweeping OBL's guideline treats a payment that slipped past it as unauthorised.",
+  "money_moves": false,
+  "outcome": "The bank does not take the payment [Inference: it answers the create call with an error, which leaves no VRP resource]. The PISP can make a smaller payment that fits, wait for the next period, or ask the payer for a new consent with different limits; it cannot widen the existing consent's limits, because the migration endpoints that can rewrite a consent must not change its control parameters.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-open-banking:role.pisp"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.limits-every-vrp-is-checked-against-its-consent"
+    },
+    {
+      "type": "follows",
+      "to": "uk-open-banking:exc.api-error-response",
+      "condition": "the refusal is delivered as an API error response carrying U014"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+      "section": "POST /domestic-vrps"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "OBDomesticVRPControlParameters; PUT and PATCH /domestic-vrp-consents/{consentId}"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-sweeping-guidelines-4-0-1",
+      "section": "Strong Customer Authentication; Right to be refunded"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic VRPs resource page v4.0.1, POST; Domestic VRP Consents resource page v4.0.1, control parameters and the PUT and PATCH sections (control parameters must not change); VRPs for sweeping guideline 4.0.1, Strong Customer Authentication and Right to be refunded. All read 2026-10-25. That a payer gives a fresh consent for new limits is [Inference]: no page read describes amending a consent's limits.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: domestic-vrps and domestic-vrp-consents pages; VRPs for sweeping guideline 4.0.1; as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST /domestic-vrps supports the bank checking each order against the control parameters and returning U014 naming the parameter."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Control parameter dictionary and the PUT and PATCH sections support the limits, dates, types and that migration endpoints must not change control parameters."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-sweeping-guidelines-4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Strong Customer Authentication and Right to be refunded sections support OBL's reading, reported as OBL's own, that a payment outside the parameters is unauthorised for sweeping. The outcome being no VRP resource is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

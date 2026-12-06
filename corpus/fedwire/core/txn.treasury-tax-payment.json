@@ -1,0 +1,56 @@
+{
+  "uid": "fedwire:txn.treasury-tax-payment",
+  "id": "txn.treasury-tax-payment",
+  "rail": "fedwire",
+  "class": "TransactionType",
+  "name": "US Treasury tax payment (pacs.008 to routing number 091036164)",
+  "summary": "A customer transfer sent to the Treasury's tax-payment routing number, 091036164, as a pacs.008 with local instrument CTRC. Every message to that number stops at 5:00 p.m. ET. The guide sets edits for it: an amount above zero and up to a penny below 10 billion dollars, the charge bearer DEBT, the Treasury routing number as both receiver and creditor agent, the taxpayer as creditor, and tax identification, tax type, year and month fields in the remittance part. Sending it is optional for a participant; the only participant that must be able to receive it is the one that operates the Credit Gateway for the Treasury.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "Fedwire Funds Service schedule, processing times table, Tax Payments row"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "pages 3 (footnote 2) and 16 to 17"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service operating hours page (live page) Fedwire Funds Service schedule, processing times table, Tax Payments row; Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) pages 3 (footnote 2) and 16 to 17. All read 2026-10-16. account_types follows who the parties are: bank-to-bank types are non_consumer, the others any. sec_code is null because it is a Nacha field; the local instrument codes are named in the summary.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-07-14",
+    "effective_to": null,
+    "effective_note": "2025-07-14 is the go-live date of the ISO 20022 message set that carries these local instrument codes (disclosure printed page 5); the codes were set out in the guide before that date. The kinds of payment are older: the guide says the codes replace the proprietary format's business function codes.",
+    "source_edition": "Operating hours page as live on 2026-10-16 (no effective date printed); Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table, Tax Payments row. Supports every message to Treasury routing number 091036164 stopping at 5:00 p.m. ET."
+      },
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Pages 3 (footnote 2) and 16 to 17 read. Support: the pacs.008 with CTRC, an amount above zero and up to a penny below 10 billion dollars, charge bearer DEBT, a valid Treasury routing number (in most cases 091036164) as receiver and creditor agent, the taxpayer as creditor, tax identification, tax type, year and period fields, sending being optional, and only the Credit Gateway operator needing to receive. The guide is the 2025-02-27 revision read from a participant bank's host, so it is used for structure only."
+      }
+    ]
+  }
+}

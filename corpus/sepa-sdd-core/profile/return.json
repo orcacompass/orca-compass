@@ -1,0 +1,107 @@
+{
+  "uid": "sepa-sdd-core:return",
+  "id": "return",
+  "rail": "sepa-sdd-core",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can a settled Core collection be sent back, by whom, and by when?",
+  "statement": "Yes, and the call belongs to the Debtor PSP alone. Once the PSPs have settled, the Debtor PSP can push the collection back, and the binding deadline is on settling that Return: five Inter-PSP Business Days from the Settlement Date of the collection. It needs nobody's permission and owes no explanation past a reason code. By default the money goes back through the same CSM that cleared and settled the original collection, unless the participants have agreed otherwise. The Creditor PSP has to make the Debtor PSP whole without any fault being shown, and if it cannot get the money off its own creditor it carries the loss. The same event before settlement is a Reject, which is a different thing: a Reject never settles, a Return unwinds a settlement that already happened.",
+  "rules": [
+    "sepa-sdd-core:rule.return-what-a-return-is",
+    "sepa-sdd-core:rule.return-the-window",
+    "sepa-sdd-core:rule.return-the-grounds",
+    "sepa-sdd-core:rule.return-what-article-93-of-the-payment-services",
+    "sepa-sdd-core:rule.return-the-debtor-psp-is-not-obliged-to-check-anything",
+    "sepa-sdd-core:rule.return-how-the-money-travels-back",
+    "sepa-sdd-core:rule.return-who-ends-up-out-of-pocket",
+    "sepa-sdd-core:rule.return-late-returns-must-not-be-processed",
+    "sepa-sdd-core:rule.return-which-codes-carry-a-return",
+    "sepa-sdd-core:rule.return-the-message-that-carries-it"
+  ],
+  "exceptions": [
+    "Debiting the debtor late does not buy time: the Return still has to settle by D+5 Inter-PSP Business Days (section 4.3.2).",
+    "A Creditor PSP can also Reject a collection its own creditor gave it, and the reasons for that are whatever the two of them agreed rather than a scheme list (section 4.8.39 AT-R004).",
+    "A CSM can Reject before the Debtor PSP ever sees the collection, for example where a PSP is not registered under the BIC used (section 4.8.39 AT-R004). A failed settlement is a separate Reject reason, reported by the Debtor PSP or the CSM when the Debtor PSP's inter-PSP funding is too small to settle, so it arises at settlement and not before delivery (EPC173-14 v8.1, section 3, code ED05).",
+    "Where national law, typically data protection law, forbids the precise code, the guidance permits the generic agent-generated code instead, which leaves the creditor unable to see the real reason (EPC173-14 v8.0, section 3).",
+    "AC13, debtor account is a consumer account, exists for SDD B2B collections and is not available on a Core Return (EPC173-14 v8.0, section 3).",
+    "A participant that adheres to Core as Debtor PSP may apply Core rules to Reject or Return a collection that arrived flagged as a B2B collection (section 2.7)."
+  ],
+  "applies_to": "post-settlement returns of SEPA Direct Debit Core collections, initiated by the Debtor PSP",
+  "caveat": "Five Inter-PSP Business Days is the settlement deadline for the Return, not a grace period the Debtor PSP may spend deciding. A Debtor PSP that debits late still owes the Return inside the original window, which is why late debits and D+5 returns collide in practice.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:hours"
+    }
+  ],
+  "basis": {
+    "sources": "SEPA Direct Debit Core Scheme Rulebook EPC016-06, 2025 version 1.1, date issued 05 October 2025 (marked Public), read for this record: sections 2.7 (erroneous use of the schemes), 4.2 (returns and their grounds), 4.3.2 and 4.3.4 (windows and late presentation), 4.4 (definitions of reject, refusal and return), 4.6.4 PT-04.10 to PT-04.12 (return process and credit risk), 4.8.39 AT-R004 (permitted reasons), 5.9.1 (no-fault reimbursement). EPC Guidance on Reason Codes for SDD R-transactions EPC173-14 version 8.0, 28 November 2024, sections 1 to 3. SDD Core Inter-PSP Implementation Guidelines EPC114-06 2025 version 1.0, sections 2.2 and 2.3. Directive (EU) 2015/2366, consolidated text of 08 April 2024 on EUR-Lex, Article 93.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The D+5 return window and the return process are in the 2025 version 1.1 rulebook, effective 05 October 2025, and predate it [Inference: EPC173-14 v8.0 of November 2024 describes the same window and covers the 2023 rulebooks as well]. Earlier editions were not read, so first effective dates are [Unverified]. The 2026 change request consultation proposes a new reject and return reason code for fraud in SDD Core (EPC010-26 version 1.0, 13 March 2026, item 24) and the same in SDD B2B (EPC011-26 version 1.0, item 24); both are proposals and not adopted. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. Version 1.2 of EPC016-06 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD Core rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "SDD Core Scheme Rulebook EPC016-06, 2025 version 1.2, date issued 30 September 2026; EPC173-14 version 8.1 (2026-09-30); SDD Core Inter-PSP Implementation Guidelines EPC114-06 2025 version 1.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms word for word that a Return settles by D+5 inter-PSP business days from the Settlement Date (4.3.4, PT-04.10), that the scheme imposes no duty on the Debtor PSP to check or hold a mandate for an incoming collection (PT-04.10), the debtor-to-creditor settlement flow through the CSM (PT-04.11), the no-fault reimbursement and credit-risk allocation to the Creditor PSP with no recourse against the Debtor PSP (PT-04.12), and the late-return stop rule (4.3.4). Confirms MD06 as a refund-only code and AC13 as B2B-only against EPC173-14 v8.0 section 3. Does not independently confirm Directive 2015/2366 Article 93, and did not verify the EPC114-06 Inter-PSP Implementation Guidelines citation for the pacs.004.001.09/pacs.002.001.10 message identifiers, which were not read for this check. This directly supports the special-attention question on D+5 return settlement."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 4.2 and 4.4 support the Debtor PSP as the initiator of a Return after inter-PSP settlement, the contrast with a Reject before settlement, and the Creditor PSP's contractual duty to make the Debtor PSP whole. Section 4.3.4 and PT-04.10 support settlement of the Return by D+5 Inter-PSP Business Days from the Settlement Date, with no duty on the Debtor PSP to verify mandates; 4.3.2 supports later debiting not extending that deadline. Section 4.4 final paragraph supports the default of using the original CSM unless participants agree otherwise. PT-04.12 and 5.9.1 support the no-fault indemnity and the loss staying with the Creditor PSP. Section 4.8.37 and 4.8.39 support Creditor PSP rejects having bilaterally agreed reasons, CSM rejects including a PSP not registered under the BIC used, and a settlement-failed reject reason. Section 2.7 supports a Core Debtor PSP rejecting or returning collections presented as B2B. Edition read is v1.2, issued 2026-09-30."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 3 supports the ED05 entry being a Reject code that either the Debtor PSP or the CSM reports when the Debtor PSP's inter-PSP funding facilities are insufficient, the generic agent-generated code being limited to cases where national law such as data protection bars the precise code, and the AC13 account-type code being for B2B collections only. The guidance does not itself say when in the cycle ED05 arises; the record's timing statement follows from it being a Reject. The v8.1 text matches what the record cites as v8.0 on these points."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc010-26-sdd-core-scheme-rulebook-public-consultation-docum",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Item 24 in section 2.11 supports the Core-scheme proposal for a new fraud reason code on Rejects and Returns, as a recommendation put to consultation with an intended effect from November 2027 and not an adopted rule. Version 1.0 dated 13 March 2026."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc011-26-sdd-b2b-scheme-rulebook-public-consultation-docume",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Item 24 in section 2.11 supports the same fraud reason code proposal for the B2B scheme, as a consultation recommendation and not an adopted rule. Version 1.0 dated 13 March 2026."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "uid": "google-pay:recall",
+  "id": "recall",
+  "rail": "google-pay",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a Google Pay payment be recalled or cancelled?",
+  "statement": "Google's help page gives no recall or cancel route for a completed card payment to a third-party merchant, but it does give a dispute route through Google. The cancel routes on the page belong to Google's own charges, subscriptions and Play or YouTube purchases, where Google is the seller. The page also says a payment cannot be disputed until it has finished. For a payment shown in Google Wallet that the user does not recognise, the page tells the user to compare the amount with the bank's own figure and to take the problem to the store first. If the store cannot fix it, the user can refuse the payment through Google's report-a-problem route, and the page says this includes payments made with a card or bank account saved in Wallet. The page names the user's bank as the source of the figure to compare, and lists a bank account among the saved methods that can be refused; its step 4 is the one that sends the user to the bank or card provider as the place to dispute, for a suspected scam or fraudulent charge on a payment the user made. What Google does after a refusal, and whether it reverses anything on the card network, is not stated on the page [Unverified]. Separately, a merchant that finds a payload failing verification or expired can decline to charge it; that rests on the sibling Rules listed here, not on the help page [Unverified for this record].",
+  "rules": [
+    "google-pay:rule.no-wallet-recall",
+    "google-pay:rule.google-is-not-a-party",
+    "google-pay:rule.payload-verification-steps",
+    "google-pay:rule.message-expiration"
+  ],
+  "exceptions": [
+    "A merchant can decline a payload that fails verification or has expired, before the payment method is charged; this is the merchant's check, set out in the sibling Rules, and is not on the help page [Unverified for this record]."
+  ],
+  "applies_to": "Google Pay used to pay a merchant with a credit, debit or prepaid card, on the web, in the two forms the API returns: a card stored as an Android device token (CRYPTOGRAM_3DS) and a card stored on file with the user's Google Account (PAN_ONLY). Not Google's stored balance or bank transfer features, not Google Pay in India, not Google Wallet passes, and not a purchase from Google itself.",
+  "caveat": "The absence of a recall route is drawn from reading the saved pages and finding none [Inference]; the help page does describe a refuse-the-payment route through Google, whose outcome on the card network is not stated. Google's wider help site was not read [Unverified].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:recall",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:recall",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:recall",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Google Pay Help 7644016; Google Pay API Terms of Service section 1; payment data cryptography; read 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the help page carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Google pages saved that day. The date is the effective date the Google Pay API Terms of Service state for themselves; the developer pages carry their own last-updated dates and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Google Pay Help article 7644016, Dispute, report, or cancel a payment, undated page, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.help-dispute-7644016",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V6-sonnet-2026-10-04",
+        "notes": "Read in full on 2026-10-04. Steps 1 to 4 cover the statement: a payment cannot be disputed until it has finished; the cancel routes are for Google purchases, Play, YouTube and subscriptions; for an unrecognised payment shown in Google Wallet the user compares the amount with the bank figure, goes to the store first, then may refuse the payment through the report a problem route, including saved cards and bank accounts; only step 4 sends the user to the bank or card provider, for a scam or fraudulent charge the user made. The page is silent on any recall of a card payment to another merchant, on what Google does after a refusal and on any card network effect, which the record marks as unverified. It does not cover the sibling merchant-side rules or the scope description of authentication methods."
+      },
+      {
+        "source": "google-pay:src.web-request-objects",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V6-sonnet-2026-10-04",
+        "notes": "Read on 2026-10-04 (page dated 2026-10-01). Covers only the scope description of the two card authentication forms: the on-file form tied to the user Google Account returns a card number, and the Android device token form returns a cryptogram generated on the device, for the web API. It says nothing about recall, cancellation, disputes or finality."
+      }
+    ]
+  }
+}

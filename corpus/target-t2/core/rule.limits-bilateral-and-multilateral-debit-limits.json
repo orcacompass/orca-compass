@@ -1,0 +1,76 @@
+{
+  "uid": "target-t2:rule.limits-bilateral-and-multilateral-debit-limits",
+  "id": "rule.limits-bilateral-and-multilateral-debit-limits",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Bilateral and multilateral debit limits cap how far a bank's normal payments to others may exceed what it receives from them",
+  "statement": "An RTGS DCA holder can stop its liquidity draining to particular counterparties. A limit is a debit limit on its net position: normal priority payments it sends, minus all payments (urgent, high and normal) it receives from the same counterparties. A bilateral limit is set against one other RTGS DCA. A multilateral limit, which can only exist alongside at least one bilateral limit, covers every other RTGS DCA without a bilateral limit of its own; there can be one multilateral limit per account. A normal payment that would take the net position past the limit is not settled but waits in the queue, where incoming payments or an optimisation run may free it; urgent and high priority orders are not tested against limits, and no limit can be set against a central bank's account. A limit has to exist as a standing order before the business day starts, with a minimum of EUR 1,000,000 that the operator sets for euro; during the day the holder can change its amount with immediate effect for that day, and a limit reduced to zero cannot be raised again on the same day. A brand new limit only takes effect from the next business day. Changes to limits close with the 18:00 cut-off.",
+  "rests_on": "rule",
+  "facet": "limits",
+  "parameters": {
+    "limit": {
+      "amount": 1000000,
+      "currency": "EUR",
+      "per": "day",
+      "kind": "floor",
+      "text": "Smallest amount at which a standing order for a bilateral or multilateral limit may be defined in euro, set by the operator; the limit itself applies per business day"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Articles 9(1)(c) and 15; Appendix I paragraph 9(b)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.3.2.3, standing order for limit and current limit, and 3.4.4.4.5 (Table 19) (printed pages 38 to 39 and 64 to 65)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "requirements RTGS.UR.HVP.PAYT.050.030, 070.050 and 070.060 (printed pages 16 and 19)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 9(1)(c) (limits a condition of settlement), Article 15(1) to (4) (normal priority only; not against central banks; bilateral and multilateral net positions; multilateral needs a bilateral; real-time changes; zero not changeable the same day; new limits from the next day) and Appendix I paragraph 9(b) (multilateral positions in the multiple optimisation algorithm). T2 RTGS UDFS R2026.NOV section 3.3.2.3 (standing orders for limits processed at start of day; EUR 1,000,000 minimum set by the operator; one multilateral limit; current limits immediate for the day; debit limits not credit limits) and section 3.4.4.4.5 Table 19 (limit modifications closed at the 18:00 cut-off). T2 RTGS URD R2026.NOV requirements RTGS.UR.HVP.PAYT.050.030 (limit check; queue on failure), 070.050 and 070.060 (free limit position updated by debits and credits). All read 2026-10-24.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); Article 15 is in the original wording. The EUR 1,000,000 minimum is cited from the R2026.NOV UDFS (11 September 2026), which does not date it; earlier releases were not read.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part III Articles 9(1)(c), 10(4) and 15, and Appendix I paragraph 9(b), read in the consolidated text for CELEX 02022O0912-20260615 as served by the Publications Office resolver. Supports, in the record order: limits as debit limits on a net position built from normal priority outflows against all inflows from the counterparties; a bilateral limit per counterparty account and a multilateral limit for the remaining accounts that needs at least one bilateral limit; a payment that would breach a limit not being settled while queued orders can still be released by optimisation that respects limits; limits applying to normal priority payments only and not against central banks; real-time changes; a limit set to zero not being changeable again the same day; and a new limit taking effect only from the next business day. The EUR 1,000,000 minimum, the one multilateral limit per account, the standing-order requirement and the 18:00 closing of limit changes rest on the RTGS UDFS source. One authority text on one host."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.3.2.3 (standing order for limit and current limit, printed pages 38 to 39), 3.4.4.4.5 (cut-off for RTGS RTS II and Table 19, pages 64 to 65) and 3.5.5.3.2 (limits, their definition rules and effect, pages 175 to 179). Supports: bilateral limits set against one account and one multilateral limit for all accounts without a bilateral limit; limits applying to normal priority payments as debit limits; a limit needing a standing order defined before the end of the previous business day; the EUR 1,000,000 minimum set by the operator for euro; current limits changeable with immediate effect for that day only and a limit set to zero staying at zero for the rest of the day; no limit possible against central bank accounts; a multilateral limit only where a bilateral one exists; a normal payment above the free limit position being queued until incoming payments arrive or the holder raises or removes the limit; urgent and high priority debits not reducing the limit position; and limit modifications being refused after the 18:00 CET cut-off for RTGS RTS II. Euro scope; the DKK parameter is not claimed by the record."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "uid": "eps:rule.processor-refund-windows",
+  "id": "rule.processor-refund-windows",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "Processor refund windows and options",
+  "statement": "Processors set their own refund terms for EPS: Stripe allows refunds and partial refunds up to 180 days after the payment, and Adyen supports refunds, partial refunds and multiple partial refunds. These are each processor's terms, shorter or different from the Scheme Operator's 13 months.",
+  "rests_on": "practice",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.stripe-eps-payments",
+      "section": "Refunds section; payment method properties"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.adyen-eps",
+      "section": "feature table (Refunds, Partial refunds, Multiple partial refunds)"
+    },
+    {
+      "type": "applies_to",
+      "to": "eps:txn.eps-refund"
+    }
+  ],
+  "basis": {
+    "sources": "Stripe Docs, EPS payments, and Adyen Docs, EPS, both read 2026-09-19. Secondary sources describing processor terms.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.stripe-eps-payments",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The Capabilities list (submission window) and the Refunds section support Stripe allowing full and partial EPS refunds up to 180 days after the original payment, with several partial refunds allowed within the original amount. Stripe sets this as its own processing term; the page says nothing about an eps scheme refund period."
+      },
+      {
+        "source": "eps:src.adyen-eps",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The payment method feature table has check marks in the Refunds, Partial refunds and Multiple partial refunds columns for EPS (marks read from the page HTML as image alternative text) and names no refund window. Supports the Adyen half of the statement only; the page says nothing about an eps scheme refund period."
+      },
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 for the one part the two processor pages cannot support, the Scheme Operator reference point in the closing sentence. Section 8.1 lists the SO checks on a refund request, including that the original payment lies less than 13 months back, so the 13 month figure is the SO limit that the 180 day Stripe window is shorter than. Supports that comparison only, not any processor term."
+      }
+    ]
+  }
+}

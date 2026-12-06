@@ -1,0 +1,103 @@
+{
+  "uid": "ca-acss:903",
+  "id": "903",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Stop placed on the payment",
+  "group": "authorization",
+  "summary": "The account holder's institution has an instruction not to pay this item and returns it. For a pre-authorized debit this is typically the payor stopping it through their own institution [Inference]. The code's label also covers a recall, which none of the rules read defines for AFT [Unverified].",
+  "triggers": [
+    "The payor asked their institution to stop a particular PAD, or every PAD from this payee [Inference]",
+    "The payor cancelled the PAD agreement with the payee and also told their institution to block further debits [Inference]"
+  ],
+  "actions": [
+    "Treat the stop as withdrawn consent for this debit and speak to the payor before sending another [Inference]",
+    "Once the payor revokes, only a new agreement can support another PAD. You have at most 30 calendar days from the notice to stop issuing, and where the agreement sets a cancellation period of 30 days or less the revocation can take effect when that period ends (Rule H1 s.30)",
+    "Do not re-present: only 901 and 908 allow that (Rule F1 s.22)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The rules allow re-presentment only after 901 or 908 (Rule F1 s.22; Rule F4, 'Re-presentment and Rejected Returned ISO Transactions'). [Inference] Once the underlying problem is fixed, a fresh item goes as a new transaction, and for a PAD it still needs a valid agreement and any Pre-notification that agreement requires."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT debits in the ordinary case; the label is not limited to debits and use on credits is [Unverified]"
+  },
+  "caveat": "[Inference] A stop acts on the debit before or as it posts, as an institution dishonour. A payor who wants money back after a debit posted makes a Rule H1 claim instead, and that return carries one of 915 to 921. Standard 007 para 6 puts the two in different categories.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.account-holders-institution",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-of-a-stopped-item-next-business-day",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "Part III, 'Time Limitation for Return'"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:917"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:920"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:915"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 paras 5 and 6 and Appendix I (return reason code list, category 900 to 914); Rule F1 Part III, 'Time Limitation for Return' and 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee', and s.22 on re-presentment; Rule F4 Part III, same headings; Rule H1 s.22(a) and (c). Payments Canada PDFs read 2026-09-18. Rule H1 s.30 on revocation. Restated 2026-10-11 under the cite-do-not-reproduce rule: action 1 followed Rule H1 s.30(a)(ii), (b) and (a)(iii) in near source order; each was read beside the section it cites in Payments Canada Rule H1 (amendment 13, in force 2026-07-27), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Appendix I lists 903 in the dishonoured category 900 to 914 under one label covering both a stop and a recall, with no debit-only marking, which supports the summary and the applies-to wording that use on credits is unconfirmed. No rule read defines a recall procedure for AFT, matching the record's marked gap. Does not address the return window."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Part III Time Limitation for Return supports the next Business Day return deadline the record links to. Section 22 supports that re-presentment is allowed only after 901 and 908, so a stopped item is not re-presented. Does not address the payor's stop instruction or revocation, which rest on Rule H1."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Section 30 supports the revocation action: after a payor revokes, the payee uses best efforts to stop the next cycle, stops issuing new PADs within at most 30 calendar days of the notice, or at the end of an agreed cancellation period of 30 days or less, and needs a new payor agreement for any later PAD. Section 22(c) supports that re-presentment follows Rules F1 and F4 only. The stop-payment instruction itself is not described in the rule and stays marked as inference in the record."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f4",
+        "checked_on": "2026-10-11",
+        "checked_by": "V20 validator (Sonnet 5.5)",
+        "notes": "Part III, Re-presentment and Rejected Returned ISO Transactions, supports that an ISO AFT debit is re-presented only after 901 or 908, matching the retry guidance. Part III Time Limitation for Return gives the same next Business Day return deadline for ISO items."
+      }
+    ]
+  }
+}

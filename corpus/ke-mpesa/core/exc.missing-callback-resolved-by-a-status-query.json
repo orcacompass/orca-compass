@@ -1,0 +1,62 @@
+{
+  "uid": "ke-mpesa:exc.missing-callback-resolved-by-a-status-query",
+  "id": "exc.missing-callback-resolved-by-a-status-query",
+  "rail": "ke-mpesa",
+  "class": "Exception",
+  "name": "Outcome unknown because the callback did not arrive",
+  "summary": "An organisation that sent a request and got a ResponseCode of 0 but no callback does not know whether the payment happened. It asks the Transaction Status API, by M-Pesa receipt number or originator conversation ID, and gets the transaction's status at its result URL (Transaction Status Overview and Use Cases; B2C FAQ 23). For B2C, checking before sending again avoids paying the customer twice (B2C request parameters, OriginatorConversationID).",
+  "money_moves": false,
+  "outcome": "The organisation learns the transaction's final state; the query itself moves no money.",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-transaction-status",
+      "section": "Overview; Use Cases; Request Parameter Definition"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "Request Parameter Definition, OriginatorConversationID; FAQ 23"
+    },
+    {
+      "type": "initiated_by",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-a-status-query-settles-a-missing-callback"
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-the-acknowledgement-is-not-the-outcome"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja Transaction Status page, Overview; Use Cases; Request Parameter Definition; Daraja B2C page, Request Parameter Definition, OriginatorConversationID; FAQ 23, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Transaction Status page (undated, unversioned; page text SHA-256 6f06deb84d42ed08fc849d39e44d76bc62c39fd14b7f90c69bcced6d4b649417, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-transaction-status",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Overview and Use Cases support using the status query when a callback is delayed or missing, by receipt number or originator conversation ID, with the answer sent to the result URL."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "The OriginatorConversationID request parameter and FAQ 23 support checking a B2C payment's status before sending another so as to avoid paying twice."
+      }
+    ]
+  }
+}

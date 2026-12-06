@@ -1,0 +1,81 @@
+{
+  "uid": "fedwire:rule.return-a-payment-return-is-a-value-message",
+  "id": "rule.return-a-payment-return-is-a-value-message",
+  "rail": "fedwire",
+  "class": "Rule",
+  "name": "A payment return is a value message (pacs.004), sent as a payment and not as a request",
+  "statement": "Sending money back is itself a payment. The operator groups the payment return (pacs.004) with the value messages, so it makes its own accounting entry [Inference: it therefore settles gross like any other order]; it is not the nonvalue return request (camt.056), which only asks. A return can answer a customer transfer, bank transfer, cover payment, special-account version or drawdown transfer, carries the local instrument code of the payment returned, and takes that payment's cutoff. The documents read do not say how soon after the original a return must be sent, or whether the receiver must send one.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "pages 3 and 9 (Table 2 and footnote 8)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.pfmi-disclosure-2025-12-05",
+      "section": "printed pages 15 to 16 (Table 2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "processing times table, return rows"
+    },
+    {
+      "type": "binds",
+      "to": "fedwire:role.receiving-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.customer-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.bank-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.drawdown-transfer"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) pages 3 and 9 (Table 2 and footnote 8); 2025 Fedwire Funds PFMI Disclosure (dated 2025-12-05) printed pages 15 to 16 (Table 2); Fedwire Funds Service operating hours page (live page) processing times table, return rows. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-07-14",
+    "effective_to": null,
+    "effective_note": "2025-07-14 is the date the ISO 20022 message set went live (disclosure printed page 5); the guide read is the pre-go-live revision of 2025-02-27, so the message detail may have changed since.",
+    "source_edition": "Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05; Operating hours page as live on 2026-10-16 (no effective date printed). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Pages 3 and 9 (Table 2 and footnote 8) read. Support: the payment return (pacs.004) listed among value messages apart from the nonvalue return request (camt.056), the return carrying the local instrument code of the message returned, and the codes it can carry covering customer, bank, cover, special-account and drawdown transfers. The guide is the 2025-02-27 revision read from a participant bank's host, so it is used for structure only."
+      },
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table, return rows. Support: the return taking the cutoff of the payment returned (5:00, 6:45 or 7:00 p.m. ET). The record's own inference about gross settlement is marked as an inference and is not confirmed here. No source read gives a return deadline or a duty to return."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Printed pages 15 to 16 (Table 2) read. Shows pacs.004 returns with the cutoff of the payment returned. The disclosure otherwise treats returns only as a message type and gives no return deadline or duty."
+      }
+    ]
+  },
+  "facet": "return"
+}

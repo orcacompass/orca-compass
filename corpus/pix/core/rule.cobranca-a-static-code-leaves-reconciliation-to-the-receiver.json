@@ -1,0 +1,47 @@
+{
+  "uid": "pix:rule.cobranca-a-static-code-leaves-reconciliation-to-the-receiver",
+  "id": "rule.cobranca-a-static-code-leaves-reconciliation-to-the-receiver",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix QR codes: a static code's identifier is the receiver's to keep consistent",
+  "statement": "In the context of the API Pix, the payee's bank has no way to make sure a transaction identifier does not repeat on static QR codes, because those codes are not made through the API Pix and so are not registered with the bank beforehand. Sometimes repeating it is the point, as with a fixed code at a counter with no amount; sometimes it should be avoided, as with a code made for one sale. In that context keeping payments on static codes consistent is left wholly to the receiver, and the one thing the API Pix offers for them is a way to list the payments that arrived with a given identifier. The manual carves out static codes the payee's bank generates in its own app: there the bank is responsible for filling the identifier, within the minimum user-experience requirements. When a static code carries an identifier other than the value of three asterisks, the payer's bank passes it on unchanged in the payment message (pacs.008) (Annex V section 2.1).",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "Annex I section 5.3.2 with footnote 83, and Annex V section 2.1"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.receiving-user"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-cobranca"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 Annex I section 5.3.2 with footnote 83 and Annex V section 2.1, read 2026-10-19 (the first draft was read 2026-09-22).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the provision predates version 2.10.0 and its date was not traced",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. Pix Cobranca entered the Regulamento on 2020-11-03 (Resolucao BCB n. 30/2020); the manual details read are those of version 2.10.0.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Annex I section 5.3.2 supports the API Pix scope, the payee bank being unable to prevent a repeated identifier on static codes, repetition being wanted in some uses and unwanted in others, consistency resting wholly on the receiver, and the single API Pix function that lists payments by identifier. Footnote 83 supports the carve-out for static codes generated in the payee bank's own app, left to that bank within the minimum user-experience requirements. Annex V section 2.1 supports the payer bank passing an identifier other than the three-asterisk value through intact into the pacs.008. Read in version 2.10.0."
+      }
+    ]
+  }
+}

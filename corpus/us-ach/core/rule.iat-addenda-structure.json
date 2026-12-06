@@ -1,0 +1,77 @@
+{
+  "uid": "us-ach:rule.iat-addenda-structure",
+  "id": "rule.iat-addenda-structure",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "IAT addenda: seven required, twelve at most, and the operator edits",
+  "statement": "An IAT entry detail record carries at most 12 addenda records. Seven are mandatory, one of each addenda type from 10 to 16 in that order, and describe the parties. Up to five more are optional, drawn from foreign correspondent bank addenda (type 18) and remittance addenda (type 17), with no more than two of type 17. The ACH Operator rejects the IAT when the total exceeds 12, when the addenda count in the entry detail record does not match the records attached, when a mandatory addendum is missing or appears twice, when types 10 to 16 are out of sequence, or when there are more than two remittance addenda; types 17 and 18 may appear in any order.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-faqs-2021-03-09",
+      "section": "questions 66 to 72"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-iat-faqs",
+      "section": "Format Questions: maximum number of addenda records"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-iat-executive-summary-2008-07-31",
+      "section": "page 3"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.iat"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from the public sources its sourced_from links name, each opened and read that day; the Nacha Operating Rules themselves were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2009-09-18",
+    "effective_to": null,
+    "effective_note": "IAT rules in force since 2009-09-18, per Nacha's 2008 executive summary; no later change to this point identified in the sources read.",
+    "source_edition": "Nacha IAT FAQs (web page dated 2021-05-19; PDF revised 2021-03-09), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Addenda questions 66 to 72 of the March 2021 revision. Supports: twelve addenda is the ceiling per IAT entry detail; the first seven are mandatory, carry addenda type codes 10 to 16 and describe the parties; five more are optional, drawn from remittance addenda (type 17, at most two) and foreign correspondent bank addenda (type 18); the operator rejects the entry when the total passes twelve, when a mandatory addendum is missing or repeated, when types 10 to 16 are out of order, or when more than two remittance addenda are present; types 17 and 18 may be in any order."
+      },
+      {
+        "source": "us-ach:src.frb-iat-faqs",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Format Questions answer on the maximum number of addenda records. Supports: the ACH Operator rejects an IAT item when the twelve addenda maximum is exceeded and also when the addenda count in the entry detail does not match the number of addenda actually present."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-executive-summary-2008-07-31",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read page 3, Information Transmitted in IAT Formats. Supports: an IAT includes seven required addenda, up to two optional remittance addenda and a maximum of five foreign correspondent bank addenda, within the overall limit given elsewhere; and an IAT return repeats the seven required addenda plus one return addenda. The 2009 effective date comes from the page 3 reference to 18 September 2009 as the preparation date."
+      }
+    ]
+  }
+}

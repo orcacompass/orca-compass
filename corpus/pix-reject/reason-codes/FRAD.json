@@ -1,0 +1,108 @@
+{
+  "uid": "pix-reject:FRAD",
+  "id": "FRAD",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Fraudulent Origin",
+  "group": "authorization",
+  "summary": "The receiving participant refuses the payment because it has well-founded suspicion of fraud. BCB describes it as a payment order rejected for well-founded suspicion of fraud (fundada suspeita de fraude). The receiving participant raises it. On Pix this is a reject, not a recall or return request.",
+  "triggers": [
+    "The receiving participant's fraud assessment finds well-founded suspicion of fraud before the credit (Regulamento art. 39, I)"
+  ],
+  "actions": [
+    "Receiving participant: reject when suspicion is well founded, using at least the criteria the BCB publishes (Regulamento arts. 39, I and 39-C)",
+    "Receiving participant: for suspicion that is not well founded, credit the funds with a precautionary hold of up to 72 hours instead (art. 39-B)",
+    "Payer's participant: tell the payer the Pix was refused [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same reason. A fraud reject should not be worked around by sending again. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "The ISO definition describes a cancellation for fraud; on Pix the receiving participant uses it to reject. The payer's participant must also reject on well-founded suspicion (Regulamento art. 38, II), before the order reaches the SPI. Fraud refunds after settlement run through the special return mechanism (MED) in the DICT, not through this code.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-frad-inside-the-time-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:RR04"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DS04"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AC06"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry FRAD (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), version 5.09.1; Regulamento annexed to Resolução BCB nº 1/2020 (consolidated, version 41), arts. 38, 39, 39-B and 39-C; Manual de Tempos do Pix 7.0, sections 1.1, 2 and 4.1.1.2.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.09.1",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 5.09.1, published 2024-08-30 (Notas de Versão in spi.5.13.1.zip (cumulative release notes)). Release note dates are publication dates; the SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Domain table row FRAD in PACS002.xlsx of the 5.12.1 archive supports the ISO name, the meaning stated in the summary, and the receiving participant as the raising party. The notes for version 5.09.1 (2024-08-30) list the code as added, matching the effective note. The table text supports the ISO definition being a cancellation concept that Pix applies as a reject, as the caveat says. Dates of production and the retry guidance are checked against other documents."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The FRAD row of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, meaning and raising party as in 5.12.1, and the release notes for 5.13.1 and 5.13.2 change the pacs.002 table only for other codes (DS02, DU03, RR06 comment, AG01). The statement that the 5.13 line keeps this code with an unchanged comment therefore holds. The 5.13.1 archive is no longer served, so it is read through the cumulative 5.13.2 notes; the record names 5.13.1 where 5.13.2 is now the current archive."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page data read on 2026-10-21 supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page now lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Pages 15 and 16 (Idempotencia) and page 18 (24-hour window for the payment and return cycles) support the retry guidance: a repeated operation within the window gets the answer already sent, the key is the EndToEndId for pacs.008 and the return id for pacs.004, and no retry limit appears in the pages read. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports reading a pacs.002 reject as final."
+      },
+      {
+        "source": "pix-reject:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 38 item II supports the caveat that the payer participant must also reject on well-founded suspicion. Article 39 item I and article 39-C support the trigger and the first action: the receiving participant rejects on well-founded suspicion and applies at least the criteria the BCB publishes. Article 39-B supports the second action: a precautionary hold on suspicion short of that threshold, applied with the credit and lasting at most 72 hours, with a special-return outcome under its paragraph 6; the two articles use two thresholds, which supports the contrast drawn. Text read as consolidated VersaoNormativo 43 on 2026-10-21."
+      },
+      {
+        "source": "pix-reject:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 4.2.1.8 supports the caveat that refund requests for well-founded fraud suspicion run through the DICT after settlement, with a service target for concluding them."
+      }
+    ]
+  }
+}

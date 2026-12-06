@@ -1,0 +1,60 @@
+{
+  "uid": "uk-open-banking:role.payer",
+  "id": "role.payer",
+  "rail": "uk-open-banking",
+  "class": "Role",
+  "name": "Payer (the PSU whose account is debited)",
+  "summary": "The account holder whose money moves, and the only party who can authorise it. The payer never calls the API: it agrees a payment or a VRP consent with the PISP, then deals with its own bank directly, authenticating there either by being redirected or on a separate device, choosing the account to pay from if the PISP did not name one, and accepting or refusing the consent as a whole, never in part. For a VRP it can later withdraw the consent through the PISP or in its bank's own online channel, and it may re-authenticate a VRP consent the bank cancelled, so long as the consent has not passed its end date. A single domestic payment consent, once authorised, cannot be withdrawn. The standard's term for this party is PSU, a term it also uses for a payee; Orca's records use it for the payer.",
+  "kind": "party",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Basics, Actors (PSU)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Basics, Steps 1 and 3; Consent Authorisation; Consent Revocation; Consent Re-authentication"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "Basics, Steps 1 and 3; Consent Authorisation; Consent Revocation"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Read/Write Data API Profile v4.0.1, Actors; VRP API Profile v4.0.1, Steps, Consent Authorisation, Consent Revocation and Consent Re-authentication; Payment Initiation API Profile v4.0.1, Steps, Consent Authorisation and Consent Revocation. All read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). When each provision first entered the standard was not traced.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1, specification site pages as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Actors table supports the standard's PSU term, which covers a payer, a payee or both, and the account holder role."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Steps, Consent Authorisation, PSU Authentication Methods, Consent Revocation and Consent Re-authentication support: redirect or separate-device authentication at the bank, account choice at the bank, accept or reject whole, withdrawal through the PISP or the bank's channel, and re-authentication of an AUTH or CANC consent only before its end date."
+      },
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Authorisation and Consent Revocation support the whole-consent decision at the bank, account selection when none was named, and that an authorised payment consent cannot be revoked. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

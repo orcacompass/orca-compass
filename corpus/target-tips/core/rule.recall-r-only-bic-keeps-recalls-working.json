@@ -1,0 +1,89 @@
+{
+  "uid": "target-tips:rule.recall-r-only-bic-keeps-recalls-working",
+  "id": "rule.recall-r-only-bic-keeps-recalls-working",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "A BIC can be closed to new payments yet stay open for recalls and investigations",
+  "statement": "An account holder can set an authorised BIC to R-only, the status the release note ties to exceptional scenarios such as a merger [Inference: that the aim is to wind a BIC down without stranding its past payments is Orca's reading of that example]. From then on TIPS refuses any new instant payment sent from it (DNOR) or to it (CNOR), while recalls and investigations on payments already made keep working, so money can still be asked for and sent back. The holder chooses this BIC by BIC for the BICs authorised on its TIPS account; an ancillary system can do the same on its TIPS AS technical account.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "BICs authorised to settle on a TIPS DCA or TIPS AS technical account"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.3.2.1 and 1.3.2.2; section 4.1, checks 0000012 and 0000013"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-content-of-release-r2026-nov",
+      "section": "item 2 (TIPS-0080-SYS)"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.tips-dca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.ancillary-system"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:DNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:CNOR"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV sections 1.3.2.1 and 1.3.2.2 (a participant or ancillary system may configure an authorised BIC as R-only so that recalls and investigations are processed while new instant payments can be neither sent nor received) and section 4.1, checks 0000012 and 0000013 (R-only flag on the debtor and creditor agent, codes DNOR and CNOR). Content of TIPS Release R2026.NOV, item 2 (change request TIPS-0080-SYS: an intermediate BIC status for exceptional scenarios such as mergers, expected to reduce rejections), public_primary. All read 2026-10-10. The opening sentence on winding down a BIC is Orca's framing of the release note's merger example.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: in the R2026.NOV specification; the release's go-live date was not read for this Rule",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The release note lists TIPS-0080-SYS among the R2026.NOV changes [Inference: the R-only checks are new in that release and absent from R2026.JUN, whose UDFS was not read]. The go-live date of R2026.NOV is held on target-tips:rule.messages-iso-maintenance-releases-in-r2026.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Content of TIPS Release R2026.NOV. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Sections 1.3.2.1 and 1.3.2.2 support a participant or ancillary system flagging each authorised BIC as recall and investigation only so that it can neither send nor receive new instant payments. Section 4.1 checks 0000012 and 0000013 support refusal of a new payment from or to such a BIC with DNOR and CNOR. The wind down framing in the first sentence is the drafter reading and is marked as inference."
+      },
+      {
+        "source": "target-tips:src.tips-content-of-release-r2026-nov",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Item 2 (change request TIPS-0080-SYS) supports an intermediate BIC status for exceptional cases such as mergers, expected to lower the rejection rate, and its allocation to release R2026.NOV. Whether the checks are new in that release is the own marked inference of the record."
+      }
+    ]
+  }
+}

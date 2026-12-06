@@ -1,0 +1,97 @@
+{
+  "uid": "sepa-sdd-core:MD06",
+  "id": "MD06",
+  "rail": "sepa-sdd-core",
+  "class": "ReasonCode",
+  "name": "Disputed authorised transaction",
+  "group": "authorization",
+  "summary": "The debtor asked for its money back within 8 weeks of the debit. In SDD Core this refund is unconditional: the debtor gives no reason and the debtor PSP must refund.",
+  "triggers": [
+    "The amount collected differs from the amount in the pre-notification",
+    "The debtor disputes the charge with the creditor and uses the no-questions-asked refund right",
+    "Any other reason; the debtor does not have to give one (PT-04.15)"
+  ],
+  "actions": [
+    "Contact the debtor to settle the dispute; the refund does not decide who owes what",
+    "Expect the creditor PSP to debit you for the refunded amount, and to recover the refund compensation under your own agreement with it (PT-04.18)",
+    "Check the amount and date you pre-notified against what you collected"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "EPC016-06 2025 v1.2 contains no bar on a new collection under a mandate that is still valid (full text searched; the limit it does give on collecting under a mandate is the 36 month disuse rule in section 4.2) [Inference from absence]. Settle the dispute with the debtor first; a new collection can be refunded again within 8 weeks."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SDD Core"
+  },
+  "caveat": "This is a debtor right, not a PSP return window, and it is not an ACH return: the money can come back up to 8 weeks plus 2 Inter-PSP Business Days after the debit. SDD B2B has no such right. The guidance ties it to the Payment Services Directive as well as the rulebook. The debtor PSP adds refund compensation, interest at the euro short-term rate (EUR STR) from the collection's settlement date to the refund's settlement date (PT-04.16).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.refund-claim-authorised-collection"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sdd-core:exc.refund"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-through-the-debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sdd-core:role.debtor-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.refund-claim-within-8-weeks"
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sdd-core:rule.refund-settled-by-8-weeks-plus-2-days"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MD01"
+    }
+  ],
+  "basis": {
+    "sources": "EPC173-14 v8.0 section 3, entry for MD06 (R-transaction types, use cases, root causes, suggested creditor action); EPC016-06 2025 v1.1 sections 4.3.4, 4.4, 4.6.4 PT-04.15 to PT-04.18 (authorised refund: 8 weeks; settlement by debit date + 8 weeks + 2 Inter-PSP Business Days; refund compensation).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC016-06 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out. EPC173-14 was reissued as v8.1 on 30 September 2026 and replaces v8.0 (2024-11-28); compared in full on 2026-10-02, apart from layout the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to both SDD rulebooks. The next SDD Core rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC016-06 2025, issued and in force on 2026-09-30, replaces v1.1 as the SDD Core rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-E004 (section 4.8.14) and AT-P005 (section 4.8.20) and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC173-14 v8.1; EPC016-06 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-0-sdd-reason-codes",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the code name and meaning and the R-transaction types refund only for SDD Core per EPC173-14 v8.0 section 3. Confirms each return_windows entry against EPC016-06 2025 v1.1: refund claim by the debtor within 8 weeks of the debit date; refund settled no later than debit date + 8 weeks + 2 inter-PSP business days (sections 4.3.4, 4.6.4 PT-04.15 to PT-04.18). Also confirms the refund compensation calculation (EUR STR rate, from the original settlement date to the refund settlement date) at PT-04.16 exactly. No further open questions."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc173-14-v8-1-sdd-reason-codes",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Section 3 entry supports refund only for Core, the unconditional eight week refund, the pre-notification amount mismatch cause and the link to the Payment Services Directive."
+      },
+      {
+        "source": "sepa-sdd-core:src.epc016-06-sdd-core-rulebook-2025-v1-2",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-sonnet-2026-10-18",
+        "notes": "Sections 4.2, 4.3.4, 4.4, PT-04.15 to PT-04.18 and Annex V support: no reason needed from the debtor, the debtor PSP must credit and may claim from the creditor PSP, settlement within eight weeks plus 2 inter-PSP business days, interest compensation at the euro short-term rate from the original settlement date to the refund settlement date, creditor PSP debiting the creditor, the 36 month disuse rule, and SDD B2B giving no such right. A whole-text search found no other bar on a new collection."
+      }
+    ]
+  }
+}

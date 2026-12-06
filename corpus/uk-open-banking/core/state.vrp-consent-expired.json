@@ -1,0 +1,70 @@
+{
+  "uid": "uk-open-banking:state.vrp-consent-expired",
+  "id": "state.vrp-consent-expired",
+  "rail": "uk-open-banking",
+  "class": "LifecycleState",
+  "name": "VRP consent: expired (EXPD)",
+  "summary": "The consent has reached the end date in its control parameters. The bank shows it as EXPD with reason TKXP when it expires the PISP's access for that reason, and no further payment can be made on it. Re-authentication is only open to a consent that has not expired, so a payer who wants the service to continue gives a new consent [Inference].",
+  "terminal": true,
+  "money_moved": "no",
+  "visible_as": "Status EXPD in the domestic-vrp-consents resource",
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.a-vrp-consent-moves-through-five-statuses"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-open-banking:rule.decision-points-the-bank-may-cut-off-access-and-ask-for-re-authentication"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "401 (Unauthorized); Token Errors"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Consent Re-authentication"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+      "section": "State Model - VRP consents; OBDomesticVRPControlParameters (ValidToDateTime)"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Read/Write Data API Profile v4.0.1 (401, Token Errors); VRP API Profile v4.0.1 (Consent Re-authentication); Domestic VRP Consents resource page v4.0.1 (state model, ValidToDateTime). All read 2026-10-25. Terminal is [Inference]: no source read describes a way out of EXPD, and the Token Errors section lets the bank update the status after expiry as an option, so a consent past its end date may not show EXPD at every bank.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: R/W Data API and VRP profiles and the domestic-vrp-consents page, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "401 and Token Errors sections support EXPD with TKXP when a consent's end date has passed and the status update after expiry being optional."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Re-authentication supports re-authentication being open only to a consent not past its end date."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "State Model and the ValidToDateTime parameter support EXPD as a consent status tied to the end date. Terminal status and a fresh consent are marked inferences in the record. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

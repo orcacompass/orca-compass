@@ -1,0 +1,52 @@
+{
+  "uid": "pix:exc.med",
+  "id": "exc.med",
+  "rail": "pix",
+  "class": "Exception",
+  "name": "Mecanismo Especial de Devolucao and Recuperacao de Valores",
+  "summary": "A way to pull value back after settlement outside the ordinary return, run through the DICT rather than a payment message. Three grounds: well founded suspicion that the payment was fraud; an operational failure in a participant's systems, which does not cover a payment the payer properly started and that was credited for the right amount; and a Pix Automatico payment the payer's participant let through when the instruction did not match the payer's authorisation, no authorisation was in force, or the payer's own participant wrongly allowed it through an operational fault. Underlying commercial disputes are outside it, as is suspected fraud where the money went to a third party acting in good faith. Either side can set the return going. The payer's participant asks through the DICT when it spots suspect conduct or gets the payer's complaint, when the failure was in its own systems, or in the Pix Automatico cases. The receiving participant starts it on its own when it has itself identified the suspect conduct or the failure was in its systems, or after a precautionary hold that ends in a well founded suspicion.",
+  "money_moves": true,
+  "outcome": "Where the grounds are made out and money remains, value travels back to the payer's participant; where they are not, the request is closed with a stated reason and nothing moves.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "initiated_by",
+      "to": "pix:role.receiver-psp"
+    },
+    {
+      "type": "decided_by",
+      "to": "pix:role.receiver-psp"
+    }
+  ],
+  "basis": {
+    "sources": "Written by the 2026-09 Orca Core migration from the pix rail facts whose detail lines describe this path. The summary was restated on 2026-10-19 against Regulamento Pix (Res BCB 1/2020, version 43) arts. 41-B (caput items I to III, pars. 1 to 3) and 41-C (items I and II), read for that purpose; a separate validator has not yet re-checked it. The outcome sentence and the DICT closing-reason mechanics were not re-read.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified. From 2027-03-01, version 7.4 (September 2026) of the BCB's Requisitos Minimos para a Experiencia do Usuario, adopted as part of the Regulamento, adds a screening step on the payer's side of this path: the payer's participant must triage the complaint, collect an account of the fraud and judge eligibility before it asks through the DICT, and must not ask where the evidence shows the case is outside the MED (chapter 16, items 6, 11 and 16). The grounds and exclusions in the summary come from arts. 41-B and 41-C, which that version does not amend (2026-10-24).",
+    "source_edition": "Regulamento Pix (Resolucao BCB n. 1/2020) consolidated version 41; Regulamento do SPI (Resolucao BCB n. 195/2022); Manual de Tempos do Pix 7.0; Manual Operacional do DICT 8.5; Catalogo de Servicos do SFN Vol. VI 5.12",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Version 43 art. 41-B read on 2026-10-19. Caput items I to III support the three grounds, including the three Pix Automatico cases under item III. Par. 1 supports the exclusions for underlying commercial disputes and for fraud where the funds went to a third party acting in good faith. Par. 3 supports the carve-out for a payment properly started and credited for the right amount. Art. 41-C items I and II support both starting routes: the receiving participant on its own initiative (own-system conduct or failure, or after a precautionary hold) and on the payer participant's request through the DICT."
+      },
+      {
+        "source": "pix:src.bcb-manual-operacional-dict-8-5",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 17 supports the DICT request channel opened by the payer's participant, the three request reasons (fraud, operational failure, faulty Pix Automatico order), and the outcome sentence: the receiving participant closes the request as accepted in full, accepted in part with a return transaction identifier, or rejected with a mandatory rejection reason, and a rejection means no funds move. Section 17.1 supports the rule that a correctly started and credited payment is not an operational failure."
+      }
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "uid": "ke-mpesa-result:1001",
+  "id": "1001",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Customer's line already busy, or barred",
+  "group": "technical",
+  "summary": "On an M-Pesa Ratiba prompt, M-Pesa could not hold the customer's line for the prompt because something else is already running on it, such as another transaction, an open USSD session or a duplicate session, or because supplementary services are barred for the customer. Safaricom sends it in the callback.",
+  "triggers": [
+    "A transaction is already in progress for the customer (Ratiba Error Codes, row 1001)",
+    "The customer has an open USSD session, or sessions conflict (Ratiba Error Codes, row 1001)",
+    "Supplementary services are barred on the customer's line (Ratiba Error Codes, row 1001)"
+  ],
+  "actions": [
+    "Send one prompt to a customer at a time, and let the customer close the other session first (Ratiba Error Codes, row 1001)",
+    "Try again after two to three minutes; a barred customer has to ask Safaricom to lift the bar (Ratiba Error Codes, row 1001)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry after two to three minutes, one prompt at a time."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.ratiba-standing-order-payment"
+    ],
+    "excludes": [],
+    "text": "M-Pesa Ratiba standing order prompts"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. On M-Pesa Express the same situation is listed as a gateway error (errorCode 500.001.1001), not as result code 1001 (Express Error Codes).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.pin-prompt-ends-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Error Codes, unable to lock subscriber"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Error Codes, unable to lock subscriber"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-what-ends-a-pin-prompt-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Error Codes, unable to lock subscriber"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.ratiba-standing-order-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Error Codes, unable to lock subscriber"
+        }
+      ]
+    },
+    {
+      "type": "concerns",
+      "to": "ke-mpesa:mandate.ratiba-standing-order",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, row 1001"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-express",
+          "section": "Error Codes, unable to lock subscriber"
+        }
+      ]
+    }
+  ],
+  "basis": {
+    "sources": "Daraja M-Pesa Ratiba page, Error Codes, row 1001; Daraja M-Pesa Express page, Error Codes, unable to lock subscriber, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Error Codes table, row 1001, supports the code value, the Ratiba prompt as the API, the meaning that the customer's line could not be locked for the prompt, the three trigger groups (a transaction already running, an open or conflicting session, barred supplementary services), the advice to send one prompt at a time, and the wait of two to three minutes. The sample callback structure supports that the code arrives in the callback. Page text unchanged against the recorded SHA-256; undated."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Common Error Codes table supports the record's caveat: the same busy-line situation is listed there as a gateway error with a three part error code, not as a result code of 1001, and the page shows 1032 as its only sample result code. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

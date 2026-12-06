@@ -1,0 +1,92 @@
+{
+  "uid": "sepa-sct-inst:DNOR",
+  "id": "DNOR",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Originator PSP not registered under this BIC in the CSM",
+  "group": "network",
+  "summary": "The CSM does not have the Originator PSP registered as an SCT Inst participant under the BIC used.",
+  "triggers": [
+    "The Originator PSP is not, or no longer, registered at this CSM",
+    "The Originator PSP sends to its former CSM by mistake"
+  ],
+  "actions": [
+    "Originator PSP: route the transaction to its current CSM",
+    "Originator PSP: agree another means of payment with the Originator, such as SCT"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send a new SCT Inst Transaction through the Originator PSP's current CSM. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "A CSM reject reason in the rulebook (EPC004-16 2025 v1.1 section 4.6.1 AT-R004). The fault sits with the Originator PSP's routing, not with the Beneficiary.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-a-csm-inside-the-maximum-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:CNOR"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AM23"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for DNOR; EPC004-16 2025 v1.1 sections 4.3.2.1 (CT-01.05R, CT-01.06R), 4.2.3 B and C (5-second target, 7-second time-out) and 4.6.1 AT-R002 and AT-R004 (who may reject, reject reasons).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the CSM-only reject ('Originator PSP not registered under this BIC in the CSM', AT-R004) and the 5/7/9-second timing."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 3, entry for DNOR, in version 7.1 of 30 September 2026, supports the record in its order: the debtor-bank-not-registered code is a reject where the Originator PSP is not or no longer registered under that BIC at the CSM, the cause is the Originator PSP sending to its former CSM by mistake, and the actions are to route through the current CSM and to agree another means of payment such as SCT."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 1.2 of 30 September 2026. Section 4.6.1 AT-R004 lists the Originator PSP not being registered under this BIC in the CSM among the CSM reject reasons only; 4.2.3 B and C and 4.3.2.1 (CT-01.05R) support the 5-second and 7-second timing and the reject being sent within the maximum execution time."
+      }
+    ]
+  }
+}

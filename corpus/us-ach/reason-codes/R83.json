@@ -1,0 +1,91 @@
+{
+  "uid": "us-ach:R83",
+  "id": "R83",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Foreign receiving DFI unable to settle",
+  "group": "network",
+  "summary": "The Gateway is returning an outbound IAT because of a settlement problem in the foreign payment system.",
+  "triggers": [
+    "The foreign clearing or settlement system could not settle the payment with the receiving bank"
+  ],
+  "actions": [
+    "Ask the Gateway what failed abroad before sending again",
+    "Expect the returned amount to differ from the original if currency was converted"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "A new entry may be sent once the Gateway confirms the settlement problem is resolved [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.iat"
+    ],
+    "excludes": [],
+    "text": "outbound IAT, returned by the Gateway"
+  },
+  "caveat": "For Gateway use on outbound IAT only.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.gateway"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "note": "[Unverified] CBS Bank's guide gives the 2 banking day window; BMO's lists no time frame for the Gateway codes."
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-return-amount-may-differ"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.iat-gateway-only-return-codes"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from Nacha's public IAT FAQs (web page dated 2021-05-19, and the PDF revised 2021-03-09, questions 40 and 87), which reserve R80 to R85 for Gateways, and from two bank guides read that day: CBS Bank, Quick Reference Guide (March 2025), section on codes used by Gateways for IAT, and BMO, ACH Return Reason Codes (May 2025), section on codes used by Gateway Operators. Code names follow CBS; BMO uses older cross-border wording. The Nacha Operating Rules were not consulted.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2009-09-18",
+    "effective_to": null,
+    "effective_note": "Gateway return codes of the IAT rule in force since 2009-09-18 [Inference: BMO's older wording suggests some codes existed for the earlier cross-border codes]; no later change identified in the sources read.",
+    "source_edition": "CBS Bank guide, March 2025; BMO guide, May 2025; Nacha IAT FAQs; all read 2026-09-19. Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 4, the Gateway section of the code table, R83 row, read. Supports the Gateway returning an outbound IAT because of a settlement problem in the foreign payment system, Gateway use with outbound IAT only, and the two banking day figure in the time frame column, which the record already marks as unverified. The retry guidance is marked as inference in the record and the action advice is not a sourced claim."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-2021-03-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Questions 40, 43 and 87 read. Supports R83 being a Gateway code and that the amount of a returned item can differ from the original when a converted item is converted back at a different rate, which supports the second action. Question 46 says the return timeframe for outgoing IAT entries is set by the receiving country, so this FAQ does not confirm the two banking day figure; the record marks that window unverified."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page 5, the table of codes used by Gateway Operators, R83 row, read. Supports the Gateway returning an outbound IAT because of settlement problems in the foreign payment system, in older cross-border wording, and the record statement that this guide shows no time frame for the Gateway codes (the column reads not applicable), which fits the unverified window note."
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "uid": "mx-spei:messages",
+  "id": "messages",
+  "rail": "mx-spei",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "Which messages carry a SPEI payment, and can an outsider read the format?",
+  "statement": "Not the interbank format. SPEI uses Banco de México's own protocol, which the 2016 PFMI disclosure (Principle 22) calls proprietary and not an international standard: the Reglas nowhere name ISO 20022 and no ISO message name appears in the 296 pages. The Reglas leave the detail to the Manual, a document the Administrador makes available to participants (Regla 2a fracción XXX). Section 8 holds the transfer order types and the format of each order; section 9 holds the instance assignment and the return cause catalogue; section 6 holds the CLABE structure. The messages around an order sit elsewhere: the credit notice in section 5 (Regla 19a), the credit confirmation in Apéndice D (Regla 20a), the CEP link in Apéndice E and the CoDi advices in Apéndice AD. The 2016 PFMI disclosure (p. 13, Principle 23) adds that the Manuals hold reserved information open only to participants and other entities with a legitimate interest. The Aviso de Liquidación, the Confirmación de Abono and the CoDi processing advices are named in the Reglas and specified nowhere Orca can read. What is public is the customer facing edge: the Clave de Rastreo the sending participant assigns, which must be shown back to the customer, and the Referencia Numérica, which must be shown back wherever the payer (or, for a CoDi order, the payee) supplied one (Regla 83a fracción I incisos f and g); the Comprobante Electrónico de Pago and its batch service, whose input file is six comma separated fields per line, UTF-8 without a byte order mark, up to 500 lines, with the institution keys published on the service's own page; and the identifiers the Guías make the result screen show.",
+  "rules": [
+    "mx-spei:rule.formatos-y-tipos-en-el-manual",
+    "mx-spei:rule.catalogo-de-causas-de-devolucion-no-publico",
+    "mx-spei:rule.clave-de-rastreo-y-referencia-numerica",
+    "mx-spei:rule.consulta-de-cep-por-lotes",
+    "mx-spei:rule.sin-confirmacion-de-abono-no-hay-cep",
+    "mx-spei:rule.vinculo-al-cep-en-cinco-minutos",
+    "mx-spei:rule.datos-en-la-notificacion-del-resultado"
+  ],
+  "exceptions": [
+    "A settled but uncredited payment has no CEP at all, because a CEP is built from the receiving participant's Confirmación de Abono. That is the normal state of a payment about to be returned, so the absence of a receipt is not evidence the payment did not settle.",
+    "For CLS operations Banco de México runs a tool that converts between the SPEI format and SWIFT's. Among the sources this fact rests on, the PFMI disclosure that says so is the only one naming another message standard, and it is dated 2016-03-28; Orca makes no claim about every public source.",
+    "The CEP batch lookup service takes only transfers between different participant institutions made on or after 2018-03-16. The guide states that date as a condition of the service and does not say when CEPs themselves began."
+  ],
+  "applies_to": "SPEI in Mexico, in Mexican pesos: ordinary customer to customer transfer orders, low value orders, CoDi orders, Pagos Programados and the four return types, among the 94 direct participants Banco de México lists and the indirect participants they serve",
+  "caveat": "The most valuable thing an integrator would want from this facet, the message layouts and the return cause catalogue, is what Banco de México does not publish, as far as Orca could find [Inference]. This fact caps at medium for as long as that holds, and it will not be fixed by reading harder.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "mx-spei:return"
+    }
+  ],
+  "basis": {
+    "sources": "Reglas del SPEI 2a fracciones VIII, IX, XXX and XL, 5a, 14a, 20a, 21a, 24a, 83a and 85a; Guía de Operación para Usuarios del CEP-Servicio de Consulta por Lotes, November 2025, sections 2, 3.1 and 4.3; Guías versión 1.1 section V.D; SPEI PFMI disclosure of 2016-03-28 on the SWIFT conversion for CLS; read 2026-09-20. PFMI disclosure p. 13, Principle 22 and Principle 23 read 2026-10-19. That no ISO 20022 name appears in the Reglas is stated as an absence [Unverified]. Reglas 19a, 20a and 83a fracción I incisos f and g, and Guías section V.D, re-read 2026-10-22.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-17",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 in Orca Core form and restated 2026-10-22. The date is the day the Diario Oficial de la Federación published Circular 9/2026, which added the Guías whose result-screen duty the last sentence of the statement describes; participants have until 2026-12-14 to comply (second transitorio), and version 1.1 of the Guías applies from the same date, so that sentence is not yet due. The remaining sentences rest on Reglas provisions that Circular 1/2022 and later circulares last set, each with its own date, and the CEP lines carry the November 2025 edition of the batch service guide.",
+    "source_edition": "Circular 14/2017, Reglas del Sistema de Pagos Electrónicos Interbancarios, texto compilado, published in the Diario Oficial de la Federación on 2017-07-04 and including the amendments made by Circulares 5/2018, 11/2018, 18/2018, 3/2019, 8/2019, 1/2022, 15/2022, 16/2022, 12/2023, 2/2025 and 9/2026, the last of them published in the DOF on 2026-06-17; PDF of 296 pages read in Spanish on 2026-09-20; Guía de Operación para Usuarios del CEP-Servicio de Consulta por Lotes, November 2025; PDF of 12 pages marked Uso Público read in Spanish on 2026-09-20; Guías para la homologación de la experiencia de usuario en transferencias electrónicas de fondos a través de dispositivos móviles, versión 1.1, published 2026-08-28 and in force from 2026-12-14; PDF of 58 pages marked Uso Público read in Spanish on 2026-09-20; Sistema de Pagos Electrónicos Interbancarios (SPEI), divulgación del cumplimiento y adopción de los Principios para las Infraestructuras del Mercado Financiero, disclosure date 2016-03-28; PDF of 41 pages read in Spanish on 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mx-spei:src.reglas-spei",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Reglas 2a XXX, 5a, 14a, 19a, 20a and 24a support the Manual as the home of order types and formats (section 8), instance assignment and return causes (section 9), the CLABE structure (section 6), the credit notice (section 5), the credit confirmation (Apendice D), the CEP link (Apendice E) and the CoDi advices (Apendice AD). Regla 83a I f and g supports the Clave de Rastreo shown back and the Referencia Numerica shown back only where supplied, by the payer or for CoDi the payee. A text search of all 296 pages finds no ISO 20022 or message standard name; ISO appears once only as a security standards body in Regla 58a."
+      },
+      {
+        "source": "mx-spei:src.cep-scl-guia",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "The November 2025 guide, sections 2, 3.1 and 4.3, supports the batch input of six comma separated fields per line in UTF-8 without a byte order mark, up to 500 lines, institution keys on the service page, the condition of transfers between different institutions made from 2018-03-16 (the guide does not say when CEPs began), and that a missing Confirmacion de Abono prevents a CEP."
+      },
+      {
+        "source": "mx-spei:src.guias-homologacion",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section V.D supports the identifiers the result screen shows (status, amount, concept, reference, beneficiary data, trace key and CEP link between institutions). Section VII on page 57 says version 1.1 applies from 2026-12-14, which supports saying the duty is not yet due; Circular 9/2026 second transitorio gives the same compliance date."
+      },
+      {
+        "source": "mx-spei:src.spei-pfmi",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "The disclosure dated 2016-03-28 supports the proprietary protocol that is not an international standard (Principle 22), the reserved Manuals open only to participants and parties with a legitimate interest (page 13, and again under Principle 23), and the tool that converts between the SPEI and SWIFT formats for CLS Bank. Its Principle 23 text sits on pages 38 and 39, not page 13."
+      }
+    ]
+  }
+}

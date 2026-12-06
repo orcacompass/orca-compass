@@ -1,0 +1,68 @@
+{
+  "uid": "us-ach:rule.decision-points-what-a-bank-can-cap-in-operator-monitoring",
+  "id": "rule.decision-points-what-a-bank-can-cap-in-operator-monitoring",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "What a bank can cap in the operator's monitoring",
+  "statement": "The operator sells an originating bank a monitoring service in which the bank sets its own cumulative debit and credit caps, keyed either to a routing number on its own or to a routing number together with named company identifications, matched character for character. The bank picks the period the totals build over: a processing day that resets at 3:01 a.m. ET, or a span of days that measures today's value against the credits of the previous two days and the debits of the previous three. A batch over a cap pends, the named contacts are emailed, and the bank releases or rejects it on screen, with an end of day default kept for extraordinary cases. Where the bank monitors by company identification it chooses whether an identification it never defined pends too or passes untouched. The service reaches every batch the operator itself processes, whatever route or software brought it in, and leaves returns out. A receiving bank has a separate service that alerts, rather than caps, on criteria it builds from fields of the incoming file, batch and entry, with file and batch alerts arriving as the file is released and entry alerts at the close of the processing day.",
+  "rests_on": "practice",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-fedach-risk-origination-monitoring",
+      "section": "the caps and how they are keyed, the process day and exposure day accumulation, the pend and email on a cap breach, the choice between pending and passing an undefined company identification, and the exclusion of returns, read 2026-09-20"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-fedach-risk-rdfi-alert",
+      "section": "what the receiving bank's alert service covers, who may subscribe, the fields alert criteria are built from, and when file, batch and entry alerts are sent, read 2026-09-20"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.limits-the-limit-a-sender-actually-hits"
+    }
+  ],
+  "basis": {
+    "sources": "The operator's own FedACH Risk Origination Monitoring Service and FedACH Risk RDFI Alert Service pages, read 2026-09-20. Neither page names a dollar figure or an item count of its own: every threshold is one the subscribing bank sets, so this record states none. rests_on is practice because these are services a bank buys, not obligations the rules impose.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "See source edition",
+    "effective_to": null,
+    "effective_note": "Both service pages are undated, so the read date stands for the edition and no start date is claimed.",
+    "source_edition": "FedACH Risk Origination Monitoring Service and FedACH Risk RDFI Alert Service pages as read 2026-09-20",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.frb-fedach-risk-origination-monitoring",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Service Description section supports the origination half of the record: cumulative debit and credit caps keyed by routing number alone or with company IDs matched exactly; a process day reset at 3:01 a.m. ET or exposure days comparing the current day with the prior two days of credits and three days of debits; batches over a cap pend with an email to designated contacts and release or reject on FedLine screens; an end-of-day default for extraordinary circumstances; a choice to pend or leave unmonitored company IDs the bank never defined; returns excluded; reach regardless of entry point or software."
+      },
+      {
+        "source": "us-ach:src.frb-fedach-risk-rdfi-alert",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The page supports the receiving-bank half of the record: a separate information-only alert service open to any RDFI receiving FedACH transactions, with criteria built from file, batch and entry fields; file and batch alerts go out nearly at release of the file; entry alerts are compared at the close of the processing day."
+      },
+      {
+        "source": "us-ach:src.frb-fedach-fee-schedule-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The FedACH Risk Management Services fee table and its footnote on criteria sets support the opening claim that the operator sells these services: a monthly package fee applies to the monitoring criteria set up for the origination monitoring and RDFI alert services."
+      }
+    ]
+  }
+}

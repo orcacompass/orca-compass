@@ -1,0 +1,141 @@
+{
+  "uid": "sepa-sct:RR03",
+  "id": "RR03",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "Missing Beneficiary name or address (regulatory reason)",
+  "group": "administrative",
+  "summary": "The Beneficiary's name is missing or insufficient, or the Beneficiary address given is in a format no longer allowed.",
+  "triggers": [
+    "The Beneficiary's name is missing",
+    "The Beneficiary's address format is invalid or no longer allowed; unstructured addresses stay supported until the EPC sets a new end date, since the 15 November 2026 date was postponed on 9 September 2026"
+  ],
+  "actions": [
+    "Originator PSP to repair the transfer by completing the Beneficiary's name",
+    "Use a structured or hybrid address if one is given; rulebook v1.2 (in force 30 September 2026) no longer sets an end date for unstructured addresses (AT-E004), so they stay allowed until the EPC announces one, and EPC153-22 v2.2 still recommends moving to structured addresses now"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send again with the Beneficiary data completed. A new transfer is a new Credit Transfer Instruction. A rejected instruction that the Originator PSP repairs and resends is also treated as a new instruction (EPC125-05 2025 v1.2 section 4.3.2.2, CT-01.03R)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "Data protection law in certain SEPA countries bars this code, and MS03 may be used instead (EPC135-18 v6.1 section 3). The guidance does not name the countries. The reason code guidance reissued on 30 September 2026 (EPC135-18 v6.1) names no end date for unstructured addresses under this code; the earlier v6.0 said only November 2026. Rulebook v1.1 fixed 15 November 2026 as the end of unstructured addresses and the EPC postponed that date on 9 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline); rulebook v1.2, in force from 30 September 2026, takes the date out of AT-P005 and AT-E004 without setting another. EPC153-22 v2.2 gives the same position, says unstructured addresses stay allowed until a new end date is set, and recommends moving to structured addresses meanwhile. The Beneficiary address itself is optional (AT-E004). For an address the Beneficiary PSP needs for processing rather than regulation, BE04 applies.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.originator-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.reject-before-settlement-by-the-next-banking-business-day",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.1 and process step CT-01.03R"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.return-within-3-banking-business-days-of-settlement",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.2 and process step CT-01.04R"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:RR01"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:RR02"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:RR04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:BE04"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:MS03"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.1 section 3, entry for RR03 (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC125-05 2025 v1.2 sections 4.3.2.1, 4.3.2.2 CT-01.03R and 4.6.1 AT-R002, AT-R004 (reject: before inter-PSP settlement, by the Originator PSP or the CSM, same day and at the latest the next Banking Business Day); EPC125-05 2025 v1.2 sections 4.3.2.2, CT-01.04R and 4.6.1 AT-R004, AT-R005 (return: Beneficiary PSP, after settlement, message and funds within 3 Banking Business Days after the Settlement Date); EPC125-05 2025 v1.2 sections 4.5.2 DS-02 and 4.6.1 AT-P005, AT-E004 (Originator address mandatory only when either PSP is in a non-EEA SEPA country or territory; v1.2 gives no end date for unstructured addresses, the 15 November 2026 date of v1.1 having been postponed by the EPC on 9 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline); EPC125-05 2025 v1.2 cover note, section 0.2 and Annex IV (the version 1.2 entry); EPC153-22 v2.2 sections 0, 2, 6 and 7.2.1 (unstructured addresses stay allowed until a new end date is set; the recommendation to move to structured addresses; the Beneficiary address is optional)); EPC125-05 2025 v1.2 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.2 was issued and took effect on 2026-09-30 and replaces v1.1, which was issued and took effect on 2025-10-05. v1.1 had set 15 November 2026 as the end of unstructured addresses (v1.0 had said 22 November 2026). The EPC decided on 9 September 2026 to delay that end date for all five of its rulebooks and had set no new one in its notice of 10 September 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). v1.2 takes the date out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV and sets no new one; a word by word comparison with v1.1 on 2026-10-02 found no other change beyond typing corrections. EPC153-22 v2.2, the EPC address guidance effective 2026-09-30, gives the same position for all its payment schemes: unstructured addresses stay allowed until a new end date is set. EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28); v6.1 is the SCT reason code guidance this entry was read against on 2026-10-02, and its entry for this code names no end date for unstructured addresses. The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified].",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2; EPC153-22 v2.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 4.6.1 AT-R004 lists the regulatory reason among both the Reject and the Return reasons, and AT-R002 names the Originator PSP or CSM for Rejects and the Beneficiary PSP for Returns. Section 4.3.2.1 supports a Reject going out the same day where possible and at the latest on the next Banking Business Day, and CT-01.03R supports the CSM passing it on by the next Banking Business Day and a repaired and resent instruction counting as a new Credit Transfer Instruction. Section 4.3.2.2 with CT-01.04R and AT-R005 supports the Return and its funds reaching the Originator PSP within 3 Banking Business Days after the Settlement Date. Chapter 7 supports a Banking Business Day being a T2 day. Section 4.5.2 (DS-02) with AT-E004 supports the Beneficiary address being optional. This edition still dated the end of unstructured addresses 15 November 2026, which version 1.2 dropped. The data protection restriction on this code is not in the rulebook."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section 3, entry for RR03, supports its use as a Reject and Return code, the two use cases (missing Beneficiary name with the address optional, address format invalid or no longer allowed), the Originator PSP repairing by completing the Beneficiary name, and MS03 as the alternative where data protection law in certain SEPA countries bars RR03, with the countries not named. The entry for BE04 supports BE04 being the code for an address needed for further processing. The RR03 entry sets no end date for unstructured addresses. It sets no window and no retry rule."
+      },
+      {
+        "source": "sepa-sct:src.epc-news-address-format-migration-2026-09-10",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The EPC news item of 10 September 2026, read from the page text saved on 1 October 2026, supports the caveat and the second trigger: the board decided on 9 September 2026 to postpone the 15 November 2026 end date for unstructured addresses under all five EPC rulebooks, support for unstructured addresses continues beyond that date, and the board will reconvene in October 2026 to set a new date. It does not mention reason codes."
+      },
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Version 1.2 supports the same operational points as 1.1 for RR03: the regulatory reason is a Reject and Return reason (AT-R004, with AT-R002 naming the parties), a Reject is sent by the next Banking Business Day (4.3.2.1, CT-01.03R), a repaired and resent instruction is a new Credit Transfer Instruction (CT-01.03R), a Return and its funds go within 3 Banking Business Days after the Settlement Date (4.3.2.2, CT-01.04R, AT-R005), a Banking Business Day is a T2 day (chapter 7). DS-02 with AT-E004 supports the Beneficiary address being optional, and the note under AT-E004, the cover note, section 0.2 and Annex IV support the 15 November 2026 end date for unstructured addresses having been removed with no new date set. A comparison with version 1.1 found no other change beyond typing."
+      },
+      {
+        "source": "sepa-sct:src.epc153-22-v2-2-provision-of-addresses",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Sections 0, 2, 6.2 and 6.3 support the postponement: no end date is set, unstructured addresses stay allowed until one is, and only structured and hybrid ones after it. Section 6.5 supports the recommendation to start moving to structured addresses now. Section 7.2.1 supports, for SCT, the Beneficiary address being optional. The document sets no reason code rule, return window or retry rule."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-0-sct-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The earlier edition, published 28 November 2024 and read from the EPC site, supports the caveat statement about it: its RR03 entry ties the address-format use case to a November 2026 phase-out with no day given, and carries the same data protection note pointing to MS03. It is superseded by version 6.1 and sets no window or retry rule."
+      }
+    ]
+  }
+}

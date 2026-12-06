@@ -1,0 +1,62 @@
+{
+  "uid": "klarna-dispute:exc.dispute-window-extension",
+  "id": "exc.dispute-window-extension",
+  "rail": "klarna-dispute",
+  "class": "Exception",
+  "name": "Klarna extends a dispute window (process exception)",
+  "summary": "Klarna may let a dispute run past its normal timeframe and records that it did so as a process exception on the dispute, with one of two reasons: the earlier handling of the case went wrong (DISPUTE_MIS_HANDLED) or a legal requirement calls for it (REGULATORY_REQUIREMENT) (Disputes lifecycle, process exceptions). The V4 dispute object carries these in process_exceptions (migration guide, field mapping). A separate V4 event tells the merchant when its own evidence deadline is extended, and the merchant then works to the new expiry (migration guide, handling deadline extensions).",
+  "money_moves": false,
+  "outcome": "The dispute stays open longer than the standard window; nothing is paid by the extension itself.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "decided_by",
+      "to": "klarna-dispute:role.klarna"
+    },
+    {
+      "type": "follows",
+      "to": "klarna-dispute:exc.dispute-opened"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "Process exceptions, dispute window extension"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Field mapping, process_exceptions; Handling deadline extensions"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna Disputes lifecycle (V4) and migration guide, read 2026-10-25. The values DISPUTE_WINDOW_EXTENSION, DISPUTE_MIS_HANDLED and REGULATORY_REQUIREMENT are given as Klarna writes them.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna, Disputes lifecycle (V4); undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Process exceptions section supports the window extension type, its two reasons (earlier handling went wrong, legal requirement) and what each means."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Field mapping supports the process_exceptions field tracking window extensions, and the webhook section supports the deadline-extended event after which the merchant works to the new expiry."
+      }
+    ]
+  }
+}

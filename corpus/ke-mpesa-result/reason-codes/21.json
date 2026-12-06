@@ -1,0 +1,131 @@
+{
+  "uid": "ke-mpesa-result:21",
+  "id": "21",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "API user lacks the role this API needs",
+  "group": "authorization",
+  "summary": "M-Pesa refused the request because the API user named as initiator has not been given the role the API requires: ORG B2C API Initiator for a B2C payment, Org Reversals Initiator for a reversal. Safaricom sends it in the result callback.",
+  "triggers": [
+    "B2C: the initiator lacks the ORG B2C API Initiator role (B2C Result Codes, row 21)",
+    "Reversal: the initiator lacks the Org Reversals Initiator role (Reversal Result Codes, row 21; FAQs)"
+  ],
+  "actions": [
+    "Have the Business Administrator assign the missing role to the API user on the M-Pesa organisation portal (B2C How To, API roles)",
+    "Send the request again once the role is in place"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resend after the role has been assigned; nothing else about the request needs to change [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.business-to-customer"
+    ],
+    "excludes": [],
+    "text": "B2C payments and reversals initiated through the API"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. ",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.request-refused-for-setup-account-or-receiver",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 21; How To, API roles"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 21; FAQs, API role"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 21; How To, API roles"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 21; FAQs, API role"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-no-deadline-is-set-for-acting-on-a-refused-request",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 21; How To, API roles"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 21; FAQs, API role"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.participants-portal-users-and-api-roles",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 21; How To, API roles"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 21; FAQs, API role"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 21; How To, API roles"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 21; FAQs, API role"
+        }
+      ]
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Result Codes, row 21; How To, API roles; Daraja Reversals page, Result Codes, row 21; FAQs, API role, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row 21, supports the code value, B2C as the API, and the meaning that the API user lacks the B2C initiator role. The How To section on API users and the table of API roles support the named role and that the Business Administrator creates the API user and assigns roles. The record's retry line is marked as inference. Page text unchanged against the recorded SHA-256; undated."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row 21, supports the code value, the Reversal API as a second place it appears, and the meaning that the API user lacks the reversals initiator role. The FAQ on which API role to assign and the table of API roles name that role. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

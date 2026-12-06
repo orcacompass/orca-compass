@@ -1,0 +1,102 @@
+{
+  "uid": "affirm-dispute:rule.merchant-answers-by-response-due-by",
+  "id": "rule.merchant-answers-by-response-due-by",
+  "rail": "affirm-dispute",
+  "class": "Rule",
+  "name": "The merchant answers by the deadline Affirm sets on each dispute, usually 15 days from notice",
+  "statement": "Affirm tells the merchant by email when its action is needed and sets a deadline on each dispute, shown in the email, on the dispute detail page and in the API as response_due_by, which stays empty while nothing is asked of the merchant. Affirm says the merchant typically has 15 days from being notified, with reminders 7 days and 1 day before the deadline. The deadline on the dispute governs, not the typical figure. The merchant may answer with evidence, or agree with the customer and accept by refunding the loan. Affirm sends no opening notice while it is still gathering the customer's side, so a dispute can appear in the settlements report before the merchant is asked anything. What happens when the merchant misses the deadline is not stated on the pages read [Unverified].",
+  "rests_on": "guidance",
+  "parameters": {
+    "time_window": {
+      "count": 15,
+      "unit": "calendar_day",
+      "from": "receipt",
+      "actor": "affirm-dispute:role.merchant",
+      "text": "the deadline set on each dispute (response_due_by), typically 15 days from the merchant's notice [Inference: calendar days; Affirm says days]"
+    }
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "jurisdictions": {
+      "codes": [
+        "US",
+        "CA"
+      ],
+      "text": "Affirm merchants in the United States and Canada"
+    },
+    "text": "Affirm merchants in the United States and Canada"
+  },
+  "relations": [
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.merchant"
+    },
+    {
+      "type": "binds",
+      "to": "affirm-dispute:role.affirm"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+      "section": "Dispute.response_due_by"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-about-disputes-api-v3",
+      "section": "purchase_dispute_opened and purchase_dispute_updated, response_due_by"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+      "section": "Disputes Process Overview; FAQs"
+    },
+    {
+      "type": "sourced_from",
+      "to": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+      "section": "Dispute Process Overview; FAQs"
+    }
+  ],
+  "basis": {
+    "sources": "Get dispute, About Disputes API V3 and the Business Hub US and Canada pages, read 2026-10-25. Restated; both country pages give the same response time and reminders.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Affirm's pages give the date each page was last updated, not when each rule took effect",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Affirm's own developer pages and its US and Canadian Business Hub dispute pages, each opened and read that day. Scope is the United States and Canada.",
+    "source_edition": "Affirm Disputes API V3, Get dispute reference (Markdown copy), OpenAPI 3.0.1, info.version 0.0.1, page updated 2026-05-01; read 2026-10-25; Affirm, About Disputes API V3 (Markdown copy), page updated 2026-07-13; read 2026-10-25; Affirm Business Hub (US), Dispute Resolution, process last updated 2024-07-15; text taken from a browser reading on 2026-10-25; Affirm Business Hub (Canada), Dispute Resolution, no process date shown; text taken from a browser reading on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "affirm-dispute:src.affirm-disputes-api-v3-get-dispute",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The response_due_by property of the Dispute object supports a per dispute deadline by which the merchant must respond."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-about-disputes-api-v3",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "The opened and updated webhook tables support response_due_by being empty until merchant action is required, and set once it is."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-us-dispute-resolution",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "US page, Disputes Process Overview and FAQs, supports the typical 15 days from notice with reminders 7 days and 1 day before the due date, the deadline being stated in the notice, accepting by refunding the loan, and no notice while Affirm is still gathering the customer side. Nothing on the page says what follows a missed deadline, as the record says."
+      },
+      {
+        "source": "affirm-dispute:src.affirm-business-hub-canada-dispute-resolution",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (affirm-dispute batch 1)",
+        "notes": "Canadian page, Dispute Process Overview and FAQs, gives the same typical 15 days, the same reminders at 7 days and 1 day, and the same notice and settlements report points, so the rule holds for Canada."
+      }
+    ]
+  }
+}

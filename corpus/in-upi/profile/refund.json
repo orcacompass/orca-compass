@@ -1,0 +1,52 @@
+{
+  "uid": "in-upi:refund",
+  "id": "refund",
+  "rail": "in-upi",
+  "kind": "rail-fact",
+  "facet": "refund",
+  "name": "How does a UPI refund work?",
+  "statement": "Only partly held. No Reserve Bank document Orca has read describes a merchant refunding a UPI payment. NPCI's UPI Consolidated Circular version 1.0 of 18 September 2026 does: in sections 32.4, 32.10 and 32.11 it has the beneficiary bank process merchant refunds, partial or full, through a refund API or through NPCI's own dispute back office, makes a payee PSP that uses any other channel liable in full for what goes wrong, and requires the payee PSP to show merchants each refund's status. How long a refund may take, and whether it travels as a fresh payment or as a reversal of the original, are not stated in the sections read [Unverified: the Procedural Guidelines and the Operating and Settlement Guidelines the circular points to were not read]. The automatic reversal the Reserve Bank does mandate is for payments that failed, not for goods that disappointed.",
+  "rules": [
+    "in-upi:rule.refund-not-held",
+    "in-upi:rule.auto-reversal-merchant-payment-five-days"
+  ],
+  "exceptions": [
+    "A UPI payment to a merchant that was debited without the merchant getting confirmation is reversed automatically within five days of the transaction. That is a failed payment, not a refund."
+  ],
+  "applies_to": "UPI in India, in INR, as the Reserve Bank of India regulates it. Of the scheme rules NPCI writes for UPI, only the Consolidated Circular version 1.0 is held, so nothing here describes UPI's own message flow, clearing or the procedure a refund follows beyond what that circular's sections 32.4 to 32.11 say.",
+  "caveat": "A customer's dispute with a merchant about goods or services is a separate matter from either the failed payment path or an NPCI refund mechanism, and no document read here addresses it.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "in-upi:return"
+    }
+  ],
+  "basis": {
+    "sources": "RBI/2019-20/67 Annex row 4(b), read 2026-09-20, for what the regulator does cover; NPCI UPI Consolidated Circular version 1.0 (NPCI/UPI/CC/01, 18 September 2026), sections 32.4, 32.10 and 32.11, read 2026-10-04 from the copy saved 2026-09-23. An observation, not a claim about NPCI: on 2026-09-20 a plain automated request to NPCI's website returned HTTP 403.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2026-09-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 and corrected 2026-10-04 after the audit. The fact says what the Reserve Bank documents read do and do not cover, and what sections 32.4, 32.10 and 32.11 of NPCI's Consolidated Circular say about merchant refunds. effective_since carries the date the Reserve Bank sources were read, because an absence has no start date.",
+    "source_edition": "Reserve Bank of India documents read 2026-09-20: RBI/2019-20/67 of 20 September 2019, RBI/2020-21/21 of 6 August 2020, the Integrated Ombudsman notification of 12 November 2021, the 2026 Scheme questions and answers updated 1 July 2026, the certificates of authorisation dated 8 September 2026, two payment systems overview pages, RBI/2025-26/79 of 25 September 2025, RBI/2017-18/15 of 6 July 2017 and RBI/DPSS/2026-27/396 of 21 April 2026; NPCI UPI Consolidated Circular version 1.0 of 18 September 2026, copy saved 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.rbi-tat-circular-2019",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V5-sonnet-2026-10-04",
+        "notes": "Covers the Annex table row 4(b) for UPI: an account debited with no confirmation at the merchant is auto-reversed within T plus 5 days with a per day payment to the customer for delay beyond that, which is the failed payment path the record separates from a refund. The circular says nothing about merchant refunds for goods or services, which matches the record stating that no Reserve Bank document read describes one. Does not cover any NPCI mechanism."
+      },
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V5-sonnet-2026-10-04",
+        "notes": "Read from the copy of the circular saved on 2026-09-23. Covers the refund API for partial and full merchant refunds used by beneficiary banks (section 32.4), the payee PSP choice between the NPCI back office dispute system and the refund API for merchant platforms with full liability on the payee PSP for any other channel (32.10), the payee PSP duty to give merchants a transaction summary that includes refund status and a real time status check (32.11), and the absence of any refund duration or any statement on whether a refund is a fresh payment or a reversal in those sections. Does not cover the Procedural Guidelines or the Operating and Settlement Guidelines it points to, and does not cover the Reserve Bank automatic reversal rules."
+      }
+    ]
+  }
+}

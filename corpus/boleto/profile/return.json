@@ -1,0 +1,75 @@
+{
+  "uid": "boleto:return",
+  "id": "return",
+  "rail": "boleto",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Can a boleto payment be returned, and who returns it?",
+  "statement": "The payer cannot start the interbank devolução itself. A boleto's devolução runs between institutions: the destination institution sends the money back to the receiving institution through the system that settled it, by the next business day where the problem can be caught automatically (a boleto settled twice, a non-conforming payment, or a payment during a database outage that the registration does not support), and within five business days where the receiving institution itself asks, or at any time for fraud. The receiving institution then repays the payer. A payer with a non-conforming payment can go to the receiving institution, which asks the destination institution to attempt a reversal (estorno); the payer is repaid to the extent the reversal is possible (2021 convention art. 34, items I and II). Before payment, a bank can reject a beneficiary's title at entry; that is a rejection of the entry, not a return of money, and the standard does not say whether a rejected title can still be paid.",
+  "rules": [
+    "boleto:rule.devolucao-same-system",
+    "boleto:rule.devolucao-next-business-day",
+    "boleto:rule.devolucao-convention-grounds",
+    "boleto:rule.entry-rejection"
+  ],
+  "exceptions": [
+    "A boleto paid by Pix may be returned under Pix's rules (pix:return). Res. BCB 443 art. 6 par. 2 defers to the rules of any other arrangement a boleto is paid through but does not name Pix, so the application to Pix is Orca's reading [Inference].",
+    "Under the 2021 convention a payment taken at a teller or a banking correspondent during a declared database outage cannot be sent back."
+  ],
+  "applies_to": "The boleto de pagamento in Brazil, in reais: common and dynamic cobrança boletos, proposal boletos and deposit boletos, among institutions authorised by the BCB",
+  "caveat": "A boleto devolução is not started the way a Pix devolução is. Under Res. BCB 1 art. 40 par. 1 and art. 41 par. 1 a Pix return is started by the recipient, whose participant debits the recipient's account and sends the funds to the payer's participant; for a boleto the settlement itself is returned between institutions.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:return"
+    },
+    {
+      "type": "see_also",
+      "to": "boleto:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "boleto:refund"
+    }
+  ],
+  "basis": {
+    "sources": "Res. BCB 443 art. 18; 2021 convention arts. 11, 24, 25, 31 and 32 and annexes VI and VII; CNAB240 v11.0 3.2.1, C044 and C047; read 2026-09-19. Art. 34 of the convention (items I and II) and Res. BCB 1 arts. 40 and 41 (Pix) read 2026-10-22 by the fixer, not yet checked by a validator.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-02-03",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the day Res. BCB 443 entered into force (art. 26); lines from the 2021 convention, CNAB240 and Núclea carry their own dates in their Rules.",
+    "source_edition": "Res. BCB 443 consolidated version 3.0 and IN BCB 611; the 2021 Convenção da Cobrança; CNAB240 version 11.0 (preliminary); Febraban's Nova Plataforma de Boletos page; Núclea's SILOC page and PFMI report version 4; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.bcb-resolucao-443",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Confirms art. 18 and its par. 1 and 2: returns of funds from the destination to the receiving institution go through the system that settled the original obligation, are due by the next business day after settlement where detection can be automated, and when sent through STR go out by 12:00. Confirms art. 16 par. 3 that the return communication on the multilateral route follows the settlement system's own hours. Also confirms art. 6 par. 2, which lets a boleto be paid through another authorised arrangement under that arrangement's rules without naming Pix, so the record's Pix application is rightly an inference. Read from the current consolidated text."
+      },
+      {
+        "source": "boleto:src.convencao-cobranca-2021",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Confirms art. 31 item I (returns on the annex VI grounds due the business day after settlement, by 12:00 when settled through STR) and item II (annex VII request by the receiving institution within five business days of payment, fraud at any time); annex VI items I to IV (double payment, non-conformity, and the two contingency-regime grounds, with teller and correspondent receipts excluded from item III) and annex VII (receiving institution's request, same settlement route as the original). Confirms art. 32 (receiving institution makes funds available to the payer within one business day of the return), art. 34 items I and II (payer directed to the receiving institution, which asks the destination institution to try a reversal; repayment only if the reversal is possible) and art. 24 par. 3 (a teller or correspondent receipt taken in a CIP-declared outage cannot be returned). File checked byte-identical to the recorded hash."
+      },
+      {
+        "source": "boleto:src.resolucao-bcb-n-1-2020-regulamento-pix-consolidated-text",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the caveat's Pix comparison from the current consolidated text: art. 40 par. 1 has the Pix recipient start a Pix return, on its own or at the payer's request, and art. 41 par. 1 has the recipient's participant debit the recipient's account on authorisation and send the funds to the payer's participant with the reason. The text does not address boletos, so a boleto return not being started this way rests on the convention and Res. BCB 443, not on this source."
+      },
+      {
+        "source": "boleto:src.febraban-cnab240-v11-0",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Confirms the entry-rejection sentence: the events table in section 3.2.1 lists confirmation or rejection of a title's entry, and field C044 includes a return movement code for a rejected entry, which concerns the entry of the title and not money going back. The sections read say nothing on whether a rejected title can still be paid, which the record states as the standard being silent. File checked byte-identical to the recorded hash."
+      }
+    ]
+  }
+}

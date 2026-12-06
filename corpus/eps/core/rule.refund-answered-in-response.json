@@ -1,0 +1,51 @@
+{
+  "uid": "eps:rule.refund-answered-in-response",
+  "id": "rule.refund-answered-in-response",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "Refund errors come back in the refund response",
+  "statement": "In the EpsRefundResponse that answers the refund request: the Scheme Operator returns 000 when the merchant's bank accepted the order, or an error code with an ErrorMsg. [Inference: an error response means no payment order exists; the document does not say so, and the reading rests only on the SO's checks in sections 8.1 to 8.3 coming before the order is built and sent to the merchant's bank.]",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-refundierung-1-0-1",
+      "section": "sections 4.6, 7.2, 7.2.1, 7.2.2 (the inference rests on 8.1 to 8.3)"
+    },
+    {
+      "type": "part_of",
+      "to": "eps:exc.refund-refused"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "applies_to",
+      "to": "eps:txn.eps-refund"
+    }
+  ],
+  "basis": {
+    "sources": "eps Refundierung version 1.0.1 (22 October 2018), sections 4.6 and 7.2, read 2026-09-19; sections 8.1 to 8.3 read for the marked inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-refundierung-1-0-1",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V4-sonnet-2026-10-04",
+        "notes": "German text of version 1.0.1 dated 22 October 2018 read in full for this check. Covers: section 7.2, the Scheme Operator reports the outcome of the refund to the merchant in the refund response message, and success only confirms that the merchant bank accepted the payment order, not that payment will happen; section 7.2.1, the status code is 000 when the payment order was accepted and the error codes are those listed in section 4.6; section 7.2.2, the error message text is mandatory; section 4.6, the code table that the error response draws on. Sections 8.1 to 8.3 were read for the inference marked in the statement: the Scheme Operator checks come before the transfer file is built and sent to the merchant bank, and the document never says that an error response means no payment order exists, so that marked clause is not confirmed or contradicted. The English wording is Orca own."
+      }
+    ]
+  }
+}

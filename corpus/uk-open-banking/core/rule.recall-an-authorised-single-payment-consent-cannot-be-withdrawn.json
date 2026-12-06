@@ -1,0 +1,73 @@
+{
+  "uid": "uk-open-banking:rule.recall-an-authorised-single-payment-consent-cannot-be-withdrawn",
+  "id": "rule.recall-an-authorised-single-payment-consent-cannot-be-withdrawn",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "Once the payer authorises a single payment consent it cannot be withdrawn",
+  "statement": "A payment consent for a single payment is short-lived and final once authorised. The payer cannot withdraw it after authorising it, which OBL ties to Article 80 of PSD2; the debit account chosen during authorisation cannot be changed afterwards; and the consent cannot be re-authenticated. Once a payment order has been created from it, the consent moves to COND, which OBL's code set names Consumed. Unlike a VRP consent, then, there is no window in which the payer can stop the payment through the API.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "Consent Revocation; Changes to Selected Account; Consent Re-authentication"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+      "section": "GET /domestic-payment-consents/{ConsentId}, Status; State Model"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+      "section": "code set OBInternalConsentStatus2Code (COND)"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.payer"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-open-banking:txn.domestic-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-open-banking:rule.recall-withdrawing-a-vrp-consent-stops-only-future-payments"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Payment Initiation API Profile v4.0.1, Consent Revocation, Changes to Selected Account and Consent Re-authentication; Domestic Payment Consents resource page v4.0.1, statuses and state model. All read 2026-10-25. Article 80 of PSD2 is cited as OBL cites it; it was not read, and the UK provision that now carries it was not traced [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: PIS profile and domestic-payment-consents pages as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Revocation, Changes to Selected Account and Consent Re-authentication support no revocation after authorisation, citing Article 80 of PSD2 as the profile does, no account change, and short-lived consents without re-authentication."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Status section and State Model support the move to COND once a payment is created."
+      },
+      {
+        "source": "uk-open-banking:src.obl-internal-codeset-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "OBInternalConsentStatus2Code rows support COND being the consumed status. The Article 80 text itself was not read. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "uid": "in-upi:rule.upi-autopay-revocation",
+  "id": "rule.upi-autopay-revocation",
+  "rail": "in-upi",
+  "class": "Rule",
+  "name": "UPI AutoPay: the customer revoking a mandate, through the bank, the app or the merchant's channel",
+  "statement": "The customer is the one who revokes an AutoPay mandate, and the circular gives them three routes. Whatever kind of business the merchant is, its payee PSP must see that the customer can revoke from the merchant's own website or app, and the revocation must travel through the UPI AutoPay channel so the mandate ends everywhere, not merely vanish from the merchant's records. A withdrawal made on the merchant's platform needs no additional factor of authentication under UPI's rules. The other two routes are the customer's bank, which must offer revocation, and the customer's UPI app, which must offer it except on Loan Payments and EMI Collection mandates; UPI HELP may also start one and then pass the customer to the usual AutoPay confirmation screen. The circular does not say that a merchant may end a mandate on its own initiative [Unverified]. Once any member finds a mandate operation failing because the mandate has been revoked or does not exist, it must delete the mandate from its own systems too.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.npci-upi-consolidated-circular-2026",
+      "section": "sections 14.18, 14.19, 14.21, 14.22, 14.23 and 33.4"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.remitter-bank",
+      "note": "sections 14.18 and 14.22"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.third-party-app-provider",
+      "note": "sections 14.19 and 33.4 bind the Payer PSP and the UPI Application Provider, a PSP or a TPAP; Orca holds no separate Role for a payer PSP"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.merchant",
+      "note": "section 14.21 puts the duty on the payee PSP to ensure revocation is offered on the merchant's platform; Orca holds no separate Role for a payee PSP"
+    },
+    {
+      "type": "applies_to",
+      "to": "in-upi:txn.recurring"
+    }
+  ],
+  "basis": {
+    "sources": "NPCI/UPI/CC/01 version 1.0 of 18 September 2026, sections 14.18, 14.19, 14.21 to 14.23 and 33.4, read 2026-09-24 and re-read in the saved copy 2026-10-21. The opening claim in the first version, that a mandate can be ended from the merchant's side as well, was not supported by these sections and was restated 2026-10-21 as the customer revoking through the merchant's channel. The circular uses revoke for the operation and, in section 14.23 only, withdrawal. Two points are open. First, the Reserve Bank's E-mandate Framework 2026 requires the additional factor to withdraw a mandate (in-upi:rule.e-mandate-registration-and-withdrawal), while section 14.23 waives it on the merchant's platform; section 1.6 of the circular says applicable law prevails in a conflict, and whether the two actually conflict (for example because the merchant platform path is treated as the merchant's cancellation, not the customer's) is not settled here. Second, whether a merchant may revoke on its own initiative, rather than on the customer's request made on its platform, is not stated.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-24 from NPCI's UPI Consolidated Circular version 1.0, read from a copy the maintainer saved from npci.org.in on 2026-09-23 because a plain automated request to its website answered HTTP 403 on 2026-09-20 and 2026-10-04 (an observation about Orca's access). The date is the circular's issue date. The circular consolidates Operating Circulars issued up to 31 July 2026 and says it changes none of their effective dates; those circulars were not read, so the rule may have applied earlier.",
+    "source_edition": "NPCI/UPI/CC/01, UPI Consolidated Circular version 1.0, issued 18 September 2026; copy saved 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Saved copy of the circular re-read 2026-10-21. Section 14.18 supports the bank route, 14.19 the app route with the Loan Payments and EMI Collection carve-out, 14.21 the merchant platform route for all merchant segments with the request sent to the AutoPay channel rather than deleted only at the merchant, 14.22 the duty to delete a revoked or missing mandate, 14.23 the waiver of the additional factor for withdrawal on the merchant platform, and 33.4 the UPI HELP start followed by the usual confirmation screen. The circular facilities are given to the user; no AutoPay section read says a merchant may revoke on its own initiative (section 15.6 mentions payee PSP revocation, but for the one time mandate product), consistent with the record marking that point unverified."
+      }
+    ]
+  }
+}

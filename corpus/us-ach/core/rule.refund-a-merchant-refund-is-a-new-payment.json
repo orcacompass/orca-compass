@@ -1,0 +1,45 @@
+{
+  "uid": "us-ach:rule.refund-a-merchant-refund-is-a-new-payment",
+  "id": "rule.refund-a-merchant-refund-is-a-new-payment",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "A merchant refund is a new payment",
+  "statement": "Where a business refunds a customer it originates a fresh credit rather than reversing the original debit. Stripe's documentation describes an ACH refund as a separate credit that shows on the statement as a credit referencing the original descriptor, available for up to 180 days.",
+  "rests_on": "practice",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.stripe-ach-direct-debit",
+      "section": "refunds section, read 2026-09-17"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of us-ach:refund by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out of us-ach:refund by the 2026-09 Orca Core migration; no rule change identified. The fact's date belongs to its other lines, so this one is recorded as long-standing.",
+    "source_edition": "12 CFR 1005 as on eCFR 2026-09-17; Nacha public rule pages read 2026-09-17; Popular Bank guide revised 2025-04-02; Green Book edition published 2025-03",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.stripe-ach-direct-debit",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Refunds section read 2026-10-21. Supports Stripe processing an ACH Direct Debit refund as a separate credit and never as a reversal, the credit showing on the customer statement as a credit that refers to the original payment descriptor, and a 180 day submission window from the original payment. This is one processor and does not by itself show what every business does."
+      },
+      {
+        "source": "us-ach:src.nacha-reversals-and-enforcement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "FAQ on permitted reversal reasons and improper reversals, read 2026-10-21. Supports the general point that a business cannot undo a debit by reversing it to refund a customer: reversals are allowed only for duplicate entries, wrong receiver, wrong amount, wrong date and certain employment-termination PPD credits, a customer refund is none of these, and a reversal outside those reasons is improper and returnable. So a refund has to go out as a new credit. That step is read from the list of reasons, not stated by the page."
+      }
+    ]
+  }
+}

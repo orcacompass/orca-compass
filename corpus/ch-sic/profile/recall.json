@@ -1,0 +1,103 @@
+{
+  "uid": "ch-sic:recall",
+  "id": "recall",
+  "rail": "ch-sic",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can the sending bank stop or recall a SIC RTGS payment?",
+  "statement": "Before settlement, yes: a payment still waiting for cover can be cancelled by the sending bank on its own say-so until 17.00. After settlement the sending bank can only ask. It sends a return request, and the receiving bank must answer it, but may answer no; the money comes back only if that bank chooses to send a return.",
+  "rules": [
+    "ch-sic:rule.recall-cancelling-an-unsettled-payment",
+    "ch-sic:rule.recall-changing-instead-of-cancelling",
+    "ch-sic:rule.recall-asking-for-a-settled-payment-back",
+    "ch-sic:rule.recall-the-answer-is-compulsory-the-outcome-is-not",
+    "ch-sic:rule.recall-reason-codes-on-the-request",
+    "ch-sic:rule.recall-deadlines"
+  ],
+  "exceptions": [
+    "After clearing stop 1 at 17.00 the SNB report no longer describes a right to cancel; a payment still uncovered at the end of the clearing day is deleted by the service anyway (SNB Report and Disclosure Report 2025, chapter 6 'Settlement algorithm').",
+    "Cancelling a payment the recipient was counting on can cost the sender: the SNB report describes a penalty fee the designated recipient may charge when an expected payment is deleted unsettled. [Unverified: whether that fee also applies to a payment the sender cancels, which the report does not say.] (SNB Report and Disclosure Report 2025, footnote 14)",
+    "[Inference: a customer who wants a settled payment back has no claim against SIC, since the sources describe agreements only among participants, the SNB and SIC Ltd.] Between customer and bank, the Code of Obligations makes the payment instruction irrevocable once the customer's account is debited unless the system's rules say otherwise, and a claim against the recipient runs in unjust enrichment (Code of Obligations (SR 220), arts. 470 para. 2bis and 62, consolidated status 1 January 2026, unofficial English translation).",
+    "The instant payments service has its own return request with a closed and service-checked code list; see its profile (SIX Interbank Clearing, Implementation Guidelines SIC IP Service, IP Return Request (camt.056) v2.3, element Cancellation Reason Information / Code)."
+  ],
+  "applies_to": "cancellation of unsettled payments and return requests for settled Swiss franc payments between participants in the SIC RTGS service",
+  "caveat": "The two routes are different in kind. Cancellation acts on the sender's own queued order and needs nobody's agreement; a return request only asks, and whether money comes back is the receiving bank's decision.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:recall"
+    }
+  ],
+  "basis": {
+    "sources": "SIX Interbank Clearing Implementation Guidelines release 4.12 (in force from 21 November 2025): Base Document v2.5 sections 3.3 and 3.8; SIC RTGS Cancellation (camt.008) v2.1 chapter 2; Return Request (camt.056) v2.4 section 3.1 and reason code element; Return Request Rejection (camt.029) v2.3 sections 3.1 and 3.1.1 and status elements. SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapter 6 and footnote 14. Code of Obligations (SR 220) arts. 62 and 470, unofficial English consolidation of 1 January 2026. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail lines Asking for a settled payment back and The answer is compulsory, the outcome is not tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when the release 4.12 guidelines cited took effect. From 2026-11-13 (release 5.3) the cancellation guideline is camt.008 v2.2; the return request and rejection guidelines (camt.056 v2.4, camt.029 v2.3) stay the same versions.",
+    "source_edition": "SIX Implementation Guidelines release 4.12 (Base Document v2.5; camt.008 v2.1; camt.056 v2.4; camt.029 v2.3); SNB Report on the SIC System and Disclosure Report 2025 (May 2026); Code of Obligations status 2026-01-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Version 2.5, valid from 21 November 2025, re-read. Section 3.3 supports the return request route after settlement: the RTGS service validates and forwards the request and a rejection without processing them, while a payment return from the creditor agent is settled by the service and then forwarded. Section 3.8 supports the sender's cancel message, the priority change and the liquidity reservation change, each acknowledged with a receipt."
+      },
+      {
+        "source": "ch-sic:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Read in full. Chapter 6 supports a sender's right to cancel a payment waiting for cover, up to the 17.00 stop and without the recipient's consent, the deletion of a payment still uncovered at the end of the clearing day, and the penalty fee a designated recipient may charge when an expected payment is deleted unsettled (footnote 14). The report says nothing on whether that fee applies to a payment the sender cancels, which the record marks as unverified, and describes no cancellation right after 17.00. Chapter 5 and Disclosure Report principle 1 describe agreements among participants, the SNB and SIC Ltd, which is the basis for the marked inference that a customer has no claim against SIC; chapter 6 also supports the sender changing priority in the wait file."
+      },
+      {
+        "source": "ch-sic:src.six-ig-sic-rtgs-release-4-12",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Re-read from the release 4.12 archive. Return Request (camt.056) v2.4, section 3.1, supports the debtor agent asking for an executed payment back, format validation only, immediate forwarding, no check that the referenced payment was processed in the RTGS service, and the creditor agent's obligation to answer with a payment return or a rejection. Its reason code element supports a short recommended set of codes per variant (interbank, or by the originator) with FRAD and TECH in both, codes not verified by the service, and other codes meant for forwarding from other networks. Return Request Rejection (camt.029) v2.3, sections 3.1 and 3.1.1, supports the refusal as a camt.029 with status RJCR forwarded without processing; the payment return reason FOCR appears in Payment Returns (pacs.004) v2.4. Cancellation (camt.008) v2.1, chapter 2, and Settlement Order Modification (camt.007) support the sender's cancel and priority change. The guidelines state no answering deadline."
+      },
+      {
+        "source": "ch-sic:src.swiss-code-of-obligations-sr-220",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Fedlex English text, status 1 January 2026. Article 470 paragraph 2bis supports the customer-bank point: a cashless payment instruction becomes irrevocable once the customer's account is debited unless the payment system's rules provide otherwise. Article 62 supports a restitution claim for unjust enrichment against a recipient. The text names no payment system, so a customer having no claim against SIC remains the record's own marked inference. Unofficial translation with no legal force."
+      },
+      {
+        "source": "ch-sic:src.six-sic-platform-release-notes-2026-release-5-3",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Version 1.3 of 21 September 2026, section 5.2.2, read for the record's effective note: from release 5.3 on 13 November 2026 the cancellation guideline (camt.008) moves to v2.2, while the return request (camt.056) and rejection (camt.029) guidelines are not on the list of updated RTGS module documents, so they stay at v2.4 and v2.3."
+      },
+      {
+        "source": "ch-sic:src.six-sic-ip-module-documents-release-5-2",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "IP Return Request (camt.056) v2.3, valid from 21 November 2025, supports the last exception: the instant payments service has its own return request, with a closed list of six cancellation reason codes that the service verifies, and it does not verify which codes go with which variant. Only the pointer to the instant payments profile is covered here; that profile's own claims are checked on its record."
+      }
+    ]
+  }
+}

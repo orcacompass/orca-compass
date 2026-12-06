@@ -1,0 +1,61 @@
+{
+  "uid": "us-ach:state.dishonor-contested",
+  "id": "state.dishonor-contested",
+  "rail": "us-ach",
+  "class": "LifecycleState",
+  "name": "Dishonor contested by the RDFI",
+  "summary": "The receiving bank has answered the dishonour inside 2 banking days of its settlement date, either disputing it, on the ground that the original return was in time, was not a duplicate and carried no error, or that the dishonour itself was late or misrouted, or correcting the fields the ODFI said were wrong. A contest sent in time and without errors has to be accepted: the network offers no further round, which makes this the last condition a payment can reach inside it. Anything still in dispute between the two banks is settled outside the ACH Network. The route is closed to IAT.",
+  "terminal": true,
+  "money_moved": "yes",
+  "visible_as": "nothing further arrives in the network; whatever the banks still disagree about they take up between themselves",
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contest-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.contested-dishonor-ends-the-network-dispute",
+      "note": "why this state is terminal"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.iat-no-dishonored-returns",
+      "note": "the entries that cannot enter this state"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted from the us-ach Rules this record is governed_by, every one of them already in the corpus. No document was opened for this record. No source Orca holds publishes a lifecycle state model for ACH, so which conditions are worth naming, and the order they run in, are Orca's. [Unverified] terminal is true on one Rule, which says a proper contest ends the dispute inside the network and leaves any remainder to be settled outside it. That the banks may still argue elsewhere is not a state of the payment on this rail.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "First LifecycleState slice, 2026-09-20. The state is Orca's grouping of Rules already in the corpus; no rule change is claimed and no date of its own is known.",
+    "source_edition": "As the Rules this state is governed_by; no document was opened for this record.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section on contested dishonored returns and the reason code list for contested dishonored returns (pages 11 and 15): supports the receiving bank answering within two banking days of the dishonored return's settlement date, the grounds of timeliness, misrouting, duplicate and no-error disputes plus correction of fields, acceptance by the ODFI when the contest is on time and error free, and any remaining dispute being settled outside the ACH Network."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Table of codes for contested dishonored returns (page 4): supports the two banking day response period after the dishonored return's settlement date, the contest grounds (misrouted dishonor, untimely dishonor, timely original, corrected return, not a duplicate, no errors found) and each code being usable for all entries except IAT."
+      },
+      {
+        "source": "us-ach:src.nacha-iat-faqs-web",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Receipt, exception processing and returns FAQs: support the dishonored and contested dishonored return codes not being available for IAT entries and any such dispute being handled outside the ACH Network."
+      }
+    ]
+  }
+}

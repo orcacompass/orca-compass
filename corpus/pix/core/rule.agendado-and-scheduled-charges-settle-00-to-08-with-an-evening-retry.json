@@ -1,0 +1,86 @@
+{
+  "uid": "pix:rule.agendado-and-scheduled-charges-settle-00-to-08-with-an-evening-retry",
+  "id": "rule.agendado-and-scheduled-charges-settle-00-to-08-with-an-evening-retry",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Agendado and scheduled due date charges: the settlement window and the evening retry",
+  "statement": "A Pix the payer schedules for a date, and a charge with a due date that the payer chose to schedule, are sent for settlement on that date between 00:00 and 08:00 if the balance and the limit allow. If the balance is short, or an operational failure intervened, the payer is told and the bank tries at least once more between 18:00 and 21:00, with 21:00 the last moment. If the limit is what is short, the payer is told. The payer can cancel such a scheduled payment up to 23:59 on the day before. The difference from Pix Automatico is who is in charge: here the payer set the date and the amount, and no business sends instructions or retries on later days.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "00:00",
+        "08:00",
+        "18:00",
+        "21:00"
+      ],
+      "timezone": "America/Sao_Paulo",
+      "on": "calendar_day",
+      "actor": "pix:role.payer-psp",
+      "text": "first attempt 00:00 to 08:00 on the chosen date; at least one retry 18:00 to 21:00 if the balance was short; payer may cancel until 23:59 the day before"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "arts. 12 and 14"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+      "section": "art. 11-D par. unico"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-agendado"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-cobranca"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:rule.automatico-settles-between-00-and-08-with-an-evening-retry"
+    }
+  ],
+  "basis": {
+    "sources": "IN BCB n. 513/2024 arts. 12 and 14 and Regulamento Pix art. 11-D par. unico, read 2026-09-22. The closing contrast with Pix Automatico is drawn from the two sets of articles and is [Inference] in its framing only.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2024-10-28",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. IN BCB n. 513/2024 art. 17 I puts arts. 12 to 14 in force on 2024-10-28.",
+    "source_edition": "Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place; Regulamento Pix annexed to Resolucao BCB n. 1/2020, consolidated text as served on 2026-09-22, Chapter V, Section II",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read arts. 12 and 14 of Instrucao Normativa BCB 513 in the text served on 2026-10-19. Supports, in the record's order: the payer's bank sends a Pix Agendado, or a scheduled due-date charge, for settlement on the chosen date in the early morning window when funds and limit allow (art. 12 caput); on a funds shortfall, or an operational failure, it notifies the payer and tries at least once more in the evening window, with 21:00 the last attempt (art. 12 pars. 1 and 2); a shortfall of limit is notified (art. 12 par. 5); and the payer may cancel up to 23:59 on the day before (art. 14). The article names no time zone, so the typed America/Sao_Paulo zone is not covered by this source."
+      },
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read art. 11-D, sole paragraph, of the Regulamento Pix in the text served on 2026-10-19 (VersaoNormativo 43). Supports the record's first sentence: for a due-date Pix Cobranca charge, the payer's account provider must let the payer schedule a Pix for a future date, which is the scheduled charge the rule covers alongside Pix Agendado."
+      },
+      {
+        "source": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read chapter 12 (Pix Agendado) of the Requisitos Minimos 7.3 on 2026-10-19. Supports the record's closing contrast that the payer sets the date and nothing is retried on later days: the notices the payer's bank must send for a scheduled payment that fails for lack of funds speak only of a further attempt the same day with a stated cut-off, and after the last attempt, or after an operational failure on it, tell the payer to make a new Pix."
+      }
+    ]
+  }
+}

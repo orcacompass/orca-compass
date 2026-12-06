@@ -1,0 +1,135 @@
+{
+  "uid": "us-ach:R29",
+  "id": "R29",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Corporate customer advises not authorized",
+  "group": "authorization",
+  "summary": "A business receiver has told its institution that a specific entry was not authorized. The Nacha page on differentiating unauthorized return reasons names CCD and CTX entries to non-consumer accounts; the CBS Bank guide says the code is not tied to one SEC code and fits any entry returned within the two banking day window. The sources differ on scope.",
+  "triggers": [
+    "[Inference] The vendor relationship ended and debits continued past the final invoice; no source read names this as a cause",
+    "[Inference] The person who authorized the arrangement has left the business; no source read names this as a cause",
+    "[Inference] An acquisition or restructuring left it unclear which entity may debit; no source read names this as a cause",
+    "[Inference] A commercial dispute over the contract that the receiver reports as an authorization problem",
+    "[Inference] The authorization was verbal or informal and cannot now be produced; no source read names this as a cause"
+  ],
+  "actions": [
+    "Treat it with the urgency of R10. It feeds the 0.5 percent unauthorized entry return rate threshold, as R10 does",
+    "[Inference] Pull the underlying agreement, such as the service agreement, purchase order, or signed debit authorization, as the record of the receiver's authorization; no source read says what a corporate authorization rests on",
+    "[Inference] If your documentation is solid, the matter may be a commercial dispute for your account team rather than your payments team; no source read says so",
+    "Suspend recurring entries to the account while it is unresolved"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not retry. Resolve the authorization question in writing before any further entry."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "non_consumer",
+    "transaction_types": [
+      "us-ach:txn.ccd",
+      "us-ach:txn.ctx"
+    ],
+    "excludes": [],
+    "text": "CCD and CTX per Nacha; the CBS Bank guide says not specific to an SEC code"
+  },
+  "caveat": "Two things separate R29 from R10 in practice. The window is two banking days, not sixty; the sources read do not say why. And the CBS Bank row for R29 mentions no written statement from the receiver, unlike the consumer unauthorized codes; whether the Rules require none is not stated in the sources read [Unverified]. If the two-day window is missed, the CBS Bank guide has the RDFI send a late return only with the ODFI's agreement, under R31 (which it limits to CCD and CTX). A return sent late without that agreement is an untimely return, which the ODFI can dishonor as R68; that is a different conversation with your ODFI.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.no-reinitiation-without-new-authorization"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.unauthorized-return-rate-threshold"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.ccd"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.ctx"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R10"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R05"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions, unauthorized entry return rate definition, return timeframes for non-consumer entries.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2015-09-18",
+    "effective_to": null,
+    "effective_note": "Unauthorized return rate reduced to 0.5% effective 2015-09-18. Code definition is long-standing.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22. Supports the corporate customer meaning and the 2 banking day window. It lists no entry type and no scope remark for R29."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Pages 2 to 3 read 2026-10-22. Supports the meaning, non-consumer scope, the 2 banking day window, the statement that the code is not tied to one SEC code, the R31 late return route needing ODFI agreement and its CCD and CTX limit, R68 as the untimely return code, and the contrast with R10 at 60 calendar days. The R29 row names no written statement, matching the record. Triggers and actions beyond these are marked Inference in the record."
+      },
+      {
+        "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "FAQ section read 2026-10-22. Supports the statement that R29 stays in use for CCD and CTX entries to non-consumer accounts. It does not say R29 is limited to those two codes, which the record states as a difference from the CBS Bank guide."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22. Supports R29 as one of the unauthorized debit return codes counted in the unauthorized return rate threshold, the threshold of 0.5 percent, and its 2015-09-18 effective date. Also supports R29 counting in the overall level, which covers all debit returns except RCK."
+      }
+    ]
+  }
+}

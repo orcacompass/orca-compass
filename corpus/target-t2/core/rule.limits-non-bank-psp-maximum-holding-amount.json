@@ -1,0 +1,75 @@
+{
+  "uid": "target-t2:rule.limits-non-bank-psp-maximum-holding-amount",
+  "id": "rule.limits-non-bank-psp-maximum-holding-amount",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "A non-bank payment service provider's end-of-day funds in TARGET are capped at twice its peak daily outflow",
+  "statement": "Unlike a bank, a non-bank payment service provider may not park money at the central bank: its funds there are capped by reference to its busiest day of outgoing payments. The cap, its maximum holding amount, is two times its peak day, meaning the largest total of outgoing settled cash transfer orders it made on one business day over the 12 months before it applied, counting ancillary system orders but not liquidity transfers; a firm without that history uses twice the peak it expects and shows its calculation in the application. Going over has a price. Each breach costs 0.03% of the excess plus EUR 1,000 for every day it lasts, and the provider must bring its funds down at once (or, when a payment arriving late in the day caused the excess, promptly once the next business day opens). The central bank may end its participation on one month's notice, charging EUR 1,000 for each account it closes, for material non-compliance, which includes breaches that are repeated or large, failing to send the monthly reports on peak and average holdings and settlement amounts that a provider settling through such an ancillary system owes, and still being over the cap at the end of the business day after the funds came in. What is measured is the total on all its accounts with its central bank (MCA and RTGS DCA alike) at the end of each business day, leaving out accounts used for ancillary system settlement procedure D or the TIPS ancillary system procedure. The figure is not fixed: the central bank recalculates it from actual flows monthly for the first three months after the first account opens, quarterly for the rest of that year and yearly after that, or at any time if the provider's settlement values change sharply, each new amount applying from the business day after it is notified. The accounts counted and the method were to be reviewed within 12 months of 6 October 2025 and at least every three years after [Unverified: whether a review has changed them was not checked].",
+  "rests_on": "rule",
+  "facet": "limits",
+  "parameters": {
+    "limit": {
+      "rate": 200,
+      "unit": "percent",
+      "measured_over": "the peak value of outgoing settled cash transfer orders on one business day in the previous 12 calendar months (or the expected peak for a provider with less history), ancillary system transfer orders included and liquidity transfers excluded",
+      "kind": "cap",
+      "text": "Total funds a non-bank payment service provider holds at the end of the business day on its accounts with its central bank, excluding accounts for RTGS AS settlement procedure D and the TIPS AS settlement procedure, may not exceed twice its peak daily outgoing settled value"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Articles 13a and 25(6)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2025-1889",
+      "section": "recital 4 and Article 2(2)"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.mca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.responsible-central-bank"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:rule.participants-non-bank-psps-since-2025"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 13a(1) (end-of-day cap across accounts; excluded accounts), 13a(2)(a) to (e) (twice the peak, measured or expected; recalculation monthly, quarterly, yearly and ad hoc; effective the next business day after notice), 13a(3) (immediate reduction; next business day for a late incoming payment), 13a(4) (monthly reporting for providers in an ancillary system using procedure D or the TIPS AS procedure), 13a(5) (0,03 % penalty and EUR 1 000 a day), 13a(6) (review within 12 months of 6 October 2025 and every three years) and Article 25(6) (material non-compliance; termination on one month's notice; EUR 1 000 per closed account). Guideline (EU) 2025/1889, recital 4 (purpose of the cap) and Article 2(2) (applied from 6 October 2025). All read 2026-10-24. Arranged by Orca as amount, sanction, scope and recalculation, not in the article's order; the material non-compliance cases are not listed in Article 25(6)'s order.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-06",
+    "effective_to": null,
+    "effective_note": "2025-10-06 is the date from which the euro area central banks apply Guideline (EU) 2025/1889 (its Article 2(2)), which inserted Article 13a and Article 25(6). Article 13a(6) set a review of the accounts counted and of the method by 2026-10-06; its outcome was not checked.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; Guideline (EU) 2025/1889 (OJ L, 19.9.2025). Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part I Articles 13a(1) to 13a(6) and 25(6), read in the consolidated text for CELEX 02022O0912-20260615 as served by the Publications Office resolver. Supports, in the record order: the end-of-day cap across all accounts of a non-bank payment service provider, excluding accounts for ancillary system procedure D and the TIPS ancillary system procedure; the cap at twice the peak daily value of outgoing settled orders (ancillary system orders counted, liquidity transfers not) over the previous 12 calendar months, or twice the expected peak with the calculation in the application; the 0.03 percent penalty on the excess plus EUR 1,000 per day of non-compliance; immediate reduction, or without undue delay after the next business day starts when a late incoming payment caused it; termination on one month notice with EUR 1,000 per closed account for material non-compliance (repeated or large breaches, failure to bring funds down by the end of the next business day, missing monthly reports for providers using procedure D or the TIPS procedure); recalculation monthly in the first quarter, then quarterly, then yearly after 12 months, and ad hoc in exceptional circumstances, each new amount applying from the next business day after notice; and the review within 12 months of 6 October 2025 and at least every three years. One authority text on one host."
+      },
+      {
+        "source": "target-t2:src.ecb-guideline-2025-1889",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Recital 4, Article 2(2) and the Annex insertion of Part I Article 13a and Article 25(6), read from the Publications Office resolver for CELEX 32025O1889. Supports the record on the purpose of the cap (limiting balances held by non-bank payment service providers to what settlement obligations need), the Article 13a and 25(6) wording matching the consolidated text, and the euro area central banks applying the amendment from 6 October 2025. The outcome of the review due by 6 October 2026 is not addressed, as the record itself marks."
+      }
+    ]
+  }
+}

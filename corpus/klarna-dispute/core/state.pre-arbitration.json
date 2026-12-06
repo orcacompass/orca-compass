@@ -1,0 +1,74 @@
+{
+  "uid": "klarna-dispute:state.pre-arbitration",
+  "id": "state.pre-arbitration",
+  "rail": "klarna-dispute",
+  "class": "LifecycleState",
+  "name": "PRE_ARBITRATION (preliminary decision, appeal possible)",
+  "summary": "Klarna has made a preliminary decision against the merchant and the merchant may accept it or appeal (V4 API, PaymentDisputeState; Disputes lifecycle). Klarna offers the appeal only where the merchant's evidence in INITIATED answered everything Klarna asked; the merchant has 10 days to decide, and if it does nothing the preliminary decision becomes final (Disputes lifecycle, PRE_ARBITRATION and timelines). This state is not reached by any dispute until Klarna's appeal stage starts, for FRAMEWORK_2026 disputes opened from that start; the migration guide gives two dates for the start (conflict register: klarna-appeal-workflow-start-date).",
+  "terminal": false,
+  "money_moved": "unknown",
+  "visible_as": "state PRE_ARBITRATION in the V4 API; the payment.dispute.state-change.pre-arbitration webhook",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "klarna-dispute:state.arbitration"
+    },
+    {
+      "type": "precedes",
+      "to": "klarna-dispute:state.closed"
+    },
+    {
+      "type": "governed_by",
+      "to": "klarna-dispute:rule.fw2026-appeal-stage-when-it-runs"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-api-v4",
+      "section": "PaymentDisputeState; operation appeal"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+      "section": "PRE_ARBITRATION; timelines"
+    },
+    {
+      "type": "sourced_from",
+      "to": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+      "section": "Appeal endpoint (V4 only)"
+    }
+  ],
+  "basis": {
+    "sources": "Klarna V4 API, Disputes lifecycle and migration guide, read 2026-10-25. Restated; no record states the start date while the conflict is open.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: Klarna's dispute pages carry no edition date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from Klarna's own developer and policy pages, each opened and read that day. Klarna onboards every account not yet on the new flow to FRAMEWORK_2026 on 2026-11-01; a record about the V3 process then describes only disputes opened before a merchant's onboarding (FRAMEWORK_2020).",
+    "source_edition": "Klarna Disputes API (4.0.0) page, OpenAPI 3.0.3, info.version v4; undated; read 2026-10-25; Klarna, Disputes lifecycle (V4); undated; read 2026-10-25; Klarna, Disputes migration to V4; undated; read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "klarna-dispute:src.klarna-disputes-api-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "State definition supports a preliminary decision with the merchant able to accept or challenge it."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-lifecycle-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "PRE_ARBITRATION section supports the appeal being offered only where the merchant's evidence answered everything requested, the 10 day window to decide, and the preliminary decision becoming final if nothing is done."
+      },
+      {
+        "source": "klarna-dispute:src.klarna-disputes-migration-guide-v4",
+        "checked_on": "2026-10-25",
+        "checked_by": "bnpl-disputes validator (Sonnet 5.5)",
+        "notes": "Appeal endpoint section supports the state being reached only once the appeal stage runs; the page gives two start dates and the record states neither."
+      }
+    ]
+  }
+}

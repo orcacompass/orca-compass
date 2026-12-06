@@ -1,0 +1,88 @@
+{
+  "uid": "eps-error:007",
+  "id": "007",
+  "rail": "eps-error",
+  "class": "ReasonCode",
+  "name": "Faulty XML message",
+  "group": "technical",
+  "summary": "The message could not be parsed or holds invalid content, such as a wrong content type or date specification code.",
+  "triggers": [
+    "XML does not parse or does not validate against the current eps schema",
+    "Content type other than text/xml, or an invalid code value"
+  ],
+  "actions": [
+    "Merchant: validate the message against the current eps XML schema, UTF-8 encoded, and send it again"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "After the message is corrected; nothing was debited."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.error-response",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (general error table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (error table for messages from the SO)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.debtor-bank",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "sections 6.5 and 7.1.4 (error codes a debtor bank may send in epsp:BankResponseDetails)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the general error table in section 4.10, the Scheme Operator's table in section 4.10; the debtor bank lists in sections 6.5 and 7.1.4 (which say who may send it). Meaning in Orca's own words; triggers, actions and retry guidance are Orca's reading of the workflow in section 7.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 from the downloaded PDF: sections 4.1, 4.10, 6.5, 7.1.4. Supports, in the record's order: 007 is an XML stream fault in the general list; the Scheme Operator's own list ties it to a message that fails to parse or carries invalid content, naming content type and date specification code as examples; messages must be UTF-8 and use the text/xml content type, which backs the content type trigger and the action; both the SO list and the debtor bank lists in 6.5 and 7.1.4 carry 007, so either party may return it; an error in those lists ends the transaction, consistent with the record's statement that nothing was debited. The wording on validating against the current schema and the retry guidance are Orca's reading."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "uid": "apple-pay:hours",
+  "id": "hours",
+  "rail": "apple-pay",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When does Apple Pay operate, and what deadlines does it set?",
+  "statement": "The pages read set no operating hours, cut-off times or settlement calendar for Apple Pay. Apple's developer agreement (3.3.9(C)(i)) puts Apple outside the payment, so the wallet appears to settle nothing, which would explain the absence [Inference]. The one time test found in the token reference is a security check rather than a timetable: when a merchant verifies a payment token it reads the signing time of the cryptographic message syntax signature, and if that time and the transaction time are more than five minutes apart the token may be a replay. When the merchant looks for an already processed payment with the same transaction identifier, the reference offers the same five minute window only as a way to narrow which payments to look at, for efficiency. Timings that decide a payment, such as authorisation windows, presentment and dispute deadlines, are not set in the pages read and are the card network's to answer [Inference].",
+  "rules": [
+    "apple-pay:rule.token-signing-time-five-minutes",
+    "apple-pay:rule.duplicate-transaction-id-check",
+    "apple-pay:rule.signature-and-decryption-checks"
+  ],
+  "exceptions": [
+    "The five minute window is guidance to the merchant on when a token looks like a replay, not a deadline anyone owes anyone. Nothing in the pages read says what happens if a merchant ignores it."
+  ],
+  "applies_to": "Apple Pay used to pay a merchant with a credit, debit or prepaid card held in Wallet, in an app, on the web, or in a store. Not Apple Cash, not Apple Card, not Wallet passes, and not a purchase from Apple itself.",
+  "caveat": "Five minutes is not a Core time window in this record: the schema's smallest unit is an hour, so the figure lives in the Rule's statement and cannot be queried as a duration.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:hours",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:hours",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "google-pay:hours",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Payment token format reference, steps 1 and 5, read 2026-09-20 and again 2026-10-21; Developer Program License Agreement 3.3.9(C)(i) for the not-a-party reading, which the reading that Apple Pay settles nothing rests on [Inference].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the reference carries no date",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Apple pages saved that day. The date is the last-updated date the Developer Program License Agreement gives for itself and Schedule 1; the other pages carry no date, and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Payment token format reference, PassKit documentation, undated page, read in full 2026-09-20 from the page data saved that day (the HTML is a script shell; the same page's JSON was read)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "apple-pay:src.payment-token-format-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the page as served on 2026-10-21. Supports: signature step 1 has the merchant compare the signing time with the transaction time and treats a gap over five minutes as a possible replay, with no consequence stated for a merchant that skips it; step 5 offers the same five minute window only as an efficiency aid when searching for an already processed transaction identifier. The page sets no operating hours, cut-off times or settlement calendar, and no authorisation, presentment or dispute deadline; that absence is bounded to this page."
+      },
+      {
+        "source": "apple-pay:src.developer-program-license-agreement",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read section 3.3.9(C)(i) of the public copy as served on 2026-10-21. Supports the premise for the inference that the wallet settles nothing: the agreement places Apple outside payment transactions made through the Apple Pay APIs, which run between the developer and its bank, acquirer and card networks. The agreement states no hours, cut-off or settlement timing for Apple Pay; the conclusion that the wallet settles nothing remains an inference."
+      }
+    ]
+  }
+}

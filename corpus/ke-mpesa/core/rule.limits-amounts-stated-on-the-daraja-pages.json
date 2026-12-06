@@ -1,0 +1,75 @@
+{
+  "uid": "ke-mpesa:rule.limits-amounts-stated-on-the-daraja-pages",
+  "id": "rule.limits-amounts-stated-on-the-daraja-pages",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "Daraja states KES 250,000 a transaction, KES 500,000 a day and a KES 500,000 balance",
+  "statement": "Safaricom's developer pages give these M-Pesa amount limits. For B2C, a payment must be at least KES 10 and at most KES 250,000, and the customer can hold at most KES 500,000 and move at most KES 500,000 a day (B2C FAQ 9); the B2C result table adds that the organisation's own daily limit is very high, so the daily limit a B2C payment usually meets is the customer's, which the page puts at KES 500,000 (B2C Result Codes, explanation of code 4). For M-Pesa Express, the smallest payment is KES 1, the maximum balance is KES 500,000, the daily value is capped at KES 500,000, and the page puts KES 250,000 as the most a registered customer can receive in one transaction, although in M-Pesa Express the customer is the one paying (Express FAQ 5). The pages are undated, and their daily figure differs from the reading of CBK's 2023 release that puts the daily transaction limit at KES 250,000 (conflict ke-mpesa-mobile-money-limits).",
+  "rests_on": "guidance",
+  "facet": "limits",
+  "parameters": {
+    "limit": {
+      "amount": 250000,
+      "currency": "KES",
+      "per": "entry",
+      "kind": "cap",
+      "text": "KES 250,000 a transaction on the B2C and M-Pesa Express pages (with KES 500,000 a day and a KES 500,000 balance)"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "FAQ 9; Result Codes, explanations of codes 4 and 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-mpesa-express",
+      "section": "FAQ 5"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.customer"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.mpesa-express-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, FAQ 9; Result Codes, explanations of codes 4 and 8; Daraja M-Pesa Express page, FAQ 5, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-24",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; 2026-10-24 is the date Orca first read them, and their text was unchanged on 2026-10-25. The limits may have applied earlier. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja M-Pesa Express (Simulate) page (undated, unversioned; page text SHA-256 28e941962b3fba7dacf5ca7b6894dc2640eeced37ee397ed2b3148bcb12f76ad, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "FAQ 9 supports the KES 10 minimum, the KES 250,000 maximum per transaction, the KES 500,000 balance and the KES 500,000 daily value. Result Codes 4 and 8 support the daily limit being the customer's and the balance ceiling. The pages are undated, as the record says."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-mpesa-express",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "FAQ 5 supports the KES 1 minimum, the KES 500,000 balance and daily value, and the KES 250,000 per transaction figure with its odd wording about receiving."
+      }
+    ]
+  }
+}

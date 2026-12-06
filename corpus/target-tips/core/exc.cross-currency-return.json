@@ -1,0 +1,47 @@
+{
+  "uid": "target-tips:exc.cross-currency-return",
+  "id": "exc.cross-currency-return",
+  "rail": "target-tips",
+  "class": "Exception",
+  "name": "Return of a cross-currency payment whose far leg failed",
+  "summary": "The only flow TIPS calls a Return (the same pacs.004 message also carries a positive recall answer, which is a different flow). When an outgoing one-leg out payment settled in the TIPS leg but did not settle in the destination leg (it was never sent on, or the PSPs there could not execute it), the Leg Exit PSP sends TIPS a Return (pacs.004) to refund the originator side. TIPS checks the sender's rights, that the originator side can be reached and the state of both accounts, then settles the amount at once and notifies both parties. An ordinary SCT Inst payment has no return at this layer: getting money back after settlement goes through a recall.",
+  "money_moves": true,
+  "outcome": "The amount the Leg Exit PSP returns is credited back to the originator side's account and both parties are notified; the cross-currency payment is undone in the TIPS leg.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "target-tips:role.leg-exit-psp"
+    },
+    {
+      "type": "decided_by",
+      "to": "target-tips:role.leg-exit-psp"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.5.2 (Table 14, Return), 1.5.2.3 and 3.3.1 (Table 57)"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV sections 1.5.2 (Table 14, Return marked for the OCTInst flow only), 1.5.2.3 (return grounds, checks and settlement) and 3.3.1 (Table 57, pacs.004 for the OCTInst return). Read 2026-10-10. That an ordinary SCT Inst payment has no return in TIPS rests on Table 14 listing Return for the OCTInst flow alone [Inference]. The OCT Inst rulebook was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the return flow; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The release note for R2026.NOV, due in production in late November 2026, lists a change request completing the OCT Inst 2025 business cases [Unverified: whether it changes the return flow was not read].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V1 (Sonnet 5.5)",
+        "notes": "Sections 1.5.2 (Table 14, the Return row, listed for the OCT Inst flow only), 1.5.2.3 and 3.3.1 (Tables 55 and 57, pacs.004 used for recall answers and, in the cross-currency model, for the Return) support the record: who sends it, the failure it answers (settled in the source leg, not in the destination leg), the checks on sender, reachability and both accounts, immediate settlement, notification of both sides, and the money flowing back to the originator side. That an ordinary SCT Inst payment has no Return rests on Table 14 listing it for the OCT Inst flow only, which the record marks as an inference; medium confidence stands. The OCT Inst rulebook was not read."
+      }
+    ]
+  }
+}

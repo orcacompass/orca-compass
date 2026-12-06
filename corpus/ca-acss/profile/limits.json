@@ -1,0 +1,70 @@
+{
+  "uid": "ca-acss:limits",
+  "id": "limits",
+  "rail": "ca-acss",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "Is there a maximum amount or other limit on an AFT item?",
+  "statement": "No rule read sets a network maximum amount for an AFT item; the only size bound found is the 10 digit amount field of the Standard 005 record. The limits the texts do set concern dates and tracing. A credit dated more than 30 days before its file must be rejected, and so must one post-dated beyond 14 days after the file's creation date (Standard 005). A debit post-dated beyond 2 business days after the file was exchanged may be rejected. For a debit dated more than 173 days before its file, Rule F1 makes the reject optional and Standard 005 makes it automatic, and neither says which governs [Unverified which governs]. A processing direct clearer need not answer a trace request about an item under $20, or one that reaches it more than 12 months after the item settled (Rule F1 Part IV).",
+  "rules": [
+    "ca-acss:rule.limits-no-network-amount-limit-found",
+    "ca-acss:rule.limits-field-size",
+    "ca-acss:rule.limits-old-credits-must-be-rejected",
+    "ca-acss:rule.limits-old-debits-may-be-rejected",
+    "ca-acss:rule.limits-tracing-floor-and-horizon"
+  ],
+  "exceptions": [
+    "Whether an institution sets its own amount limits for customers or payees was not researched; no source read says either way.",
+    "US dollar AFT runs under Rule K8; a reading of it on 2026-10-11 found no amount limit there either."
+  ],
+  "applies_to": "individual Canadian dollar AFT credits and debits",
+  "caveat": "This is an absence finding. Before relying on it for a large payment, check with the institutions involved.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ca-acss:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:900"
+    }
+  ],
+  "basis": {
+    "sources": "Payments Canada Rule F1, as amended in force 2026-07-27 Parts II and IV; Payments Canada Rule F4, as amended in force 2026-07-27; Payments Canada Rule H1, as amended in force 2026-07-27; Payments Canada Standard 005, as amended in force 2024-07-22 Section D record layouts; Payments Canada Standard 007, amendment 10 in force 2026-07-03. Payments Canada PDFs fetched 2026-09-18 with a plain compressed GET and read with pypdf. Restated 2026-10-11 under the cite-do-not-reproduce rule: detail lines 2 and 3 tracked the clause order of Rule F1 Part II, 'Transaction Edit, Account Validation and Rejected Transactions' (d); each was read beside the section it cites in Payments Canada Rule F1 (latest amendment in force 2026-07-27), fetched and read again on 2026-10-11, and rewritten in Orca's own structure with the same meaning. Edited 2026-10-11 (F45) after rereading Rule F1 Part II (d), the Standard 005 Section D Due Date entry and Rule K8, fetched from payments.ca that day: the statement now says the two texts differ on the 173 day debit limit, drops an unsupported last sentence about who sets a customer's amount ceiling, and names the field size as the only size bound found; the exceptions no longer assert that institutions set limits, and record that Rule K8 has been read. Edited 2026-10-11 (F47) after rereading the Standard 005 Section D Date Funds to be Available and Due Date entries, fetched from payments.ca that day: the statement now also gives the forward-date limits its own Rule states. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Edited 2026-10-18 (fixer) after rereading Rule F1 Part IV, 'Trace Requests, Tracing Limits and Tracing Procedures' (b) and (c), fetched that day: the last sentence said an institution need not trace an item older than 12 months; the floor and horizon bind a processing direct clearer answering a trace request, with the 12 months counted from settlement to receipt of the request. The record returns to draft again until a validator checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-07-27",
+    "effective_to": null,
+    "effective_note": "2026-07-27 is the in-force date of the Rule F1 edition read, not the date these provisions began; their first effective dates were not established [Unverified]. The tracing wording was clarified by amendments in force 2025-04-28 (Rule F1 amendment list).",
+    "source_edition": "Payments Canada Rule F1, as amended in force 2026-07-27; Payments Canada Rule F4, as amended in force 2026-07-27; Payments Canada Rule H1, as amended in force 2026-07-27; Payments Canada Standard 005, as amended in force 2024-07-22; Payments Canada Standard 007, amendment 10 in force 2026-07-03",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-18",
+        "checked_by": "V-ACSS-3 validator (Sonnet 5.5)",
+        "notes": "Re-read in full at the 2026-07-27 edition. Part II transaction edit paragraph (d) supports the rejection of a credit dated more than 30 calendar days before its file creation date as a must, and the rejection of a debit dated more than 173 calendar days before as a may. Part IV trace paragraphs (b) and (c) support a processing direct clearer having no duty to answer a trace request about an item under 20 dollars, or one received more than 12 months after the settlement date. A search of the whole Rule, Rule H1, Rule K8 and Standard 005 found no network maximum amount, which supports the absence finding as scoped to the rules read. Standard 005 amount field of 10 positions, the 14 day forward credit limit, the 2 business day forward debit limit and its automatic 173 day debit rejection were checked in that standard, which the corroboration list already carries."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v23-2026-10-11",
+        "notes": "Read Section D Appendix 1 as amended in force 2024-07-22: the Amount entry (a 10 position numeric field), the Date Funds to be Available entry (for credit record types: rejected when post-dated beyond 14 days after the creation date, and when more than 30 calendar days before it) and the Due Date entry (for debit record types: may be rejected when post-dated beyond 2 business days after the file was exchanged, and rejected without option when more than 173 calendar days before the creation date, which differs from Rule F1 and neither text says which governs). Supports the statement's amount, date and conflict claims. No maximum amount was found in this standard."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-k8-u-s-dollar-automated-funds-transfer",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-v23-2026-10-11",
+        "notes": "Read Rule K8 for US dollar AFT in full. Supports the exception that US dollar AFT runs under this rule and that it sets no maximum amount or other limit on an item. Does not address Canadian dollar limits."
+      }
+    ]
+  }
+}

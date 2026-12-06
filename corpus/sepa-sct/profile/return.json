@@ -1,0 +1,79 @@
+{
+  "uid": "sepa-sct:return",
+  "id": "return",
+  "rail": "sepa-sct",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Is there a return, and what can stop a payment before it settles?",
+  "statement": "Yes, and the two are different things. A Reject ends a transfer before the two PSPs settle. A Return sends a settled transfer back, only the beneficiary PSP can raise one, and it has three Banking Business Days from the Settlement Date to do it. The rulebook's own examples of a reason are a wrong account number and a closed account (section 4.3.2.2), but the reason code guidance lists more than those, among them a duplicate payment (AM05) and a refusal by the Beneficiary at presentation (MS02), so the examples are not the whole list. A Return is a duty, not a request, and nobody has to agree to it. It is also closed to a beneficiary who was paid and then changed its mind.",
+  "rules": [
+    "sepa-sct:rule.return-what-a-reject-is",
+    "sepa-sct:rule.return-reject-timing-and-the-second-chance",
+    "sepa-sct:rule.return-what-a-return-is",
+    "sepa-sct:rule.return-return-timing-and-amount",
+    "sepa-sct:rule.return-same-path-same-data-one-reference",
+    "sepa-sct:rule.return-what-the-reject-reasons-are",
+    "sepa-sct:rule.return-what-the-return-reasons-are",
+    "sepa-sct:rule.return-which-iso-code-goes-with-which-reason",
+    "sepa-sct:rule.return-the-line-a-return-may-not-cross",
+    "sepa-sct:rule.return-where-a-return-sits-against-the-law"
+  ],
+  "exceptions": [
+    "Some SEPA countries will not allow MD07 for data protection reasons. Where that is so, the guidance points at MS03 instead (EPC135-18 v6.1, section 3).",
+    "MS03 is for the case where national law blocks a precise answer. Participants are told not to fall back on general codes where a specific one is available and lawful in the receiving PSP's country (EPC135-18 v6.1, sections 2 and 3).",
+    "The leg from a sending PSP back to its own customer may follow a route the two of them agreed, rather than the path the payment took (EPC125-05 2025 v1.1, section 4.3.2.2).",
+    "A Participant outside the ERI option that receives Extended Remittance Information has to send the transfer back, as a Reject or a Return depending on whether it has settled yet (EPC125-05 2025 v1.1, section 2.7).",
+    "The two windows do not start on the same day. Three Banking Business Days for a Return counts from the Settlement Date; the Recall windows count from the execution date (EPC125-05 2025 v1.1, sections 4.3.2.2 and 4.3.2.3).",
+    "For a Reject, an instruction that the Originator PSP repairs and resends within the Execution Time is deemed a new Credit Transfer Instruction, and its point of receipt is read accordingly (EPC125-05 2025 v1.1, CT-01.03R). The sections read for this record contain no equivalent provision for a payment sent again after a Return. [Inference: a corrected payment sent after a Return would then be a new instruction with its own clock, but the rulebook does not say so, and its silence is not the same as permitting re-presentment without limit.]"
+  ],
+  "applies_to": "SEPA Credit Transfers stopped before inter-PSP settlement by a Reject, and settled SEPA Credit Transfers sent back by the beneficiary PSP as a Return",
+  "caveat": "SEPA vocabulary is precise and does not map onto ACH. A Reject is before settlement, a Return is after settlement, a Recall is a request by the sending bank, and a Request for Recall by the Originator is a request by the sending customer. The Return is the one route where the beneficiary PSP must send the money back without being asked, and only for the reasons the rulebook and the reason code guidance list for a Return. A positive answer to a Recall can also put money back without the beneficiary being asked, where national law and the account contract allow the beneficiary PSP to debit the account (EPC125-05 2025 v1.1, section 4.3.2.3, CT-02.03).",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "EPC125-05 SEPA Credit Transfer Scheme Rulebook 2025 version 1.1 (effective 2025-10-05, marked Public), read for this record: sections 2.7, 4.3.2.1 (Reject), 4.3.2.2 (Return), 4.3.2.3 (Recall, for the contrast), process steps CT-01.02R, CT-01.03R and CT-01.04R, 4.5.1 remarks, 4.5.3 (DS-03), 4.6.1 (AT-R001 to AT-R005). EPC135-18 v6.1 (2026-09-30), Guidance on reason codes for SCT R-transactions, sections 1, 2 and 3 (v6.0 is not saved; the entries were read in v6.1). Directive (EU) 2015/2366 consolidated 2024-04-08, Article 88, read on EUR-Lex.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT rulebook was issued and took effect on 2025-10-05, and EPC135-18 v6.0 of 2024-11-28 states that it covers the 2023 and 2025 SCT rulebooks. Annex IV to the 2025 rulebook records no change to the Reject or Return sections. The three Banking Business Day Return window predates this edition; the date it first took effect is [Unverified] because earlier editions were not read. EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC125-05 SCT Scheme Rulebook 2025 version 1.2 (2026-09-30); EPC135-18 v6.1 (2026-09-30); Directive (EU) 2015/2366 consolidated 2024-04-08",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms Reject before settlement with next banking business day outside limit and repair-and-resend right (4.3.2.1, CT-01.03R), Return by beneficiary PSP within three banking business days of settlement date for the original amount, closed to a beneficiary who was already credited (4.3.2.2, CT-01.04R), the full AT-R004 reject and return reason lists including bad IBAN, bad BIC, duplicate, cut-off, regulatory reason and ERI option not supported (4.6.1), the ERI participant reject-or-return-depending-on-settlement rule word for word (2.7), and against EPC135-18 v6.0 section 3 the AC01, RC01, AM05, CNOR reason code mappings and the MD07 to MS03 data-protection substitution named in the exceptions. Does not independently confirm Directive 2015/2366 Article 88; EUR-Lex remains unreachable (HTTP 202 automated-access challenge)."
+      }
+    ]
+  }
+}

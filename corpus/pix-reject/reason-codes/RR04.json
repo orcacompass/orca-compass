@@ -1,0 +1,73 @@
+{
+  "uid": "pix-reject:RR04",
+  "id": "RR04",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Regulatory Reason",
+  "group": "administrative",
+  "summary": "The payment is refused because the payer is under UN sanctions. The BCB's comment confines the code to a payer under sanctions set by a UN Security Council resolution, and rules it out where the sanctioned party is the receiver. The catalog names the receiving participant as raising it.",
+  "triggers": [
+    "The payer is a person or entity sanctioned by a UN Security Council resolution"
+  ],
+  "actions": [
+    "Participant: check payers against UN Security Council sanctions; the Regulamento (art. 38, V) grounds the duty in Lei 13.810/2019 and in rules the BCB issues",
+    "Receiving participant: do not reject when the sanctioned party is the receiver, as the catalog states; handle that case under the sanctions rules instead [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same reason. The sanction applies to the payer. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "The Regulamento places the duty to reject sanctioned payers' Pix on the payer's participant (art. 38, V), while the catalog lists the receiving participant as raising RR04; the texts read do not reconcile the two. Anti-money-laundering monitoring covers every operation, rejected ones included (art. 38, sole paragraph).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-receiving-participant-inside-the-time-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:FRAD"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DS04"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry RR04 (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), versions 5.02.1 (added as RR4) and 5.02.3 (renamed RR04); Regulamento annexed to Resolução BCB nº 1/2020 (consolidated, version 41), art. 38, V and sole paragraph. Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary's account of the BCB comment, the screening action and the caveat's monitoring sentence tracked the comment's two sentences and Regulamento art. 38, item V and sole paragraph, in their order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.02.1",
+    "effective_to": null,
+    "effective_note": "Added as RR4 in catalog 5.02.1 (published 2021-03-19) and corrected to RR04 in 5.02.3 (published 2021-05-24) (release notes). Release note dates are publication dates; the SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms code RR04, name Regulatory Reason, and the BCB comment describing a UN Security Council sanctioned payer, raised by the receiving participant per the catalog. Confirms the reject deadline. Does not reconcile the conflict with Regulamento art. 38, V naming the payer's participant, which the caveat already states accurately."
+      }
+    ]
+  }
+}

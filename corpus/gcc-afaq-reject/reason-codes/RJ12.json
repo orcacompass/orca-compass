@@ -1,0 +1,111 @@
+{
+  "uid": "gcc-afaq-reject:RJ12",
+  "id": "RJ12",
+  "rail": "gcc-afaq-reject",
+  "class": "ReasonCode",
+  "name": "Invalid BIC",
+  "group": "network",
+  "summary": "A BIC in the payment is not valid. AFAQ identifies participants by BIC even though it does not use the SWIFT network, and the gateways check payments against the participant directory; a BIC that is malformed or unknown is refused [Inference: SAMA does not say which BIC field is checked]. This record reports SAMA's rules for Saudi direct participants.",
+  "triggers": [
+    "The receiving participant's BIC was mistyped or is in the wrong format [Inference]",
+    "A branch or head-office BIC was used where AFAQ expects another [Inference]",
+    "The BIC belongs to a bank that is not in AFAQ's directory [Inference]"
+  ],
+  "actions": [
+    "Sending participant: correct the BIC against the participant directory",
+    "Resend as a new payment with a new unique message reference",
+    "If the bank is not an AFAQ participant, use another channel"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The refused payment stays refused. Once the cause is fixed, the sending participant may send it again as a new payment with a new unique message reference; it must not reuse the original reference, but it may keep the same UETR (OR 42068309 section 7.3)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFAQ cross-currency payments sent by a Saudi direct participant under SAMA's rules (circular 42068309, Appendix 2): a payment that a Regional Payment Gateway or the AFAQ Central Component refuses, reported back to the sending participant as a return payment that carries this code. Participants in other GCC countries follow their own central bank's code list, which was not read."
+  },
+  "caveat": "This code reaches the sender as a return payment, but it is a rejection by AFAQ itself, not a return by the receiving bank. SAMA publishes only a short label for each RJ code, with no definition, so the triggers here are a reading of the operating rules.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.rejection-of-a-payment"
+    },
+    {
+      "type": "raised_in",
+      "to": "gcc-afaq:exc.rejection-returned-to-the-sender"
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.central-component-or-a-regional-payment-gateway",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "returned_by",
+      "to": "gcc-afaq:role.sending-regional-payment-gateway",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a rejection code that party may only relay the code: SAMA's list does not say which component raises which RJ code, and the Sending Regional Payment Gateway passes every rejection back to the sending participant as a return payment (OR 42068309 section 7.3)."
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.rejection-at-validation-no-time-limit",
+      "evidence": [
+        {
+          "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+          "section": "section 7.3 and Appendix 2"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "gcc-afaq:rule.rejection-returned-to-the-sender-same-day",
+      "evidence": [
+        {
+          "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+          "section": "sections 7.3 and 7.5"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq-reject:RJ08"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "gcc-afaq:messages"
+    }
+  ],
+  "basis": {
+    "sources": "SAMA rulebook portal, English pages read 2026-09-18: Operating Rules for Cross Currency Payments using AFAQ Service, circular 42068309 (2021-05-05), Appendix 2 (Return and Rejection Codes, also read as its own page) for the code and its label. How the service handles it rests on sections 4.1.2 and 7.2, with GPC's AFAQ FAQs page (read 2026-09-18) on the private network. The portal says its pages carry no legal effect, so the class is public_primary. SAMA gives each RJ code a short label only; triggers and actions marked [Inference] are Orca's reading. The GPC Operating Rules and Regulations were not used. Nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-05-05",
+    "effective_to": null,
+    "effective_note": "In SAMA's Appendix 2 since circular 42068309 (2021-05-05, 1442-09-24 H), In-Force with no later version shown on 2026-09-18. The appendix says the Central Component's code dictionary may be updated from time to time, so the live list may differ from the published one.",
+    "source_edition": "OR 42068309 Appendix 2 (2021-05-05)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "gcc-afaq-reject:src.sama-afaq-operating-rules-42068309",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Appendix 2 supports the label for the code, and lists neighbouring codes about invalid or badly formatted bank identifiers, which fits the use of BICs. Section 4.1.2 supports gateway validation against the participant directory, and 7.2 the required message format. Section 7.3 supports the rejection-to-return path and the resend rule. The rules do not say which BIC field is checked, matching the record own inference flag. The private-network wording rests on the GPC FAQ."
+      },
+      {
+        "source": "gcc-afaq-reject:src.gpc-afaq-faqs",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "The FAQ entries on the network support the summary point that AFAQ does not run over the SWIFT network and uses a private closed network, and its listing of supported message types, which include formats that carry BIC addressing. It does not describe BIC checking itself."
+      }
+    ]
+  }
+}

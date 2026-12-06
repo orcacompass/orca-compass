@@ -1,0 +1,53 @@
+{
+  "uid": "in-upi:state.upi-autopay-revoked",
+  "id": "state.upi-autopay-revoked",
+  "rail": "in-upi",
+  "class": "LifecycleState",
+  "name": "UPI AutoPay mandate: revoked",
+  "summary": "The mandate has been ended through the UPI AutoPay channel, and a revoked mandate cannot be revived and yields no further debit [Inference: the circular describes no reinstatement and has members delete their copy under section 14.22]. This is UPI's own name for the end of a mandate, whichever side the request came from: the customer's bank, the customer's UPI app (not offered there for loan payments or EMI collection), UPI HELP, or the merchant's own website or app. A request made on the merchant's platform must be passed into the AutoPay channel, so the mandate ends at the bank as well, and it needs no additional factor of authentication under UPI's rules. The customer is told by SMS and in the app. Any member that later finds an operation failing because the mandate is revoked deletes its own copy. [Inference] The Reserve Bank's withdrawal by the customer may be one way of reaching this state: neither the framework nor the circular equates withdraw with revoke, so this is Orca's reading.",
+  "terminal": true,
+  "money_moved": "no",
+  "visible_as": null,
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.upi-autopay-revocation"
+    },
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.upi-autopay-every-mandate-event-is-notified"
+    },
+    {
+      "type": "see_also",
+      "to": "in-upi:state.e-mandate-withdrawn",
+      "note": "the Reserve Bank's name for the customer-initiated case, with its additional factor of authentication"
+    },
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.npci-upi-consolidated-circular-2026",
+      "section": "sections 14.3, 14.18, 14.19, 14.21 to 14.23 and 33.4"
+    }
+  ],
+  "basis": {
+    "sources": "NPCI/UPI/CC/01 version 1.0 of 18 September 2026, sections 14.3, 14.18, 14.19, 14.21 to 14.23 and 33.4, read 2026-09-24. The circular names revoke as a mandate operation and speaks of a mandate having been revoked; it gives no status value, so visible_as is null. That a revoked mandate cannot be revived, which makes the state terminal, is [Inference]: the circular describes no reinstatement and section 14.22 has members delete it. How this state relates to in-upi:state.e-mandate-withdrawn is Orca's reading, not the circular's: both describe the end of the mandate, the Reserve Bank's text naming only the customer's route and requiring the additional factor, NPCI's naming every route and waiving the factor on the merchant's platform. The two records are kept apart because they rest on different authorities and disagree on that point.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-24 from NPCI's UPI Consolidated Circular version 1.0, read from a copy the maintainer saved from npci.org.in on 2026-09-23 because a plain automated request to its website answered HTTP 403 on 2026-09-20 and 2026-10-04 (an observation about Orca's access). The date is the circular's issue date. The circular consolidates Operating Circulars issued up to 31 July 2026 and says it changes none of their effective dates; those circulars were not read, so the state may have existed earlier.",
+    "source_edition": "NPCI/UPI/CC/01, UPI Consolidated Circular version 1.0, issued 18 September 2026; copy saved 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-09-24",
+        "checked_by": "Claude validator (Sonnet)",
+        "notes": "Confirms revoke as a named mandate operation reachable from the customer's bank under section 14.18, the customer's UPI app except on Loan Payments and EMI Collection mandates under section 14.19, UPI HELP under section 33.4, and the merchant's own website or app under section 14.21, with a merchant-side request required to travel through the UPI AutoPay channel so the mandate ends everywhere rather than only in the merchant's own records. Confirms section 14.23 waives the additional factor of authentication for a withdrawal made through the merchant platform, section 14.22 requires a member that finds an operation failing because the mandate is revoked or missing to remove its own copy, and revoke is on the section 14.3 list of events notified by SMS and app. Does not state that a revoked mandate can never be reinstated. The relation this record draws to in-upi:state.e-mandate-withdrawn is Orca's own reading and this circular does not address it."
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "uid": "au-becs:rule.messages-the-indicator-field",
+  "id": "rule.messages-the-indicator-field",
+  "rail": "au-becs",
+  "class": "Rule",
+  "name": "Position 18 carries a one-letter indicator: N, T, or a withholding tax flag W, X or Y",
+  "statement": "Position 18 of a user detail record is either blank or one of five letters. N flags a new or changed BSB number or name. T flags a drawing under a Transaction Negotiation Authority, and in that case the name of remitter field must carry the Lodgement FI's name. W, X and Y flag that withholding tax was deducted: W on a dividend paid to a resident of a country with a double tax agreement, X on a dividend paid to a resident of any other country, and Y on interest paid to any non-resident; the tax amount, in cents, then goes in positions 113 to 120. On a non-resident's account a withholding tax letter takes the place of the usual indicator.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "au-becs:src.becs-procedures-v072",
+      "section": "Annexure C1 (record type 1, positions 18, 97 to 112 and 113 to 120)"
+    },
+    {
+      "type": "binds",
+      "to": "au-becs:role.lodgement-fi"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-credit"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-becs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "The public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026, Annexure C1. Read 2026-10-25. The letters are given in alphabetical order, which is also the order of the layout.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the footnote to Annexure C1 gives two conflicting dates for its last amendment",
+    "effective_to": null,
+    "effective_note": "The footnote to Annexure C1 reads as last amended effective 24 January 2012 but cites version 058, which took effect in 2017, so no single date is given here. Drafted 2026-10-25 from the public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026.",
+    "source_edition": "BECS Procedures Version 072 (public edition), effective 1 October 2026, read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-becs:src.becs-procedures-v072",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-au-becs-sonnet-2026-10-25",
+        "notes": "Annexure C1 record type 1 positions 18, 97 to 112 and 113 to 120 support the blank or N, T, W, X, Y indicator values, the TNA drawing requirement on the remitter name, the withholding tax meanings, the amount position, and the override on non resident accounts."
+      }
+    ]
+  }
+}

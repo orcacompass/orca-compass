@@ -1,0 +1,105 @@
+{
+  "uid": "visa-decline:51",
+  "id": "51",
+  "rail": "visa-decline",
+  "class": "ReasonCode",
+  "name": "Not sufficient funds",
+  "group": "funds",
+  "summary": "The account does not have enough available balance or credit for the amount. Visa places it in category 2, the codes for an issuer that cannot approve at present, so the merchant may reattempt within the cap.",
+  "triggers": [
+    "The balance or open-to-buy is below the amount",
+    "Funds are held by earlier authorizations [Inference]"
+  ],
+  "actions": [
+    "Merchant: ask for another card or a smaller amount",
+    "Merchant billing on a schedule: retry later within the limit of 20 attempts in 30 days, without changing the request data (VR 1.7.2.1)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Yes, within a cap: after a category 2 decline the merchant may reattempt, up to 20 attempts in 30 days (VR 7.3.6.3, Table 7-2, ID# 0030640). A reattempt must not deliberately change data from the original request, for example the MCC, the POS entry mode, the e-commerce indicator or the merchant or acquirer country (VR 1.7.2.1, ID# 0008752). Urban mobility merchants follow their own resubmission rule instead (VR 7.3.6.2, ID# 0030046)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "All Visa Regions: an issuer decline of an authorization request or account verification request, under VR 7.3.6.3 and Table 7-2"
+  },
+  "caveat": "Do not treat this as the card version of an ACH insufficient-funds return: a decline happens before any money moves, while an ACH return sends back money already posted. In the LAC Region, a Visa Infinite Corporate card with no preset limit may be declined with 51 only when the transaction takes the balance more than 20% over the approved line or is an ATM withdrawal over activity limits, and the issuer must warn the cardholder first (VR 4.24.2.2, ID# 0027743).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-response"
+    },
+    {
+      "type": "raised_in",
+      "to": "visa:exc.decline-reattempt"
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.issuer-or-visa-stand-in",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "returned_by",
+      "to": "visa:role.merchant-through-acquirer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without sending it: a decline value is sent by the issuer or by Visa through Stand-In, and a dispute condition by the issuer."
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-response-within-the-issuer-time-limit"
+    },
+    {
+      "type": "governed_by",
+      "to": "visa:rule.decline-reattempt-cap",
+      "evidence": [
+        {
+          "source": "visa-decline:src.visa-rules-2026-04-18",
+          "section": "VR 7.3.6.3, Table 7-2 (ID# 0030640)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:61"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:N4"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:Z5"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:11.2"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf and read with python3. Table 7-2 in VR 7.3.6.3 (ID# 0030640, last updated April 2026) gives the code, Visa's short label (used here as the name), its category and the merchant reattempt limit; VR 1.7.2.1 (ID# 0008752) bars manipulating data on a reattempt; VR 7.3.4.1 (ID# 0004385) sets the issuer response time limits. Also read: VR 4.24.2.2 (ID# 0027743). Visa gives each code a label and a category only; triggers and actions marked [Inference] are Orca's reading. Nothing is quoted apart from the label, which is Visa's defined name for the code.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Listed in Table 7-2 of the 18 April 2026 edition; the table rule was last updated in April 2026 and gives no start date for this code. Visa publishes a new edition each April and October; the next is expected in October 2026 [Inference].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (Table 7-2, ID# 0030640)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa-decline:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read in the 18 April 2026 edition. Table 7-2 in 7.3.6.3 (ID# 0030640) supports the label, the category 2 placement and the reattempt allowance of up to 20 attempts in 30 days; no region is carved out, and 1.1.1.5 (ID# 0007428) applies unlabelled rules to all members. 1.7.2.1 (ID# 0008752) supports the bar on deliberately changing request data on a reattempt, with MCC, POS entry mode, e-commerce indicator and the merchant or acquirer country among the listed elements. 7.3.6.2 (ID# 0030046) supports the separate resubmission rule for urban mobility merchants. 4.24.2.2 (ID# 0027743) supports the LAC Region carve-out for Visa Infinite Corporate cards: prior cardholder notice for a card with no preset limit, and decline with this code only when the balance would pass the approved line by more than 20 percent or for an ATM cash disbursement beyond activity parameters. The comparison with an ACH return is Orca reading and was not checked against a source."
+      }
+    ]
+  }
+}

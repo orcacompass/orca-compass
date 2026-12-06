@@ -1,0 +1,78 @@
+{
+  "uid": "nct-inst:AM03",
+  "id": "AM03",
+  "rail": "nct-inst",
+  "class": "ReasonCode",
+  "name": "Currency not reachable at the Beneficiary PSP",
+  "group": "network",
+  "summary": "The payment's currency is one the Beneficiary PSP does not receive in NCT Inst, although it is a Scheme Currency; the guidance's example is a PSP reachable only in SEK getting DKK or NOK.",
+  "triggers": [
+    "The Beneficiary PSP is not registered to receive NCT Inst in the currency of the transaction"
+  ],
+  "actions": [
+    "Originator PSP: see whether the payment can go again in another Scheme Currency the Beneficiary PSP does accept"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Possibly in another Scheme Currency, as the guidance suggests. Nothing settled, so nothing is re-presented. The Originator may start a new NCT Inst instruction once the cause is dealt with. The scheme sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "NCT Inst, in any NPC Scheme Currency"
+  },
+  "caveat": "No SEPA counterpart: SCT Inst runs in one currency, NCT Inst in three. The rulebook lists this reason for a CSM reject (NPC010-01 2025 v1.1 section 4.6.1 AT-R004). It separately lists, for the Beneficiary PSP, a currency not accepted for the account, and neither the guidance nor the IG says whether AM03 carries that too [Unverified]. Changing currency means a new payment in that currency; the texts read do not address conversion.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "nct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "nct-inst:role.csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or for a party the NPC texts do not name."
+    },
+    {
+      "type": "governed_by",
+      "to": "nct-inst:rule.reject-by-a-csm-inside-the-execution-time"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AM11"
+    },
+    {
+      "type": "see_also",
+      "to": "nct-inst:AG01"
+    }
+  ],
+  "basis": {
+    "sources": "NPC020-01 v3.1 section 3, AM03; NPC012-01 2025 v1.1 section 2.2.2 (pacs.002 reject reason codes) (AM03 usage rule); NPC010-01 2025 v1.1 sections 4.2.3 B to D (5-second target, 7-second time-out, 9th-second relay, no unilateral reject by the Originator side) and 4.3.2.1 (CT-01.05R, CT-01.06R, CT-01.08R); NPC010-01 2025 v1.1 section 4.6.1 AT-R002 and AT-R004 (who may reject, and the reasons open to each).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "NPC010-01 2025 v1.1 and NPC012-01 2025 v1.1 were issued and took effect on 2025-11-21; the 2025 rulebook first took effect on 2025-10-05 as v1.0. NPC020-01 v3.1 was published and took effect on 2026-07-03 as a clarification and correction release. Version 1.2 of the rulebook and the Inter-PSP IG, and version 3.2 of NPC020-01, took effect on 2026-10-09 and change only the unstructured address end date and, in the guidance, the sentence tying it to the rulebook effective 5 October 2025 (version histories; the two guidance texts compared 2026-10-18); this record's wording, written from the earlier editions, is unaffected. The NPC's March 2026 news on the 2027 consultations says the 2027 rulebook versions enter into effect in November 2027 and names no publication date. This code first appeared in NPC020-01 in v3.1, added to match the Inter-PSP Implementation Guidelines, which already listed it.",
+    "source_edition": "NPC020-01 v3.1; NPC010-01 2025 v1.1; NPC012-01 2025 v1.1",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "nct-inst:src.npc020-01-nct-inst-reason-codes-v3-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the name, meaning and reject classification, a Beneficiary PSP not reachable in the sent currency, against NPC020-01 v3.1 section 3, AM03, and the matching usage rule against NPC012-01 2025 v1.1 section 2.2.2. Confirms the CSM as the sender against the rulebook reject reason table in section 4.6.1 AT-R004, which lists this reason for the CSM only. Does not confirm whether AM03 also covers the table's separate Beneficiary PSP currency-not-accepted reason; the record is right to leave that unverified."
+      },
+      {
+        "source": "nct-inst:src.npc010-01-nct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-11",
+        "checked_by": "V14 (Sonnet 5.5)",
+        "notes": "Read in rulebook version 1.2 (word-compared with 1.1, unchanged on these points): 4.2.3 B and C support the reject window of the deadline row; AT-R004 in 4.6 lists a Beneficiary PSP not registered to process the currency as a CSM reject reason, and a currency not accepted for the account as a separate Beneficiary PSP reason that this code is not shown to cover. Inter-PSP guidelines 1.2 section 2.2.2 gives the usage rule. Guidance 3.2 row for AM03 is unchanged from 3.1 apart from layout."
+      }
+    ]
+  }
+}

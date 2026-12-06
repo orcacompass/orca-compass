@@ -1,0 +1,80 @@
+{
+  "uid": "fedwire:rule.hours-cutoff-5-pm-tax-payments-and-special-accounts",
+  "id": "rule.hours-cutoff-5-pm-tax-payments-and-special-accounts",
+  "rail": "fedwire",
+  "class": "Rule",
+  "name": "Cutoff of 5:00 p.m. ET for Treasury tax payments and for special-account transfers",
+  "statement": "The earliest cutoff, 5:00 p.m. Eastern Time, applies to two groups. One is defined by destination: every message addressed to the Treasury tax-payment routing number 091036164, whatever its type. The other is defined by account type: the special-account family of payments (pacs.008 with CTRS, pacs.009 with BTRS and pacs.009 with COVS) together with returns of any of them (pacs.004, with CTRS, BTRS or COVS).",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "processing times table, 5:00 p.m. ET rows, and footnotes 2 and 3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.pfmi-disclosure-2025-12-05",
+      "section": "printed pages 15 to 16 (Table 2)"
+    },
+    {
+      "type": "binds",
+      "to": "fedwire:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.customer-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.bank-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.cover-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.treasury-tax-payment"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service operating hours page (live page) processing times table, 5:00 p.m. ET rows, and footnotes 2 and 3; 2025 Fedwire Funds PFMI Disclosure (dated 2025-12-05) printed pages 15 to 16 (Table 2). All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-12-05",
+    "effective_to": null,
+    "effective_note": "2025-12-05 is the date of the operator's disclosure, whose table matches the live hours page read 2026-10-16; the page prints no effective date, so the earlier date is the earliest the sources read support.",
+    "source_edition": "Operating hours page as live on 2026-10-16 (no effective date printed); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05. Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table, 5:00 p.m. ET rows. Support: the 5:00 p.m. ET cutoff applying to every message sent to Treasury tax-payment routing number 091036164 and to the special-account family (pacs.008 CTRS, pacs.009 BTRS, pacs.009 COVS) together with returns of any of them (pacs.004 with CTRS, BTRS or COVS)."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Printed pages 15 to 16 (Table 2) read. Shows the same 5:00 p.m. ET groups, message types and local instrument codes as the live page does, at the disclosure date of 2025-12-05."
+      }
+    ]
+  },
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "17:00"
+      ],
+      "timezone": "America/New_York",
+      "on": "business_day",
+      "text": "5:00 p.m. ET on the Fedwire business day for tax payments to routing number 091036164 and for special-account transfers and their returns"
+    }
+  }
+}

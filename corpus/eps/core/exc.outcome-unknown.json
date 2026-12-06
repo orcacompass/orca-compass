@@ -1,0 +1,66 @@
+{
+  "uid": "eps:exc.outcome-unknown",
+  "id": "exc.outcome-unknown",
+  "rail": "eps",
+  "class": "Exception",
+  "name": "Outcome unknown",
+  "summary": "The Scheme Operator, not the bank, sends the merchant a confirmation with status UNKNOWN when the debtor bank's own confirmation has not reached it in time; the buyer is then redirected to the shop.",
+  "money_moves": false,
+  "outcome": "The UNKNOWN status itself moves nothing. A bank confirmation that arrives after the redirect is refused with HTTP 412 and never reaches the merchant, and the bank sends its OK once the transfer is settled, so the transfer may already have been executed without the merchant being told [Inference from IG sections 6.2.2.11 and 7.1.11]. From protocol version 2.6 a confirmation status request is possible for up to 42 days after processing (Beiblatt section 6.2.1); the guideline ties that request to a confirmation that failed to reach the merchant (section 6.12) and does not say what the Scheme Operator answers once a late bank confirmation has been refused.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "decided_by",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.unknown-on-late-confirmation"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.status-request-42-days"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "sections 6.2.2.7, 6.2.2.11 (usage of status code UNKNOWN), 6.12, 7.1.11"
+    },
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eservices-technisches-beiblatt-1-8",
+      "section": "section 6.2.1"
+    }
+  ],
+  "basis": {
+    "sources": "eps Standard Implementation Guideline version 2.7, sections 6.2.2.7, 6.2.2.11, 6.12 and 7.1.11; Technisches Beiblatt version 1.8, section 6.2.1; read 2026-09-19. money_moves is false for the status message; whether the transfer moved is exactly what is unknown.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Section 6.2.2.7 and the UNKNOWN usage text in 6.2.2.11 and 6.3.5 support the Scheme Operator, not the bank, sending UNKNOWN when the bank confirmation is late, the buyer then going to the shop, and a later bank confirmation being refused with HTTP 412; 7.1.11 supports the bank sending OK when the transfer is settled, the basis of the marked inference; 6.12 supports tying the status request to a confirmation that failed to reach the merchant."
+      },
+      {
+        "source": "eps:src.psa-eservices-technisches-beiblatt-1-8",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19 (German, version 1.8 dated November 2025). Section 6.2.1 supports the record's timing: from protocol version 2.6 a status request on a process is possible for up to 42 days after it was handled, and before that no retrieval is supported."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "uid": "target-tips:txn.cross-currency-instant-payment",
+  "id": "txn.cross-currency-instant-payment",
+  "rail": "target-tips",
+  "class": "TransactionType",
+  "name": "Cross-currency (one-leg out) instant payment under the EPC OCT Inst scheme",
+  "summary": "Here TIPS settles the part of the journey it can see and hands the rest to an intermediary. On the way out, the payer's bank is debited and a Leg Exit PSP is credited, TIPS picking the account from the instructed agent BIC rather than from the final beneficiary's BIC when the Leg Exit PSP is itself a TIPS participant; on the way in, a Leg Entry PSP pays in as the originator of the leg TIPS settles. What happens on the far side is outside TIPS: the payer's side can ask the Leg Exit PSP for news by an inquiry, and if the far leg failed the Leg Exit PSP sends a Return, which TIPS validates and settles back to the payer's side. A recall reaches one leg only. Banks opt in, since only BICs marked as accepting cross-currency payments can receive one. TIPS offers two models: a regular one in which the Leg Exit and Leg Entry PSPs coordinate the two legs, and an Enhanced Linked Transaction (ELKT) model that needs no such outside coordination and which the UDFS says keeps the payment instant end to end with certainty that the funds reach the final beneficiary. The cases covered are a euro leg of a transfer into another currency or payment system, a payment between two currencies that both settle on the TIPS platform, and a euro payment to a provider in a non-SEPA country.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.1 (with footnote 1), 1.3.2.1, 1.3.2.5 (Table 7), 1.5.2 (Table 14), 1.5.2.3, 1.5.2.4 and 2.2.4.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-content-of-release-r2026-nov",
+      "section": "items 6 and 7"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2025-1889",
+      "section": "recitals 8 and 9; Annex I points 1(a), 4 and 5"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2026-1473",
+      "section": "recital 1; Annex III and Annex IV point 3"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV sections 1.1 and its footnote 1, 1.3.2.1, 1.3.2.5 (Table 7, the cross-currency flag), 1.5.2 (Table 14), 1.5.2.3 (the Return), 1.5.2.4 (the inquiry to the Leg Exit PSP) and 2.2.4.2 (the instructed agent BIC picks the account credited on the way out, the instructing agent BIC the account debited on the way in). Content of TIPS Release R2026.NOV, items 6 and 7 (one-leg out in R2025.JUN, cross-currency between TIPS currencies in R2025.OCT). Guideline (EU) 2025/1889, recitals 8 and 9 and Annex I points 1(a), 4 and 5 (the TIPS OLO credit transfer order, cross-currency between TIPS currencies from 5 October 2025). Guideline (EU) 2026/1473, recital 1 and Annexes III and IV. All read 2026-10-10. The EPC OCT Inst rulebook was not read. The summary opens with what TIPS does in the flow; the Guideline definition of the one-leg out order is cited, not paraphrased.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-06",
+    "effective_to": null,
+    "effective_note": "2025-10-06 is when the euro area central banks apply Guideline (EU) 2025/1889, which put the TIPS one-leg out credit transfer order into the harmonised conditions; its recital 9 dates cross-currency between TIPS currencies from 5 October 2025. The service itself is older than that date in TIPS: the one-leg out solution came with TIPS release R2025.JUN and cross-currency between TIPS currencies with R2025.OCT (Content of TIPS Release R2026.NOV, item 7); the exact go-live days of those releases were not read. From 2026-11-14 Guideline (EU) 2026/1473 drops the separate OLO order: such payments become instant payment orders under the OCT Inst scheme, with the same reservation and finality rules. The R2026.NOV release, due in production in late November 2026, also completes the OCT Inst 2025 business cases [Unverified: the changed flows were not read].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Content of TIPS Release R2026.NOV; Guideline (EU) 2025/1889; Guideline (EU) 2026/1473. All read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Section 1.1 and its footnote support the two settlement models (regular with outside coordination of the two legs, and the enhanced linked model that needs none and keeps the payment instant end to end with certainty of delivery) and the cases covered, including a euro payment to a non-SEPA country. Section 1.3.2.5 (Table 7) supports the per-BIC flag for accepting cross-currency payments. Sections 1.5.2 and 1.5.2.3 support the Leg Exit PSP return that TIPS validates and settles back, and one-leg recalls. Section 1.5.2.4 supports the inquiry to the Leg Exit PSP. Section 2.2.4.2 supports that the instructed agent BIC picks the account credited on the way out and the instructing agent BIC the account debited on the way in."
+      },
+      {
+        "source": "target-tips:src.tips-content-of-release-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Items 6 and 7 support the phasing: the one-leg out solution came in release R2025.JUN and the cross-currency solution for TIPS currencies in release R2025.OCT, and release R2026.NOV closes the gap to the remaining OCT Inst business cases. The note gives no go-live days, so the record is right to say they were not read."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2025-1889",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Recital 8 supports the one-leg out facility for payments to and from other systems and recital 9 the cross-currency operation of TIPS from 5 October 2025. Annex I point 1(a) adds the TARGET statement on cross-currency instant payments with eligible systems in other currencies, and point 4 the Part V provisions for one-leg out orders. Article 2(2) applies the Guideline from 6 October 2025, the record's effective date."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2026-1473",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Recital 1 and Article 1 with Annexes III and IV support the dated note: from 14 November 2026 TIPS allows payments under the OCT Inst scheme, the separate one-leg out order definition is deleted, and such payments become instant payment orders under the same reservation and irrevocability wording."
+      }
+    ]
+  }
+}

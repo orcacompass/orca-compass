@@ -1,0 +1,72 @@
+{
+  "uid": "fedwire:rule.hours-cutoff-6-45-pm-customer-transfers",
+  "id": "rule.hours-cutoff-6-45-pm-customer-transfers",
+  "rail": "fedwire",
+  "class": "Rule",
+  "name": "Cutoff of 6:45 p.m. ET for core customer transfers, customer drawdowns and their returns",
+  "statement": "The middle cutoff, 6:45 p.m. Eastern Time, governs the customer side of the service. It stops two payments (a core customer transfer, pacs.008 with CTRC, and a customer drawdown transfer, pacs.008 with CTRD), the returns of either (pacs.004, with CTRC or CTRD), and the customer drawdown request that asks for the drawdown transfer (pain.013, DRRC).",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "processing times table, 6:45 p.m. ET rows, and footnote 4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.pfmi-disclosure-2025-12-05",
+      "section": "printed page 15 (Table 2)"
+    },
+    {
+      "type": "binds",
+      "to": "fedwire:role.sending-participant"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.customer-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "fedwire:txn.drawdown-transfer"
+    }
+  ],
+  "basis": {
+    "sources": "Fedwire Funds Service operating hours page (live page) processing times table, 6:45 p.m. ET rows, and footnote 4; 2025 Fedwire Funds PFMI Disclosure (dated 2025-12-05) printed page 15 (Table 2). All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-12-05",
+    "effective_to": null,
+    "effective_note": "2025-12-05 is the date of the operator's disclosure, whose table matches the live hours page read 2026-10-16; the page prints no effective date, so the earlier date is the earliest the sources read support.",
+    "source_edition": "Operating hours page as live on 2026-10-16 (no effective date printed); 2025 Fedwire Funds PFMI Disclosure dated 2025-12-05. Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table, 6:45 p.m. ET rows. Support: the 6:45 p.m. ET cutoff for a core customer transfer (pacs.008 CTRC), a customer drawdown transfer (pacs.008 CTRD), returns of either (pacs.004 with CTRC or CTRD) and the customer drawdown request (pain.013 DRRC)."
+      },
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Printed page 15 (Table 2) read. Shows the same 6:45 p.m. ET group, message types and local instrument codes as the live page does, at the disclosure date of 2025-12-05."
+      }
+    ]
+  },
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "18:45"
+      ],
+      "timezone": "America/New_York",
+      "on": "business_day",
+      "text": "6:45 p.m. ET on the Fedwire business day for core customer transfers, customer drawdown requests and transfers, and their returns"
+    }
+  }
+}

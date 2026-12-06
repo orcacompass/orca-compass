@@ -1,0 +1,197 @@
+{
+  "uid": "paypal-dispute:UNAUTHORISED",
+  "id": "UNAUTHORISED",
+  "rail": "paypal-dispute",
+  "class": "ReasonCode",
+  "name": "Unauthorised",
+  "group": "authorization",
+  "summary": "The payer says they did not authorise the purchase. PayPal spells the value the British way. Filed with PayPal (channel INTERNAL) it is an Unauthorized Transaction under the user agreement's liability rules, not a buyer protection claim: money left the payer's PayPal account without their authority and without benefit to them, for example after a stolen login. PayPal's developer guide says such cases go straight to the claim stage, with no inquiry between buyer and seller. The same value also labels a fraud chargeback on a card-funded payment or a bank's reversal of an unauthorised debit (channel EXTERNAL), decided by the issuer or bank. For the seller, Seller Protection can cover this reason on eligible transactions.",
+  "triggers": [
+    "Someone used the payer's PayPal login without permission and sent a payment",
+    "The cardholder told the card issuer they did not authorise a card-funded PayPal payment (arrives as EXTERNAL)",
+    "The account holder's bank reversed a PayPal debit as unauthorised (arrives as EXTERNAL)"
+  ],
+  "actions": [
+    "Check dispute_channel first: INTERNAL follows PayPal's liability rules, EXTERNAL the card network's for a fraud chargeback [Unverified for a bank reversal: no source read states whose rules or timing govern it]",
+    "Check whether the transaction page marks the payment eligible or partially eligible for Seller Protection",
+    "Give proof of fulfilment (carrier and tracking number) as PROOF_OF_FULFILLMENT evidence, or a delivery signature or receipt as OTHER; if already refunded, give the refund identifier as PROOF_OF_REFUND",
+    "For Seller Protection: the payment happened in an environment PayPal hosts, and the item went to the address on the transaction within two days of PayPal's notice. A Business Seller that integrated a PayPal Checkout product has two further conditions: one that accepts payments directly through its website or app must run the current version of the product, and one that integrates through a third party or a native app must pass the required session information at checkout",
+    "Answer by the seller_response_due_date; a seller that misses it loses the case to the buyer"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "INTERNAL: a seller that loses PayPal's decision may appeal through PRE_ARBITRATION and then ARBITRATION within the appeal period PayPal sets. EXTERNAL: PayPal forwards the answer to a fraud chargeback through the card network to the card issuer, which adjudicates; how a bank reversal is answered is [Unverified: no source read states it]. Do not send a new charge for the same order without fresh authority from the account holder [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "PayPal accounts under the US User Agreement; channel INTERNAL (Unauthorized Transaction under the agreement) and EXTERNAL (fraud chargeback or bank reversal)"
+  },
+  "caveat": "Sharing one's login with someone who then oversteps is not unauthorised under the agreement. UK and Irish payers have 13 months to report and lose cover for gross negligence (PayPal User Agreement (UK), 2026-07-15, and (Ireland), 2026-01-22, Resolving Problems). Unauthorised claims filed with PayPal carry no dispute fee and are left out of the dispute ratio. A carrier's travel ticket loses Seller Protection against an unauthorised claim that the buyer brought more than 24 hours before the travel date.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.payer-reports-an-unauthorised-transfer-to-paypal-internal"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.paypal-decides-whether-an-error-occurred"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.seller-shows-shipment-for-seller-protection"
+    },
+    {
+      "type": "raised_in",
+      "to": "paypal:exc.fraud-chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.payer",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.paypal",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.seller",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "returned_by",
+      "to": "paypal:role.card-issuer-or-buyers-bank",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: the buyer picks a dispute reason when filing with PayPal, and on an EXTERNAL case PayPal sets the value [Inference: the records name who acts at each step, not who sets the reason]."
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.unauthorised-transfer-report-at-once-60-days",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+          "section": "Liability for Unauthorized Transactions and Other Errors, Reporting an Unauthorized Transaction"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.consumer-law-error-resolution-timeline",
+      "evidence": [
+        {
+          "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+          "section": "Error Resolution, In case of Errors or questions about your electronic transfers"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.seller-protection-shipment-within-two-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "paypal:rule.fraud-external-window-set-by-the-card-or-bank-rail"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal-dispute:MERCHANDISE_OR_SERVICE_NOT_RECEIVED"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:return"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R10"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:MD01"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-dispute:10.4"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19: PayPal Disputes OpenAPI specification customer_disputes_v1.json, Disputes 1.11 (https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json, Apache License 2.0), schemas dispute_reason, dispute_channel, dispute (seller_response_due_date); PayPal User Agreement (US), last updated 2026-09-14 (https://www.paypal.com/us/legalhub/paypal/useragreement-full), Liability for Unauthorized Transactions and Other Errors, Dispute fees; PayPal's Purchase Protection Program (US), 2026-01-26, opening paragraphs; PayPal's Seller Protection Program (US), last updated 2026-01-26, What's Eligible, Basic Requirements, Ineligible Items and Transactions; PayPal developer guide, Disputes Overview and Dispute reasons and evidence (undated); PayPal User Agreement (UK), 2026-07-15, and (Ireland), 2026-01-22, Resolving Problems. Nothing is quoted. High because the value, the reporting rule and Seller Protection terms come from PayPal's own specification and agreements. Restated 2026-10-07 under the cite-do-not-reproduce rule: the deadline of the row seller shows shipment for Seller Protection, the Seller Protection action and the caveat's travel ticket sentence tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4). Caveat corrected 2026-10-07 after the independent review of the rule 3 restatement (the travel ticket sentence now names the travel date, as the Seller Protection page does); still draft. Re-check fix 2026-10-21 (batch RC-paypal-dispute-1): the governed_by link to the error decision Rule, which gave the provisional credit as 10 Business Days in every case, was re-pointed to the error resolution timeline Rule, which carries the 20 Business Day credit for a new account; the agreement states no credit timing for point-of-sale or foreign-initiated transfers. The Seller Protection action now separates the two Checkout integration conditions by seller type, as the Seller Protection page does. Draft until a validator re-checks.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Reporting and error rules dated from the US User Agreement edition read (last updated 2026-09-14); Seller Protection terms from the page last updated 2026-01-26. The value is in Disputes 1.11 (repository last pushed 2026-04-07) and unchanged in the served 1.12. The date the value first took effect is unknown. The US Policy Updates page (last updated 2026-08-06) listed no notice touching buyer disputes on 2026-09-19.",
+    "source_edition": "Disputes 1.11 (1.12 served); PayPal User Agreement (US) 2026-09-14; Seller Protection (US) 2026-01-26",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 (page last updated 14 September 2026). Liability for Unauthorized Transactions and Other Errors defines the term as money sent without the holder's authority or benefit, for example after a stolen password, and excludes a person who was handed login access and went beyond it; the report must be made at once, with later losses at risk after 60 days from the statement. Error Resolution gives the reporting and decision clock the linked Rule carries: 10 Business Days to decide or up to 45 days with a credit inside 10 Business Days, 90 days and up to 20 Business Days to credit for a new account; the agreement states no credit timing for point-of-sale or foreign-initiated transfers. Dispute fees: a claim filed directly with PayPal as an Unauthorized Transaction draws no dispute fee and is outside the dispute-ratio count. The agreement does not say outright that the error clock governs unauthorised transfers; that link is a reasonable reading of the procedures it lists after the unauthorised-activity protection [Inference]."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-seller-protection-us-2026-01-26",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 (page last updated 26 January 2026). What's Eligible covers an Unauthorized Transaction claim occurring in an environment PayPal hosts, and also a card chargeback or a bank reversal on unauthorised grounds. Basic Requirements: the payment must show as eligible or partially eligible; proof of shipment must put the dispatch within two days of PayPal's notice; the item must go to the address on the transaction. The Checkout integration conditions apply to Business Sellers and split by integration: a seller taking payments directly through its site or app must use the current product version, and one integrated through a third party or with a native app must pass the required session information, which is how the reworded action separates them. Ineligible Items and Transactions supports the carrier travel ticket carve-out (unauthorised claim filed over 24 hours before the travel date)."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-overview",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Supports the summary: the guide handles unauthorized transactions directly as claims, not through an inquiry. Supports the EXTERNAL wording: the card network sets dispute rules and timelines, the bank or card issuer adjudicates, and PayPal forwards the merchant's response through the card network. The guide says nothing on how a bank reversal is answered or whose timing governs it, so the Unverified markers hold. An internal case is decided by PayPal, and the guide names a bank reversal as the ACH return type of external dispute."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-disputes-lifecycle",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The claim stage names PRE_ARBITRATION as the first merchant appeal and ARBITRATION as the second, each within an appeal period; this supports the INTERNAL retry guidance."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-developer-guide-dispute-reasons-and-evidence-2026-06-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 (Markdown form). The section for this reason lists three evidence types: fulfilment proof with carrier and tracking number, proof of refund by refund identifier, and other notes or documents, with a delivery signature or receipt copy as the example. This supports the evidence action as written."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-disputes-openapi-1-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 (info.version 1.11). The reason enumeration carries this value with the British spelling and describes the customer as not having authorised the purchase. The channel enumeration supports the INTERNAL and EXTERNAL split. The seller response date field supports the last action: a merchant that has not answered by then has the dispute closed in the customer's favour."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-uk-2026-07-15",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. The live page now reads last updated 12 October 2026, a later edition than the 15 July 2026 one the record's caveat names; the 15 July text was not available to read. In the current edition, Resolving Problems still sets 13 months from the payment for telling PayPal about an unauthorised transaction and excludes compensation where the payment came from intentionally or grossly negligent failure to keep the account safe. The caveat's figures hold; its edition date is behind the live page."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-user-agreement-ireland-2026-01-22",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 (page last updated 22 January 2026). Resolving Problems sets the same 13 months from the payment for reporting an unauthorised transaction and the same exclusion for intentional or grossly negligent failure to keep the account safe."
+      },
+      {
+        "source": "paypal-dispute:src.paypal-purchase-protection-us-2026-01-26",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 (page last updated 26 January 2026). The opening section limits that program to item not received and significantly not as described claims and says a claim that the buyer did not authorise a transaction is a different kind, handled under the user agreement's liability section. This supports the summary's statement that an INTERNAL unauthorised case is not a buyer protection claim."
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "uid": "rtp:hours",
+  "id": "hours",
+  "rail": "rtp",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When is the rail open, and what clock do its deadlines run on?",
+  "statement": "The RTP network is open all the time: 24 hours a day, 7 days a week, every week of the year, including weekends and bank holidays. A receiving participant may not set a cut-off for incoming payment messages that would push a payment onto a later RTP Day or otherwise hold up the funds availability the rules require. Several clocks still matter. Payments run on the RTP Day, a calendar day in Eastern Time. Deadlines on exceptions use units of their own: ten banking days to answer a Request for Return of Funds, 20 business days to answer a Request for Payment warranty claim, 95 calendar days to bring that claim and 45 to take it to arbitration, and 11:59 p.m. local time on the next business day for an accept without posting decision. Funding runs on Fedwire's operating day, which does close.",
+  "rules": [
+    "rtp:rule.hours-network-availability",
+    "rtp:rule.hours-the-payment-clock",
+    "rtp:rule.hours-no-cut-off-times",
+    "rtp:rule.hours-how-fast-the-receiving-bank-must-answer-a",
+    "rtp:rule.hours-the-accept-without-posting-clock",
+    "rtp:rule.hours-the-banking-day-clock-for-return-requests",
+    "rtp:rule.hours-the-fedwire-clock-for-funding",
+    "rtp:rule.hours-what-the-operator-tells-the-market"
+  ],
+  "exceptions": [
+    "Payment processing is continuous, but the deadlines attached to exception handling are not: the accept without posting decision runs on business days and local time, and the Request for Return of Funds response runs on banking days (Rule V.E.2.c, Rule VII.D.2).",
+    "Two kinds of review sit outside the next business day expectation for an accept without posting decision, and Rule V.E.2 gives them no deadline of its own: a sanctions review, and, from 2026-10-04, a legal or compliance review that the receiving participant reasonably decides needs information from another person, a government agency for example (Rule V.E.2.c; the second case in the edition effective 2026-10-04).",
+    "FRAD and UPAY requests, for claimed fraud and claimed breach of the Request for Payment warranty, run on no fixed clock: the receiving participant can go past ten banking days while it investigates, but should get on with it and answer as soon as it has finished (Rule VII.D.2).",
+    "Funding availability depends on Fedwire's operating day, not on RTP's hours, unless the participant has enabled the FedNow Liquidity Management Transfer service (Rule VI.D.3).",
+    "In an emergency the TCH Chief Executive Officer may direct participants to stop submitting messages or may modify the rules or specifications, which can interrupt availability (Rule IV.E)."
+  ],
+  "applies_to": "the RTP network operated by The Clearing House, for all participants and all message types",
+  "caveat": "24x7 describes when a payment can be sent and settled. It does not describe when a human at the receiving bank will look at an exception. A payment sent at 2 a.m. on a Sunday settles at 2 a.m. on a Sunday, and a request to get it back can sit for ten banking days.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "rtp:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:return"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:limits"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), read in full for this record: Rule I.A.89 (RTP Day), I.E (round the clock operation), IV.A.4 (time-out), IV.E (emergencies), V.A (immediate response), V.B (no inconsistent cut-off times), V.E.2.c (accept without posting decision deadline), VI.D.2.b and VI.D.3 (Fedwire-linked funding deadlines), VII.D.2 (ten banking days, and the banking day definition). The Clearing House public RTP network pages at theclearinghouse.org/payment-systems/rtp, read 2026-09-17 (public_primary), for the 24/7/365 description only. Restated 2026-10-10 under the cite-do-not-reproduce rule: every detail line (Network availability, The payment clock, No cut-off times, How fast the receiving bank must answer a payment, The accept without posting clock, The banking day clock for return requests, The Fedwire clock for funding, What the operator tells the market) and exceptions 1 and 2 tracked the wording or clause order of the Operating Rules edition effective 2026-06-01 and TCH's public RTP page, fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. Two meaning corrections were made on the way: the response time line no longer says the RTP Technical Specifications are not public, since TCH distributes them under documentation terms that Orca has not accepted (the rail's unpublished planning brief, Blocked); and the Fedwire funding line now says should, as Rule VI.D.2.b does, where it said must. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Fixed 2026-10-10 by fixer F35 after validator V10, from the Operating Rules editions effective 2026-06-01 and 2026-10-04 read that day: the statement now limits the cut-off ban to what Rule V.B bars, and lists the exception deadlines by their own units (VII.D.2 banking days, VII.C.6.b business days, VII.C.1.b and VII.C.7.a.ii calendar days, V.E.2.c next business day) instead of saying they all run on banking days; exception 1 adds the second review case Rule V.E.2.c gained on 2026-10-04.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The provisions cited are present in the edition effective 2026-06-01. Round the clock operation has been the design since the network launched in 2017 [Unverified: earlier editions were not read].",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms round the clock operation, twenty-four hours a day, seven days a week, fifty-two weeks a year (I.E); the RTP Day definition (I.A.89); the ban on receiving participant cut-off times (V.B); the unstated payment response time-out sitting in the gated Technical Specifications, with time-out cancellation on non-response (V.A, IV.A.4); the accept without posting decision deadline of 11:59 p.m. local time the next business day, with a sanctions review exception (V.E.2.c); the ten banking day Request for Return of Funds deadline and the banking day definition (VII.D.2); the Fedwire-linked supplemental funding deadlines (VI.D.2.b, VI.D.3.a)."
+      },
+      {
+        "source": "rtp:src.tch-rtp-network-page",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "The RTP network page, re-read 2026-10-10, supports the availability sentence of the statement: availability around the clock including weekends and bank holidays. It does not address cut-offs, deadlines or funding."
+      },
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-10-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "V12 (Sonnet 5.5)",
+        "notes": "Supports the statement, all five exceptions and the caveat: round the clock operation (I.E), the RTP Day in Eastern Time (I.A.97), no cut-off that moves the RTP Day or delays funds availability (V.B), the time out (IV.A.4), the next business day expectation and its two excepted reviews (V.E.2.c), the ten banking day response with the fraud and warranty claim exception (VII.D.2), the 20 business day answer (VII.C.6.b), the 95 calendar day claim window (VII.C.1.b), the 45 calendar day arbitration window (VII.C.7.a.ii), Fedwire linked funding deadlines and the LMT alternative (VI.D.2.b, VI.D.3), and emergency powers (IV.E). Bank holidays are covered by the network page, not by the rules."
+      }
+    ]
+  }
+}

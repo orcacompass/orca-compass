@@ -1,0 +1,100 @@
+{
+  "uid": "us-ach:R14",
+  "id": "R14",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Representative payee deceased or unable to continue in that capacity",
+  "group": "account",
+  "summary": "The person receiving payments on behalf of a beneficiary, the representative payee, has died or can no longer act in that role. The beneficiary is alive.",
+  "triggers": [
+    "Death of the representative payee named on a benefit or fiduciary arrangement",
+    "The payee's appointment ended through incapacity or removal",
+    "A guardian or fiduciary arrangement changed and the institution has been told"
+  ],
+  "actions": [
+    "Stop future entries to this account under the current payee arrangement",
+    "Do not treat the beneficiary as deceased. That is R15. The beneficiary may be entitled to payments through a new payee or a different account",
+    "For benefit programs, route to whoever administers payee changes. For debits, reassess who is now authorized to act on the account before sending anything"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend. Future entries need a new payee arrangement or a different account."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any"
+  },
+  "caveat": "The bank guides read do not say how often R14 arrives or on which entry type. Nacha's overall return rate covers debit entries, so an R14 on a credit does not feed it, while an R14 on a debit counts like any other debit return. [Inference] Federal benefit payments also carry a separate reclamation process under Treasury rules (31 CFR Part 210), which this record does not cover. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.modern-treasury-ach-return-code-reference"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions (not consulted); public bank quick reference guide (cbsbank.com, ACH Return Reason Codes and Time Frames, secondary); Nacha public overall return rate methodology.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this entry.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.modern-treasury-ach-return-code-reference",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R14 row of the return code table. Supports the representative payee deceased meaning, consumer or non-consumer scope, and the 2 banking day window. Does not address the federal benefit reclamation caveat."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R14 row on page 2. Supports the meaning (the payee, not the beneficiary, has died or cannot continue), the stop-future-payments consequence and the possibility of deposits through another account, consumer or non-consumer scope, and the 2 banking day window."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R14 row on page 2. Supports the payee no longer able to act meaning, consumer or non-consumer scope, and the 2 banking day window."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read the R14 row on page 2. Supports the meaning, that the beneficiary is not deceased, consumer or non-consumer scope, and the 2 banking day window."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page 1 supports the caveat on rates: the 15.0 percent overall level applies to debit entries returned for any reason, so a debit R14 is inside it and a credit R14 is not. Does not address Treasury benefit reclamation, which the record marks unverified."
+      }
+    ]
+  }
+}

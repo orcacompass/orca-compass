@@ -1,0 +1,51 @@
+{
+  "uid": "paypal:rule.return-one-path-at-a-time",
+  "id": "rule.return-one-path-at-a-time",
+  "rail": "paypal",
+  "class": "Rule",
+  "name": "One path at a time",
+  "statement": "PayPal and the card issuer cannot both be pursued at once. The order matters: a buyer who starts with the issuer has given up the PayPal route; a buyer who starts with PayPal and loses can still turn to the issuer; and a buyer who adds an issuer dispute while a PayPal case is open sees PayPal close its case. Where PayPal's slowness costs the buyer the issuer's deadline and so part of what the issuer would have repaid, PayPal pays the difference, net of whatever the buyer has already got back.",
+  "rests_on": "rule",
+  "facet": "return",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "paypal:src.paypal-purchase-protection-us-2026-01-26",
+      "section": "Dispute with PayPal or Your Card Issuer"
+    },
+    {
+      "type": "part_of",
+      "to": "paypal:exc.buyer-opens-a-dispute-with-paypal-internal"
+    },
+    {
+      "type": "part_of",
+      "to": "paypal:exc.chargeback-or-bank-reversal-external"
+    },
+    {
+      "type": "binds",
+      "to": "paypal:role.buyer"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of paypal:return by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to PayPal's Purchase Protection Program (US), 2026-01-26, Dispute with PayPal or Your Card Issuer. Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Split out of paypal:return by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Purchase Protection (US) 2026-01-26; PayPal User Agreement (US) 2026-09-14; Disputes 1.11; UK Buyer Protection 2026-09-07; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-purchase-protection-us-2026-01-26",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V23",
+        "notes": "Dispute with PayPal or Your Card Issuer supports every part: no running both, issuer first closing the PayPal route, a lost PayPal claim leaving the issuer route open, PayPal closing its case when an issuer dispute is added, and PayPal reimbursing the shortfall if its own delay past the issuer deadline cost the buyer, net of recoveries."
+      }
+    ]
+  }
+}

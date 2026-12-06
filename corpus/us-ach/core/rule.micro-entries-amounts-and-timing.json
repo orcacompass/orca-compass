@@ -1,0 +1,51 @@
+{
+  "uid": "us-ach:rule.micro-entries-amounts-and-timing",
+  "id": "rule.micro-entries-amounts-and-timing",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Micro-entries: offsetting debits and settlement together",
+  "statement": "Debit micro-entries may not add up to more than the credit micro-entries they offset, so the Receiver's account is never left with a net debit. Credits and their offsetting debits go in the same processing window with the same Effective Entry Date, so they settle at the same time. A debit micro-entry cannot be sent without its credits, and an Originator may not deliver the credits by another channel, such as a card or real time payment, while taking the offset by ACH.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.micro-entry"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-micro-entries-phase-1",
+      "section": "Details and FAQs; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.micro-entries-definition-and-labels"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha's public rule pages and FAQs for Micro-Entries Phase 1 and Phase 2, read 2026-09-19, and the other sources its sourced_from links name; the Nacha Operating Rules text was not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-09-16",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name; no rule change identified after the date given.",
+    "source_edition": "Nacha public rule pages read 2026-09-19; Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-micro-entries-phase-1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Technical section and the FAQs on simultaneous transmission, credit-only and debit-only use, and other payment channels read. Supports all four points of the record: debits never exceed their offsetting credits and the Receiver is never left net debited; credits and debits share an Effective Entry Date and processing window; a debit micro-entry cannot go out without credits; credits sent over another channel cannot be offset by an ACH debit."
+      }
+    ]
+  }
+}

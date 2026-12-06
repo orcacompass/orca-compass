@@ -1,0 +1,80 @@
+{
+  "uid": "au-npp:state.mandate-active",
+  "id": "state.mandate-active",
+  "rail": "au-npp",
+  "class": "LifecycleState",
+  "name": "PayTo agreement: active",
+  "summary": "The payer's institution has recorded in the Mandate Management Service that the payer authorised the agreement, or the agreement is a migrated direct debit mandate, which the rulebook treats as active from creation. Only now may the business's side send payment initiation requests, and each must fit the agreement's terms. A change of amount or frequency comes from the business as an updated agreement for the payer to authorise again; the payer may pause or cancel it from their online banking.",
+  "terminal": false,
+  "money_moved": "no",
+  "visible_as": "MMS mandate status Active, the name the NPP Regulations give it",
+  "relations": [
+    {
+      "type": "precedes",
+      "to": "au-npp:state.mandate-suspended"
+    },
+    {
+      "type": "precedes",
+      "to": "au-npp:state.mandate-cancelled"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-request-may-not-be-sent-unless-the-mandate-is-active"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-authorisation-is-delivered-in-near-real-time"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-migrated-mandate-is-created-without-a-consent-step"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-an-amount-or-frequency-change-comes-from-the-business"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-regulations-v21",
+      "section": "definition of Active in 1.1; Regulations 17.4(b), 17.6(c)(v) and (vii), and 17.8(b)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.npp-payto-service-overview-v2",
+      "section": "pages 7 and 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "au-npp:src.auspayplus-payto-faqs",
+      "section": "can I change, pause, resume or cancel my PayTo agreement"
+    }
+  ],
+  "basis": {
+    "sources": "NPP Regulations v21.0, the definition of Active in 1.1 and Regulations 17.4(b), 17.6(c) and 17.8(b); PayTo Service Overview v2.0 pages 7 and 8; the AP+ PayTo FAQs, managing agreements. All read 2026-09-23. Active is a defined status recorded in the MMS, so it is the one state here whose name the rulebook gives. The Overview says some amendments need fresh authorisation; whether the record leaves Active while an amendment waits for the payer is not said in any source read, so no amendment state is drafted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2020-12-02",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-23 by the product view slice 3 drafting session from the documents named in basis, each opened and read that day. The date is the drafting note on the Regulations' definition of Active.",
+    "source_edition": "NPP Regulations v21.0, 24 September 2024, public redacted version; PayTo Service Overview v2.0, November 2021; AP+ PayTo FAQs, live page read 2026-09-23. The current edition, NPP Product Rules v.31 of September 2026, has no text layer and was not read.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.npp-regulations-v21",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Definition of Active in Regulation 1.1 and Regulations 17.4(b), 17.6(c)(v) and (vii) and 17.8(b), read in v21.0; each anchor was also located in v22.0. Supports, in the record's order: Active is the MMS status showing the Payer Participant confirmed the agreement as authorised by the payer customer; a Migrated DDR Mandate is deemed Active at creation; the initiating side must not send a Mandate Payment Initiation Request unless the Mandate is Active, and each request must be consistent with the Mandate terms; the payer institution must give the customer a facility to instruct Suspend, Cancel or Permitted Amendments; the status name is the Regulations own. The 2 December 2020 date matches the drafting note on the definition. The five day wait before a Migrated DDR Mandate may be used (17.4(e)) is not part of this record's claim."
+      },
+      {
+        "source": "au-npp:src.auspayplus-payto-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "AP+ PayTo FAQs as live on 2026-10-19, the managing agreements answers for consumers and the amendment answer for businesses. Supports the last two claims of the record: a change to the amount or frequency has to come from the business, which sends an updated agreement for the payer to authorise again; the payer can pause, resume or cancel an agreement in online banking. The page also confirms that once an agreement is authorised the business may debit only in line with its terms."
+      }
+    ]
+  }
+}

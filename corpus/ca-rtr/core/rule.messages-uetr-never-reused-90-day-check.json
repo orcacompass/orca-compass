@@ -1,0 +1,77 @@
+{
+  "uid": "ca-rtr:rule.messages-uetr-never-reused-90-day-check",
+  "id": "rule.messages-uetr-never-reused-90-day-check",
+  "rail": "ca-rtr",
+  "class": "Rule",
+  "name": "A UETR is never reused; the Exchange checks the last 90 days",
+  "statement": "Every RTR Payment Message carries a UETR, and a sending participant may never give a new message a UETR it has already used on an earlier one. The RTR Exchange enforces this over a rolling window: a message whose UETR appeared on any message sent to the Exchange in the previous 90 calendar days is rejected as a duplicate. A duplicate that gets past the Exchange can still be stopped later, by the receiver rejecting it (Rule 6 s.12) or, once it has settled and before the payee is credited, by the receiver returning it (Rule 7 s.2). RTR Clearing and Settlement runs its own 90 calendar day duplicate check on the reference a payment exchange puts on settlement instructions (Rule 8 s.3(b)).",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+      "section": "ss.5(e), 9, 12"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+      "section": "s.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+      "section": "s.3"
+    },
+    {
+      "type": "binds",
+      "to": "ca-rtr:role.sending-participant"
+    },
+    {
+      "type": "binds",
+      "to": "ca-rtr:role.rtr-exchange"
+    },
+    {
+      "type": "part_of",
+      "to": "ca-rtr:exc.exchange-reject"
+    },
+    {
+      "type": "applies_to",
+      "to": "ca-rtr:txn.rtr-payment"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 ss.5(e), 9 and 12, Rule 7 s.2 and Rule 8 s.3, read in full 2026-10-10 (RTR Rules as PDFs from payments.ca, By-law No. 10 on Justice Laws). Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 7, Funds Availability Exceptions and Returns, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Supports: s.5(e) UETR required in every message; s.9(a) sender must never reuse an assigned UETR; s.9(b) Exchange rejects a UETR used within the previous 90 calendar days; s.12(b)(i) DUPL rejection route."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-7-funds-availability-exceptions-and-returns",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Section 2 supports the later route: a repeated UETR found by the receiver is returned by the next business day after the Settlement Outcome Message, with no duty to detect it."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Section 3(b) supports the separate 90 calendar day duplicate check on the reference a payment exchange puts on settlement instructions."
+      }
+    ]
+  }
+}

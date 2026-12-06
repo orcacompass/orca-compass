@@ -1,0 +1,63 @@
+{
+  "uid": "target-t2:exc.return-after-recall",
+  "id": "exc.return-after-recall",
+  "rail": "target-t2",
+  "class": "Exception",
+  "name": "Funds returned after a recall (pacs.004)",
+  "summary": "The payee agrees to give back a recalled payment, and the only way the money actually moves is a new payment in the other direction: the payee sends a payment return (pacs.004). Saying yes with a camt.029 does not do it, because under the harmonised conditions a positive answer does not start a return. RTGS settles the return as an ordinary payment order at normal priority, debiting the payee's RTGS DCA and crediting the payer's, and forwards it to the payer; the payee gets a status report only if it subscribed. RTGS does not check that a recall came first or match the return to the original payment, so the link is in the message references the payee fills in [Inference]. Like any payment order the return needs cover on the payee's account, can wait in the queue, and would be rejected if still unsettled at the cut-off [Inference: from the return being processed as any other payment order]. Once settled the return is final; it cannot itself be revoked or recalled.",
+  "money_moves": true,
+  "outcome": "The funds go back to the payer's RTGS DCA as a new, separately final payment; the original payment's settlement is not undone.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "follows",
+      "to": "target-t2:exc.recall-request",
+      "condition": "the payee agrees to return the funds"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 18(1)(a); Part III Articles 10(5) and 12(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.2 (Table 31), 3.5.3.8 (Example 1, Table 38) and 5.3.4.2.1 (printed pages 83, 93 to 95 and 698)"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:exc.positive-recall-answer"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 18(1)(a) (irrevocable when debited), Part III Article 10(5) (queued orders rejected at the cut-off) and 12(2) (a positive answer does not initiate a return). T2 RTGS UDFS R2026.NOV Table 31 in 3.5.3.2 (pacs.004 at normal priority only), 3.5.3.8 with Example 1 and Table 38 (pacs.004 processed as any other payment order, no check for a preceding recall, optional pacs.002, forwarding to the requester; no revocation or recall of a final pacs.004) and 5.3.4.2.1 (one payment per return; no verification against the settled payment). All read 2026-10-24. Which cut-off applies to a pacs.004 was not found in the sections read.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; T2 RTGS UDFS R2026.NOV (11 September 2026). Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Annex I Part III Article 12(2), Part I Article 18(1)(a) and Part III Article 10(5) support a positive recall answer not starting a return, a settled return being irrevocable at the debit, and queued orders being rejected if unsettled at the cut-off for their message type. Read from the Publications Office resolver because the EUR-Lex address returned an empty answer."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.3.2 Table 31 (printed pages 83 to 84), 3.5.3.8 with Example 1 and Table 38 (pages 93 to 95) and 5.3.4.2.1 (page 698) support, in the record's order: the return as a pacs.004 payment order at normal priority settled between the two RTGS DCAs and forwarded to the payer; status report to the payee only on subscription; no check that a recall preceded it and no verification against the original payment; one payment per return; a settled return not revocable or recallable; and the original settlement not being undone. The record's marked inferences on queueing and cut-off rejection, and that the link lies in the message references, are not tested."
+      }
+    ]
+  }
+}

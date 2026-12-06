@@ -1,0 +1,64 @@
+{
+  "uid": "chips:finality",
+  "id": "finality",
+  "rail": "chips",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does a CHIPS payment become final, and can it be undone?",
+  "statement": "A CHIPS payment becomes final the instant CHIPS releases it. Before release the sender owes nothing and may delete the message until release or the close for delivery, whichever comes first. Release creates the sender's obligation, nets it as far as the batch allows and settles it by ledger entries, all at once, and completed settlement is final and discharges the sender. That holds for releases during the day and at every step of the end-of-day procedure. A message still unreleased after partial final prefunding expires as though the sender had cancelled it. The operator's disclosure says the end-of-day payout of final positions is finally settled over the Fedwire Funds Service, and leaves the detail of that finality to the Fedwire disclosure. Where the chief executive officer routes the payout through National Settlement Service files instead, no text read states its finality [Unverified]. The operator says FDICIA keeps the netting effective if a participant becomes insolvent.",
+  "rules": [
+    "chips:rule.finality-no-obligation-before-release",
+    "chips:rule.finality-completed-settlement-is-final-and-discharges-the-sender",
+    "chips:rule.finality-the-sender-can-delete-until-release-or-close",
+    "chips:rule.finality-unreleased-messages-expire-as-the-senders-cancellation",
+    "chips:rule.finality-emergency-procedures-keep-the-receivers-claim-on-the-sender",
+    "chips:rule.finality-netting-is-protected-in-insolvency",
+    "chips:rule.finality-the-end-of-day-payout-is-final-under-fedwire"
+  ],
+  "exceptions": [
+    "In emergency ledger restoration, a released message no participant reports in time counts as unreleased for the account, though the receiver keeps its Article 4-A claim against the sender (Administrative Procedure 9(b) and (e)).",
+    "If Fedwire or FedLine cannot support CHIPS, the chief executive officer may direct that the payout of positive final positions goes through National Settlement Service files instead of Fedwire (Rule 17(d); Administrative Procedure 6(a) and (c)); the finality of a payout made that way is not stated in any text read [Unverified].",
+    "Before release the chief executive officer may delete any stored message (Rule 2(a)).",
+    "Finality here is between participants on the CHIPS ledger; what an originator or beneficiary can recover from its own bank is a matter of New York law, chiefly UCC Article 4-A, chosen by Rule 3."
+  ],
+  "applies_to": "US dollar payment messages sent through CHIPS between CHIPS participants and settled on the CHIPS ledger against the prefunded balance account at the Federal Reserve Bank of New York; not the Fedwire Funds Service (fedwire), the RTP network (rtp), TCH's EPN ACH network or the National Settlement Service, except where CHIPS uses Fedwire or NSS to move money into and out of the prefunded balance account",
+  "caveat": "New York UCC Article 4-A (sections 402, 403 and 211) and FDICIA are named by the Rules or the disclosure and were not read; every point resting on them is the operator's own reading. Every source but the Federal Reserve Board's page is TCH's own, so a check of this record re-reads the operator's text; it is not a second, independent witness.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fedwire:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "chips:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "CHIPS Rules and Administrative Procedures (effective 2026-06-04) Rules 2(a), 2(c)(1), 2(d), 13(b), 13(c), 13(d) and 17(d); Administrative Procedures 6(c), 9 and 9A(a); CHIPS Public Disclosure of Legal, Governance, Risk Management, and Operating Framework (dated October 2024) printed pages 15, 21, 22, 69 to 71, 77 and 78 (Standards I, VIII and XIII). All read 2026-10-25. A rail fact is never above medium while it is a draft.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-04",
+    "effective_to": null,
+    "effective_note": "2026-06-04 is the effective date of the CHIPS Rules edition read; the Rules give no start date for this provision, which may be older. The operator's disclosure cited is dated October 2024 and describes the Rules of 2024-03-01.",
+    "source_edition": "CHIPS Rules and Administrative Procedures effective 2026-06-04, as amended through that date, every page marked PUBLIC; CHIPS Public Disclosure dated October 2024 (file name dated 2025-01-17), which cites the CHIPS Rules of 2024-03-01, not the edition of 2026-06-04. Read 2026-10-25.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "chips:src.chips-rules-2026-06-04",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator, chips batch 1 round 3, 2026-10-25",
+        "notes": "Re-read after the wording change, every statement claim, the caveat, the four exceptions and all seven detail lines. Rules 2(a), 2(c)(1) and 2(d) support no obligation before release, deletion until release or the close for delivery and the officer deletion power; Rules 13(b), 13(c) and 13(d) support finality and discharge at every release, expiry after partial final prefunding as the sender cancellation and the notice of expiry; Rule 3 the New York law choice. Rule 13(c)(3)(A)(ii) supports the payout leaving the prefunded balance account to Funding Participants. Rule 17(d) with Administrative Procedure 6(a) and 6(c) supports the officer directing the payout through National Settlement Service files when Fedwire or FedLine access cannot support CHIPS, and none of the Rules or procedures states the finality of such a payout, which the record marks Unverified. Administrative Procedures 9(b), 9(e) and 9A(a) support the restoration exception and the preserved receiver claim. Edition effective 2026-06-04."
+      },
+      {
+        "source": "chips:src.chips-public-disclosure-2024-10",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator, chips batch 1 round 3, 2026-10-25",
+        "notes": "Printed page 21 and the Standard VIII passage on printed page 70 support the end-of-day payout being sent as a Fedwire funds transfer and being finally settled over the Fedwire Funds Service, with the detail of that finality left to the Fedwire disclosure; printed page 100 supports a National Settlement Service contingency for disbursements, and no page states the finality of a payout made that way. Printed pages 70 and 71 support finality on release and the point after which a message cannot be deleted; page 71 footnote 159 and page 78 support the single expiry on 2001-09-12 and the option to pay by other means such as Fedwire. Page 77 footnote 166 supports the no-obligation-before-release reading as the operator own. Printed pages 15, 22 and 70 support the operator reading that FDICIA keeps netting effective on insolvency, and the point about a fraudulent transfer by an insolvent payee. Article 4-A and FDICIA were not read. Disclosure dated October 2024."
+      }
+    ]
+  }
+}

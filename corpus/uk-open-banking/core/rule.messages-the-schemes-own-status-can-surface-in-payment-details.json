@@ -1,0 +1,73 @@
+{
+  "uid": "uk-open-banking:rule.messages-the-schemes-own-status-can-surface-in-payment-details",
+  "id": "rule.messages-the-schemes-own-status-can-surface-in-payment-details",
+  "rail": "uk-open-banking",
+  "class": "Rule",
+  "name": "The scheme's own status, including Faster Payments codes, can come back through the payment details endpoint",
+  "statement": "Beside the payment's own status, a bank may offer a payment details endpoint (optional in the standard) that reports the underlying transfer as the scheme sees it: one or more entries, each with a transaction identifier, a status from the longer ISO-based list, and optionally the local instrument, a reason code from OBL's status reason list and a description. OBL added the four-character Faster Payments status codes to that list precisely so a bank can return them in a payment status. So a PISP may meet a Faster Payments code such as a rejection reason in an API response; it is still Pay.UK's code, read under Faster Payments rules, not an Open Banking error, and the standard does not oblige a bank to pass it on [Inference: the endpoint is optional and the reason field conditional].",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+      "section": "Endpoints; GET /domestic-vrps/{DomesticVRPId}/payment-details; OBDomesticVRPDetails"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payments-v4-0-1",
+      "section": "Endpoints; GET /domestic-payments/{DomesticPaymentId}/payment-details"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+      "section": "ISO 8583 (the FPS status codes note)"
+    },
+    {
+      "type": "binds",
+      "to": "uk-open-banking:role.aspsp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-open-banking:exc.scheme-rejection-reported"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps-reject:rail.uk-fps-reject"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Domestic VRPs resource page v4.0.1, endpoint table, payment-details section and OBDomesticVRPDetails; Domestic Payments resource page v4.0.1, endpoint table and payment-details section; Domestic Payment Message Formats v4.0.1, ISO 8583 section. All read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). When the Faster Payments codes entered OBL's list was not traced in this drafting.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1: domestic-vrps, domestic-payments and Domestic Payment Message Formats pages, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Endpoint table, payment-details section and OBDomesticVRPDetails support an optional endpoint, a list of entries with identifier, status, optional local instrument and reason, and the longer status list."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payments-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Payment-details section supports the same for single payments."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-payment-message-formats-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "ISO 8583 section supports Faster Payments status codes being included in the status reason list and returnable in a payment status. Their not being an Open Banking error rests on the page naming them Faster Payments codes; the bank not being obliged to pass them on is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

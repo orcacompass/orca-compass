@@ -1,0 +1,62 @@
+{
+  "uid": "target-tips:rule.finality-full-amount-only",
+  "id": "rule.finality-full-amount-only",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "A TIPS payment settles for its full amount or not at all",
+  "statement": "TIPS has no partial settlement. A payment, in either settlement model, either settles for the whole amount it carries or does not settle; a shortfall on the paying account means rejection, not a smaller payment.",
+  "rests_on": "rule",
+  "facet": "finality",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.sip-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "instant payments in both settlement models"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.5.2.1 and 1.5.2.2"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sip-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 1.5.2.1 (full amount, no partial settlement, with reservation) and section 1.5.2.2 (the same for the SIP model). Read 2026-10-10.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the provision; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes the release due in production in late November 2026 [Inference: the provision is not among the changes the release note lists].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026), read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V1 (Sonnet 5.5)",
+        "notes": "Sections 1.5.2.1 (reservation model) and 1.5.2.2 (model without reservation) each state that settlement is always for the full amount and that partial settlement is not foreseen, and that a payment which cannot be covered fails or is rejected instead. This supports the rule for both models and, through Table 14, for the cross-currency flow. The rule does not address recall answers, which are separate transfers with their own amounts, and says nothing about them."
+      }
+    ]
+  }
+}

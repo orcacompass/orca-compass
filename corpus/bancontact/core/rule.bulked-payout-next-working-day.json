@@ -1,0 +1,76 @@
+{
+  "uid": "bancontact:rule.bulked-payout-next-working-day",
+  "id": "rule.bulked-payout-next-working-day",
+  "rail": "bancontact",
+  "class": "Rule",
+  "name": "Bulked payout by SEPA credit transfer on the next working day",
+  "statement": "Unless agreed otherwise, Bancontact Company pays merchants in bulk: everything that succeeded in the 24 hours following each bulk closing time is sent by SEPA credit transfer to the Payout IBAN on the following Belgian working day. By default the refunds of the same working day are subtracted from, and the representments added to, that day's succeeded payments in one payout. For chargebacks, Bancontact Company reserves the right to subtract them the same way, and if they exceed the day's payments no payout is made and the negative balance carries forward; the alternative it keeps is a separate request for payment. Payments are grouped into a payout by a bulk instruction made of the merchant's company ID, Payout IBAN and closing time, plus a Bulk ID if the merchant sets one per payment. Bancontact Company may change the payout frequency after notice.",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "article 1, definitions of Bulk Instruction and Working Day"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "article 7.4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "articles 7.5, 8 and 9.3.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-payouts-052025",
+      "section": "Payouts; Payment Bulking"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.bancontact-company"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.mobile-p2m"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.pro-wero"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C article 1, definitions of Bulk Instruction and Working Day, articles 7.4, 7.5, 8 and 9.3.2, read 2026-09-19 and re-read 2026-10-21, stated in Orca's own words.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Merchant T&C with version date 2026-03-01. The date is that edition's version date; the provision may be older, and when it first applied was not traced [Unverified].",
+    "source_edition": "General Terms and Conditions, Merchants (Bancontact Pro Acceptance Service), version date 2026-03-01 (file name 260129), English PDF of 20 pages, read in full 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Article 1 definitions of Bulk Instruction and Working Day and articles 7.4, 7.5, 8 and 9.3.2 support every part of the rule: the pay-out timing to the Payout IBAN, the 24-hour bulking period from the closing time, the default netting of refunds and the default adding of representments, the reserved right to net chargebacks with a carried-forward negative balance or a separate payment request, the four elements of a bulk instruction, and the change of payout frequency on notice. The SEPA credit transfer channel is not in these terms and rests on the developer portal page."
+      },
+      {
+        "source": "bancontact:src.portal-payouts-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The Payouts and Payment Bulking sections support the SEPA credit transfer channel, execution of a bulked payout on the working day after, and grouping by Payout IBAN and closing time with an optional transaction Bulk ID. They do not address refund, representment or chargeback netting, which rests on the merchant terms."
+      }
+    ]
+  }
+}

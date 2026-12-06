@@ -1,0 +1,140 @@
+{
+  "uid": "uk-bacs-advice:ADDACS.D",
+  "id": "ADDACS.D",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Advance notice disputed",
+  "group": "consumer-dispute",
+  "summary": "The payer says the advance notice was wrong about when, how much or how often they would be debited, so collections should stop until it is resolved. It reaches the service user as an ADDACS advice; the same dispute on a collection is ARUDD 4.",
+  "triggers": [
+    "The payer told their PSP the notice they were given was wrong about when, how much or how often they would be debited"
+  ],
+  "actions": [
+    "Service user: act on the advice in its report within three working days of the report becoming available.",
+    "Service user: review the advance notice and settle the dispute with the payer before any further collection"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not collect further until the dispute is settled and the instruction is lodged again [Inference]."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a live Direct Debit Instruction that has been changed or cancelled, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. Acquired and Numeral and Access agree on the meaning. Access's help centre says the instruction ends and a new DDI is needed.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.ddi-amended-or-cancelled",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "ADDACS reason code D"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "ADDACS reason code D"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+          "section": "ADDACS reason code D"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-help-addacs",
+          "section": "ADDACS reason code D"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-codes-guide-2021",
+          "section": "ADDACS reason code D"
+        },
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.bacs-glossary",
+          "section": "Automated Direct Debit Amendment and Cancellation Service"
+        }
+      ],
+      "note": "[Inference] the Pay.UK glossary entry for ADDACS has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any ADDACS code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.addacs-advices-available-from-0800-next-working-day"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.advance-notice-default-ten-working-days"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:ARUDD.4"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:DDIC.1"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs-advice:DDIC.2"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article; Access PaySuite's 2021 Bacs reporting and codes PDF. The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's ADDACS reason codes guide (posted 28 September 2022); Access PaySuite's help centre ADDACS report article; Access PaySuite's 2021 Bacs reporting and codes PDF. None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "Row D in the ADDACS table supports the meaning (payer disputes the time, amount or frequency of the advance notice), the instruction to stop further collections until it is settled with the payer, and the pairing with ARUDD 4 for the same dispute raised on a collection. It does not say the instruction must be lodged again, which the record marks as an inference. It says nothing on the three working day action window or on who sends the advice."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-addacs-reason-codes",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "The code D row and the FAQ answer on code D support the meaning (dispute about timing, amount or frequency of the advance notice) and the stop-collecting-until-resolved handling. The page also advises acting on ADDACS reports within three working days, which fits the action line. It does not say a new instruction is needed; the Access help centre article does, and the record names that difference in its caveat."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-faqs",
+        "checked_on": "2026-10-17",
+        "checked_by": "uk-bacs validator V36 (Sonnet 5.5)",
+        "notes": "The answer on ADDACS says service users must act on its advices within three working days of the report being available, which supports the action window on this record. It does not list reason codes, so it supports no meaning for code D."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

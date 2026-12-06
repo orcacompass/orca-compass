@@ -1,0 +1,134 @@
+{
+  "uid": "ch-sic-ip-reject:AC01",
+  "id": "AC01",
+  "rail": "ch-sic-ip-reject",
+  "class": "ReasonCode",
+  "name": "Payee account number not valid",
+  "group": "account",
+  "summary": "The receiving participant cannot accept the IP customer payment because the payee's account number is wrong. The SNB gives an invalid account number as its example of why a receiving bank says no.",
+  "triggers": [
+    "The creditor IBAN in the pacs.008 does not exist at the receiving participant or fails its checks [Inference from the ISO code name IncorrectAccountNumber]",
+    "The SNB names an invalid account number for the final recipient as one example of a negative response (SNB-R 2025 ch. 6 footnote 15)"
+  ],
+  "actions": [
+    "Sending participant: once the CNC002 arrives, treat the payment as not executed, free the amount it had reserved for the payer [Inference: the SNB says the amount is reserved first and the payment is cancelled on a negative answer], and tell the payer straight away, with the reason where the law allows (SNB-R 2025 ch. 6 footnotes 15 and 16)",
+    "Sending participant: ask the payer to confirm the payee's IBAN before any new payment",
+    "Payer: get the correct account details from the payee"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not with the same account details. A new IP customer payment with corrected creditor details may be sent [Inference]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SIC IP service (Swiss franc instant payments, 24/7): the receiving participant's Negative IP Feedback (pacs.002 of type NEG002, status RJCT) on an IP customer payment (pacs.008). The service checks the code against a closed list of 14 and repeats it to the sending side in the IP Cancellation Information (CNC002)."
+  },
+  "caveat": "SIC IP carries only CHF payments to an IBAN (IP-pacs.008 v2.3). AC01 here is the receiving bank refusing an instant payment; AC01 in the SPS pain.002 list is a different check on a customer's file. The sending participant sees the same code in the CNC002, with the receiving participant's SIC IID as originator (IP-pacs.002 v2.4 sections 3.1.6 and 4.3). What the payer is told is up to the sending bank; the SPS pain.002 status codes a Swiss bank customer receives are a separate family and never travel in SIC.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.reject-with-a-negative-ip-feedback"
+    },
+    {
+      "type": "raised_in",
+      "to": "ch-sic-ip:exc.cancel-and-pass-the-code-on"
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.receiving-participant-as-originator-of-the-feedback",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "returned_by",
+      "to": "ch-sic-ip:role.sic-ip-service",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may act on the code without choosing it: on the negative feedback codes the SIC IP service only passes on the receiving participant's code in its cancellation notice."
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.negative-ip-feedback-no-public-deadline",
+      "evidence": [
+        {
+          "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+          "section": "IP Status Report (pacs.002) v2.4, section 3.1.4 and Table 3"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ch-sic-ip:rule.cancellation-passing-on-the-receivers-code",
+      "evidence": [
+        {
+          "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+          "section": "IP Status Report (pacs.002) v2.4, sections 3.1.4 and 3.1.6"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:AG01"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-reject:RC01"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip-return-request:AC03"
+    }
+  ],
+  "basis": {
+    "sources": "IP-pacs.002 v2.4 (SIX Interbank Clearing, Instant Payments Implementation Guidelines, IP Status Report, 2026-02-27, valid from 2026-11-13) sections 3.1.4 and Table 3 (permitted NEG002 codes, checked by the service), 3.1.6 (CNC002 copies the NEG002 code) and 4.3 (elements TxSts, StsRsnInf/Orgtr, Rsn/Cd); IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21), same sections; IP-pacs.008 v2.3 (2026-02-27) element AccptncDtTm; SNB Report on the SIC System and Disclosure Report 2025 ch. 6 and footnotes 15 and 16. The code meaning rests on the ISO code name SIX prints in Table 3; the ISO External Code Set itself was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Since IP-pacs.002 v2.0 (first production edition)",
+    "effective_to": null,
+    "effective_note": "A list of permitted NEG002 codes first appears in IP-pacs.002 v1.1 (2022-05-20); v2.0 (2022-10-20) was the first edition for production, valid from the November 2023 release. The code is in v2.3, in force since 2025-11-21 with SIC platform release 5.2, and unchanged in v2.4, valid from 2026-11-13 with release 5.3. SIX plans to move all SIC IP messages to ISO 20022 2024/2025 versions in November 2027 (SIC Platform Release Notes 2026, CR2026-SIC-0002), which may change the list [Speculation].",
+    "source_edition": "IP-pacs.002 v2.3 (2025-02-28, valid from 2025-11-21) and v2.4 (2026-02-27, valid from 2026-11-13)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "IP Status Report guide v2.4 (27 Feb 2026, valid from 2026-11-13). Section 3.1.4 with Table 3 and the Reason code rule in section 4.3: AC01 is one of 14 reasons a receiving participant may give in a negative feedback, the service validates the value, and the table prints only the ISO name IncorrectAccountNumber with no SIX definition. Section 3.1.6 and the originator rule in 4.3: the service copies the code into the cancellation notice and shows the rejecting participant's SIC IID as originator. Change history: the only changes to the permitted list are the v1.1 addition of code values and the v2.3 addition of AG01, so AC01 is untouched by release 5.3. IP customer payments guide v2.3, section 3.7 and the account and amount elements in 4.2: accounts are given only as valid IBANs and the currency must be CHF, which supports the caveat that SIC IP carries CHF payments to an IBAN only. Neither guide sets a reply deadline for the receiving participant; operational detail is left to the SIC Handbook."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.iso-20022-external-code-sets-2q2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "External code sets 2Q2026, JSON v3, the ExternalStatusReason1Code list: AC01 covers an account number that is either invalid or missing, while the same list keeps separate codes for debtor-side and creditor-side account problems. This supports the summary that the payee account number is the problem and the first trigger (a number that does not exist or fails checks). The missing-number half of the ISO meaning is not drawn out in the record, which does not contradict it."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.snb-report-on-the-sic-system-and-disclosure-report-2025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Report on the SIC system, chapter 6, IP service passage on page 14 with footnotes 15 and 16: an instant payment first sets the amount aside; a negative answer from the recipient bank cancels the payment, and footnote 15 offers an invalid account number for the final recipient as one example of such an answer; the sending bank must tell the payer at once about a failed payment and, within legal limits, the reason (footnote 16). This supports the summary sentence on the SNB example, the second trigger and the first action line (the step of freeing the reserved amount is the record's own labelled inference)."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-sic-platform-release-notes-2026-release-5-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Release Notes 2026 v1.3 of 2026-09-21, section 1.2 with Table 3, and the timeline in section 1.3: release 5.3 goes live on 2026-11-13, and change request CR2026-SIC-0002 upgrades every SIC IP message to the ISO 20022 2024/2025 message versions from November 2027. This supports the currency note that the permitted reason list may change then; whether it will change is not stated, so that point remains the record's labelled speculation."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "IP Status Report guide v2.3 (28 Feb 2025, valid from 2025-11-21, SIC platform release 5.2): the cover and change history place this edition in force from that date, and its table of permitted negative-feedback codes holds the same 14 entries as v2.4, AC01 included. The change history shows list additions only at v1.1 and for AG01 in v2.3, and v2.0 as the editorial final version valid from November 2023. This supports the effective-since and in-force dates in the currency block."
+      },
+      {
+        "source": "ch-sic-ip-reject:src.six-swiss-payment-standards-implementation-guidelines-status",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Status Report guide v2.2 (2026-02-20, valid from 2026-11-14), sections 1.4 and 2.1: the guide is limited to the customer-to-bank status message that a bank returns for transfer and collection orders it received, and says nothing about interbank traffic. Table 10 in section 3.2 lists AC01 there as an incorrect account number, which supports the caveat that AC01 also exists in the customer list, where it reports on a submitted order rather than on an instant payment refused between banks. Set against the SIC IP status guide, whose status messages pass only between the service and participants, this supports the closing caveat that the customer status codes are a different family."
+      }
+    ]
+  }
+}

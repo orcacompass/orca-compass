@@ -1,0 +1,104 @@
+{
+  "uid": "ca-lynx:finality",
+  "id": "finality",
+  "rail": "ca-lynx",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is a Lynx payment final, and for whom?",
+  "statement": "Three moments are called final in Lynx. Between participants, the sending participant's payment is final and irrevocable the moment it settles, by transfer and entries between their accounts at the Bank of Canada; until then the sender can pull it from a queue or the conditional release mechanism, and afterwards Lynx's own route for money to go back is a new pacs.004 return that the receiving participant sends, in the cases Rule 10 allows. Lynx marks each settled payment with a payment confirmation reference number, and the settlement stands even if the message then fails Swift authentication. For the payee, the money is final at the first moment the receiving participant gives the payee the benefit of it, which it must do by the end of the cycle unless one of the By-law's exceptional circumstances applies. In an outage, contingency settlement is final when the Bank of Canada makes the entries. Lynx is designated systemically important, and the Bank of Canada says the Payment Clearing and Settlement Act shields designated systems' settlement from stays and unwinds.",
+  "rules": [
+    "ca-lynx:rule.finality-final-between-participants-at-settlement",
+    "ca-lynx:rule.finality-the-sender-can-withdraw-instructions-until-they-settle",
+    "ca-lynx:rule.finality-a-confirmation-reference-number-marks-a-settled-payment",
+    "ca-lynx:rule.finality-a-settled-payment-stays-final-if-swift-authentication-fails",
+    "ca-lynx:rule.finality-the-receiver-must-pay-the-payee-by-the-end-of-the-cycle",
+    "ca-lynx:rule.finality-the-payee-is-paid-when-it-first-has-the-benefit",
+    "ca-lynx:rule.finality-contingency-settlement-is-final-on-the-banks-entries",
+    "ca-lynx:rule.finality-statutory-protection-as-a-designated-system"
+  ],
+  "exceptions": [
+    "Before paying, the receiving participant follows Rule 10 instead of the end-of-cycle deadline when it is held up by an event beyond its control, by the message itself (late or in error), by late timing at a branch that has to act, by a foreign currency account, or by a restriction the payee asked for, a law or court order requires, or the participant itself imposed (By-law s.38; Rule 10 ss.2 to 12).",
+    "A payment made to a payee before settlement, or with no Lynx payment behind it, is still final for the payee if the receiving participant, when asked, gives a number it represents as the PCRN (By-law s.37(2)).",
+    "Rule 10 leaves untouched any right or remedy under the general law for a payment made or credited in error (Rule 10 s.1)."
+  ],
+  "applies_to": "Every Lynx payment obligation settled through Lynx; the contingency finality rules apply only while Lynx is unavailable",
+  "caveat": "Do not stop at final and irrevocable: settlement finality between participants (By-law s.33) and finality for the payee (s.36(3)) are separate moments, and the receiving participant's duty to the payee is owed to the payee, not to the sender (s.41). [Inference: the statutory protection is stated from the Bank of Canada's summary; Orca had not read the Payment Clearing and Settlement Act as of 2026-10-24.]",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ca-rtr:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-lynx:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-lynx:exc.payment-return"
+    }
+  ],
+  "basis": {
+    "sources": "By-law No. 9, Lynx Rule 6, Lynx Rule 7, Lynx Rule 10, Lynx Rule 12, TSP-005, Bank of Canada designated systems page, Payments Canada Lynx system page, read 2026-10-24. Every detail line is a Rule citing its own sections. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-07-27",
+    "effective_to": null,
+    "effective_note": "2026-07-27 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed. Rule 10 amendment 8, effective 2026-07-27, added email as a way to give the notice required before a return of more than $25,000,000.",
+    "source_edition": "Canadian Payments Association By-law No. 9, Lynx (SOR/2021-182), registered 2021-08-05, in force 2021-08-28; Justice Laws text current to 2026-09-30, last amended 2022-06-01; Lynx Rule 6, Payment Transmission, implemented 2021-08-29, four amendments, the last effective 2025-11-24; Lynx Rule 7, Settlement Queues and Conditional Release Mechanism, implemented 2021-08-29, one amendment, effective 2025-11-24; Lynx Rule 10, Finality and Return, implemented 2021-08-29, eight amendments, the last (email added as a way to give notice of returns over $25 million) approved by the Board 2026-05-28 and effective 2026-07-27; Lynx Rule 12, Emergencies, implemented 2021-08-29, nine amendments, the last effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24; Bank of Canada, Regulatory oversight of designated clearing and settlement systems (web page), read 2026-10-24; Payments Canada, High-value payment system - Lynx (web page), read 2026-10-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.cpa-by-law-9-lynx-sor-2021-182",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Justice Laws text current to 2026-09-30, read in full. Sections 32 to 33 support the moment the sender payment to the receiver becomes final and irrevocable (transfer and entries between Lynx accounts on the Bank books) and the PCRN supplied after settlement. Section 34(2) supports the sender being able to pull instructions from a queue before settlement. Sections 36(1) and 36(3) support the receiver duty to make funds available to the payee by the end of the cycle and the earliest of credit, set-off or access as the payee final moment. Section 37(2) supports the finality for the payee where a number represented as the PCRN is given on request. Section 38 supports the exceptional circumstances that displace the end-of-cycle duty, and section 41 supports the duty being owed to the payee and not the sender. Does not address the contingency path, the Swift authentication point or the statutory protection."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-6-payment-transmission",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 6 (2025 edition, last amendment effective 2025-11-24) section 7 supports Lynx generating a PCRN on settlement and the payment message going to the receiver. Section 8 supports a settled obligation with a PCRN staying final and irrevocable even when the message fails Swift authentication at the receiver, the issue being left to the two participants outside the rules."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-7-settlement-queues-and-conditional-release-mechanism",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 7 (2025 edition) sections 3 and 6 support the sending participant being able to remove instructions from a settlement queue or from the conditional release mechanism before they settle, which is the pre-settlement withdrawal point in the finality statement."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-10-finality-and-return",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 10 (2026 edition, eight amendments, last effective 2026-07-27) section 1 supports the relief from the end-of-cycle duty in exceptional circumstances and the general law remedies being left untouched. Sections 2 to 12 support the situations in which the receiver follows Rule 10 instead of paying by the end of the cycle (error, late receipt at 17:00, branch timing, foreign currency account, events beyond control, own restriction, law or court order, payee request). Section 14 supports the new pacs.004 return as the Rule 10 route for money to go back."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-12-emergencies",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Rule 12 (2025 edition) sections 21 and 23 support contingency settlement (the manual FMI and Bank of Canada path, and Settlement Before Exchange) being final and irrevocable when the Bank makes the entries. Section 20 supports these procedures applying only while Lynx cannot process instructions as usual."
+      },
+      {
+        "source": "ca-lynx:src.bank-of-canada-designated-systems-page",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Live page read 2026-10-25. The list of FMIs designated as systemically important names Lynx first. The section on additional legal protections under the Payment Clearing and Settlement Act supports the statement that designated systems settlement rules are shielded from stays and that settlement on the books of the Bank is protected from stays and unwinds. The Act itself was not read."
+      }
+    ]
+  }
+}

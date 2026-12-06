@@ -1,0 +1,120 @@
+{
+  "uid": "mastercard-decline:76",
+  "id": "76",
+  "rail": "mastercard-decline",
+  "class": "ReasonCode",
+  "name": "Invalid/nonexistent To Account specified",
+  "group": "account",
+  "summary": "Decline because the account to be credited, as specified in the request, is invalid or does not exist.",
+  "triggers": [
+    "The destination account named in the request, for example in a transfer between accounts, is not valid [Inference from Mastercard's label; the defining text is in technical specifications not public to Orca]"
+  ],
+  "actions": [
+    "Merchant (merchant-initiated retries on Mastercard Card POS transactions): decide whether and when to retry from this code and the Merchant Advice Code together (TPR 3.3.1, p. 124; p. 25 applicability table).",
+    "Transit merchant: pursue the debt with debt recovery authorizations, each no larger than the contactless transit aggregated CVM limit (TPR 4.5.4 and 4.5.5, pp. 161 to 164)."
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "No blanket bar in the rules read. The 3.3.1 rules below are in the Mastercard POS section, which the applicability table on p. 25 limits to POS transactions conducted with a Mastercard Card; the Maestro POS section (3.3.2, p. 125) holds no such rule. Under 3.3.1, a merchant's resubmission strategy for merchant-initiated transactions must weigh this code together with the Merchant Advice Code: 01 means get updated account data first, 02 means wait 24 hours, 03 or 21 means stop (TPR 3.3.1, Table 20, p. 124). Which advice codes may accompany this code is set in the Dual and Single Message System specifications, which are not public to Orca. A declined card-not-present cardholder-initiated transaction may not come back as a merchant-initiated one (properly identified transit debt recovery excepted), a token cryptogram from a declined merchant-initiated request may not be sent again, and a retry must not alter merchant data: it carries the same merchant name, address, acceptor ID and POS condition values (unless the transaction type permits other values, as transit debt recovery does), with either the card data the cardholder first gave, a tokenized stored credential, or data updated through the cardholder or the Automatic Billing Updater (TPR 3.3.1, pp. 124 to 125). For a declined deferred card-present authorization outside transit (Mastercard or Maestro POS, TPR 2.7.1), resubmission needs Merchant Advice Code 02 or another advice code giving a retry period, and a decline value that does not restrict retries; the rules read do not say whether this code restricts retries. Retries then run every 24 hours for up to 13 consecutive days (TPR 2.7.1, p. 54). Transit debt recovery follows the transit table category, not these rules (TPR 4.5.5)."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "The retry rules from 3.3.1 sit in the Mastercard POS section, which the applicability table on p. 25 limits to POS transactions conducted with a Mastercard Card; the Maestro POS section (3.3.2, p. 125) holds no such rule, and the table lists Cirrus Cards only against ATM and bank-branch cash transactions. The deferred card-present resubmission rule (2.7.1) names Mastercard or Maestro POS transactions. The transit categories (Tables 23 and 24) apply to contactless transit aggregated transactions sent through the Dual Message System in countries that have adopted First Ride Risk, and Australia has its own table (Table 24)."
+  },
+  "caveat": "The transit categories come from the First Ride Risk framework: they cover contactless transit aggregated transactions sent through the Dual Message System by a transit merchant in a country that has adopted the framework, in general only for cards issued in that country, and they are not a general retry rule (TPR 4.5.5, p. 162). Any valid response code missing from Table 23 counts as Unrecoverable. Table 22 still refers to this table as Table 7, a stale internal reference.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "mastercard:exc.decline",
+      "evidence": [
+        {
+          "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+          "section": "rule 4.5.5, Table 23 (pp. 163 to 164)"
+        }
+      ]
+    },
+    {
+      "type": "raised_in",
+      "to": "mastercard:exc.merchant-initiated-resubmission"
+    },
+    {
+      "type": "raised_in",
+      "to": "mastercard:exc.deferred-card-present-resubmission"
+    },
+    {
+      "type": "raised_in",
+      "to": "mastercard:exc.transit-debt-recovery"
+    },
+    {
+      "type": "returned_by",
+      "to": "mastercard:role.merchant",
+      "note": "The published deadline row names this Role as the party that acts on the code. It does not send the code; the issuer, Stand-In or, for the values it reserves, Mastercard does. returned_by is the only link the projection reads a row's actor from."
+    },
+    {
+      "type": "returned_by",
+      "to": "mastercard:role.transit-merchant-and-acquirer",
+      "note": "The published deadline row names this Role as the party that acts on the code. It does not send the code; the issuer, Stand-In or, for the values it reserves, Mastercard does. returned_by is the only link the projection reads a row's actor from."
+    },
+    {
+      "type": "governed_by",
+      "to": "mastercard:rule.decline-merchant-initiated-retry-follows-the-advice-code",
+      "evidence": [
+        {
+          "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+          "section": "rule 3.3.1, Table 20 (p. 124)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "mastercard:rule.decline-deferred-resubmission-where-the-rules-do-not-settle"
+    },
+    {
+      "type": "governed_by",
+      "to": "mastercard:rule.decline-transit-recoverable",
+      "evidence": [
+        {
+          "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+          "section": "rule 4.5.5, Tables 22 and 23 (pp. 162 to 164)"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:77"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard-decline:78"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Transaction Processing Rules, 9 June 2026 edition, sections 3.3.1, 2.7.1, 4.5.4, 4.5.5 Tables 22 and 23, Asia/Pacific Region 4.5.5 Table 24. Label and category read from Table 23 on pp. 163 to 164, with each entry's column fixed from its position on the page; placed Recoverable in Table 24 (pp. 175 to 176). Read from a copy downloaded from Mastercard's public rules page on 2026-09-19. Nothing is quoted. Medium: the label, category and retry rules follow from the cited sections, but what makes an issuer send this code is inferred from the label, and the defining specifications are not public to Orca.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Before the current edition; start not stated in it",
+    "effective_to": null,
+    "effective_note": "Label and category as in the 9 June 2026 edition of the Transaction Processing Rules, whose summary of changes says it updated the Table 23 categories and removed past effective dates, so neither when this code's category began nor what it was before is shown. No dated change to this code was found in the edition. Mastercard reissues the manual on no fixed calendar [Inference].",
+    "source_edition": "Transaction Processing Rules, 9 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/transaction-processing-rules.pdf)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mastercard-decline:src.transaction-processing-rules-2026-06-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the 9 June 2026 edition on 2026-10-21, tables checked on rendered page images. Table 23 (pages 163 and 164) gives the label for value 76 and puts it in the Recoverable column, which supports the debt recovery authorizations capped at the contactless transit aggregated limit (4.5.4, page 161, and Table 22, page 162); Table 24 (page 175) also puts it in Recoverable for Australia. Section 3.3.1 (pages 123 to 125) and the applicability table on page 25 support the scoping of the retry rules to Mastercard Card POS transactions, the advice code actions and the resubmission data conditions. Section 2.7.1 (page 54) supports the deferred card-present conditions and the 24 hour, 13 day pattern; it does not say whether this value restricts retries. The trigger example is the record own marked inference from the label."
+      }
+    ]
+  }
+}

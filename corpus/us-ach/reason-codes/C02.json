@@ -1,0 +1,99 @@
+{
+  "uid": "us-ach:C02",
+  "id": "C02",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Incorrect routing number",
+  "group": "account",
+  "summary": "A routing number that used to be valid must change, usually after a bank merger or consolidation; the NOC carries the new one.",
+  "triggers": [
+    "The receiving bank merged or consolidated its routing numbers",
+    "The RDFI wants entries sent to its preferred routing number"
+  ],
+  "actions": [
+    "Replace the routing number with the 9 digit value, check digit included, at the start of the corrected data",
+    "Update the stored data before the next entry, within the time the linked Rule gives",
+    "Refuse the NOC through the ODFI only if the NOC itself is wrong, using a code from C61 to C69"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing to retry: the entry was handled and no money came back. Do not resend it. Send later entries to this account with the corrected data."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "the corporate and consumer SEC codes CBS Bank lists for it (CCD, CIE, CTX, MTE, PPD, POS, SHR), CBR, PBR and IAT"
+  },
+  "caveat": null,
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-originator-applies-the-change"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-rdfi-warrants-the-corrected-data"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-corrected-data-layout"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cor",
+      "note": "The code travels in a COR entry."
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:C03"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), BMO NOC table (May 2025), Commerce Bank code table (2022), Jefferson Bank Obligations of Originators (March 2022) and First Hawaiian Bank NOC codes, read 2026-09-19. Nacha Operating Rules, NOC provisions and change code definitions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Notifications of Change table (C02 row) and the refused NOC list read. Supports the meaning (a routing number that stopped being valid through a merger or consolidation must change, the replacement carried in the NOC), the entry types listed for it including CBR, PBR and IAT, and that C61 to C69 are the refusal codes. Does not address the corrected data positions or the preferred routing number trigger."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "NOC reason codes section (C02 entry) and the refused NOC codes read. Supports the merger or consolidation meaning, the replacement routing number with its check digit in the first 9 positions of the corrected data field, that an NOC asks for a correction without returning the value of the entry, and the C61 to C69 refusal list. Does not address the preferred routing number trigger or the IAT entry types."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Chapter 6 section A, the change reason code table, read. Supports that federal disbursing systems process C02 alongside C01, C03, C05, C06 and C07, and that its uses include a merger or system consolidation and a change to the institution's preferred routing number. Does not address corrected data positions."
+      }
+    ]
+  }
+}

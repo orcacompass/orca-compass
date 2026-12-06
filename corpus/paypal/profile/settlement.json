@@ -1,0 +1,90 @@
+{
+  "uid": "paypal:settlement",
+  "id": "settlement",
+  "rail": "paypal",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does a PayPal payment settle, and what does the payee actually hold?",
+  "statement": "A PayPal payment has two legs. The funding leg draws money from the payer's card, bank account or balance [Inference: it settles on that instrument's own rail under that rail's rules; no source read states it]. The purchase or transfer leg moves value between two PayPal accounts on PayPal's own books [Inference: PayPal does not publish its internal settlement mechanics]. What the payee then holds depends on the region's agreement: for a US account it is an unsecured claim on PayPal, not a bank deposit, with FDIC pass-through cover only for US dollar balances PayPal places at insured Program Banks in stated cases; for a UK account it is electronic money that PayPal must safeguard; for an Irish account it is electronic money issued by a Luxembourg credit institution and outside deposit guarantee cover.",
+  "rules": [
+    "paypal:rule.settlement-two-legs",
+    "paypal:rule.settlement-us-bank-funding",
+    "paypal:rule.settlement-us-card-funding",
+    "paypal:rule.settlement-what-a-us-balance-is",
+    "paypal:rule.settlement-us-program-banks",
+    "paypal:rule.settlement-us-personal-accounts-hold-no-balance"
+  ],
+  "exceptions": [
+    "UK accounts: what a balance is, how it is protected and what it lacks. It is electronic money issued by PayPal UK Ltd, an FCA-authorised electronic money institution, and the account is an electronic money account, not a bank account. Its protection is safeguarding under the Electronic Money Regulations 2011: users' money is kept apart from PayPal's own at an authorised credit institution, in a dedicated safeguarding account once it has been held past the business day after receipt, and in an insolvency it would be a pool used, once the insolvency costs are met, to repay users ahead of PayPal's other creditors. It earns no interest, and the Financial Services Compensation Scheme does not cover it (PayPal User Agreement (UK), PayPal UK Ltd, 2026-07-15, Information about us; Holding and using a PayPal balance; How we protect your PayPal balance).",
+    "Irish accounts: money in the account is electronic money issued by PayPal (Europe) S.à r.l. et Cie, S.C.A., licensed in Luxembourg as a credit institution and supervised by the CSSF. The agreement gives that electronic money status as its reason why the balance earns no interest and falls outside Luxembourg's deposit and investor protection schemes and any EEA equivalent (PayPal User Agreement (Ireland), 2026-01-22, Information about us; Holding and using a PayPal balance).",
+    "UK and Irish accounts: while a funding source carries reversal risk, PayPal may keep the resulting electronic money in a reserve part of the account; a bank-funded payment held this way is called an eCheque payment. Irish bank funding runs as a SEPA Direct Debit under a mandate the user grants PayPal (PayPal User Agreement (UK), 2026-07-15, and (Ireland), 2026-01-22, Risk of reversals to your funding source; Linking and Unlinking a Funding Source).",
+    "US business accounts may be given an account and routing number issued by The Bancorp Bank, N.A., through which money arrives by bank transfer, usually available the day it is applied (PayPal User Agreement (US), 2026-09-14, Business accounts).",
+    "Agreements for regions other than the US, the UK and Ireland were not read."
+  ],
+  "applies_to": "PayPal accounts under the US User Agreement; UK and Irish accounts as noted in exceptions",
+  "caveat": "Settlement here has two meanings. [Inference: the funding leg settles on the card network or bank rail and follows that rail's timing and finality; no source read states it.] For a US account the PayPal-to-PayPal leg is, on the inference in the statement, a book entry on whose timing the US agreement makes no commitment beyond a remark that most payments are received within seconds; the UK and Irish agreements do state when a payment leaves the payer's account (see the hours fact). Neither makes the payment final for the payee; see the finality fact.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "paypal:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "paypal:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "Read 2026-09-19 with a plain fetch: PayPal User Agreement (US), PayPal, Inc., last updated 2026-09-14 (https://www.paypal.com/us/legalhub/paypal/useragreement-full), sections Authorization to Charge Your Payment Method, Receiving Funds, Holding a Balance, or Transferring Funds, Bank account transfers, E-check, Debit Card Transactions, PayPal is only a payment service provider; PayPal User Agreement (UK), PayPal UK Ltd, 2026-07-15, and PayPal User Agreement (Ireland), PayPal (Europe) S.à r.l. et Cie, S.C.A., 2026-01-22, sections on the balance, safeguarding and funding sources; PayPal developer guide, Disputes Overview (https://developer.paypal.com/disputes/overview.md, undated). Nothing is quoted. Medium because PayPal's internal booking and the timing of the PayPal-to-PayPal leg are inferred; the legal nature of the balance follows directly from the agreements. Restated 2026-10-07 under the cite-do-not-reproduce rule: the detail lines US bank funding, US card funding, What a US balance is and US Program Banks tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. The first exception (UK accounts) was restated 2026-10-07 under rule 3 after the independent review: it walked the UK agreement's safeguarding steps in order; it now groups them by purpose with the same meaning.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-14",
+    "effective_to": null,
+    "effective_note": "Dated from the US User Agreement edition read (last updated 2026-09-14). The UK agreement read was last updated 2026-07-15 and the Ireland agreement 2026-01-22. The US Policy Updates page (last updated 2026-08-06) listed no notice with a later effective date on 2026-09-19. The PayPal Balance Terms and Conditions, which also govern Balance Accounts, were not read.",
+    "source_edition": "PayPal User Agreement (US) 2026-09-14; UK User Agreement 2026-07-15; Ireland User Agreement 2026-01-22; developer guide as read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "paypal:src.paypal-user-agreement-us-2026-09-14",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Read on 2026-10-08; the page is dated 14 September 2026. Authorization to Charge Your Payment Method and the payment service provider disclaimer support the two-leg description. Receiving Funds, Holding a Balance, or Transferring Funds supports the US balance statement: an unsecured claim on PayPal, not a bank deposit, no interest, pass-through FDIC cover only for dollar balances placed at Program Banks in the stated cases (crypto account use, PayPal Debit Card account, Direct Deposit), cover against a Program Bank failing and not PayPal; it also supports a personal account holding no balance without a linked Balance Account. Bank account transfers and E-check support the bank funding facts (re-presentment up to two times, 4 to 7 Business Days, longer from outside the US). Debit Card Transactions supports the network routing. Business accounts supports the Bancorp account and routing number and funds usually available on the day applied. Miscellaneous (Consumer fraud warning) holds the only remark on speed, that most payments are received within seconds, which is why the rewritten caveat says the agreement makes no commitment beyond it. The two inference markers in the statement (the funding leg following its own rail, PayPal not publishing its books) are the record's, and no source read contradicts them."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-uk-2026-07-15",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Page dated 15 July 2026, read on 2026-10-08. Information about us supports PayPal UK Ltd being an FCA-authorised electronic money institution and the account being an electronic money account, not a bank account. Holding and using a PayPal balance supports no interest and no coverage by the Financial Services Compensation Scheme. How we protect your PayPal balance supports the regrouped first exception: relevant funds kept apart from PayPal's own money at an authorised credit institution, moved to a separate safeguarding account if still held at the end of the business day after receipt, and in an insolvency forming a separate pool used after the costs to reimburse users before PayPal's other creditors. Making A Payment (How long will my payment take?) supports payments leaving the payer's account within the Business Day after the instruction, or two Business Days in stated cases, which backs the caveat's remark that the UK agreement states when a payment leaves the payer's account. Risk of reversals to your funding source supports the reserve account and the eCheque term."
+      },
+      {
+        "source": "paypal:src.paypal-user-agreement-ireland-2026-01-22",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator Sonnet 5.5 V25",
+        "notes": "Page dated 22 January 2026, read on 2026-10-08. Information about us supports PayPal (Europe) S.a r.l. et Cie, S.C.A. being licensed in Luxembourg as a bank (credit institution) under the CSSF. Holding and using a PayPal balance supports the rewritten second exception: the money in the account is electronic money, the agreement gives that status as the reason there is no interest and why the Luxembourg deposit guarantee and investor indemnity schemes, or any EEA equivalent, cannot protect it. Linking and Unlinking a Funding Source supports the SEPA Direct Debit mandate, and Risk of reversals to your funding source the reserve and eCheque wording, as in the UK agreement. Making A Payment (How long will my payment take?) supports the payment leaving the payer's account within the Business Day after the instruction, or within two Business Days in stated cases, which backs the caveat."
+      }
+    ]
+  }
+}

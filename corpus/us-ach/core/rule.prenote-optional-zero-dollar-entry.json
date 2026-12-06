@@ -1,0 +1,70 @@
+{
+  "uid": "us-ach:rule.prenote-optional-zero-dollar-entry",
+  "id": "rule.prenote-optional-zero-dollar-entry",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Prenotes: an optional zero dollar check of the account details",
+  "statement": "A prenotification is an optional non-value entry an Originator can send before the first live entry so the RDFI can check the account information. It carries a zero amount and the prenote transaction code for the account type and direction: 23 or 28 for a checking credit or debit, 33 or 38 for savings, 53 for a loan credit. The RDFI has to check the routing and account number, not the name on the entry. A problem comes back as a return or a Notification of Change; a prenote the RDFI finds in order draws no reply at all.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.prenote"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nicolet-ach-quick-reference-guide",
+      "section": "Prenotification (Pre-note); Transaction Codes; ACH Returns; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-supplementing-fraud-detection-web-debits",
+      "section": "FAQs: a prenote with no response; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.messages-traffic-that-moves-no-money"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.prenote-wait-before-live-entries"
+    }
+  ],
+  "basis": {
+    "sources": "The Fiscal Service final rule of 2017-09-11 (82 FR 42597) describing the 2014 Nacha change, and bank guides for Originators, read 2026-09-19; the Nacha Operating Rules text was not consulted. Nacha's own 2014 rule page was not found.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name; no rule change identified after the date given.",
+    "source_edition": "Bank guides and Nacha public pages read 2026-09-19; Nacha Operating Rules not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nicolet-ach-quick-reference-guide",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Prenotification box, transaction code table and ACH Returns section read. Supports the record: a prenote is optional, carries zero dollars and precedes the first live entry to verify account information; the receiving bank checks routing and account number, not the payee name; the prenote codes 23 and 28 (checking), 33 and 38 (savings) and 53 (loan credit); and returns can be used on prenotes."
+      },
+      {
+        "source": "us-ach:src.nacha-supplementing-fraud-detection-web-debits",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "FAQ on a prenotification entry with no reply read. Supports the closing sentences: a problem with the account surfaces as a return or a Notification of Change, and no return or NOC by the end of that period means the account was validated, so an in-order prenote draws no reply."
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "uid": "pix-reject:DUPL",
+  "id": "DUPL",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Duplicate Payment",
+  "group": "administrative",
+  "summary": "The payment repeats one already made. The BCB's comment makes the receiver reconciliation id (IdConciliacaoDoRecebedor) the test: a repeated id counts as a duplicate only within one receiving user, since charges of different receivers may carry the same id. The receiving participant raises it.",
+  "triggers": [
+    "A second payment arrives with the same receiver reconciliation id for the same receiving user, for example a charge paid twice [Inference]"
+  ],
+  "actions": [
+    "Payer: check whether the charge was already paid before paying again",
+    "Receiving participant: keep reconciliation ids unique per receiving user"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same reason. The charge is already paid. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "DUPL here is about the receiver's reconciliation id, not an ISO-style duplicate message. From 2026-10-25, DU03 covers a charge already paid through another arrangement such as a boleto.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-receiving-participant-inside-the-time-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DU03"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:BE15"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:INDT"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry DUPL (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), version 5.09.1. Restated 2026-10-10 under the cite-do-not-reproduce rule: the summary's account of the BCB comment tracked the comment's two sentences in their order and was rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 5.09.1",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 5.09.1, published 2024-08-30 (Notas de Versão in spi.5.13.1.zip (cumulative release notes)). Release note dates are publication dates; the SPI production date of that catalog was not read [Unverified]. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms code DUPL, ISO name DuplicatePayment, and the BCB comment describing matching receiver reconciliation ids for the same receiving user, raised by the receiving participant. Confirms the reject deadline."
+      }
+    ]
+  }
+}

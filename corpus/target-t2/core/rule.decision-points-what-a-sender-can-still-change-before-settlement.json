@@ -1,0 +1,82 @@
+{
+  "uid": "target-t2:rule.decision-points-what-a-sender-can-still-change-before-settlement",
+  "id": "rule.decision-points-what-a-sender-can-still-change-before-settlement",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "Until a payment order is final its holder can reprioritise, reorder or retime it, but cannot move its settlement date",
+  "statement": "A waiting payment order, warehoused ones included, stays open to a few changes until it reaches a final status, made by a ModifyTransaction message (camt.007) or in the GUI. Who may make each change follows whose account is affected. The holder of the account to be debited may switch a customer credit transfer, an interbank credit transfer or a direct debit between normal and high priority, as often as it likes, and the order keeps its original submission time within its new priority; a payment return cannot be switched, because it is only ever accepted at normal priority. That holder may also move any of these orders, a return included, to the top or the bottom of the queued orders of its priority. For a direct debit that means the payer, not the payee that sent it. The sender may change an earliest or latest debit time, but only one the order already carried. No change can move the settlement date: for another day the order has to be revoked and sent afresh. Urgent orders keep their priority. Several limits apply on top of this. If the account is blocked, only the responsible central bank may modify the order; the account that matters is the one to be debited, except for a change of execution time on a direct debit, where it is the account to be credited. An execution time can be changed only while it has not been reached, and an earliest debit time cannot be changed once the order was queued because that time arrived and RTGS had already tried to settle it. While an optimisation algorithm runs, a reorder or revocation request waits and is refused if the order settles in that run. Settlement itself ends all changes.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.2 (Tables 31 and 32), 3.5.3.3 (execution time), 3.5.3.7 (Table 37 and its footnote) and 4.1.6 (printed pages 83 to 86, 90 to 92 and 248 to 249)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part III Article 10(2) and (3); Appendix I paragraph 9(h)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-direct-debit"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.payment-return"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.responsible-central-bank"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:rule.settlement-three-priorities"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:rule.finality-no-revocation-while-an-algorithm-runs"
+    }
+  ],
+  "basis": {
+    "sources": "T2 RTGS UDFS R2026.NOV: section 3.5.3.7 with Table 37 (modification while not final, warehoused included, by camt.007 or U2A; priority and re-ordering by the holder to be debited or the CB, execution time by the sender or the CB; debited holder for direct debits; no modification on a blocked debit account except by the CB, with the account to be credited the relevant one for a direct debit's execution time (footnote to Table 37); priority normal to high and back, keeping the submission time; re-ordering to top or end of the same priority; execution time only if one was set; settlement date changed only by revoking and resending, printed pages 90 to 92); 4.1.6 (modification possible while unsettled; camt.007 and camt.025, pages 248 to 249); section 3.5.3.3 (an execution time may be modified only while the order is unsettled and the time is not reached; the earliest debit time of an order already queued because it was reached cannot be changed, pages 85 to 86); section 3.5.3.2 with Tables 31 and 32 (a pacs.004 payment return allows normal priority only, so the normal-to-high switch does not apply to it, pages 83 to 85). Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part III Article 10(2) (priority changes except for urgent orders) and 10(3) (moving queued orders); Appendix I paragraph 9(h) (no reordering or revocation while an algorithm runs). All read 2026-10-24; 3.5.3.3 and the footnote to Table 37 re-read 2026-10-25. Grouped by who may act, not in the UDFS order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1). Part III Article 10 and Appendix I paragraph 9 carry no amendment marker in the consolidated text read. The RTGS detail is cited from the R2026.NOV UDFS.",
+    "source_edition": "T2 RTGS UDFS R2026.NOV (11 September 2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Annex I Part III Article 10(2) and (3) support the payer changing priority except for urgent orders and moving its queued orders. Appendix I paragraph 9(h) supports a reorder or revocation request waiting while an algorithm runs and being rejected if the order settles in that run. Does not address camt.007, who may change an execution time, blocked-account limits or the settlement date."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Section 3.5.3.7 with Table 37 and its footnote supports modification until a final status including warehoused orders, by camt.007 or GUI, the actors for priority, re-ordering and execution time, the debited holder on a direct debit, the blocked-account limit with the credited account relevant for a direct debit execution time, normal and high switching with the original submission time kept, re-ordering to the top or end of the same priority, an execution time only if one was set, and the settlement date changeable only by revoking and resending. Section 3.5.3.2 with Tables 31 and 32 supports a return being normal only. Section 3.5.3.3 supports changing an execution time only before it is reached and the earliest debit time being fixed once queued because it was reached. Section 3.5.3.9 supports requests not applying while an algorithm runs. Section 4.1.6 supports modification while unsettled."
+      }
+    ]
+  }
+}

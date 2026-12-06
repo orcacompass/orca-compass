@@ -1,0 +1,64 @@
+{
+  "uid": "in-upi:recall",
+  "id": "recall",
+  "rail": "in-upi",
+  "kind": "rail-fact",
+  "facet": "recall",
+  "name": "Can a UPI payment be cancelled or recalled after it is sent?",
+  "statement": "Not held. No Reserve Bank document Orca has read says whether a payer or a payer's bank can recall a UPI payment once it has gone. Nor does NPCI's UPI Consolidated Circular version 1.0 of 18 September 2026 (public, saved 2026-09-23, read 2026-10-04): a text search of it finds the word recall nowhere [Inference: absence in a text search, not a line by line read]. Its section 31 makes members responsible for resolving customer complaints through the dispute mechanism NPCI provides, within chargeback criteria, limits and timelines it points to without stating, and under the Reserve Bank's turn around time and compensation rules. Section 32 (32.3, 32.4) has UPI query the paying and receiving banks on pending, timed out and deemed transactions so that reversals and credits are processed online, and (32.4, 32.10) has merchant refunds go through a refund API or NPCI's back office system, at the payee PSP's own liability if it uses another channel. Whether the Procedural Guidelines the circular points to hold a recall right is not known to Orca [Unverified]. Observation about Orca's access, not about NPCI: its website answered a plain automated request with HTTP 403 on 2026-09-20 and again on 2026-10-04. Two nearby things exist and are not a recall. A payment that failed is reversed automatically under the Reserve Bank's turn around time circular (RBI/2019-20/67, Annex row 4(a)). A recurring mandate can be withdrawn at any time, and a single charge under it opted out of before it is taken, but that stops future money rather than clawing back money already sent.",
+  "rules": [
+    "in-upi:rule.recall-not-held",
+    "in-upi:rule.auto-reversal-funds-transfer-next-day",
+    "in-upi:rule.e-mandate-registration-and-withdrawal",
+    "in-upi:rule.e-mandate-notice-before-each-charge"
+  ],
+  "exceptions": [
+    "A recurring mandate can be withdrawn, and a particular charge under it opted out of before the debit, both behind an additional factor of authentication. That is a right against future payments, not against a payment already made."
+  ],
+  "applies_to": "UPI in India, in INR, as the Reserve Bank of India regulates it. Of the scheme rules NPCI writes for UPI, only the Consolidated Circular version 1.0 is held, and this fact draws on it only where it says so, so nothing here describes UPI's own message flow, clearing or dispute procedure beyond that.",
+  "caveat": "Do not read the automatic reversal of a failed payment as a recall right. They have different triggers, different actors and different clocks.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "in-upi:return"
+    },
+    {
+      "type": "see_also",
+      "to": "in-upi:finality"
+    }
+  ],
+  "basis": {
+    "sources": "RBI/DPSS/2026-27/396 paragraphs 4 and 6 and RBI/2019-20/67 Annex row 4(a), read 2026-09-20, for the two nearby rights; NPCI UPI Consolidated Circular v1.0 sections 31, 32.3, 32.4 and 32.10 and a text search for the word recall, read 2026-10-04. Orca's own access: a plain request to NPCI's website returned HTTP 403 on 2026-09-20 and 2026-10-04.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "2026-09-20",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20, edited 2026-10-05 (F9: no longer says NPCI holds the answer and does not publish it; states what circular sections 31 and 32 and RBI/2019-20/67 say, and Orca's access as a dated observation). The fact says what the sources read state and do not state. effective_since carries the date the Reserve Bank sources were read, because an absence has no start date.",
+    "source_edition": "Reserve Bank of India documents read 2026-09-20: RBI/2019-20/67 of 20 September 2019, RBI/2020-21/21 of 6 August 2020, the Integrated Ombudsman notification of 12 November 2021, the 2026 Scheme questions and answers updated 1 July 2026, the certificates of authorisation dated 8 September 2026, two payment systems overview pages, RBI/2025-26/79 of 25 September 2025, RBI/2017-18/15 of 6 July 2017 and RBI/DPSS/2026-27/396 of 21 April 2026",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.rbi-e-mandate-framework-2026",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V15-sonnet-2026-10-05",
+        "notes": "Read live on 2026-10-04 (RBI/DPSS/2026-27/396, 21 April 2026). Covers paragraph 4(b) (the customer can withdraw an e-mandate at any point), 4(e) and 6(c) (withdrawal, and opting out of one particular transaction or the mandate before the debit, are each validated with an additional factor of authentication), which fits the exceptions item and the statement that these rights act on future charges. The framework says nothing about recalling a payment already made, which supports describing them as not a recall. Does not cover the NPCI circular or the turn around time circular."
+      },
+      {
+        "source": "in-upi:src.rbi-tat-circular-2019",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V15-sonnet-2026-10-05",
+        "notes": "Read live on 2026-10-04 in full, Annex included. Covers the statement that a failed UPI funds transfer, where the account is debited and the beneficiary is not credited, is auto-reversed by the beneficiary bank no later than T plus 1 day (Annex row 4a), as a regulator-set mechanism distinct from any payer recall; and that the circular, its Annex and its general instructions contain no recall right for a payer or a payer's bank. Does not cover the NPCI circular, mandate withdrawal rights, or the merchant payment T plus 5 case beyond noting that row 4b exists."
+      },
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V15-sonnet-2026-10-05",
+        "notes": "Read from the copy saved on 2026-09-23 (54 pages, text extracted directly from the PDF). Covers section 31 (members resolve customer complaints through NPCI's dispute mechanism, within chargeback criteria, limits and timelines the section points to without stating, and under the Reserve Bank's turn around time rules), sections 32.3 and 32.4 (UPI checks the status of pending, timed out and deemed transactions with the remitter and beneficiary banks, who process reversals and credits online), section 32.4 and 32.10 (refunds on merchant transactions through the refund API or NPCI's back office system, and the payee PSP takes full liability if it uses another channel), and a text search finding the word recall nowhere in the circular, which supports the marked inference. Does not cover the Procedural Guidelines, the Reserve Bank's turn around time deadlines, mandate withdrawal rights, or Orca's own access to NPCI's website."
+      }
+    ]
+  }
+}

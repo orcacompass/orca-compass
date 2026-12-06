@@ -1,0 +1,66 @@
+{
+  "uid": "pix-reject:AG01",
+  "id": "AG01",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Transaction Forbidden",
+  "group": "administrative",
+  "summary": "The receiving participant refuses a Pix whose purpose is to bring new funds into a transactional account for running an unlawful fixed-odds betting lottery. BCB gives this meaning in the SPI catalog comment; the ISO name is TransactionForbidden. The receiving participant raises it. It sits beside Resolucao BCB 597/2026, which adds a duty to stop Pix to fixed-odds betting lotteries, with carve-outs for closing operations and refunds to bettors. The catalog lists it from version 5.13.2, published 2026-10-02.",
+  "triggers": [
+    "A Pix arrives at a receiving participant for an account that takes in funds for an unlawful fixed-odds betting lottery"
+  ],
+  "actions": [
+    "Payer: use another payee or contact the payer participant; the catalog gives the payer no remedy",
+    "Receiving participant: reject with this code and apply its own checks to the account [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same payee: the reason is the purpose of the account, so a resend fails the same way [Inference]. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotencia, pp.15 to 16, and p.18). The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) settled in the SPI"
+  },
+  "caveat": "[Unverified] Whether the SPI accepts AG01 before the 5.13 production date of 2026-10-25 is not stated in the catalog; the date used here is the catalog's SPI production date. The catalog comment and Resolucao BCB 597/2026 name the same subject, but the Resolucao does not mention this code. AG01 in other schemes is not the same meaning; never copy definitions across rails. The ISO name reads as a generic ban on a type of account; the Pix comment narrows it to the betting case.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-participant-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-ag01-inside-the-time-limit"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AG03"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:FRAD"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.13.2 (spi.5.13.2.zip, 2026-10-02), PACS002.xlsx, Tabela de Dominios, entry AG01 (ISO name, BCB comment, raising participant); NotasVersaoDiff5.13.2v5.13.1.xlsx and the 5.13.2 section of NotasDeVersao.pdf (AG01 is the only change from 5.13.1, pacs.002 v1.17 to v1.18); BCB Comunicacao eletronica de dados page (catalog 5.13 SPI production 2026-10-25, SPI catalog update 2026-10-02); Resolucao BCB 597 de 30/9/2026, art. 1 (Regulamento Pix art. 32, item XI).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-25",
+    "effective_to": null,
+    "effective_note": "Added in catalog 5.13.2, published 2026-10-02; expected in force with catalog 5.13 SPI production on 2026-10-25 [Unverified for this code]",
+    "source_edition": "SPI message catalog 5.13.2 (spi.5.13.2.zip, PACS002.xlsx, pacs.002 v1.18, 2026-10-02); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "uid": "fedwire:txn.bank-transfer",
+  "id": "txn.bank-transfer",
+  "rail": "fedwire",
+  "class": "TransactionType",
+  "name": "Bank transfer (pacs.009: BTRC and BTRS)",
+  "summary": "A payment order between two banks that carries no customer instruction, typically for prefunding, intraday funding and end-of-day settlement of other payment systems. It travels as a pacs.009 financial institution credit transfer with local instrument code BTRC (core) or BTRS (special account), where BTRC took over the old BTR, CKS, DEP, FFS and FFR business functions and BTRS the old BTR. The core version stops at 7:00 p.m. ET and the special-account version at 5:00 p.m. ET. A fed funds payment is no longer a local instrument code and is identified in the Purpose element instead.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "non_consumer"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.pfmi-disclosure-2025-12-05",
+      "section": "printed page 6 (part III.A)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.fedwire-hours-page",
+      "section": "Fedwire Funds Service schedule, processing times table"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+      "section": "page 8 (Table 1 and its footnote 7)"
+    }
+  ],
+  "basis": {
+    "sources": "2025 Fedwire Funds PFMI Disclosure (dated 2025-12-05) printed page 6 (part III.A); Fedwire Funds Service operating hours page (live page) Fedwire Funds Service schedule, processing times table; Fedwire Funds Service ISO 20022 Quick Reference Guide (last revised 2025-02-27, read on bankers-bank.com) page 8 (Table 1 and its footnote 7). All read 2026-10-16. account_types follows who the parties are: bank-to-bank types are non_consumer, the others any. sec_code is null because it is a Nacha field; the local instrument codes are named in the summary.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-07-14",
+    "effective_to": null,
+    "effective_note": "2025-07-14 is the go-live date of the ISO 20022 message set that carries these local instrument codes (disclosure printed page 5); the codes were set out in the guide before that date. The kinds of payment are older: the guide says the codes replace the proprietary format's business function codes.",
+    "source_edition": "2025 Fedwire Funds PFMI Disclosure dated 2025-12-05; Operating hours page as live on 2026-10-16 (no effective date printed); Quick Reference Guide last revised 2025-02-27, read on a participant bank's host (bankers-bank.com). Read 2026-10-16.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fedwire:src.pfmi-disclosure-2025-12-05",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Printed page 6 (part III.A) read. Supports bank-to-bank transfers typically serving prefunding, intraday funding and end-of-day settlement of other payment systems."
+      },
+      {
+        "source": "fedwire:src.fedwire-hours-page",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Live page read 2026-10-16, processing times table. Support: the pacs.009 core bank transfer BTRC cutoff of 7:00 p.m. ET and the special account bank transfer BTRS cutoff of 5:00 p.m. ET."
+      },
+      {
+        "source": "fedwire:src.iso20022-quick-reference-guide-2025-02-27",
+        "checked_on": "2026-10-16",
+        "checked_by": "Sonnet 5.5 validator (fedwire)",
+        "notes": "Page 8 (Table 1 and footnote 7) read. Support: BTRC taking over the old BTR, CKS, DEP, FFS and FFR business functions, BTRS taking over BTR, and a fed funds payment being identified in the Purpose element and not by a local instrument code. The guide is the 2025-02-27 revision read from a participant bank's host, so it is used for structure only."
+      }
+    ]
+  }
+}

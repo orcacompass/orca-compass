@@ -1,0 +1,96 @@
+{
+  "uid": "pix-reject:FF08",
+  "id": "FF08",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Invalid End To End Id",
+  "group": "technical",
+  "summary": "The operation id is badly formed. BCB describes it as a malformed operation identifier. The SPI raises it.",
+  "triggers": [
+    "The EndToEndId (or return id) does not follow the catalog's format"
+  ],
+  "actions": [
+    "Sending participant: build identifiers in the format the message spreadsheet sets, including the alphanumeric CNPJ changes of 5.10.1 [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Allowed once the cause is fixed. The rejected order itself is final. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix payment orders (pacs.008) and returns (devolução, pacs.004) settled in the SPI"
+  },
+  "caveat": "The EndToEndId is also the idempotency key for pacs.008 (SPI catalog 5.12, p.16).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-by-the-spi-during-processing"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:CH16"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:DT02"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry FF08 (ISO name and definition, BCB comment, raising participant); Catálogo de Serviços do SFN Volume VI (SPI catalog) 5.12, Idempotência (p.16); Notas de Versão in spi.5.13.1.zip (cumulative release notes), version 5.10.1.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Since the 2020 catalogs",
+    "effective_to": null,
+    "effective_note": "The code is in the pacs.002 domain table from the pre-launch catalogs of 2020; the cumulative release notes record no later addition. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row FF08 of the Tabela de Dominios sheet in PACS002.xlsx of the 5.12.1 archive, read in Portuguese and translated by me. The row gives the ISO name InvalidEndToEndId, the meaning in the summary (a badly formatted operation identifier) and the SPI as the raising party. In the layout sheet the original instruction identifier carries the EndToEndId of the pacs.008 or the return id of the pacs.004, which supports the trigger wording. Trigger, action and scope lines that the record tags as inference or unverified are not stated by the row."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row FF08 of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, BCB comment and raising party as the 5.12.1 row. The cumulative release notes for 5.13.1 and 5.13.2 change the pacs.002 table only for DS02, DU03, AG01 and the RR06 comment (the 5.13.1 removals of some codes concern camt.029, pain.012 and pain.014 for Pix Automatico), so the statement that the 5.13 line keeps this code with an unchanged comment holds. The notes for 5.10.1 (2025-03-28) change the pattern of the original end-to-end id in pacs.002 alongside the alphanumeric CNPJ changes, which supports the action's mention; tying the pattern change to the alphanumeric CNPJ is an inference [Inference]. The cumulative notes list no addition of this code after version 1.0, which supports the no-later-addition clause of the effective note; presence in the pre-launch catalogs of 2020 is an inference from that silence, because the oldest archives are no longer served [Inference]. The 5.13.1 archive is no longer served, so it is read through the cumulative notes in 5.13.2."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Page data of the BCB communication page, read on 2026-10-24, supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page now lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Pages 15, 16 and 18 support the retry guidance: an operation sent again inside the 24-hour window gets the answer already given, the key being the EndToEndId for pacs.008 and the return id for pacs.004, and the window covers both the payment cycle and the return cycle; no retry limit appears on the pages read, consistent with the record's Unverified tag. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports reading a pacs.002 reject as final. Pages 13 and 14 support the channel statement in the window: the pacs.002 travels on the channel of the pacs.008 that started the payment, and only a scheduled payment goes to the secondary channel. Page 16 also supports the caveat that the EndToEndId is the idempotency key for pacs.008."
+      },
+      {
+        "source": "pix-reject:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Read sections 1.1 and 1.2 of version 7.0 (revision history through 2026-02-02, the edition served at the BCB address on 2026-10-24). They support the figures in the window this code is governed by: a 40 second ceiling for a Pix sent on the primary message channel and a 45 minute ceiling on the secondary channel; the secondary channel is used only for scheduled Pix Agendado and scheduled due-date Pix Cobranca orders; an order not settled inside its ceiling is rejected, and a rejection after the SPI holds the order is always made by the SPI. The Manual sets no separate time for a validation reject raised by the SPI, which fits the rule's own inference tag. It does not mention this code or its meaning, which are checked against the catalog."
+      }
+    ]
+  }
+}

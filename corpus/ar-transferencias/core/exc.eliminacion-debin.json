@@ -1,0 +1,47 @@
+{
+  "uid": "ar-transferencias:exc.eliminacion-debin",
+  "id": "exc.eliminacion-debin",
+  "rail": "ar-transferencias",
+  "class": "Exception",
+  "name": "DEBIN deleted by the payee's side before the debit",
+  "summary": "The originating entity or payment account provider may delete a DEBIN through the administration module for as long as the payer's account has not been debited for it. Once the debit is made, deletion is no longer open to the payee's side. A completed DEBIN is handled differently: the paying customer may disown a recurrent DEBIN debit within 30 days (for DEBIN programado, the first payment only), and is then repaid automatically with a chargeback against the originating entity or provider; an occasional DEBIN cannot be disowned (DEBIN TO 2.6).",
+  "money_moves": false,
+  "outcome": "The DEBIN is withdrawn before any money moves.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ar-transferencias:role.entidad-financiera-originante"
+    },
+    {
+      "type": "decided_by",
+      "to": "ar-transferencias:role.entidad-financiera-originante"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.bcra-to-debito-inmediato",
+      "section": "3.5.1.1, 2.6"
+    }
+  ],
+  "basis": {
+    "sources": "DEBIN TO 3.5.1.1 for deletion and 2.6 for the contrast with disowning a completed DEBIN; read in Spanish on 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-09-09",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form for ar-transferencias batch 1, from the documents named in basis, read in Spanish and restated in Orca's own words. The date is the in-force date (vigencia) printed on the newest sheet cited; a sheet carries the date its current wording took effect, so a provision may be older than it.",
+    "source_edition": "Texto ordenado Sistema Nacional de Pagos - Debito inmediato, al 08/09/2025, last communication incorporated A 8321, with erratum C 102082; sheets in force 31/12/2024 (A 8172) or 09/09/2025 (A 8321); PDF of 22 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ar-transferencias:src.bcra-to-debito-inmediato",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ar-transferencias batch 1 round 2)",
+        "notes": "3.5.1.1 supports deletion by the originating entity or provider through the administration module only while the payer account is not yet debited. 2.6 supports the contrast: disowning a completed recurrent DEBIN within 30 days, first payment only for programado, automatic repayment with a chargeback against the originating side, and no disowning of an occasional DEBIN. The summary states no repayment window, so the 72 business hours in 2.6 is not needed. That deletion is closed once debited follows from the not yet debited condition."
+      }
+    ]
+  }
+}

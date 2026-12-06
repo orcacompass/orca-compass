@@ -1,0 +1,63 @@
+{
+  "uid": "co-bre-b:rule.aprovisionamiento-del-mol-y-barrido-con-el-cud",
+  "id": "rule.aprovisionamiento-del-mol-y-barrido-con-el-cud",
+  "rail": "co-bre-b",
+  "class": "Rule",
+  "name": "Participants fund the MOL with three CUD settings, and the MOL rebalances against the CUD twice a day",
+  "statement": "The MOL's liquidity for a participant is kept at a level the participant chooses, by an automatic rebalance against the deposit account linked to the MOL. The MOL runs the rebalance by itself at 6:00 a.m. and 8:10 p.m. on days the CUD operates; if the CUD's hours are extended, the evening run moves to 9:10, 10:10 or 11:10 p.m., or at latest 11:30 p.m. The MOL balance is compared with the participant's chosen level. Above it, the excess goes back to the CUD; below it, the CUD sends the difference needed to reach it; equal, nothing moves (DSP-471 section 11 literal b). The participant steers this through three settings it enters in the CUD during the CUD's operating hours (literal a). The allocation parameter PAL is the level itself, an amount of the participant's own choosing. The top-up parameter PNR is a whole number from 0 to 9 that sets how many further times the PAL is added to the MOL funds during hours when the CUD is closed. The alert parameter PAC is a whole percentage from 1% to below 100%; when that share of the PAL has been consumed, the MOL sends the participant an e-mail. For an indirect participant the Bank reads the agreement with its direct participant as authorising the direct participant to set these parameters. The time zone is not stated in the section [Inference: Colombian local time]; the CUD's own hours are in DSP-158, which was not read [Unverified].",
+  "rests_on": "rule",
+  "facet": "settlement",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "06:00",
+        "20:10"
+      ],
+      "timezone": "America/Bogota",
+      "on": "banking_day",
+      "actor": "co-bre-b:role.banco-de-la-republica",
+      "text": "Automatic MOL rebalancing against the CUD on days the CUD operates; the second run moves later (up to 23:30) when the CUD's hours are extended. Time zone and the use of banking days are Orca's reading [Inference]; DSP-471 section 11 says days the CUD is in operation."
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-471",
+      "section": "section 11 literals a and b; section 6.1, fourth paragraph"
+    },
+    {
+      "type": "binds",
+      "to": "co-bre-b:role.participante-directo"
+    },
+    {
+      "type": "binds",
+      "to": "co-bre-b:role.participante-indirecto"
+    },
+    {
+      "type": "binds",
+      "to": "co-bre-b:role.banco-de-la-republica"
+    }
+  ],
+  "basis": {
+    "sources": "DSP-471 section 11 literals a and b and section 6.1; read 2026-11-01.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-03-31",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-11-01 in Orca Core form. The date is that of the circular sheets cited, all dated 2026-03-31; the in-force clause of the 2026-03-31 issues is not reproduced in the compendia, so the operative date is [Unverified].",
+    "source_edition": "Circular Externa Operativa y de Servicios DSP-471 of 2026-03-31 (Document OT/PF/MAR/2026/128184); PDF of 48 pages read in Spanish on 2026-11-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "co-bre-b:src.dsp-471",
+        "checked_on": "2026-11-01",
+        "checked_by": "Sonnet 5.5 validator 2026-11-01",
+        "notes": "Section 11 literals a and b support the figures and cases in the record: PAL as a participant-chosen amount, PNR as a whole number from 0 to 9, PAC as a whole percentage from 1 up to below 100 with an e-mail alert, the automatic runs at 6:00 a.m. and 8:10 p.m. on CUD days, the later second run at 9:10, 10:10, 11:10 or at most 11:30 p.m. when CUD hours are extended, the three comparison outcomes, and the reading that a direct participant sets parameters for an indirect one. Section 6.1 supports settings being entered in the CUD within the CUD's hours. The time zone and banking-day reading are marked inference in the record and the CUD hours circular was not read."
+      }
+    ]
+  }
+}

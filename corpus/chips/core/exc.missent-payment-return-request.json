@@ -1,0 +1,58 @@
+{
+  "uid": "chips:exc.missent-payment-return-request",
+  "id": "exc.missent-payment-return-request",
+  "rail": "chips",
+  "class": "Exception",
+  "name": "Request to return a missent payment",
+  "summary": "After release, a sending bank that paid in error (a duplicate, an overpayment, a payment to the wrong bank or one that should never have gone) asks the receiving bank to send the money back, by a CHIPS service message or otherwise, and may attach an indemnity in the form the compensation rules set out to encourage it. The receiving bank decides and need not return even with an indemnity. A return made on a later day than receipt brings the sender compensation on a claim within 60 calendar days of the return, by a formula of interest at the federal funds rate for up to 180 days less a deduction of 750 or 300 dollars, with an FDIC assessment term; a same-day return made on an indemnity earns the receiving bank 300 dollars for its costs and nothing else. A bank that returns on a request offering no indemnity cannot then hold the paying bank liable on the indemnity or under New York UCC 4-A-211(6), unless the request was a Fedwire subtype code 01 message (request for reversal) or a Fedwire subtype code 07 message (request for reversal of prior day transfer), the two subtypes the 2016 text names. That text says nothing about a later change to Fedwire's message format, so whether those subtypes still exist in Fedwire's ISO 20022 format is [Unverified]. Every amount and window is from the 2016 edition.",
+  "money_moves": true,
+  "outcome": "If the receiving bank agrees, the principal comes back by CHIPS or Fedwire and compensation is settled between the banks; if it declines, the original payment stands and the Indemnity does not oblige it to return. The compensation rules say a claim they do not address expressly should be settled so neither bank is unjustly enriched or injured (Part I section 2(a)); Administrative Procedure 2 sends errors outside Rule 15 to the rules prevalent in the New York market on adjusting payments made in error; and Appendix A section 1 leaves the banks to resolve any liability on the facts of the case where the Indemnity is used outside the two missent-payment purposes it names or only because a third party acted wrongly. Which of these applies to a particular declined request is not stated in the texts read [Unverified].",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "chips:src.chips-rules-2026-06-04",
+      "section": "Administrative Procedures 2 and 3A"
+    },
+    {
+      "type": "sourced_from",
+      "to": "chips:src.chips-interbank-compensation-rules-2016-03-25",
+      "section": "Part I sections 2(a) and 6(b); Part II section 4; Appendix A sections 1, 2 and 4"
+    },
+    {
+      "type": "initiated_by",
+      "to": "chips:role.sending-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "chips:role.receiving-participant"
+    }
+  ],
+  "basis": {
+    "sources": "CHIPS Rules and Administrative Procedures (effective 2026-06-04) Administrative Procedures 2 and 3A; CHIPS Rules on Interbank Compensation (effective 2016-03-25) Part I sections 2(a) and 6(b); Part II section 4; Appendix A sections 1, 2 and 4. All read 2026-10-25. New York UCC Article 4-A was not read; section 4-A-211(6) is named as Appendix A section 1 names it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-06-04",
+    "effective_to": null,
+    "effective_note": "2026-06-04 is the effective date of the CHIPS Rules edition read; the Rules give no start date for this provision, which may be older. The compensation rules cited took effect 2016-03-25.",
+    "source_edition": "CHIPS Rules and Administrative Procedures effective 2026-06-04, as amended through that date, every page marked PUBLIC; CHIPS Rules on Interbank Compensation effective 2016-03-25, incorporated by CHIPS Rule 4. Read 2026-10-25.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "chips:src.chips-interbank-compensation-rules-2016-03-25",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator, chips batch 1 round 3, 2026-10-25",
+        "notes": "Part II section 4 supports who may ask, the kinds of missent payment, the optional indemnity, the receiving bank not being obliged to return, the compensation formula with the 180 day cap and the FDIC assessment term, the 750 and 300 dollar deductions, the 60 day claim window and the 300 dollar same-day case; Part I section 6 supports calendar days. Appendix A section 1 supports the carve-out for a return on a request with no indemnity and the two Fedwire subtype codes, and the banks resolving other cases on the facts; section 4 supports return by CHIPS or Fedwire with compensation following. Part I section 2(a) supports the unjust enrichment point. The text predates Fedwire ISO 20022 and says nothing about it, so the subtype point stays Unverified as the record marks it. New York UCC 4-A-211 was not read. Edition effective 2016-03-25."
+      },
+      {
+        "source": "chips:src.chips-rules-2026-06-04",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet validator, chips batch 1 round 3, 2026-10-25",
+        "notes": "Administrative Procedure 3A supports requests made by CHIPS service message and some such messages carrying an offer of indemnity under the compensation rules. Administrative Procedure 2 supports sending errors outside Rule 15 to the rules prevalent in the New York market. Rule 4 supports the compensation rules governing claims between participants. The record rests on these only for the request channel, the incorporation of the compensation rules and the error-adjustment pointer; every amount and window comes from the compensation rules. Edition effective 2026-06-04."
+      }
+    ]
+  }
+}

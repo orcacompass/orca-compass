@@ -1,0 +1,63 @@
+{
+  "uid": "ar-transferencias:exc.pct-qr-discrepancia-tras-confirmacion",
+  "id": "exc.pct-qr-discrepancia-tras-confirmacion",
+  "rail": "ar-transferencias",
+  "class": "Exception",
+  "name": "QR payment between schemes: payer's side cancelled after the merchant was confirmed",
+  "summary": "Once Operator B (the acceptor's administrator) has confirmed a QR payment to the acceptor, the CIMPRA agreement admits no reversal or cancellation. So if Operator A (the payer's operator) has meanwhile cancelled and given the money back to the payer, the payment still stands: the merchant is paid, Operator B has paid out funds it never received, and the schemes' reconciliation shows the gap. Recovery falls to Operator A, which must seek the money from the payer through back office, at the risk that the payer's account no longer holds it. A loss it cannot recover is shared equally by the operators when the case is isolated; when such mismatches come in runs, each operator brings evidence and the one shown responsible bears them. As interim handling the agreement adds an alarm on the mismatch, weekly follow-up, and the option of disconnecting from the other operator after repeated alarms. This is a CIMPRA agreement among scheme operators (Version 2021), not a BCRA rule. The BCRA's own page says, separately, that a payment with transfer cannot be reversed once the merchant has the funds.",
+  "money_moves": true,
+  "outcome": "The merchant keeps the payment; Operator A seeks the money from the payer, and an unrecovered loss is split equally for an isolated case or borne by the operator at fault for a run of cases.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ar-transferencias:role.administrador-de-esquema"
+    },
+    {
+      "type": "decided_by",
+      "to": "ar-transferencias:role.administrador-de-esquema"
+    },
+    {
+      "type": "follows",
+      "to": "ar-transferencias:exc.pct-qr-vencimiento-ta2",
+      "condition": "Operator B had already sent the payment confirmation to the acceptor when Operator A cancelled"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.cimpra-pct-interoperabilidad-administradores",
+      "section": "pp.4 to 5, discrepancy table last row and the paragraphs after it"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.bcra-transferencias-3-0-page",
+      "section": "Caracteristicas de los Pagos con Transferencia"
+    }
+  ],
+  "basis": {
+    "sources": "The CIMPRA interoperability document, printed pp.4 to 5; the BCRA Transferencias 3.0 page; read in Spanish on 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Version 2021 of the CIMPRA agreement; no in-force date stated",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form for ar-transferencias batch 1. The CIMPRA interoperability document states no in-force date; its cover says Version 2021 and the brief records a PDF produced in 2024. It is an agreement among scheme operators that the BCRA hosts, not a BCRA rule, and its timers were starting values meant to be tuned.",
+    "source_edition": "CIMPRA technical document, Transferencias 3.0, Pago con transferencia, Interoperabilidad entre los esquemas de Newpay y Red Link con COELSA, cover label Version 2021; PDF of 21 pages read in Spanish on 2026-10-25; BCRA web page Transferencias 3.0, as served on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ar-transferencias:src.cimpra-pct-interoperabilidad-administradores",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ar-transferencias batch 1)",
+        "notes": "The CIMPRA interoperability agreement among scheme operators (Version 2021), printed pp.4 to 5, supports no reversal or cancellation after the acceptor's operator confirms to the acceptor, the merchant still being paid when the payer's operator had cancelled, the reconciliation gap, recovery from the payer through back office, equal sharing of an unrecovered isolated loss, evidence-based allocation for repeated cases, and the temporary alarm, weekly follow-up and optional disconnection handling. It is a CIMPRA agreement, not a BCRA rule."
+      },
+      {
+        "source": "ar-transferencias:src.bcra-transferencias-3-0-page",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ar-transferencias batch 1)",
+        "notes": "The BCRA Transferencias 3.0 page supports its separate statement that a payment with transfer cannot be reversed once the merchant has the funds."
+      }
+    ]
+  }
+}

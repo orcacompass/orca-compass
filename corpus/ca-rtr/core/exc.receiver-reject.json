@@ -1,0 +1,69 @@
+{
+  "uid": "ca-rtr:exc.receiver-reject",
+  "id": "exc.receiver-reject",
+  "rail": "ca-rtr",
+  "class": "Exception",
+  "name": "Rejected by the receiving participant (pacs.002 with a reason)",
+  "summary": "The receiving participant answers an RTR payment message with a Payment Acceptance Status Message (pacs.002) that rejects it, within the time the RTR Service Level Description sets, giving one of seven reasons the rules attach to ISO codes (in alphabetical order: AC01, AC09, AM02, DUPL, FF01, NARR, RR07; NARR carries a reason in words). Once the Exchange has the message, the receiver cannot change or withdraw it. Unless a law requires it, the receiver may not reject only because of the competitive service or connection service provider the sender used, or who the sender or its settlement agent is, and from 30 September 2027 not only because the payment comes from outside Canada.",
+  "money_moves": false,
+  "outcome": "No positive Payment Outcome Report can follow, so the payment does not settle and any funds reserved for it are released to the sender [Inference: from By-law ss.36(2) and 40(2) and Rule 8 s.27].",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "decided_by",
+      "to": "ca-rtr:role.receiving-participant"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+      "section": "ss.12, 13, 15"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+      "section": "ss.32(3), 36, 40(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+      "section": "s.27"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 ss.12, 13 and 15, By-law No. 10 ss.32(3), 36 and 40(2) and RTR Rule 8 s.27, read 2026-10-10. Restated in Orca's words; the seven codes are listed in alphabetical order, not the rule's. The response time is in the RTR Service Level Description, which Orca has not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24; RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Supports: s.12 rejection through a Payment Acceptance Status Message within the Service Level Description time, seven reasons mapped to the ISO codes with NARR carrying free text, irrevocable once the Exchange has it; s.13 a positive outcome report needs acceptance and a funds reservation notice; s.15 barred grounds including foreign origin from 30 September 2027."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Sections 32(3), 36 and 40(2) support the answer duty, the outcome report conditions and release of reserved funds when settlement is not required (the marked outcome inference)."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Section 27 supports release of reserved funds back to the sending participant when the Association is not required to settle."
+      }
+    ]
+  }
+}

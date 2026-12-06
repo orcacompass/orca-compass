@@ -1,0 +1,69 @@
+{
+  "uid": "rtp:settlement",
+  "id": "settlement",
+  "rail": "rtp",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does settlement work, when does it happen, and in what money?",
+  "statement": "RTP is prefunded and settles payment by payment, in US dollars, at the moment the receiving participant accepts. Every sending participant, or the funding provider standing behind it, must already hold enough in a joint prefunded balance account before the system will release its payment. Settlement is recorded as simultaneous position entries, not as a later batch, so there is no settlement window and no interbank credit risk between the moment of acceptance and the moment of settlement.",
+  "rules": [
+    "rtp:rule.settlement-money",
+    "rtp:rule.settlement-prefunding-is-a-precondition-to-release",
+    "rtp:rule.settlement-reservation-on-release",
+    "rtp:rule.settlement-the-settlement-event",
+    "rtp:rule.settlement-when-settlement-is-complete",
+    "rtp:rule.settlement-where-the-money-sits",
+    "rtp:rule.settlement-the-account-is-at-a-federal-reserve-bank",
+    "rtp:rule.settlement-how-participants-move-funding-in-and-out",
+    "rtp:rule.settlement-reconciliation-windows",
+    "rtp:rule.settlement-banks-that-do-not-fund-for-themselves"
+  ],
+  "exceptions": [
+    "A payment that never reaches acceptance is never settled: a time-out cancellation under Rule IV.A.4 and a reject under Rule V.E.3.c both leave the position entries un-reserved (Rule VI.E.5).",
+    "Accept without posting settles exactly as accept does, so the interbank settlement is final while the receiver has no funds (Rule V.E.2.b).",
+    "Fedwire hours, not RTP hours, govern funding movements. When Fedwire is closed a participant must have prefunded in advance unless it uses the FedNow Liquidity Management Transfer service, and TCH may raise its prefunded requirement if it does not (Rule VI.D.3.a).",
+    "Banks may lend each other liquidity over RTP itself while Fedwire is shut, but TCH must be told of each such transfer no more than ten banking days after it happens (Rule VI.D.3.c)."
+  ],
+  "applies_to": "RTP credit transfers and the funding and settlement arrangements of RTP participants and funding agents in the United States",
+  "caveat": "\"Prefunded\" here does not mean a balance the sending bank can see at the Federal Reserve. It is a position the RTP System records against one joint account, and the individual participant's right is a right to request disbursement of excess liquidity, payable only out of that account's balance (Rule VI.G.4).",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "rtp:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:participants"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), read in full for this record: Rule I.A.26, I.A.28, I.A.57, I.A.58, I.A.65, I.A.66, I.A.67 (definitions), Rule VI.B (funding agents, managers, providers and non-funding participants), Rule VI.D (monitoring positions, supplemental funding, net send limits), Rule VI.E (settlement procedures), Rule VI.F (position reports), Rule VI.G (disbursements), Rule VI.H (indemnification of the prefunded balance account bank). Federal Reserve Board, Order Concerning the Payment of Interest on RTP Joint Account Balances, effective 2023-06-07 (federalreserve.gov, public_primary), read in full on 2026-10-10, for the joint account at the Federal Reserve Bank of New York and the interest on its balances; earlier readings could not extract its text. The Board's guidelines for evaluating joint account requests, which the order cites, were not read. Restated 2026-10-10 under the cite-do-not-reproduce rule: every detail line (Money, Prefunding is a precondition to release, Reservation on release, The settlement event, When settlement is complete, Where the money sits, The account is at a Federal Reserve Bank, How participants move funding in and out, Reconciliation windows, Banks that do not fund for themselves) and exception 3 tracked the wording or clause order of the Operating Rules edition effective 2026-06-01, fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. The line on where the account sits now rests on the Federal Reserve Board's order of 2023-06-07, read in full on 2026-10-10, which names the Federal Reserve Bank of New York, so it is no longer marked as an inference; the line on banks that do not fund for themselves now names the affiliate exemption of Rule VI.G.3.a. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The settlement mechanics cited are present in the edition effective 2026-06-01. Earlier editions were not read, so the date each provision first took effect is [Unverified]. The FedNow Liquidity Management Transfer alternative is a later addition than the original Fedwire-only funding model [Inference].",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), Rule VI",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-10-10",
+        "checked_by": "validator-V10-sonnet-2026-10-10",
+        "notes": "Rule VI.E.1 supports release only against a sufficient current prefunded position of the sender or its funding provider, VI.E.4 and VI.E.6 support settlement recorded as simultaneous position entries on the receiving participant accept, V.E.2.b supports accept without posting settling as accept does (exception 1), VI.E.5 with VI.E.2 supports exception 0, VI.D.3.a and VI.D.3.c support exceptions 2 and 3, and VI.G.4 with VI.C.1 supports the caveat on the joint account and disbursement. No interbank credit risk between acceptance and settlement is read from the deemed simultaneity of the two; the Operating Rules use reconciliation windows for reporting, and the joint and several liability of funding participants under VI.H is a separate exposure the statement does not address. Unchanged in the edition effective 2026-10-04."
+      }
+    ]
+  }
+}

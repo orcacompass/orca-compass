@@ -1,0 +1,83 @@
+{
+  "uid": "target-tips:exc.beneficiary-reply-refused-by-tips",
+  "id": "exc.beneficiary-reply-refused-by-tips",
+  "rail": "target-tips",
+  "class": "Exception",
+  "name": "TIPS refuses the beneficiary side's answer",
+  "summary": "The beneficiary side has answered a reserved payment, often with a yes, but TIPS will not act on the answer. Four things make it refuse: a yes comes too late, measured against the payment's own SCT Inst timestamp (the flow table runs this time check on a yes only, not on a no); the answer names no payment TIPS still holds in reserve, for instance because the sweep has already expired it; the technical sender lacks the access right for the message; or the sender is not registered to answer for that beneficiary BIC. TIPS then returns an error status report to whoever sent the answer. Where the payment is still reserved, TIPS also ends it, lifting the reservation, and sends the originator side a status report with an error code; for any refusal Table 22 (step 14e) leaves it Failed, but for a late yes the worked example in UDFS 2.2.1.2.6 leaves it Expired, and the UDFS does not say which governs [Unverified which governs]. Where nothing is reserved any more, only the answer is refused.",
+  "money_moves": false,
+  "outcome": "Nothing settles, even when the answer was a yes, and the payer's reserved funds become free again. The beneficiary side learns from TIPS's error report that its answer did not take effect; the originator side learns that the payment failed or expired.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "target-tips:role.beneficiary-side"
+    },
+    {
+      "type": "decided_by",
+      "to": "target-tips:role.responsible-central-bank"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.finality-settles-only-on-the-beneficiary-sides-yes"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.hours-the-time-out-clock"
+    },
+    {
+      "type": "governed_by",
+      "to": "target-tips:rule.messages-how-a-rejection-is-reported"
+    },
+    {
+      "type": "follows",
+      "to": "target-tips:exc.timeout-expiry",
+      "condition": "only where the sweep expired the payment before the answer reached TIPS"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 2.2.1, Table 22 steps 12p to 15e and 12n to 15e; section 2.2.1.1; sections 2.2.1.2.6 (beneficiary side timeout) and 2.2.1.2.7; section 4.1, checks 000001, 000009, 010002 and 010007"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 17(2); Part V Article 6(3)(b)"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:exc.negative-beneficiary-reply"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:exc.reject-for-time-out"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 2.2.1, Table 22 (steps 13p and 13n list the checks run on a beneficiary answer; 13e, 14e and 15e give the error to the answer's sender, the release of a still-reserved payment with status Failed, and the report to the originator side); section 2.2.1.1 (an answer for a payment the sweep has already handled finds no reserved payment and gets an error); section 2.2.1.2.6 (an answer past the time-out leaves the payment Expired and both sides informed) and 2.2.1.2.7 (late answer refused after the sweep); section 4.1, checks 000001, 000009, 010002 and 010007, which name the codes. Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part I Article 17(2) (the central bank rejects and informs) and Part V Article 6(3)(b) (rejection on an untimely response lifts the reservation). All read 2026-10-10. Grouped by cause in Orca's order, not in the order of the flow table. decided_by names the central bank because the Guideline makes it the rejecting party; the platform applies the checks automatically.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the flow; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The UDFS edition read describes release R2026.NOV; the R2026.JUN edition in production on that date was not read, so whether this flow differs there is [Unverified].",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Section 2.2.1 Table 22 steps 13p and 13n support the four causes of refusal (access right, sender not registered for the beneficiary BIC, no reserved payment found, and the time check applied to a positive answer only); step 13e supports the error report to the sender of the answer; steps 14e and 15e support release of a still reserved payment, the Failed status and the report with an error code to the originator side, and 14e also covers a block placed meanwhile. Section 2.2.1.1 supports an answer to an already swept payment finding nothing reserved. The worked example in section 2.2.1.2.6 supports the late positive answer ending as Expired with both sides told, against Failed in the step text, so the open point on which governs is accurate. Section 4.1 checks 000001, 000009, 010002 and 010007 give the codes."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-18",
+        "checked_by": "Validator TIPS-V4 (Sonnet 5.5)",
+        "notes": "Part I Article 17(2) supports the central bank rejecting an order that fails the acceptance conditions and informing the participant, the reason the central bank is named as deciding role; Part V Article 6(3)(b) supports rejection and release of the reservation when the payee rejects or no timely response arrives."
+      }
+    ]
+  }
+}

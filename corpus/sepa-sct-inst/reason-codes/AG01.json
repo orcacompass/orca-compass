@@ -1,0 +1,91 @@
+{
+  "uid": "sepa-sct-inst:AG01",
+  "id": "AG01",
+  "rail": "sepa-sct-inst",
+  "class": "ReasonCode",
+  "name": "Credit transfer forbidden on this account",
+  "group": "account",
+  "summary": "SCT Inst transactions cannot be booked to this type of account.",
+  "triggers": [
+    "The Beneficiary gave details of an account type that cannot take SCT Inst credits"
+  ],
+  "actions": [
+    "Originator: agree another payment instrument with the Beneficiary",
+    "Originator PSP: where the Originator agreed to this in advance, and subject to law, send the payment again as an SCT (the guidance cites Article 5a(1), introduced into the SEPA Regulation by Regulation (EU) 2024/886)"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not send the same SCT Inst to this account again. The guidance suggests another instrument, or an SCT fallback where the Originator agreed to it beforehand and law allows (EPC059-18 v7.0 section 3, AG01 and footnote 2)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT Inst"
+  },
+  "caveat": "The guidance footnote recalls that the Instant Payments Regulation requires PSPs that offer euro credit transfers to offer instant ones, and to make every account reachable by SCT also reachable by SCT Inst, from dates that vary by PSP type and Member State. That duty comes from law, not the rulebook. AG01 should therefore be rare on payment accounts reachable for SCT at PSPs already subject to that duty [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct-inst:exc.reject-negative-confirmation"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct-inst:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct-inst:rule.reject-by-the-beneficiary-psp-inside-the-execution-time",
+      "evidence": [
+        {
+          "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+          "section": "sections 4.2.3 and 4.3.2.1"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AC06"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:AG02"
+    }
+  ],
+  "basis": {
+    "sources": "EPC059-18 v7.0 section 3, entry for AG01 and footnote 2; EPC004-16 2025 v1.1 sections 4.3.2.1 (CT-01.05R, CT-01.06R), 4.2.3 B and C (5-second target, 7-second time-out) and 4.6.1 AT-R002 and AT-R004 (who may reject, reject reasons); EPC004-16 2025 v1.1 section 2.6 (reachability).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC004-16 2025 v1.1 was issued and took effect on 2025-10-05 (03:30 CET); v1.1 changed only the unstructured address cut-off, to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. The next SCT Inst rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC059-18 v7.1; EPC004-16 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the reject is Beneficiary-PSP-only ('Credit transfer forbidden on this type of account', AT-R004) and the Instant Payments Regulation reachability duty in the guidance's own footnote. Does not state how often AG01 occurs in practice."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 3, entry for AG01 and footnote 2, in version 7.1 of 30 September 2026, supports the record in its order: the transaction-forbidden code is a reject for an account type that cannot take SCT Inst credits, the cause is the Beneficiary giving such an account, the actions are another instrument or, subject to law and prior agreement, re-initiation as an SCT, and the footnote cites Article 5a(1) of Regulation 2024/886 and the reachability duty with dates varying by PSP type and Member State. The rarity remark in the caveat is marked as the record inference."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 1.2 of 30 September 2026. Section 4.6.1 AT-R004 lists a credit-transfer-forbidden reason for the Beneficiary PSP only, supporting the Beneficiary PSP as sender; section 2.6 and the Annex IV change entry for it show reachability is framed by the amended SEPA Regulation, supporting the caveat that the duty comes from law; 4.2.3 B and C and 4.3.2.1 support the 5-second, 7-second and reject-timing context."
+      }
+    ]
+  }
+}

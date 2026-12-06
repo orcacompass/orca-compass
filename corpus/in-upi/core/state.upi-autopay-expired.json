@@ -1,0 +1,44 @@
+{
+  "uid": "in-upi:state.upi-autopay-expired",
+  "id": "state.upi-autopay-expired",
+  "rail": "in-upi",
+  "class": "LifecycleState",
+  "name": "UPI AutoPay mandate: expired",
+  "summary": "The mandate's validity period has come to an end, so the circular's glossary deems it expired and invalid; that no debit can then be taken, and that it cannot be renewed, are [Inference]. Nobody has to act for this to happen: the end date set at registration, or changed later by the customer, does it, and no AutoPay mandate can run for more than 30 years. NPCI's list of operations the customer must be told about does not include expiry for AutoPay, so the customer may not hear about it.",
+  "terminal": true,
+  "money_moved": "no",
+  "visible_as": null,
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "in-upi:rule.upi-autopay-validity-and-expiry"
+    },
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.npci-upi-consolidated-circular-2026",
+      "section": "sections 14.3, 14.5 and 14.16; Annexure A, Mandate Validity Period"
+    }
+  ],
+  "basis": {
+    "sources": "NPCI/UPI/CC/01 version 1.0 of 18 September 2026, sections 14.3, 14.5 and 14.16 and the Annexure A definition of Mandate Validity Period, read 2026-09-24. The glossary uses the word expired for a mandate past its validity period, but as a description, not as a status value any message or screen carries, so visible_as is null. That an expired mandate cannot come back, which makes the state terminal, is [Inference] from the glossary's calling it invalid; the circular describes no renewal. That the customer may not be told is read from the absence of expiry in section 14.3.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-24 from NPCI's UPI Consolidated Circular version 1.0, read from a copy the maintainer saved from npci.org.in on 2026-09-23 because a plain automated request to its website answered HTTP 403 on 2026-09-20 and 2026-10-04 (an observation about Orca's access). The date is the circular's issue date. The circular consolidates Operating Circulars issued up to 31 July 2026 and says it changes none of their effective dates; those circulars were not read, so the state may have existed earlier.",
+    "source_edition": "NPCI/UPI/CC/01, UPI Consolidated Circular version 1.0, issued 18 September 2026; copy saved 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-V34-sonnet-2026-10-18",
+        "notes": "Read from the saved copy dated 2026-09-23. Supports every claim of the state: section 14.5 requires a validity period on each mandate, caps it at 30 years and lets the customer edit the end date at registration; section 14.16 lets the customer change it later through the remitter bank; the Annexure A glossary treats a mandate past its validity period as expired and invalid; section 14.3 lists the AutoPay events that trigger a customer notice and expiry is not among them. The circular describes no status value, renewal or reinstatement, matching the record's marked inferences and null visible_as."
+      }
+    ]
+  }
+}

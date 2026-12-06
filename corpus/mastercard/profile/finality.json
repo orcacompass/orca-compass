@@ -1,0 +1,75 @@
+{
+  "uid": "mastercard:finality",
+  "id": "finality",
+  "rail": "mastercard",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is a Mastercard card payment final, and what can still undo it?",
+  "statement": "There is no single point of finality. Mastercard Rules 3.3 item 2 makes each customer responsible for accepting and paying for the transactions other customers present on the cards it issued, so a transaction that reaches the issuer through clearing is the issuer's to pay. The sections read do not say that the approval itself is the moment the issuer becomes bound, and none says that an approval moves no money; the Chargebacks Made Simple Guide places authorization and clearing as separate stages, so an approval is probably only a message and not a transfer [Inference]. For a Mastercard POS transaction an approval also carries a time-limited chargeback protection period for authorization-related disputes, and once that period ends the approved amount is treated as zero. After clearing and settlement the issuer can still charge the transaction back where the Chargeback Guide gives it a right, and the case can go on through second presentment, pre-arbitration and arbitration to a ruling by Mastercard. Under Mastercard Rules 2.1, a resolution by Mastercard of a dispute between customers is final. The Chargebacks Made Simple Guide, which Mastercard addresses to customers (issuers, acquirers and processors), nonetheless describes a written request, open to the customer found financially responsible, asking Mastercard to reconsider a ruling; Mastercard must receive it within 45 calendar days of the ruling.",
+  "rules": [
+    "mastercard:rule.finality-the-issuer-must-pay",
+    "mastercard:rule.finality-an-approval-lapses",
+    "mastercard:rule.finality-chargeback-after-settlement",
+    "mastercard:rule.finality-mastercard-decides-and-its-decision-stands",
+    "mastercard:rule.finality-time-limits-for-chargebacks-are-not-public-to"
+  ],
+  "exceptions": [
+    "Europe Region: the authorization-related protection period for a preauthorization of a Maestro POS, ATM or manual cash transaction is 7 calendar days, not 30 (Transaction Processing Rules, Europe Region rule 2.8, p. 92).",
+    "Maestro POS preauthorization: void if the issuer does not receive the completion within 20 minutes, with stated exceptions (Transaction Processing Rules rule 2.5.2 item 3, p. 51).",
+    "EEA, UK and Gibraltar: many processing rules name the registered switch the customer chooses instead of Mastercard's Interchange System, so the messages that carry an approval, reversal or clearing may be that switch's (Transaction Processing Rules, Europe Region rules 2.7.1, 2.11 and 2.13, pp. 92 to 95)."
+  ],
+  "applies_to": "Mastercard, Maestro and Cirrus transactions in all Mastercard regions, with the regional variations listed",
+  "caveat": "Do not tell a user a card payment is final at approval or at settlement. A chargeback can follow where the Chargeback Guide grants a right, and Orca does not hold those rights or their time limits.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "mastercard:return"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "Mastercard Rules (2 June 2026) rules 2.1 and 3.3; Transaction Processing Rules (9 June 2026) rules 2.5.2, 2.8, 2.13.1 and Europe Region 2.7.1, 2.8, 2.11, 2.13; Chargebacks Made Simple Guide (July 2025) sections 1.2, 3.1, 4, 5.1, 5.4, 5.6, 6.6. All read from copies downloaded from Mastercard's public rules page on 2026-09-19. Nothing is quoted. Medium: the Chargeback Guide, which governs what happens after settlement, is not public to Orca.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Before the current editions; start not stated in them",
+    "effective_to": null,
+    "effective_note": "Rules as stated in the Mastercard Rules of 2 June 2026, the Transaction Processing Rules of 9 June 2026, the Security Rules and Procedures Merchant Edition of 4 August 2026, the Quick Reference Booklet of 2 June 2026 and the Chargebacks Made Simple Guide of July 2025, as downloaded from Mastercard's public rules page on 2026-09-19. New editions drop past effective dates, so when a rule began is often not shown. Mastercard reissues its manuals on no fixed calendar and announces changes on Mastercard Connect first [Inference]. From 2026-10-23 an issuer must be ready to use the Transaction Link Identifier in a disputed merchant-initiated transaction to tie it to the earlier transaction when deciding chargeback liability (Transaction Processing Rules rule 2.18).",
+    "source_edition": "Mastercard Rules, 2 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/mastercard-rules.pdf); Transaction Processing Rules, 9 June 2026 edition (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/transaction-processing-rules.pdf); Chargebacks Made Simple Guide, July 2025 (https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/chargebacks-made-simple-guide.pdf)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "mastercard:src.mastercard-rules-2026-06-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rule 3.3 item 2 supports each customer having to accept and pay for transactions presented on cards it issued, which is how the issuer ends up paying; rule 2.1 supports the finality of Mastercard's resolution of a dispute between customers. Neither makes the approval itself the point of commitment, which the record keeps as a marked inference."
+      },
+      {
+        "source": "mastercard:src.transaction-processing-rules-2026-06-09",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Rule 2.8 supports the authorization-related chargeback protection period on Mastercard POS transactions and the approved amount counting as zero once it ends; Europe Region rule 2.8 supports the seven day period for Maestro POS, ATM and manual cash preauthorizations; rule 2.5.2 item 3 supports the 20 minute Maestro preauthorization exception; Europe Region rules 2.7.1, 2.11 and 2.13 support the registered switch exception; rule 2.18 supports the 2026-10-23 Transaction Link Identifier duty in the currency note. The statement gives no period lengths, and the exceptions do not list the India domestic and Costa Rica variations to rule 2.8."
+      },
+      {
+        "source": "mastercard:src.chargebacks-made-simple-guide-2025-07",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Sections 2.1 and 2.2 support authorization and clearing being separate stages; sections 3.1 and 5.1 to 5.4 support issuer-only initiation and the path from second presentment through pre-arbitration and arbitration to a Mastercard ruling; section 5.6 supports the written reconsideration request open to the customer found financially responsible, received within 45 calendar days of the ruling; sections 1.1 and 1.3 support the guide being addressed to customers. The guide does not cover settlement, so the after-settlement timing in the chargeback sentence rests on a chargeback following clearing."
+      }
+    ]
+  }
+}

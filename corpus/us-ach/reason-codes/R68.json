@@ -1,0 +1,97 @@
+{
+  "uid": "us-ach:R68",
+  "id": "R68",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Untimely return",
+  "group": "administrative",
+  "summary": "The ODFI dishonors a return that arrived after the window the rules give for its return reason.",
+  "triggers": [
+    "A return for a 2 banking day reason arrived after that window",
+    "A late corporate return was sent as if it were timely, without the ODFI's agreement that R31 needs"
+  ],
+  "actions": [
+    "As the RDFI, check the settlement date of the original entry against the window of the code you used",
+    "Contest with R73 if the original return was in fact on time"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "A dishonor is the ODFI's answer to a return, not a failed payment to resend. The RDFI's next step, if it disagrees or can fix the return, is a contested dishonored return within 2 banking days."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [
+      "us-ach:txn.iat"
+    ],
+    "text": "every SEC code except IAT"
+  },
+  "caveat": "Bank of North Dakota's overview says a return may be dishonored for lateness where the lateness caused the ODFI or Originator a loss; the other guides read do not mention that condition. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.dishonored-return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-window-5-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-codes-exclude-iat"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R73"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R31"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Commerce Bank code table (2022), Jefferson Bank Obligations of Originators (March 2022) and Bank of North Dakota ACH overview (2024), read 2026-09-19. Nacha Operating Rules, dishonored return provisions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the dishonored-return and contested-dishonored-return sections and the R68, R73, R29 and R31 rows. Supports the ODFI as the party using R68, the meaning (a return outside the rulebook's time frame), the 2 banking day reason and the late corporate return cases in the triggers, the every-entry-except-IAT scope, the 5 banking day dishonor deadline, the 2 banking day contest deadline, and R73 as the RDFI's answer when the original return was timely. Does not mention the lateness-caused-a-loss condition."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the R68 row. Supports the meaning (a return outside the time frame the rules set), consumer or non-consumer scope, and the 5 banking day dishonor deadline from the settlement date of the return. Does not mention a loss condition."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the Dishonored Returns, Contested Dishonored Returns and dishonored-return code list. Supports the ODFI as the dishonoring party, untimely return as a ground, the meaning (return outside the rulebook time frame), the 5 banking day dishonor deadline, the RDFI's 2 banking day response window, and R73 as the code an RDFI uses to contest an R68 dishonor. Does not mention a loss condition."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the dishonored and contested return code lists. Supports R68 as an ODFI dishonor code, the 5 banking day dishonor limit, the 2 banking day contest limit, R73 among the contest codes, and the extra condition that the return be inaccurate or that its lateness have caused the ODFI or originator a loss, which the other guides omit."
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "uid": "ar-transferencias:mandate.debin-programado-adhesion",
+  "id": "mandate.debin-programado-adhesion",
+  "rail": "ar-transferencias",
+  "class": "Mandate",
+  "name": "Adhesion to a DEBIN programado payment plan",
+  "summary": "The authorisation behind DEBIN programado. It covers one plan of instalments with one payee; once given, each instalment is debited without fresh approval. Unlike ordinary recurrent DEBIN it can be requested only through the payee, never at the payer's own provider. It ends by itself after the last instalment, and payer or payee may cancel the plan at any time. Only the plan's first payment can be disowned, within 30 days.",
+  "form": "Requested through the payee, one adhesion per payment plan, naming the payer and the CBU, CVU or alias to be debited. Before the first instalment is processed the payer's own provider must obtain the payer's express authorisation confirming the plan's details, shown with a prominent notice whose wording the rules prescribe.",
+  "scope": [
+    "one payment plan with one payee",
+    "a set number of instalments of a set amount, both fixed in advance",
+    "not for anything tied to a loan, and not for payees whose business is lotteries, casinos or other gambling"
+  ],
+  "constraints": {
+    "recurrence": {
+      "max_occurrences": null,
+      "text": "A set number of fixed instalments fixed in advance (DEBIN TO 1.1.2, 3.1.1); the number differs by plan, so none is typed, and no provision read states the period as a rule [Inference: the notice DEBIN TO 2.7 prescribes speaks of monthly debits]."
+    }
+  },
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "ar-transferencias:role.cliente-receptor"
+    },
+    {
+      "type": "given_to",
+      "to": "ar-transferencias:role.cliente-ordenante",
+      "note": "In DEBIN the cliente ordenante is the payee requesting the debit (DEBIN TO 2.2)."
+    },
+    {
+      "type": "authorises",
+      "to": "ar-transferencias:txn.debin-programado"
+    },
+    {
+      "type": "derived_from",
+      "to": "ar-transferencias:mandate.debin-recurrente-adhesion",
+      "note": "DEBIN TO 1.1.2 makes DEBIN programado a variant of recurrent DEBIN."
+    },
+    {
+      "type": "disputed_via",
+      "to": "ar-transferencias:exc.desconocimiento-debin-recurrente",
+      "note": "For DEBIN programado the disown right covers the first payment only (DEBIN TO 2.6)."
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.bcra-to-debito-inmediato",
+      "section": "1.1.2, 1.1.3, 2.6, 2.7, 3.1.1, 3.1.2"
+    }
+  ],
+  "basis": {
+    "sources": "DEBIN TO 1.1.2, 1.1.3, 2.6, 2.7, 3.1.1 and 3.1.2; read in Spanish on 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-09-09",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form for ar-transferencias batch 1, from the documents named in basis, read in Spanish and restated in Orca's own words. The date is the in-force date (vigencia) printed on the newest sheet cited; a sheet carries the date its current wording took effect, so a provision may be older than it.",
+    "source_edition": "Texto ordenado Sistema Nacional de Pagos - Debito inmediato, al 08/09/2025, last communication incorporated A 8321, with erratum C 102082; sheets in force 31/12/2024 (A 8172) or 09/09/2025 (A 8321); PDF of 22 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ar-transferencias:src.bcra-to-debito-inmediato",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ar-transferencias batch 1)",
+        "notes": "DEBIN texto ordenado 1.1.2, 1.1.3, 2.6, 2.7, 3.1.1 and 3.1.2 support one adhesion per payment plan requested only through the payee, the payer's express authorisation with a prominent prescribed notice before the first instalment, ending after the last instalment, either party cancelling at any time, the loan and gambling bans, and only the first payment being disownable within 30 days. The monthly period is marked in the record as an inference, which holds: only the notice wording in 2.7 mentions a monthly period. The record holds none of the wording."
+      }
+    ]
+  }
+}

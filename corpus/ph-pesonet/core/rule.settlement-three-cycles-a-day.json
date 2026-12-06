@@ -1,0 +1,62 @@
+{
+  "uid": "ph-pesonet:rule.settlement-three-cycles-a-day",
+  "id": "rule.settlement-three-cycles-a-day",
+  "rail": "ph-pesonet",
+  "class": "Rule",
+  "name": "Three cycles a day",
+  "statement": "PESONet settles three times each banking day, at 10:00, 13:00 and 16:00 [Inference: neither source names a time zone; the times are read as Philippine local time, UTC+8 all year since the Philippines keeps no daylight saving, which is what the typed Asia/Manila zone records.] The 13:00 cycle was added on 2024-07-08; two cycles ran before it. The first cycle carries what came in after the previous business day's 16:00 cut-off. See ph-pesonet:hours.",
+  "rests_on": "guidance",
+  "facet": "settlement",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "10:00",
+        "13:00",
+        "16:00"
+      ],
+      "timezone": "Asia/Manila",
+      "on": "banking_day",
+      "text": "three settlement cycles on each banking day, at 10:00, 13:00 and 16:00; Philippine time, a zone the sources do not name [Inference]"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.bsp-pesonet-3mbs-faq-2024-08-27",
+      "section": "questions 2 and 3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.ppmi-pesonet-page",
+      "section": "batch cycles"
+    }
+  ],
+  "basis": {
+    "sources": "First split out of ph-pesonet:settlement by the 2026-09 Orca Core migration. Restated by fixer F56 on 2026-10-12 to meet the V30 finding (the typed Asia/Manila zone is stated by no source read), from the BSP PESONet 3MBS FAQ (as of 2024-08-27), questions 2 and 3, and PPMI's PESONet page, each fetched by a plain compressed request and read that day beside the new wording; the sentences are in Orca's own structure and its sources are those its sourced_from links name. Typed parameters were added by the migration; the zone is now marked as Orca's inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-07-08",
+    "effective_to": null,
+    "effective_note": "Split out of ph-pesonet:settlement by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "MORPS updated December 2025; BSP PESONet 3MBS FAQ as of 2024-08-27; BSP ISO 20022 rulebook v1.6",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-pesonet-3mbs-faq-2024-08-27",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, questions 2 and 3. Supports three settlement cycles within a business day at 10:00, 13:00 and 16:00, the 13:00 cycle added on 2024-07-08, two cycles a day before it (morning and end of day), and the first cycle covering transactions after the previous business day's 16:00 cut-off. No time zone is given; the zone clause is the record's marked inference and is not corroborated."
+      },
+      {
+        "source": "ph-pesonet:src.ppmi-pesonet-page",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12. The batch cycles section says there are three settlement windows, and the cut-off table gives 10:00 AM, 1:00 PM and 4:00 PM, matching the record's three cycle times, in PPMI's own wording. It does not give a time zone or the date the midday cycle began."
+      }
+    ]
+  }
+}

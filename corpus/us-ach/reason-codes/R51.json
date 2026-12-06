@@ -1,0 +1,137 @@
+{
+  "uid": "us-ach:R51",
+  "id": "R51",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Item related to RCK entry is ineligible or RCK entry is improper",
+  "group": "check-conversion",
+  "summary": "The payer told their institution that your re-presented check entry (RCK) should never have been sent: the check was not eligible for RCK, required notice was not given, the check was forged or altered, or the entry amount does not match the check. It counts toward Nacha's 0.5 percent unauthorized entry return rate threshold.",
+  "triggers": [
+    "The check did not qualify for RCK, for example because of its type, its amount, or the reason it was first returned [Unverified]",
+    "The payer was not given the required notice that a returned check could be re-presented electronically",
+    "The signature on the check was not genuine, or the check was altered",
+    "The RCK amount was keyed wrong or does not match the face of the check"
+  ],
+  "actions": [
+    "Treat R51 as an unauthorized return. It feeds the 0.5 percent unauthorized entry return rate threshold, as R10 and R29 do, so track it with them",
+    "Pull the check image and your notice record. Your defense is proof that the item was eligible, the notice was given before the check was accepted, and the amount matches",
+    "If the check was forged or altered, stop collection from this payer and handle it as fraud",
+    "If notice or eligibility failed, fix your RCK screening and point of acceptance signage before re-presenting any more items [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the RCK entry. An item the payer has declared ineligible or improper cannot be re-presented electronically; collect through other means if a valid debt remains."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "consumer",
+    "transaction_types": [
+      "us-ach:txn.rck"
+    ],
+    "excludes": [],
+    "text": "RCK debit to a consumer account (CBS Bank lists R51 as consumer)"
+  },
+  "caveat": "R51 is the only check-conversion code in the unauthorized rate. Its sibling codes R52 and R53 use the same extended window but do not count toward it. R51 bundles several distinct failures under one code; no source read says whether the return identifies which one occurred, so ask your ODFI [Inference]. Nacha's overall return rate level covers debit entries excluding RCK entries, so an R51 on an RCK entry is outside it.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.written-statement-of-unauthorized-debit",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.unauthorized-return-rate-threshold"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.rck"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R52"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R53"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R50"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R10"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R29"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha, How to Calculate Unauthorized Return Rate (https://www.nacha.org/system/files/2024-01/Calculate_Unauthorized_Return_Rate.pdf), for R51 in the unauthorized code list and the 0.5% level. FedACH sample ACH Return Reason Report (https://www.frbservices.org/binaries/content/assets/crsocms/financial-services/ach/return-reason-report.xlsx), which groups R51 with the unauthorized codes. Nacha, Differentiating Unauthorized Return Reasons (https://www.nacha.org/rules/differentiating-unauthorized-return-reasons), for R51 continuing to apply to improper RCK entries after 2020. BMO ACH Return Reason Codes guide, May 2025 (secondary), for R51 as an RCK-only extended return. Window and WSUD requirement from general knowledge; Nacha Operating Rules, RCK rules and WSUD requirements (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2015-09-18",
+    "effective_to": null,
+    "effective_note": "Unauthorized return rate reduced to 0.5% effective 2015-09-18. Code definition is long-standing. Date R51 joined the unauthorized code list not confirmed.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 4 RCK table R51 row supports the ineligible or improper RCK meaning with its listed grounds (notice, signature, alteration, amount), consumer scope, the 60 calendar day window and the written statement requirement. Page 1 key defines the window."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "RCK table R51 row supports the ineligible or improper RCK meaning, consumer scope and the 60 calendar day window."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports R51 being one of the codes in the unauthorized entry return rate, the move from 1.0 to 0.5 percent effective 2015-09-18, and RCK entries being left out of the 15 percent overall level. Does not state when R51 joined the list."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-network-risk-and-enforcement-topics",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the code set counted in the unauthorized return rate threshold, which includes R51 and leaves out R52 and R53, and the threshold being 0.5 percent."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 4 R51 row supports the ineligible item, missing notice, signature, alteration and amount grounds, RCK-only use and extended return treatment."
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "uid": "ch-sic-ip:decision-points",
+  "id": "decision-points",
+  "rail": "ch-sic-ip",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Where in a SIC instant payment does a bank or a person decide the outcome, rather than the system?",
+  "statement": "The decisive judgement in SIC IP belongs to the receiving bank, twice: within seconds it accepts or refuses each incoming payment, and after settlement it decides whether to honour a return request. The sending bank's decisions come earlier: whether to offer instant payments at all, what limits to set, and whether to fall back to an ordinary payment. A bank's customer chooses instant over the ordinary RTGS route when its bank offers it, and after settlement the receiving bank may turn down a return request by citing its own customer's decision or silence, so the customer who holds the money can also steer the outcome through that bank.",
+  "rules": [
+    "ch-sic-ip:rule.decision-points-accept-or-refuse-in-seconds",
+    "ch-sic-ip:rule.decision-points-answering-a-return-request",
+    "ch-sic-ip:rule.decision-points-returning-unasked",
+    "ch-sic-ip:rule.decision-points-per-payment-ceilings-and-debit-stops",
+    "ch-sic-ip:rule.decision-points-offer-and-fallback"
+  ],
+  "exceptions": [
+    "Settlement is automatic once the receiving bank says yes and cover exists; time-outs and failed settlement cancel payments without anyone deciding (IP Status Report (pacs.002) v2.3, section 3.1.6).",
+    "The sending bank has no in-flight decision: there is no message to cancel an instant payment once submitted (SIX Interbank Clearing, Implementation Guidelines Base Document v2.5, valid from 21 November 2025, sections 2.5.2 and 2.6). [Inference from the message set]",
+    "Retail participants have no choice about being able to receive instant payments from November 2026, unless they deselect retail payments in RTGS altogether (SNB Instruction sheet on admission to the SIC system and sight deposit accounts, 17 November 2023 updated 27 February 2025, section 2.1 and footnote 2).",
+    "This list is Orca's reading of where the public texts leave the outcome to a bank or a customer; neither SIX nor the SNB publishes such a list."
+  ],
+  "applies_to": "points before and after a Swiss franc instant payment in the SIC IP service where a participant, its customer or the SNB decides the outcome rather than the system",
+  "caveat": "The receiving bank holds the key decisions on both sides of settlement. That is the opposite of the RTGS service, where the sender controls the payment until it settles.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:return"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "SIX Interbank Clearing Implementation Guidelines release 5.2 (in force from 21 November 2025): SIC IP Service IP Status Report (pacs.002) v2.3 sections 3.1.3, 3.1.4 and 3.1.6; IP Return Request Rejection (camt.029) v2.3, including the reason code list in its technical specifications (customer decision, no answer from customer); IP Returns (pacs.004) v2.3; IP Limit Management (camt.011) v2.1; Individual IP Debit Stop (acmt.015) v1.1; Base Document v2.5 sections 2.5.2 and 2.6. SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapters 2 and 6 and Disclosure Report principle 7. SNB instruction sheet on admission, section 2.1. SIX Swiss Payment Standards Business Rules v3.3, section 2.1.3. The reading of these provisions as decision points is Orca's.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when the release 5.2 guidelines cited took effect; the provisions carry over into release 5.3 on 2026-11-13. The facet caps at medium confidence because the reading of provisions as decision points is Orca's.",
+    "source_edition": "SIX SIC IP Implementation Guidelines release 5.2; SNB Report on the SIC System and Disclosure Report 2025 (May 2026); SNB instruction sheet on admission (2023-11-17, updated 2025-02-27); SPS Business Rules v3.3",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the release 5.2 module documents on 2026-10-21. pacs.002 v2.3 sections 3.1.3 and 3.1.4 and Table 3 confirm that the instructed participant answers each customer payment with a positive or a negative feedback, and that a negative one must carry a code from a closed list that includes a regulatory reason and two unspecified-reason codes, one customer-generated and one agent-generated. Section 3.1.6 and the cancellation code list in section 4.3 show the service cancelling without any participant decision on a hard time-out (TM01) or failed settlement (ED05). camt.029 v2.3 technical specifications list the permitted rejection reasons, among them customer decision (CUST) and no answer from customer (NOAS), the service verifying the value, which supports the receiving bank's refusal resting on its customer. pacs.004 v2.3 change history entry 2.2 and the return reason element support returns without a prior request, FOCR marking the positive answer to a request. camt.011 v2.1 section 3.3.1 confirms separate per-payment defence limits for incoming and outgoing payments, zero rejecting all, and acmt.015 v1.1 chapter 2 the individual debit stop on the participant's own IP settlement account. Base Document v2.5 sections 2.5.2 and 2.6 list the IP module documents and message versions, and no cancellation message (camt.008) is listed for SIC IP, which supports the inference that a sender has no cancel message; this is the reader's inference, as the record says. Release 5.3 (read the same day) leaves camt.029, camt.011 and acmt.015 content unchanged and pacs.004 v2.4 changes only address rules, consistent with the carry-over statement."
+      },
+      {
+        "source": "ch-sic-ip:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the 2025 report on 2026-10-21. Chapter 2 (Services in SIC system) says a bank customer may choose between the IP and RTGS routes provided the bank offers instant payments, which supports the record's offer and customer-choice points. Chapter 6 (IP service) and its footnote 15 support the receiving bank's positive or negative answer, the cancellation on a negative answer, an invalid account as one example of a reason, and the in-principle ten-second target behind within seconds. Disclosure Report principle 7 supports the CHF 20,000 per-payment limit with higher limits agreed bilaterally between participants, and the passage on cover supports cancellation rather than queueing for IP. The report's wait-file passage for RTGS supports the caveat's contrast with the RTGS service. The report does not itself list decision points; that reading is the record's, as its last exception says."
+      },
+      {
+        "source": "ch-sic-ip:src.sps-business-rules-v3-3",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read version 3.3 (20 February 2026, valid from 14 November 2026) on 2026-10-21. Section 2.1.3 says a financial institution may take instant payment orders as part of its customer offering, and may also offer to run an order that fails as instant as a normal payment (local instrument ITP). Both are therefore the institution's choice, which supports the offer and fallback point. This edition is not yet in force on the record's effective date; the edition in force from 22 November 2025 was read separately and carries the same section text."
+      },
+      {
+        "source": "ch-sic-ip:src.six-swiss-payment-standards-business-rules-v3-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read version 3.2 (24 February 2025, valid from 22 November 2025) on 2026-10-21; this is the edition in force on the record's effective date. Section 2.1.3 carries the same two points as version 3.3: instant orders are taken as part of an institution's customer offering, and an institution may offer to run an order rejected as instant as a normal payment (local instrument ITP). Supports the offer and fallback point as the sending bank's choice."
+      },
+      {
+        "source": "ch-sic-ip:src.snb-instruction-sheet-sic-admission-2025-02-27",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the updated sheet on 2026-10-21. Section 2.1 and its footnote 2 oblige a participant that settles retail payments in the RTGS service to be able to receive IP payments by November 2026 at the latest. That supports the record's line that such participants have no choice about receiving. The words about deselecting retail payments in RTGS altogether are a logical consequence of the condition in the sheet and not stated by it; the record could mark them as the reader's inference."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read version 2.5 (28 February 2025, valid from 21 November 2025) on 2026-10-21. Section 2.5.2 lists the module documents for IP participants and section 2.6 the message versions per service; no cancellation message of the RTGS kind (camt.008) is listed for the IP service. That is consistent with the record's exception that a sender has no in-flight cancel, which the record already marks as an inference from the message set."
+      }
+    ]
+  }
+}

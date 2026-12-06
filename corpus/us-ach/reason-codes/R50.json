@@ -1,0 +1,102 @@
+{
+  "uid": "us-ach:R50",
+  "id": "R50",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "State law affecting RCK acceptance",
+  "group": "check-conversion",
+  "summary": "The receiving institution is in a state whose law does not support electronic re-presentment of a returned check, so it cannot accept your re-presented check entry (RCK).",
+  "triggers": [
+    "An RCK entry was sent to an institution located in a state that has not adopted the revised version of UCC Article 4, or that otherwise restricts RCK [Unverified]",
+    "The routing number on the RCK entry points to a different institution or location than the one the check was drawn on [Inference]"
+  ],
+  "actions": [
+    "Confirm the routing number on the RCK entry matches the paying institution on the original check",
+    "If it does, stop re-presenting electronically to that institution and collect the returned check through paper or image re-presentment or another collection method",
+    "Keep a list of institutions that have returned R50 so your RCK process skips them"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend the RCK entry to the same institution. The state law barrier does not change between presentments. A corrected entry to the right institution is a separate question."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "consumer",
+    "transaction_types": [
+      "us-ach:txn.rck"
+    ],
+    "excludes": [],
+    "text": "RCK debit to a consumer account (CBS Bank lists R50 as consumer)"
+  },
+  "caveat": "Public bank guides differ on a timeframe for R50: CBS Bank and Commerce Bank give 2 banking days, while BMO and Modern Treasury show none. No source read says how often R50 arrives. Nacha's overall return rate level covers debit entries excluding RCK entries, so an R50 on an RCK entry is outside it. Whether any state still lacks the law that RCK depends on is not confirmed here. [Unverified] RCK entries re-present paper checks that were returned for insufficient or uncollected funds, so the underlying debt is a check, not an ACH authorization.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-2-banking-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ],
+      "note": "[Unverified] Carried from the code record, which marks this window as not confirmed."
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.rck"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted mostly from general knowledge. Nacha Operating Rules, RCK rules and return reason code definitions (not consulted). BMO ACH Return Reason Codes guide, May 2025 (secondary), for the state law basis. FedACH sample ACH Return Reason Report (https://www.frbservices.org/binaries/content/assets/crsocms/financial-services/ach/return-reason-report.xlsx), which lists R50 as a column. Nacha, How to calculate administrative or overall return rate levels (https://www.nacha.org/system/files/2024-01/Calculate_Admin_or_Overall_Return_Rate.pdf), for the overall rate definition.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 4 RCK table R50 row supports the state-law basis for refusing RCK acceptance, consumer account scope, and a 2 banking day window. Page 1 key supports the window meaning."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "RCK return codes table R50 row supports the state-law basis with a second ground about canceled checks returned with statements, consumer scope, and a 2 banking day timeframe, matching the other bank guide on the point the caveat reports."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page 4 R50 row supports the state-law basis and shows no return timeframe, as the caveat reports."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the caveat that the 15 percent overall return rate level covers debit entries excluding RCK entries, so an R50 on an RCK entry sits outside it."
+      },
+      {
+        "source": "us-ach:src.modern-treasury-ach-return-code-reference",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the caveat that this reference shows no timeframe for R50, and describes the code as a state-law effect on RCK acceptance."
+      }
+    ]
+  }
+}

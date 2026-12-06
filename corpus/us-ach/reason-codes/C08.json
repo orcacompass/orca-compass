@@ -1,0 +1,105 @@
+{
+  "uid": "us-ach:C08",
+  "id": "C08",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Incorrect foreign receiving DFI identification",
+  "group": "account",
+  "summary": "On an international entry, the identifier of the foreign receiving bank is wrong; the NOC carries the right one.",
+  "triggers": [
+    "The foreign bank identifier on an IAT entry was wrong or out of date"
+  ],
+  "actions": [
+    "Replace the foreign receiving bank identifier with the value in the corrected data",
+    "Update the stored data before the next entry, within the time the linked Rule gives"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Nothing to retry: the entry was handled and no money came back. Do not resend it. Send later entries to this account with the corrected data."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "us-ach:txn.iat"
+    ],
+    "excludes": [],
+    "text": "IAT only"
+  },
+  "caveat": "The sources disagree on how long the corrected value is: CBS Bank and Jefferson Bank give the first 11 positions, Commerce Bank the first 34. BMO labels the code for CBR and PBR. IAT handling otherwise belongs to the IAT records.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.notification-of-change"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-window-2-banking-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-originator-applies-the-change"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-rdfi-warrants-the-corrected-data"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.noc-corrected-data-layout"
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.cor",
+      "note": "The code travels in a COR entry."
+    },
+    {
+      "type": "applies_to",
+      "to": "us-ach:txn.iat"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), BMO NOC table (May 2025), Commerce Bank code table (2022), Jefferson Bank Obligations of Originators (March 2022) and First Hawaiian Bank NOC codes, read 2026-09-19. Nacha Operating Rules, NOC provisions and change code definitions (not consulted).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Notifications of Change table (C08 row) read. Supports that the code covers an incorrect foreign receiving DFI identification, that it is for IAT entries only, and that the corrected value is in the first 11 positions of the corrected data field. Does not address the longer length another bank gives or the CBR and PBR labelling."
+      },
+      {
+        "source": "us-ach:src.commerce-bank-ach-return-noc-tran-codes-2022-11",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "NOC codes table (C08 row) read. Supports that the code is IAT only and that this bank puts the corrected value in the first 34 positions of the corrected data field, the longer length the caveat contrasts with the 11 positions two other banks give. Does not address the CBR and PBR labelling."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "NOC reason codes section (C08 entry) read. Supports that C08 is for IAT only and that the corrected foreign receiving DFI identification is in the first 11 positions of the corrected data field. Does not address the 34 position figure or the CBR and PBR labelling."
+      },
+      {
+        "source": "us-ach:src.bmo-ach-return-reason-codes-2025-05",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Notification of change table (C08 row, May 2025) read. Supports that this bank labels the code for CBR and PBR entries, the labelling the caveat records. Does not address the IAT scope or the position count."
+      }
+    ]
+  }
+}

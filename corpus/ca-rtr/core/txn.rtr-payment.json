@@ -1,0 +1,67 @@
+{
+  "uid": "ca-rtr:txn.rtr-payment",
+  "id": "txn.rtr-payment",
+  "rail": "ca-rtr",
+  "class": "TransactionType",
+  "name": "RTR payment (pacs.008 credit transfer)",
+  "summary": "The one payment item the RTR Exchange takes for clearing and settlement: an RTR Payment Message, an ISO 20022 FI to FI customer credit transfer (pacs.008) from a sending participant to a receiving participant. It must be in Canadian dollars and no more than $100,000 (the RTR Exchange Value Limit; a sender may set a send limit of its own at or below it), cannot be cancelled once submitted, and settles on its own as a transfer between settlement accounts. Credit push only [Inference: absence; Rule 6 s.1 admits only the credit transfer, and a keyword search of RTR Rules 1 to 15 for debit, pull, collect and request-for-payment wording found nothing that lets a payee's institution pull funds].",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+      "section": "ss.1, 6, 7, 11"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+      "section": "ss.27(a), 30, 41(1)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+      "section": "s.4"
+    }
+  ],
+  "basis": {
+    "sources": "RTR Rule 6 ss.1, 6, 7 and 11, Rule 8 s.4 and By-law No. 10 ss.27(a), 30 and 41(1), read 2026-10-10. Restated in Orca's words. The credit push statement is Orca's reading of Rule 6 s.1 and the rules as a whole, so the record is held at medium; Rule 11 (cross-border portal access for authorised personnel) was opened 2026-10-18 and concerns no payment type, and all fifteen Rules were searched by keyword that day.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "In force 2026-08-24 with Canadian Payments Association By-law No. 10 and RTR Rules 1 to 15. Payments Canada announces the launch for Q4 2026; Orca has not established that any payment has moved on the RTR.",
+    "source_edition": "RTR Rule 6, RTR Exchange, implemented 2026-08-24, amendments list blank (TBD); RTR Rule 8, Clearing, Settlement, Funding and Defunding, implemented 2026-08-24, amendments list blank (TBD); Canadian Payments Association By-law No. 10, RTR (SOR/2026-133), registered 2026-06-18, in force 2026-08-24; Justice Laws text current to 2026-09-21, last amended 2026-08-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-rtr:src.rtr-rule-6-rtr-exchange",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Supports: s.1 pacs.008 as the only acceptable payment item; s.6 Canadian dollars; s.7 $100,000 limit with a lower sender-set limit allowed; s.11 no cancel, revoke or amend after submission. Credit push only is the records marked inference; all fifteen Rules were searched for debit, pull, collect and request-for-payment wording and none lets a payee institution pull funds, and Rule 11 concerns cross-border portal access only."
+      },
+      {
+        "source": "ca-rtr:src.cpa-by-law-10-rtr-sor-2026-133",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Supports s.27(a) payment item class, s.30 irrevocable once sent, s.41(1) each obligation settled by a transfer between settlement accounts."
+      },
+      {
+        "source": "ca-rtr:src.rtr-rule-8-clearing-settlement-funding-and-defunding",
+        "checked_on": "2026-10-18",
+        "checked_by": "RTR-V10 (Sonnet 5.5)",
+        "notes": "Section 4 supports the $100,000 clearing and settlement value limit on the settlement instructions."
+      }
+    ]
+  }
+}

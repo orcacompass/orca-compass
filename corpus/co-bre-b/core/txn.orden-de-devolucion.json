@@ -1,0 +1,45 @@
+{
+  "uid": "co-bre-b:txn.orden-de-devolucion",
+  "id": "txn.orden-de-devolucion",
+  "rail": "co-bre-b",
+  "class": "TransactionType",
+  "name": "Orden de devolución o reversión (a new order sent back to the payer)",
+  "summary": "How money goes back on Bre-B when the payee's side returns it: not by undoing the original order but by a fresh immediate order from the payee's institution to the payer, tied to the original. DSP-465 Anexo 4 describes such an order in three procedures: a return the payer asked for and the payee accepted, where the new order names the transaction being returned; a return the payee starts, where the new order is marked as a return; and a reversión, where the new order is in the payer's favour. For returns after confirmed fraud or a technology failure, Anexo 4 says the payee's product is charged but not whether a new order carries the money back [Unverified]. Numeral 3.3 does not make returns a classification of their own; Orca holds them as one type so the return Rules can point at it [Inference]. A transaction that has been the subject of a return or reversión is marked in the transaction history and cannot be the subject of another. Every route is subject to Anexo 7 numeral 3.2: the procedures are to be implemented on the Bank's specifications, conditions and schedule, and until then participants use their existing procedures. sec_code is null and directions is credit: the return is a push in the opposite direction.",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-465",
+      "section": "numeral 3.3; Anexo 4 numerals 1.4, 2.4, 3.2, 4.2, 5.2 and 6.7; Anexo 7 numeral 3.2"
+    }
+  ],
+  "basis": {
+    "sources": "DSP-465 section 3.3 (the circular calls it a numeral), Anexo 4 numerals 1.4, 2.4, 3.2, 4.2, 5.2 and 6.7, Anexo 7 numeral 3.2; read 2026-10-25. Holding the three procedures' new orders as one type is Orca's grouping.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-03-31",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form. The date is that of the circular sheets cited, all dated 2026-03-31; the in-force clause of the 2026-03-31 issues is not reproduced in the compendia, so the operative date is [Unverified]. The procedure is to be implemented on the technical specifications, conditions and schedule the Banco de la República sets, and until then participants keep using the procedures they already have (DSP-465 Anexo 7 numeral 3.2); the texts read do not say whether that schedule has been set or has arrived [Unverified].",
+    "source_edition": "Compendium of Circular Reglamentaria Externa DSP-465, text of 2026-03-31 (Document OT/PF/MAR/2026/128045) with sheets 18-A5-15 and 18-A5-16 of 2026-08-06 (Document OT/PF/AUG/2026/148649); PDF of 102 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "co-bre-b:src.dsp-465",
+        "checked_on": "2026-10-25",
+        "checked_by": "co-bre-b validator, Claude Sonnet 5.5",
+        "notes": "Numeral 3.3 (Hoja 18-2 to 18-3) supports returns not being an order classification of their own; Anexo 4 numerals 1.4, 2.4, 3.2 and 6.7 (Hojas 18-A4-2 to 18-A4-9) support the new order naming the returned transaction, flagged as a return, and in the payer's favour for a reversal, and the bar on a second return or reversal; numerals 4.2 and 5.2 support the charge on the payee's product without saying how the money returns, as the record marks; Anexo 7 numeral 3.2 (Hoja 18-A7-3) the schedule caveat."
+      }
+    ]
+  }
+}

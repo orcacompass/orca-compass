@@ -1,0 +1,71 @@
+{
+  "uid": "pix:rule.automatico-the-payers-bank-schedules-within-2-hours-or-refuses",
+  "id": "rule.automatico-the-payers-bank-schedules-within-2-hours-or-refuses",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Pix Automatico: the payer's bank schedules within two hours or refuses",
+  "statement": "The payer's bank has two hours from receiving an instruction to schedule the payment it describes, and must refuse to schedule it instead where it does not fit the authorisation: an amount above the payer's maximum or different from a fixed amount, a date that does not fit the authorisation's date and period, a different business, a breach of the sending windows, no authorisation in force, or any other discrepancy that stands in the way. The refusal travels back on the pain.014. The business may then have its bank send a corrected instruction, up to 2 days before the planned settlement date.",
+  "rests_on": "rule",
+  "facet": "liability",
+  "parameters": {
+    "time_window": {
+      "count": 2,
+      "unit": "hour",
+      "from": "receipt",
+      "actor": "pix:role.payer-psp",
+      "text": "schedule, or refuse, within two hours of receiving the payment instruction"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+      "section": "art. 6 caput and paragraphs 1 and 2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+      "section": "PAIN014.xlsx domain table, StatusReasonInformation"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    },
+    {
+      "type": "applies_to",
+      "to": "pix:txn.pix-automatico"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:rule.liability-the-duty-to-reject-on-both-sides"
+    }
+  ],
+  "basis": {
+    "sources": "IN BCB n. 513/2024 art. 6 (par. 1 inciso V as worded by IN BCB n. 743/2026, par. 2 as worded by IN BCB n. 614/2025) and the pain.014 domain table in spi.5.12.1.zip, read 2026-09-22. The general duty to refuse a Pix Automatico payment that departs from its terms is pix:rule.liability-the-duty-to-reject-on-both-sides, which cites Regulamento arts. 38 and 39; this Rule is the instruction-level detail from a different document.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The Regulamento's Pix Automatico subsection was added by Resolucao BCB n. 402 of 22/7/2024, and IN BCB n. 513/2024 art. 17 II puts the Pix Automatico procedures in force on 2025-06-16, which is used here as the date the product's rules began to bind.",
+    "source_edition": "Instrucao Normativa BCB n. 513 de 30/8/2024, consolidated text version 5.0 as served on 2026-09-22, with the amendments by IN BCB n. 614/2025, n. 634/2025 and n. 743/2026 shown in place; SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Re-read in version 5.0 on 2026-10-19. Art. 6 caput supports the two hour limit from receipt of the instruction to schedule. Art. 6 par. 1 items I to VII support the refusal grounds in the record: amount over the maximum or off a fixed amount, date off the authorisation, a different business, a breach of the art. 5 sending rules, no authorisation in force, and any other blocking discrepancy. Art. 6 par. 2 supports the corrected instruction by the business, up to two days before the planned settlement date."
+      },
+      {
+        "source": "pix:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Read the layout and domain table of PAIN014.xlsx in archive spi.5.12.1 on 2026-10-19. It supports that the payer bank answers an instruction with a pain.014 carrying an accepted or rejected status, and for a rejection a reason code. The codes match the refusal grounds in the record: amount over the maximum, amount off the fixed value, date off the recurrence, creditor mismatch, instruction received outside the two to ten day window, and no confirmed recurrence. It does not address the two hour limit, which rests on the Instrucao Normativa."
+      }
+    ]
+  }
+}

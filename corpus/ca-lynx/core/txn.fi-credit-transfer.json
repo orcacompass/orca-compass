@@ -1,0 +1,100 @@
+{
+  "uid": "ca-lynx:txn.fi-credit-transfer",
+  "id": "txn.fi-credit-transfer",
+  "rail": "ca-lynx",
+  "class": "TransactionType",
+  "name": "Financial institution credit transfer (pacs.009 core)",
+  "summary": "A credit transfer from one financial institution to another, carried as an ISO 20022 pacs.009 core over Swift for same day value in Canadian dollars (Rule 6 s.3(a); TSP-005, Payment Message Formats). Among Lynx's uses the Lynx system page names inter-institution payments that settle amounts owed between institutions from their customers' activity, and the Bank of Canada's monetary policy operations [Inference: the page does not name the message type for either; pacs.009 core is the Lynx institution-to-institution message, and whether these uses are carried that way is not stated]. One use is stated outright: a participant paying an amount owed in settling an interest claim under Rule 14 must send it as a pacs.009 core (Rule 14 s.8(b)). Rule 14 sets other amounts between participants, the fee on returns of $100 or more and compensation for use of funds and for a Window 2 payment the receiver had not agreed to (ss.10 to 12), and names no message type for paying them, so this record does not assert one. Payments to the Bank of Canada for CLS and for CDS are also pacs.009 payments, which a sending participant may make for itself or for a customer institution that settles in the named system (TSP-005, Specific use pacs.009 messages; see txn.reserved-collateral-payment); that section does not say whether they are core or cov, so this record does not assert either. It is one of only two message types allowed in Settlement Window 2, where it settles in the RTM and needs the receiving participant's prior agreement (Rule 2 s.2; Rule 9 s.1; TSP-005, LocalInstrument and Payment Message Type Validation). Credit push only [Inference, as for the customer transfer].",
+  "sec_code": null,
+  "directions": [
+    "credit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-2-general",
+      "section": "s.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-6-payment-transmission",
+      "section": "s.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-9-end-of-payments-processing-cycle",
+      "section": "s.1"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-rule-14-claims-and-compensation",
+      "section": "ss.8(b), 10 to 12"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+      "section": "Payment Message Formats; Specific use pacs.009 messages; Lynx Business Validation Rules"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ca-lynx:src.payments-canada-lynx-system-page",
+      "section": "opening paragraphs"
+    }
+  ],
+  "basis": {
+    "sources": "Lynx Rule 2 s.2; Lynx Rule 6 s.3; Lynx Rule 9 s.1; Lynx Rule 14 ss.8(b), 10 to 12; TSP-005 Payment Message Formats; Specific use pacs.009 messages; Lynx Business Validation Rules; Payments Canada Lynx system page opening paragraphs, read 2026-10-24. Restated in Orca's own words and order; nothing is quoted. Rule 6 s.3(b) names pacs.009 without the word core for Settlement Window 2; Rule 2 s.2 and TSP-005 say pacs.009 core, which the record follows. TSP-005 names the CLS and CDS payments only as pacs.009 payments to the Bank of Canada, with no core or cov, and says they may be sent for the sender or for a customer institution, so the record does not confine the type to a participant's own account. Held at medium for the credit push inference.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-24",
+    "effective_to": null,
+    "effective_note": "2025-11-24 is the latest effective date among the editions cited, so the wording read has been in force at least since then. Lynx has run under By-law No. 9 (in force 2021-08-28) and Rules implemented 2021-08-29 (Rule 16 on 2022-11-20); the Rules' amendments lists do not say section by section which provisions each amendment changed.",
+    "source_edition": "Lynx Rule 2, General, implemented 2021-08-29, five amendments, the last effective 2025-11-24; Lynx Rule 6, Payment Transmission, implemented 2021-08-29, four amendments, the last effective 2025-11-24; Lynx Rule 9, End of Payments Processing Cycle, implemented 2021-08-29, two amendments, the last effective 2025-11-24; Lynx Rule 14, Claims and Compensation, implemented 2021-08-29, five amendments, the last two effective 2025-11-24; TSP-005, Lynx MX Payment Message Types and Formats, implemented 2022-11-20, two amendments, the last effective 2025-11-24; Payments Canada, High-value payment system - Lynx (web page), read 2026-10-24",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-lynx:src.lynx-rule-2-general",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Section 2 supports Settlement Window 2 admitting only the pacs.009 core and pacs.004 message types. Edition 2025, five amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-6-payment-transmission",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Section 3(a) supports pacs.009 core being a permitted Lynx message type sent over Swift for same day value; 3(b) supports Window 2 allowing only pacs.009 and pacs.004. Edition 2025, four amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-9-end-of-payments-processing-cycle",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Section 1 supports a sender needing the receiver's specific prior agreement before sending any payment message in Settlement Window 2, with proof resting on the sender. Edition 2025, two amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-rule-14-claims-and-compensation",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Section 8(b) supports an interest-claim payment between participants being sent as a pacs.009 core. Sections 10 to 12 support a fee on returns of 100 dollars or more, use-of-funds compensation, and compensation for an unagreed Window 2 payment, and give no message type for paying them. Edition 2025, five amendments, the last two effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.lynx-tsp-005-mx-payment-message-types-and-formats",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Payment Message Formats and the Request Header section support pacs.009 core as one of the accepted types, with the Request Subtype and same day value. The Specific use pacs.009 section supports the CDS and CLS payments to the Bank being pacs.009 sent for the sender or a customer institution, without naming core or cov. Business Validation Rules support Window 2 accepting only pacs.009 core and pacs.004, and the LocalInstrument value for the RTM. Edition 2025, two amendments, latest effective 2025-11-24."
+      },
+      {
+        "source": "ca-lynx:src.payments-canada-lynx-system-page",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck2-sonnet-2026-10-25",
+        "notes": "Opening paragraphs support Lynx being used for inter-institution payments that settle amounts owed between institutions from customer activity, and for the Bank of Canada's monetary policy implementation; the page names no message type for either. Page read 2026-10-25."
+      }
+    ]
+  }
+}

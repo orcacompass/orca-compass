@@ -1,0 +1,139 @@
+{
+  "uid": "us-ach:return",
+  "id": "return",
+  "rail": "us-ach",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "How does an entry come back, and by when?",
+  "statement": "The receiving bank sends the entry back as a return entry carrying a reason code, and it settles in the opposite direction like any other ACH traffic. Two windows matter: about 2 banking days for the ordinary case, and 60 calendar days for an unauthorised debit to a consumer account, which needs a signed written statement from the account holder. A return can itself be dishonoured, and a dishonour contested, so the return path is not one step but up to three.",
+  "rules": [
+    "us-ach:rule.return-the-mechanism",
+    "us-ach:rule.return-how-a-return-settles",
+    "us-ach:rule.return-window-2-banking-days",
+    "us-ach:rule.return-window-60-calendar-days",
+    "us-ach:rule.return-what-the-consumer-has-to-sign",
+    "us-ach:rule.return-returns-can-be-sent-back-again",
+    "us-ach:rule.return-disputing-a-return-through-the-operator",
+    "us-ach:rule.return-re-presenting-a-failed-debit",
+    "us-ach:rule.return-an-adjustment-path-exists-alongside-the-return",
+    "us-ach:rule.return-a-new-return-code-with-its-own-window-is-dated"
+  ],
+  "exceptions": [
+    "The second and third steps each have their own record and window. The ODFI may dishonour a return with one of the dishonour codes (R61, R62 and R67 to R70) within 5 banking days of the return's settlement date (us-ach:exc.dishonored-return, us-ach:rule.dishonor-window-5-banking-days), and the RDFI may then contest or correct the dishonour with a code from R71 to R77 within 2 banking days of the dishonour's settlement date (us-ach:exc.contested-dishonored-return, us-ach:rule.contest-window-2-banking-days). Both windows rest on public bank guides, not on the Nacha Operating Rules.",
+    "Paper returns fall outside the FedACH Processing Schedule and run on terms agreed with the Reserve Bank case by case (Operating Circular 4, paragraph 14.5).",
+    "Returns of federal payments carry Treasury's own requirements on top of the ACH rules, including four fields on a return that must match the original payment (Green Book, chapter 4 Returns, edition published 2025-03). Federal benefit payments made after a recipient's death have two routes: a payment the bank receives after it knows of the death must be returned (Green Book, chapter 4 Returns, section A), and a payment already credited can be recovered through a Notice of Reclamation, which chapter 5 Reclamations (section 1) defines and which can be answered by returning a partial payment (chapter 4, section C). The chapters read do not set the two routes against each other, so which applies to a given payment is not stated here [Unverified].",
+    "A consumer's right to a recredit under Regulation E is not a return and does not end when the 60 day return window closes.",
+    "The precise list of reason codes and their individual windows lives in this rail's reason code records, not here; the codes counted toward the 0.5 percent unauthorised entry return rate threshold are R05, R07, R10, R11, R29 and R51."
+  ],
+  "applies_to": "return entries sent by a receiving bank on ACH debits and credits cleared through the Federal Reserve Banks, for US consumer and non consumer accounts",
+  "caveat": "The 2 banking day figure is the shape of the rule, not a guarantee: it is stated by Popular Bank's ACH Rules Awareness Guide for Businesses and implied by Nacha's public pages, and the governing text is the paid rulebook. Anyone relying on a specific window for a specific reason code should read that code's record rather than this one, and should treat the 60 day consumer window as the real exposure on any debit from a consumer account.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "us-ach:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:consumer-law"
+    }
+  ],
+  "basis": {
+    "sources": "Two independent organisations for each detail, because the return windows live in the paid Nacha Operating Rules. Nacha public pages (nacha.org), read 2026-09-17: Reversals and Enforcement, rule effective 2021-06-30, which states the R11 60 day consumer and R17 2 day non consumer time frames; New Return Reason Code for Sanctions Compliance Obligations, effective 2028-03-17, naming Article Three, Section 3.8 and Appendix Four, Part 4.2. Federal Reserve Banks (frbservices.org): Operating Circular 4, effective 2026-01-05, paragraphs 14.1 to 14.5 and 15.1, and the FedACH Processing Schedule effective 2022-09-12. US Treasury Bureau of the Fiscal Service (tfx.treasury.gov): Green Book, Returns chapter, edition published 2025-03, for dishonoured returns and the four matching fields. Popular Bank ACH Rules Awareness Guide for Businesses, revised 2025-04-02 (secondary), for the windows, the written statement and the re-initiation limit, in that bank's own wording. Stripe documentation (secondary) for retry practice. CBS Bank ACH Return Reason Codes quick reference, March 2025 (cbsbank.com, secondary), read 2026-09-23, for the dishonour and contest windows and code ranges named in the exceptions. The rulebook itself was not opened.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The 2 banking day and 60 calendar day windows are long-standing; no source read here dates their introduction, so that is [Unverified]. Two dated changes are ahead: R90 and the sanctions return time frame on 2028-03-17, with R16 narrowing to account frozen on the same date. Pending and not adopted: in its request for information and comment on first-party fraud topics (comment period open to 11 December 2026), Nacha proposes that from 2027-06-18 the receiving bank's duty to recredit promptly after a Written Statement of Unauthorized Debit would not reach a consumer before Regulation E itself calls for a provisional credit, nor a non-consumer before a comparable period to investigate the claim, and Nacha states that the return windows in this record, and recrediting before a return is sent, stay as they are [Unverified until adopted].",
+    "source_edition": "Nacha public rule pages read 2026-09-17; Federal Reserve Banks Operating Circular 4, effective 2026-01-05; Green Book edition published 2025-03; Popular Bank guide revised 2025-04-02",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "primary_not_public": true,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-reversals-and-enforcement",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the dates and windows the statement draws on for improper reversals only: R11 with 60 days for a consumer account and R17 with 2 banking days for a non-consumer account, rule effective 2021-06-30. Does not support the general 2 banking day window."
+      },
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Paragraph 14.1 to 14.5 support a return going back through the operator by the schedule deadline, settling in the opposite direction like other items, the paper return exception outside the processing schedule, and paragraph 15.1 the disputed return step."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Pages 1, 5 and 6 support the 2 banking day and 60 calendar day windows with the written statement, the dishonor codes R61, R62 and R67 to R70 within 5 banking days of the return settlement, and the contest codes R71 to R77 within 2 banking days of the dishonor settlement."
+      },
+      {
+        "source": "us-ach:src.nacha-limitation-on-warranty-claims",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "FAQ section supports the 60 calendar day consumer return with a written statement, the 2 banking day non-consumer return, both counted from original settlement, and the Regulation E 60 day error period that outlasts them."
+      },
+      {
+        "source": "us-ach:src.nacha-ach-network-risk-and-enforcement-topics",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports R05, R07, R10, R29 and R51 as the codes counted in the 0.5 percent unauthorized return rate threshold. R11 is covered by the differentiating page."
+      },
+      {
+        "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports R11 being counted within the unauthorized entry return rate, the 60 day timeframe with a signed or similarly authenticated written statement for these returns, and R29 continuing for non-consumer CCD and CTX."
+      },
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Return code table supports the 2 banking day deadline for ordinary returns and the 60 calendar day deadline for unauthorized consumer debits, and the guidance on a signed written statement for the dispute."
+      },
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Chapter 4 supports the four matching fields on a federal return, the post-death return duty (section A) and partial payment returns in response to a notice of reclamation (section C); chapter 5 section 1 supports reclamation as a separate route. The sources do not rank the two routes."
+      },
+      {
+        "source": "us-ach:src.nacha-sanctions-compliance-return-code",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Supports the 2028-03-17 date for the new R90 code and R16 narrowing to account frozen, named in the effective note."
+      }
+    ]
+  }
+}

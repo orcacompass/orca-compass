@@ -1,0 +1,63 @@
+{
+  "uid": "au-becs:messages",
+  "id": "messages",
+  "rail": "au-becs",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What does a BECS file look like, and what is published about it?",
+  "statement": "BECS moves fixed-width files in EBCDIC, in a format the Procedures define themselves. The public layouts for record types 0, 1 and 7 each run to 120 positions, and the same width for the other record types is a reading [Inference], since the type 2, type 3 and summary file layouts are withheld. Each user's batch opens with a descriptive record (type 0) and closes with a file total record (type 7); between them, type 1 records carry the user's credits and debits, type 2 records carry returns and type 3 records carry refusals of returns. Every user item names the destination account by BSB and account number, which the receiving institution may post on without checking the name; carries a transaction code (13 for a debit, 50 to 57 for a credit), a one-letter indicator where one applies, and a Trace Record in positions 81 to 96 naming the account it goes back to; and gives the remitter name and lodgement reference the customer will see on its statement. A summary file goes with every file, and the Lodgement FI must check conformance before exchange. Only the user item layout is public: the return and refusal codes, the return, refusal, claim, reversal and summary layouts and the rejection rules are all withheld from the public edition.",
+  "rules": [
+    "au-becs:rule.messages-fixed-width-120-character-ebcdic-files",
+    "au-becs:rule.messages-record-types-0-1-2-3-and-7",
+    "au-becs:rule.messages-an-item-is-addressed-by-bsb-and-account-number",
+    "au-becs:rule.messages-transaction-codes-13-and-50-to-57",
+    "au-becs:rule.messages-the-indicator-field",
+    "au-becs:rule.messages-the-trace-record-in-positions-81-to-96",
+    "au-becs:rule.messages-remitter-and-reference-reach-the-customer-statement",
+    "au-becs:rule.messages-a-summary-file-goes-with-every-file",
+    "au-becs:rule.messages-files-must-conform-before-exchange",
+    "au-becs:rule.messages-return-refusal-and-reversal-layouts-and-codes-are-withheld"
+  ],
+  "exceptions": [
+    "A sending institution may accept data in a non-standard form from a user, bureau or Lodgement FI and convert it before exchange (Procedures 12.1).",
+    "The return and refusal codes and layouts are not public, so a return reason cannot be read from the scheme text (Procedures 4.7, 4.8, Annexures C2 and C3)."
+  ],
+  "applies_to": "files of direct credits, direct debits, Government Payments, returns, refusals and reversals exchanged between participants in BECS",
+  "caveat": "This fact rests only on the scheme's own public text. A return code list a participant bank publishes for its own customers is a separate source, not scheme text, and is not used here.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "au-npp:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:messages"
+    }
+  ],
+  "basis": {
+    "sources": "The public edition of AusPayNet's BECS Procedures Version 072, effective 1 October 2026: clauses 4.5, 4.6, 4.18, 4.20, 5.11, 6.7(d), 6.8, 7.12(e), 7.13, Parts 12 and 14, and Annexures C1 and C7, with the Confidential notices for clauses 4.7 to 4.16.1, Part 8 and Annexures C2 to C6. Read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-01",
+    "effective_to": null,
+    "effective_note": "effective_since is the effective date of the edition read; the layouts themselves carry earlier dates. Drafted 2026-10-25 from the public edition of AusPayNet's BECS Procedures Version 072.",
+    "source_edition": "BECS Procedures Version 072 (public edition), effective 1 October 2026, read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-becs:src.becs-procedures-v072",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, au-becs batch 1 round 2",
+        "notes": "Clauses 4.5, 4.6, 4.18, 4.20, 5.11, 6.7(d), 6.8, 7.12(e), 7.13, Part 12 and Annexures C1 and C7, with the Confidential notices for clauses 4.7 to 4.16.1, Part 8 and Annexures C2 to C6, support every claim. Files are fixed width EBCDIC in a format the Procedures define. The type 0, 1 and 7 layouts end at position 120 and the width of other types is correctly marked a reading. A user batch opens with type 0 and closes with type 7, type 1 carries credits and debits, type 2 returns and type 3 refusals of returned items (12.2, 12.4). Items are addressed by BSB and account number and the Ledger FI may rely on account number details alone (4.18). Transaction code 13 is a debit and 50 to 57 a credit (4.6). The indicator field and the Trace Record in positions 81 to 96 are in Annexure C1. Remitter and lodgement reference reach the statement (6.7(d), 7.12(e)). A summary file accompanies each file (4.20) and the Lodgement FI checks conformance before exchange (6.8(a), 7.13(a)). Non-standard data may be converted before exchange (12.1). Return and refusal codes, return, refusal, claim, reversal and summary layouts and rejection rules are withheld."
+      }
+    ]
+  }
+}

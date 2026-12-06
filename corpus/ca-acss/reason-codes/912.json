@@ -1,0 +1,115 @@
+{
+  "uid": "ca-acss:912",
+  "id": "912",
+  "rail": "ca-acss",
+  "class": "ReasonCode",
+  "name": "Account number is wrong or malformed",
+  "group": "account",
+  "summary": "The account number on the item is not a valid number at the receiving institution, or is not the right number for this payor or payee. [Inference] Where the receiving direct clearer catches a malformed number in its edit the item comes back as a 900 reject instead; 912 is the return once the item has passed that edit.",
+  "triggers": [
+    "A digit was dropped or added so the number cannot exist at that institution [Inference]",
+    "The item is for an indirect clearer whose account formats are not published, so the receiving direct clearer may not reject it at the edit and it comes back later as a return [Inference from Rule F1, 'Transaction Edit, Account Validation and Rejected Transactions' (b)(ii)]"
+  ],
+  "actions": [
+    "Confirm the institution, branch and account number with the payor or payee before sending again [Inference]",
+    "Check the number against the receiving institution's published account number formats and validation criteria (Rule F1, 'Transaction Edit, Account Validation and Rejected Transactions' (b))",
+    "For a PAD, corrected details need the payor's authority or a qualifying Notice of Change (Rule H1 s.8(c))"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The rules allow re-presentment only after 901 or 908 (Rule F1 s.22; Rule F4, 'Re-presentment and Rejected Returned ISO Transactions'). [Inference] Once the underlying problem is fixed, a fresh item goes as a new transaction, and for a PAD it still needs a valid agreement and any Pre-notification that agreement requires."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "AFT credits and debits"
+  },
+  "caveat": "In the ISO AFT Usage Guidelines Part C code list (portfolio dated 2017-01-31), the identifier given for 912 carries the number 915 in its prefix, while its label text matches Standard 007's label for 912. Standard 007 is the list that governs; the guideline shows only where the code travels.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ca-acss:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "ca-acss:role.institution-the-item-was-addressed-to",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for a party the rules name differently (the Processing Member, the payee's institution) or for a customer acting through an institution."
+    },
+    {
+      "type": "governed_by",
+      "to": "ca-acss:rule.return-by-the-receiving-institution-next-business-day",
+      "evidence": [
+        {
+          "source": "ca-acss:src.payments-canada-rule-f1",
+          "section": "Part III, 'Time Limitation for Return'"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:902"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:900"
+    },
+    {
+      "type": "see_also",
+      "to": "ca-acss:914"
+    }
+  ],
+  "basis": {
+    "sources": "Standard 007 paras 5 and 6 and Appendix I (return reason code list, category 900 to 914); Rule F1 Part III, 'Time Limitation for Return' and 'Unposted/Dishonoured Transactions/Transactions Refused by Payor/Payee', and s.22 on re-presentment; Rule F4 Part III, same headings; Rule H1 s.22(a) and (c). Payments Canada PDFs read 2026-09-18. Rule F1 Part II, 'Transaction Edit, Account Validation and Rejected Transactions' (b); Rule H1 s.8(c); ISO AFT Usage Guidelines Part C (Payment Return), datatype CPA_ReturnReasonCodesList, portfolio dated 2017-01-31.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2016-04-18",
+    "effective_to": null,
+    "effective_note": "Standard 007 took effect 2016-04-18, when the code list moved out of Standard 005 (Standard 005 amendment list, item 21); the code itself is older and its first effective date is [Unverified]. Amendment 10 to Standard 007, in force 2026-07-03, changed one transaction code description and no return reason code.",
+    "source_edition": "Payments Canada Standard 007 with amendment 10 (in force 2026-07-03); Rule F1 and Rule H1 as amended in force 2026-07-27; Rule F4 as amended in force 2026-07-27; Standard 005 as amended in force 2024-07-22",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ca-acss:src.payments-canada-standard-007",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Paras 5 and 6 and Appendix I list 912 as Invalid/Incorrect Account No. inside the 900 to 914 range for institution returns, with no debit-only marking, so the any-direction scope holds. Its label for 912 is the one the caveat says the guideline text matches. The implementation date 2016-04-18 and amendment 10 (2026-07-03, one transaction code description) are in the revision list. Sets no return window."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Part III, time limitation for return, gives the next-Business-Day window matching the governed_by link. Part II on transaction edit and account validation supports the trigger and summary: edit failures come back as 900 rejects, while an item for an indirect clearer whose account formats are unpublished cannot be rejected for an invalid number and so can only be returned later. Part III supports use of a Standard 007 code and one-time re-presentment limited to 901 and 908, matching no retry. Amendment list supports the 2026-07-27 edition."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-h1",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 8(c) supports the third action: a Notice of Change stands as the payor's authority for routing details only for an administrative change that leaves the account at the same institution, so other corrected details need the payor's own authority, which Appendix II lists as a mandatory element of the payor agreement. Section 22(a) and (c) support the dishonour and re-presentment points. Amendment 13 supports the 2026-07-27 edition."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-rule-f4",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The re-presentment section for ISO-form items allows one further try only for items returned under 901 or 908, matching the retry guidance. Amendment list supports the 2026-07-27 edition."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-standard-005",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Revision list item 21 supports the statement that the code list moved to Standard 007 with effect 2016-04-18, and item 23 supports the 2024-07-22 latest amendment in source_edition. The code's earlier first-effective date remains unverified, as the record says."
+      },
+      {
+        "source": "ca-acss:src.payments-canada-iso-aft-usage-guidelines-part-c",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Section 6.20, the return reason code list in the portfolio updated 2017-01-31, shows the entry for 912 under an identifier that carries the number 915 in its prefix, while its label wording is the invalid or incorrect account number label, as the caveat says. The guideline points to Standard 007 for the code meanings."
+      }
+    ]
+  }
+}

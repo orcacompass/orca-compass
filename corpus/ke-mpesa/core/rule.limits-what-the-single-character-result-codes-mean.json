@@ -1,0 +1,58 @@
+{
+  "uid": "ke-mpesa:rule.limits-what-the-single-character-result-codes-mean",
+  "id": "rule.limits-what-the-single-character-result-codes-mean",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "B2C and Reversal result codes 1, 2, 3, 4 and 8: money and limit refusals",
+  "statement": "Five of Safaricom's result codes are a single character and so are not records in ke-mpesa-result, whose ids need at least two characters; their meanings, in Orca's words, are these. On the B2C API: 1, the organisation's utility account does not hold enough to make the payment; 2, the amount is below the smallest B2C payment allowed; 3, the amount is above the largest; 4, the payment would take someone past a daily transfer limit, which the page says is usually the customer's; 8, the payment would push the customer's balance past the maximum the account may hold (B2C Result Codes). On the Reversal API, 1 means the short code does not hold enough money to complete the reversal (Reversal Result Codes). They are Safaricom's own outcomes; no scheme rulebook or CBK text defines them. Codes 2, 3, 4 and 8 do not appear in the Reversal table read.",
+  "rests_on": "guidance",
+  "facet": "limits",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "Result Codes, rows 1, 2, 3, 4 and 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-reversal",
+      "section": "Result Codes, row 1"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Result Codes, rows 1, 2, 3, 4 and 8; Daraja Reversals page, Result Codes, row 1, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-10-24",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; 2026-10-24 is the date Orca first read them, and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Result Codes rows 1, 2, 3, 4 and 8 support the meaning given for each code."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "Result code row 1 supports the short code lacking funds for a reversal. Codes 2, 3, 4 and 8 are absent from that table, as the record says."
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "uid": "pix-reject:DT05",
+  "id": "DT05",
+  "rail": "pix-reject",
+  "class": "ReasonCode",
+  "name": "Invalid Cut Off Date",
+  "group": "administrative",
+  "summary": "The return comes too late. BCB describes it as a transaction past the maximum period the Pix arrangement sets for returning an instant payment. The SPI raises it.",
+  "triggers": [
+    "A return (pacs.004) is started more than 90 days after the original Pix (Regulamento art. 41-A, II)"
+  ],
+  "actions": [
+    "Receiving user and participant: start ordinary returns within 90 days of the original Pix",
+    "After that, any refund is a new Pix agreed between the users [Inference]"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Not for the same reason. The period has passed. Resending the same operation (same EndToEndId, or same return id) within the 24-hour idempotency window only returns the earlier answer (SPI catalog 5.12, Idempotência, pp.15 to 16, and p.18), so a corrected payment goes as a new order with a new identifier [Inference]. The catalog sets no retry limit [Unverified]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "Pix returns (devolução, pacs.004) settled in the SPI"
+  },
+  "caveat": "Pix Saque and the cash part of Pix Troco are outside the 90-day rule; the withdrawal facilitator or agent must start their return within 1 hour of finding it due (Regulamento art. 41, §§2 and 4). Returns under the special return mechanism (MED) have their own deadlines in the Manual Operacional do DICT, not read for this record.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "pix:exc.reject-by-pacs002"
+    },
+    {
+      "type": "raised_in",
+      "to": "pix:exc.start-of-a-return-limited-by-dt05"
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.spi-per-pacs002-table-since-catalog-5-07-1",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "returned_by",
+      "to": "pix:role.receiving-users-participant-at-its-users-request",
+      "note": "The published deadline row names this Role as the party that acts at this step. On a reject code it is the party the pacs.002 domain table names as raising the code; on a return code's request, refund request, analysis, blocking, refund stage and contest rows it acts on the path the code belongs to and does not itself send the code."
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.pacs002-reject-dt05-during-return-processing"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.return-start-within-90-days-enforced-by-dt05"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AG13"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:AM09"
+    },
+    {
+      "type": "see_also",
+      "to": "pix-reject:SL02"
+    }
+  ],
+  "basis": {
+    "sources": "SPI message catalog 5.12.1 (spi.5.12.1.zip), PACS002.xlsx, Tabela de Domínios, entry DT05 (ISO name and definition, BCB comment, raising participant); Notas de Versão in spi.5.13.1.zip (cumulative release notes), versions 1.10 (added), 5.03.1 and 5.07.1; Regulamento annexed to Resolução BCB nº 1/2020 (consolidated, version 41), arts. 40, 41 and 41-A.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Catalog 1.10",
+    "effective_to": null,
+    "effective_note": "Added to the pacs.002 domain table in catalog 1.10, published 2020-07-22, before Pix launched; raising participant column changed in 5.07.1 (published 2023-08-18). The 90-day rule in Regulamento art. 41-A was included by Resolução BCB nº 103/2021, effective 2021-11-16. Catalog 5.12.1 (published 2026-03-27) has been in SPI production since 2026-06-28 (BCB Comunicação eletrônica de dados page, Comunicado 44.424). Catalog 5.13.1 (SPI production 2026-10-25) keeps this code with the same comment.",
+    "source_edition": "SPI message catalog 5.12.1 (spi.5.12.1.zip, PACS002.xlsx, pacs.002 v1.16, 2026-03-27); Manual de Tempos do Pix 7.0",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row DT05 of the Tabela de Dominios sheet in PACS002.xlsx of the 5.12.1 archive, read in Portuguese and translated by me. The row gives the ISO name InvalidCutOffDate, the meaning in the summary (a transaction past the maximum period the Pix arrangement sets for returning an instant payment) and the SPI as the raising party. The row does not state the 90 day figure. Trigger, action and scope lines that the record tags as inference or unverified are not stated by the row."
+      },
+      {
+        "source": "pix-reject:src.bcb-catalogo-servicos-sfn-vol-vi-5-12",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Pages 15, 16 and 18 support the retry guidance: an operation sent again inside the 24-hour window gets the answer already given, the key being the EndToEndId for pacs.008 and the return id for pacs.004, and the window covers both the payment cycle and the return cycle; no retry limit appears on the pages read, consistent with the record's Unverified tag. Page 17 reserves admi.002 for processing errors that do not end an operation, which supports reading a pacs.002 reject as final. Page 14 supports the window: a return (pacs.004) and the pacs.002 messages that follow from it always use the primary channel."
+      },
+      {
+        "source": "pix-reject:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Article 41-A item II supports the trigger and first action: every return, the special return mechanism included, must be started within 90 days of the original transaction, except a Pix Saque and the cash part of a Pix Troco; the item came in with Resolucao BCB 103/2021, effective for this purpose from 2021-11-16. Article 40 paragraph 1 supports the ordinary return being started by the receiving user, and article 41 paragraphs 2 and 4 the one hour term for a Saque or the cash part of a Troco, counted from when the facilitator or agent finds the return due, as the caveat says. The DICT manual deadlines the caveat leaves unread are not covered. Text read as consolidated VersaoNormativo 43 on 2026-10-24."
+      },
+      {
+        "source": "pix-reject:src.bcb-definicoes-detalhadas-mensagens-spi-5-13-2",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Row DT05 of the pacs.002 domain table in the 5.13.2 archive has the same ISO name, BCB comment and raising party as the 5.12.1 row. The cumulative release notes for 5.13.1 and 5.13.2 change the pacs.002 table only for DS02, DU03, AG01 and the RR06 comment (the 5.13.1 removals of some codes concern camt.029, pain.012 and pain.014 for Pix Automatico), so the statement that the 5.13 line keeps this code with an unchanged comment holds. The notes support the effective note: DT05 added in version 1.10 (2020-07-22), a comment adjustment in 5.03.1 and the raising-participant column changed in 5.07.1 (2023-08-18), with no later change through 5.13.2. The 5.13.1 archive is no longer served, so it is read through the cumulative notes in 5.13.2."
+      },
+      {
+        "source": "pix-reject:src.bcb-comunicacao-eletronica-de-dados",
+        "checked_on": "2026-10-24",
+        "checked_by": "validator-recheck-sonnet-2026-10-24",
+        "notes": "Page data of the BCB communication page, read on 2026-10-24, supports the dates in the effective note: catalog 5.12 published 2026-03-27 and in SPI production from 2026-06-28 under Comunicado 44.424, and catalog 5.13 in SPI production on 2026-10-25 under Comunicado 45.630. The page now lists the 5.12.1 and 5.13.2 archives and no longer lists 5.13.1. It says nothing about reject code meanings."
+      }
+    ]
+  }
+}

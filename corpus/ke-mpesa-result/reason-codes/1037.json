@@ -1,0 +1,106 @@
+{
+  "uid": "ke-mpesa-result:1037",
+  "id": "1037",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Prompt not answered in time: the customer could not be reached or replied late",
+  "group": "technical",
+  "summary": "The Ratiba error table lists 1037 twice, for two causes: the prompt never reached the customer's phone, or it reached the phone but the customer's answer did not come back in time. Safaricom sends it in the callback.",
+  "triggers": [
+    "The prompt never reached the phone: the SIM is too old or not updated for the prompt service, or the phone is offline (Ratiba Error Codes, first row 1037)",
+    "The prompt reached the customer but the response was not returned in time (Ratiba Error Codes, second row 1037)"
+  ],
+  "actions": [
+    "Let a customer whose phone works know the prompt is coming before it is sent (Ratiba Error Codes, first row 1037)",
+    "Retry to get a callback (Ratiba Error Codes, second row 1037)",
+    "A customer whose SIM is too old for the prompt needs a newer SIM [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Retry; if the SIM is the cause, a retry will fail the same way until the SIM is replaced [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.ratiba-standing-order-payment"
+    ],
+    "excludes": [],
+    "text": "M-Pesa Ratiba standing order prompts"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. The page's sample unsuccessful Ratiba callback carries 1037.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.pin-prompt-ends-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, both rows 1037; Sample Unsuccessful Callback Payload"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, both rows 1037; Sample Unsuccessful Callback Payload"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-what-ends-a-pin-prompt-without-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, both rows 1037; Sample Unsuccessful Callback Payload"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.ratiba-standing-order-payment",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, both rows 1037; Sample Unsuccessful Callback Payload"
+        }
+      ]
+    },
+    {
+      "type": "concerns",
+      "to": "ke-mpesa:mandate.ratiba-standing-order",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+          "section": "Error Codes, both rows 1037; Sample Unsuccessful Callback Payload"
+        }
+      ]
+    }
+  ],
+  "basis": {
+    "sources": "Daraja M-Pesa Ratiba page, Error Codes, both rows 1037; Sample Unsuccessful Callback Payload, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja M-Pesa Ratiba page (undated, unversioned; page text SHA-256 00e97404977245e37188325fff08d331b0dba21163a42d20e6bd9aeb67241df0, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-mpesa-ratiba",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Error Codes table, both rows for 1037, supports the code value, the Ratiba prompt as the API, the two separate causes (the prompt never reaching the phone because of an old or outdated SIM or an offline phone, and the customer's answer not coming back in time), the advice to warn a customer with a working phone first, and the advice to retry for a callback. The sample unsuccessful callback carries 1037. Replacing an old SIM and the retry limit are marked as inference in the record and are not sourced. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

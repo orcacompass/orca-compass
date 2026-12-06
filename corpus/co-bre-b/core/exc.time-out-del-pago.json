@@ -1,0 +1,44 @@
+{
+  "uid": "co-bre-b:exc.time-out-del-pago",
+  "id": "exc.time-out-del-pago",
+  "rail": "co-bre-b",
+  "class": "Exception",
+  "name": "Time-out of an order at 45 seconds",
+  "summary": "Every order has a hard limit of 45 seconds, distinct from the 20-second target that must hold for at least 99.5% of a system's orders each week. The 45 seconds run from the moment the payer's institution receives the payer's confirmation (timestamp T110) to the moment the payer's system receives its first confirmation from the MOL, which comes before the system accepts the order. The payer's system, the MOL and the payee's system each watch the limit in real time, under technical rules DSP-465 assigns to DSP-471. Whichever of them reaches the limit reports it in its replies along the flow, and the administering entity and its participants may send the MOL a pacs.028 status query, answered by pacs.002, to learn where the order stands. An administering entity that declares a time-out must notify its participants and the MOL.",
+  "money_moves": false,
+  "outcome": "The order is not completed and the payer's institution tells the payer at once, at minimum that the payment could not be completed because the maximum processing time ran out. Because the limit closes before acceptance, a timed-out order never becomes firm [Inference]. How the MOL releases a reservation it made is not in the public text [Inference: it would sit in the confidential technical document].",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "co-bre-b:role.easpbvi",
+      "note": "DSP-465 Anexo 5 numeral 1.3.4 sets what follows when an administering entity declares the time-out; the MOL and the payee's system also report it (numeral 1.3.3)."
+    },
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-465",
+      "section": "numeral 5.1 literal e; Anexo 5 numerals 1.2.1.1, 1.2.1.2 and 1.3.1 to 1.3.4, and the flow diagram on Hoja 18-A5-8"
+    }
+  ],
+  "basis": {
+    "sources": "DSP-465 section 5.1 (the circular calls it a numeral), Anexo 5 numerals 1.2.1 and 1.3.1 to 1.3.4 and the diagram on Hoja 18-A5-8; read 2026-10-25.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-31",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form. The date is that of the circular sheets cited, all dated 2026-03-31; the in-force clause of the 2026-03-31 issues is not reproduced in the compendia, so the operative date is [Unverified].",
+    "source_edition": "Compendium of Circular Reglamentaria Externa DSP-465, text of 2026-03-31 (Document OT/PF/MAR/2026/128045) with sheets 18-A5-15 and 18-A5-16 of 2026-08-06 (Document OT/PF/AUG/2026/148649); PDF of 102 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "co-bre-b:src.dsp-465",
+        "checked_on": "2026-10-25",
+        "checked_by": "co-bre-b validator, Claude Sonnet 5.5",
+        "notes": "Numeral 5.1 literal e (Hoja 18-18) and Anexo 5 numerals 1.2.1.1, 1.2.1.2 and 1.3.1 to 1.3.4 (Hojas 18-A5-6 to 18-A5-9, diagram on 18-A5-8) support the weekly 20-second figure for at least 99.5% of a system's orders, the separate 45-second time-out running from T110 to the first MOL confirmation before acceptance, control by the three parties under DSP-471, the reporting of a time-out in the replies, the status query and its answer, the duty of a declaring system to notify participants and the MOL, and the immediate payer notice. That a timed-out order never becomes firm is marked as inference."
+      }
+    ]
+  }
+}

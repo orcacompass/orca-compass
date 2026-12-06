@@ -1,0 +1,96 @@
+{
+  "uid": "ch-sic:settlement",
+  "id": "settlement",
+  "rail": "ch-sic",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How and in what money does the SIC RTGS service settle, and what happens when a sender lacks funds?",
+  "statement": "The SIC RTGS service settles every payment one by one, in real time, across settlement accounts funded at the start of each clearing day from the participants' sight deposits at the SNB. A payment the sender cannot cover waits in a queue ordered by priority and arrival, and anything still waiting when the clearing day ends is deleted.",
+  "rules": [
+    "ch-sic:rule.settlement-the-money-used",
+    "ch-sic:rule.settlement-start-and-end-of-a-clearing-day",
+    "ch-sic:rule.settlement-no-cover-no-settlement",
+    "ch-sic:rule.settlement-order-of-settlement",
+    "ch-sic:rule.settlement-liquidity-sources",
+    "ch-sic:rule.settlement-large-amounts",
+    "ch-sic:rule.settlement-link-to-the-instant-service"
+  ],
+  "exceptions": [
+    "Payments still uncovered at the end of the clearing day are deleted rather than carried over, and the sender must resubmit them (SNB Report and Disclosure Report 2025, chapter 6 'Settlement algorithm').",
+    "Third-party system operators such as SIX SIS for SECOM hold no account of their own; they debit and credit other participants' RTGS settlement accounts under a one-off authorisation, which is how securities settle delivery versus payment (SNB Report and Disclosure Report 2025, chapter 3).",
+    "In an outage the RTGS service can run from a cold-standby second data centre or in a batch mode (miniSIC), and a single participant can exchange payments on a backup data carrier (SNB Report and Disclosure Report 2025, Disclosure Report principle 17).",
+    "From the end of 2027 the SNB plans a secured liquidity facility available at any time, the Payment System Support Facility (SNB Report and Disclosure Report 2025, chapter 6 'SNB standing facilities')."
+  ],
+  "applies_to": "settlement of Swiss franc payments in the SIC RTGS service between SIC participants holding settlement accounts, and of payments triggered by admitted third-party system operators",
+  "caveat": "The SNB report describes the settlement rules; the SNB 'issues' them and SIC Ltd writes the operating detail into the participant-only SIC Handbook, which was not read. The interest, penalty and collateral terms of the SNB facilities sit in SNB instruction sheets that were not read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapters 2, 3, 4 and 6 and Disclosure Report principles 5, 7, 9 and 17, read in full. SNB Instruction sheet on admission to the SIC system and sight deposit accounts (2023, updated 2025), section 2.1. SIX Interbank Clearing Implementation Guidelines release 4.12 (in force from 21 November 2025): Base Document v2.5 sections 3.8 and 4.6; SIC RTGS Customer Payments (pacs.008) v2.6, settlement elements. Base Document v2.7 (release 5.3) table 11 for the transfer payment types. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail lines The money used, No cover, no settlement, Liquidity sources and Large amounts tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence drops from high to medium: a draft at high needs an authoritative source cited by section (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when the release 4.12 guidelines cited took effect, not when these settlement features began, which the public sources do not date. In Base Document v2.7, in force from 2026-11-13 with release 5.3, the split rule moves to section 3.5 with the same content. Release 5.3 also migrates the RTGS service to the SIC5 platform; the release notes say some processes change to a minor extent and put the detail in an extranet document that was not read.",
+    "source_edition": "SNB Report on the SIC System and Disclosure Report 2025 (May 2026); SNB instruction sheet on admission (2023-11-17, updated 2025-02-27); SIX Implementation Guidelines release 4.12 (Base Document v2.5; pacs.008 v2.6); Base Document v2.7 (release 5.3)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Re-read in full against the restated record. Chapter 2 and principle 9: settlement uses sight deposits at the SNB, described as legal tender and a claim on the SNB, one sight deposit account and one settlement account per service. Chapter 6, clearing day process: daily start-up moves sight deposits into the RTGS settlement account and day-end processing moves balances back, and the clearing day therefore opens at start-up. Chapter 6, settlement algorithm and footnotes 12 to 14: order of submission with priority override, the wait file, cover as the condition, deletion at the end of the clearing day with resubmission, a penalty fee for the recipient, and the gridlock routine that offsets a pending counterpayment sitting at the front of the receiving participant wait file. Chapter 6, standing facilities: interest-free intraday repo repaid within the clearing day, overnight liquidity-shortage repo drawn between stops 2 and 3, both against collateral, and the Payment System Support Facility from the end of 2027. Principle 7: the system executes only with cover, so SIC Ltd carries no liquidity risk, and participants must split payments above CHF 100 million where possible. Principle 17: cold-standby second centre, miniSIC batch mode and backup data carrier. Chapter 3: third-party system operators and the SECOM link. Chapter 4: the SNB issues settlement rules."
+      },
+      {
+        "source": "ch-sic:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Version 2.5, valid from 21 November 2025, re-read. Section 3.8 supports the camt.048 liquidity reservation as a participant message, and camt.007 and camt.008 alongside it. Section 4.6 supports the large amount rule: money market transactions above CHF 100 million must be split, each part with a new UETR, the service level code SPLI and the original end-to-end reference, the services do not validate this, and the participants involved carry full responsibility."
+      },
+      {
+        "source": "ch-sic:src.six-ig-sic-rtgs-release-4-12",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Archive for release 4.12, in force from 21 November 2025. Customer Payments (pacs.008) v2.6 supports the order-of-settlement line: three settlement priority levels (normal lowest, high, urgent), normal when none is given, and an optional earliest settlement time that must fall before clearing stop 1 of the current clearing day or the payment is rejected, after which it joins the end of the wait file. The camt.007 guideline supports changing the priority of an unsettled wait-file payment; camt.048 supports setting and changing liquidity reservations."
+      },
+      {
+        "source": "ch-sic:src.snb-instruction-sheet-sic-admission-2025-02-27",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "PDF of 17 November 2023, updated 27 February 2025, read in full. Section 2.1 supports one sight deposit account per participant and one settlement account per participant and service as the general rule, the sight deposit and settlement accounts forming a single legal entity, and the retail-payment duty to receive via the IP service. Section 2.2 supports third-party system operators debiting and crediting participant settlement accounts under one-off authorisation without accounts of their own. English translation; the German original governs."
+      },
+      {
+        "source": "ch-sic:src.six-ig-base-document-v2-7",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Version 2.7 of 20 May 2026, valid from 13 November 2026. Table 11 supports the transfer payment types between the RTGS and IP accounts, IPLQTT to the IP service and IPLQTF from it, as pacs.009 use cases. Section 3.5 carries the amount split rule with the same content as section 4.6 of version 2.5, as the effective note says."
+      },
+      {
+        "source": "ch-sic:src.six-sic-platform-release-notes-2026-release-5-3",
+        "checked_on": "2026-10-08",
+        "checked_by": "validator-V26-sonnet-5.5-2026-10-08",
+        "notes": "Version 1.3 dated 21 September 2026 read for the effective note: the migration of the RTGS service to the SIC5 platform in release 5.3 changes some functional processes to a minor extent, and the detail is placed in an extranet document that was not read."
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "uid": "target-tips:rule.recall-tips-carries-the-recall-but-does-not-track-it",
+  "id": "rule.recall-tips-carries-the-recall-but-does-not-track-it",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "TIPS carries a recall but does not track it or tie it to the payment",
+  "statement": "A participant cannot look to TIPS to keep the books on a recall. TIPS passes the recall request, any request for a status update and a refusal straight between the two sides and stores no data or status for them; only a positive answer, being a payment in the opposite direction, is recorded and settled. Nor does TIPS link that money to the payment being recalled: what is refunded, and how much, is for the two participants to agree, within the rule that the amount may equal or fall short of the original. On the money going back TIPS runs its usual checks (sender rights, accounts, blocking, funds, the platform maximum and duplicates); on the request itself it checks the sender's rights and account and that the recipient can be reached, and, for a cross-currency payment, that the recipient takes cross-currency recalls.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "recalls of settled euro instant payments, including one leg of a cross-currency payment"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 1.5.2.3; section 2.3.1 (opening and Table 34); section 1.5.2, Table 14 (Recall and Recall Response rows)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part V Articles 4(1)(b), 6(7) and 7; Annex III, definitions of positive recall answer and recall request"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.originator-side"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.beneficiary-side"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.recall-forwarded-and-answered-by-the-beneficiary-side"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:exc.positive-recall-answer"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 1.5.2.3 (TIPS forwards the request after checking the requester's authority and the assignee's reachability; stores no message data or status for recalls, status update requests and negative answers; positive answer settled as a reversed payment with the same or a different amount); section 2.3.1, opening paragraphs (recall independent of the recalled transaction; the actors own the refund agreement) and Table 34 (checks on a recall: access rights, instructing party, originator account, beneficiary configured; on a positive answer: also account existence, maximum amount, duplicate, blocking, funds); section 1.5.2, Table 14 (amount equal or lower). Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part V Article 4(1)(b) (positive recall answers processed on the TIPS DCA), Article 6(7) and Article 7, and the Annex III definitions. All read 2026-10-10. Written as what it means for a participant, in Orca's order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the recall flow; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The Guideline provisions cited apply from 2023-03-20 (consolidated text, Article 25(2) and (3)); the UDFS edition read describes release R2026.NOV, and the R2026.JUN edition in production on that date was not read.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 1.5.2.3 supports TIPS acting as a channel that stores no message data or status for recalls, status update requests and negative answers, while a positive answer is settled as a reversed payment; section 2.3.1 opening supports the recall process being independent of the recalled payment with the refund agreed by the participants; Table 14 supports the amount being equal or lower; Table 34 steps 2 and 6p support the checks listed for the request and for the positive answer, including the maximum amount and duplicate checks."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Part V Article 4(1)(b) supports positive recall answers being processed on the TIPS DCA; Article 6(7) supports their settlement check and immediate settlement; Article 7 supports the recall request being forwarded to the payee who may answer either way; the Annex III definitions of recall request and positive recall answer support the roles described."
+      }
+    ]
+  }
+}

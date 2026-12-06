@@ -1,0 +1,72 @@
+{
+  "uid": "google-pay:rule.assurance-details",
+  "id": "rule.assurance-details",
+  "rail": "google-pay",
+  "class": "Rule",
+  "name": "What assuranceDetails says about the credential",
+  "statement": "Where a merchant sets assuranceDetailsRequired to true in its card parameters, the response carries an assurance details object describing what validation was performed on the returned credential, so that the right instrument risk checks can be applied. Its accountVerified field, when true, says cardholder possession validation has been performed. Its cardHolderAuthenticated field, when true, says identification and verification has been performed; when false, Google says the merchant can run the same risk-based authentication it would for a card transaction, which can include a step-up with the 3-D Secure protocol where applicable. Google adds that where both are true no step-up of the returned credential is needed, and where neither is, it recommends the same risk checks and authentication, including a 3-D Secure flow where applicable. A merchant can receive and process the response without using the field at all.",
+  "rests_on": "rule",
+  "facet": "liability",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.web-response-objects",
+      "section": "CardInfo, assuranceDetails; AssuranceDetailsSpecifications"
+    },
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.web-request-objects",
+      "section": "CardParameters, assuranceDetailsRequired"
+    },
+    {
+      "type": "binds",
+      "to": "google-pay:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "google-pay:txn.device-token-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "google-pay:txn.card-on-file-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:liability",
+      "note": "What authentication is worth in a dispute is the network's rule."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:liability",
+      "note": "What authentication is worth in a dispute is the network's rule."
+    }
+  ],
+  "basis": {
+    "sources": "Response objects reference; request objects reference; read 2026-09-20. Who performed the identification and verification is not stated on the page; that it is the issuer is [Inference].",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-08-24",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the rule; the field or behaviour may be older [Unverified].",
+    "source_edition": "Google Pay API for web, response objects reference, last updated 2026-08-24 UTC as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.web-response-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page shows last updated 2026-10-21), CardInfo and AssuranceDetailsSpecifications. Supports: the object appears when assuranceDetailsRequired is true in the card parameters and describes validation already done on the returned credential so suitable instrument risk checks can be chosen; accountVerified true means possession validation was done; cardHolderAuthenticated true means identification and verification was done, and false leaves the merchant free to run its usual risk-based authentication, possibly a 3-D Secure step-up; with both true no step-up is needed, with neither the page recommends the usual risk checks including 3-D Secure where applicable; the response can be processed without using the field. The page does not say who performed the identification, so the issuer attribution stays an inference."
+      },
+      {
+        "source": "google-pay:src.web-request-objects",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read live 2026-10-21 (page last updated 2026-10-20), CardParameters. Supports: assuranceDetailsRequired is an optional boolean in the card parameters, and setting it true asks for the assurance details object describing the validation performed on the returned payment data."
+      }
+    ]
+  }
+}

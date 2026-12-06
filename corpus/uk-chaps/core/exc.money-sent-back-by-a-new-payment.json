@@ -1,0 +1,58 @@
+{
+  "uid": "uk-chaps:exc.money-sent-back-by-a-new-payment",
+  "id": "exc.money-sent-back-by-a-new-payment",
+  "rail": "uk-chaps",
+  "class": "Exception",
+  "name": "Money sent back by a new payment",
+  "summary": "CHAPS has no reversal of a final payment: money paid in error comes back only if the receiving payment service provider agrees to send a new payment of equal value the other way (PFMI 2023 key consideration 8.3). Since 19 June 2023 such returns travel as the ISO 20022 pacs.004 return message, which replaced returning CHAPS payments by MT 202 (ISO 20022 Handbook section 3). The Handbook points to the Technical Guidance on Swift MyStandards for the detail of returns (ISO 20022 Handbook section 3); Orca has not read it, and no Reference Manual section read sets a return rule [Inference].",
+  "money_moves": true,
+  "outcome": "A new, separate CHAPS payment from the receiving side back to the original sender, if the receiving side agrees; the original payment stays final.",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-rtgs-chaps-pfmi-self-assessment-2023",
+      "section": "Principle 8, key consideration 8.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-chaps:src.boe-iso-20022-handbook",
+      "section": "section 3, Return messages"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-chaps:role.direct-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-chaps:rule.finality-settlement-is-final-once-rtgs-shows-it-settled"
+    }
+  ],
+  "basis": {
+    "sources": "RTGS and CHAPS PFMI self-assessment (as at 31 October 2023), Principle 8, key consideration 8.3; Bank of England ISO 20022 Handbook (last updated 24 October 2024), section 3, Return messages, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-06-19",
+    "effective_to": null,
+    "effective_note": "The pacs.004 return message has been in use since 19 June 2023 (ISO 20022 Handbook section 3). The self-assessment describes the service as at 31 October 2023, before the renewed RTGS service the Reference Manual was aligned to in April 2025 (change control register, row effective 28/04/25).",
+    "source_edition": "Bank of England self-assessment of the RTGS and CHAPS services against the PFMI 2023, as at 31 October 2023, published September 2024 (web page last updated 27 January 2025); Bank of England ISO 20022 Handbook web page, last updated 24 October 2024; all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-chaps:src.boe-rtgs-chaps-pfmi-self-assessment-2023",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1 round 2",
+        "notes": "Principle 8, key consideration 8.3 supports that a payment made in error is returned only if the receiving provider agrees to send a new payment of equal value the other way, and that a payment can be revoked only until settlement is final, so the original stays final. It is dated as at 31 October 2023, before the renewed RTGS service, as the record says. It does not mention pacs.004 or any deadline."
+      },
+      {
+        "source": "uk-chaps:src.boe-iso-20022-handbook",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1 round 2",
+        "notes": "Section 3, Return messages (page last updated 24 October 2024), supports that the pacs.004 return message was introduced on 19 June 2023, replaces returning CHAPS payments by MT 202, and that the detail is in Technical Guidance on MyStandards, which the record says Orca did not read. The statement that no Reference Manual section sets a return rule is marked as inference; a text search of the whole 30 June 2026 manual found no return, recall or refund rule, which does not contradict it."
+      }
+    ]
+  }
+}

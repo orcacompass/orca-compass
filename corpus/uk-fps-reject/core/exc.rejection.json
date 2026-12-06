@@ -1,0 +1,74 @@
+{
+  "uid": "uk-fps-reject:exc.rejection",
+  "id": "exc.rejection",
+  "rail": "uk-fps-reject",
+  "class": "Exception",
+  "name": "Rejection",
+  "summary": "The receiving institution answers a payment with a rejection instead of an acceptance, carrying a rejection code. It is one of three answers a receiving institution may give, and it is not the same as a return, which sends money back after a payment was accepted. [Inference] For an immediate payment the payee is not credited and no money moves; Pay.UK does not say this in terms. For a forward dated, standing order or direct corporate access payment that was received and then rejected, the central infrastructure sends a Scheme Return Payment to return the funds (System Principles v11 section 5.5). The money_moves flag follows the immediate-payment reading and is Orca's inference; it does not hold for the asynchronous case.",
+  "money_moves": false,
+  "outcome": "The rejection code goes back through the central infrastructure to the sending institution, which must tell its customer the fate of the payment. [Inference] For an immediate payment no money reaches the payee; for an asynchronous payment that was received and then rejected, the scheme sends the funds back.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "uk-fps-reject:role.receiving-fps-institution"
+    },
+    {
+      "type": "decided_by",
+      "to": "uk-fps-reject:role.receiving-fps-institution"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.rejection-code-required"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps-reject:rule.reject-means-the-payment-never-reaches-the-payee"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-fps:rule.rejection-and-return-code-lists-are-not-published"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-fps-reject:src.payuk-fps-system-principles-v11",
+      "section": "Required Elements, Availability of Funds to the Beneficiary, Fate of Payment"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-fps-reject:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+      "section": "annex, rules 6.2 and 10.1"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:exc.rejection"
+    }
+  ],
+  "basis": {
+    "sources": "Faster Payments System Principles v11, the Availability of Funds to the Beneficiary and Fate of Payment rows of the Required Elements table; Pay.UK's Certainty of Fate proposed rule clarification, annex rules 6.2 and 10.1. Both read 2026-09-20.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date the exception path",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. Pay.UK does not publish the FPS Procedures, Appendix B, FPS Codes, where the code list lives, so when this provision or this code first applied is [Unverified]; the dates given are the editions of the public documents read.",
+    "source_edition": "Faster Payments System Principles v11 (2 January 2026) and Pay.UK's Certainty of Fate proposed rule clarification v1.0 (January 2026), both read 2026-09-20.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-fps-reject:src.payuk-fps-system-principles-v11",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The Availability of Funds to the Beneficiary row of section 9 supports rejection as one of three answers a receiving institution gives, carrying a rejection code. The Fate of Payment row supports the sending institution telling its customer the outcome. Section 5.4 supports the contrast with a return, and section 5.5 supports the Scheme Return Payment exception for received and then rejected asynchronous payments. The no-money-moves reading for an immediate payment is marked as inference in the record and the guide does not state it."
+      },
+      {
+        "source": "uk-fps-reject:src.payuk-certainty-of-fate-rule-clarification-2026-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Annex rule 10.1, in plain type and so existing text, supports the receiving institution specifying a rejection code in its response when it rejects a payment, and its separate bullet on Return Payments supports the contrast between a rejection and a return. Rule 6.2a is proposal text and is not relied on."
+      }
+    ]
+  }
+}

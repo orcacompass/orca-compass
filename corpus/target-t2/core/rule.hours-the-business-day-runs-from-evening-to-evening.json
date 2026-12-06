@@ -1,0 +1,98 @@
+{
+  "uid": "target-t2:rule.hours-the-business-day-runs-from-evening-to-evening",
+  "id": "rule.hours-the-business-day-runs-from-evening-to-evening",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "A T2 business day opens the evening before its value date, at about 18:45, and closes at about 18:45 on that date",
+  "statement": "T2's day does not follow the clock's day. Once the previous day's closing work is done, and not before 18:45, the value date moves to the next business day (on a Friday evening, to Monday) and a short start-of-day phase prepares the new day. Settlement then opens in stages through the evening and night: central bank operations on MCAs from 19:00, and from 19:30 liquidity transfers on both MCAs and RTGS DCAs and ancillary system orders in RTGS. Customer and interbank payments come last: they are processed only from 02:30 until their cut-offs at 17:00 and 18:00, with a maintenance window possibly in between. After the 18:00 cut-off, the last settlement attempts and the last standing orders, the end-of-day phase (until about 18:45) checks that everything is final, reports, closes the books, and runs CLM's later cut-offs for standing facilities and for central banks. All times are planned times in the local time at the ECB's seat, which the UDFS gives as CET or CEST. A time is the earliest an event can happen and can slip if earlier processing has not finished; the operator can change the schedule in exceptional circumstances; and on the last business day of a minimum reserve maintenance period the times from 18:15 on, and the next day's start, are 15 minutes later.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "02:30",
+        "18:00",
+        "18:45",
+        "19:00",
+        "19:30"
+      ],
+      "timezone": "Europe/Berlin",
+      "on": "business_day",
+      "text": "Planned euro times, local time at the ECB's seat (CET or CEST): change of business day at about 18:45 on the previous day, CLM settlement from 19:00, RTGS liquidity transfers and ancillary system orders from 19:30, customer and interbank payments from 02:30, end of day from 18:00"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part I Article 19(2); Appendix V paragraphs 4 to 6 with the schedule table and its notes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.ecb-guideline-2024-2616",
+      "section": "Annex point 1, replacement of Appendix V point 6, and Article 2(2)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.4.1 to 3.4.4.5 (printed pages 49, 51 to 53, 56 to 59, 61, 63 and 66 to 67)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-clm-udfs-r2026-nov",
+      "section": "sections 3.4.3, 3.4.4.1 to 3.4.4.2.3 and 3.4.4.4 (printed pages 57, 60 to 67 and 71 to 73)"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.operator"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.rtgs-dca-holder"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.mca-holder"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Part I Article 19(2) (schedule changes in exceptional circumstances) and Appendix V paragraphs 4 and 5 (day opened the previous evening; reference time at the ECB's seat) and paragraph 6 with its table and notes (18:45, 19:00, 19:30, 02:30 and 18:00 rows; 15 minutes later on the last day of the reserve maintenance period). Guideline (EU) 2024/2616, Annex point 1 and Article 2(2) (the table in force from 1 December 2024). T2 RTGS UDFS R2026.NOV sections 3.4.1 (business day from 18:45 to 18:45), 3.4.2 (planned, revised and effective times; operator control; CET or CEST), 3.4.3 (five periods), 3.4.4.1 (start of day not before 18:45), 3.4.4.2 (RTS I from 19:30), 3.4.4.4 (RTS II from 02:30 to 18:00), 3.4.4.4.3 (customer window from 02:30) and 3.4.4.5 (end of day 18:00 to 18:45). T2 CLM UDFS R2026.NOV sections 3.4.3, 3.4.4.1 (start of day 18:45 to 19:00), 3.4.4.2 to 3.4.4.2.3 (CLM RTS from 19:00, liquidity transfers from 19:30, cut-off 18:00) and 3.4.4.4 (end of day, 18:15 and 18:40 cut-offs). All read 2026-10-24.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2024-12-01",
+    "effective_to": null,
+    "effective_note": "2024-12-01 is the date from which the euro area central banks apply Guideline (EU) 2024/2616 (its Article 2(2)), which put in place the Appendix V table cited. The table it replaced, in force from 2023-03-20, was not read, so whether these times also held before 2024-12-01 is not checked here. The times are planned times as given in the R2026.NOV UDFS (11 September 2026).",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; Guideline (EU) 2024/2616 (OJ L, 4.10.2024); T2 RTGS UDFS R2026.NOV (11 September 2026); T2 CLM UDFS R2026.NOV (11 September 2026). All read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read at the Publications Office copy of the same CELEX text because EUR-Lex gave an empty reply to a plain request. Annex I Part I Article 19(2) supports the schedule being changeable in exceptional circumstances. Appendix V points 4 and 5 support the business day opening in the evening of the previous business day and the reference time being local time at the ECB seat. The point 6 rows support the approximate 18:45 change of value date, 19:00 central bank operations on MCAs, 19:30 liquidity transfers and AS transfer orders, customer and interbank payment processing from 02:30 with the 17:00 and 18:00 cut-offs, end-of-day items, and the note moving the 18:15, 18:40, 18:45, 19:00 and 19:30 times 15 minutes later on the last day of the reserve maintenance period. Guideline and UDFS are two documents of one authority."
+      },
+      {
+        "source": "target-t2:src.ecb-guideline-2024-2616",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Read at the Publications Office copy of CELEX 32024O2616. The Appendix V point 6 table in its Annex carries the same rows and the same 15-minute note as the record, and Article 2(2) has the central banks apply it from 1 December 2024. The table in force before that date was not read, as the record says."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Section 3.4.1 (printed page 49) supports the business day starting at 18:45 on the previous working day and ending at 18:45 on the next, with Friday evening opening Monday. Section 3.4.2 (pages 51 to 52) supports planned times being the earliest an event can happen, operator control of the schedule, and times being indicative CET or CEST. Section 3.4.3 (page 53) and 3.4.4.1 to 3.4.4.5 (pages 56 to 67) support the five periods, start of day not before 18:45, RTS I from 19:30 with liquidity transfer and AS windows, RTS II from 02:30 to 18:00 with customer and interbank windows closing at 17:00 and 18:00, a possible maintenance window in between, and end of day from 18:00 to about 18:45 with the finality check, reporting and close of service, plus the 15-minute shift on the last day of the reserve maintenance period."
+      },
+      {
+        "source": "target-t2:src.t2-clm-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.4.3 and 3.4.4.1 to 3.4.4.2.3 (printed pages 57 and 60 to 67) support CLM start of day from 18:45 to 19:00, CLM settlement from a planned 19:00 CET, the liquidity transfer window opening at a planned 19:30 CET, and the 18:00 cut-off. Section 3.4.4.4 (pages 71 to 73) supports the end-of-day period with the later 18:15 and 18:40 cut-offs for standing facilities and for central bank marginal lending requests."
+      }
+    ]
+  }
+}

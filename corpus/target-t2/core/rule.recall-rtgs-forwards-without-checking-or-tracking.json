@@ -1,0 +1,74 @@
+{
+  "uid": "target-t2:rule.recall-rtgs-forwards-without-checking-or-tracking",
+  "id": "rule.recall-rtgs-forwards-without-checking-or-tracking",
+  "rail": "target-t2",
+  "class": "Rule",
+  "name": "RTGS forwards a recall and its answer without checking the payment or following the case",
+  "statement": "For a recall RTGS works as a relay, not a case manager. It first tries the request as a revocation. If it finds the order still waiting it revokes it; if the order was already rejected or revoked it denies the request with an error code. If the order has settled, or RTGS cannot find it among the current business day's payments, it sends the request on to the receiver named in it without confirming that the payment exists, so a recall may concern a payment settled on an earlier business day. When the payee answers with a camt.029, RTGS does not validate the confirmation code in it and forwards the answer as received. RTGS also does not check, when a pacs.004 arrives, whether a recall preceded it, and nothing in the texts read has RTGS keep a recall open, chase an answer or connect a later return to the request [Inference: from the forwarding steps described and the absence of any tracking step]. The case is for the two banks to manage.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+      "section": "sections 3.5.3.8, 4.1.4.1 and 5.3.2.14.3 (printed pages 93, 240 to 244 and 563)"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-t2:src.t2-rtgs-urd-r2026-nov",
+      "section": "sections 1.4.2, 1.4.3.3, 1.4.3.5 and 1.4.3.6 (printed pages 27 and 29 to 30)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.customer-credit-transfer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-t2:txn.interbank-credit-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payer"
+    },
+    {
+      "type": "binds",
+      "to": "target-t2:role.payee"
+    },
+    {
+      "type": "see_also",
+      "to": "target-t2:exc.recall-request"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips:rule.recall-tips-carries-the-recall-but-does-not-track-it"
+    }
+  ],
+  "basis": {
+    "sources": "T2 RTGS UDFS R2026.NOV: section 3.5.3.8 (no validation that a recalled payment exists, so the request may refer to a payment of an earlier business day; no check for a preceding recall when a return arrives, printed page 93); 4.1.4.1 (process steps: revoke an unsettled order, otherwise forward or reject, pages 240 to 244); 5.3.2.14.3 (inbound camt.029 confirmation codes not validated by RTGS and forwarded, page 563). T2 RTGS URD R2026.NOV: 1.4.2 (rejected or revoked original gets a denial; settled or not found in the current business day's payments is forwarded; an incoming answer is forwarded, page 27); 1.4.3.3, 1.4.3.5 and 1.4.3.6 (pages 29 to 30). All read 2026-10-24.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3), as amended by M1); it is the earliest date the sources read support. The detail is cited from the R2026.NOV UDFS (11 September 2026) and URD (10/09/2026); earlier releases were not read.",
+    "source_edition": "T2 RTGS UDFS R2026.NOV (11 September 2026); T2 RTGS URD R2026.NOV (10/09/2026). Both read 2026-10-24.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-t2:src.t2-rtgs-udfs-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 3.5.3.8 (printed page 93), 4.1.4.1 validation and routing steps (pages 242 to 244), 4.1.5.1 (page 247) and 5.3.2.14.3 (page 563). Supports, in the record order: revocation tried first; an unsettled order revoked; a settled order, or one not found, leading to the request being forwarded to the receiver in it; no check that the recalled payment exists, so an earlier business day payment can be the subject; the camt.029 answer being forwarded with its confirmation codes not validated by RTGS; and no check whether a recall preceded an arriving pacs.004, which RTGS settles like any other payment order. The no-tracking sentence is the record own marked inference from the absence of any tracking step in these sections."
+      },
+      {
+        "source": "target-t2:src.t2-rtgs-urd-r2026-nov",
+        "checked_on": "2026-10-25",
+        "checked_by": "validator-recheck-sonnet-2026-10-25",
+        "notes": "Sections 1.4.2 (printed page 27), 1.4.3.3 (page 29) and 1.4.3.5 to 1.4.3.6 (pages 29 to 30). Supports: a request about an order already rejected or revoked being denied with a reason code; a settled order, or one not found among the payments of the current business day, being forwarded to the receiver named in the request with a notification to the sender; an incoming payment return being processed like any other payment order; and an incoming recall answer being forwarded to the receiver named in it. Public primary level."
+      }
+    ]
+  }
+}

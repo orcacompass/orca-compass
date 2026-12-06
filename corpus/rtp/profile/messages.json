@@ -1,0 +1,95 @@
+{
+  "uid": "rtp:messages",
+  "id": "messages",
+  "rail": "rtp",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What messages exist on this rail, and what standard are they in?",
+  "statement": "RTP runs on ISO 20022, through TCH's own usage rules called the RTP Technical Specifications. The Operating Rules name the business message families and leave their format to the specifications; they give neither the ISO message identifiers nor the code lists. TCH's technical documentation page says that downloading the specification documents means agreeing to the terms they carry, and as of 2026-10-10 Orca has not accepted those terms. TCH's public technical documentation page indexes nine specification documents and names the ISO identifier of seven families in them: pacs.008 for the credit transfer, pacs.002 for the status report (the document the page says holds the list of acceptable reject reason codes), pain.013 and pain.014 for the Request for Payment and its response, camt.026 and camt.028 for the Request for Information and its response, camt.056 and camt.029 for the Request for Return of Funds and its response, camt.035 for the Payment Acknowledgement and remt.001 for the stand-alone Remittance Advice. The 2021 return request guidance names only four of these, and the page does not name an identifier for the Business Application Header or the Administrative Messages. The documents behind the page, which hold the field layouts and the reason codes themselves, are not recorded here.",
+  "rules": [
+    "rtp:rule.messages-the-standard",
+    "rtp:rule.messages-iso-terminology-has-no-legal-effect",
+    "rtp:rule.messages-payment-messages-and-their-responses",
+    "rtp:rule.messages-payment-related-messages",
+    "rtp:rule.messages-iso-identifiers-confirmed-by-a-public-tch",
+    "rtp:rule.messages-the-rest-of-the-catalogue-is-not-public",
+    "rtp:rule.messages-reason-codes-live-in-the-specifications-not-the",
+    "rtp:rule.messages-fields-the-rules-do-mandate",
+    "rtp:rule.messages-tokens-in-messages",
+    "rtp:rule.messages-what-must-reach-the-customer"
+  ],
+  "exceptions": [
+    "ISO 20022's own public catalogue could not be consulted: iso20022.org returned HTTP 403 to a plain fetch on 2026-09-17, and no user agent was spoofed. Generic ISO message names are therefore not cited here.",
+    "A code valid in the ISO external code sets is not necessarily permitted on RTP; the TCH specification decides [Inference: read from Rule V.E.3.b, which requires a reject to carry a valid and most appropriate reason code as the specifications set out, and from Rule I.D, together with the technical documentation page placing the list of acceptable reject reason codes in the status report document; no source states the ISO comparison itself]. As of 2026-10-10 Orca has not read the specification.",
+    "TCH's own listings disagree on versions: on 2026-10-10 its technical documentation page listed five message documents at versions 2.3 and 2.4, last updated January to May 2019, and four at version 2.2, last updated April 2018, while its document library listed the RTP Message Specifications at version 5.0. Which version a given participant builds to was not checked.",
+    "The RTP Technical Specifications are versioned separately from the Operating Rules and change on their own cycle, so a message fact can go stale without any rules edition changing (Rule I.A.95)."
+  ],
+  "applies_to": "all messages exchanged between RTP participants and the RTP System",
+  "caveat": "This facet is deliberately thin. The authoritative message catalogue and every permitted code list sit in documents whose terms Orca had not accepted as of 2026-10-10, so what is recorded here is only what TCH states in its public rulebook, its public guidance and its public listing pages. Absence of a message from this record is a gap in Orca, not evidence the message does not exist.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "rtp:return"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:participants"
+    },
+    {
+      "type": "see_also",
+      "to": "rtp:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC), read in full for this record: Rule I.A.43, I.A.56, I.A.58 to I.A.61, I.A.76 to I.A.86 (message definitions), I.A.95 (RTP Technical Specifications), I.D (ISO 20022 basis and precedence), II.A (compliance), II.F.2 (information to customers), II.H (payment transparency fields), II.M (Tokens), V.E.3.b (reject reason codes), VII.A (non-payment messages), VII.D.2 and VII.D.4 (FRAD, UPAY, CUST, RJCR named in the rules). TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public; guidance, not rule), use case page and operating guidelines 3, 10 and 11, for pacs.008, pacs.002, camt.056 and camt.029. The RTP Message Specifications and the per-message technical documents were not opened, as recorded under Blocked in Orca's RTP rail brief (the rail's unpublished planning brief). iso20022.org returned HTTP 403 to a plain fetch on 2026-09-17. Restated 2026-10-10 under the cite-do-not-reproduce rule: every detail line (The standard, ISO terminology has no legal effect, Payment messages and their responses, Payment-related messages, ISO identifiers confirmed by a public TCH document, The rest of the catalogue is not public, Reason codes live in the specifications, not the rules, Fields the rules do mandate, Tokens in messages, What must reach the customer) tracked the wording or clause order of the Operating Rules edition effective 2026-06-01 and the 2021 guidelines, fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. The field line now says, as Rule II.H.1.c does, that a payee must be shown as ultimate creditor on any payment to a payee, not only on an on behalf of payment. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Fixed 2026-10-10 by fixer F38 after validator V12, who read TCH's technical documentation page again: the statement said only four identifiers were confirmed and left pacs.002 undescribed, but the page names seven families' identifiers and describes pacs.002 as the status report that holds the reject reason code list; it now says so, and exception 2 now counts the four documents at version 2.2 as well as those at 2.3 and 2.4. The technical documentation page was read, the documents behind it were not. Earlier, fixed 2026-10-10 by fixer F35 after validator V10: the statement and exception 1 no longer call the specifications gated behind the RTP Documentation Agreement as a fact about TCH; the terms now rest on TCH's technical documentation page (read 2026-10-10) and Orca's not having accepted them is a dated observation; pacs.002 is described as the guidance lists it, with its content marked as read from the ISO name; exception 2, which cited no guide, now states the version gap between TCH's technical documentation page and its document library, both read that day. The field duties Rule was superseded on 2026-09-30 by a successor citing Rule III.H of the edition effective 2026-10-04. Fixed 2026-10-18 by the batch 2 fixer, from the Operating Rules edition effective 2026-10-04 and TCH's technical documentation page, read again that day: exception 1 now marks the ISO comparison as Orca's inference and says what it is read from, instead of stating it unmarked. This edit returns the record to draft; the earlier checks are kept as history.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "The message families and the ISO 20022 basis are present in the edition effective 2026-06-01, and the identifiers named in the statement appear on TCH's technical documentation page read 2026-10-10 (four of them also in the 2021 guidelines). The RTP Message Specifications are at version 5.0 and the reports specification at 5.2 per Orca's RTP rail brief (the rail's unpublished planning brief), neither consulted, so the current message set is [Unverified].",
+    "source_edition": "TCH RTP Operating Rules, edition effective 2026-06-01 (marked PUBLIC); TCH RTP Request for Return of Funds Guidelines and Suggested Practices, dated 2021-01-21 (marked Public); TCH RTP Technical Documentation page read 2026-10-10",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-06-01",
+        "checked_on": "2026-09-17",
+        "checked_by": "validator-sonnet-2026-09-17",
+        "notes": "Confirms the ISO 20022 basis of the RTP Technical Specifications and that ISO terms have no legal effect on the payment's status (I.D, II.A); the payment message and response definitions, and the named payment-related messages (I.A.58-61); that the specifications, not the rules, hold reason codes, with only FRAD, UPAY, CUST and RJCR named in passing (V.E.3.b, VII.D.2, VII.D.4); the payment transparency and name-field requirements (II.H.1, II.H.2); that any participant may send or receive Token-bearing messages whether or not enrolled, identified by a Token Participant Identifier that TCH publishes on its public website (II.M.1, II.M.2); and the customer information-availability duty and its exceptions (II.F.2). Does not address the guidance-sourced line naming pacs.008, camt.056 and camt.029, which rests on the 2021 guidelines."
+      },
+      {
+        "source": "rtp:src.tch-rtp-request-for-return-of-funds-guidelines-2021",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "All eight pages read. The guidance uses exactly four ISO identifiers: pacs.008 for the credit transfer, camt.056 and camt.029 for the request and its response, and pacs.002 only in the list of messages every participant must support, without saying what it carries."
+      },
+      {
+        "source": "rtp:src.tch-rtp-technical-documentation-page",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "Fetched 2026-10-18. The page indexes nine documents and gives ISO identifiers for seven families: pacs.008, pacs.002, pain.013 with pain.014, camt.026 with camt.028, camt.056 with camt.029, camt.035 and remt.001; it gives none for the Business Application Header or the Administrative Messages, says the status report document holds the acceptable reject reason codes, ties downloads to the terms the documents carry, and lists five documents at versions 2.3 or 2.4 dated January to May 2019 and four at 2.2 dated April 2018. The TCH RTP document library page, fetched the same day, lists the Message Specifications at version 5.0."
+      },
+      {
+        "source": "rtp:src.tch-rtp-operating-rules-2026-10-04",
+        "checked_on": "2026-10-18",
+        "checked_by": "validator-v34-sonnet-5-5",
+        "notes": "Read all 59 pages. Rule I.D supports the ISO 20022 basis of the Technical Specifications, the definitions in I.A.52 and I.A.73 to I.A.94 support the message families the rules name and leave to the specifications, and a search found no pacs, camt, pain or remt identifier and no code list in the edition. Rule V.E.3.b supports the reject reason code being one the specifications allow, the basis of the marked inference. The definition of RTP Technical Specifications in I.A.103 (I.A.95 in the edition effective 2026-06-01) supports specifications issued by TCH from time to time."
+      }
+    ]
+  }
+}

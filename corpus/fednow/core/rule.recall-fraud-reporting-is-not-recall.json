@@ -1,0 +1,58 @@
+{
+  "uid": "fednow:rule.recall-fraud-reporting-is-not-recall",
+  "id": "rule.recall-fraud-reporting-is-not-recall",
+  "rail": "fednow",
+  "class": "Rule",
+  "name": "Fraud reporting is not recall",
+  "statement": "A fraud report is information passed on so that the participants and the Reserve Banks can look into, remediate and guard against a suspect transfer (Appendix C 1.2.3, 2.7); none of the texts gives the report itself a power to cancel the payment or move funds back [Inference: they are silent on its effect, and describe only the relay]. A participant that wants the receiver to cancel or return is steered to a nonvalue message for that request, and Appendix C 2.4 words it as what the participant should do, not must. The money itself returns, if the receiver agrees or acts on its own, as a pacs.004 payment return, which is a value message and a new payment (Operating Procedures 15.2). One message can carry both: a camt.056 with reason code FRAD is a return request that also meets the fraud reporting duty, and a receiving participant that returns funds it finds fraudulent can do both with a pacs.004 carrying FR01 (Operating Procedures 15.2.b). The report is its own duty under Appendix C: it follows the participant's own investigation, goes to the service and to the other participant on the transfer, and is only relayed by the Reserve Banks, which may check its format but neither add to it nor assess it.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.frb-operating-circular-8-2026-04-01",
+      "section": "Appendix C, sections 2.1 to 2.4"
+    },
+    {
+      "type": "sourced_from",
+      "to": "fednow:src.fednow-service-operating-procedures-2026-04",
+      "section": "section 15.2.b Fraud Reporting with Return Request and Payment Return, p.92"
+    },
+    {
+      "type": "binds",
+      "to": "fednow:role.fednow-sender"
+    },
+    {
+      "type": "binds",
+      "to": "fednow:role.fednow-receiver"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of fednow:recall by the 2026-09 Orca Core migration; the claim and its wording are the fact's, which cited it to Operating Circular 8 Appendix C, sections 2.2, 2.3 and 2.4. Its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from. Reworked 2026-10-10 (F34) after reading Operating Circular 8 effective 2026-04-01 Appendix C again: the sections it rests on are 2.1 to 2.4 (2.1 investigation, 2.2 and 2.3 the report and the Reserve Banks' relay role, 2.4 the nonvalue message for a cancellation or return request); section 2.4 says such a request should be sent, not that it must, and 2.3 lets the Reserve Banks run format checks, both now stated. Restated 2026-10-11 by fixer F39 after reading both texts again (V13): the old first sentence said a report recovers nothing and that the funds come back by a nonvalue message; the texts do not say the first, and the funds return in a pacs.004 payment return (a value message) while only the request travels as a nonvalue message, so the first sentence is now Orca's own structure with the silent part marked [Inference]. Fixed 2026-10-11 by fixer F37 after reading Appendix C and Operating Procedures version 3.6 section 15.2.b: the word separate is gone, since a camt.056 with FRAD (or a pacs.004 with FR01) both reports the fraud and asks for or makes the return, as fednow:rule.return-fraud-codes-ride-the-same-messages states.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Split out of fednow:recall by the 2026-09 Orca Core migration; no rule change identified. The line's own claim is not new on the fact's date, so effective_since is recorded as long-standing; the fact carries its own date.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V16-2026-10-11",
+        "notes": "Appendix C 1.2.3 and its opening paragraph support the purpose of a report and the permitted use in 2.7; 2.1 to 2.3 support the order of investigation, report to the service and the other participant, and the Reserve Banks relaying without adding to or assessing the report while running format checks; 2.4 supports that a participant seeking cancellation or return should use a nonvalue message, not must; section 2.29 makes a nonvalue message any message that is not a payment order, and section 9.6 supports that a return is a new funds transfer. No text gives a report itself a power to cancel or move funds, and the record marks that as an inference."
+      },
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V16-2026-10-11",
+        "notes": "Section 15.2 supports that a camt.056 is a nonvalue message, that a camt.056 with FRAD or a pacs.004 with FR01 also meets the fraud reporting requirement, and that a pacs.004 is a payment that follows the processing of a pacs.008; the definitions near the start list pacs.004 among value messages. Footnote 144 supports that fraud return requests sit outside the 60 day guideline."
+      }
+    ]
+  }
+}

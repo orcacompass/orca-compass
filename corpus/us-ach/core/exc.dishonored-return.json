@@ -1,0 +1,102 @@
+{
+  "uid": "us-ach:exc.dishonored-return",
+  "id": "exc.dishonored-return",
+  "rail": "us-ach",
+  "class": "Exception",
+  "name": "Dishonored return",
+  "summary": "The ODFI answers a return it considers mishandled by sending a dishonored return to the RDFI, marked with a code from R61 to R70. The grounds fall into four kinds: timing (the return was late), identification (misrouted, a duplicate, or fields that disagree with the original entry), consent (the return claimed an ODFI request or permission the ODFI never gave), and reversals (R62, where the reversal process left the Receiver with an unintended credit).",
+  "money_moves": true,
+  "outcome": "The ODFI disputes the return instead of accepting it. Operating Circular 4 (paragraph 15.1) has the Reserve Banks settle a disputed return provisionally, subject to receipt of funds from the receiving bank, and reverse that provisional settlement if the receiving bank in turn disputes the claim under the ACH rules. Which bank ends up paying which depends on whether the original entry was a debit or a credit [Inference from the direction in which a return moves money]. The RDFI has 2 banking days from the settlement date of the dishonored return to contest it. The sources read do not say what follows if it does not [Unverified].",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "decided_by",
+      "to": "us-ach:role.odfi"
+    },
+    {
+      "type": "follows",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.dishonor-window-5-banking-days"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+      "section": "codes to be used by ODFIs for dishonored return entries"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+      "section": "dishonored returns, page 11"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+      "section": "ACH dishonored return reason codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.treasury-green-book-2025-03",
+      "section": "Returns chapter section D"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.return-returns-can-be-sent-back-again"
+    },
+    {
+      "type": "enters",
+      "to": "us-ach:state.return-dishonored"
+    }
+  ],
+  "basis": {
+    "sources": "CBS Bank quick reference (March 2025), Jefferson Bank Obligations of Originators (March 2022), Bank of North Dakota ACH overview (2024) and the Treasury Green Book (2025-03), all read 2026-09-19. For the 2026-10-21 restatement of the outcome and summary, Federal Reserve Banks Operating Circular 4 (effective 2026-01-05) paragraphs 14.2 and 15.1 and the CBS Bank guide's R62 row were also read; neither is cited in this record's relations or corroboration. The Nacha Operating Rules were not consulted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No rule change identified in the sources read.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the public sources named in its relations and basis",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.treasury-green-book-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Returns chapter section D, page 4-7, read. Supports a dishonor being triggered by a mismatch between the return and the original payment data, the Treasury disbursing office as an ODFI side dishonoring, and the identification and timing codes R61, R67, R68, R69 and R70 as dishonor codes. It does not list R62 and says nothing on the reserve bank settlement effect."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Pages 5 and 6 read, the dishonored return table with the R61, R62, R67, R68, R69 and R70 rows and the heading over the contested codes. Supports the ODFI sending the dishonor, the four kinds of ground in the summary (late return, misrouted or duplicate or field errors, a claimed ODFI request or permission, the R62 reversal case), the use of only R61, R62 and R67 to R70 for it, and the RDFI two banking day period from the dishonored return settlement date for contesting. Does not say what follows when the RDFI does not contest, which the record marks as unverified; the dollar direction in the outcome is marked as inference."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page 11, the dishonored returns and contested dishonored returns sections, and pages 14 and 15, the dishonor code lists, read. Supports the ODFI dishonoring a return to dispute its handling or to flag an identification error, the late, misrouted and incorrect-information grounds, the R62 and R70 grounds from the code lists, and the RDFI two banking day response window from the dishonored return settlement date."
+      },
+      {
+        "source": "us-ach:src.bank-of-north-dakota-ach-overview-2024",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Page 11, the dishonored return and contested dishonored return code lists, read. Supports the ODFI using R61, R62 and R67 to R70 to dishonor a return and the RDFI two banking day window to contest. It does not describe the four kinds of ground, the reserve bank settlement effect or what follows an uncontested dishonor."
+      },
+      {
+        "source": "us-ach:src.frb-operating-circular-4-2026-01-05",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Paragraph 15.1 read. Supports the outcome statement that the Reserve Banks settle a disputed return provisionally, subject to funds from the receiving bank, and reverse that provisional settlement when the receiving bank disputes the claim in turn. Paragraph 14.2 read for the settlement of returned items in general. Operating Circular 4 does not say which bank ends up paying, which the record marks as inference, nor what follows an uncontested dishonor."
+      }
+    ]
+  }
+}

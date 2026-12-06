@@ -1,0 +1,66 @@
+{
+  "uid": "visa:hours",
+  "id": "hours",
+  "rail": "visa",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When is Visa authorization available, and how fast must an issuer answer?",
+  "statement": "Authorization never closes: every Member must provide authorization services around the clock, every day, either itself or through a processor. Issuers have seconds to answer, and when they do not, Visa answers for them through Stand-In Processing. Clearing and settlement processing days and cut-offs are not in the public rules.",
+  "rules": [
+    "visa:rule.hours-always-on",
+    "visa:rule.hours-issuer-response-limits",
+    "visa:rule.hours-visa-answers-on-timeout",
+    "visa:rule.hours-merchant-timeout-floor"
+  ],
+  "exceptions": [
+    "US Region: an issuer or its authorizing processor, stand-in included, must keep its average response time at or under 5 seconds in each calendar month (VR 7.3.3.1).",
+    "Europe Region: the 15-second merchant timeout floor does not apply (VR 7.3.4.2 note 1), and the Card Verification Service duty does not apply there; a Member using Visa for processing refers to the Visa Europe Operating Regulations - Processing (VR 7.3.3.1 note 1).",
+    "Clearing and settlement processing days, windows and cut-offs are in VisaNet manuals, which were not read [Unverified]."
+  ],
+  "applies_to": "Authorization services in all Visa Regions",
+  "caveat": "Always-on authorization does not mean always-on settlement. Funds move on Visa's settlement schedule, which the public rules do not publish.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:decision-points"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:91"
+    },
+    {
+      "type": "see_also",
+      "to": "visa-decline:83"
+    }
+  ],
+  "basis": {
+    "sources": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026 (marked Visa Public), fetched 2026-09-19 with a plain GET from https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf (7,591,762 bytes, 923 pages, PDF created 2026-04-21) and read with python3. Sections read for this record: 7.3.2.1, 7.3.3.1, 7.3.4.1, 7.3.4.2, and the glossary entry named. Rules are cited by section and ID#; nothing is quoted, and the wording and order here are Orca's own.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "Not dated in the edition read",
+    "effective_to": null,
+    "effective_note": "Stated as the rules read in the 18 April 2026 edition; the rules cited carry their own last-updated months in their ID# footers. Visa publishes a new edition each April and October, and the next is expected in October 2026 [Inference from the edition pattern].",
+    "source_edition": "Visa Core Rules and Visa Product and Service Rules, edition 18 April 2026",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "visa:src.visa-rules-2026-04-18",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read on 2026-10-21 from the live 18 April 2026 edition. 7.3.3.1 (ID# 0004381) supports the round-the-clock, every-day authorization duty on every Member and the four ways to meet it, the US monthly average response time, and the two Europe carve-outs: the Card Verification Service duty and the processing reference to the Visa Europe regulations. 7.3.4.1 (ID# 0004385) with Table 7-1 supports the response limits in seconds by region and transaction type and the Stand-In Processing answer when no issuer reply arrives, by Visa or in Europe by the Visa Scheme Processor. 7.3.2.1 (ID# 0005498) supports the Stand-In approval code arrangement. 7.3.4.2 (ID# 0030580) supports the 15 second floor on merchant timeouts and its Europe carve-out. A text search of the whole edition found no clearing or settlement processing days or cut-off times, which supports the not-published statements; the record marks the VisaNet manuals as unread."
+      }
+    ]
+  }
+}

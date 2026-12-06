@@ -1,0 +1,132 @@
+{
+  "uid": "uk-bacs-advice:AUDDIS.M",
+  "id": "AUDDIS.M",
+  "rail": "uk-bacs-advice",
+  "class": "ReasonCode",
+  "name": "Transaction code and user status incompatible",
+  "group": "technical",
+  "summary": "The AUDDIS transaction code sent is not allowed for the service user's current AUDDIS status, for example conversion items sent after the service user has gone live.",
+  "triggers": [
+    "A conversion (0S) item arrived after the service user went live on AUDDIS"
+  ],
+  "actions": [
+    "Service user: act on the advice in its report within three working days of the report becoming available.",
+    "Service user: resubmit using the transaction code that fits its status, which Acquired gives as a new instruction (0N) rather than a conversion"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resubmit with a permitted transaction code."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "any",
+    "transaction_types": [
+      "uk-bacs:txn.direct-debit"
+    ],
+    "excludes": [],
+    "text": "a Direct Debit Instruction a service user lodged electronically under AUDDIS, on any account type at any paying PSP"
+  },
+  "caveat": "Not an ISO 20022 code. The character is reused across Bacs reports with different meanings, so this record is report-qualified: never carry a meaning from the same character in another report. Pay.UK's own list is behind the bacs.co.uk login and was not consulted. Only Acquired explains the trigger. Numeral and Access give the label without a circumstance. Access's help centre table omits this code.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "uk-bacs:exc.ddi-rejected",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+          "section": "AUDDIS reason code M"
+        },
+        {
+          "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+          "section": "AUDDIS reason code M"
+        },
+        {
+          "source": "uk-bacs-advice:src.access-paysuite-auddis-reason-codes",
+          "section": "AUDDIS reason code M"
+        },
+        {
+          "source": "uk-bacs-advice:src.payuk-bacs-system-principles-v18",
+          "section": "section 6, Bacs Messaging Service: bank returned AUDDIS advice"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "uk-bacs:role.paying-psp",
+      "evidence": [
+        {
+          "source": "uk-bacs-advice:src.payuk-bacs-system-principles-v18",
+          "section": "section 6, Bacs Messaging Service: bank returned AUDDIS advice"
+        }
+      ],
+      "note": "[Inference] System Principles v18 section 6 (the bank returned AUDDIS advice carries a reason code) has the paying PSP sending the advice or return. No source read says so for this code on its own, and Pay.UK does not say whether Bacs itself generates any AUDDIS code during validation."
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.act-on-advices-within-three-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.paying-psp-accepts-or-rejects-a-ddi"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.auddis-rejection-reported-within-five-working-days"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "concerns",
+      "to": "uk-bacs:mandate.direct-debit-instruction"
+    }
+  ],
+  "basis": {
+    "sources": "Listed with this meaning by Acquired, Numeral and Access PaySuite. Sources read 2026-10-16: Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's AUDDIS reason codes guide (updated 22 July 2026 by its stamp). The meaning is restated in Orca's own words; the vendor handling advice is vendor practice and is not carried into the actions. Confidence is capped at medium because the governing authority's list was not read.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: no public source read dates this code",
+    "effective_to": null,
+    "effective_note": "No public source read says when this code became permitted on Bacs [Unverified]. Pay.UK does not publish the code lists; the vendor pages this record rests on carry their own update stamps, read 2026-10-16.",
+    "source_edition": "Acquired's Bacs reason codes page (stamped updated two months before 2026-10-16); Numeral's Bacs reason codes page (stamped updated 12 months before 2026-10-16); Access PaySuite's AUDDIS reason codes guide (updated 22 July 2026 by its stamp). None states which edition of the Pay.UK Guide and Rules it follows. Pay.UK's Guide and Rules (Service User's Guide to the Direct Debit Scheme version 5.9 on the public index page) are behind the bacs.co.uk login and were not consulted.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs-advice:src.acquired-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The AUDDIS table on Acquired's Bacs Reason Codes page lists code M with a meaning that matches the record: the transaction code sent is not allowed for the service user's current AUDDIS status. Its circumstance explains the trigger the record gives, conversion items sent after the service user went live, and says the service user should resubmit with a new instruction code. Only Acquired gives that circumstance, as the record's caveat says."
+      },
+      {
+        "source": "uk-bacs-advice:src.numeral-bacs-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Numeral's Bacs reason codes table lists code M under AUDDIS with a label that matches the record's meaning (the transaction code sent is not allowed for the service user's current AUDDIS status). The row gives a label only, so it supports the meaning and group but not the circumstances, handling or retry guidance."
+      },
+      {
+        "source": "uk-bacs-advice:src.access-paysuite-auddis-reason-codes",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Access PaySuite's AUDDIS reason codes guide lists code M with a meaning that matches the record: the transaction code sent is not allowed for the service user's current AUDDIS status. Its entry gives the same meaning in general terms and advises reviewing submission settings and user status."
+      },
+      {
+        "source": "uk-bacs-advice:src.bacs-glossary",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "The glossary entries for AUDDIS and for the 0S transaction code support the record's description of 0S as the code for converting an existing manually set up DDI."
+      },
+      {
+        "source": "uk-bacs-advice:src.the-little-bacs-book-version-2-july-2024",
+        "checked_on": "2026-10-16",
+        "checked_by": "uk-bacs-advice validator (Sonnet 5.5)",
+        "notes": "Page 5 of The Little Bacs Book (version 2, July 2024) supports the action line's three working day duty for advices in reports generally, and Bacs System Principles v18 lists the bank returned AUDDIS advice among the advices. The FAQs and the Pay.UK ADDACS and AWACS pages name the three day limit only for ADDACS and AWACS advices."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

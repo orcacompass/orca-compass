@@ -1,0 +1,65 @@
+{
+  "uid": "us-ach:R32",
+  "id": "R32",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "RDFI non-settlement",
+  "group": "network",
+  "summary": "The receiving institution could not settle the entry, so the entry comes back without ever reaching the receiver's account. The problem sits between institutions and the operator, not with your receiver or your data.",
+  "triggers": [
+    "The receiving institution has failed, been closed, or had its settlement arrangements suspended",
+    "The receiving institution lacks a working settlement account or correspondent arrangement with the ACH Operator",
+    "An institution in transition, for example after a merger or charter change, is not yet set up to settle under the routing number used [Inference]"
+  ],
+  "actions": [
+    "Tell your ODFI immediately. A non-settlement return can signal a failing or restricted institution, and your ODFI may already know which",
+    "Check whether other entries to the same routing number came back the same way. If so, hold further entries to that routing number",
+    "Contact the receiver for an alternate account or payment method. Nothing is wrong with their instruction as such, but their institution cannot settle",
+    "For payouts, confirm the receiver was not paid by another channel before paying again"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not resend automatically. Send a new entry only after your ODFI confirms the receiving institution can settle again, or to a different account the receiver supplies."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "any entry, credit or debit"
+  },
+  "caveat": "The overall return rate counts debit entries returned for any reason, so an R32 on a debit counts toward it and an R32 on a credit does not feed any rate. [Inference] R32 is generally described as initiated on the operator side rather than by a receiver claim, but which party originates it in each case is not confirmed here. [Unverified]",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-next-file-delivery"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted mostly from general knowledge. Nacha Operating Rules, return reason code definitions (not consulted). Nacha, How to calculate administrative or overall return rate levels (https://www.nacha.org/system/files/2024-01/Calculate_Admin_or_Overall_Return_Rate.pdf), for the overall rate counting debits returned for any reason. BMO ACH Return Reason Codes guide, May 2025 (secondary), for the timeframe.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "No material rule change identified for this code.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

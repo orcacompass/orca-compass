@@ -1,0 +1,66 @@
+{
+  "uid": "uk-open-banking:decision-points",
+  "id": "decision-points",
+  "rail": "uk-open-banking",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Who decides what in an open banking payment or VRP?",
+  "statement": "Three parties decide different things. The payer decides at its own bank whether a consent is authorised, accepting or refusing it whole, and can later withdraw a VRP consent. The payer's bank decides almost everything the standard leaves open: its limits and cut-off behaviour, whether, under a contract with the PISP, to let a non-sweeping VRP consent defer its limits or the payee's account to each payment and whether to let the PISP authenticate the payer, and when to cut off a long-lived consent's access, for expiry, suspected fraud or because authentication is due again, which it signals through the consent's status (EXPD with TKXP, or CANC with TKSP and, where re-authentication would help, U028). The PISP decides what to ask for and when to pay within the consent, and must stop when the payer withdraws.",
+  "rules": [
+    "uk-open-banking:rule.decision-points-the-payer-authorises-a-consent-whole-at-the-bank",
+    "uk-open-banking:rule.decision-points-deferred-parameters-and-pisp-authentication-need-a-contract",
+    "uk-open-banking:rule.decision-points-the-bank-may-cut-off-access-and-ask-for-re-authentication"
+  ],
+  "exceptions": [
+    "A single payment consent, once authorised, leaves the payer no further decision through the API: it cannot be withdrawn.",
+    "Between firms, who bears a loss on a commercial VRP is left to commercial scheme rules, and the one launched so far is not public [Unverified]."
+  ],
+  "applies_to": "Domestic payment initiation and domestic VRPs under the Open Banking Read/Write API Standard v4.0.1",
+  "caveat": "What a bank has chosen is published only on its developer portal. The payer's statutory rights and the bank's and PISP's statutory duties are not yet drafted for this rail.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "The three Rules listed, read against OBL's VRP, Payment Initiation and Read/Write Data API Profiles v4.0.1, the domestic-vrp-consents page v4.0.1 and OBL's code set; the FCA FS25/4 web summary for commercial schemes. All read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1 pages and code set, as served 2026-10-25; FCA FS25/4 web page last updated 2025-12-03",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Steps, Consent Authorisation, Consent Revocation, deferral sections and SCA through the PISP support the payer's whole-consent decision and withdrawal, the bank's contract-only options, and the PISP stopping on withdrawal."
+      },
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Consent Authorisation, Payment Restrictions and CutOffDateTime Behaviour support the payer's decision, the bank's limits and cut-off choice, and no withdrawal of an authorised single payment consent."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "401 and Consent Re-authentication support the bank's cut-off triggers and signals (EXPD with TKXP; CANC with TKSP and U028)."
+      },
+      {
+        "source": "uk-open-banking:src.fca-fs25-4-future-entity",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Commercial schemes section supports leaving losses between firms to commercial schemes. That the one launched is not public is marked unverified. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

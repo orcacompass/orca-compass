@@ -1,0 +1,53 @@
+{
+  "uid": "in-upi:rule.upi-autopay-every-mandate-event-is-notified",
+  "id": "rule.upi-autopay-every-mandate-event-is-notified",
+  "rail": "in-upi",
+  "class": "Rule",
+  "name": "UPI AutoPay: the customer hears about each listed mandate event, twice",
+  "statement": "Each AutoPay event on the circular's list reaches the customer through two channels: an SMS from their bank and a notification from their UPI app. The list covers the mandate's own life (registration, modification, pause, unpause and revoke) as well as each debit (the notice before it, the execution itself and the notice after it). Expiry at the end of the validity period is not on the list for AutoPay. Mandates registered to auto-replenish FASTag, UPI LITE top-up and National Common Mobility Card balances are exempt from the pre-debit notification (section 14.10), so the notice before the debit does not apply to them.",
+  "rests_on": "rule",
+  "facet": "consumer-law",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "in-upi:src.npci-upi-consolidated-circular-2026",
+      "section": "sections 14.3 and 14.10"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.remitter-bank",
+      "note": "the SMS"
+    },
+    {
+      "type": "binds",
+      "to": "in-upi:role.third-party-app-provider",
+      "note": "the in-app notification; section 14.3 binds the Payer PSP and the UPI Application Provider, a PSP or a TPAP"
+    },
+    {
+      "type": "applies_to",
+      "to": "in-upi:txn.recurring"
+    }
+  ],
+  "basis": {
+    "sources": "NPCI/UPI/CC/01 version 1.0 of 18 September 2026, sections 14.3 and 14.10, read 2026-09-24 and re-read in the saved copy 2026-10-21. The absence of expiry is read from the list in section 14.3 and contrasted with section 16.11, which names expiry among the notified operations for UPI Reserve Pay; whether AutoPay apps notify an expiry in practice is not held.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-18",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-24 from NPCI's UPI Consolidated Circular version 1.0, read from a copy the maintainer saved from npci.org.in on 2026-09-23 because a plain automated request to its website answered HTTP 403 on 2026-09-20 and 2026-10-04 (an observation about Orca's access). The date is the circular's issue date. The circular consolidates Operating Circulars issued up to 31 July 2026 and says it changes none of their effective dates; those circulars were not read, so the rule may have applied earlier.",
+    "source_edition": "NPCI/UPI/CC/01, UPI Consolidated Circular version 1.0, issued 18 September 2026; copy saved 2026-09-23",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "in-upi:src.npci-upi-consolidated-circular-2026",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Saved copy of the circular re-read 2026-10-21. Section 14.3 supports the two channels (SMS from the remitter bank, app notification from the payer PSP or app provider) and the events it names: registration, the pre-debit notice, execution, the post-debit notice, modification, pause, unpause and revoke. Section 14.10 supports the exemption of FASTag, UPI LITE auto top up and NCMC mandates from the pre-debit notice. Expiry is absent from the section 14.3 events, which supports the record; section 14.3 introduces its events with the word including, so the circular does not say expiry is never notified, and section 16.11 names expiry for UPI Reserve Pay."
+      }
+    ]
+  }
+}

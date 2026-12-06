@@ -1,0 +1,111 @@
+{
+  "uid": "au-npp-reject:NAUT",
+  "id": "NAUT",
+  "rail": "au-npp-reject",
+  "class": "ReasonCode",
+  "name": "Not authorised",
+  "group": "authorization",
+  "summary": "The contents of a PayTo payment request do not line up with the terms of the agreement. Unlike AM06 and AM09, which Appendix F ties to the amount, the description does not confine this one to a single term of the agreement.",
+  "triggers": [
+    "A payment request asks for something the agreement does not cover",
+    "The frequency, the beneficiary or another term of the request does not match the agreement"
+  ],
+  "actions": [
+    "Business: send a request that matches the agreement, or send an updated agreement for the payer to authorise",
+    "Payer: check the agreement in their banking app if they were not expecting the request"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "The request has to match the agreement. If a payment goes through outside the Mandate's terms, the payer's institution can make a Mandate Claim under Regulation 17.10 of the NPP Regulations v21.0, where the Mandate record in the Mandate Management Service is evidence of the amount and frequency the payer authorised."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "au-npp:txn.payment-initiation-instruction"
+    ],
+    "excludes": [],
+    "text": "a payment instruction a corporate, government or third party customer sends its own NPP financial institution, and the status report that answers it. Not the interbank leg."
+  },
+  "caveat": "Not a mandatory scheme code. The governing authority publishes this list as guidance for the payment instruction a customer sends its own institution, and notes that an institution may offer alternative reason codes, so another Australian institution may use a different value for the same failure or this value for a different one. It is also not the interbank code set: the NPP Regulations place the reason codes a rejected clearing request carries in the NPP Procedures (3.17), and Orca has not opened the Procedures, so it holds none of those values (observation as of 2026-10-21). The string is an ISO 20022 external code, and this record follows the description the authority prints in Appendix F, so a meaning should not be carried here from another rail's list. Appendix F describes this value in PayTo terms. Read with Mandate Claims under Regulation 17.10 of the NPP Regulations v21.0: a Payer Participant that rejects a Mandate Payment Initiation Request gives a Reason Code (17.8(b)(i)), and a payer's claim that a payment went through outside the Mandate's terms is a Mandate Claim, which the Mandate record helps decide (17.10(c), (d) and (f)). That this is the code used for such a rejection is Orca's reading [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "au-npp:exc.payment-initiation-rejection"
+    },
+    {
+      "type": "returned_by",
+      "to": "au-npp:role.payer-participant"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.messages-an-institution-may-offer-alternative-codes"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.messages-the-payment-initiation-leg-is-proprietary"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.messages-the-interbank-reason-code-values-are-not-public"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.messages-no-published-deadline-for-a-payment-initiation-status-report"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-npp:txn.payment-initiation-instruction"
+    },
+    {
+      "type": "applies_to",
+      "to": "au-npp:txn.mandate-payment"
+    },
+    {
+      "type": "concerns",
+      "to": "au-npp:mandate.authorised-payment-mandate"
+    },
+    {
+      "type": "governed_by",
+      "to": "au-npp:rule.mandate-a-request-may-not-be-sent-unless-the-mandate-is-active"
+    },
+    {
+      "type": "see_also",
+      "to": "au-npp:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Listed as an NPP reason code, with the meaning given here in Orca's own words, by the governing authority's own published guidance: NPP Payment Initiation Messages v4.0, Appendix F, read 2026-09-21. Neither Westpac's page, read 2026-09-21, nor GoCardless's guide to PayTo error and status codes, read 2026-10-21, carries this value. The Mandate Claim and rejection statements are NPP Regulations v21.0, Regulations 17.8(b)(i) and 17.10(c), (d) and (f), read 2026-10-21. The authority's own note under Appendix F says an NPP financial institution may offer alternative reason codes and that further guidance on how the codes are used comes from that institution, so this record describes an indicative value on a leg the scheme does not mandate, and confidence is capped at medium for that reason and not because of the source's class.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2019-11-22",
+    "effective_to": null,
+    "effective_note": "Effective since 2019-11-22, the date the guidance's own document control gives for version 1.0; the appendix has changed across versions and whether this value was in version 1.0 is [Unverified]. Drafted 2026-09-21 from the authority's own published list. The list is indicative: the guidance says an institution's acceptance of customer payment instructions and provision of status reports is proprietary and at its discretion, and that an institution may offer alternative reason codes. No record here may be read as saying an institution must use this value or must use it with this meaning.",
+    "source_edition": "NPP Payment Initiation Messages, technical guidance v4.0 dated 20 November 2025, Appendix F, read 2026-09-21. The governing authority publishes this list as guidance for a leg it does not mandate, and notes under the appendix that an NPP financial institution may offer alternative reason codes. The NPP Regulations v21.0 (definition of Reason Code) place the scheme's own interbank code set in the NPP Procedures 3.17, which Orca has not opened (observation as of 2026-10-21). The AP+ Scheme Rules v3.0 (rule 1.2(e)) have the Scheme Operator keep the current Scheme Documentation in a repository accessible to Members and Direct Affiliates; whether anyone else may open the Procedures is not established [Unverified].",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp-reject:src.npp-payment-initiation-messages-v4",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Appendix F row NAUT (pages 26 to 28) supports the meaning, PayTo payment request contents that do not align with the agreement terms, the ISO name Not Authorised, and the summary contrast with AM06 and AM09, which the same appendix ties to the amount. Neither Westpac's page nor the GoCardless guide carries this code, as the basis states; both checked. The note under Appendix F supports the caveat that an institution may offer alternative codes. Background (page 4) supports the customer to institution scope and the discretionary status of the leg, and the document control table (page 2) supports 2019-11-22 as the first published version, though whether this value was in that version is not shown. Triggers and actions are Orca practice guidance, not statements of the document."
+      },
+      {
+        "source": "au-npp-reject:src.regulations-for-the-new-payments-platform-v21-0-public-versi",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "The definition of Reason Code and Regulation 6.3(a)(ii) support the caveat that the scheme's own reason codes for a rejected clearing request sit in the NPP Procedures 3.17, which were not opened, so no interbank value is held here; v22.0 reads the same. Regulation 17.8(b)(i) supports that a payer participant rejecting a Mandate Payment Initiation Request gives a valid and applicable Reason Code. Regulation 17.10(c)(i), (d) and (f)(i) support the retry guidance and caveat on Mandate Claims and on the Mandate record as evidence of amount, frequency and, if recorded, beneficiary. That NAUT is the code used for such a rejection is marked inference in the record. v22.0 reads the same."
+      },
+      {
+        "source": "au-npp-reject:src.ap-scheme-rules-version-3-0",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Scheme Rule 1.2(e) supports the statement in source_edition that the Scheme Operator keeps the current Scheme Documentation in a repository accessible to Members and Direct Affiliates. It says nothing about access by anyone else, which the record marks unverified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "uid": "us-ach:rule.format-mandatory-required-optional-fields",
+  "id": "rule.format-mandatory-required-optional-fields",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Mandatory, required and optional fields, and who acts on a gap",
+  "statement": "Record layouts mark each field as mandatory, required or optional, and the mark says who enforces it. A bad or missing mandatory field is one the ACH Operator itself rejects, the entry or the whole batch. A missing required field passes the operator but may leave the RDFI unable to post, so it can come back as a return. An optional field is the Originator's choice, but once filled it has to be carried back in any return, as must the discretionary data field.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "binds",
+      "to": "us-ach:role.ach-operator"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.rdfi"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.originator"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.moov-ach-file-structure",
+      "section": "Field Inclusion Requirements; CIE Entry Detail Record, discretionary data; read 2026-09-19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.frb-dishonored-return-fax-form-instructions-2024-04",
+      "section": "Section 3 and the mandatory, required and optional markings; read 2026-09-19"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R26"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.return-window-operator-reject"
+    }
+  ],
+  "basis": {
+    "sources": "The moov-io/ach documentation and the Federal Reserve's dishonor form instructions, which use the same three markings, read 2026-09-19; the Nacha Operating Rules were not consulted. [Unverified] against the rules' own definitions.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from the public sources its sourced_from links name, for the file format gap (OC-5); no rule change identified.",
+    "source_edition": "moov-io/ach documentation read 2026-09-19; FedACH form instructions version 3.1; Nacha Operating Rules and Nacha's technical guide not consulted",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.moov-ach-file-structure",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read Field Inclusion Requirements and the CIE entry detail discretionary data row. Supports: a problem in a mandatory field makes the ACH Operator reject the entry or batch; a missing required field passes the operator but can lead the RDFI to reject or return the entry for lack of posting data; an optional field is the Originator choice, and once filled it must be included in any return; the discretionary data field is returned intact on a returned entry."
+      },
+      {
+        "source": "us-ach:src.frb-dishonored-return-fax-form-instructions-2024-04",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Re-read the field marking key and Section 3. Supports: the form marks fields as mandatory for processing, required by the RDFI to process, or optional, which is the same three-way marking the rule describes. The instructions do not describe the consequence of a gap in each class."
+      }
+    ]
+  }
+}

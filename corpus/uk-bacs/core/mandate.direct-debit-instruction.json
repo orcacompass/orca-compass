@@ -1,0 +1,127 @@
+{
+  "uid": "uk-bacs:mandate.direct-debit-instruction",
+  "id": "mandate.direct-debit-instruction",
+  "rail": "uk-bacs",
+  "class": "Mandate",
+  "name": "Direct Debit Instruction (DDI)",
+  "summary": "The payer's standing authority for one service user to collect from the payer's account at the paying PSP. It exists in three forms: on paper, signed and lodged with the paying PSP; electronic under AUDDIS, where the service user keeps the signed copy and sends the details; and paperless, set up by telephone, online or face to face and lodged through AUDDIS. The DDI fixes no amount or date, which is why advance notice is owed. The payer can cancel at any time, and the paying PSP drops an unused DDI after a dormancy period.",
+  "form": "Paper DDI lodged with the paying PSP; AUDDIS DDI sent electronically with the signed copy kept by the service user; Paperless Direct Debit, which needs AUDDIS and no signature, with confirmation sent to the payer afterwards. Design of the DDI and any scripts must be approved by the sponsoring PSP.",
+  "scope": [
+    "one service user collects from one payer account under a core reference of at least six upper case alphanumeric characters",
+    "no fixed amount or date: an AUDDIS DDI item carries a zero amount and each collection is notified in advance",
+    "held by the paying PSP, which can reject it, and lapses after a dormancy period without collections"
+  ],
+  "relations": [
+    {
+      "type": "given_by",
+      "to": "uk-bacs:role.payer"
+    },
+    {
+      "type": "given_to",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "authorises",
+      "to": "uk-bacs:txn.direct-debit"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.advance-notice-default-ten-working-days"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.ddi-lodged-with-paying-psp-within-ten-working-days-of-signing"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.ddi-dormancy-24-months-minimum"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.ddi-dormancy-13-months-default"
+    },
+    {
+      "type": "governed_by",
+      "to": "uk-bacs:rule.ddi-copy-due-within-seven-working-days"
+    },
+    {
+      "type": "revoked_via",
+      "to": "uk-bacs:rule.payer-may-cancel-direct-debit-at-any-time"
+    },
+    {
+      "type": "evidenced_by",
+      "to": "uk-bacs:rule.auddis-service-user-keeps-the-signed-ddi"
+    },
+    {
+      "type": "disputed_via",
+      "to": "uk-bacs:exc.indemnity-claim"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Direct Debit Instruction, Core reference, Lodgement, Dormancy period"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.payuk-bacs-system-principles-v18",
+      "section": "section 3, Direct Debit"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-faqs",
+      "section": "AUDDIS and Paperless Direct Debit answers"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-iso20022-translation-guide",
+      "section": "section 9.2.1"
+    }
+  ],
+  "basis": {
+    "sources": "Bacs glossary; Bacs System Principles v18 section 3; Bacs FAQs; ISO 20022/Bacs Translation Guide section 9.2.1. All read 2026-10-16. Who the DDI is given to is read from System Principles section 3 (an instruction to the payer's PSP); the Paperless Direct Debit introduction is behind the login and was not opened.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk glossary (live page, undated); Bacs System Principles v18 (2 January 2026); the bacs.co.uk FAQs page (live page, undated); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Section 3 supports the opening claim that a DDI is the payer's instruction to their own PSP authorising an organisation to collect varying amounts from their account, normally for regular payments. Version 18, January 2026. It does not describe the three forms, cancellation or dormancy."
+      },
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The glossary supports the three forms (an authority that is paper, AUDDIS or paperless), lodgement as the paying PSP accepting the DDI, the core reference as the identifier, and the dormancy period as the time after which a PSP looks to remove a DDI with no collections. The glossary gives 13 months with a pandemic note of 24; the record gives no figure, so the conflict over the figure does not touch this claim."
+      },
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The AUDDIS and Paperless Direct Debit answers support that under AUDDIS the signed DDI is kept by the service user, who sends the details electronically through Bacs to the paying PSP, and that a paperless DDI is taken over the telephone, online or by web chat and lodged through AUDDIS without a signature. The page does not mention face to face set-up."
+      },
+      {
+        "source": "uk-bacs:src.bacs-auddis-service-guide",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Page 5 of the version 1.1 guide (April 2021) supports that under AUDDIS the original instruction is retained by the service user, and that paperless DDIs can be set up by telephone, internet, telephone keypad or face to face without the customer signing a paper instruction, which covers the face to face limb the FAQs omit."
+      },
+      {
+        "source": "uk-bacs:src.directdebit-guarantee",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The Guarantee text supports that the payer can cancel a Direct Debit at any time by contacting their bank or building society, and that the organisation notifies the payer in advance of changes to amount, date or frequency, which fits the record's point that the DDI fixes no amount or date and so advance notice is owed. The page is live and undated."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

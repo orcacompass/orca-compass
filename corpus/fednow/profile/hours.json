@@ -1,0 +1,80 @@
+{
+  "uid": "fednow:hours",
+  "id": "hours",
+  "rail": "fednow",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When is the rail open, and what is a business day on it?",
+  "statement": "FedNow never closes. Instant payments run 24 hours a day, every day of the year, including weekends and Federal Reserve holidays. But two different clocks matter and they do not agree: the funds transfer business day, which rolls at about 7:01 p.m. ET and differs from the calendar date until midnight; and the standard business day, Monday to Friday except Federal Reserve holidays, which sets most response deadlines. Liquidity management transfers share the same processing cycle on the live hours page, which gives them no separate hours, although the Operating Procedures still point to LMT operating hours there and still list a valid LMT window as a check [Unverified: whether any LMT-specific cutoff applies today].",
+  "rules": [
+    "fednow:rule.hours-instant-payments",
+    "fednow:rule.hours-funds-transfer-business-day",
+    "fednow:rule.hours-when-the-day-rolls",
+    "fednow:rule.hours-how-the-roll-is-announced",
+    "fednow:rule.hours-standard-business-day",
+    "fednow:rule.hours-liquidity-management-transfer-window",
+    "fednow:rule.hours-participant-availability-is-an-obligation-not-a",
+    "fednow:rule.hours-planned-downtime",
+    "fednow:rule.hours-timing-inside-a-single-payment",
+    "fednow:rule.hours-support-is-not-24x7-for-everything"
+  ],
+  "exceptions": [
+    "The weekday 7 p.m. to 7 a.m. ET window for liquidity management transfers that this fact once stated is not in the October 2026 Operating Procedures (version 3.7) narrative or on the live hours page read 2026-10-17; see fednow:rule.hours-liquidity-management-transfer-window, which records what the current texts do say.",
+    "Federal Reserve holidays remove that day from the standard business day count that response deadlines rely on.",
+    "Fedwire Funds running late lengthens the FedNow cycle day with it, and the Reserve Banks can also hold back the start of a new business day or push out a cutoff time.",
+    "Rollover and end of day reporting shift with daylight saving time, which the service follows; every FedNow time stamp states its offset from UTC, so the shift shows in the data.",
+    "A participant that is harming the network, or that cannot be reached or does not respond, may be signed off by the Reserve Banks."
+  ],
+  "applies_to": "FedNow Service instant payments and liquidity management transfers, all participation types. United States, all times Eastern.",
+  "caveat": "Three senses of 'business day' run at once on this rail and confusing them changes deadlines by days. The funds transfer business day is 24 hours and can differ from today's date. The standard business day is Monday to Friday and sets response deadlines. The calendar day is what a customer thinks in. Appendix G of the Operating Procedures, which holds the service level expectations, is redacted in the public version, so the availability numbers a participant is measured against are not public.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "fednow:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:limits"
+    }
+  ],
+  "basis": {
+    "sources": "Operating Circular 8 effective 2026-04-01 sections 2.40, 11 and 14, read. FedNow Service Operating Procedures April 2026 version 3.6 public version, sections 5 and 6 and Appendices A, B and C, read. FedNow Service Operating Hours page on frbservices.org, fetched 2026-09-17. Restated 2026-10-10 under the cite-do-not-reproduce rule: detail lines 1, 6 and 7 and exceptions 2, 3 and 4 tracked the clause order, or listed items in the order, of Operating Circular 8 effective 2026-04-01 (sections 11.1 to 11.3, 14.1 and 14.3), the Operating Procedures April 2026 version 3.6 (sections 5.a, 5.b and 6.b) or the FedNow Service Operating Hours page, all fetched and read again on 2026-10-10, and were rewritten in Orca's own structure with the same meaning. Line 6 also corrects a meaning slip: section 14.1 requires the ability to take payment instructions from customers and give them notices, which the old line had called staying contactable about its customers. The other lines were read beside their sections and judged Orca's own structure. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence is medium, not high, while the record is draft (D4). Edited 2026-10-17 by the fix pass: the third clock (the LMT window) and the two exceptions that repeated it were reworded after reading Operating Procedures October 2026 version 3.7 (sections 6.a, 15.3 and Appendix C p.121) and the live Operating Hours page fetched 2026-10-17, which lists Instant and LMT payment messages on one cycle with no separate LMT hours. The recorded corroboration notes below describe the earlier wording and the April 2026 sources, not this edit.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Operating Circular 8 effective 2026-04-01. The FedNow Service Schedule is a live page the Reserve Banks may amend at any time (OC8 11.1), so the hours stated here age faster than the circular does.",
+    "source_edition": "Operating Circular 8 effective 2026-04-01; FedNow Service Operating Procedures April 2026 version 3.6 (public version); FedNow Service Operating Hours page as fetched 2026-09-17",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "fednow:src.frb-operating-circular-8-2026-04-01",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V37-2026-10-17",
+        "notes": "Reread sections 2.40, 11.1 to 11.3 and 11.6 of the circular effective 2026-04-01. Supports the 24 hour business day on every day of the week, the funds transfer business day differing from the calendar day, the Reserve Banks being able to extend a business day and set cutoff times, and the standard business day as the Reserve Banks core operating hours, which the procedures use to set response deadlines."
+      },
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-04",
+        "checked_on": "2026-10-11",
+        "checked_by": "validator-sonnet-V11-2026-10-10",
+        "notes": "Read sections 5, 6 and Appendices A to C. Supports the standard business day setting most deadlines, Fedwire extension lengthening the cycle day, daylight saving time and UTC offsets in time stamps, sign-off of an unresponsive participant, and LMT-only participants being expected only during the LMT window. Appendix G is redacted as the caveat says."
+      },
+      {
+        "source": "fednow:src.frbservices-fednow-operating-hours",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V37-2026-10-17",
+        "notes": "Fetched the page on 2026-10-17. Supports the 24 hour funds transfer business day on every day including weekends and Federal Reserve holidays, its start and rollover at about 7:01 p.m. ET and the difference from the calendar day until midnight, the Reserve Banks being able to delay a new business day or extend a cutoff, the standard business day as weekdays other than listed Federal Reserve holidays, and instant and liquidity transfer messages sharing one cycle with no separate liquidity hours."
+      },
+      {
+        "source": "fednow:src.fednow-service-operating-procedures-2026-10",
+        "checked_on": "2026-10-17",
+        "checked_by": "validator-sonnet-V37-2026-10-17",
+        "notes": "Read sections 5 and 6 and Appendices A, C and G of the October 2026 edition after the 2026-10-17 edit. Supports the service running continuously, the cycle day moving at about 7 p.m. ET and differing from the calendar date until midnight, a late Fedwire Funds close lengthening the cycle day, daylight saving and UTC offsets in the time stamps the service puts on its own messages, sign-off of an unreachable or unresponsive participant, the standard business day as Monday to Friday except holidays setting response times, and the service level expectations appendix being withheld from the public version. Also supports the edited liquidity transfer wording: section 6.a gives no separate window, while Appendix C and the 15.3 validation list still refer to LMT hours and a valid window."
+      }
+    ]
+  }
+}

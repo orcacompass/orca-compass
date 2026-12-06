@@ -1,0 +1,60 @@
+{
+  "uid": "co-bre-b:exc.indisponibilidad-de-un-spbvi",
+  "id": "exc.indisponibilidad-de-un-spbvi",
+  "rail": "co-bre-b",
+  "class": "Exception",
+  "name": "A payment system (SPBVI) unavailable",
+  "summary": "When an immediate payment system cannot clear and settle, its administering entity must tell its participants and the Banco de la República within 20 minutes of identifying the incident, beyond whatever its own continuity plan requires, and tell the Bank again when service is back. The Bank tells the other administering entities that the system is down and that the substitute rule is active, and later that normal rules have resumed. Under the substitute rule, a working system that receives a lookup for a key held in its own federated directory, whose receiving-system field names the system that is down, acts as the receiving system itself and sends the order to the MOL so it can proceed. Systems must have that rule working within 11 months of the MOL's start, on the Bank's schedule; until then they follow the MOL connection-error controls of the technical document, and participants send the payer the ordinary failure notice. A federated directory that goes down is reported the same way, within 20 minutes, to the system's participants and the DICE's administrator, and again on recovery.",
+  "money_moves": false,
+  "outcome": "The unavailable system's own orders stop. An order to one of its participants may still settle where another system's federated directory holds the payee's key and the substitute rule is in place; the texts read do not say what happens to a key held only in the unavailable system's directory [Inference: the lookup would fail and the payer would get a failure notice].",
+  "relations": [
+    {
+      "type": "decided_by",
+      "to": "co-bre-b:role.banco-de-la-republica",
+      "note": "The Bank announces the unavailability and the activation of the substitute rule to the other administering entities (DSP-471 section 19.1.2)."
+    },
+    {
+      "type": "initiated_by",
+      "to": "co-bre-b:role.easpbvi",
+      "note": "The administering entity of the system that is down reports the incident (DSP-471 section 19.1.1)."
+    },
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-471",
+      "section": "sections 19.1 and 19.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "co-bre-b:src.dsp-470",
+      "section": "section 16"
+    }
+  ],
+  "basis": {
+    "sources": "DSP-471 section 19; DSP-470 section 16; read 2026-10-25.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-31",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form. The date is that of the circular sheets cited, all dated 2026-03-31; the in-force clause of the 2026-03-31 issues is not reproduced in the compendia, so the operative date is [Unverified].",
+    "source_edition": "Circular Externa Operativa y de Servicios DSP-471 of 2026-03-31 (Document OT/PF/MAR/2026/128184); PDF of 48 pages read in Spanish on 2026-10-25; Circular Externa Operativa y de Servicios DSP-470 of 2026-03-31 (Document OT/PF/MAR/2026/128135); PDF of 35 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "co-bre-b:src.dsp-471",
+        "checked_on": "2026-10-25",
+        "checked_by": "co-bre-b validator, Claude Sonnet 5.5",
+        "notes": "Sections 19.1 and 19.2 (Hojas 20-19 and 20-20) support the 20-minute notice to participants and the Bank, notice on recovery, the Bank informing other entities and later resumption, the substitute receiving-system rule for keys in a working system's own directory, the 11-month implementation after the MOL's start on the Bank's schedule and the interim controls and failure notices."
+      },
+      {
+        "source": "co-bre-b:src.dsp-470",
+        "checked_on": "2026-10-25",
+        "checked_by": "co-bre-b validator, Claude Sonnet 5.5",
+        "notes": "Section 16 (Hojas 19-12 and 19-13) supports the same 20-minute report and recovery notice for an unavailable federated directory, to participants and the DICE administrator."
+      }
+    ]
+  }
+}

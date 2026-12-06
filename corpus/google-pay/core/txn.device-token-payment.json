@@ -1,0 +1,66 @@
+{
+  "uid": "google-pay:txn.device-token-payment",
+  "id": "txn.device-token-payment",
+  "rail": "google-pay",
+  "class": "TransactionType",
+  "name": "Google Pay payment with an Android device token (CRYPTOGRAM_3DS)",
+  "summary": "A payment where the credential Google returns is a card stored as an Android device token. The payment data carries a device account number, its expiry, an authentication method of CRYPTOGRAM_3DS, a 3-D Secure cryptogram generated on the device and, where the card network supplies one, an eciIndicator the merchant must pass on unaltered. This is the tokenised form: the eciIndicator, the cryptogram and Google's liable-party table belong to it and to nothing else. JCB and Discover do not support it.",
+  "sec_code": null,
+  "directions": [
+    "debit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.web-request-objects",
+      "section": "CardParameters, allowedAuthMethods"
+    },
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.payment-data-cryptography",
+      "section": "CRYPTOGRAM_3DS; eciIndicator"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:messages",
+      "note": "The authorisation message is the network's."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages",
+      "note": "The authorisation message is the network's."
+    }
+  ],
+  "basis": {
+    "sources": "Request objects reference, CardParameters; payment data cryptography; read 2026-09-20. sec_code is null: this is not an ACH rail and no scheme code names the type.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-09-17",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the rule; the field or behaviour may be older [Unverified].",
+    "source_edition": "Google Pay API for web, request objects reference, last updated 2026-09-17 UTC as the page states, read 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Read live 2026-10-22: the CARD payment credential, the CRYPTOGRAM_3DS authMethod and the eciIndicator subsection with its liable-party table. Supports, in the record's order: a stored-token card yields a payment credential with an expiry; the CRYPTOGRAM_3DS method carries a 3-D Secure cryptogram; the eciIndicator is present only for authenticated Android device-token payments and only when the network supplies it; the merchant must pass it on without alteration; the eciIndicator, cryptogram and liable-party table appear only under CRYPTOGRAM_3DS. The device account number reading rests on the DPAN reference in the merchantTokenId row and the request objects note on JCB and Discover; the page never expands DPAN."
+      },
+      {
+        "source": "google-pay:src.web-request-objects",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck-sonnet-2026-10-22",
+        "notes": "Read live 2026-10-22: CardParameters, allowedAuthMethods and the note under it. Supports, in the record's order: CRYPTOGRAM_3DS is the method for cards stored as Android device tokens; it returns a 3-D Secure cryptogram made on the device; JCB and Discover cannot use it because they have no device account numbers (DPANs). Page states last updated 2026-10-22 UTC, so the record's 2026-09-17 effective date dates an earlier edition of the page, not the rule."
+      }
+    ]
+  }
+}

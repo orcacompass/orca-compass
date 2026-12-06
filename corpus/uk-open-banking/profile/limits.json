@@ -1,0 +1,79 @@
+{
+  "uid": "uk-open-banking:limits",
+  "id": "limits",
+  "rail": "uk-open-banking",
+  "kind": "rail-fact",
+  "facet": "limits",
+  "name": "What limits apply to an open banking payment or VRP?",
+  "statement": "OBL's standard sets no amount, frequency or date limit of its own. Every number comes from one of two places. The payer's bank sets restrictions on single payments (maximum amount, how far ahead a payment may be dated, which standing order patterns it supports) and publishes them on its developer portal, and for VRPs other than sweeping it may add limits of its own. A VRP consent carries the payer's limits: a cap on each payment and at least one cap on the total over a day, week, fortnight, month, half-year or year, with an optional start and end date; the bank checks every VRP against them and refuses a breach with error code U014. One technical limit is fixed by the standard: an idempotency key of at most 40 characters, honoured for 24 hours, so that a resent request does not create a second consent or payment.",
+  "rules": [
+    "uk-open-banking:rule.limits-the-standard-sets-no-payment-limits-of-its-own",
+    "uk-open-banking:rule.limits-every-vrp-is-checked-against-its-consent",
+    "uk-open-banking:rule.limits-an-idempotency-key-guards-a-create-for-24-hours"
+  ],
+  "exceptions": [
+    "Where a bank and a PISP have a contract, a VRP other than sweeping may leave the consent's limits to be supplied with each payment.",
+    "The scheme the bank sends the payment on keeps its own limits, which the bank applies outside the API [Inference].",
+    "A calendar-aligned periodic limit is scaled down for its first, partial period, and a fortnightly limit can only run from the consent date."
+  ],
+  "applies_to": "Domestic payment initiation and domestic VRPs under the Open Banking Read/Write API Standard v4.0.1, at UK banks offering the API",
+  "caveat": "Orca holds no bank's figures: maximum amounts, fair usage and throttling policies and extra VRP limits are each bank's own and published only on its developer portal.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:limits"
+    }
+  ],
+  "basis": {
+    "sources": "The three Rules listed, each read against OBL's Payment Initiation and VRP API Profiles v4.0.1, the domestic-vrps and domestic-vrp-consents resource pages v4.0.1, the VRP OpenAPI v4.0.1 and the Read/Write Data API Profile v4.0.1, all read 2026-10-25.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list).",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1 pages and VRP OpenAPI 4.0.1, as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Payment Restrictions supports bank-set restrictions documented on portals, with examples of maximum amount, future date and standing order patterns."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Payment Restrictions supports bank-added limits for non-sweeping VRPs; the deferral section supports contract-only deferral of limits."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrp-consents-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Control parameter dictionary and periodic limit examples support the per-payment cap, periodic caps, six period types, optional dates, first-period scaling and the fortnight restriction."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST supports U014 on a breach."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-openapi-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Control parameter schema supports the required fields."
+      },
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Idempotency section supports the key length ceiling and the 24-hour window. The scheme's own limits applying is a marked inference. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

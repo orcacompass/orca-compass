@@ -1,0 +1,102 @@
+{
+  "uid": "pix:decision-points",
+  "id": "decision-points",
+  "rail": "pix",
+  "kind": "rail-fact",
+  "facet": "decision-points",
+  "name": "Where does Pix hand the outcome to a human or a bank's judgment?",
+  "statement": "Settlement on Pix is mechanical and almost everything around it is not. The rail decides nothing about whether a payment should have happened: it checks form, funds and the receiving side's answer, and settles [Inference: no source cited here describes what the SPI checks; the sources read give the two participants' rejection duties and the 40 second SPI rejection]. Judgment is pushed outward to the two banks, and the rules usually say a decision must be made without saying how to make it. The load-bearing ones are whether a suspicion of fraud is well founded, whether to freeze money on arrival, whether a customer's story justifies opening a recovery, whether to accept an infraction notice about one's own customer, and whether to raise a limit, which is a bank's call for most limits but not for the Pix Saque and Pix Troco limit set for natural person (pessoa fisica) payers, where a request must be granted up to R$3,000.00 by day and R$1,000.00 at night (IN BCB 512 art. 6 par. 4, art. 12). Some of these decide whether money is recoverable at all, and several run on clocks measured in minutes or hours.",
+  "rules": [
+    "pix:rule.decision-points-is-the-suspicion-well-founded",
+    "pix:rule.decision-points-whether-to-hold-a-payment-before-it-settles",
+    "pix:rule.decision-points-whether-to-freeze-money-as-it-lands",
+    "pix:rule.decision-points-what-to-do-at-the-end-of-72-hours",
+    "pix:rule.decision-points-whether-to-open-a-recovery-on-the-customers-word",
+    "pix:rule.decision-points-whether-to-accept-an-infraction-notice-about",
+    "pix:rule.decision-points-whether-to-cancel-a-recovery-you-opened",
+    "pix:rule.decision-points-whether-to-honour-a-return-request-at-all",
+    "pix:rule.refund-the-operational-failure-route-is-narrower-than",
+    "pix:rule.decision-points-whether-to-raise-a-customers-limit",
+    "pix:rule.decision-points-whether-to-lift-a-block-on-a-flagged-account",
+    "pix:rule.decision-points-where-the-dict-decides-instead-of-a-person"
+  ],
+  "exceptions": [
+    "Some decisions are not decisions at all. In a funds recovery the DICT opens, a receiving participant must block at once on an infraction notice, up to the available balance (the immediate block of funds up to the available balance is given for those notices only; a separate duty, Regulamento Pix art. 89 par. 2 in its current wording, makes a participant that accepts an infraction notice, or creates one to mark a fraud suspicion, reject every Pix transaction involving the user and the account in the notice, apart from returns), a limit cut must be honoured at once, and an order that misses its settlement window is killed by the system without anyone choosing (Manual Operacional do DICT 8.5 section 20.1.4; IN BCB n. 512/2024 art. 11; Manual de Tempos 1.1).",
+    "Where a payment is settled outside the SPI and falls short of the traceability criteria, the judgment moves inside one institution: it blocks, assesses and returns on its own, or the settling participant intermediates between two participants it serves (Manual Operacional do DICT 8.5 section 20.1.8).",
+    "The minimum criteria the BCB requires participants to use in assessing suspicion of fraud are to be published in a specific document under art. 39-C, added by Resolucao BCB n. 506/2025. No such document was located for this record as of 2026-10-04 (an observation of what was found then, not a statement that none exists), so how far these judgments are actually standardised is open.",
+    "Disputes that cannot be settled between the parties go to BCB procedures in the Manual de Resolucao de Disputas, which was not opened, so who decides at the end of the line is named here and not described (Regulamento Pix art. 91).",
+    "This record reads judgment out of rule text. Where a rule is silent, an operator should assume the practice varies by institution rather than assume a default [Inference]."
+  ],
+  "applies_to": "points in a Pix payment, return, hold or fraud recovery where the rules require a judgment rather than prescribing an outcome",
+  "caveat": "Orca's reading of where a rule leaves judgment to a bank is never better than medium confidence, and on this rail two things sharpen the point. Several judgments run on very short clocks, so a slow operations team loses the option rather than exercising it. And two of the most consequential steps in a funds recovery, which transactions are traced and which accounts are asked to block, are not fixed by a rule an operator can apply by hand. Read 2026-10-04: Manual Operacional do DICT 8.5 section 20.1.1 has the recovering participant supply the tracing parameters when it opens the recovery; section 20.1.2 says the BCB sets minimum criteria for a transaction to be traceable, communicated to participants, and the DICT then searches for transactions matching the parameters; section 20.1.3 says the DICT orders the blocking paths with an algorithm of its own, and states four criteria the result must meet. Those sections do not describe the algorithm itself, and Orca did not look for it elsewhere [Unverified].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "pix:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:return"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "pix:consumer-law"
+    }
+  ],
+  "basis": {
+    "sources": "Regulamento Pix, annex to Resolucao BCB n. 1/2020, drafted from a consolidated text whose version number is [Unverified] (an earlier note here said 41; the saved text names no version), read from the BCB normativos data endpoint: arts. 38, 39, 39-B, 39-C, 41-B, 41-C, 41-I, 78-F, 78-G, 78-N, 89 and 91. Manual Operacional do DICT, version 8.5, read for this record: sections 10.1, 17, 17.1, 20.1.1 to 20.1.10. Manual de Tempos do Pix, version 7.0, section 2. Instrucao Normativa BCB n. 512 de 30/8/2024, arts. 11 and 12. The judgments identified here are Orca's reading of those texts, not a list the BCB publishes. No secondary source was used. Re-read 2026-10-04 from the normativos text with its revision history, which carries revisions through Res. BCB 587/2026 and 597/2026 and names no version number (an earlier note here said 43 and 41 and could not be re-confirmed [Unverified]): Res. BCB 559/2026 revised art. 78-F par. 2 and Res. BCB 587/2026 revised art. 78-HA and art. 89 par. 2 and added 78-HB, and this record's other claims were not re-derived from those revisions [Unverified]. IN BCB 512 was read at art. 6 (limit set for natural person payers, par. 4 inside that scope) and art. 12 caput (other increases left to the participant). The Manual de Resolucao de Disputas named in the art. 91 exception was not opened [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-01",
+    "effective_to": null,
+    "effective_note": "The decision points described here were drafted from a consolidated text of the Regulamento whose version number is [Unverified]; the text read on 2026-10-04 carries revisions through Res. BCB 587/2026 and 597/2026 and names no version, and the claims here were not re-derived from the revisions to art. 78-F par. 2 (Res. BCB 559/2026) or arts. 78-HA and 78-HB (Res. BCB 587/2026), which are not stated as current here [Unverified]. They also rest on Manual Operacional do DICT 8.5, whose first tranche took effect 2026-09-01. The complaint driven funds recovery under Resolucao BCB n. 493 de 28/8/2025 and the removal of the natural person limit on precautionary holds by Resolucao BCB n. 506 de 26/9/2025 are earlier additions; Res. BCB 559/2026, 587/2026 and 597/2026 are newer. Where a rule changes what a bank must decide, this record changes with it; where practice varies without a rule change, this record will not show it. From 2027-03-01, version 7.4 (September 2026) of the BCB's Requisitos Minimos para a Experiencia do Usuario, adopted as part of the Regulamento, gives the decision whether a customer's story justifies opening a recovery a fixed procedure: guided triage, a required account of the fraud, an eligibility assessment before opening and a bar on opening where the evidence shows the case is ineligible (chapter 16, items 6, 11 and 16), where version 7.3 has the recovery opened on the payer's fraud answer and judged afterwards (chapter 16, items 8 and 9) (2026-10-24).",
+    "source_edition": "Regulamento Pix (Resolucao BCB n. 1/2020), consolidated text of unconfirmed version number [Unverified], re-read 2026-10-04 with revisions through Res. BCB 597/2026; Manual Operacional do DICT 8.5; Manual de Tempos do Pix 7.0; IN BCB n. 512/2024 consolidated text",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-resolucao-1-2020-regulamento-pix",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V14-sonnet-2026-10-05",
+        "notes": "Re-read from the consolidated normativos text, which carries revisions through Resolucao BCB 597/2026 and names no version number. Confirms arts. 38 inciso II and 39 inciso I (either side rejects on well-founded suspicion of fraud); art. 39-B (a precautionary block on suspicion alone, made with the credit, lasting at most 72 hours, an assessment during the block and two outcomes, return under the special return mechanism or release, with the factors of paragraph 1 ending in one left to each participant); art. 39-C (participants must use at least the criteria the BCB indicates in a separate document, added by Resolucao BCB 506/2025); art. 78-F (infraction notice on well-founded suspicion, paragraph 2 as revised by Resolucao BCB 559/2026); art. 78-G (the receiving participant analyses and accepts or rejects); arts. 78-HA and 78-HB as worded by Resolucao BCB 587/2026; art. 78-N (the payer's participant opens a recovery on well-founded suspicion after the payer complains); art. 89 paragraph 2 in the wording of Resolucao BCB 587/2026 (a participant that accepts a notice or creates one to mark suspected fraud rejects all Pix involving that user and the account, apart from returns) and paragraph 10 (reassessment on complaint); art. 91 together with the annex list that names the Manual de Resolucao de Disputas. Does not cover the DICT recovery steps, the clocks or the limit rules, which rest on the other sources, nor any BCB document on the art. 39-C criteria, none read."
+      },
+      {
+        "source": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V14-sonnet-2026-10-05",
+        "notes": "Re-read version 7.0. Confirms section 1.1 (a Pix on the primary SPI channel must settle within 40 seconds and the SPI itself rejects one that does not, with no human choice) and section 2 (a payer participant has up to 30 minutes, from 8h to 20h Brasilia time on business days, and 60 minutes at other times, to authorise an order suspected of fraud, with Pix Saque, Pix Troco and Transferencias Inteligentes outside it, and the payer must be told and offered cancellation during the review). Does not cover the hours clocks of the funds recovery, the limit rules or any Regulamento article."
+      },
+      {
+        "source": "pix:src.bcb-manual-operacional-dict-8-5",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V14-sonnet-2026-10-05",
+        "notes": "Re-read the 146 page file. Confirms section 20.1.1 (the recovering participant opens the recovery and supplies the tracing parameters; 80 day limit to contest), 20.1.2 (the BCB sets minimum criteria for a transaction to be traceable and tells participants; the DICT then searches for matching transactions), 20.1.3 (the DICT orders the blocking paths by an algorithm of its own that must meet at least four stated criteria; the algorithm is not described), 20.1.4 (receiving participants block the requested funds at once, up to the available balance), 20.1.5 (each receiving participant judges whether its customer took part and accepts even with no balance if so), 20.1.6 (72 hours to start the return stage, automatic closing, cancellation if wrongly opened), 20.1.8 (a payment settled outside the SPI that falls short of the criteria is handled inside one institution or through the settling participant), sections 10 to 10.2 (refund-request notices arise only inside a recovery; the fraud-marker notice stands alone and describes no funds block) and the revision table (first tranche of 8.5 on 2026-09-01, second on 2026-10-26). Does not cover the minute clocks, the limit rules or any Regulamento article."
+      },
+      {
+        "source": "pix:src.bcb-in-512-2024-limites",
+        "checked_on": "2026-10-05",
+        "checked_by": "validator-V14-sonnet-2026-10-05",
+        "notes": "Re-read from the consolidated text, including the IN BCB 746 wording due from 2026-10-01. Confirms art. 6 paragraph 4 (an increase request for the Pix Saque and Pix Troco period limit of a natural person payer must be granted up to R,000.00 by day and R,000.00 at night, within the time of art. 12 paragraph 1), art. 11 (a reduction request is honoured at once) and art. 12 (an increase request for the other listed limits is at the participant's discretion, with the answer and change due 24 to 48 hours after the request and at most 8 hours for Pix Automatico). Does not cover any fraud or recovery rule."
+      }
+    ]
+  }
+}

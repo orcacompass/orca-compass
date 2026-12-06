@@ -1,0 +1,104 @@
+{
+  "uid": "sepa-sct:finality",
+  "id": "finality",
+  "rail": "sepa-sct",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does a SEPA Credit Transfer become final, and can it be reversed?",
+  "statement": "A SEPA Credit Transfer is final between the two PSPs when the CSM settles it, and the scheme gives the sending side no step that reverses a settled transfer on its own: it can send a Recall or a Request for Recall by the Originator, and the beneficiary side answers. Finality here has layers. Under payment services law the payer's order generally stops being revocable once its PSP has received it (Directive (EU) 2015/2366 Article 80(1)). The exceptions are an order dated for a later day, which can be revoked until the end of the business day before that day (Article 80(4) with Article 78(2)), and a revocation agreed between the user and the PSPs after those limits (Article 80(5)). Settlement then clears the debt between the originator PSP and the beneficiary PSP. Even after that the beneficiary PSP must send the money back as a Return where it cannot credit the account for one of the listed reasons, and must do so within three Banking Business Days after the Settlement Date. Past that point a Recall or a Request for Recall by the Originator is what the scheme offers, and both can be turned down.",
+  "rules": [
+    "sepa-sct:rule.finality-what-settlement-is-in-this-scheme",
+    "sepa-sct:rule.finality-the-scheme-does-not-settle-anything-itself",
+    "sepa-sct:rule.finality-when-the-payer-loses-the-right-to-revoke",
+    "sepa-sct:rule.finality-when-the-money-has-to-arrive",
+    "sepa-sct:rule.finality-first-exit-after-settlement-the-return",
+    "sepa-sct:rule.finality-a-credited-beneficiary-who-wants-to-give-the",
+    "sepa-sct:rule.finality-second-exit-a-request-the-other-side-may-refuse",
+    "sepa-sct:rule.finality-a-refusal-closes-the-matter-inside-the-scheme",
+    "sepa-sct:rule.finality-finality-does-not-decide-who-bears-a-loss"
+  ],
+  "exceptions": [
+    "Before settlement there is nothing final to argue about. A Reject ends the transfer in the inter-PSP space and the originator gets its account put back (EPC125-05 2025 v1.1, section 4.3.2.1 and CT-01.03R).",
+    "A Recall raised before the transaction settles never reaches the beneficiary PSP as a request. The CSM cancels it under whatever procedure it has agreed with its own participants (EPC125-05 2025 v1.1, section 4.3.2.3 and CT-02.02).",
+    "Insolvency-law finality is a separate question, answered by Directive 98/26/EC and by each designated system's own rules rather than by this rulebook. [Unverified: Directive 98/26/EC was not read for this record, and CSM rulebooks are participant-only.]",
+    "Unauthorised transactions carry a separate refund duty in law, which this fact does not trace through the scheme steps. The payer's PSP owes a refund at once, and by the next business day at the latest after it learns of the claim, unless it has grounds to suspect fraud and reports them to its national authority (Directive (EU) 2015/2366, Article 73(1)).",
+    "Outside the EEA the Directive does not bite directly. Participants there take on obligations the rulebook describes as substantially equivalent to Titles III and IV, as far as their own law lets them (EPC125-05 2025 v1.1, section 5.14).",
+    "A rejected instruction can be fixed and sent again inside the execution time. The scheme treats the repaired instruction as a brand new one, so its clock restarts (EPC125-05 2025 v1.1, CT-01.03R)."
+  ],
+  "applies_to": "SEPA Credit Transfers in euro between payment accounts of an Originator and a Beneficiary located in the countries listed in the EPC List of SEPA Scheme Countries, executed under the EPC SCT scheme",
+  "caveat": "Do not read \"final\" as \"the money cannot come back\". On SCT it can come back three ways: a Return by the beneficiary PSP inside three Banking Business Days, a positive response to a Recall or a Request for Recall, and a fresh SCT sent by the beneficiary. Only the first is an obligation on the beneficiary PSP to send the money back, and it exists only where the account could not be credited. The other two turn on the answer given: a Recall must be answered, and depending on national law and the account contract the beneficiary PSP may answer positively by debiting the account without asking the beneficiary (EPC125-05 2025 v1.2 section 4.3.2.3, CT-02.03).",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "EPC125-05 SEPA Credit Transfer Scheme Rulebook 2025 version 1.1, issued and effective 2025-10-05 (marked Public), read for this record: sections 1.5 (separation of scheme from infrastructure), 3.3 (CSMs), 4.2.3 (maximum execution time), 4.3.1 and 4.3.2 (processing and exception flows, including CT-01.03R and CT-01.04R), 4.3.2.1 (Reject), 4.3.2.2 (Return), 4.3.2.3 (Recall), 4.3.2.4 (Request for Recall by the Originator), 5.14 (application of EU legislation between Participants), chapter 7 (defined terms Settlement, Settlement Date, Banking Business Day). Directive (EU) 2015/2366 (PSD2), consolidated text of 2024-04-08, read on EUR-Lex for this record: Articles 73, 78, 80, 83, 87, 88 and 89.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT rulebook was issued and took effect on 2025-10-05. Version 1.1 changed only the date from which the unstructured address format stops being permitted, moving it from 22 November 2026 to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). The Return, Recall and Request for Recall provisions cited here are older than this edition; the date each first took effect is [Unverified] because earlier editions were not read. The next SCT rulebook is due for publication in November 2026 and effect in November 2027 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC125-05 SCT Scheme Rulebook 2025 version 1.2 (2026-09-30); Directive (EU) 2015/2366 consolidated 2024-04-08",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms settlement and settlement date definitions (chapter 7), scheme-infrastructure separation (section 1.5) and CSM role (section 3.3), one banking business day maximum execution time attributed to PSD2 (section 4.2.3), Reject before settlement next banking business day (4.3.2.1), Return by beneficiary PSP within three banking business days of settlement date and that a credited beneficiary must send a fresh SCT instead (4.3.2.2), Recall limited to duplicate, technical fault or fraud within 10 banking business days or 13 months for fraud with a 15 banking business day beneficiary PSP response window and one recall per transaction (4.3.2.3), Request for Recall by the Originator within 13 months with a 15 banking business day response window, one RFRO per transaction, and that the beneficiary's refusal finalises the matter for both PSPs (4.3.2.4), and application of EU legislation between participants outside the EEA (5.14). Does not independently confirm PSD2 Article 80 revocation timing, Article 73 unauthorised-transaction refund timing, or Articles 88 and 89 liability rules; EUR-Lex remains unreachable (HTTP 202 automated-access challenge on a plain compressed GET), consistent with the rail brief's prior finding."
+      },
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read v1.2 sections 1.5, 3.3, 4.2.3, 4.3.2.1 to 4.3.2.4 with CT-01.03R, CT-01.04R, CT-02.02, CT-02.03, 5.14, the cover note, the change history in 0.2, Annex IV and chapter 7. Supports each part of the statement: settlement as discharge between the two PSPs through the CSM; Reject before settlement; the Return duty with the three Banking Business Day limit from the Settlement Date, closed to an already credited beneficiary who sends a fresh transfer instead; Recall and Request for Recall as requests that can be refused. Supports the exceptions on Reject, on a Recall before settlement being cancelled by the CSM, on equivalent obligations outside the EEA (5.14), and on repair and resend as a new instruction (CT-01.03R). Supports the caveat on three ways money returns and the Recall positive answer by debit (CT-02.03). Currency note: v1.1 changed only the unstructured address end date, from 22 November 2026 to 15 November 2026; v1.2 took the date out and set none; v1.1 effective 2025-10-05, v1.2 effective 2026-09-30; cited sections identical in v1.1 and v1.2 apart from typing and punctuation (text comparison 2026-10-22). Does not support the Directive 98/26/EC line or the next-rulebook date, both marked unverified in the record."
+      },
+      {
+        "source": "sepa-sct:src.directive-2015-2366-psd2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read Articles 73(1), 78(2) and 80(1), 80(4) and 80(5) in the Official Journal text of 25 November 2015 from the saved copy. Supports the statement on when the payer order stops being revocable, the later-dated order revocable until the end of the business day before the agreed day, revocation by agreement after those limits, and the exception on the immediate unauthorised transaction refund with the next business day outer limit and the reasonable-suspicion carve-out. Does not address scheme steps or the Directive 98/26/EC line."
+      },
+      {
+        "source": "sepa-sct:src.epc-news-address-format-migration-2026-09-10",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read the saved page text of the EPC news item dated 10 September 2026. Supports only the currency note: the decision was taken at the board meeting on 9 September 2026, covers all five EPC payment scheme rulebooks, sets no new end date, and the board was to meet again in October 2026. Does not address any finality, Return or Recall claim."
+      }
+    ]
+  }
+}

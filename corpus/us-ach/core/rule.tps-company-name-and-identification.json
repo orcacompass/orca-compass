@@ -1,0 +1,75 @@
+{
+  "uid": "us-ach:rule.tps-company-name-and-identification",
+  "id": "rule.tps-company-name-and-identification",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "Whose name and identifier a platform puts in the batch header",
+  "statement": "When an intermediary sends entries as a Third-Party Sender, the Company Name field carries the Originator's name, because that is the name the Receiver's bank shows on the statement; on entries it originates in its own name, such as a funding debit or a settlement credit, it puts its own name. The Company Identification that the ODFI registers with Nacha for a sender is the sender's own, and large platforms publish their own company IDs as the ones used for all their users. [Inference] So on a platform's entries the name usually identifies the merchant while the company ID identifies the platform; whether the Nacha rules require or only permit that split was not confirmed.",
+  "rests_on": "guidance",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-ops-bulletin-2-2014-third-party-senders",
+      "section": "Payroll and Tuition Processing scenarios, pages 5, 6, 9 and 10"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.nacha-third-party-sender-registration",
+      "section": "Details: initial registration information"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.stripe-ach-company-ids",
+      "section": "the two company IDs used for all users"
+    },
+    {
+      "type": "binds",
+      "to": "us-ach:role.third-party-sender"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:rule.tps-which-role-an-intermediary-plays"
+    }
+  ],
+  "basis": {
+    "sources": "Drafted 2026-09-19 from the public sources its sourced_from links name, each opened and read that day; the Nacha Operating Rules themselves were not consulted.",
+    "confidence": "low"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "As described in guidance of 2014-12-30 and pages read 2026-09-19; no rule change date identified.",
+    "source_edition": "Nacha ACH Operations Bulletin #2-2014 and public pages, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.nacha-ops-bulletin-2-2014-third-party-senders",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Payroll scenario (pages 5 and 6) and tuition scenario (pages 9 and 10) support the Company Name sentence: on entries sent as Third-Party Sender the paying or paid Originator's name goes in the field and the receiving bank shows it on the statement, while on the intermediary's own funding debit or settlement credit its own name goes there. The bulletin says nothing about Company Identification, platform-published identifiers or Nacha registration, which rest on the other sources."
+      },
+      {
+        "source": "us-ach:src.nacha-third-party-sender-registration",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Details and FAQ on initial registration information: the ODFI registers the Company Identification of the Third-Party Sender itself, alongside its name, principal location and the ODFI routing number used. Supports the claim that the identifier an ODFI registers for a sender is the sender's own. Does not say which name appears in the batch header or anything about platforms."
+      },
+      {
+        "source": "us-ach:src.stripe-ach-company-ids",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Page read through a page-fetch tool because it renders client side: shows a large platform publishing two company IDs of its own, registered to the platform, that it uses for collecting debits and sending deposits for all its users. Supports the platform side of the record's claim; says nothing on the Company Name field or on Nacha registration."
+      },
+      {
+        "source": "us-ach:src.gocardless-what-is-an-ach-company-id-and-what-is-it-for",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Section on company IDs and the provider, read through a page-fetch tool: shows a second platform collecting ACH debits for all of its merchants under one company ID of its own, with merchants relying on the provider's identifier. Supports the shared platform identifier pattern; does not say the identifier is published."
+      }
+    ]
+  }
+}

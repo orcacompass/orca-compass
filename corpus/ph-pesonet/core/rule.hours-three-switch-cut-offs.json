@@ -1,0 +1,66 @@
+{
+  "uid": "ph-pesonet:rule.hours-three-switch-cut-offs",
+  "id": "rule.hours-three-switch-cut-offs",
+  "rail": "ph-pesonet",
+  "class": "Rule",
+  "name": "Three switch cut-offs",
+  "statement": "10:00, 13:00 and 16:00 [Inference: neither source names a time zone; the times are read as Philippine local time, UTC+8 all year since the Philippines keeps no daylight saving, which is what the typed Asia/Manila zone records.] The 10:00 batch picks up everything received from just after 16:00 on the previous business day up to 10:00; the 13:00 and 16:00 batches take what arrives in the three hours before each.",
+  "rests_on": "guidance",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "10:00",
+        "13:00",
+        "16:00"
+      ],
+      "timezone": "Asia/Manila",
+      "on": "banking_day",
+      "text": "switch cut-offs at 10:00, 13:00 and 16:00 on each banking day; Philippine time, a zone the sources do not name [Inference]"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.bsp-pesonet-3mbs-faq-2024-08-27",
+      "section": "question 2 and its cycle table"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ph-pesonet:src.ppmi-pesonet-page",
+      "section": "PESONet cut-off table"
+    },
+    {
+      "type": "see_also",
+      "to": "ph-pesonet:rule.settlement-three-cycles-a-day"
+    }
+  ],
+  "basis": {
+    "sources": "First split out of ph-pesonet:hours by the 2026-09 Orca Core migration. Restated by fixer F56 on 2026-10-12 to meet the V30 finding (the typed Asia/Manila zone is stated by no source read), from the BSP PESONet 3MBS FAQ (as of 2024-08-27), question 2 and its cycle table, and PPMI's PESONet page, each fetched by a plain compressed request and read that day beside the new wording; the sentences are in Orca's own structure and its sources are those its sourced_from links name. Typed parameters were added by the migration; the zone is now marked as Orca's inference. The see_also link points at the Rule that states the same provision at another scope.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2024-07-08",
+    "effective_to": null,
+    "effective_note": "Split out of ph-pesonet:hours by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "BSP PESONet 3MBS FAQ as of 2024-08-27; PPMI PESONet page as read 2026-09-18; MORPS updated December 2025",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-pesonet-3mbs-faq-2024-08-27",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, question 2 and its cycle table. Supports the three times (10:00, 13:00, 16:00) and the coverage windows: the first cycle takes transactions from just after 16:00 the previous business day to 10:00, and the second and third each take the preceding three hours. The source gives no time zone; the zone clause is the record's own marked inference and is not corroborated."
+      },
+      {
+        "source": "ph-pesonet:src.ppmi-pesonet-page",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12. The PESONet cut-off table lists 10:00 AM, 1:00 PM and 4:00 PM, matching the three times in the record, in a different organisation's own wording. No time zone is given on the page."
+      }
+    ]
+  }
+}

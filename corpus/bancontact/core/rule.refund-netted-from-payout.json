@@ -1,0 +1,70 @@
+{
+  "uid": "bancontact:rule.refund-netted-from-payout",
+  "id": "rule.refund-netted-from-payout",
+  "rail": "bancontact",
+  "class": "Rule",
+  "name": "Refunds come out of the day's payout and fail on a negative balance",
+  "statement": "Bancontact Company keeps a running balance per bulking period of succeeded payments less refunds. The day's refunds are deducted from the day's payments and only the net is paid out; a refund that would push the balance of the current period below zero is declined.",
+  "rests_on": "rule",
+  "facet": "refund",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.merchant-terms-2026-03-01",
+      "section": "article 9.3.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "bancontact:src.portal-refunds-052025",
+      "section": "Introduction"
+    },
+    {
+      "type": "part_of",
+      "to": "bancontact:exc.refund"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.bancontact-company"
+    },
+    {
+      "type": "binds",
+      "to": "bancontact:role.merchant"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.mobile-p2m"
+    },
+    {
+      "type": "applies_to",
+      "to": "bancontact:txn.pro-wero"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C article 9.3.2; refunds guide; read 2026-09-19.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from the Merchant T&C with version date 2026-03-01. The date is that edition's version date; the provision may be older, and when it first applied was not traced [Unverified].",
+    "source_edition": "General Terms and Conditions, Merchants (Bancontact Pro Acceptance Service), version date 2026-03-01 (file name 260129), English PDF of 20 pages, read in full 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Article 9.3.2, re-read on 2026-10-21. Supports, in the record's order: Bancontact Company keeps a running balance per bulking period of succeeded payments and refunds; the day's refunds are deducted from that day's succeeded payments and only the net is paid out, which the terms state as the default arrangement; a refund that would make the balance of the current bulking period negative is declined."
+      },
+      {
+        "source": "bancontact:src.portal-refunds-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Introduction of the Refunds guide, re-read on 2026-10-21. Supports the same two points in the guide's own terms: successful refunds are deducted from the ongoing bulk settlement payout, and a refund is refused when funds are insufficient. The guide states the deduction without the default qualifier that the Merchant T and C article 9.3.2 carries."
+      }
+    ]
+  }
+}

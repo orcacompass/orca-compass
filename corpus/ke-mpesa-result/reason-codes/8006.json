@@ -1,0 +1,135 @@
+{
+  "uid": "ke-mpesa-result:8006",
+  "id": "8006",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "API user's password locked",
+  "group": "authorization",
+  "summary": "M-Pesa refused the request because the API user's password has been locked, which repeated failed attempts cause. The Business Administrator can unlock it on the portal. Safaricom sends it in the result callback.",
+  "triggers": [
+    "B2C: the API user's password is locked (B2C Result Codes, row 8006; FAQ 13)",
+    "Reversal: the API user's password is locked after repeated invalid credentials (Reversal Result Codes, row 8006; FAQs)"
+  ],
+  "actions": [
+    "Have the Business Administrator unlock the API user on the M-Pesa organisation portal (B2C FAQ 13)",
+    "Fix the credentials that caused the lock before sending again, or it will lock again [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Resend after the user is unlocked and the correct password is in use."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.business-to-customer"
+    ],
+    "excludes": [],
+    "text": "B2C payments and reversals initiated through the API"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. ",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.request-refused-for-setup-account-or-receiver",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 8006; FAQ 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 8006; FAQs"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.safaricom",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 8006; FAQ 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 8006; FAQs"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.messages-no-deadline-is-set-for-acting-on-a-refused-request",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 8006; FAQ 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 8006; FAQs"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.participants-portal-users-and-api-roles",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 8006; FAQ 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 8006; FAQs"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-b2c",
+          "section": "Result Codes, row 8006; FAQ 13"
+        },
+        {
+          "source": "ke-mpesa-result:src.daraja-reversal",
+          "section": "Result Codes, row 8006; FAQs"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "ke-mpesa-result:2001"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, Result Codes, row 8006; FAQ 13; Daraja Reversals page, Result Codes, row 8006; FAQs, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Reversals page (undated, unversioned; page text SHA-256 655a907b541e29019d9147d5f6234e282e08d5b3927c04fa5e160d00438f31a5, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row 8006, supports the code value, B2C as the API, the locked API user password, and that the Business Administrator can unlock it. FAQ 13 supports that repeated failed attempts cause the lock and that the Business Administrator unlocks it on the portal. The record's second action is marked as inference. Page text unchanged against the recorded SHA-256; undated."
+      },
+      {
+        "source": "ke-mpesa-result:src.daraja-reversal",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Result Codes table, row 8006, supports the code value, the Reversal API as a second place it appears, and the locked API user password. The FAQ on the locked credential error supports that repeated invalid attempts lock it and that the Business Administrator unlocks it. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

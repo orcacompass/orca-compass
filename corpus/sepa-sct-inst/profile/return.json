@@ -1,0 +1,90 @@
+{
+  "uid": "sepa-sct-inst:return",
+  "id": "return",
+  "rail": "sepa-sct-inst",
+  "kind": "rail-fact",
+  "facet": "return",
+  "name": "Is there a return, and what can stop a payment before it settles?",
+  "statement": "There is no Return in this scheme. Once an SCT Inst Transaction is on its way, a Reject is the only message that stops it, and it normally lands in the same seconds as the payment itself. Before it is sent, the originator may cancel a future-dated instruction up to the requested date, and execution may be stopped for regulatory requirements (EPC004-16 2025 v1.2, section 4.2.1). If the sending PSP hears nothing at all for ten seconds it lifts its reservation without any Reject (CT-01.11R), and a Reject can still arrive after that (CT-01.12R). A transaction the receiving PSP cannot post is rejected outright rather than credited and unwound later, and a transaction nobody answers for is rejected on a time-out by the receiving PSP's own CSM. Once the money is with the beneficiary, no message exists for the receiving PSP to send it back on its own, and a beneficiary who wants to return money has to make a fresh payment.",
+  "rules": [
+    "sepa-sct-inst:rule.return-the-exception-set",
+    "sepa-sct-inst:rule.return-what-a-reject-is-here",
+    "sepa-sct-inst:rule.return-a-reject-is-a-negative-confirmation-not-a",
+    "sepa-sct-inst:rule.return-who-may-reject-and-when",
+    "sepa-sct-inst:rule.return-the-time-out-reject",
+    "sepa-sct-inst:rule.return-who-may-not-reject",
+    "sepa-sct-inst:rule.return-which-iso-code-goes-with-which-reject",
+    "sepa-sct-inst:rule.return-one-reject-reason-was-deleted",
+    "sepa-sct-inst:rule.return-what-a-beneficiary-does-instead-of-a-return",
+    "sepa-sct-inst:rule.return-what-to-do-when-nothing-came-back-at-all"
+  ],
+  "exceptions": [
+    "A negative confirmation arriving past the tenth second still rejects the transaction, but by then the sending PSP has already released the amount it was holding, so all that is left to do is tell the customer (EPC004-16 2025 v1.1, CT-01.12R).",
+    "A positive confirmation arriving past the tenth second means the payment worked, late. The sending PSP informs its customer, and whatever it does about the situation beyond that is outside the scheme (EPC004-16 2025 v1.1, CT-01.13R and section 4.2.3 D).",
+    "The investigation procedure has no completion deadline and no cap on repetitions (EPC004-16 2025 v1.1, section 4.4).",
+    "MS03 is for the case where national law blocks a precise answer. Participants are told not to fall back on general codes where a specific one is available and lawful (EPC059-18 v7.0, sections 2 and 3).",
+    "With no Return, an SCT Inst paid to the wrong person cannot be pulled back by the receiving bank acting alone. Every path from there is a Recall or a Request for Recall, and both can be refused (EPC004-16 2025 v1.1, sections 4.3.2.2 and 4.3.2.3)."
+  ],
+  "applies_to": "SEPA Instant Credit Transfers stopped by a Reject or a negative confirmation at any point in the chain, and the absence of any post-payment Return in the scheme",
+  "caveat": "Do not translate ACH or SEPA Credit Transfer (SCT) habits here. There is no window in which a receiving bank can decide, later, to send the money back. The scheme aims to resolve a payment within seconds: the beneficiary PSP confirms and the beneficiary has the money, or it rejects and nobody does. Where nothing comes back in time, the sending PSP lifts its reservation after ten seconds and a late confirmation or Reject can still turn up (CT-01.11R to CT-01.13R). What looks like a return on this rail is either a Recall, which the other side may refuse, or a brand new payment.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "EPC004-16 SEPA Instant Credit Transfer Scheme Rulebook 2025 version 1.1 (effective 2025-10-05, marked Public), read for this record: sections 4.2.3 C and D, 4.3.2 and 4.3.2.1 (Reject, with CT-01.02R, CT-01.05R, CT-01.06R, CT-01.08R, CT-01.11R to CT-01.13R), 4.3.2.2 and 4.3.2.3 (Recall and RFRO, for the contrast), 4.3.2.4 (beneficiary wishing to transfer back the funds), 4.4 (status investigation, CT-03.01 to CT-03.06), 4.5.3 (DS-03), 4.6.1 (AT-R004), 5.8 point 14, and Annex IV entry for AT-R004. EPC059-18 v7.0 (2025-10-05), Guidance on reason codes for SCT Inst R-transactions, sections 1, 2 and 3.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT Inst rulebook was issued and took effect on 2025-10-05, and EPC059-18 v7.0 carries the same date. This edition added the process steps CT-01.11R to CT-01.13R for what happens after 10 seconds, and removed the maximum amount reject reason, both following the amended SEPA Regulation (Annex IV). The absence of a Return predates this edition; the date it was first the case is [Unverified] because earlier editions were not read. EPC059-18 was reissued as v7.1 on 30 September 2026 and replaces v7.0 (2025-10-05); compared in full on 2026-10-02, apart from layout and typing corrections the only change is that the RR02 and RR03 entries no longer name an end date for unstructured addresses, so the entry for this code is unchanged. It applies to the SCT Inst rulebook. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC004-16 SCT Inst Scheme Rulebook 2025 version 1.2 (2026-09-30); EPC059-18 v7.1 (2026-09-30)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the exception set is limited to Reject, Recall and Request for Recall by the Originator with no Return message and no Return window (4.3.2, 4.3.2.1-4.3.2.3), the Reject-as-negative-confirmation mechanics and the four reject points CT-01.02R/CT-01.05R/CT-01.06R/CT-01.08R (4.3.2.1), the time-out and belated-confirmation handling at CT-01.11R to CT-01.13R (4.2.3, 4.3.2.1), and section 4.3.2.4 titled 'Beneficiary wishing to transfer back the Funds,' which states verbatim that the rulebook foresees no exception processing for that case and points the beneficiary at its own PSP for another EPC scheme or a fresh SCT Inst. Confirms the optional status investigation procedure with no completion deadline (4.4, CT-03.01 onward). This directly supports the special-attention question of whether SCT Inst has any post-settlement return: it does not; Recall and RFRO are the only paths back, and neither is a return."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read sections 4.2.1, 4.2.3 C and D, 4.3.2 to 4.3.2.4, 4.4 and Annex IV. Supports the statement: no Return exists, a Reject is the stopping message once a transaction is under way and the receiving CSM rejects on a time-out (CT-01.06R, CT-01.08R), a future-dated instruction may be cancelled before its requested date and execution may be stopped for regulatory requirements (4.2.1), the originator PSP lifts its reservation after ten seconds without a Reject (CT-01.11R) with a later Reject still possible (CT-01.12R), and a beneficiary wishing to give money back has no exception procedure and must use a new payment (4.3.2.4). Supports the exceptions on a late positive confirmation (CT-01.13R), the investigation procedure with no deadline or repetition cap (4.4), and Recall and Request for Recall as the only routes from the sending side, both refusable. Supports the currency note on CT-01.11R to CT-01.13R and the removed reject reason."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc059-18-v7-1-sct-inst-reason-codes",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read sections 2 and 3, including the MS03 entry. Supports the exception that MS03 is confined to cases where national law blocks a more precise code and that participants should avoid general codes when a precise lawful one exists. A full word comparison of v7.1 with v7.0 found only layout changes and the removal of the unstructured-address end date from the RR02 and RR03 wording, which supports the currency note."
+      }
+    ]
+  }
+}

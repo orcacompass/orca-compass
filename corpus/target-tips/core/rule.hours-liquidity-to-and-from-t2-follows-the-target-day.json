@@ -1,0 +1,97 @@
+{
+  "uid": "target-tips:rule.hours-liquidity-to-and-from-t2-follows-the-target-day",
+  "id": "rule.hours-liquidity-to-and-from-t2-follows-the-target-day",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "Moving liquidity between TIPS and other TARGET accounts depends on T2 being open",
+  "statement": "Payments in TIPS never stop, but topping up or emptying a TIPS DCA from other TARGET accounts does, because those accounts keep T2's business day, measured in the local time at the ECB's seat. Transfers between a TIPS DCA and a T2S DCA stop at 17:45. From 18:00, when T2 cuts off, until the evening restart no transfer moves between a TIPS DCA and any other TARGET account; T2 changes the business day just after 18:00, and transfers with main cash accounts and RTGS DCAs resume from 19:30, with the other TARGET accounts from 20:00. They pause again during T2's maintenance window (a compulsory one ending at 02:30 on every business day that follows a closing day, Mondays included, and otherwise an optional one between 03:00 and 05:00 if needed), and on weekends and TARGET holidays, when T2 is closed. When T2 is closed TIPS rejects outbound transfers. Transfers between a TIPS DCA and a TIPS AS technical account, and instant payments themselves, carry on throughout.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "times": [
+        "17:45",
+        "18:00"
+      ],
+      "timezone": "Europe/Berlin",
+      "on": "business_day",
+      "text": "17:45 for transfers between a TIPS DCA and a T2S DCA, 18:00 for all other transfers between a TIPS DCA and other TARGET accounts, local time at the ECB's seat"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Appendix V paragraphs 2 to 5 and the TIPS DCA column of the table in paragraph 6"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "sections 1.4.6, 1.6.1.1 and 1.6.1.2"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-2250",
+      "section": "Article 1"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2024-2616",
+      "section": "Article 2(2); Annex point 1(c)"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.liquidity-transfer"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.tips-dca-holder"
+    }
+  ],
+  "basis": {
+    "sources": "Guideline (EU) 2022/912, consolidated text of 15 June 2026: Annex I Appendix V paragraphs 2 to 5 (business days, all-days operation of TIPS accounts, evening opening, reference time at the ECB's seat) and the TIPS DCA column of the operating table in paragraph 6. TIPS UDFS R2026.NOV sections 1.4.6 (RTGS status open, closed, partially closed), 1.6.1.1 (outbound transfer rejected unless the RTGS is open) and 1.6.1.2 (closure for the change of business date, maintenance, weekends and holidays). Guideline (EU) 2024/2616, Article 2(2) and Annex point 1(c), compared with Appendix V point 6 of the original act (OJ L 163, 17.6.2022). All read 2026-10-10. The time zone Europe/Berlin is Orca's rendering of the local time at the seat of the ECB, which is in Frankfurt am Main [Inference]; the UDFS speaks of CET.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2023-03-20",
+    "effective_to": null,
+    "effective_note": "2023-03-20 is the date from which the Eurosystem central banks apply the Guideline (consolidated text, Article 25(2) and (3)); Guideline (EU) 2022/2250, Article 1, set that date in place of the 21 November 2022 the original act had named. The table cited is the one Guideline (EU) 2024/2616 (Annex point 1(c)) put in place of Appendix V point 6 from 2024-12-01 (its Article 2(2)); the 2022 table already set every TIPS liquidity time stated here (17:45, 18:00, 19:30, 20:00 and the two maintenance windows), so the rule holds from 2023-03-20. For the TIPS column the 2024 table changed wording, not times: the start of day reads as approximately 18:45, an 18:15 row was added, several rows now say which transfers keep running, and the optional 03:00 to 05:00 window is tied to TARGET business days. Appendix V lets the operating hours change under business continuity measures, and on the last day of a reserve maintenance period some MCA and RTGS cut-offs move 15 minutes later.",
+    "source_edition": "Guideline (EU) 2022/912 consolidated text 02022O0912-20260615; TIPS UDFS R2026.NOV (04/05/2026). Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Appendix V points 2 to 5 support the TARGET business days, operation of TIPS accounts on all days and other accounts only on business days, the evening opening and the reference time being local time at the ECB seat. The TIPS DCA column of the table in point 6 supports every cut-off and restart the record states: 17:45 for transfers to and from T2S DCAs, 18:00 for all other accounts, restart from 19:30 with MCAs and RTGS DCAs and from 20:00 with other accounts, the compulsory window to 02:30 after closing days and Mondays, the optional 03:00 to 05:00 window on business days, and that transfers with AS technical accounts and instant payments continue throughout. Appendix V also lets business continuity measures change the hours. Article 25(2) and (3) support the effective date."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2024-2616",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Annex point 1(c) replaces Appendix V point 6 with the operating table the record cites, and Article 2(2) applies it from 1 December 2024. A row by row comparison of the TIPS DCA column of that table with the 2022 table of the original act shows the same cut-offs and restarts for liquidity transfers between a TIPS DCA and other accounts (17:45 and 18:00 stops, evening restarts, the two maintenance windows), with the 2024 wording adding the approximate 18:45 start, an 18:15 row, the transfers that keep running, and tying the optional window to TARGET business days. That supports the record's statement that the rule holds from the 2023 date."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-original",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Appendix V point 6 as first adopted, read row by row for the TIPS DCA column, carries the same liquidity transfer cut-offs and restarts as the later table: block to T2S DCAs at 17:45, no transfers with other accounts from 18:00, MCA and RTGS DCA transfers from 19:30, T2S DCA transfers from 20:00, and both maintenance windows with only AS technical account transfers and instant payments running. This supports the record's claim that the rule holds from the application date of the Guideline."
+      },
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Section 1.6.1.1 supports that an inbound liquidity transfer settles without a status check of the RTGS system while an outbound one is checked against the system being open, with automatic reversal on a negative answer. Section 1.6.1.2 supports that the RTGS system closes for the change of business date, the maintenance window, weekends and holidays. Section 1.4.6 supports the open, closed and partially closed states, the last foreseen only for the Danish krone community and so outside this record, and that intra-service transfers run around the clock regardless of that status."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-2250",
+        "checked_on": "2026-10-10",
+        "checked_by": "Validator TIPS-V2 (Sonnet 5.5)",
+        "notes": "Article 1 amends Article 24(1) and Article 25(2) and (3) of Guideline 2022/912 so that the Eurosystem central banks apply it from 20 March 2023 instead of 21 November 2022. This supports the record's effective date and nothing else in the record."
+      }
+    ]
+  }
+}

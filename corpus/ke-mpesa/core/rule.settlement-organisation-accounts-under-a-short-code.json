@@ -1,0 +1,70 @@
+{
+  "uid": "ke-mpesa:rule.settlement-organisation-accounts-under-a-short-code",
+  "id": "rule.settlement-organisation-accounts-under-a-short-code",
+  "rail": "ke-mpesa",
+  "class": "Rule",
+  "name": "Organisation money moves between utility, working and charges accounts under its short code",
+  "statement": "An organisation's M-Pesa money is split across accounts Safaricom keeps under its short code. Customer payments land in the utility account, and a B2C payment is paid out of it, so a B2C short code needs money there rather than only in the working account (B2C How To, account types; FAQ 6). A business withdrawal leaves from the working (MMF) account, and a Business Pay Bill payment is paid from it too (B2C How To; Business Pay Bill overview). Charges on customer payments build up as a negative balance in a charges paid account, which must be cleared before a withdrawal; a revenue settlement run through the organisation settlement account clears those charges and sweeps the utility balance to the working account (B2C How To, account types). Money goes the other way, from working to utility, by a portal transaction that a second operator approves, by the B2B API with a command Safaricom must whitelist, or through the B2C Account Top Up API (B2C FAQs 7, 8 and 24). Portal access needs the short code set to settle to a bank through a Head Office application (B2C How To).",
+  "rests_on": "guidance",
+  "facet": "settlement",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-b2c",
+      "section": "How To, access to the portal and account types; FAQs 6, 7, 8 and 24"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ke-mpesa:src.daraja-business-pay-bill",
+      "section": "overview"
+    },
+    {
+      "type": "binds",
+      "to": "ke-mpesa:role.organisation"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-to-customer"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.business-pay-bill"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-paybill"
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-till"
+    }
+  ],
+  "basis": {
+    "sources": "Daraja B2C page, How To, access to the portal and account types; FAQs 6, 7, 8 and 24; Daraja Business Pay Bill page, overview, read 2026-10-25. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Business To Customer (B2C) page (undated, unversioned; page text SHA-256 23af876b13615daaa3130ecede4a9bd60778676c447382f2f086042dd03b9436, the same text first read on 2026-10-24); Daraja Business Pay Bill page (undated, unversioned); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa:src.daraja-b2c",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "How To (portal access and account types) with FAQs 6, 7, 8 and 24 supports the utility, working, charges paid and settlement accounts, the clearing of charges, the routes from working to utility account and the Head Office bank settlement precondition."
+      },
+      {
+        "source": "ke-mpesa:src.daraja-business-pay-bill",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ke-mpesa batch 1)",
+        "notes": "The overview supports a Business Pay Bill payment leaving the working account for the recipient's utility account."
+      }
+    ]
+  }
+}

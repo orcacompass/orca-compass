@@ -1,0 +1,58 @@
+{
+  "uid": "google-pay:txn.card-on-file-payment",
+  "id": "txn.card-on-file-payment",
+  "rail": "google-pay",
+  "class": "TransactionType",
+  "name": "Google Pay payment with a card on file (PAN_ONLY)",
+  "summary": "A payment where the credential Google returns is the card number the user saved to their Google Account, with its expiry month and year and no cryptogram. It is an ordinary card-absent card payment that happens to have been filled in from the Google Account, so none of the device-token rules reaches it: there is no cryptogram, no eciIndicator and no entry in Google's liable-party table. Where the transaction needs strong customer authentication, or where assuranceDetails reports that the cardholder was not authenticated, the merchant must run 3-D Secure itself or through its payment service provider.",
+  "sec_code": null,
+  "directions": [
+    "debit"
+  ],
+  "account_types": [
+    "any"
+  ],
+  "value": true,
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.web-request-objects",
+      "section": "CardParameters, allowedAuthMethods"
+    },
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.payment-data-cryptography",
+      "section": "PAN_ONLY"
+    },
+    {
+      "type": "sourced_from",
+      "to": "google-pay:src.sca-guide",
+      "section": "Handle the response object"
+    },
+    {
+      "type": "see_also",
+      "to": "visa:messages",
+      "note": "A card-absent card payment on the network."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:messages",
+      "note": "A card-absent card payment on the network."
+    }
+  ],
+  "basis": {
+    "sources": "Request objects reference, CardParameters; payment data cryptography, PAN_ONLY; SCA and Google Pay API; read 2026-09-20. sec_code is null.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-17",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20. The date is the last-updated date the page prints, which dates the page and not the rule; the field or behaviour may be older [Unverified].",
+    "source_edition": "Google Pay API for web, request objects reference, last updated 2026-09-17 UTC as the page states, read 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": []
+  }
+}

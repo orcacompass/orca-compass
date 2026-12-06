@@ -1,0 +1,50 @@
+{
+  "uid": "us-ach:rule.limits-the-limit-a-sender-actually-hits",
+  "id": "rule.limits-the-limit-a-sender-actually-hits",
+  "rail": "us-ach",
+  "class": "Rule",
+  "name": "The limit a sender actually hits",
+  "statement": "[Inference] For a sender, the constraint that bites first is often a limit set by its own bank or processor, not the network's per-entry ceiling; no source read measures this or states a processor amount cap (Stripe's page gives a minimum amount and no ceiling). What the sources do show is risk-based refusal with no amount involved: Stripe may block a bank account after a blockable return and limits its own retries of a failed debit to two within 40 days, and a sender's bank may cancel its ACH services if it does not correct a rules non-compliance after being notified.",
+  "rests_on": "practice",
+  "facet": "limits",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.stripe-ach-direct-debit",
+      "section": "read 2026-09-17, on blocked bank accounts and automatic retry caps"
+    },
+    {
+      "type": "sourced_from",
+      "to": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+      "section": "on the bank's right to cancel ACH services for non compliance"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of us-ach:limits by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2022-03-18",
+    "effective_to": null,
+    "effective_note": "Split out of us-ach:limits by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Nacha public rule and news pages read 2026-09-17; Federal Reserve Banks Operating Circular 4, effective 2026-01-05; FedACH Processing Schedule, effective 2022-09-12",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.stripe-ach-direct-debit",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. Supports the Stripe parts only: the transaction limits section lists a minimum amount of 0.50 USD and no maximum, Stripe may block a bank account after a blockable ACH return until the cause is resolved, and its automatic retries of a failed debit are capped at two attempts within 40 days of the first. The page does not measure which limit a sender meets first, so the opening claim is correctly marked as inference."
+      },
+      {
+        "source": "us-ach:src.popular-bank-ach-rules-awareness-guide-2025-04-02",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21. In the part on violations of the rules, the guide says the bank can pass on fines it receives for the originator's non-compliance and can cancel ACH services if the originator does not correct the problem, and it tells originators to resolve a violation quickly once the bank notifies them. It says nothing about dollar limits."
+      }
+    ]
+  }
+}

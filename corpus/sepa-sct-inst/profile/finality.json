@@ -1,0 +1,121 @@
+{
+  "uid": "sepa-sct-inst:finality",
+  "id": "finality",
+  "rail": "sepa-sct-inst",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When does a SEPA Instant Credit Transfer become final, and can it be reversed?",
+  "statement": "A SEPA Instant Credit Transfer is final within seconds. The beneficiary PSP releases the money to its customer only once it knows its positive confirmation got through to the inter-PSP space, and from that instant the customer can spend it. This scheme carries no post-settlement Return: a beneficiary PSP has no message for sending money back on its own, and a beneficiary who wants to give it back has to make a fresh payment. What is left is a Recall or a Request for Recall by the Originator, either of which the beneficiary PSP can turn down.",
+  "rules": [
+    "sepa-sct-inst:rule.finality-how-fast-final-is",
+    "sepa-sct-inst:rule.finality-the-moment-the-beneficiary-is-paid",
+    "sepa-sct-inst:rule.finality-settlement-certainty-comes-before-the-payment",
+    "sepa-sct-inst:rule.finality-there-is-no-return-in-this-scheme",
+    "sepa-sct-inst:rule.finality-the-only-routes-back-and-both-are-requests",
+    "sepa-sct-inst:rule.finality-where-the-seconds-come-from",
+    "sepa-sct-inst:rule.finality-what-happens-when-nothing-comes-back",
+    "sepa-sct-inst:rule.finality-finality-does-not-decide-who-bears-a-loss"
+  ],
+  "exceptions": [
+    "A rejected transaction never gets near finality. The rejection can come from a party in the inter-PSP space, from the beneficiary PSP, or from the beneficiary PSP's CSM on a time-out, and in each case the originator PSP releases the amount it was holding (EPC004-16 2025 v1.1, section 4.3.2.1, CT-01.05R, CT-01.06R and CT-01.08R).",
+    "Holding an amount is not always debiting it. At the start the originator PSP may either reserve the amount or debit it straight away (EPC004-16 2025 v1.2, chapter 7 defined term Reservation of the Amount; Regulation (EU) No 260/2012 as amended, Article 5a(4)(b)). Where it only reserves, the formal debit of the account follows the positive confirmation (section 4.2.3 B), so for those few seconds the amount is held on the originator's account without yet being booked as a debit.",
+    "Pairs or groups of Participants may agree to beat the 5 second target and the 7 second cut. Whatever they agree binds only them (EPC004-16 2025 v1.1, section 4.2.3 B and C).",
+    "Insolvency-law finality is a separate question, answered by Directive 98/26/EC and by each designated system's own rules rather than by this rulebook. [Unverified: Directive 98/26/EC was not read for this record, and CSM rulebooks are participant-only.]",
+    "Unauthorised transactions sit outside all of this. The payer's PSP owes a refund at once, and by the next business day at the latest after it learns of the claim, unless it has grounds to suspect fraud and reports them to its national authority (Directive (EU) 2015/2366, Article 73(1)).",
+    "A Participant outside the EEA may not be subject to the Directive or the SEPA Regulation under its national law. The rulebook then asks it, as far as national law permits, for obligations substantially equivalent to Titles III and IV of the Directive that are relevant to SCT Inst, and applies the same approach to Article 5 and the Annex of the SEPA Regulation; it extends no equivalence to Articles 5a to 5d of the Regulation (EPC004-16 2025 v1.2, section 5.14)."
+  ],
+  "applies_to": "SEPA Instant Credit Transfers in euro between payment accounts of an Originator and a Beneficiary located in the countries listed in the EPC List of SEPA Scheme Countries, executed under the EPC SCT Inst scheme",
+  "caveat": "The difference from SEPA Credit Transfer (SCT) is not speed, it is the missing Return. On SCT a beneficiary PSP that cannot credit the account has three Banking Business Days to send the money back on its own, as an obligation (SEPA Credit Transfer Scheme Rulebook EPC125-05 2025 v1.2, section 4.3.2.2). On SCT Inst that obligation does not exist, because a transaction that cannot be credited is rejected in the same seconds instead. Once the funds are made available, every route back needs the beneficiary side to agree.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:recall"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:refund"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:liability"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:consumer-law"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:decision-points"
+    }
+  ],
+  "basis": {
+    "sources": "EPC004-16 SEPA Instant Credit Transfer Scheme Rulebook 2025 version 1.1, issued and effective 2025-10-05 (marked Public), read for this record: sections 2.2 (scope), 4.2.3 A to D (Time Stamp, target maximum execution time, time-out deadline, no confirmation after the deadline), 4.3 (processing principles), 4.3.1 (CT-01.01 to CT-01.10), 4.3.2 and 4.3.2.1 (Reject, CT-01.05R to CT-01.13R), 4.3.2.2 (Recall), 4.3.2.3 (Request for Recall by the Originator), 4.3.2.4 (beneficiary wishing to transfer back the funds), 5.14, chapter 7 (defined terms Made Funds Available, Reservation of the Amount, Settlement, Banking Business Day), Annex IV (which rulebook change answers which article of the amended SEPA Regulation). EPC059-18 v7.0 (2025-10-05), section 1. Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886, Articles 5a and 5c, and Directive (EU) 2015/2366 consolidated 2024-04-08, Articles 73, 88 and 89, both read on EUR-Lex for this record.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT Inst rulebook was issued and took effect on 2025-10-05. Version 1.1 changed only the date from which the unstructured address format stops being permitted, moving it from 22 November 2026 to 15 November 2026. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). The 5 second target replaced a 10 second target, and the 7 second time-out replaced a 20 second one, in this edition, to meet the amended SEPA Regulation (Annex IV, entries for sections 2.2 and 4.2.3). The next SCT Inst rulebook is due for publication in November 2026 and effect in November 2027. Version 1.2 of EPC004-16 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT Inst rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses (with the 03h30 CET time v1.1 attached to it) out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC004-16 SCT Inst Scheme Rulebook 2025 version 1.2 (2026-09-30); EPC059-18 v7.1 (2026-09-30); Regulation (EU) No 260/2012 as amended by Regulation (EU) 2024/886; Directive (EU) 2015/2366 consolidated 2024-04-08",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms the 5 second target, 7 second CSM cut-off, 9 and 10 second originator-side deadlines (4.2.3 B, C, D), that the beneficiary PSP releases funds only after a technical acknowledgement from its own CSM (4.2.3 B), the three settlement-certainty principles including upfront reservation by the originator PSP's CSM (4.3), the three-exception-type limit with no Return and section 4.3.2.4's statement that the rulebook provides no exception processing for a beneficiary wishing to send funds back (4.3.2, 4.3.2.4), and the Recall/RFRO-only routes back (4.3.2.2, 4.3.2.3). Does not independently confirm Regulation 260/2012 Article 5a(4) and 5a(5) as amended by 2024/886, or Directive 2015/2366 Articles 88-89 and Regulation 260/2012 Article 5c(8); EUR-Lex remains unreachable. This directly supports the special-attention question: SCT Inst has no post-settlement return, and Recall/RFRO are the only paths back."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc004-16-sct-inst-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read sections 1.4, 4.2.3 B to D, 4.3 principles, 4.3.2 and 4.3.2.1 to 4.3.2.4, 5.14, the chapter 7 entries for Reservation of the Amount and Banking Business Day, and Annex IV. Supports the statement: release of funds only after the beneficiary PSP knows its positive confirmation reached the inter-PSP space, immediate use by the customer, no Return message in the scheme, a fresh payment as the beneficiary's only way to give money back, and Recall and Request for Recall as the remaining routes, both refusable. Supports the exceptions: rejects from an inter-PSP party, the beneficiary PSP or a CSM time-out each lift the reservation (CT-01.05R, 01.06R, 01.08R), the reserve-or-debit choice with the debit following positive confirmation, bilateral shorter targets, and the non-EEA equivalence limit (5.14). Supports the currency note on the 5 and 7 second changes and the v1.2 change."
+      },
+      {
+        "source": "sepa-sct-inst:src.regulation-260-2012-consolidated-2024-04-08",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read Article 5a(4)(b) in the saved consolidated copy. Supports the exception that the payer's PSP may either reserve or debit the amount right after the time of receipt, which is the basis for the reserve-or-debit line."
+      },
+      {
+        "source": "sepa-sct-inst:src.directive-2015-2366-psd2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read Article 73(1) in the saved Official Journal copy. Supports the exception on unauthorised transactions: a refund immediately and no later than the end of the next business day after the PSP notes or is told of it, unless the PSP reasonably suspects fraud and reports its grounds in writing to the national authority."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc125-05-sepa-credit-transfer-scheme-rulebook-2025-v1-2",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read section 4.3.2.2 and step CT-01.04R of the saved v1.2 copy of the credit transfer rulebook. Supports the caveat's contrast: on SCT the beneficiary PSP must send a Return of an uncreditable transfer within three Banking Business Days of the settlement date, as an obligation, and the Return is not used for a beneficiary giving back money already credited, where a new transfer applies instead."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc009-26-sct-inst-scheme-rulebook-public-consultation-docum",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the introduction of the consultation document issued 13 March 2026. Supports the currency note's forward-looking sentence only as a plan: the EPC then intended the updated SCT Inst rulebook to be published in November 2026 for implementation in November 2027. It is a consultation-stage statement and decides nothing; no later EPC decision on timing was read."
+      },
+      {
+        "source": "sepa-sct-inst:src.epc-news-address-format-migration-2026-09-10",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read the saved page text of the EPC news item dated 10 September 2026. Supports the currency note: the PSMB decided on 9 September 2026 to delay the November 2026 end date of the unstructured address format under all five EPC rulebooks, set no new date in that notice, and said it would reconvene in October 2026."
+      }
+    ]
+  }
+}

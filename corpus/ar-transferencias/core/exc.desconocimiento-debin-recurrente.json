@@ -1,0 +1,47 @@
+{
+  "uid": "ar-transferencias:exc.desconocimiento-debin-recurrente",
+  "id": "exc.desconocimiento-debin-recurrente",
+  "rail": "ar-transferencias",
+  "class": "Exception",
+  "name": "Disowned recurrent DEBIN debit and automatic chargeback",
+  "summary": "Which DEBIN debits can be disowned: any debit under ordinary recurrent DEBIN, only the first payment of a DEBIN programado plan, and never a spot DEBIN. The payer has 30 days and may claim either at the bank or payment account provider that received the DEBIN or through the payee. The amount then comes back to the payer automatically within 72 business hours of the claim, and the provider that took the claim charges the payee's originating entity or provider back automatically. Both customers' terms must say so.",
+  "money_moves": true,
+  "outcome": "The payer is repaid within 72 business hours; the amount is charged back to the payee's side automatically.",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ar-transferencias:role.cliente-receptor"
+    },
+    {
+      "type": "decided_by",
+      "to": "ar-transferencias:role.entidad-financiera-receptora"
+    },
+    {
+      "type": "sourced_from",
+      "to": "ar-transferencias:src.bcra-to-debito-inmediato",
+      "section": "2.6"
+    }
+  ],
+  "basis": {
+    "sources": "DEBIN TO 2.6; read in Spanish on 2026-10-25. Whether the 30 days are calendar days is not stated [Unverified].",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-09-09",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 in Orca Core form for ar-transferencias batch 1, from the documents named in basis, read in Spanish and restated in Orca's own words. The date is the in-force date (vigencia) printed on the newest sheet cited; a sheet carries the date its current wording took effect, so a provision may be older than it.",
+    "source_edition": "Texto ordenado Sistema Nacional de Pagos - Debito inmediato, al 08/09/2025, last communication incorporated A 8321, with erratum C 102082; sheets in force 31/12/2024 (A 8172) or 09/09/2025 (A 8321); PDF of 22 pages read in Spanish on 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ar-transferencias:src.bcra-to-debito-inmediato",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator (ar-transferencias batch 1)",
+        "notes": "DEBIN texto ordenado 2.6 supports all of the summary: 30 days to disown a recurrent DEBIN debit, only the first payment of a DEBIN programado, no disown right for spot DEBIN, claim at the receiving provider or through the payee, automatic return within 72 business hours, automatic chargeback by the provider that took the claim, and the terms of both customers saying so. The section does not say whether the 30 days are calendar days, and the record does not either."
+      }
+    ]
+  }
+}

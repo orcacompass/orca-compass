@@ -1,0 +1,104 @@
+{
+  "uid": "uk-chaps:finality",
+  "id": "finality",
+  "rail": "uk-chaps",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is a CHAPS payment final, and can it be undone?",
+  "statement": "A CHAPS payment passes three separate moments. It enters the system when Swift acknowledges the message on its network; it becomes irrevocable when its status in RTGS turns to settling, and until then the sender can still withdraw it; and it is finally settled when that status turns to settled, at which point the receiving bank holds central bank money in its account at the Bank of England. CHAPS is designated under the settlement finality regulations, and these moments are the ones the Reference Manual fixes for them. Four contingency routes (MIRS, manual contingency transfers, CBCA for CLS, and 4S) move the moments. A message from or concerning a suspended or excluded participant is void. After final settlement nothing in CHAPS undoes a payment: reimbursing an APP scam victim is fresh money from the victim's own provider and leaves the original payment final.",
+  "rules": [
+    "uk-chaps:rule.finality-a-payment-enters-chaps-on-swift-acknowledgement",
+    "uk-chaps:rule.finality-no-one-can-revoke-a-payment-once-rtgs-shows-it-settling",
+    "uk-chaps:rule.finality-settlement-is-final-once-rtgs-shows-it-settled",
+    "uk-chaps:rule.finality-contingency-routes-move-the-three-moments",
+    "uk-chaps:rule.finality-chaps-is-a-designated-system",
+    "uk-chaps:rule.finality-internalised-payments-and-indirect-participants-lack-the-protection",
+    "uk-chaps:rule.finality-a-message-involving-a-suspended-or-excluded-participant-is-void",
+    "uk-chaps:rule.finality-app-reimbursement-leaves-finality-alone"
+  ],
+  "exceptions": [
+    "Payments between two customers of the same Direct Participant are internalised: they never enter CHAPS, settle in commercial bank money and get no settlement finality protection (RM 37.8, 38.20 to 38.22).",
+    "Money paid in error comes back only as a new payment the receiving side agrees to send, now by pacs.004; the original stays final (PFMI 2023 key consideration 8.3; ISO 20022 Handbook section 3).",
+    "The Bank plans an optional camt.056 request to cancel unsettled payments in its November 2026 ISO 20022 release; it does not reach settled payments (CR Dec 2025 pages 2 and 20)."
+  ],
+  "applies_to": "Sterling CHAPS payments between Direct Participants across accounts at the Bank of England, including Contingency Transfers and Party To Party Transfers; times are London time",
+  "caveat": "Do not read irrevocable and final as one instant: a payment is irrevocable at settling and final at settled, and in MIRS Active Mode or 4S the moments differ again. The Bank's 2023 PFMI self-assessment, written before the renewed RTGS service, describes finality as the moment Swift stores the settlement response; the Reference Manual's April 2025 wording governs. The RTGS Reference Manual, which defines finality for every RTGS instruction, is not public and was not read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-bacs:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "fedwire:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sa-sarie:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-chaps:settlement"
+    }
+  ],
+  "basis": {
+    "sources": "CHAPS Reference Manual (30 June 2026) sections 1.4, 1.5, 9.1 to 9.7, 37.8, 38.20 to 38.22 and glossary; Reference Manual change control register; Annex A section 1.7; RTGS Account Mandate Terms and Conditions clause 7.1; PFMI 2023 Principle 8 (history only), read 2026-10-25. Every detail line is a Rule citing its own sections. Restated in Orca's own words and order; nothing is quoted.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-04-28",
+    "effective_to": null,
+    "effective_note": "The change control register records that the version effective 2025-04-28 aligned section 9's finality definitions with the renewed RTGS service, and that the 30 June 2026 version changed only sections 33 to 35 and three glossary terms, so section 9 as read has applied since 2025-04-28. Watch note, 2026-10-26: the third exception line names the November 2026 ISO 20022 release as planned in December 2025; on 27 August 2026 the Bank deferred that release as a whole with no revised date, and its ISO 20022 page (last updated 27 August 2026) expects the changes to move to November 2027, subject to confirmation, so the camt.056 cancellation request has no confirmed go-live date.",
+    "source_edition": "CHAPS Reference Manual, version 30 June 2026 (DocID E#00094); CHAPS Reference Manual Change Control Register, V. 30 June 2026; Annex A to the CHAPS Reference Manual, CHAPS Reimbursement Rules, effective 7 October 2024; RTGS Account Mandate Terms and Conditions, March 2026 (DocID E#00030), with the CHAPS settlement Annex, April 2025 (DocID E#0021); Bank of England self-assessment of the RTGS and CHAPS services against the PFMI 2023, as at 31 October 2023, published September 2024 (web page last updated 27 January 2025); Bank of England ISO 20022 Handbook web page, last updated 24 October 2024; Bank of England, ISO 20022 Change Management, November 2026: CHAPS DPs, planned changes as at 19 December 2025; all read 2026-10-25; Bank of England news of 27 August 2026 on the delay to the November 2026 RTGS standards release, read 2026-10-26",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-chaps:src.boe-chaps-reference-manual-2026-06-30",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Sections 1.5, 9.1 to 9.7, 37.8, 38.20 to 38.22 and the glossary support the three separate moments (Swift acknowledgement, the settling status, the settled status), the four contingency scenarios of the 9.4 table, designation under the settlement finality regulations, void treatment of messages tied to a suspended or excluded participant, and the internalised-payment carve-out. Section 9.4 also covers MIRS Active Mode and 4S, which the caveat says change the moments again."
+      },
+      {
+        "source": "uk-chaps:src.boe-chaps-rm-change-control-register-2026-06-30",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Page 1 supports the currency note: the version effective 28 April 2025 realigned section 9 finality definitions with the renewed RTGS service, and the 30 June 2026 version changed only the outsourcing sections and three glossary terms."
+      },
+      {
+        "source": "uk-chaps:src.boe-chaps-reimbursement-rules-annex-a-2024-10-07",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Section 1.7 supports that APP scam reimbursement leaves irrevocability, finality and the default arrangements untouched; sections 4.14 and 5.8 support that the victim is credited by its own provider and that the receiving provider's share is a separate payment."
+      },
+      {
+        "source": "uk-chaps:src.boe-rtgs-chaps-pfmi-self-assessment-2023",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Principle 8 key considerations 8.1 and 8.3 support the history point that the 2023 self-assessment put finality at the point Swift stored the settlement response, before the renewed ledger, and that money paid in error comes back only by a new equal and opposite payment the receiving provider agrees to send. Principle 23 supports that the RTGS Reference Manual, which sets finality for every RTGS instruction, goes to account holders and is not published."
+      },
+      {
+        "source": "uk-chaps:src.boe-iso-20022-handbook",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Section 3 supports the pacs.004 return message introduced on 19 June 2023 in place of MT 202 returns."
+      },
+      {
+        "source": "uk-chaps:src.boe-iso20022-change-request-nov-2026-chaps-dps",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-chaps batch 1",
+        "notes": "Pages 2 and 20 support the planned optional camt.056 cancellation request for unsettled CHAPS payments, answered by camt.029, in the release scheduled for November 2026, and that it reaches unsettled payments only."
+      }
+    ]
+  }
+}

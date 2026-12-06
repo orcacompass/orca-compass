@@ -1,0 +1,74 @@
+{
+  "uid": "uk-bacs:rule.return-reason-code-travels-in-free-format-field",
+  "id": "rule.return-reason-code-travels-in-free-format-field",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "A return carries a reason code that is separate from the transaction codes",
+  "statement": "A Direct Debit returned unpaid comes back through ARUDD with a reason code saying why the paying PSP did not pay it. That code is a different series from the Bacs transaction codes, which say what kind of item a transaction is (a first collection, a later collection, a re-presentation, an AUDDIS instruction). Orca keeps the two apart and never reads one as the other. Where in the return item the reason code is carried is not claimed here.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Transaction code; Unpaid Direct Debit reason codes"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.access-paysuite-arudd-reason-codes",
+      "section": "the reason code reference"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.acquired-documentation-bacs-reason-codes",
+      "section": "ARUDD reason codes; challenge reasons"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.paying-psp"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.returned-unpaid"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "bacs.co.uk glossary (Transaction code; Unpaid Direct Debit reason codes); Access PaySuite ARUDD reason codes page; Acquired Bacs reason codes page. Captured 2026-10-16, re-read from the captures 2026-10-19. Dropped after the 2026-10-19 re-check: the field 07 free format location, ARUCS and the item-from-PSP wording, which only the 2017 ISO 20022/Bacs Translation Guide (section 5.2, section 8.3.2, appendix B) gives.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "the bacs.co.uk glossary (live page, undated); Access PaySuite ARUDD reason codes (posted 28 September 2022); Acquired Bacs reason codes (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Three entries support the record: the ARUDD entry and the unpaid Direct Debit reason codes entry support that an unpaid collection returns through ARUDD with a reason, and the transaction code entries (01, 17, 18, 19 and the AUDDIS instruction codes) support that transaction codes are a separate series naming the kind of item: first collection, later collection, re-presentation, final collection or instruction. The glossary does not say where in a return item the reason code sits, which the record leaves unclaimed."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-arudd-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The reason code reference supports that an unpaid collection reported through ARUDD carries a reason code explaining the failure, from a series of digits and letters with meanings such as refer to payer, instruction cancelled and account closed. It does not discuss transaction codes, so the separation claim rests on the Pay.UK glossary."
+      },
+      {
+        "source": "uk-bacs:src.acquired-documentation-bacs-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "The ARUDD section supports that an unpaid collection is notified by a message carrying a reason code, with a series running from 0 to 9 plus A and B. Its challenge reasons section also uses a transaction code (18, a re-presentation) as a different kind of code from a reason code, which supports keeping the two apart. It does not say where the reason code sits in the return item."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "messages"
+}

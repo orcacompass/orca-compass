@@ -1,0 +1,51 @@
+{
+  "uid": "eps:rule.debtor-bank-signs-confirmation",
+  "id": "rule.debtor-bank-signs-confirmation",
+  "rail": "eps",
+  "class": "Rule",
+  "name": "The bank signs its confirmation and names itself",
+  "statement": "The debtor bank's confirmation must be digitally signed towards the Scheme Operator and must include the original initiation; with status OK it must name the bank by BIC, and with NOK by BIC or another identifier. A confirmation without that identifier, unsigned, or with broken XML is refused by the SO with HTTP 412 and never reaches the merchant. What the merchant then receives depends on its confirmation URL and signature request (IG section 4.10 mapping table): on an https URL the SO passes the bank's signed message on unchanged, so the merchant can check the bank's signature itself; on an http URL the merchant gets an unsigned message, or one signed by the SO when the merchant asked for a signature. Where the merchant does not ask for a signature, section 6.3.4 leaves it to the bank's system whether the confirmation is signed.",
+  "rests_on": "rule",
+  "facet": "messages",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "eps:src.psa-eps-implementation-guideline-2-7",
+      "section": "sections 4.10 (mapping eps confirmation), 6.2.2, 6.3.4, 6.7, 7.1.7, 7.1.11, 7.1.12"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.debtor-bank"
+    },
+    {
+      "type": "binds",
+      "to": "eps:role.scheme-operator"
+    },
+    {
+      "type": "applies_to",
+      "to": "eps:txn.eps-payment"
+    }
+  ],
+  "basis": {
+    "sources": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), sections 4.10, 6.2.2, 6.3.4, 6.7, 7.1.7, 7.1.11 and 7.1.12, read 2026-09-19. Section 6.3.4 (the bank's choice to sign when the merchant does not ask) sits uneasily with 7.1.11 and the 4.10 table, which treat an unsigned bank confirmation as refused; the statement reports both.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's eps documents as published on eps-ueberweisung.at that day; no later change identified.",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (file listed 2026-03-25), eps Refundierung version 1.0.1 and Technisches Beiblatt version 1.8 as relevant, read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Read in full 2026-10-19. Sections 6.7 and 7.1.11 support the signed confirmation towards the Scheme Operator with the original initiation and the BIC for OK; 7.1.7 supports NOK carrying a BIC or another identifier; the mapping table in 4.10 and 6.2.2 supports the refusal with HTTP 412 for a missing identifier, no signature or broken XML, and the four https and http cases by signature request; 7.1.12 supports forwarding unchanged; 6.3.4 supports the bank's system choosing whether to sign when the merchant does not ask. The record reports this tension with 7.1.11 openly."
+      }
+    ]
+  }
+}

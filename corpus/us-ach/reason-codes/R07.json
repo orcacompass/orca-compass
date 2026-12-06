@@ -1,0 +1,153 @@
+{
+  "uid": "us-ach:R07",
+  "id": "R07",
+  "rail": "us-ach",
+  "class": "ReasonCode",
+  "name": "Authorization revoked by customer",
+  "group": "authorization",
+  "summary": "The consumer authorized you at some point and has since revoked that authorization with you. The authorization was real. It is now withdrawn.",
+  "triggers": [
+    "Receiver cancelled the service and debits kept running",
+    "Cancellation request went to support and never reached billing",
+    "Receiver revoked in writing and your retention flow overrode it",
+    "Billing dispute escalated and the receiver pulled authorization rather than continue arguing"
+  ],
+  "actions": [
+    "Stop all entries to this account immediately. The sources read define R07 as the code for a debit whose authorization the receiver has revoked, and say a new authorization is needed before resubmitting; they do not say which code a post-revocation debit takes if the receiver describes it differently",
+    "Read R07 as a verdict on your cancellation process. The receiver told you to stop and had to involve their bank to make it happen",
+    "Measure the lag between cancellation request and last debit. That number is the root cause",
+    "Reach the receiver through your own channel to resolve whatever is behind it, but do so without presenting another debit"
+  ],
+  "retry": {
+    "allowed": false,
+    "guidance": "Do not retry. Authorization no longer exists. A new debit requires new authorization, obtained and documented fresh."
+  },
+  "applies_to": {
+    "direction": "debit",
+    "account_type": "consumer",
+    "transaction_types": [],
+    "excludes": [
+      "us-ach:txn.arc",
+      "us-ach:txn.boc",
+      "us-ach:txn.pop",
+      "us-ach:txn.rck",
+      "us-ach:txn.ccd",
+      "us-ach:txn.ctx"
+    ],
+    "text": "consumer debit; CBS Bank says the code may not be used for ARC, BOC, POP, RCK, CCD or CTX, and Jefferson Bank bars ARC, BOC, POP and RCK"
+  },
+  "caveat": "R07 says an authorization existed and was revoked. R10 says the receiver does not recognize you or never authorized you at all. R11 says the authorization stands but this debit broke its terms. Each points at a different part of your operation.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "us-ach:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "us-ach:role.rdfi",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.return-window-60-calendar-days",
+      "evidence": [
+        {
+          "source": "us-ach:src.fhb-ach-return-reason-codes"
+        },
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.written-statement-of-unauthorized-debit",
+      "evidence": [
+        {
+          "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "us-ach:rule.no-reinitiation-without-new-authorization"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.unauthorized-return-rate-threshold"
+    },
+    {
+      "type": "counts_toward",
+      "to": "us-ach:rule.overall-return-rate-threshold"
+    },
+    {
+      "type": "concerns",
+      "to": "us-ach:mandate.consumer-debit-authorization"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R10"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R11"
+    },
+    {
+      "type": "see_also",
+      "to": "us-ach:R08"
+    }
+  ],
+  "basis": {
+    "sources": "Nacha Operating Rules, return reason code definitions, WSUD requirements.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2015-09-18",
+    "effective_to": null,
+    "effective_note": "Unauthorized return rate reduced to 0.5% effective 2015-09-18. Code definition is long-standing.",
+    "source_edition": "Nacha Operating Rules not consulted; the record rests on the sources listed in its basis and corroboration",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "us-ach:src.fhb-ach-return-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return table (R07 row) and the lead paragraph read. Supports the meaning (the receiver withdrew an authorization previously given to the originator for the debit), the 60 calendar day return time frame, and that a returned entry other than R01 or R09 may not be sent again. Does not address the written statement or the excluded entry types."
+      },
+      {
+        "source": "us-ach:src.cbs-bank-ach-return-reason-codes-2025-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return table (R07 row) and the sixty calendar day footnote read. Supports the meaning (authorization revoked by the receiver), consumer entries only, the exclusion of ARC, BOC, POP, RCK, CCD and CTX, the 60 calendar day deadline with a written statement required, and that a new authorization is needed before resubmitting. Does not address the rate thresholds."
+      },
+      {
+        "source": "us-ach:src.jefferson-bank-obligations-of-originators-2022-03",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Return reason code list (R07 entry) read. Supports the meaning (a consumer who gave authorization has revoked it with the originator), the 60 day return limit with a written statement required, and the bar on ARC, BOC, POP and RCK entries. It lists no CCD or CTX bar, which only the other bank guide adds. Does not address the rate thresholds."
+      },
+      {
+        "source": "us-ach:src.dfi-checklists-for-implementing-rules-related-to-ach-risk-an",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Unauthorized return threshold section and the reinitiation section read. Supports that R07 is among the codes counted in the unauthorized return rate, that the threshold dropped to 0.5 percent effective 2015-09-18 (the record effective date), and that an unauthorized entry is never to be reinitiated, which supports the do-not-retry stance. Does not address the return window."
+      },
+      {
+        "source": "us-ach:src.nacha-differentiating-unauthorized-return-reasons",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Page read in full. Supports the caveat contrast: R10 is for a receiver who does not know or did not authorize the originator, R11 is for an authorized relationship where the entry has an error, and R07 stays in use for a revoked authorization. Does not address the R07 return window or the excluded entry types."
+      }
+    ]
+  }
+}

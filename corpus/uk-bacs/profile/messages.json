@@ -1,0 +1,81 @@
+{
+  "uid": "uk-bacs:messages",
+  "id": "messages",
+  "rail": "uk-bacs",
+  "kind": "rail-fact",
+  "facet": "messages",
+  "name": "What message format and channels does Bacs use, and what do advices carry?",
+  "statement": "Bacs payment messages use Standard 18, a proprietary fixed field format used since 1968 that follows no ISO standard; settlement messages to the Bank of England are ISO 20022. A direct participant needs the Payment Services Website plus the Enhanced Transmission Service or the SWIFTNet Transmission Service for input, and indirect participants use Bacstel-IP. Four services send advices: ADDACS, bank returned AUDDIS, DDIC and AWACS, and every advice carries a reason code. Usage on ARUDD and ARUCS differs between Pay.UK's documents: System Principles names only the four services above as advice services, the Bacs FAQs group ARUDD and ARUCS reports under payment advice reports, and the 2017 translation guide lists them with ADDACS and AWACS as messaging services. This fact follows the 2017 translation guide (section 8.3.2) in treating the ARUDD and ARUCS returns as items that carry their reason code in the free format field; the return transaction codes are item types, not reason codes. Each submitted item is accepted, amended, returned or rejected on input. On Bacstel-IP most reports stay available for 37 calendar days and ADDACS and AWACS reports for 60 (FAQ answer); the sources read do not say whether the same windows apply on other channels.",
+  "rules": [
+    "uk-bacs:rule.standard-18-fixed-format-not-iso-20022",
+    "uk-bacs:rule.submission-channels-and-psw",
+    "uk-bacs:rule.advices-carry-reason-codes",
+    "uk-bacs:rule.return-reason-code-travels-in-free-format-field",
+    "uk-bacs:rule.translation-guide-is-not-an-implemented-service",
+    "uk-bacs:rule.reports-stay-available-for-37-or-60-days",
+    "uk-bacs:rule.input-validation-outcomes"
+  ],
+  "exceptions": [
+    "The ISO 20022/Bacs translation specification and schemas are listed for download on the bacs.co.uk page on using ISO 20022 with Bacs, and were not read for this fact. The Standard 18 field layout and the error codes are in none of the public documents read, and Orca does not know whether Pay.UK publishes them.",
+    "The 2017 translation guide said Bacs had no plan to implement the translation itself; Pay.UK's current page says the specification now covers all Standard 18 messages."
+  ],
+  "applies_to": "Bacs Direct Credit and Bacs Direct Debit in the United Kingdom, in sterling, among Pay.UK's direct participants and the indirect PSPs, bureaux and service users they carry",
+  "caveat": "Several of these lines come from the 2017 translation guide, which predates later rule changes. Standard 18 transaction codes such as 17, 18, 99 and the unpaid return codes are not reason codes and are not drafted as such.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "uk-fps:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sdd-core:messages"
+    }
+  ],
+  "basis": {
+    "sources": "Pay.UK 2025 PFMI self-assessment 22.1; Bacs System Principles v18 sections 6 and 6.1; ISO 20022/Bacs Translation Guide; the bacs.co.uk ISO 20022 page; Bacs FAQs. All read 2026-10-16.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 in Orca Core form from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when each provision first applied is [Unverified]; the dates given are the editions of the public documents that describe them.",
+    "source_edition": "Pay.UK's 2025 PFMI self-assessment (position as at end of August 2025, published November 2025); Bacs System Principles v18 (2 January 2026); ISO 20022/Bacs Translation Guide (version 1.1, 29 November 2017); the bacs.co.uk page on using ISO 20022 with Bacs (live page, undated); the bacs.co.uk FAQs page (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.payuk-bacs-system-principles-v18",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Sections 6 and 6.1 support the input channel claims (a direct participant needs the Payment Services Website plus an Enhanced Transmission Service or SWIFTNet Transmission Service channel, and Bacstel-IP is for indirect participants), the four advice services (ADDACS, bank returned AUDDIS, DDIC and AWACS), that every advice carries a reason code, and that the document names no advice service beyond those four. Read 2026-10-22. Does not cover Standard 18 history, report availability windows or input outcomes."
+      },
+      {
+        "source": "uk-bacs:src.payuk-pfmi-self-assessment-2025",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Principle 22 section on communication standards supports that Bacs payment messages use Standard 18, that the format dates from 1968 and is proprietary and not aligned to an ISO standard, and that settlement messages for the Bank of England are ISO 20022. Read 2026-10-22. Does not cover channels, advices or report windows."
+      },
+      {
+        "source": "uk-bacs:src.bacs-iso20022-translation-guide",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Section 2.1 supports the proprietary Standard 18 format with defined length fields, and the listing of ARUCS, ARUDD, AWACS and ADDACS together as messaging services. Section 2.4.2 supports the 2017 statement that Bacs had no plan to implement the translation itself. Section 5.2 field 07 and section 8.3.2 support the return reason code travelling in the free format field. Section 6.3.2 supports the four input outcomes of accepted, amended, returned and rejected. Read 2026-10-22. The guide is a 2017 document."
+      },
+      {
+        "source": "uk-bacs:src.bacs-faqs",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "The Bacstel-IP reports answers support the grouping of ARUDD and ARUCS under payment advice reports, and the availability windows of 37 calendar days for most reports and 60 for ADDACS and AWACS on Bacstel-IP. The page says nothing about the windows on other channels, which the statement marks as not stated. Read live 2026-10-22."
+      },
+      {
+        "source": "uk-bacs:src.bacs-iso20022-page",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Page body supports the exception lines: Bacs payment messages use Standard 18, the translation specification and schemas are offered for download on this page, and the current version is described as covering all Standard 18 messages. The page does not publish the Standard 18 field layout or error codes. The specification itself was not opened. Read live 2026-10-22."
+      }
+    ],
+    "primary_not_public": true
+  }
+}

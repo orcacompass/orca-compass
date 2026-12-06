@@ -1,0 +1,79 @@
+{
+  "uid": "google-pay:finality",
+  "id": "finality",
+  "rail": "google-pay",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is a Google Pay payment final, and can it be undone?",
+  "statement": "Google Pay decides neither, and says so itself. Google only enables a transaction by sharing payment credentials; the sale is solely between the merchant and the buyer, and Google is not a party to it. The terms say that Google enabling a transaction does not mean the instrument has enough money, that the transaction will be authorised or processed, or that it will not later be charged back or otherwise reversed. So a completed Google Pay sheet is not a payment taken. That finality belongs to the card network, the issuer and the merchant's acquiring agreement is a reading of the Terms of Service, not a network source [Inference]. What the wallet does rule is narrower. For a merchant integrating directly (not a payment service provider, which the cryptography page excludes), Google's cryptography page lists checks before charging: signing key validity, payload signature and message expiry, and says to reject an expired key or message. That a payload failing a check is then not charged, and nothing is presented, is a reading of that sequence, not a stated rule [Inference].",
+  "rules": [
+    "google-pay:rule.google-is-not-a-party",
+    "google-pay:rule.enablement-is-not-authorisation",
+    "google-pay:rule.merchant-needs-its-own-acquiring-agreement",
+    "google-pay:rule.payload-verification-steps",
+    "google-pay:rule.message-expiration"
+  ],
+  "exceptions": [
+    "For a merchant integrating directly, a failed payload check ends it before the payment method is charged [Inference from the page's order of steps; the page does not state this consequence].",
+    "Google's Google Pay and Wallet APIs Acceptable Use Policy (introductory text) reserves the right to disable any transaction or partner account for any reason it deems prudent. That this stops future payments and does nothing to payments already made is a reading [Inference]."
+  ],
+  "applies_to": "Google Pay used to pay a merchant with a credit, debit or prepaid card, on the web, in the two forms the API returns: a card stored as an Android device token (CRYPTOGRAM_3DS) and a card stored on file with the user's Google Account (PAN_ONLY). Not Google's stored balance or bank transfer features, not Google Pay in India, not Google Wallet passes, and not a purchase from Google itself.",
+  "caveat": "Do not answer whether a Google Pay payment is final from this record. It says who answers, and the answer is in visa:finality or mastercard:finality. The credential form does not change that: a device-token payment and a card-on-file payment are both card payments to the network.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "visa:finality",
+      "note": "The Visa rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "mastercard:finality",
+      "note": "The Mastercard rules for this facet of the payment."
+    },
+    {
+      "type": "see_also",
+      "to": "apple-pay:finality",
+      "note": "The same facet for the other pass-through wallet."
+    }
+  ],
+  "basis": {
+    "sources": "Google Pay API Terms of Service section 1; payment data cryptography; Google Pay and Wallet APIs Acceptable Use Policy (introductory text); read 2026-09-20. No Visa or Mastercard document was read for this rail.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2021-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-20 from the Google pages saved that day. The date is the effective date the Google Pay API Terms of Service state for themselves; the developer pages carry their own last-updated dates and each Rule dates its own source. Nothing here dates the card network's rules, which change with their own rulebooks and are held in the visa and mastercard rails.",
+    "source_edition": "Google Pay API Terms of Service, effective 2021-03-01 as the page states, read in full 2026-09-20 from the copy saved that day",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "google-pay:src.google-pay-api-tos",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V10-sonnet-2026-10-04",
+        "notes": "Read in full 2026-10-04, edition effective 2021-03-01. Section 1 covers: Google only enables a transaction by sharing credentials and is not a party to the sale; the sale is between merchant and buyer; enablement does not mean funds, authorisation, processing or freedom from a later chargeback or reversal; the merchant alone answers for its acquiring agreement and the payment network rules and for disputes with its buyers. The effective date 2021-03-01 is as the page states. It does not say who holds finality, which the record marks as a reading."
+      },
+      {
+        "source": "google-pay:src.payment-data-cryptography",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V10-sonnet-2026-10-04",
+        "notes": "Read in full 2026-10-04, page last updated 2026-09-25 UTC. Covers the merchant-side sequence before charging: verify the intermediate key signature against a non-expired root key, check the intermediate key has not expired, verify the payload signature, decrypt, check the message has not expired, then charge last. The key and message expiry field notes say integrators reject an expired key and should reject an expired message. The page states it is valid for merchants and not for payment service providers, so gateway handling is not covered, and the record scopes its sentence to direct integration accordingly. It does not state what is presented after a failed check, which the record marks as a reading. The paymentMethod field supports CARD only. It says nothing on finality."
+      },
+      {
+        "source": "google-pay:src.acceptable-use-policy",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V10-sonnet-2026-10-04",
+        "notes": "Read 2026-10-04, introductory text, edition effective 2025. Covers Google reserving the right to take corrective action it deems appropriate and to disable any transaction or partner account for any reason it deems prudent. It does not say whether this reaches payments already made; the record marks that effect as a reading. The restricted products sections were not needed for this claim."
+      },
+      {
+        "source": "google-pay:src.web-request-objects",
+        "checked_on": "2026-10-04",
+        "checked_by": "validator-V10-sonnet-2026-10-04",
+        "notes": "Read 2026-10-04, page last updated 2026-10-01 UTC, Card Parameters section. Covers the two authentication methods the record names for its scope: PAN_ONLY for cards stored on file with the user's Google Account and CRYPTOGRAM_3DS for cards stored as Android device tokens; and that prepaid and credit card classes are supported by default. The record's exclusions of Google stored balance, bank transfer features, Google Pay in India, Wallet passes and purchases from Google itself are boundaries the record draws and are not statements this page makes. It says nothing on finality."
+      }
+    ]
+  }
+}

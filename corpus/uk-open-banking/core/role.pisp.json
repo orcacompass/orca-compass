@@ -1,0 +1,71 @@
+{
+  "uid": "uk-open-banking:role.pisp",
+  "id": "role.pisp",
+  "rail": "uk-open-banking",
+  "class": "Role",
+  "name": "Payment Initiation Service Provider (PISP)",
+  "summary": "The third party that starts the payment from outside the payer's bank. It agrees the payment or the VRP consent with the payer, registers it with the payer's bank by creating a consent resource, sends the payer to the bank to authorise it, and then submits the payment order, or under a VRP consent as many payment orders as it needs, each of which must stay inside what the payer authorised and repeat the consent's Initiation and Risk sections. Before it can call any bank it must be onboarded on the Open Banking Directory with a software statement carrying the payments scope and Open Banking certificates, and registered with that bank. When a payer withdraws a VRP consent through it, it must stop initiating under that consent and delete the consent at the bank. A bank may contract with it to carry out strong customer authentication on the bank's behalf. The standard treats it as one kind of TPP, the wider group that also takes in account information providers and card issuers.",
+  "kind": "service_provider",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+      "section": "Basics, Actors (TPP, PISP) and Pre-conditions for TPPs"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+      "section": "Basics, Steps; Consent Revocation; SCA through the PISP"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+      "section": "Basics, Steps; Grants Types"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+      "section": "POST /domestic-vrps"
+    }
+  ],
+  "basis": {
+    "sources": "OBL Read/Write Data API Profile v4.0.1, Actors and Pre-Conditions; VRP API Profile v4.0.1, Steps, Consent Revocation and SCA through the PISP; Payment Initiation API Profile v4.0.1, Steps and Grants Types; Domestic VRPs resource page v4.0.1, POST. All read 2026-10-25. That a PISP must also be authorised by the FCA is not stated in these pages and is not claimed here.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-04-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-25 from OBL's Read/Write API Standard v4.0.1, released 2026-04-01 (OBL's GitHub release list). When each provision first entered the standard was not traced.",
+    "source_edition": "Open Banking Read/Write API Standard v4.0.1, specification site pages as served 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-open-banking:src.obl-read-write-data-api-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Actors table supports PISP as a kind of TPP alongside AISP and card issuers; Pre-conditions for TPPs supports directory onboarding, a software statement with the payments scope, Open Banking certificates and registration with each bank."
+      },
+      {
+        "source": "uk-open-banking:src.obl-vrp-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Steps, Consent Revocation and SCA through the PISP support: creating the consent at the bank, sending the payer to authorise, the duty to stop and delete the consent when the payer withdraws through the PISP, and a bank's contractual option to rely on the PISP for authentication."
+      },
+      {
+        "source": "uk-open-banking:src.obl-pis-profile-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "Steps and Grants Types support the consent-then-payment-order flow and the client-credentials grant for creating consents."
+      },
+      {
+        "source": "uk-open-banking:src.obl-domestic-vrps-v4-0-1",
+        "checked_on": "2026-10-25",
+        "checked_by": "Sonnet 5.5 validator, uk-open-banking batch 1",
+        "notes": "POST /domestic-vrps supports that each payment order repeats the consent's Initiation and Risk sections and stays within its control parameters. OBL publishes on GitHub and on its specification site, so its sources count as one author."
+      }
+    ]
+  }
+}

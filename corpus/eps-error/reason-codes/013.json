@@ -1,0 +1,91 @@
+{
+  "uid": "eps-error:013",
+  "id": "013",
+  "rail": "eps-error",
+  "class": "ReasonCode",
+  "name": "Cross-border transaction not allowed",
+  "group": "administrative",
+  "summary": "The guideline names this code 'no cross-border transactions allowed' and reserves it to the Scheme Operator: a debtor bank is not to send it. The guideline does not say which cross-border element sets it off (the merchant's account, a bank, or the buyer's account) or why the SO refuses, so its cause is not stated anywhere Orca has read [Unverified].",
+  "triggers": [
+    "A cross-border transaction the SO does not allow [Unverified: the guideline names no triggering element or cause]"
+  ],
+  "actions": [
+    "Merchant: the guideline gives no remedy for this code. Reading ErrorMsg and asking the creditor bank, the acquirer or the SO what it refers to is Orca's suggestion [Inference]"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The guideline gives no retry rule and says an error ends the transaction, so any further attempt is a new initiation. Whether it can succeed depends on a cause the guideline does not state [Unverified]."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "eps:txn.eps-payment"
+    ],
+    "excludes": [],
+    "text": "an eps payment"
+  },
+  "caveat": "Same number, different list: eps uses the same three-digit numbers with other meanings in its error list, its status reason list and its refund error list, so read a code together with the list and message it came in. PSA's consumer FAQ says a buyer can pay from anywhere they can reach their account online; that is about where the buyer sits, not what this code bars [Inference].",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "eps:exc.error-response",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "section 4.10 (general error table)"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "eps:role.scheme-operator",
+      "evidence": [
+        {
+          "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+          "section": "sections 6.5 and 7.1.4 (013 reserved to the SO)"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.error-in-synchronous-response"
+    },
+    {
+      "type": "governed_by",
+      "to": "eps:rule.so-only-error-013"
+    },
+    {
+      "type": "see_also",
+      "to": "eps-refund-error:013"
+    }
+  ],
+  "basis": {
+    "sources": "PSA, eps Standard Implementation Guideline version 2.7, read 2026-09-19: the general error table in section 4.10 lists the code (the Scheme Operator's table in section 4.10 does not); sections 6.5 and 7.1.4 mark it as for the SO only. The note on paying from abroad is from PSA's Privatkunden page FAQ, read 2026-09-19. Meaning in Orca's own words; the action and the retry guidance are Orca's reading, not stated in the guideline.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the eps documents read do not date it",
+    "effective_to": null,
+    "effective_note": "Drafted on 2026-09-19 from PSA's published eps documents. No document read says when this code entered the standard [Unverified].",
+    "source_edition": "eps Standard Implementation Guideline version 2.7 (cover March 2025, file listed 2026-03-25), read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "eps-error:src.psa-eps-implementation-guideline-2-7",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Re-read 2026-10-22 from the downloaded PDF (90 pages): sections 4.10, 6.5, 7.1.4, and a search of the whole text for any other cross-border mention. Supports: the general error list in 4.10 names 013 as a bar on cross-border transactions; the Scheme Operator list in 4.10 does not carry it; 6.5 and 7.1.4 mark it for the Scheme Operator only and not for a debtor bank; an error ends the transaction. The only places the text mentions the cross-border bar are those three lists, so no trigger, cause or remedy is given anywhere, as the record says. The suggestion to ask the bank, acquirer or Scheme Operator is Orca's reading, marked as such."
+      },
+      {
+        "source": "eps-error:src.psa-eps-privatkunden-page-and-faq",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read 2026-10-22 from the live page (German): the FAQ on paying outside Austria says a buyer who can reach their account can pay with eps from anywhere. Supports the caveat's sentence about the buyer's location. The page does not address foreign bank accounts or code 013, which is why the record reads it as about where the buyer sits only."
+      }
+    ]
+  }
+}

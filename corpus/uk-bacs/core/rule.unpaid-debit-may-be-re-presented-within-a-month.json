@@ -1,0 +1,78 @@
+{
+  "uid": "uk-bacs:rule.unpaid-debit-may-be-re-presented-within-a-month",
+  "id": "rule.unpaid-debit-may-be-re-presented-within-a-month",
+  "rail": "uk-bacs",
+  "class": "Rule",
+  "name": "An unpaid debit may be presented again within a month for the same amount",
+  "statement": "If it is appropriate, a service user may present an unpaid Direct Debit again, provided it does so within one month of the date it was first presented and for the same amount. A re-presented collection is marked with its own transaction code.",
+  "rests_on": "rule",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-direct-debit-introduction",
+      "section": "page 8"
+    },
+    {
+      "type": "sourced_from",
+      "to": "uk-bacs:src.bacs-glossary",
+      "section": "Re-presentation; Transaction code 18"
+    },
+    {
+      "type": "binds",
+      "to": "uk-bacs:role.service-user"
+    },
+    {
+      "type": "part_of",
+      "to": "uk-bacs:exc.returned-unpaid"
+    },
+    {
+      "type": "applies_to",
+      "to": "uk-bacs:txn.direct-debit"
+    }
+  ],
+  "basis": {
+    "sources": "Direct Debit introduction page 8 (2015 vintage); Bacs glossary (Re-presentation, Transaction code 18). Both read 2026-10-16. Whether the one month window is unchanged in the current Guide and Rules is not shown.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the public documents read do not date this provision",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-16 from Pay.UK's public documents. The Bacs Rules, the Scheme Procedures, the Functional Specification and the Guide and Rules are behind a login or not published, so when this provision first applied is [Unverified]; the date given is the edition of the public document that describes it.",
+    "source_edition": "Direct Debit, an introduction to the service (version 1.1, stamped 2.1.19, copyright line 2015); the bacs.co.uk glossary (live page, undated)",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "uk-bacs:src.bacs-direct-debit-introduction",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Page 8, the payment process section, supports the first sentence: an unpaid Direct Debit may be presented again where appropriate, within one month of the first presentation and for the same amount. Version 1.1 with a 2015 copyright line. It does not mention the transaction code."
+      },
+      {
+        "source": "uk-bacs:src.bacs-glossary",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The Re-presentation entry supports the idea of resubmitting a collection returned unpaid, and the Transaction code 18 entry supports the second sentence: represented collections carry their own transaction code, 18. The glossary gives no time window or amount rule."
+      },
+      {
+        "source": "uk-bacs:src.access-paysuite-arudd-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "The reason code reference confirms the one month limit is still applied: a represented collection more than one month after the original processing day is returned as presentation overdue, and a refer to payer return can be represented within one month. It does not mention the same amount condition or a transaction code."
+      }
+    ],
+    "primary_not_public": true
+  },
+  "facet": "return",
+  "parameters": {
+    "time_window": {
+      "count": 1,
+      "unit": "month",
+      "from": "processing_date",
+      "actor": "uk-bacs:role.service-user",
+      "text": "present again within one month of the date first presented, for the same amount"
+    }
+  }
+}

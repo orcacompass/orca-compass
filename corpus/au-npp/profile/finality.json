@@ -1,0 +1,77 @@
+{
+  "uid": "au-npp:finality",
+  "id": "finality",
+  "rail": "au-npp",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is an NPP payment final, and can it be undone?",
+  "statement": "Three different moments, and they are not the same event. The paying institution loses control first: once the clearing request is in its own gateway it can neither cancel nor recall it. The payment becomes cleared second, when the receiving institution accepts it, and cleared is not final: nothing obliges the receiving institution to put the money on an account yet. It becomes irrevocable third, when the Fast Settlement Service settles it across the two institutions' accounts at the central bank. That moment rests on the scheme's own Regulations (6.2(d) and 7.4(a)) and on the arrangements of the Reserve Bank's settlement system, which the Bank describes as an approved real time gross settlement system under the Payment Systems and Netting Act 1998 whose settled transactions are final and irrevocable, with its own legal framework contractual (regulations and membership agreements). The Act is cited here only for that approval; whether the Act itself is what makes settlement irrevocable is not claimed. Between the second moment and the third a cleared payment can still fail: one the settlement service rejects is deemed immediately void, the paying institution is not liable to discharge any obligation for it, and it decides alone whether to send it again.",
+  "rules": [
+    "au-npp:rule.finality-no-cancel-or-recall-once-the-message-is-in-the-gateway",
+    "au-npp:rule.finality-cleared-means-the-payee-participant-accepted-it",
+    "au-npp:rule.finality-irrevocable-on-settlement-in-the-fss",
+    "au-npp:rule.finality-a-cleared-payment-the-fss-rejects-is-void",
+    "au-npp:rule.finality-the-payer-participant-alone-decides-to-replay-or-retry",
+    "au-npp:rule.finality-rtgs-settlement-is-final-under-the-netting-act"
+  ],
+  "exceptions": [
+    "A cleared payment can stop existing. If the settlement service rejects it, it is void and nothing is returned, because nothing settled.",
+    "Money can still come back afterwards, as a return, or under the ePayments Code's mistaken payment process, or as an indemnity payment on a mandate claim. None of those undoes the original payment."
+  ],
+  "applies_to": "payments on the New Payments Platform in Australia, in Australian dollars between Australian domiciled accounts: ordinary credit transfers, overlay service payments including Osko, the domestic leg of international transfers, and PayTo payments",
+  "caveat": "Do not read cleared as final. A cleared payment can still be rejected at settlement and become void, so clearing and settlement can come out differently. The readable edition of the Regulations is v21.0; the current rulebook could not be read.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "rtp:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "fednow:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "uk-fps:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "au-npp:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "au-npp:recall"
+    }
+  ],
+  "basis": {
+    "sources": "NPP Regulations v21.0, Regulations 6.2(a) to (f) and 7.4, and the Reserve Bank's About RITS page, both read 2026-09-21. The Payment Systems and Netting Act 1998 is not relied on beyond the Bank's statement of approval under it.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the rulebook dates individual amendments rather than provisions, and the current edition cannot be read",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-21 in Orca Core form. Where this fact rests on the rulebook it rests on NPP Regulations v21.0 of 24 September 2024, because the current edition is published only as scanned page images. What moved between the two editions is not held [Unverified]. Where it rests on the ePayments Code or on the Scams Prevention Framework instruments it rests on current text that an agent can read.",
+    "source_edition": "NPP Regulations v21.0 of 24 September 2024, the public redacted version and the newest readable edition of the rulebook; the NPP Payment Initiation Messages technical guidance v4.0 of 20 November 2025; ASIC's ePayments Code as published 2 June 2022; the Scams Prevention Framework Act 2025 as made and the Competition and Consumer (Scams Prevention Framework, Regulated Sectors) Designation 2026; the Reserve Bank of Australia's About RITS page; and Australian Payments Plus's PayTo FAQs. All read 2026-09-21. The current edition of the rulebook, NPP Product Rules v.31 of September 2026, was downloaded the same day and could not be read: 102 pages, no font resource on any page and no extractable character.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "draft",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "au-npp:src.npp-regulations-v21",
+        "checked_on": "2026-09-21",
+        "checked_by": "au-npp-validator-2026-09-21",
+        "notes": "Confirms the three moments the fact distinguishes: the point of no return once a Clearing Request enters the Payer Participant's gateway (6.2(a)), clearance on an accepting Clearing Notification without any obligation to credit an account first (6.2(b), (f)(i)), and irrevocability on FSS settlement (6.2(d), 7.4(a)), with a cleared payment the FSS rejects deemed immediately void (6.2(e), 7.4(b))."
+      },
+      {
+        "source": "au-npp:src.rba-about-rits",
+        "checked_on": "2026-09-21",
+        "checked_by": "au-npp-validator-2026-09-21",
+        "notes": "Confirms RITS, of which the FSS is a component, is an approved RTGS system under the Payment Systems and Netting Act 1998 with settled transactions final and irrevocable."
+      }
+    ]
+  }
+}

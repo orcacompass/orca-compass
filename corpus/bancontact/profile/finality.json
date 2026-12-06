@@ -1,0 +1,84 @@
+{
+  "uid": "bancontact:finality",
+  "id": "finality",
+  "rail": "bancontact",
+  "kind": "rail-fact",
+  "facet": "finality",
+  "name": "When is a Bancontact payment final, and can it be undone?",
+  "statement": "Three things share the name, and finality differs. Under Bancontact Pro, a payment is settled for the merchant once Bancontact Company reports it SUCCEEDED: it then guarantees the payout and can no longer refuse the payment, and a final API status never changes. The Bancontact leg of Bancontact Pro cannot be charged back, and processors say the same of Bancontact card and app payments online. The Wero leg is a SEPA instant credit transfer, final between banks as SCT Inst is, but the payer's bank can still charge it back under EPI's rules. The card scheme's own finality rules are not public.",
+  "rules": [
+    "bancontact:rule.succeeded-guarantees-payout",
+    "bancontact:rule.bancontact-leg-no-chargeback",
+    "bancontact:rule.card-payments-no-chargeback-per-processors",
+    "bancontact:rule.payment-statuses",
+    "bancontact:rule.wero-leg-sepa-instant",
+    "bancontact:rule.wero-chargeback"
+  ],
+  "exceptions": [
+    "The payout guarantee on SUCCEEDED does not hold if regulation forbids the payout or the merchant's bank blocks it.",
+    "A Wero payment through Bancontact Pro can be charged back after settlement for any dispute except a claim that it was not authorised.",
+    "With the void service, a payment is held and can still be voided until the merchant confirms it or 168 hours pass."
+  ],
+  "applies_to": "Bancontact in Belgium, in euro: Bancontact card payments at terminals and online, Mobile Bancontact Transactions in the Bancontact Pay app (person to merchant and person to person), and Bancontact Pro payments settled by Bancontact or by Wero",
+  "caveat": "Do not answer can a Bancontact payment be charged back without saying which leg: the Bancontact leg cannot, the Wero leg can. A co-badged card run on Visa or Mastercard follows that network instead [Inference].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct-inst:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:return"
+    },
+    {
+      "type": "see_also",
+      "to": "bancontact:recall"
+    }
+  ],
+  "basis": {
+    "sources": "Merchant T&C articles 1, 7.2.3, 8 and 12.1.2; errors and statuses guide; Stripe and Adyen Bancontact pages; read 2026-09-19. Card scheme finality is not public.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-03-01",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 in Orca Core form. The date is the version date of the Merchant T&C and the start date of App T&C version 8.0; lines from the 2014 scheme answer, the developer guides and processors carry their own dates in their Rules.",
+    "source_edition": "Merchant T&C version date 2026-03-01; Bancontact Pay App T&C version 8.0; the scheme's May 2014 SEPA compliance answer; bancontact.com pages; Bancontact Pro developer guides versioned 052025; Stripe and Adyen Bancontact pages; all read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "bancontact:src.merchant-terms-2026-03-01",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Articles 1 (definitions of Chargeback and Wero), 7.2.3, 8, 9.2.2 and 12.1.2 of the 2026-03-01 edition. Supports, in the record's order: Succeeded status binds Bancontact Company to settle and removes its power to refuse or suspend; the guarantee has two exceptions, a regulatory bar on paying out and a block by the merchant's bank; a Bancontact payment cannot be charged back while a Wero payment can, by the payer's bank, for any dispute except a claim of no authorisation; Wero is defined as built on SEPA instant credit transfer; the void service holds a payment until the merchant confirms or 168 hours pass. The finality of the Wero leg between banks is not stated in the terms and follows from the Wero definition, and the card scheme's finality rules are not in any document read."
+      },
+      {
+        "source": "bancontact:src.portal-errors-statuses-052025",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Payment Statuses section of the errors and statuses guide (version 052025). Supports: Succeeded is one of the final statuses, and a status that has become final does not change again."
+      },
+      {
+        "source": "bancontact:src.stripe-bancontact",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Disputes section and the capabilities list of the Stripe Bancontact page, read 2026-10-21. Supports the record's claim that a processor describes online Bancontact card and app payments as having no chargeback: Stripe marks disputes as unsupported, says the customer authenticates with the bank, and says the bank sends the customer back to the merchant, who can refund. It says nothing on Bancontact Pro or Wero."
+      },
+      {
+        "source": "bancontact:src.adyen-bancontact-card",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Feature table of the Adyen Bancontact card page, read 2026-10-21. Supports: Adyen marks chargebacks as unsupported for online Bancontact card payments (the table cell is a cross). The page says nothing about the Bancontact Pro leg or the Wero leg."
+      },
+      {
+        "source": "bancontact:src.adyen-docs-bancontact-mobile",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck-sonnet-2026-10-21",
+        "notes": "Feature table of the Adyen Bancontact mobile page, read 2026-10-21. Supports: Adyen marks chargebacks as unsupported for online Bancontact mobile (app) payments. The page says nothing about the Bancontact Pro leg or the Wero leg."
+      }
+    ]
+  }
+}

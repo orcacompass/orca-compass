@@ -1,0 +1,49 @@
+{
+  "uid": "pix:rule.decision-points-whether-to-hold-a-payment-before-it-settles",
+  "id": "rule.decision-points-whether-to-hold-a-payment-before-it-settles",
+  "rail": "pix",
+  "class": "Rule",
+  "name": "Whether to hold a payment before it settles",
+  "statement": "The payer's bank decides whether a payment is suspicious enough to sit on, and the decision is worth minutes: up to 30 on a business day between 08:00 and 20:00 Brasilia time, up to 60 otherwise. Holding buys analysis time, and the payer's bank must tell the customer of the suspicion and offer a way to cancel while the order is under analysis. This is the cancellation route tied to a fraud hold. It is not the only way to stop a payment before it settles: a scheduled Pix Agendado, a scheduled Pix Cobranca with a due date and a scheduled Pix Automatico payment can each be cancelled by the payer up to 23:59 on the day before settlement (IN BCB 513/2024 arts. 8 and 14, read 2026-10-19, which this record does not cite as a source). Withdrawal, change and Open Finance smart transfers are outside the hold.",
+  "rests_on": "rule",
+  "facet": "decision-points",
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+      "section": "section 2"
+    },
+    {
+      "type": "binds",
+      "to": "pix:role.payer-psp"
+    }
+  ],
+  "basis": {
+    "sources": "Split out of the detail lines of pix:decision-points by the 2026-09 Orca Core migration; the claim and its wording are the fact's, and its sources are those its sourced_from links name. Added by the migration from the line's own words, and unchecked: the links other than sourced_from. Corrected 2026-10-19 after a re-check: the statement now also rests on IN BCB 513/2024 arts. 8 and 14 and the Manual de Tempos do Pix 7.0 section 3.4, which the record does not yet cite as sources.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2026-09-01",
+    "effective_to": null,
+    "effective_note": "Split out of pix:decision-points by the 2026-09 Orca Core migration; no rule change identified. effective_since is the fact's.",
+    "source_edition": "Regulamento Pix (Resolucao BCB n. 1/2020), consolidated version 41; Manual Operacional do DICT 8.5; Manual de Tempos do Pix 7.0; IN BCB n. 512/2024 consolidated text",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-de-tempos-do-pix-7-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Section 2 supports the 30 minute limit on business days from 08:00 to 20:00 Brasilia time and 60 minutes otherwise for suspected fraud, the exclusion of withdrawal, change and Open Finance smart transfers, and the duty to notify the payer and offer cancellation while the order is under analysis. The payer bank judging what is suspicious is implied by its duty to notify the payer when it suspects fraud, not spelled out. The separate cancellation deadline for scheduled payments is not in this manual and rests on the other source recorded for this entry. Read in version 7.0."
+      },
+      {
+        "source": "pix:src.bcb-in-513-2024-pix-automatico-agendado-cobranca",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck2-sonnet-2026-10-19",
+        "notes": "Article 14 supports a scheduled Pix Agendado and a scheduled Pix Cobranca with a due date being cancelled when the customer asks up to 23:59 on the day before the settlement day. Article 8 item I supports the same cut-off for a scheduled Pix Automatico payment. Together they support the sentence that the fraud hold is not the only way to stop a payment before it settles. Read in consolidated version 5.0."
+      }
+    ]
+  }
+}

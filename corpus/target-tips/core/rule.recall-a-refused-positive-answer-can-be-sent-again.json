@@ -1,0 +1,80 @@
+{
+  "uid": "target-tips:rule.recall-a-refused-positive-answer-can-be-sent-again",
+  "id": "rule.recall-a-refused-positive-answer-can-be-sent-again",
+  "rail": "target-tips",
+  "class": "Rule",
+  "name": "A refused yes to a recall does not end the recall: the payee side may answer again",
+  "statement": "When TIPS refuses a positive recall answer, whether at validation or because the account to be debited is blocked or short of funds, the money stays where it is and TIPS tells only the sender of that answer, with an error code. The recall case is still open: the recall assignee may send a fresh answer to close it, and TIPS checks the new one from the beginning. A positive answer that settles, by contrast, is confirmed to the assignee and passed on to the side that made the recall.",
+  "rests_on": "rule",
+  "facet": "recall",
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [
+      "target-tips:txn.sct-inst-instant-payment",
+      "target-tips:txn.cross-currency-instant-payment"
+    ],
+    "excludes": [],
+    "text": "positive answers to recalls of settled euro instant payments"
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.tips-udfs-r2026-nov",
+      "section": "section 2.3.1, Table 34 steps 6e, 7e, 12e and 13p to 15p; section 1.5.2.3"
+    },
+    {
+      "type": "sourced_from",
+      "to": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+      "section": "Annex I Part V Article 6(7) and (8); Appendix I section 6"
+    },
+    {
+      "type": "binds",
+      "to": "target-tips:role.beneficiary-side"
+    },
+    {
+      "type": "part_of",
+      "to": "target-tips:exc.positive-recall-answer"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.sct-inst-instant-payment"
+    },
+    {
+      "type": "applies_to",
+      "to": "target-tips:txn.cross-currency-instant-payment"
+    },
+    {
+      "type": "see_also",
+      "to": "target-tips-reject:AM23"
+    }
+  ],
+  "basis": {
+    "sources": "TIPS UDFS R2026.NOV section 2.3.1, Table 34: steps 6e, 7e and 12e (refusal reported to the recall assignee, positive answer set to Failed, a new answer may be submitted to close the recall case and is validated again) and steps 13p to 15p (settlement, the answer forwarded to the recall assigner, a positive status report to the assignee); section 1.5.2.3 (TIPS informs the sender of the answer when a check fails or settlement is impossible). Guideline (EU) 2022/912, consolidated text of 15 June 2026, Annex I Part V Article 6(7) and (8) (rejection for lack of funds or above an applicable CMB) and Appendix I section 6 (pacs.002 for a rejected positive recall answer). All read 2026-10-10. Restated in Orca's order.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Unknown: the UDFS does not date the recall flow; read in the R2026.NOV edition",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-10-10. The Guideline provisions cited apply from 2023-03-20 (consolidated text, Article 25(2) and (3)); the UDFS edition read describes release R2026.NOV, and the R2026.JUN edition in production on that date was not read.",
+    "source_edition": "TIPS UDFS R2026.NOV (04/05/2026); Guideline (EU) 2022/912 consolidated text 02022O0912-20260615. Both read 2026-10-10.",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "target-tips:src.tips-udfs-r2026-nov",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Section 2.3.1 Table 34 supports a refused positive answer being reported only to its sender (steps 6e, 7e, 12e, answer set to Failed), the recall case staying open with a fresh answer validated again from the start, and a settled answer being passed to the recalling side with a positive report to the assignee (steps 13p to 15p); section 1.5.2.3 supports TIPS informing the sender when a check fails or settlement is impossible."
+      },
+      {
+        "source": "target-tips:src.ecb-guideline-2022-912-consolidated-2026-06-15",
+        "checked_on": "2026-10-10",
+        "checked_by": "TIPS-V3 (Sonnet 5.5)",
+        "notes": "Part V Article 6(7) and (8) support rejection of a positive recall answer for lack of funds or above an applicable credit memorandum balance; Appendix I section 6 supports a payment status report to the TIPS DCA holder when such an answer is rejected."
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "uid": "ke-mpesa-result:C2B00012",
+  "id": "C2B00012",
+  "rail": "ke-mpesa-result",
+  "class": "ReasonCode",
+  "name": "Rejected at validation: account reference not recognised",
+  "group": "administrative",
+  "summary": "A code the organisation sends back to M-Pesa, instead of 0, to reject a Paybill or Till payment it has been asked to validate; M-Pesa then cancels the payment and the customer is shown a message that fits the code better than a generic refusal. Only organisations with external validation switched on receive validation requests (C2B Response Codes and FAQ 9).",
+  "triggers": [
+    "The account reference the customer entered does not match an account the organisation holds [Inference]",
+    "Sent by the organisation in its validation response, with ResultDesc set to Rejected (C2B Response Codes, Validation Response)"
+  ],
+  "actions": [
+    "Answer M-Pesa within about eight seconds; a late or missing answer leaves the payment to the default action the organisation registered (C2B How It Works)",
+    "Use the code that best describes the reason so the customer sees a fitting message (C2B Result Codes)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "The customer may pay again with corrected details; each attempt is a new payment that is validated afresh [Inference]."
+  },
+  "applies_to": {
+    "direction": "any",
+    "account_type": "any",
+    "transaction_types": [
+      "ke-mpesa:txn.customer-to-paybill",
+      "ke-mpesa:txn.customer-to-till"
+    ],
+    "excludes": [],
+    "text": "Customer payments to a Paybill or Till with external validation switched on"
+  },
+  "caveat": "This is Safaricom's own processing outcome as its undated Daraja developer pages describe it, a provider's API code: no scheme rulebook, no CBK text and no ISO 20022 code list defines it, and it is not an ISO code. Unlike a ResultCode from M-Pesa, this code runs the other way: the organisation sends it to M-Pesa in its answer to a validation request, and M-Pesa then cancels the customer's payment. The page gives each code only a short description; when to use which is the organisation's choice.",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "ke-mpesa:exc.c2b-payment-stopped-at-validation",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-c2b",
+          "section": "Response Codes, Validation Response and Result Codes; How It Works; FAQ 9"
+        }
+      ]
+    },
+    {
+      "type": "returned_by",
+      "to": "ke-mpesa:role.organisation",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-c2b",
+          "section": "Response Codes, Validation Response and Result Codes; How It Works; FAQ 9"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "ke-mpesa:rule.decision-points-the-organisation-validates-c2b-payments",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-c2b",
+          "section": "Response Codes, Validation Response and Result Codes; How It Works; FAQ 9"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-paybill",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-c2b",
+          "section": "Response Codes, Validation Response and Result Codes; How It Works; FAQ 9"
+        }
+      ]
+    },
+    {
+      "type": "applies_to",
+      "to": "ke-mpesa:txn.customer-to-till",
+      "evidence": [
+        {
+          "source": "ke-mpesa-result:src.daraja-c2b",
+          "section": "Response Codes, Validation Response and Result Codes; How It Works; FAQ 9"
+        }
+      ]
+    }
+  ],
+  "basis": {
+    "sources": "Daraja C2B page, Response Codes, Validation Response and Result Codes; How It Works; FAQ 9, read 2026-10-25 through the portal's data endpoint, as decision 6a of the rail's unpublished planning brief allows. Restated in Orca's own words; no ResultDesc, explanation or mitigation text is reproduced.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Undated",
+    "effective_to": null,
+    "effective_note": "The Daraja pages are undated; Orca first read them on 2026-10-24 and their text was unchanged on 2026-10-25. Daraja pages carry no date or version and change without notice; they are Safaricom's developer guidance for its own service, not a scheme rulebook and not CBK text.",
+    "source_edition": "Daraja Customer To Business (C2B) page (undated, unversioned; page text SHA-256 6d4ef7137a573c787d23d0cd1fe85c3545d46160c4336e11ea220d2dd8c669cc, the same text first read on 2026-10-24); all read 2026-10-25",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ke-mpesa-result:src.daraja-c2b",
+        "checked_on": "2026-10-25",
+        "checked_by": "Validator session (Sonnet 5.5), ke-mpesa-result",
+        "notes": "Response Codes section, validation response and result code table, support the code value, the direction (the organisation sends it to M-Pesa in place of the accept code, to reject a Paybill or Till payment), the short description as an invalid account number, and that a rejection code gives the customer a fitting message. How It Works supports the answer within about eight seconds and the default action when the endpoint is silent, and FAQ 9 supports that validation applies only where external validation is switched on. The example situation is marked as inference in the record. Page text unchanged against the recorded SHA-256; undated."
+      }
+    ]
+  }
+}

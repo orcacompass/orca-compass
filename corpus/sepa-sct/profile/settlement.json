@@ -1,0 +1,90 @@
+{
+  "uid": "sepa-sct:settlement",
+  "id": "settlement",
+  "rail": "sepa-sct",
+  "kind": "rail-fact",
+  "facet": "settlement",
+  "name": "How does settlement work, when does it happen, and in what money?",
+  "statement": "The SCT scheme does not settle anything. It is a set of inter-PSP rules deliberately kept apart from infrastructure, and clearing and settlement belong to whichever CSM each Participant picked. The rulebook defines settlement, carries a Settlement Date on the inter-PSP messages, and hangs the Return window off that date. All transactions are in euro at every process stage, exception handling included (section 2.4). For the first leg, the Originator PSP must make sure the amount is credited to the Beneficiary PSP's account within one Banking Business Day after receiving the instruction (section 4.2.3). That limit covers only the outbound leg: a Return carries its own clock, under which the Beneficiary PSP sends the Return message and the funds within three Banking Business Days after the Settlement Date (section 4.3.2.2, CT-01.04R). The sections read for this record name no settlement system or model and do not say at what point within that day a CSM settles.",
+  "rules": [
+    "sepa-sct:rule.settlement-what-settlement-means-here",
+    "sepa-sct:rule.settlement-who-does-it",
+    "sepa-sct:rule.settlement-the-scheme-names-no-csm-and-no-settlement-model",
+    "sepa-sct:rule.settlement-the-settlement-date-travels-on-the-message",
+    "sepa-sct:rule.settlement-what-the-settlement-date-governs",
+    "sepa-sct:rule.settlement-which-days-count",
+    "sepa-sct:rule.settlement-the-money",
+    "sepa-sct:rule.settlement-the-full-amount-travels-and-charges-are-shared",
+    "sepa-sct:rule.settlement-value-dating-at-the-receiving-end",
+    "sepa-sct:rule.settlement-compensation-when-the-value-date-was-wrong"
+  ],
+  "exceptions": [
+    "Participants, and groups of them, may hold settlement and value limits against each other through their CSMs for risk reasons. Those are private arrangements, not scheme limits (EPC125-05 2025 v1.1, section 2.5).",
+    "Settlement can itself be the thing that fails, and the scheme has a reject reason for exactly that, which the guidance maps to ISO code ED05 (EPC125-05 2025 v1.1, section 4.6.1; EPC135-18 v6.1, section 3).",
+    "Miss a CSM's own deadline and the transaction comes back as TM01. The deadline belongs to the CSM; the rulebook does not set it (EPC125-05 2025 v1.1, sections 4.2.2 and 4.6.1; EPC135-18 v6.1, section 3).",
+    "The rulebook allows the Originator PSP and the Beneficiary PSP to be one and the same Participant (EPC125-05 2025 v1.1, section 3.1) and the sections read for this record do not describe settlement in that case. [Inference: with one Participant at both ends there may be no inter-PSP settlement to carry out.]",
+    "Which CSMs reach each other, and whether the final leg lands in central bank money, is outside the rulebook. [Unverified: no CSM documentation was read for this record.]"
+  ],
+  "applies_to": "the inter-PSP leg of a SEPA Credit Transfer, between the originator PSP and the beneficiary PSP, through whichever CSM those Participants use",
+  "caveat": "The rulebook gives a Settlement Date on the message and a one Banking Business Day limit for crediting the Beneficiary PSP's account, but it does not describe when within that limit a CSM settles. When an agent needs to know when money actually moved, the answer beyond those two points would have to come from the CSM's own operational rules, which Orca did not read for this record [Unverified: whether those rules are public].",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "sepa-sct:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:limits"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:return"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:messages"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:participants"
+    }
+  ],
+  "basis": {
+    "sources": "EPC125-05 SEPA Credit Transfer Scheme Rulebook 2025 version 1.1 (effective 2025-10-05, marked Public), read for this record: sections 1.5, 1.7, 2.4, 2.5, 3.1, 3.2, 3.3, 4.2.2, 4.2.3, 4.2.4, 4.3.2.2 with CT-01.04R, 4.3.2.3, 4.4.2, 4.4.4, 4.5.2 (DS-02), 4.6.1 (AT-T051, AT-R004, AT-R005, AT-R056, AT-Q006, AT-Q007), chapter 7 (Settlement, Settlement Date, Banking Business Day, Share or SHA). EPC135-18 v6.1 (2026-09-30), section 3, for the ISO codes ED05 and TM01 (v6.0 is not saved; the entries were read in v6.1). Directive (EU) 2015/2366 consolidated 2024-04-08, Articles 81 and 87, read on EUR-Lex.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "The 2025 SCT rulebook was issued and took effect on 2025-10-05. Annex IV to that edition records a change of TARGET2 into T2 in the Banking Business Day definition in chapter 7. The separation of scheme from infrastructure and the euro-only rule are much older; the date each first took effect is [Unverified] because earlier editions were not read. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC125-05 SCT Scheme Rulebook 2025 version 1.2 (2026-09-30); EPC135-18 v6.1 (2026-09-30); Directive (EU) 2015/2366 consolidated 2024-04-08",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-09-18",
+        "checked_by": "validator-sonnet-2026-09-18",
+        "notes": "Confirms settlement/settlement date glossary entries and that the scheme names no CSM or settlement model (sections 1.5, 3.1, 3.2, 3.3, 4.2.2 cut-off out of scope), euro-only processing including exceptions (2.4), value limits as private CSM arrangements (2.5), Settlement Date starting the three banking business day return clock while the recall clock runs from execution date (4.3.2.2, 4.3.2.3), Banking Business Day defined as a T2 day (chapter 7), the SHA charging principle and full-amount pass-through (1.7, 4.2.4), value dating and interest compensation on the euro short-term rate over a 360 day basis (4.4.2, 4.4.4), and the ED05/TM01 reason codes for settlement and CSM deadline failures against EPC135-18 v6.0 section 3. Does not independently confirm PSD2 Article 81 pass-through duty or Article 87 value-dating rule; EUR-Lex remains unreachable."
+      },
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-2",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read v1.2 sections 1.5, 2.4, 2.5, 3.1, 3.3, 4.2.2, 4.2.3, 4.3.2.2 with CT-01.04R, 4.5.2 and 4.6.1 (AT-T051, AT-R004, AT-R005) and chapter 7. Supports each statement part: scheme kept apart from infrastructure with the CSM chosen by each Participant (1.5, 3.3); settlement and Settlement Date as defined terms and the Settlement Date carried on the inter-PSP message; euro at every stage including exception handling (2.4); the one Banking Business Day credit limit on the first leg only (4.2.3); the separate three Banking Business Day Return clock counted from the Settlement Date (CT-01.04R); no settlement system or model named in the sections read. Supports the exceptions on private settlement and value limits (2.5), the CSM cut-off being outside the rulebook (4.2.2), ED05 and TM01 as reject reasons (AT-R004), and one Participant being both PSPs (3.1). The one-Participant and CSM-documentation lines carry their own markers and are not supported here. Currency note: v1.1 effective 2025-10-05, T2 replacing TARGET2 in the Banking Business Day definition (Annex IV); cited sections identical in v1.1 and v1.2 apart from typing and punctuation (text comparison 2026-10-22)."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-22",
+        "checked_by": "validator-recheck2-sonnet-2026-10-22",
+        "notes": "Read section 3 of v6.1. Supports the two exceptions that map settlement failure to ED05 (a Reject, raised by the Originator PSP or the CSM, root cause insufficient inter-PSP funding facilities) and a missed CSM deadline to TM01 (a Reject, the CSM did not receive the file within its own cut-off). Does not address the statement or caveat, which rest on the rulebook."
+      }
+    ]
+  }
+}

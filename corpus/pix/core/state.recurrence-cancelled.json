@@ -1,0 +1,59 @@
+{
+  "uid": "pix:state.recurrence-cancelled",
+  "id": "state.recurrence-cancelled",
+  "rail": "pix",
+  "class": "LifecycleState",
+  "name": "Pix Automatico recurrence: cancelled",
+  "summary": "The payer, the business or either bank cancelled the recurrence, with one of the eleven pain.011 reasons. Payments already scheduled after the cancellation day are dropped. The cancellation cannot be undone.",
+  "terminal": true,
+  "money_moved": "no",
+  "visible_as": "API Pix recurrence status CANCELADA, with who asked and why under encerramento.cancelamento; pain.012 MandateStatus CCLD",
+  "relations": [
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-either-side-may-cancel-the-authorisation"
+    },
+    {
+      "type": "governed_by",
+      "to": "pix:rule.automatico-cancelling-the-authorisation-stops-what-is-scheduled"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+      "section": "Annex I section 5.1 item VII, and Annex IV sections 2.1.4 and 2.1.6"
+    },
+    {
+      "type": "sourced_from",
+      "to": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+      "section": "chapter 15 item 27"
+    }
+  ],
+  "basis": {
+    "sources": "Manual de Padroes para Iniciacao do Pix 2.10.0 Annex I section 5.1 item VII and Annex IV section 2.1, read 2026-09-22. The message statuses that match (PDNG, CFDB, CCLD) are in the pain.012 domain table of spi.5.12.1.zip, read the same day. That it cannot be undone is the Requisitos Minimos 7.3 chapter 15 item 27, read the same day.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-06-16",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-22 by the Pix Automatico and Cobranca drafting session from the documents named in basis, each opened and read that day. The states are the API Pix states the Manual de Padroes para Iniciacao do Pix defines for the recurrence object.",
+    "source_edition": "Manual de Padroes para Iniciacao do Pix version 2.10.0 of 2026-08-19; SPI message definitions spi.5.12.1.zip (in production since 2026-06-28) and spi.5.13.1.zip (production from 2026-10-25), domain tables; Requisitos Minimos para a Experiencia do Usuario version 7.3 of December 2025; its cover announces version 7.4 in force from 2027-03-01",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "pix:src.bcb-manual-padroes-iniciacao-pix-2-10-0",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 2.10.0 read on 2026-10-19. Annex IV section 2.1.6 supports that a recurrence can be cancelled at the request of the payer, the receiving user or either PSP, with who asked and why held in the cancellation structure of the end-of-life attribute; Annex I section 5.1 item VII names the status for the users' cancellations. Annex V section 3.3 supports the closed set of cancellation reasons, which counts eleven in the domain table, and section 3.2 supports the pain.012 status CCLD. Annex V section 3.6 supports that on cancellation the payer's PSP must cancel the payment orders scheduled under the recurrence. That the cancellation cannot be undone and that same day payments survive rest on the Requisitos Minimos source."
+      },
+      {
+        "source": "pix:src.bcb-requisitos-minimos-experiencia-usuario-7-3",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "Version 7.3 of December 2025, chapter 15, item 27 on page 94, read on 2026-10-19. Supports that the payer's PSP must tell the user that cancelling an authorisation cannot be undone and that the payments scheduled under it are cancelled automatically, except those scheduled for the same day. The item is written for a cancellation made by the payer in the payer PSP's channel; for cancellations by the other parties the scheduled-payment effect rests on the Pix Initiation Standards Manual source."
+      }
+    ]
+  }
+}

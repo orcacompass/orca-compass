@@ -1,0 +1,105 @@
+{
+  "uid": "sepa-sct:ERIN",
+  "id": "ERIN",
+  "rail": "sepa-sct",
+  "class": "ReasonCode",
+  "name": "ERI Option not supported",
+  "group": "technical",
+  "summary": "The transfer carries Extended Remittance Information (ERI), but the Originator PSP or the Beneficiary PSP does not take part in the ERI Option.",
+  "triggers": [
+    "The Originator PSP or the Beneficiary PSP is not an ERI Option participant (reject)",
+    "The Beneficiary PSP is not an ERI Option participant and receives ERI after settlement (return)"
+  ],
+  "actions": [
+    "Originator decides how to proceed, for example resending with only the 140-character unstructured remittance information",
+    "Originator PSP to check before sending whether the Beneficiary PSP takes part in the ERI Option (ANNEX V)"
+  ],
+  "retry": {
+    "allowed": true,
+    "guidance": "Send again without ERI, or to a Beneficiary PSP that takes part in the ERI Option. A new transfer is a new Credit Transfer Instruction. A rejected instruction that the Originator PSP repairs and resends is also treated as a new instruction (EPC125-05 2025 v1.1 section 4.3.2.2, CT-01.03R)."
+  },
+  "applies_to": {
+    "direction": "credit",
+    "account_type": "any",
+    "transaction_types": [],
+    "excludes": [],
+    "text": "SCT"
+  },
+  "caveat": "An Originator PSP that receives ERI for a non-participating Beneficiary PSP must reject it, unless it has agreed with the Originator to strip the structured remittance information and send only the unstructured 140 characters (ANNEX V). A non-participant that receives ERI sends it back as a reject or a return, depending on whether it has settled (section 2.7).",
+  "relations": [
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.reject"
+    },
+    {
+      "type": "raised_in",
+      "to": "sepa-sct:exc.return"
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.originator-psp-or-csm",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "returned_by",
+      "to": "sepa-sct:role.beneficiary-psp",
+      "note": "The published deadline row names this Role as the party that acts at this step. returned_by is the only link the projection reads a row's actor from, so a Role here may be a label for two parties, or carry the record's own inference where the EPC names no sender."
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.reject-before-settlement-by-the-next-banking-business-day",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.1 and process step CT-01.03R"
+        }
+      ]
+    },
+    {
+      "type": "governed_by",
+      "to": "sepa-sct:rule.return-within-3-banking-business-days-of-settlement",
+      "evidence": [
+        {
+          "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+          "section": "section 4.3.2.2 and process step CT-01.04R"
+        }
+      ]
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:CERI"
+    },
+    {
+      "type": "see_also",
+      "to": "sepa-sct:NERI"
+    }
+  ],
+  "basis": {
+    "sources": "EPC135-18 v6.0 section 3, entry for ERIN (ISO name, rulebook reason, R-transaction types, use cases, root causes, suggested action); EPC125-05 2025 v1.1 sections 4.3.2.1, 4.3.2.2 CT-01.03R and 4.6.1 AT-R002, AT-R004 (reject: before inter-PSP settlement, by the Originator PSP or the CSM, same day and at the latest the next Banking Business Day); EPC125-05 2025 v1.1 sections 4.3.2.2, CT-01.04R and 4.6.1 AT-R004, AT-R005 (return: Beneficiary PSP, after settlement, message and funds within 3 Banking Business Days after the Settlement Date); EPC125-05 2025 v1.1 sections 0.5.3 and 2.7 and ANNEX V section 4 'ERI Processing' (ERI Option participation, reject or return of ERI sent to a non-participant); EPC125-05 2025 v1.1 chapter 7 (a Banking Business Day is a T2 day).",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-10-05",
+    "effective_to": null,
+    "effective_note": "EPC125-05 2025 v1.1 was issued and took effect on 2025-10-05; v1.1 changed only the date for the unstructured address phase-out, setting 15 November 2026 as the date. The EPC postponed that end date for all five of its rulebooks on 9 September 2026 and had set no new one in its notice of 10 September 2026, which said its board would reconvene in October 2026 (EPC news, EPC delays address format migration timeline, 10 September 2026, https://www.europeanpaymentscouncil.eu/news-insights/news/epc-delays-address-format-migration-timeline). EPC135-18 was reissued as v6.1 on 30 September 2026 and replaces v6.0 (2024-11-28) as the SCT reason code guidance; the EPC gives the removal of the unstructured address end date from RR02 and RR03 as the only change. The code is present in v6.1 and its R-transaction types agree with this record's reject and return entries (compared on 2026-10-02 with the record as written, because v6.0 is not saved). The guidance names no rulebook year and is taken to cover the 2025 rulebook [Unverified]. The next SCT rulebook is due for publication in November 2026 [Unverified]. Version 1.2 of EPC125-05 2025, issued and in force on 2026-09-30, replaces v1.1 as the SCT rulebook. A word by word comparison of the two texts on 2026-10-02 found that v1.2 takes the 15 November 2026 end date for unstructured addresses out of the cover note, the section 0.2 change history, the notes under AT-P005 and AT-E004 in section 4.6.1 and Annex IV, sets no new date, and otherwise makes only typing and punctuation corrections. The rulebook sections this record cites therefore read the same in v1.2 as in v1.1, and the citations to v1.1 in its basis and notes still point at unchanged text.",
+    "source_edition": "EPC135-18 v6.1; EPC125-05 2025 v1.2",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "sepa-sct:src.epc125-05-sct-rulebook-2025-v1-1",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC125-05 SEPA Credit Transfer Rulebook 2025 version 1.1, read in the saved PDF and compared with version 1.2, which has the same text in the sections used. Section 2.7 supports a participant outside the ERI Option sending ERI back as a reject or a return depending on whether inter-PSP settlement has happened. Annex V section 4 supports the Originator PSP checking upfront whether the Beneficiary PSP takes part, rejecting otherwise unless it has agreed with the Originator to send only the single unstructured remittance line, and the 140-character limit on that line. Section 5.2 supports the ERI features binding only participants in the Option. Sections 4.3.2.1 (CT-01.03R) and 4.3.2.2 (CT-01.04R) support the reject timing, repair and resend as a new instruction, and the return within three Banking Business Days after the Settlement Date. Section 4.6.1 AT-R004 lists the unsupported Option as a reject and a return reason. The glossary supports a Banking Business Day being a T2 day. The rulebook names reasons, not ISO codes, so the code itself rests on the guidance note."
+      },
+      {
+        "source": "sepa-sct:src.epc135-18-v6-1-sct-reason-codes",
+        "checked_on": "2026-10-19",
+        "checked_by": "validator-recheck-sonnet-2026-10-19",
+        "notes": "EPC135-18 version 6.1 (published 30 September 2026), section 3, entry for ERIN, supports the meaning (the ERI Option is not supported), its use for both a reject and a return, the reject trigger (the Originator PSP or the addressed Beneficiary PSP does not support the Option), the return trigger (the addressed Beneficiary PSP does not support it) and the Originator deciding how to proceed. The guidance sets no window; timing and the ERI Option rules are covered by the rulebook note."
+      }
+    ]
+  }
+}

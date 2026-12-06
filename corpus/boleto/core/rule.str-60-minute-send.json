@@ -1,0 +1,74 @@
+{
+  "uid": "boleto:rule.str-60-minute-send",
+  "id": "rule.str-60-minute-send",
+  "rail": "boleto",
+  "class": "Rule",
+  "name": "Boletos at or above the VR-Boleto: STR transfer to settlement within 60 minutes of payment",
+  "statement": "For a boleto at or above the VR-Boleto (R$250,000.00, which Res. BCB 443 arts. 16 I and 19 make the threshold for the mandatory STR route), the credit transfer must be sent to the settlement system to be settled within sixty minutes of the moment the payer makes the payment (art. 16, par. 1). The receiving institution may depart from that period, for the time strictly needed to act on signs of irregularity (par. 2). The 2021 convention (art. 27, par. 1) sets a related but differently worded limit for the STR route, which it allows at any value: each transfer is to be forwarded to the STR, one by one, within one hour after the payer commands the payment, and no later than the close of the STR window that day. That limit speaks of forwarding, not of settling.",
+  "rests_on": "rule",
+  "facet": "hours",
+  "parameters": {
+    "time_window": {
+      "count": 1,
+      "unit": "hour",
+      "from": "receipt",
+      "text": "within 60 minutes of the payer's payment"
+    }
+  },
+  "relations": [
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.bcb-resolucao-443",
+      "section": "art. 16, caput I and II, §§1 and 2; art. 19"
+    },
+    {
+      "type": "sourced_from",
+      "to": "boleto:src.convencao-cobranca-2021",
+      "section": "art. 27, caput I and §1"
+    },
+    {
+      "type": "binds",
+      "to": "boleto:role.receiving-institution"
+    },
+    {
+      "type": "applies_to",
+      "to": "boleto:txn.cobranca-comum"
+    },
+    {
+      "type": "applies_to",
+      "to": "boleto:txn.proposta"
+    },
+    {
+      "type": "applies_to",
+      "to": "boleto:txn.deposito-e-aporte"
+    }
+  ],
+  "basis": {
+    "sources": "Res. BCB 443 art. 16 §1; 2021 convention art. 27 §1; read 2026-09-19; Res. 443 art. 16 caput and §§1 and 2, art. 19 and the convention art. 27 caput I and §1 re-read 2026-10-21. The time_window counts from receipt, meaning the receiving institution's receipt of the payer's payment.",
+    "confidence": "high"
+  },
+  "currency": {
+    "effective_since": "2025-02-03",
+    "effective_to": null,
+    "effective_note": "Drafted 2026-09-19 from Res. BCB 443, consolidated version 3.0. The date is the day the resolution entered into force (art. 26). The lines from the 2021 convention carry its own doubt: The 2021 convention entered into force on 2021-02-10 (art. 36) and was made under Circular 3.598/2012, which Res. BCB 443 revoked; Res. 443 art. 20 §4 required changes to the convention to be submitted to the BCB, and whether a later edition replaces the 2021 text was not established [Unverified].",
+    "source_edition": "Resolução BCB nº 443 of 2024-12-12, consolidated text version 3.0 (amended by Res. BCB 467/2025 and 515/2025), read in Portuguese from the BCB normativos data endpoint on 2026-09-19; Convenção entre instituições participantes do SFN sobre a emissão, apresentação, processamento e liquidação interbancária dos boletos de pagamento, FB-0061/2021, signed 2021-02-05, in force from 2021-02-10; PDF of 39 pages read 2026-09-19",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "boleto:src.bcb-resolucao-443",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Read 2026-10-21 from the BCB normativos data endpoint (consolidated text version 4.0, amended through Res. BCB 596 of 2026; art. 16 and art. 19 read the same as in the version the record cites). Art. 16 item I and art. 19 support the scope: boletos at or above the 250,000.00 reais VR-Boleto go by STR on the day of receipt, and the figure is fixed in art. 19. Art. 16 caput limits that route to common collection, proposal and deposit boletos, which matches the record's applies_to list; dynamic boletos settle under art. 17 by multilateral clearing. Par. 1 supports the 60 minute limit from the payer's payment to settlement, and par. 2 the receiving institution's permission to depart from it for the time strictly needed to deal with signs of irregularity."
+      },
+      {
+        "source": "boleto:src.convencao-cobranca-2021",
+        "checked_on": "2026-10-21",
+        "checked_by": "validator-recheck2-sonnet-2026-10-21",
+        "notes": "Re-read 2026-10-21 in the live PDF (39 pages, byte-identical to the recorded size and SHA-256). Art. 27 item I supports that the STR route is open for boletos of any value and compulsory at or above the VR-Boleto. Art. 27 par. 1 supports the related limit the record describes: each transfer forwarded to the STR one by one within one hour of the payer commanding the payment and no later than the close of the STR window that day, which speaks of forwarding and not of settling. The convention carries the doubt stated in the record's currency note about whether a later edition replaces the 2021 text."
+      }
+    ]
+  }
+}

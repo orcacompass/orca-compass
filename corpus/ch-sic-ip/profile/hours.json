@@ -1,0 +1,88 @@
+{
+  "uid": "ch-sic-ip:hours",
+  "id": "hours",
+  "rail": "ch-sic-ip",
+  "kind": "rail-fact",
+  "facet": "hours",
+  "name": "When is the SIC IP service open?",
+  "statement": "The SIC IP service is open around the clock, every day of the year, and is built so that maintenance does not stop it. It has no clearing stops, but it does have clearing days, which change together with the RTGS service's shortly after 18.15, so an instant payment carries a clearing day that is not always the calendar day.",
+  "rules": [
+    "ch-sic-ip:rule.hours-always-on",
+    "ch-sic-ip:rule.hours-speed",
+    "ch-sic-ip:rule.hours-start-time-stamp",
+    "ch-sic-ip:rule.hours-clearing-day",
+    "ch-sic-ip:rule.hours-time-stamps"
+  ],
+  "exceptions": [
+    "Funding is not always on: an IP settlement account can be topped up from the RTGS service only while RTGS is open, so [Inference: the IP service's availability does not guarantee a given bank can send] (SNB Report and Disclosure Report 2025, chapter 6 'Clearing day process').",
+    "Being open does not mean every bank offers instant payments to its customers around the clock; a customer can use the service only if its bank offers it (SNB Report and Disclosure Report 2025, chapter 2 'Services in SIC system').",
+    "The exact time-out values are in the participant-only SIC Handbook and were not read. [Unverified]",
+    "Around the release 5.3 date, both business versions 5.2 and 5.3 are valid in the IP service together on one clearing day only, clearing day 16 November 2026 (which opens on the evening of Friday 13 November); 5.2 alone applies up to clearing day 13 November and 5.3 alone from clearing day 17 November. SIX also scheduled test days to simulate this (SIX Interbank Clearing, SIC Platform Release Notes 2026 v1.3, dated 21 September 2026, sections 1.4.2, 2.1 table 8 and 4.3 table 24)."
+  ],
+  "applies_to": "the operating times and clearing day of the SIC IP service for Swiss franc instant payments; times are Swiss local time",
+  "caveat": "'Always on' describes the interbank service. Customer access depends on each bank's channels, and participants with retail payments in RTGS must be able to receive instant payments by November 2026 at the latest.",
+  "relations": [
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:finality"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:settlement"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic:hours"
+    },
+    {
+      "type": "see_also",
+      "to": "ch-sic-ip:messages"
+    }
+  ],
+  "basis": {
+    "sources": "SNB, Report on the SIC System and Disclosure Report 2025 (May 2026), chapters 2 and 6 with chart 8. SIX web page 'SIC System, Swiss Franc Payments' (six-group.com), read 2026-09-18. SIX Interbank Clearing Implementation Guidelines release 5.2 (in force from 21 November 2025): Base Document v2.5 section 4.3.2; SIC IP Customer Payments (pacs.008) v2.2, Acceptance Date Time and Interbank Settlement Date elements; IP Status Report (pacs.002) v2.3 section 3.1.5. SIC Platform Release Notes 2026 v1.3 section 1.4.2. Restated 2026-10-08 under the cite-do-not-reproduce rule: the detail lines Always on, Speed, Start time stamp and Clearing day tracked the source's wording or clause order and were rewritten in Orca's own structure with the same meaning. The record returns to draft until a validator that did not write the new wording checks it; its checks are kept as they were. Confidence drops from high to medium: a draft at high needs an authoritative source cited by section (D4).",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "2025-11-21",
+    "effective_to": null,
+    "effective_note": "2025-11-21 is when release 5.2 of the guidelines took effect; round-the-clock operation dates from the service's start, which the SNB report places in November 2023. Release 5.3 on 2026-11-13 brings IP Customer Payments v2.3 and IP Status Report v2.4 with no change to hours.",
+    "source_edition": "SNB Report on the SIC System and Disclosure Report 2025 (May 2026); SIX SIC IP Implementation Guidelines release 5.2 (pacs.008 v2.2; pacs.002 v2.3; Base Document v2.5); SIC Platform Release Notes 2026 v1.3",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ch-sic-ip:src.snb-report-on-the-sic-system-2025",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Read in full. Chapter 6 (operating hours, clearing day process, chart 8) supports the instant payments service running round the clock with maintenance possible during operating hours, no clearing stops, and the clearing day changing after RTGS day-end processing, a little after 18.15, so one clearing day applies to both services. The Monday clearing day begins on the Friday evening. Chapter 6, settlement algorithm, supports the ten second norm and cancellation of a payment past its time limit. Chapter 6 also supports replenishing the instant payments settlement account from the RTGS account during RTGS operating hours; it does not say that is the only funding route, and the record's consequence about sending is marked as inference. Chapter 2 supports a customer using the service only if their bank offers it. Footnote 5 of chapter 3 supports the November 2026 deadline in the caveat."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-sic-ip-release-5-2",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Re-read from the release 5.2 archive. IP Customer Payments (pacs.008) v2.2, acceptance time element, supports the mandatory start time stamp and the 100 millisecond tolerance against the service's reference time, which starts the maximum execution time for all participants; its interbank settlement date element supports the participant's input date being ignored and the service returning the current clearing day. IP Status Report (pacs.002) v2.3, section 3.1.5, supports the confirmed clearing day differing from the requested date in three situations: a date that is no clearing day, a clearing day already past, and a payment sent shortly before the clearing day change and settled after it. The guideline gives no ranking among them, and the record lists them as examples. The exact time-out values are not in these guidelines, matching the record's unverified note."
+      },
+      {
+        "source": "ch-sic-ip:src.six-ig-base-document-v2-5",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Version 2.5, valid from 21 November 2025, section 4.3.2 supports the time stamp Rule: participants may send UTC or local time with an offset, milliseconds are mandatory, and times the services generate are Swiss local time with the offset. Section 4.7.2 and table 13 list an IP liquidity distribution by the system manager to and from IP settlement accounts, which the record's funding exception does not mention; it does not contradict the record."
+      },
+      {
+        "source": "ch-sic-ip:src.six-sic-system-page",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Page read 2026-10-09. Its instant payments section supports availability around the clock every day of the year, at night, on weekends and holidays, and a transfer within ten seconds."
+      },
+      {
+        "source": "ch-sic-ip:src.six-sic-platform-release-notes-5-3",
+        "checked_on": "2026-10-09",
+        "checked_by": "validator-V27-sonnet-5.5-2026-10-09",
+        "notes": "Version 1.3 of 21 September 2026. Section 1.4.2 supports SIX scheduling test days that simulate the release day in the instant payments service. Section 2.1, table 8, and section 4.3, table 24, support the overlap exception: business version 5.2 alone up to and including clearing day 13 November 2026, versions 5.2 and 5.3 together on clearing day 16 November 2026 after release 5.3 is installed, and 5.3 alone from clearing day 17 November. Table 7 gives the same cut for the RTGS service. Chart 8 of the SNB report places the opening of the Monday clearing day on the Friday evening. Section 5.2.3 lists IP Status Report v2.4 and IP Customer Payments v2.3 as the updated instant payments guidelines and mentions no change to operating hours."
+      }
+    ]
+  }
+}

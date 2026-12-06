@@ -1,0 +1,50 @@
+{
+  "uid": "ph-pesonet:exc.recovery-of-an-erroneous-transfer",
+  "id": "exc.recovery-of-an-erroneous-transfer",
+  "rail": "ph-pesonet",
+  "class": "Exception",
+  "name": "Recovery of an erroneous transfer",
+  "summary": "A sender who keyed the wrong account number or amount reports it to its own institution, which tells the receiving institution; both then try to recover the money.",
+  "money_moves": true,
+  "outcome": "Both institutions owe reasonable efforts to recover, not a result. [Inference: no text read lets an institution debit the payee without its consent, so in practice the money comes back only if the payee agrees.]",
+  "relations": [
+    {
+      "type": "initiated_by",
+      "to": "ph-pesonet:role.sender",
+      "note": "Reports the keying error to its own institution"
+    },
+    {
+      "type": "decided_by",
+      "to": "ph-pesonet:role.payee",
+      "note": "Authorises the return [Inference: no rule read lets an institution debit the payee without it]"
+    }
+  ],
+  "basis": {
+    "sources": "Written by the 2026-09 Orca Core migration from the ph-pesonet records that name this party or path. Rewritten by fixer F56 on 2026-10-12 to meet the V30 finding (the outcome said money comes back only if the payee agrees, with no marker), from Circular No. 1160 MORB sec. 1003 (erroneous transactions), the BSP InstaPay FAQ answer on erroneous fund transfers (as the BSP's general guidance) and MORPS (updated December 2025) sec. 1105.2, each fetched by a plain compressed request and read that day; the wording is Orca's own. The relations were added by the migration and are unchecked.",
+    "confidence": "medium"
+  },
+  "currency": {
+    "effective_since": "Long-standing",
+    "effective_to": null,
+    "effective_note": "Written by the 2026-09 Orca Core migration; no rule change identified.",
+    "source_edition": "BSP Manual of Regulations for Payment Systems, updated as of December 2025; BSP Circulars No. 980 (2017), 1160 (2022), 1195 (2024), 1223 (2025) and 1238 (2026); BSP PESONet 3MBS FAQ as of 2024-08-27",
+    "last_verified": null,
+    "verified_by": null,
+    "status": "corroborated",
+    "superseded_by": null,
+    "corroboration": [
+      {
+        "source": "ph-pesonet:src.bsp-circular-1160-financial-consumer-protection",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, MORB sec. 1003 erroneous transactions. Supports a sender reporting a wrong account or amount to its own institution, which informs the receiving institution, and both making reasonable efforts to recover the sum, an effort and not a guaranteed result. The consent clauses are the record's marked inference."
+      },
+      {
+        "source": "ph-pesonet:src.bsp-instapay-faq",
+        "checked_on": "2026-10-12",
+        "checked_by": "validator-V32-sonnet-2026-10-12",
+        "notes": "Read 2026-10-12, the answer on erroneous fund transfers. Supports a customer who sent to a wrong account informing their bank or e-money issuer as soon as possible, and a recipient of money of unknown origin authorising its return. The answer speaks of InstaPay; its use for PESONet is the record's marked inference."
+      }
+    ]
+  }
+}
